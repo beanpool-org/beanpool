@@ -617,7 +617,7 @@ export default function TreasuryManageScreen() {
 
     const handleCompleteDeal = (d: any) => {
         if (!treasuryKey) return;
-        // Hours only for a deal priced by the hour, day, week or month (core releaseAsksHours): a deal on an Offer priced for
+        // Quantity prompt only for a deal whose unit takes a quantity (core releaseAsksHours -> priceUnitTakesQuantity): a deal on an Offer priced for
         // each one (a take-up for the enterprise left held, stall slice 2) is for a number of items, and pays what is held.
         if (releaseAsksHours(d.price_type)) {
             // In the language's way ("2,5"), so it reads back as the same hours.

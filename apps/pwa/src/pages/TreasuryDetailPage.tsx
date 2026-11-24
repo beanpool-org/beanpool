@@ -359,8 +359,8 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
     const [postCredits, setPostCredits] = useState('');
     const [postPriceType, setPostPriceType] = useState('fixed');
     // Price units (stall slice 5 + yearly/per_kg), as the member's own create form has them (pages/MapPage.tsx): Each on an
-    // Offer only, yearly/per_kg where the node offers them (core priceUnitsOffered); info is read only while the modal is open.
-    const postInfo = useCommunityInfo(postModalMode !== null);
+    // Offer only, yearly/per_kg where the node offers them (core priceUnitsOffered); info is read only while a real keeper has the modal open (never on preview or guest view).
+    const postInfo = useCommunityInfo(postModalMode !== null && !isEffectivePreview && !elsewhere);
     const offeredPostUnits: readonly PriceUnit[] = priceUnitsOffered(postInfo?.features, postModalMode ?? 'offer');
     /** The unit in force: only one core's list offers (a Need, or a node that doesn't say so, falls back to Total). */
     const postUnit: PriceUnit = (offeredPostUnits as readonly string[]).includes(postPriceType) ? (postPriceType as PriceUnit) : 'fixed';

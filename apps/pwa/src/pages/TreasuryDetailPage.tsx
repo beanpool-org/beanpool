@@ -28,8 +28,8 @@ import { chatLineWords } from '../lib/chat-line-words';
 import { MARKETPLACE_CATEGORIES } from '../lib/marketplace';
 import { pledgeClosedLine, pledgeReturnLine } from '../lib/enterprise-pledge';
 import {
-    deadlineDaysRemaining, formatDate, formatHundredths, formatNumber, groupKindLine, isSampleId, keeperWords, parseHundredths, t, tn, word, amountRefusalWords, ANY_DECIMALS,
-    isAmbiguousAmount, parseAmount, type WordKey, BANNER_PICTURE, releaseAsksHours,
+    deadlineDaysRemaining, formatDate, formatHundredths, formatNumber, groupKindLine, isPriceUnit, isSampleId, keeperWords, parseHundredths, t, tn, word, amountRefusalWords, ANY_DECIMALS,
+    isAmbiguousAmount, parseAmount, type PriceUnit, type WordKey, BANNER_PICTURE, releaseAsksHours,
     carryTotalToEach, perItemCreateFields, perItemLines, priceUnitsOffered, upperCase, type PerItemField,
 } from '@beanpool/core';
 import { usePictureCrop } from '../components/PictureCropDialog';
@@ -67,6 +67,61 @@ import { LocalCommunityStrip, LocalCommunityAction, LocalCommunityLine, type Loc
 /** What stands in for a message a keeper (a project's collaborator) removed: the same words the remove confirm quotes. */
 function removedLine(project: boolean): string {
     return project ? t('removed by a collaborator') : t('removed by a keeper');
+}
+
+/** Enterprise listing price units (every listing unit except `each`): marked here, translated where shown. */
+const ENTERPRISE_PRICE_TYPE_LABEL: Record<Exclude<PriceUnit, 'each'>, WordKey> = {
+    fixed: word('Fixed Total'),
+    hourly: word('Hourly (/hr)'),
+    daily: word('Daily (/day)'),
+    weekly: word('Weekly (/wk)'),
+    monthly: word('Monthly (/mo)'),
+    yearly: word('Yearly (/yr)'),
+    per_kg: word('Per kilo (/kg)'),
+};
+
+/** Prompt and validation words when a keeper releases a quantity-priced enterprise deal. */
+function enterpriseReleaseCopy(priceType: string | undefined, postTitle?: string): { question: string; invalid: string } {
+    const fallback = {
+        question: postTitle ? t('Enter units worked for "{title}":', { title: postTitle }) : t('Enter units worked for "deal":'),
+        invalid: t('Please enter a valid positive quantity.'),
+    };
+    if (!isPriceUnit(priceType)) return fallback;
+    switch (priceType) {
+        case 'hourly':
+            return {
+                question: postTitle ? t('Enter hours worked for "{title}":', { title: postTitle }) : t('Enter hours worked for "deal":'),
+                invalid: t('Please enter a valid positive number of hours.'),
+            };
+        case 'daily':
+            return {
+                question: postTitle ? t('Enter days worked for "{title}":', { title: postTitle }) : t('Enter days worked for "deal":'),
+                invalid: t('Please enter a valid positive number of days.'),
+            };
+        case 'weekly':
+            return {
+                question: postTitle ? t('Enter weeks worked for "{title}":', { title: postTitle }) : t('Enter weeks worked for "deal":'),
+                invalid: t('Please enter a valid positive number of weeks.'),
+            };
+        case 'monthly':
+            return {
+                question: postTitle ? t('Enter months worked for "{title}":', { title: postTitle }) : t('Enter months worked for "deal":'),
+                invalid: t('Please enter a valid positive number of months.'),
+            };
+        case 'yearly':
+            return {
+                question: postTitle ? t('Enter years worked for "{title}":', { title: postTitle }) : t('Enter years worked for "deal":'),
+                invalid: t('Please enter a valid positive number of years.'),
+            };
+        case 'fixed':
+        case 'each':
+        case 'per_kg':
+            return fallback;
+        default: {
+            const _exhaustive: never = priceType;
+            return _exhaustive;
+        }
+    }
 }
 
 /** The P&L's periods (the phone's LEDGER_PERIODS labels): marked here, translated where shown. */
@@ -303,12 +358,12 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
     const [postCategory, setPostCategory] = useState('food');
     const [postCredits, setPostCredits] = useState('');
     const [postPriceType, setPostPriceType] = useState('fixed');
-    // A price for each one (stall slice 5), as the member's own create form has it (pages/MapPage.tsx): Each on an Offer only,
-    // and only where the node says it takes them up (core priceUnitsOffered); the info is read once the Offer form opens.
-    const postInfo = useCommunityInfo(postModalMode === 'offer');
-    const eachOffered = postModalMode === 'offer' && priceUnitsOffered(postInfo?.features, 'offer').includes('each');
-    /** The unit in force: Each only where it is offered (a Need, or a node that doesn't say so, is Total). */
-    const postUnit = postPriceType === 'each' && !eachOffered ? 'fixed' : postPriceType;
+    // Price units (stall slice 5 + yearly/per_kg), as the member's own create form has them (pages/MapPage.tsx): Each on an
+    // Offer only, yearly/per_kg where the node offers them (core priceUnitsOffered); info is read only while the modal is open.
+    const postInfo = useCommunityInfo(postModalMode !== null);
+    const offeredPostUnits: readonly PriceUnit[] = priceUnitsOffered(postInfo?.features, postModalMode ?? 'offer');
+    /** The unit in force: only one core's list offers (a Need, or a node that doesn't say so, falls back to Total). */
+    const postUnit: PriceUnit = (offeredPostUnits as readonly string[]).includes(postPriceType) ? (postPriceType as PriceUnit) : 'fixed';
     const eachChosen = postUnit === 'each';
     const [postItemCount, setPostItemCount] = useState('');
     const [postItemLot, setPostItemLot] = useState('');
@@ -933,9 +988,9 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
         // Quantity prompt only for a deal whose unit takes a quantity (core releaseAsksHours -> priceUnitTakesQuantity): a deal on an Offer priced for
         // each one (a take-up for the enterprise left held, stall slice 2) is for a number of items, and pays what is held.
         if (releaseAsksHours(priceType)) {
-            // The hours as typed, in the language's decimal mark (core parseAmount): fr "2,5" is 2.5, any decimals, as before.
-            const question = postTitle ? t('Enter hours worked for "{title}":', { title: postTitle }) : t('Enter hours worked for "deal":');
-            const input = window.prompt(question, initialHours ? formatNumber(initialHours) : '1');
+            // The quantity as typed, in the language's decimal mark (core parseAmount): fr "2,5" is 2.5, any decimals, as before.
+            const copy = enterpriseReleaseCopy(priceType, postTitle);
+            const input = window.prompt(copy.question, initialHours ? formatNumber(initialHours) : '1');
             if (input === null) return;
             const read = parseAmount(input, undefined, ANY_DECIMALS);
             if (!read.ok && isAmbiguousAmount(read.refusal)) {
@@ -944,7 +999,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
             }
             const parsed = read.ok ? read.value : NaN;
             if (isNaN(parsed) || parsed <= 0) {
-                alert(t('Please enter a valid positive number of hours.'));
+                alert(copy.invalid);
                 return;
             }
             finalHours = parsed;
@@ -1050,6 +1105,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
             setPostTitle('');
             setPostDescription('');
             setPostCredits('');
+            setPostPriceType('fixed');
             setPostItemCount('');
             setPostItemLot('');
             setPostItemRefusal(null);
@@ -1442,6 +1498,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                             // Its new Offer starts in its shop's category (Marty, 25 Oct 2026); the keeper can change it.
                                                             const shopCategory = shopCategoryOf(detail?.shop);
                                                             if (shopCategory) setPostCategory(shopCategory);
+                                                            setPostPriceType('fixed');
                                                             setPostRepeatable(true);
                                                             setPostError(null);
                                                         }}
@@ -1454,6 +1511,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                         disabled={detail.paused || detail.status === 'winding_up' || detail.status === 'completed'}
                                                         onClick={() => {
                                                             setPostModalMode('need');
+                                                            setPostPriceType('fixed');
                                                             setPostRepeatable(false);
                                                             setPostError(null);
                                                         }}
@@ -3030,9 +3088,9 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                         }}
                                         className="w-full bg-nature-50 dark:bg-nature-800 border border-nature-200 dark:border-nature-700 rounded-xl px-3 py-2 text-sm text-nature-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
                                     >
-                                        <option value="fixed">{t('Fixed Total')}</option>
-                                        {eachOffered && <option value="each">{perItemLines.unitEach()}</option>}
-                                        <option value="hourly">{t('Hourly (/hr)')}</option>
+                                        {offeredPostUnits.map((unit) => (
+                                            <option key={unit} value={unit}>{unit === 'each' ? perItemLines.unitEach() : t(ENTERPRISE_PRICE_TYPE_LABEL[unit])}</option>
+                                        ))}
                                     </select>
                                 </div>
                             </div>

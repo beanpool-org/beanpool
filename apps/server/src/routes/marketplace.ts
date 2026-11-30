@@ -7,7 +7,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-    createPost, getPosts, removePost, setCopyQuestions, updatePost,
+    confirmCopies, createPost, getPosts, removePost, setCopyQuestions, updatePost,
     acceptPost, completePostTransaction, cancelPostTransaction,
     pausePost, resumePost, getMarketplaceTransactions,
     requestPost, approvePostRequest, rejectPostRequest, cancelPostRequest,
@@ -37,7 +37,10 @@ import { respondSettlementAware } from '../federation-settlement.js';
 import { chatRateLimit } from '../chat-rate-limit.js';
 import { createEventFromBody, eventTimeAnswer } from './event-post.js';
 import { copyBody, copyUpdates, copyOfRequest, readOfCopy, EVENT_COPY_CODE } from '../engine/event-copy.js';
-import { itemRefusalOf, itemTakeUpRefusalOf } from '../engine/per-item.js';
+import { COPY_CONFIRM_MOST } from '../engine/copy-lease.js';
+import { standbyWritesNothing } from '../config/node-role.js';
+import { respondItemRefusal } from './item-refusal.js';
+import { respondCopyNoDeal, respondDealOpen, respondItemTakeUpRefusal } from './deal-refusals.js';
 import { directoryStamp } from '../engine/directory-cache.js';
 import type { EventTimeOut } from '../engine/posts.js';
 import { EVENT_CHAT_HIDDEN, EVENT_CHAT_WAITING, EVENT_CHAT_WAITING_CODE } from '../engine/event-thread.js';
@@ -47,8 +50,8 @@ import { memberNextPollStartAt } from '../engine/poll-week.js';
 import { ownerAdminLimit } from '../engine/owner-admin-limit.js';
 import { noteNewReport } from '../services/alerts.js';
 import { logger } from '../logger.js';
-import { DEAL_OPEN_CODE, LEND_ASK_FIRST_CODE, LISTING_COPY_CODE, POST_GONE_CODE, TRANSACTION_GONE_CODE } from '../engine/escrow.js';
-import { dealQuantityFromBody } from '../engine/post-fields.js';
+import { LEND_ASK_FIRST_CODE, POST_GONE_CODE, TRANSACTION_GONE_CODE } from '../engine/escrow.js';
+import { dealQuantityFromBody, parsePostFlag } from '../engine/post-fields.js';
 import { NOT_A_MEMBER_ERROR, NOT_A_MEMBER_CODE } from '../engine/members.js';
 import { CONVENOR_PAUSED_CODE, ENTERPRISE_CLOSED_CODE, LET_IN_ONLY_HOST, POST_PHOTO_FORMAT_ERROR } from '../engine/posts.js';
 import { routePhotosRefusal, photoRefusalText } from '../engine/avatar.js';
@@ -824,7 +827,7 @@ router.post('/api/marketplace/posts', async (ctx) => {
     const requestBody = copyBody((ctx as any).requestBody || {});
     // The event fields are not read here: an event is built by `createEventFromBody` from the whole body.
     const { id, type, category, title, description, price_c, priceType, authorPublicKey, lat, lng, photos, repeatable, cashAlsoNeeded, reach, reachPeers, pollOptions, durationDays, pollOpenVote, pollOther, audienceScope, targetGroupId, targetPubkey, assignedTo,
-        lendable, lendMaxDays, lendTerms, replacementValue, shopId, tags, freeTags, shownFrom, unitsLeft, lot } = requestBody;
+        lendable, lendMaxDays, lendTerms, replacementValue, shopId, tags, freeTags, shownFrom, unitsLeft, lot, photoFocus } = requestBody;
     // The price is whole hundredths, `price_c` (money-body.ts): a body with the old `credits` is an app from before them.
     if ((ctx as any).requestBody && 'credits' in (ctx as any).requestBody) {
         ctx.status = 400;
@@ -905,9 +908,9 @@ router.post('/api/marketplace/posts', async (ctx) => {
             lat != null ? Number(lat) : undefined,
             lng != null ? Number(lng) : undefined,
             photos,
-            repeatable === true || repeatable === 'true',
+            repeatable !== undefined ? parsePostFlag(repeatable, 'repeatable') : false,
             id,
-            cashAlsoNeeded === true || cashAlsoNeeded === 'true',
+            cashAlsoNeeded !== undefined ? parsePostFlag(cashAlsoNeeded, 'cashAlsoNeeded') : false,
             // #143 step 4. Passed through RAW — `normaliseReach` in the engine is the single place that
             // decides what an unrecognised reach means, and it fail-closes to 'local'. Validating here as
             // well would put two answers in the codebase for "what if this is nonsense".
@@ -924,6 +927,8 @@ router.post('/api/marketplace/posts', async (ctx) => {
                 tags,
                 // The tags its author typed, raw: the engine holds them to the rule (engine/post-fields.ts assertFreeTags).
                 freeTags,
+                // Each photo's focus, raw: held to two numbers 0 to 1 by the engine (@beanpool/core photoFocusList).
+                photoFocus,
                 shownCopy: copy,
             }
         );
@@ -932,6 +937,8 @@ router.post('/api/marketplace/posts', async (ctx) => {
             ctx.body = { error: word('Failed — author must be a registered member') };
             return;
         }
+        // A copy's create is its device's first word that it is in step (engine/copy-lease.ts).
+        if (copy) leaseFrom(post.id, actor);
 
         ctx.body = { success: true, post: readOfCopy(post, actor), ...eventTimeAnswer(timeOut) };
     } catch (e: any) {
@@ -1006,6 +1013,41 @@ router.post('/api/marketplace/posts/remove', async (ctx) => {
     }
 });
 
+/** A copy's lease from its own author's write (engine/copy-lease.ts). Never in the write's way: it is the write that counts. */
+function leaseFrom(id: string, actor: string | undefined): void {
+    if (!actor || standbyWritesNothing()) return;
+    try {
+        confirmCopies([id], actor);
+    } catch (e) {
+        console.warn(`[Copies] lease not stamped for ${id.slice(0, 8)}:`, e);
+    }
+}
+
+// A device's word that the copies it tends are still in step at home (engine/copy-lease.ts; @beanpool/core show-on-global.ts):
+// each of the signer's own is kept on the board for another 14 days, and one the lease took off goes back on. What isn't the
+// signer's copy is passed over and named in nothing: the count is of their own.
+router.post('/api/marketplace/posts/copies/confirm', async (ctx) => {
+    const { ids } = (ctx as any).requestBody || {};
+    const actor = ctx.state?.actor as string | undefined;
+    if (!actor) {
+        ctx.status = 401;
+        ctx.body = { error: word('Authentication required') };
+        return;
+    }
+    if (!Array.isArray(ids) || ids.length === 0 || ids.length > COPY_CONFIRM_MOST || ids.some((x) => typeof x !== 'string' || x.length === 0 || x.length > 200)) {
+        ctx.status = 400;
+        ctx.body = { error: `ids is 1 to ${COPY_CONFIRM_MOST} copy ids` };
+        return;
+    }
+    if (!membersOnlyHere(ctx)) return;
+    try {
+        ctx.body = { success: true, confirmed: confirmCopies(ids, actor).length };
+    } catch (e: any) {
+        ctx.status = 400;
+        ctx.body = { error: memberErrorText(e, word('Failed to update post')) };
+    }
+});
+
 // "Take questions about this on the global community" (engine/event-copy.ts): an Offer's or Need's door, by its own author alone.
 // A route of its own, since an edit is refused to a muted member and closing a door never is.
 router.post('/api/marketplace/posts/takes-questions', async (ctx) => {
@@ -1072,7 +1114,8 @@ router.post('/api/marketplace/posts/update', async (ctx) => {
             assertMayEditPhotos(actor, String(id), Math.min(updates.photos.length, 5), fresh);
         }
         // A member's copy keeps to what a copy holds (engine/event-copy.ts). A home price is a copy's alone (engine updatePost).
-        if ((db.prepare('SELECT shown_from_host FROM posts WHERE id = ?').get(id) as { shown_from_host: string | null } | undefined)?.shown_from_host != null) copyUpdates(updates);
+        const isCopy = (db.prepare('SELECT shown_from_host FROM posts WHERE id = ?').get(id) as { shown_from_host: string | null } | undefined)?.shown_from_host != null;
+        if (isCopy) copyUpdates(updates);
         const timeOut: EventTimeOut = {};
         const post = updatePost(id, authorPublicKey, updates, ctx.state?.actor, timeOut);
         if (!post) {
@@ -1080,6 +1123,8 @@ router.post('/api/marketplace/posts/update', async (ctx) => {
             ctx.body = { error: word('Post not found or not owned by you') };
             return;
         }
+        // An edit of a copy is its device's word that it is in step, a 1.4.6 phone's 30-day resend included (engine/copy-lease.ts).
+        if (isCopy) leaseFrom(String(id), actor);
         ctx.body = { success: true, post: readOfCopy(post, actor), ...eventTimeAnswer(timeOut) };
     } catch (e: any) {
         if (respondProfileRefusal(ctx, e)) return;
@@ -1529,50 +1574,6 @@ router.post('/api/marketplace/posts/:id/chat/remove', async (ctx) => {
 });
 
 // ===================== MARKETPLACE TRANSACTIONS =====================
-
-function respondCopyNoDeal(ctx: any, err: any): boolean {
-    if (err?.code !== LISTING_COPY_CODE) return false;
-    ctx.status = 409;
-    ctx.body = { error: err.message, code: LISTING_COPY_CODE };
-    return true;
-}
-
-/**
- * A create or an edit of a listing priced for each one refused (engine/per-item.ts): 400, or 409 `units_changed` with how many
- * are left now, and the refusal's code, so an app can say which field and refresh the count.
- */
-function respondItemRefusal(ctx: any, err: any, fallback: string): boolean {
-    const r = itemRefusalOf(err);
-    if (!r) return false;
-    ctx.status = r.status;
-    ctx.body = { error: memberErrorText(err, fallback), code: r.code, ...(r.unitsLeft !== undefined ? { unitsLeft: r.unitsLeft } : {}) };
-    return true;
-}
-
-/**
- * A take-up, a request or a release on a listing priced for each one refused (engine/per-item.ts; core ITEM_TAKE_UP_REFUSALS):
- * 409 when the listing moved on since the buyer's screen read it (price_changed, units_gone with how many are left now,
- * lot_gone, each_accept_only), 400 for a count that isn't one or a release for another number; its code beside its words, so
- * an app can refresh the listing and say what changed.
- */
-function respondItemTakeUpRefusal(ctx: any, err: any, fallback: string): boolean {
-    const r = itemTakeUpRefusalOf(err);
-    if (!r) return false;
-    ctx.status = r.status;
-    ctx.body = { error: memberErrorText(err, fallback), code: r.code, ...(r.unitsLeft !== undefined ? { unitsLeft: r.unitsLeft } : {}) };
-    return true;
-}
-
-/**
- * The member already has a deal under way on this listing (engine/escrow.ts DEAL_OPEN_CODE): 409, its code, and the deal's id,
- * so an app says so and opens that deal. The deal is the caller's own (the buyer or requester this route was entitled to).
- */
-function respondDealOpen(ctx: any, err: any): boolean {
-    if (err?.code !== DEAL_OPEN_CODE) return false;
-    ctx.status = 409;
-    ctx.body = { error: err.message, code: DEAL_OPEN_CODE, transactionId: err.transactionId };
-    return true;
-}
 
 /**
  * A standing deal's `standing` from a body (DESIGN-standing-deals-fable §2.3), with the host this request came to: never the

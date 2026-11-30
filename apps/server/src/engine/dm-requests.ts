@@ -103,7 +103,11 @@
  *
  * A request alerts nobody and counts in no badge until it is accepted (Marty, 1 Nov 2026, chat design S1.1; it replaced his
  * answer of 23 Oct, one push an hour, once the push token began going to every community a phone keeps, where a stranger's
- * line would have reached phones set elsewhere). It waits behind the one "Message requests" row at the top of Chat. Its line
+ * line would have reached phones set elsewhere). It waits behind the one "Message requests" row at the top of Chat. Marty,
+ * 19 Nov 2026, after a global test where the person it was for never saw one (the plain row read as a heading): that row
+ * shows how many wait and a small red dot until the list is opened, in both apps, from `requests` here and in GET
+ * /api/me/unread (core dm-requests.ts requestsRowCount). That replaced the 1 Nov "no count" for the row alone: still no
+ * push, and nothing in the badge or the unread count, for the reason above. Its line
  * does the push's work all the same and drops it, as a withheld one does, so the work after the answer never tells a sender
  * which happened (#1403 re-review). Once it is accepted, a line pushes as any line.
  *
@@ -163,6 +167,14 @@ export interface RequestView {
      * their lines (openerLinesSince), and not refused (the header's "What the opener reads"). Never in the other's view.
      */
     nextLineIsRequest?: boolean;
+    /**
+     * True when the viewer reads it accepted and the acceptance was their own act (`accepted_by` is theirs: their Accept,
+     * line, own open of the chat, or friend add), never the other's, nor a trade's, the node's own line's (a notice from the
+     * node's inbox, written in the first owner's name by any admin: review N1) or a second acceptance's (`accepted_by`
+     * null). The phone's let in once counts only an acceptance of the member's own (#3319 review F1: a stranger taking up
+     * the member's Offer must not let himself in). Absent otherwise.
+     */
+    acceptedByYou?: true;
 }
 
 const iso = (ms: number) => new Date(ms).toISOString();
@@ -209,6 +221,7 @@ function viewOf(row: RequestRow, viewer: string, now: number): RequestView {
     }
     const view: RequestView = { state, from: row.from_pubkey, at: row.requested_at };
     if (viewer === row.from_pubkey && state !== 'accepted') view.nextLineIsRequest = state === 'expired' || openerLinesSince(row) === 0;
+    if (state === 'accepted' && row.accepted_by === viewer) view.acceptedByYou = true;
     return view;
 }
 
@@ -410,8 +423,13 @@ function acceptable(row: RequestRow | undefined, actor?: string): row is Request
  * then the person adding them, or a role letting them through) is no chat the person it was for has: only the opener
  * hears, even when the act was the other's. The event names it and its opener, so it would tell that person someone wrote
  * to them while blocked (PR #2392 review 4355143120). They hear of it when the opener's next line makes it real.
+ *
+ * `byNode`: the act is the node's own line written in `actor`'s name (nodeLineInRequest: a notice from the node's inbox,
+ * which any admin or an owner's token sends as the first owner), not one `actor` took: it is recorded as nobody's
+ * (accepted_by null), as a trade's is, so `actor` never reads it as their own act (`acceptedByYou`), which the phone's let in
+ * once would count (PR #3319 review N1). `actor` still hears it, as the person in whose name the line went.
  */
-function accept(row: RequestRow, now: number, actor?: string): void {
+function accept(row: RequestRow, now: number, actor?: string, byNode = false): void {
     const again = row.state === 'accepted';
     if (again && !acceptable(row, actor)) return;
     const shownTo = again && !actor ? [row.from_pubkey, row.to_pubkey].filter(who => acceptanceHiddenFrom(row, who)) : [];
@@ -420,7 +438,7 @@ function accept(row: RequestRow, now: number, actor?: string): void {
     const changed = db.prepare(`UPDATE dm_requests SET state = 'accepted', decided_at = ?, accepted_by = ?,
                                        state_before = CASE WHEN state = 'accepted' THEN state_before ELSE state END
                                  WHERE conversation_id = ? AND (state != 'accepted' OR ?)`)
-        .run(iso(now), again ? null : actor ?? null, row.conversation_id, again ? 1 : 0).changes;
+        .run(iso(now), again || byNode ? null : actor ?? null, row.conversation_id, again ? 1 : 0).changes;
     if (changed === 0) return;
     const hears = again ? (actor ? [actor] : shownTo) : [[row.from_pubkey, row.to_pubkey], [row.to_pubkey, row.from_pubkey]]
         .filter(([who, other]) => who === actor || !hasBlocked(who, other)).map(([who]) => who);
@@ -624,6 +642,23 @@ export function newRequestRefusal(from: string, to: string, now: number = Date.n
 }
 
 /**
+ * Whether `from`'s next line to `to` waits on a request of theirs here: their request in the pair's direct conversation, not
+ * accepted, whose one line is written and whose 30 days are not over, so lineThroughRequest refuses any more ("any other line
+ * of the opener's is refused"; one `to` ignored reads so too). Read as the opener's own view says it (viewOf
+ * `nextLineIsRequest`, what their app reads), and writes nothing, unlike lineThroughRequest. Never where requests are off.
+ * For relay-mail.ts fromMemberHere (slice S5): a member who may not write to `to` here is no "member here" to them across.
+ */
+export function nextLineWaitsOnRequest(from: string, to: string, now: number = Date.now()): boolean {
+    if (!requestsOn()) return false;
+    const rows = db.prepare('SELECT * FROM dm_requests WHERE (from_pubkey = ? AND to_pubkey = ?) OR (from_pubkey = ? AND to_pubkey = ?)')
+        .all(from, to, to, from) as RequestRow[];
+    return rows.some((row) => {
+        const view = viewOf(row, from, now);
+        return view.state !== 'accepted' && view.nextLineIsRequest === false;
+    });
+}
+
+/**
  * A line in a request of their own that the person a withdrawn request was for made while its opener blocks them
  * (reachedOutRow), answered as a line in the row turned round is (lineThroughRequest, the opener's): the first, or the first
  * after its 30 days, is its line and makes it from then, one they cancelled again too (cancelReachOut); any other is
@@ -662,13 +697,15 @@ function lineInAnsweredReachOut(row: RequestRow, mine: RequestRow, author: strin
  * written as the node admin it is sent as). It is never held or refused, and is no request's line; but in the chat it is
  * that admin's line, which requestNeeded counts as their having written to the opener. So a request waiting for them is
  * accepted by it, as their own line accepts it (lineThroughRequest), and its opener reads it answered (PR #2392 review
- * 4355066390).
+ * 4355066390). Accepted as nobody's act (accept `byNode`, accepted_by null): any admin, or an owner's token, sends that
+ * line as the first owner (routes/admin.ts inbox/send), so it is never that owner's own act, and they never read
+ * `acceptedByYou` for it (PR #3319 review N1: the phone's let in once counts only a step the member took).
  */
 export function nodeLineInRequest(conversationId: string, author: string, now: number = Date.now()): void {
     const row = rowOf(conversationId);
     if (!acceptable(row, author) || row.to_pubkey !== author) return;
-    if (requestsOn()) accept(row, now, author);
-    else lineWhileOff(row, author, now);
+    if (requestsOn()) accept(row, now, author, true);
+    else lineWhileOff(row, author, now, true);
 }
 
 /**
@@ -680,10 +717,11 @@ export function nodeLineInRequest(conversationId: string, author: string, now: n
  * alone then (engine/withheld-lines.ts), stored nowhere the person looks, and the request stays as they left it (the
  * header's "A block the person it is for made"). The opener's line once the other reached out after a withdrawal, while the
  * opener blocked them, answers them, as when on (answerReachOut). A standby, which writes no request, leaves it.
+ * `byNode`: the node's own line in the person's name (nodeLineInRequest), which accepts it as nobody's act, as when on.
  */
-function lineWhileOff(row: RequestRow, author: string, now: number): void {
+function lineWhileOff(row: RequestRow, author: string, now: number, byNode = false): void {
     if (standbyWritesNothing()) return;
-    if (author === row.to_pubkey) accept(row, now, author);
+    if (author === row.to_pubkey) accept(row, now, author, byNode);
     else if (author === row.from_pubkey && row.state !== 'accepted' && reachedOutRow(row, row.to_pubkey)) answerReachOut(row, now);
     else if (author === row.from_pubkey && row.state === 'ignored' && !hasBlocked(row.to_pubkey, author)) {
         db.prepare("UPDATE dm_requests SET state = 'pending', requested_at = ?, decided_at = NULL, reached_out_at = NULL, reach_out_withdrawn_at = NULL WHERE conversation_id = ?")

@@ -48,7 +48,7 @@ deploy.sh replaces everything in the server folder except the data folder and .e
 
 The server asks GitHub for the newest release shortly after it starts and every 6 hours. **Appliance & Data**, then **Diagnostics & Logs**: press **Check Release Updates**, and Settings says which version your server runs and whether a newer one is out. Settings shows your server's real version on the Node Version tile, and your server's address followed by /api/version does too.
 
-To stop the server asking on its own, put DISABLE_UPDATE_CHECK=true in .env and run docker compose up -d. Take the new docker-compose.yml first: older ones don't pass the setting to the server. Nothing else depends on the check. The button to check now still asks GitHub, but only when you press it, and /api/version no longer says whether an update is out.
+To stop the server asking on its own, put DISABLE_UPDATE_CHECK=true in .env and run docker compose up -d. Take the new docker-compose.yml first: older ones don't pass the setting to the server. Nothing else depends on the check. The button to check now still asks GitHub, but only when you press it, and Settings no longer says on its own whether an update is out.
 
 ### The phone app's newest version
 
@@ -69,8 +69,8 @@ To stop the daily check, put DISABLE_APK_UPDATE_CHECK=true in .env and run docke
 
 These addresses answer without signing in, so a monitoring service or a phone browser can check them:
 
-- your address followed by **/api/version**: the version, and whether an update is available (unless you turned the update check off);
-- your address followed by **/api/community/health**: the community's name, version and activity, and the watchdog's last report if you run one.
+- your address followed by **/api/version**: the version. Which commit it runs and whether an update is out are for owners and admins: Settings shows them when you are signed in;
+- your address followed by **/api/community/health**: the community's name and version. Its member, listing and trade totals only while **Share Member Count** is on, and its activity and the watchdog's last report (if you run one) only while **Share Node Health & Version** is on. Members' apps always see them.
 
 If neither answers, the server is down or unreachable. See Troubleshooting.
 
@@ -110,7 +110,7 @@ It also tells them when someone gains power on the server, saying what happened 
 - an owner, admin or moderator role is given or taken away, and how: by an owner, by an admin (moderators only), with a break-glass code, or by the server's shell (beanpool recover). Also when a suspension, a report, a removal from the community or a deleted account takes a role away, and when a lifted suspension gives it back, saying by whom: an owner, an admin, a community vote, or the server itself when a suspension ends on its own;
 - the community is claimed with its one-time claim code;
 - a break-glass code is made (also by beanpool recover), or an owner signs out everywhere; and when a re-key moves an owner's or admin's role to a new key ("An admin's key was replaced by a re-key, by an owner"), high for an owner's;
-- wrong codes keep arriving from one address (it now waits between tries), or from many addresses (high): a break-glass code or a recovery code is being guessed. The alert is still titled "wrong admin passwords". It is over after an hour without another;
+- wrong sign-in codes keep arriving from one address (it now waits between tries), or from many addresses (high): a break-glass code or a recovery code is being guessed (titled "wrong sign-in codes"). It is over after an hour without another;
 - more than 20 wrong claim proofs arrive in a minute;
 - the address service names another community as the holder of this community's address, or the address was released and its hold is over (high), until every address it watches is this community's again. The server reads this from its list of addresses every minute, so a database restored from a backup says what that backup's list says;
 - another server took over this community with the same keys, so this one is read-only (urgent): told again every day until an owner taps **Seen** in the Alerts card;
@@ -138,7 +138,7 @@ For role changes, the claim and key changes, each owner gets a push at once for 
 
 These show in the Alerts card and count in the Settings banner for a day, or until an owner taps **Seen**. **Seen** deletes nothing: the alert history keeps the last 50 lines, and past them every change that makes or removes an owner or makes or uses a break-glass code, another server taking over, and the line saying that an owner marked them seen, and when. Past the first ones of the hour, a change is a line of its own only if it makes or removes an owner or uses a break-glass code; the hourly line counts them all, and says how many were listed on their own. To see who made a change, open Settings: the alert itself never names them. Every line written to the server's security log is in the history too, as one line for each kind (sign-in, keys and codes; backups and the standby; and so on) with a count (×5), never the line's own words: read those in Appliance & Data → Diagnostics & Logs.
 
-A standby tells its own changes on its own channel and in its own Alerts card, and never pushes. Once it takes over as the main server, those leave its Alerts card and banner (they were about the roles, password and codes the take-over replaced) and stay in the history.
+A standby tells its own changes on its own channel and in its own Alerts card, and never pushes. Once it takes over as the main server, those leave its Alerts card and banner (they were about the roles and codes the take-over replaced) and stay in the history.
 
 Each alert is told once when it starts, again every 24 hours while it lasts, and once when it is resolved: when it has been over for 15 minutes. One that comes back within those 15 minutes is not told again, so something swinging on and off sends one message, not one for each swing.
 

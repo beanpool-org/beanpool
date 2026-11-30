@@ -5,9 +5,11 @@
  * 320 dp and 1.3× text.
  *
  * Only a verified person's key change stops a chat (Signal's model): marking someone verified makes this phone ask before it
- * sends to a new key for them. The mark is on this phone only, per community and chat. The screen reads the pins without
- * judging or writing anything; Mark and Remove go through the pins' one queue (utils/db.ts markDmPeerVerified,
+ * sends to a new key for them. The mark is of the key, on this phone only, and holds in every community on it
+ * (DESIGN-s7-blocks-verified-everywhere §3): the member's one list (utils/dm-verified-keys.ts). The screen reads the pins
+ * and the list without judging or writing anything; Mark and Remove write the list (utils/db.ts markDmPeerVerified,
  * removeDmPeerVerification), and Mark refuses when the key moved since the screen read it, which the screen then says.
+ * While the list can't be read the screen says so, in place of Mark, Remove and ✓.
  */
 import React, { useCallback, useEffect, useState } from 'react';
 import { View, Text, Pressable, ScrollView, StyleSheet } from 'react-native';
@@ -19,13 +21,23 @@ import { Alert } from '../../utils/keyboard-alert';
 import { useStyles, useTheme } from '../ThemeContext';
 import { dmKeyChangeStyleSpec, dmKeyCodeCopy, dmKeyCodeShowsVerified, dmKeyCodeState } from '../../utils/dm-key-change';
 import { keyCodeOf, keyCodeSpoken } from '../../utils/key-code';
-import { getDmKeyCodeInfo, markDmPeerVerified, removeDmPeerVerification, type DmKeyCodeInfo } from '../../utils/db';
+import { enterChatInPlace, getDmKeyCodeInfo, leaveChatInPlace, markDmPeerVerified, removeDmPeerVerification, type DmKeyCodeInfo } from '../../utils/db';
 import { DM_PINS_WORDS } from '../../utils/dm-peer-pins';
+import { DM_VERIFIED_WORDS, isDmVerifiedFullError, isDmVerifiedStoreError } from '../../utils/dm-verified-keys';
+
+/** What a refused Mark or Remove says: the list's own sentence when the list refused, else the pins'. */
+function refusedText(e: unknown): string {
+    if (isDmVerifiedFullError(e)) return t(DM_VERIFIED_WORDS.full);
+    if (isDmVerifiedStoreError(e)) return t(DM_VERIFIED_WORDS.unread);
+    return t(DM_PINS_WORDS.storeUnread);
+}
 
 export { ErrorBoundary };
 
 export default function DmKeyCodeScreen() {
-    const { id } = useLocalSearchParams<{ id: string }>();
+    // `community`: a chat of another community this phone holds, open in place (slice S2): its pins are that community's.
+    const { id, community } = useLocalSearchParams<{ id: string; community?: string }>();
+    const at = community ? String(community) : undefined;
     const styles = useStyles(({ colors }) => StyleSheet.create(dmKeyChangeStyleSpec(colors)));
     const { colors } = useTheme();
     const [info, setInfo] = useState<DmKeyCodeInfo | null | undefined>(undefined);
@@ -33,14 +45,22 @@ export default function DmKeyCodeScreen() {
     const [moved, setMoved] = useState(false);
     const [busy, setBusy] = useState(false);
 
+    // In place (slice S2): this screen holds the chat's community while it shows, before its first read (an effect runs in
+    // the order written). Opened over the chat, which lets go as it is covered: its copy stays open, or opens again once
+    // the chat's close is done, and closes as the last of the two lets go (utils/db.ts enterChatInPlace, #3305 review).
+    useEffect(() => {
+        if (!at) return;
+        enterChatInPlace(at);
+        return () => { void leaveChatInPlace(at); };
+    }, [at]);
     const load = useCallback(async () => {
         try {
-            setInfo(await getDmKeyCodeInfo(String(id)));
+            setInfo(await getDmKeyCodeInfo(String(id), at));
             setUnread(false);
         } catch {
             setUnread(true);
         }
-    }, [id]);
+    }, [id, at]);
     useEffect(() => { void load(); }, [load]);
 
     const copy = dmKeyCodeCopy(info?.name, !!info?.offersKey);
@@ -56,10 +76,10 @@ export default function DmKeyCodeScreen() {
         setBusy(true);
         try {
             // The key whose code this screen shows: a sync that moved it since writes nothing, and the screen shows the new one.
-            const marked = await markDmPeerVerified(String(id), info.peer);
+            const marked = await markDmPeerVerified(String(id), info.peer, at);
             setMoved(!marked);
-        } catch {
-            Alert.alert(copy.title, t(DM_PINS_WORDS.storeUnread));
+        } catch (e) {
+            Alert.alert(copy.title, refusedText(e));
         } finally {
             setBusy(false);
             await load();
@@ -73,9 +93,9 @@ export default function DmKeyCodeScreen() {
                 text: copy.remove, style: 'destructive', onPress: async () => {
                     setBusy(true);
                     try {
-                        await removeDmPeerVerification(String(id));
-                    } catch {
-                        Alert.alert(copy.title, t(DM_PINS_WORDS.storeUnread));
+                        await removeDmPeerVerification(String(id), at);
+                    } catch (e) {
+                        Alert.alert(copy.title, refusedText(e));
                     } finally {
                         setBusy(false);
                         setMoved(false);
@@ -109,6 +129,7 @@ export default function DmKeyCodeScreen() {
                         {code && <Text style={styles.keyCodeBody}>{copy.howTo}</Text>}
                         {moved && <Text style={styles.keyCodeBody} accessibilityRole="alert">{copy.moved}</Text>}
                         {state === 'none' && <Text style={styles.keyCodeBody}>{copy.none}</Text>}
+                        {state === 'list-unread' && <Text style={styles.keyCodeBody}>{t(DM_VERIFIED_WORDS.unread)}</Text>}
                         {state === 'paused' && <Text style={styles.keyCodeBody}>{copy.paused}</Text>}
                         {state === 'not-verified' && (
                             <>
@@ -121,7 +142,7 @@ export default function DmKeyCodeScreen() {
                         {showsVerified && <Text style={styles.verifiedText}>{copy.verified}</Text>}
                         {state === 'verified' && <Text style={styles.keyCodeBody}>{copy.verifiedNote}</Text>}
                         {state === 'waiting' && <Text style={styles.keyCodeBody}>{copy.waiting}</Text>}
-                        {info?.verified && state !== 'none' && (
+                        {info?.verified && state !== 'none' && state !== 'list-unread' && (
                             <Pressable style={styles.removeBtn} onPress={remove} disabled={busy} accessibilityRole="button" accessibilityState={{ disabled: busy }} accessibilityLabel={copy.remove}>
                                 <Text style={styles.removeText}>{copy.remove}</Text>
                             </Pressable>

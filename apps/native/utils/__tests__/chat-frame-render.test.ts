@@ -112,12 +112,14 @@ const params = vi.hoisted(() => ({ now: {} as Record<string, string>, heard: new
 const setRouteParams = vi.hoisted(() => (next: Record<string, string>) => { params.now = next; for (const draw of [...params.heard]) draw(); });
 /** Who listens for the tab bar's own tap (components/PageTitle useTabRetapScrollTop): the tap test fires it as the bar does. */
 const tabPress = vi.hoisted(() => ({ heard: new Set<() => void>() }));
+/** Every router.push this file's screens made: a held direct chat opens in place by one (slice S2). */
+const pushes = vi.hoisted(() => ({ calls: [] as unknown[] }));
 vi.mock('expo-router', async () => {
     const { useEffect: effect, useSyncExternalStore } = await import('react');
     const listen = (draw: () => void) => { params.heard.add(draw); return () => { params.heard.delete(draw); }; };
     return {
         router: {
-            push() {}, navigate() {}, replace() {}, back() {}, canGoBack: () => true,
+            push(to: unknown) { pushes.calls.push(to); }, navigate() {}, replace() {}, back() {}, canGoBack: () => true,
             setParams: (p: Record<string, string>) => setRouteParams({ ...params.now, ...p }),
         },
         useFocusEffect: (cb: () => void | (() => void)) => effect(() => cb(), [cb]),
@@ -175,14 +177,24 @@ const ME = { publicKey: 'me-key', privateKey: 'me-priv', callsign: 'Ana' };
 vi.mock('../../app/IdentityContext', () => ({ useIdentity: () => ({ identity: ME }) }));
 // A member's picture: drawn from what they chose, never words.
 vi.mock('../../components/MemberAvatar', () => ({ MemberAvatar: () => createElement('span', { 'data-avatar': 'true' }) }));
+// Message requests' pane, drawn as it is, with what Chat hands it kept for a row to read (#3309 review N4 C3).
+const pane = vi.hoisted(() => ({ last: null as null | Record<string, any> }));
+vi.mock('../../components/MessageRequestsPane', async (orig) => {
+    const real = await orig<typeof import('../../components/MessageRequestsPane')>();
+    return { ...real, MessageRequestsPane: (props: Record<string, any>) => { pane.last = props; return createElement(real.MessageRequestsPane as any, props); } };
+});
 /** What a community this phone asked to join answers its signed status read with (utils/knock.ts); by its origin. */
 const knockReads = vi.hoisted(() => ({ answers: new Map<string, () => Promise<Response>>() }));
 vi.mock('../node-post', () => ({
     signedGet: (origin: string) => knockReads.answers.get(origin)?.() ?? new Promise(() => {}), signedPost: () => new Promise(() => {}),
     anchorUrl: async () => store.map.get('beanpool_anchor_url') ?? null,
 }));
+/** The keys this account blocked, as Talk's lists read them: none unless a test says so. */
+const blocks = vi.hoisted(() => ({ talk: [] as string[] }));
 vi.mock('../blocklist', () => ({
-    getBlockedUsers: async () => [], BLOCKLIST_UPDATED_EVENT: 'blocklist_updated',
+    getBlockedUsers: async () => blocks.talk, BLOCKLIST_UPDATED_EVENT: 'blocklist_updated',
+    // The held across list's block filter (held-chats.ts heldOutsideChatsShown, slice S4).
+    isUserBlocked: async (key: string) => blocks.talk.includes(key),
     blockUser: async (key: string) => { outside.blocked.push(key); return true; },
 }));
 vi.mock('../crypto', () => ({ buildSignedHeaders: async () => ({}) }));
@@ -239,6 +251,10 @@ vi.mock('../outside-chat-live', () => ({
     OUTSIDE_SEND_MS: 10_000,
     outsideErrorWords: (e: unknown) => String((e as Error)?.message ?? e),
     syncOutsideMailNow: async () => null,
+    // The other communities' across mail (slice S4): nothing held here.
+    syncHeldMailNow: async () => 0,
+    // Block from an across chat (#3310 r3 F1): where it goes is outside-chat-in-place-render.test.ts's.
+    blockFromAcross: async (_where: unknown, key: string) => { outside.blocked.push(key); },
     outsideContext: async () => ({
         identity: { publicKey: 'me-key' },
         store: {
@@ -256,6 +272,7 @@ vi.mock('../outside-mail', async (importOriginal) => ({
     reportOutsideLine: async (_ctx: unknown, lineId: string, reason: string) => { outside.reported.push({ lineId, reason }); },
 }));
 import ChatsScreen from '../../app/(tabs)/chats';
+import { HELD_QUIET_REFRESH_MS } from '../held-chats';
 import OutsideChatScreen from '../../app/outside-chat/[id]';
 
 const NODE = 'https://riverside.example';
@@ -313,6 +330,8 @@ beforeEach(() => {
     outside.sent = [];
     outside.reported = [];
     outside.decided = [];
+    blocks.talk = [];
+    openNoticeCalls.calls.length = 0;
     globalThis.fetch = vi.fn(async () => new Response('{}', { status: 404 })) as typeof fetch;
 });
 afterEach(() => { act(() => root.unmount()); host.remove(); setLanguage('en'); });
@@ -362,7 +381,8 @@ const radio = (name: string) => radios().find((r) => r.querySelector('span')?.te
 /** The big title "Chat" (components/PageTitle), however many other headings a pane draws. */
 const chatTitle = () => Array.from(host.querySelectorAll('[role="heading"]')).find((h) => h.textContent === 'Chat') ?? null;
 const forumPane = () => host.querySelector('[data-testid="forum-pane"]');
-const search = () => host.querySelector('input[placeholder="Search chats, posts, partners..."]');
+/** The search box, by its label: its placeholder is the one that fits its width (walk-s6: "Search" at 320 dp × 1.3). */
+const search = () => host.querySelector('input[aria-label="Search chats, posts, partners"]');
 
 describe('the Chat tab where the forum is on: Chats · Forum in the title\'s place', () => {
     it('opens on Chats: the switch, then Messages · Groups · People, the search row and the conversations, and no title', async () => {
@@ -375,6 +395,8 @@ describe('the Chat tab where the forum is on: Chats · Forum in the title\'s pla
         // Under Chats nothing moves.
         expect(radios().map((r) => r.querySelector('span')?.textContent)).toEqual(['Messages', 'Groups', 'People']);
         expect(search()).not.toBeNull();
+        // At 320 dp × 1.3 the long words would be cut ("Search ch" on the walk): the short one, whole.
+        expect(search()!.getAttribute('placeholder')).toBe('Search');
         expect(host.textContent).toContain('Kofi');
         expect(forumPane()).toBeNull();
         // Above Messages · Groups · People, where the title was; the smoke flow's selector stays on the tab's top.
@@ -749,6 +771,190 @@ describe('the Chat tab at 320 dp × 569 dp with text at 1.3×', () => {
         }
         // English draws whole, at full size.
         expect(worst.filter(([lang]) => lang === 'en').map(([, , s]) => s)).toEqual([1, 1]);
+    });
+
+    // Each name is one Text with numberOfLines={1}: a line broken at a space draws the first word alone and cuts the rest, as
+    // People's "🏘️ Community" did on Android (Marty, 28 Oct and 28 Nov 2026). Drawn with no-break spaces (utils/unbreakable.ts),
+    // there is no place to break it. Vietnamese has a space in three of the five names.
+    it('a name with a space (Vietnamese: "Diễn đàn", "Tin nhắn", "Mọi người") is drawn with no ordinary space, on both switches', async () => {
+        rememberProfile(WITH_FORUM);
+        await renderIn('vi');
+        const sides = tabs().map((tb) => tb.querySelector('span[data-shrinks]')!.textContent!);
+        const panes = radios().map((r) => r.querySelector('span[data-shrinks]')!.textContent!);
+        // The same words as the catalogs', each space drawn as a no-break space.
+        expect(sides.map((n) => n.replace(/\u00A0/g, ' '))).toEqual(CHAT_SIDES.map((entry) => t(entry.label)));
+        expect(panes.map((n) => n.replace(/\u00A0/g, ' '))).toEqual([t('Messages', undefined, 'talk pane'), t('Groups', undefined, 'talk pane'), t('People', undefined, 'talk pane')]);
+        const names = [...sides, ...panes];
+        expect(names.filter((n) => n.includes('\u00A0')).length, JSON.stringify(names)).toBeGreaterThanOrEqual(3);
+        for (const name of names) expect(name, JSON.stringify(name)).not.toMatch(/ /);
+    });
+});
+
+describe("Chat's own held wiring (slices S1 and S2, #3302 review F6): the rows, the block filter, the tap, the close as Chat is left", () => {
+    const HILL = 'https://hilltop.example';
+    /** What another community's copy holds, as db.ts getHeldConversations reads it: Kai, and Rowan, re-keyed and blocked under the old key. */
+    const HELD = [
+        { id: 'h-kai', type: 'dm', postId: null, postTitle: null, postPhoto: null, peer: 'Kai', peerAvatar: null, peerUpdatedAt: null, peerPubkey: 'kai-key', peerKeys: ['kai-key'], rawTimestamp: iso(now - 120_000), createdAt: null },
+        { id: 'h-rowan', type: 'dm', postId: null, postTitle: null, postPhoto: null, peer: 'Rowan', peerAvatar: null, peerUpdatedAt: null, peerPubkey: 'rowan-new', peerKeys: ['rowan-new', 'rowan-old'], rawTimestamp: iso(now - 180_000), createdAt: null },
+    ];
+    const heldRows = () => Array.from(host.querySelectorAll('[data-testid="held-chat-row"]'));
+    const closes = () => net.calls.filter((c) => c === 'db.closeHeldCopies').length;
+    beforeEach(() => {
+        store.map.set('beanpool_saved_nodes', JSON.stringify([{ url: NODE }, { url: HILL, alias: 'Hilltop' }]));
+        rememberProfile(LOCAL);
+        net.answer = community({ getHeldConversations: HELD, closeHeldCopies: undefined });
+    });
+
+    it("lists the other community's chats under its name, and none with someone blocked under any key that chat names them by", async () => {
+        blocks.talk = ['rowan-old'];
+        await renderIn('en');
+        expect(net.calls).toContain('db.getHeldConversations');
+        expect(heldRows().map((r) => r.textContent)).toEqual([expect.stringContaining('Kai')]);
+        // A direct chat opens in place (S2): the community's name alone, no switch said.
+        expect(heldRows()[0].querySelector('[data-testid="held-chat-community"]')?.textContent).toBe('Hilltop');
+        expect(host.textContent).not.toContain('Rowan');
+    });
+
+    it('with no block, both are listed', async () => {
+        await renderIn('en');
+        expect(heldRows().length).toBe(2);
+    });
+
+    // #3309 review N4 C3: Chat hands Message requests the places whose S0 card still shows (placesThatMoveElsewhere), never
+    // every place waiting: a place whose requests are read in place has its group and no card beside it that moves the phone.
+    it('Message requests: a place read in place has its group there and no card that moves the phone there; one not read keeps it', async () => {
+        const BROOK = 'https://brookside.example';
+        store.map.set('beanpool_saved_nodes', JSON.stringify([{ url: NODE }, { url: HILL, alias: 'Hilltop' }, { url: BROOK, alias: 'Brookside' }]));
+        store.map.set('beanpool_notice_counts', JSON.stringify({ [HILL]: { n: 0, seen: {}, requests: 1 }, [BROOK]: { n: 0, seen: {}, requests: 2 } }));
+        const asked: string[] = [];
+        const answers = community({ getHeldConversations: HELD, closeHeldCopies: undefined });
+        net.answer = (name, args) => {
+            if (name !== 'requestsInPlace') return answers(name, args);
+            asked.push(String(args[1]));
+            // Hilltop is read in place; Brookside can't be (no copy on the phone): null, its S0 card stays.
+            return Promise.resolve(args[1] === HILL
+                ? { count: 1, conversations: [{ id: 'r-hill', type: 'dm', participants: ['kofi-key', ME.publicKey], peer: 'Kofi', peerPubkey: 'kofi-key', request: { from: 'kofi-key', state: 'pending', at: iso(now) } }] }
+                : null);
+        };
+        pane.last = null;
+        await renderIn('en');
+        await click(host.querySelector('[data-testid="message-requests-row"]'), 'Message requests');
+        await settle(24);
+        expect(asked.sort()).toEqual([HILL, BROOK].sort());
+        // What Chat handed the pane last (set by the pane's stand-in as it drew).
+        const handed = pane.last as Record<string, any> | null;
+        expect(handed?.inPlace?.map((g: any) => g.place.address)).toEqual([HILL]);
+        expect(handed?.elsewhere?.map((p: any) => p.address)).toEqual([BROOK]);
+    });
+
+    it("S2b: once the rows show, each takes its own count and its newest line's preview from its own community's copy", async () => {
+        net.answer = community({
+            getHeldConversations: HELD, closeHeldCopies: undefined,
+            getHeldLatest: [{ id: 'h-kai', type: 'dm', newest: HELD[0].rawTimestamp, unread: 2 }, { id: 'h-rowan', type: 'dm', newest: HELD[1].rawTimestamp, unread: 0 }],
+            getHeldPreviews: { 'h-kai': { lastMessage: 'the second of them', lastMessageFromApp: false }, 'h-rowan': null },
+        });
+        await renderIn('en');
+        expect(net.calls).toContain('db.getHeldLatest');
+        expect(net.calls).toContain('db.getHeldPreviews');
+        const kai = heldRows().find((r) => r.textContent?.includes('Kai'))!;
+        expect(kai.querySelector('[data-testid="held-chat-preview"]')?.textContent).toBe('the second of them');
+        expect(kai.querySelector('[data-testid="held-chat-unread"]')?.textContent).toBe('2');
+        // The pins couldn't place Rowan's line: no preview, and nothing unread.
+        const rowan = heldRows().find((r) => r.textContent?.includes('Rowan'))!;
+        expect(rowan.querySelector('[data-testid="held-chat-preview"]')).toBeNull();
+        expect(rowan.querySelector('[data-testid="held-chat-unread"]')).toBeNull();
+    });
+
+    // Merge of S2b (#3312) into S4 (#3310): the held rows with their counts and previews, and the across chats kept in the
+    // same files, are two reads side by side. Each S2b test above leaves the across read unanswered (the stand-in never
+    // settles it) and still sees its counts, previews and refresh; this leaves S2b's count read unanswered and still sees
+    // the across row. Mutation: chain the across read after the fill (or the fill after it) in one loader -> red here or there.
+    it('S4 beside S2b: an across chat kept in that file is listed while its count read is still out, and none blocked', async () => {
+        const across = (id: string, peerKey: string, peerName: string) => ({
+            id, me: 'me-key', peerKey, peerHome: 'faraway.example', peerName, state: 'open', restored: false,
+            createdAt: now - 60_000, updatedAt: now - 60_000, lastText: 'Is the ladder free on Saturday?', lastAt: now - 60_000,
+        });
+        blocks.talk = ['pia-blocked'];
+        net.answer = community({
+            getHeldConversations: HELD, closeHeldCopies: undefined,
+            getHeldOutsideChats: [across('oc-ines', 'ines-key', 'Ines'), across('oc-pia', 'pia-blocked', 'Pia')],
+        });
+        await renderIn('en');
+        expect(net.calls).toContain('db.getHeldLatest');
+        const rows = Array.from(host.querySelectorAll('[data-testid="outside-chat-row"]'));
+        expect(rows.map((r) => r.textContent)).toEqual([expect.stringContaining('Ines')]);
+        expect(host.textContent).not.toContain('Pia');
+        // S2b's count read never answered: the held rows show, with no count.
+        expect(heldRows().length).toBe(2);
+        expect(host.querySelector('[data-testid="held-chat-unread"]')).toBeNull();
+    });
+
+    it('S2b (#3312 review F1): a community with its alerts off refreshes as Chat opens and on the beat while it stays in view, and not once Chat is left', async () => {
+        store.map.set('beanpool_push_alerts_off', JSON.stringify([HILL]));
+        net.answer = community({ getHeldConversations: HELD, closeHeldCopies: undefined, getHeldLatest: [], getHeldPreviews: {}, refreshHeldDms: { brought: 0, answered: true } });
+        const every = vi.spyOn(globalThis, 'setInterval');
+        const stop = vi.spyOn(globalThis, 'clearInterval');
+        const clock = vi.spyOn(Date, 'now');
+        try {
+            const refreshes = () => net.calls.filter((c) => c === 'db.refreshHeldDms').length;
+            await renderIn('en');
+            // As Chat opens: one refresh of that community (it has no number to rise).
+            expect(refreshes()).toBe(1);
+            const at = every.mock.calls.findIndex((c) => c[1] === HELD_QUIET_REFRESH_MS);
+            expect(at).toBeGreaterThanOrEqual(0);
+            const beat = every.mock.calls[at][0] as () => void;
+            // A beat before its time asks nothing; once it is due, one more refresh.
+            await act(async () => { beat(); });
+            await settle();
+            expect(refreshes()).toBe(1);
+            const later = Date.now() + HELD_QUIET_REFRESH_MS;
+            clock.mockImplementation(() => later);
+            await act(async () => { beat(); });
+            await settle();
+            expect(refreshes()).toBe(2);
+            // Chat left: the beat stops, and one that still fires asks nothing.
+            act(() => root.unmount());
+            expect(stop.mock.calls.map((c) => c[0])).toContain(every.mock.results[at].value);
+            clock.mockImplementation(() => later + 2 * HELD_QUIET_REFRESH_MS);
+            beat();
+            await new Promise((r) => setTimeout(r, 0));
+            expect(refreshes()).toBe(2);
+            root = createRoot(host);
+        } finally {
+            every.mockRestore();
+            stop.mockRestore();
+            clock.mockRestore();
+        }
+    });
+
+    it("a tap on a direct chat opens it in place (S2): that chat by its own id, in that community by its address, and no switch", async () => {
+        await renderIn('en');
+        pushes.calls.length = 0;
+        openNoticeCalls.calls.length = 0;
+        await click(heldRows()[0], 'Kai, held');
+        expect(pushes.calls).toEqual([{ pathname: '/chat/[id]', params: { id: 'h-kai', community: HILL, communityName: 'Hilltop' } }]);
+        expect(openNoticeCalls.calls).toEqual([]);
+    });
+
+    it("a tap on any other held chat moves the phone to that row's community through the one switch, and lands in that chat by its own id (S1)", async () => {
+        net.answer = community({ getHeldConversations: [{ ...HELD[0], id: 'h-other', type: 'marketplace' }], closeHeldCopies: undefined });
+        await renderIn('en');
+        pushes.calls.length = 0;
+        openNoticeCalls.calls.length = 0;
+        expect(heldRows()[0].querySelector('[data-testid="held-chat-community"]')?.textContent).toBe('Hilltop · Switch');
+        await click(heldRows()[0], 'Kai, held');
+        expect(openNoticeCalls.calls.map((c) => [c.url, c.id])).toEqual([[HILL, null]]);
+        expect(await (openNoticeCalls.calls[0].route as () => Promise<string>)()).toBe('/chat/h-other');
+        expect(pushes.calls).toEqual([]);
+    });
+
+    it('every held handle closes as Chat is left', async () => {
+        await renderIn('en');
+        const before = closes();
+        act(() => root.unmount());
+        await new Promise((r) => setTimeout(r, 0));
+        expect(closes()).toBeGreaterThan(before);
+        root = createRoot(host);
     });
 });
 

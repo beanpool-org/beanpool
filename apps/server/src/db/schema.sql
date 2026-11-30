@@ -409,6 +409,11 @@ CREATE TABLE IF NOT EXISTS posts (
     units_left INTEGER CHECK (units_left IS NULL OR (units_left >= 0 AND units_left <= 9999)),
     lot_price_c INTEGER CHECK (lot_price_c IS NULL OR lot_price_c > 0),
     lot_units INTEGER CHECK (lot_units IS NULL OR lot_units >= 2),
+    -- Each photo's focus, the part of it its cards keep (@beanpool/core photo-focus.ts; Marty, 26 Nov 2026): JSON, a list in
+    -- the photos' order of {"x","y"} (each 0 to 1) or null, as core's storedPhotoFocus writes it. NULL: none, every card's own
+    -- crop, as on every post from before it. Written by the engine alone (engine/posts.ts), which holds what is sent to the
+    -- rule, so no CHECK. No trigger, index or default here calls a connection function, so an older image boots on this file.
+    photo_focus TEXT,
     CONSTRAINT lat_lng_check CHECK (lat BETWEEN -90 AND 90 AND lng BETWEEN -180 AND 180)
 );
 -- A shop's listings (`shop=` on the listings, a shop's counts, engine/shops.ts).
@@ -2876,6 +2881,12 @@ CREATE INDEX IF NOT EXISTS idx_pulse_items_category_feed
     WHERE deleted_at IS NULL AND muted = 0;
 CREATE INDEX IF NOT EXISTS idx_pulse_items_owner
     ON pulse_items(owner_pubkey) WHERE deleted_at IS NULL;
+CREATE INDEX IF NOT EXISTS idx_pulse_items_channel_live
+    ON pulse_items(channel_id, COALESCE(published_at, '') DESC, id DESC)
+    WHERE deleted_at IS NULL;
+CREATE INDEX IF NOT EXISTS idx_pulse_items_platform_ext
+    ON pulse_items(platform, external_id)
+    WHERE external_id IS NOT NULL AND external_id != '' AND deleted_at IS NULL AND muted = 0;
 CREATE INDEX IF NOT EXISTS idx_pulse_items_updated ON pulse_items(updated_at);
 
 -- Per-item memory of a thumbnail fetch that cannot be fixed by trying again soon.
@@ -4271,3 +4282,17 @@ CREATE TABLE IF NOT EXISTS group_guest_sent (
 );
 CREATE INDEX IF NOT EXISTS idx_group_guest_sent_host ON group_guest_sent(state, host, created_at);
 CREATE INDEX IF NOT EXISTS idx_group_guest_sent_sender ON group_guest_sent(sender_key, updated_at, item_id);
+
+-- A member's copy's lease on a node that keeps copies (engine/copy-lease.ts; DESIGN-no-switch-messaging-fable.md §4): when a
+-- device signed by its author last said the copy is still in step at home (its create, an edit, or the confirm route), and
+-- when the lease took it off the board for want of one (`hidden_at`; the copy's own row is paused then). Only copies have a
+-- row, by their post's id. No row: a copy from before the lease, under the 90-day rule alone. No trigger, index or default
+-- here calls a connection function, so an older image boots on this file.
+CREATE TABLE IF NOT EXISTS copy_leases (
+    post_id      TEXT PRIMARY KEY,
+    confirmed_at TEXT NOT NULL,
+    hidden_at    TEXT,
+    -- The replication watermark (engine/replication-manifest.ts, a plain table): db.ts stamps it on every write.
+    updated_at   DATETIME DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+CREATE INDEX IF NOT EXISTS idx_copy_leases_confirmed ON copy_leases(confirmed_at);

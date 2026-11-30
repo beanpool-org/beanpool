@@ -23,9 +23,13 @@
  *     holds a certificate of its own.
  *   - a web server or proxy of the operator's own in front (the operator manual, "Behind a web server or proxy of your
  *     own"), listed in TRUSTED_PROXIES (or docker-host, on the same machine), that holds the certificate and passes
- *     requests on to this port. Where it says the visitor's request came over https (X-Forwarded-Proto: https, or
- *     Forwarded: proto=https: Caddy and Traefik send it by themselves, nginx when told to), it is let through, else it
- *     would be sent round the same loop once this server got a certificate of its own.
+ *     requests on to this port. Where it says the visitor's request came over https (X-Forwarded-Proto: https, which Caddy
+ *     and Traefik send by themselves for a page and nginx when told to, or wss, which Traefik sends instead for a
+ *     live-updates socket that reached it over TLS; or, from a proxy that sends no X-Forwarded-Proto at all, RFC 7239's
+ *     Forwarded: proto=https or proto=wss), it is let through, else it would be sent round the same loop once this server
+ *     got a certificate of its own. X-Forwarded-Proto, when there is one, is the answer: a Forwarded header beside it is
+ *     never read, since Cloudflare passes a visitor's own Forwarded header on untouched while it sets X-Forwarded-Proto
+ *     itself (saysHttpsBefore).
  * Any other source is redirected, whatever host or header it sends (the hall's own exemption apart, which takes no
  * header at all: hallMayReach): what lets a request through is a claim about the leg before it, which only a proxy the
  * operator named makes.
@@ -94,12 +98,26 @@ export function hallMayReach(req: PlainRequest): boolean {
     return lightsOutOn() || hallPathWhileOff(req.path);
 }
 
-/** Whether a proxy's headers say the request before it came over https: the first hop's X-Forwarded-Proto or proto=. */
+/**
+ * The schemes that say the leg before came over TLS: https, and wss for a live-updates socket (Traefik's forwardedheaders
+ * middleware sets X-Forwarded-Proto: wss on a WebSocket upgrade that reached it over TLS, ws on one that did not). ws, like
+ * http, says it came in the clear.
+ */
+const OVER_TLS: ReadonlySet<string> = new Set(['https', 'wss']);
+
+/**
+ * Whether a proxy's headers say the request before it came over https (or wss: {@link OVER_TLS}). When an X-Forwarded-Proto
+ * header is there, its first hop alone is the answer, and a Forwarded header beside it is never read: Cloudflare (and so our
+ * tunnel) and the proxies the operator manual names set X-Forwarded-Proto themselves, while a Forwarded header is passed on
+ * from the visitor as they wrote it, so `Forwarded: proto=https` must not overrule the proxy's own `X-Forwarded-Proto: http`.
+ * Only when no X-Forwarded-Proto came at all (an RFC 7239 proxy that sends Forwarded alone) is the first element's proto= read.
+ */
 export function saysHttpsBefore(req: Pick<PlainRequest, 'forwardedProto' | 'forwarded'>): boolean {
-    const xfp = (req.forwardedProto ?? '').split(',')[0].trim().toLowerCase();
-    if (xfp === 'https') return true;
+    if (req.forwardedProto !== undefined && req.forwardedProto.trim() !== '') {
+        return OVER_TLS.has(req.forwardedProto.split(',')[0].trim().toLowerCase());
+    }
     const first = (req.forwarded ?? '').split(',')[0];
-    return /(?:^|;)\s*proto\s*=\s*"?https"?\s*(?:;|$)/i.test(first);
+    return /(?:^|;)\s*proto\s*=\s*"?(?:https|wss)"?\s*(?:;|$)/i.test(first);
 }
 
 /**

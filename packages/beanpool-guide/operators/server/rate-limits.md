@@ -93,7 +93,7 @@ This one slows down anyone guessing a code the server checks, without ever letti
 
 Signing in from the app's Manage button never goes through the brake. A break-glass code is checked only when adding an admin key, even from an address that is waiting (at most once every 10 seconds from one address); anywhere else it is not read at all.
 
-Signing in with Manage, and approving a computer's sign-in from the phone, type no code: the phone's own lock is the proof. A computer's sign-in code lasts 2 minutes. It is cancelled after 5 refused approvals or 3 wrong tries at the two digits.
+Signing in with Manage, and approving a computer's sign-in from the phone, type no code: the phone's own lock is the proof. A computer's sign-in code lasts 2 minutes. It is cancelled after 5 refused approvals or one wrong try at the six digits.
 
 If it keeps happening, someone is guessing a code. The logs name the address by a code, such as ip#k3Jx9QaB7d, never the address itself: the same code means the same address, until the code changes: at the next day (UTC), or when the server restarts. Sign in from the app meanwhile, which the brake never touches. If they are guessing a break-glass code, make a new one (Access and security).
 
@@ -141,7 +141,7 @@ The message says which:
 - "You have sent a lot of reports recently": reports, 10 an hour.
 - "You've shared a lot of photos today. Try again tomorrow.": photo upload day budget exceeded (HTTP 429).
 - "This community's storage is nearly full. Tell its owner.": free-disk floor reached on the disk image store (HTTP 507).
-- "Too many wrong admin passwords from your network", or "This node is getting a lot of wrong admin passwords from elsewhere": the wrong-code brake. The words still say passwords: what they count is wrong codes.
+- "Too many wrong sign-in codes from your network", "This node is getting a lot of wrong sign-in codes from elsewhere", or the same with "wrong recovery codes": the wrong-code brake.
 - "Your app has sent more requests than this community holds at once. Please wait a minute and try again." (HTTP 503): signed requests in flight, one app's share (3,000 for an established member's, 600 for a newer account's, more at a gateway number over 120).
 - "This community is very busy right now. Please try again in a minute." (HTTP 503): signed requests in flight, everyone with an account together (600,000).
 - "This community is busy with new members right now. Please try again in a minute." (HTTP 503): signed requests in flight from newer accounts (600 each, more at a gateway number over 120; 350,000 together).

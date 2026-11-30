@@ -15,7 +15,7 @@ import {
     adminGenerateInvite, getMemberTrustProfile, getTrustProfileForViewer,
     hasListedOffer, hasLiveOffer, nodeRoleOf, listNodeRoles,
     updateProfile, getProfile, getAllProfiles, isCallsignAvailable,
-    getPublicCommunityHealth,
+    getPublicCommunityHealthFor, publicFiguresShownTo, communityInfoShown,
     seedGenesisMember,
     addRating, getRatings, getAverageRating, getRatingsGiven,
     submitReport, getReports, getReportCount, getReportablePulseItemOwner, getReportablePostAuthor, findPendingReport, updatePendingReportReason, isReportRateLimited,
@@ -80,7 +80,7 @@ import { FriendRefusal } from '../engine/social.js';
 import { getAddedYou } from '../engine/friends-added-you.js';
 import { isPoint, nearestPeople, readMemberArea, setMemberArea, withAreaDistances } from '../engine/member-area.js';
 import { parsePoint, type Point } from './distance-query.js';
-import { isSyntheticAccount, CONTACT_VALUE_LIMIT, textTooLongMessage } from '@beanpool/core';
+import { isSyntheticAccount, CONTACT_VALUE_LIMIT, textTooLongMessage, clientFunnelReport } from '@beanpool/core';
 import { HIDDEN_AUTHOR, ratingsForReader } from '@beanpool/engine';
 import { getP2PNode } from '../p2p.js';
 import { logger } from '../logger.js';
@@ -338,42 +338,43 @@ router.get('/api/local/community-info', async (ctx) => {
 /**
  * Record one onboarding step the server cannot see for itself.
  *
- * Steps 3 and 4 happen entirely on the device — a screen drawn, a choice made, a guide
- * finished — and leave no row behind. If they are not counted as they happen they are gone,
- * which is why they are the only client-reported events in the funnel.
+ * Steps 3 and 4, and the join's notifications screen after them, happen entirely on the
+ * device — a screen drawn, a choice made, a way back kept — and leave no row behind. If they
+ * are not counted as they happen they are gone, which is why they are the only
+ * client-reported events in the funnel.
  *
  * NOT under `/api/local/`, and that placement is the authentication. Everything below
  * `/api/local/` is bypassed by the global requireSignature middleware; a POST to
  * `/api/funnel-event` is not, so it arrives with an Ed25519 signature over
- * method+path+timestamp+nonce+body, checked for freshness and single-use nonce. Only
- * somebody holding a real member's private key can move these numbers, and they cannot
- * replay a request to move them twice. An open endpoint here would let anyone on the
- * internet invent a node's onboarding history, which is worse than having no numbers.
+ * method+path+timestamp+nonce+body, checked for freshness and single-use nonce, so a
+ * request cannot be replayed to move them twice. It asks for a key, not a membership: the
+ * count keeps no key (M2) and only the phone knows a step was its first, so a key with no
+ * row here may count a step too, one of the five allowlisted in @beanpool/core
+ * (CLIENT_FUNNEL_EVENTS), and nothing else (test-strangers-cant-write lists it as a write a
+ * stranger may make, with that reason).
  *
  * The caller's public key is checked by that middleware and then deliberately dropped: the
  * counter table has no column for it (M2). Knowing four people abandoned the protection
  * screen is the point; knowing which four is not.
  */
-const CLIENT_FUNNEL_EVENTS = ['protection_shown', 'protection_choice', 'guide_complete'] as const;
-
 router.post('/api/funnel-event', async (ctx) => {
     if (!rateLimit(ctx, 'funnel-event')) return;
     const { event, variant } = (ctx as any).requestBody || {};
 
-    // Allowlisted rather than passed through. The counted events include the invite
-    // outcomes, which the server records itself from what actually happened — accepting
-    // those from a client would let a member post their own "invite_failed" and quietly
-    // rewrite this node's rejection rate.
-    if (!CLIENT_FUNNEL_EVENTS.includes(event)) {
+    // Allowlisted rather than passed through (core's clientFunnelReport). The counted events
+    // include the invite outcomes, which the server records itself from what actually happened —
+    // accepting those from a client would let a member post their own "invite_failed" and quietly
+    // rewrite this node's rejection rate. The variant is bounded because it becomes part of a
+    // primary key, and the notification steps take only their per-person forms (once, once:on,
+    // once:later, once:no), so every row they make is one of the owner's four numbers.
+    const report = clientFunnelReport(event, variant);
+    if (!report) {
         ctx.status = 400;
         ctx.body = { error: 'Unknown onboarding event' };
         return;
     }
 
-    // Bounded because it becomes part of a primary key, and an unbounded string there is an
-    // unbounded number of rows.
-    const safeVariant = typeof variant === 'string' ? variant.slice(0, 16) : '';
-    recordFunnelEvent(event, safeVariant);
+    recordFunnelEvent(report.event, report.variant);
     ctx.body = { success: true };
 });
 
@@ -728,7 +729,9 @@ router.get('/api/community/info', async (ctx) => {
     // read), and ran three full-table counts on every hit (DoS review F4).
     const actor = ctx.state.actor as string | undefined;
     const body = {
-        ...getPublicCommunityInfo(actor),
+        // The counts (members, listings, trades) to a reader who reads as a member, and to anyone else only with "Share
+        // Member Count" on (state-engine publicFiguresShownTo, risk 10). The ETag below is of the reader and this answer.
+        ...communityInfoShown(getPublicCommunityInfo(actor), publicFiguresShownTo(actor)),
         // Request binding (@beanpool/core request-signing.ts): this server verifies format 2, so an app signs its
         // requests here for the host it connects to. A server that doesn't say gets the old format. `addresses`: this
         // community's own names (engine/own-addresses.ts), public by nature; empty on a node that knows none.
@@ -736,11 +739,15 @@ router.get('/api/community/info', async (ctx) => {
         pollOther: true,
         requestSigning: REQUEST_SIGNING_VERSION,
         addresses: publishedAddresses(),
-        // Lost-name L4: where the community lives now (one of `addresses`, or null), and the BeanPool names it had
-        // before, still accepted but never an address to send an app to. The web app opened at one of those says the
-        // community has moved, with a plain link to `primaryAddress`.
+        // Lost-name L4: where the community lives now (one of `addresses`, or null: it can send nothing to another
+        // community then), and the BeanPool names it had before, still accepted (so never a lost one) but never an
+        // address to send an app to. The web app opened at one of those says the community has moved, with a plain link
+        // to `primaryAddress`.
         primaryAddress: primaryAddress(),
         formerAddresses: formerAddresses(),
+        // Said so an app can tell this answer from an older server's, which lists a lost name among its former ones: without
+        // it an app takes no name that is only a former one as this community's (@beanpool/core community-homes.ts).
+        formerExcludesLost: true,
         // Where the 🏘️ Local community sheet's Start a community leads (config/start-community.ts): beanpool.org's page
         // unless an owner named their own.
         startCommunityUrl: getStartCommunityUrl(),
@@ -927,7 +934,13 @@ router.get('/api/community/health', async (ctx) => {
     // been raised past it.
     // `lightsOut`: as /api/community/info carries it (services/lights-out.ts publicLightsOut): the phone's health ping is how
     // it learns the hall opened, or closed and where home is (design §2.5).
-    const health = { ...getPublicCommunityHealth(), lightsOut: publicLightsOut() };
+    //
+    // The member, listing and trade totals, the activity and the watchdog's report as the reader may read them
+    // (state-engine getPublicCommunityHealthFor, risk 10): whole to a member; to anyone else only as the owners' "Share
+    // Member Count" and "Share Node Health & Version" allow. Not kept by any shared cache, as it differs by reader.
+    const actor = ctx.state.actor as string | undefined;
+    const health = { ...getPublicCommunityHealthFor(actor), lightsOut: publicLightsOut() };
+    ctx.set('Cache-Control', 'private, no-store');
     const app = parseAppVersionHeader(ctx.get(APP_VERSION_HEADER));
     ctx.vary(APP_VERSION_HEADER);
     ctx.body = app ? { ...health, minAppVersion: getPlatformFloor(app.platform) } : health;
@@ -941,6 +954,12 @@ const MEMBERSHIP_PROBE_NOT_YOURS = 'A community tells only the key itself whethe
 // A visitor's row (isVisitorKey: a key someone sent a message or Beans to, or a member of another community) is no
 // member: the apps read `isMember: false` as "join here", and joining with an invite or through the open door makes
 // that same row a member's (engine/members.ts registerMemberInternal).
+//
+// `standing`, to a member: 'suspended' while their account is suspended or disabled, else 'member', by the test POST
+// /api/mail/send takes a line across by (readsAsMember), and in Home's own words for it (routes/home-answer.ts). A suspended
+// member is still a member (`isMember`: the apps read false as "join here", and it keeps its Beans, deals and chats), but no
+// member for writing: it answers in the direct chats it has, and its server refuses a line across and a new chat. Message
+// reads it (the apps' message-anyone.ts), so it never opens a chat that can't be written in.
 //
 // Answered only to a request signed by the key it asks about, on every node, the global one included (multi-community
 // review F3, 2026-10-01). One key is a person's on every community, and members see each other's keys: answered to
@@ -966,7 +985,7 @@ router.get('/api/community/membership/:publicKey', async (ctx) => {
     if (member && !isVisitorKey(member.publicKey)) {
         // The key's own signer: its name too (the web app adopting its own, lib/member-name.ts; the phone's restore,
         // native db.ts fetchNodeCallsign).
-        ctx.body = { isMember: true, callsign: member.callsign };
+        ctx.body = { isMember: true, callsign: member.callsign, standing: readsAsMember(actor) ? 'member' : 'suspended' };
     } else {
         ctx.body = {
             isMember: false,
@@ -2173,6 +2192,14 @@ router.post('/api/members/preferences', async (ctx) => {
         ctx.body = { error: 'A signed request is required' };
         return;
     }
+    // A key with no row here keeps no switches: each would be a member_preferences row for anyone with a fresh key, without
+    // limit, carried to a standby (test-strangers-cant-write). A visitor's row keeps its push switches (its guest chats push
+    // it), and a key waiting on its request to join has no Settings to save them from (the web app shows it the waiting page).
+    if (!getMember(activeKey)) {
+        ctx.status = 403;
+        ctx.body = { error: NOT_A_MEMBER_ERROR, code: NOT_A_MEMBER_CODE };
+        return;
+    }
     // setMemberPreferences THROWS on a body it refuses (a key that isn't a push setting, holiday mode
     // among them, a toggle that isn't true or false, or a rejected eventReminderOffsets) rather than
     // saving the rest, so a member never believes they set something they didn't. Holiday mode is
@@ -2226,6 +2253,14 @@ router.post('/api/ratings', async (ctx) => {
     if (raterPubkey && raterPubkey !== activeActor) {
         ctx.status = 403;
         ctx.body = { error: 'raterPubkey must match authenticated signer' };
+        return;
+    }
+    // A key that is no member here rates nobody: refused as a visitor's refused write is (403 not_a_member), where a key
+    // with no row made addRating's assertMemberActive throw "Member not found" and answer 500 (test-strangers-cant-write).
+    // Pruned, replaced, retired and visitors' keys never get this far: the signature middleware refuses them first.
+    if (!isNodeMember(activeActor)) {
+        ctx.status = 403;
+        ctx.body = { error: NOT_A_MEMBER_ERROR, code: NOT_A_MEMBER_CODE };
         return;
     }
     // A rating's comment is on the other member's profile for everyone: a muted member (G3) writes none.

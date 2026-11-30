@@ -5,11 +5,12 @@ import { LightBarModal } from '../../components/LightBarModal';
 import { Alert } from '../../utils/keyboard-alert';
 import { KeyboardAvoidingView, KeyboardController, useKeyboardState } from 'react-native-keyboard-controller';
 import { withJitter } from '../../utils/jitter';
-import { dealStateWords, dealStep, formatHundredths, freePriceWords, itemDealTitle, itemTrustLine, normaliseTappedUrl, t, tn, requestModeOf, requestTakesPhoto, requestAfterOwnLine, requestReportNotSentWords, chatAboutDrafts, type RequestReportOutcome } from '@beanpool/core';
+import { dealStateWords, dealStep, formatHundredths, freePriceWords, isLiveStanding, itemDealTitle, itemTrustLine, normaliseTappedUrl, t, tn, requestModeOf, requestTakesPhoto, requestAfterOwnLine, requestReportNotSentWords, chatAboutDrafts, type RequestReportOutcome } from '@beanpool/core';
 import { localDealRow, localDealMoves, isChatStripDeal } from '../../utils/deal-rows';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLocalSearchParams, router, useFocusEffect, Stack, ErrorBoundary } from 'expo-router';
 import { leaveScreen } from '../../utils/leave-screen';
+import { PUSH_RECEIVED_EVENT } from '../../utils/app-events';
 
 export { ErrorBoundary };
 import { MaterialCommunityIcons } from '@expo/vector-icons';
@@ -17,7 +18,7 @@ import { StatusBar } from 'expo-status-bar';
 import * as ImagePicker from 'expo-image-picker';
 import { chatPhotoDataUri } from '../../utils/chat-photo';
 import { useIdentity } from '../IdentityContext';
-import { getMessages, getConversation, insertMessage, editMessage, sendImageMessage, sendVoiceMessage, getDecryptedVoice, syncMessages, syncSingleConversation, markConversationRead, completeMarketplaceTransaction, cancelMarketplaceTransaction, getDealsBetween, getDb, toggleMessageReactionApi, deleteLocalMessage, deleteMessageApi, muteChatApi, getKnownChatMute, getConversationKind, knownDmConversationId, isHeldGroupChat, getDmKeyChange, getDmKeyCodeInfo, acceptOfferedPeer, decideMessageRequest, reportDmLine, type DmKeyChange } from '../../utils/db';
+import { getMessages, getConversation, insertMessage, editMessage, sendImageMessage, sendVoiceMessage, getDecryptedVoice, syncMessages, syncSingleConversation, markConversationRead, oldestUnreadAt, completeMarketplaceTransaction, cancelMarketplaceTransaction, getDealsBetween, syncDealsBetween, stopStandingDeal, lowerStandingPeriod, answerStandingAsk, withdrawStandingAsk, whileChatInPlace, getDb, toggleMessageReactionApi, deleteLocalMessage, deleteMessageApi, muteChatApi, getKnownChatMute, getConversationKind, knownDmConversationId, isHeldGroupChat, isLockedGroupChat, getDmKeyChange, getDmKeyCodeInfo, acceptOfferedPeer, decideMessageRequest, reportDmLine, enterChatInPlace, leaveChatInPlace, type DmKeyChange } from '../../utils/db';
 import { isDmPinStoreError } from '../../utils/dm-peer-pins';
 import { DmKeyChangedPane } from '../../components/chat/DmKeyChangedPane';
 import { ChatScrollPage } from '../../components/chat/ChatScrollPage';
@@ -28,17 +29,22 @@ import { dmKeyBannerMaxHeight, dmKeyCodeShowsVerified } from '../../utils/dm-key
 import { keyCodeOf } from '../../utils/key-code';
 import { EventChatView } from '../../components/EventChatView';
 import { GroupChatView } from '../../components/GroupChatView';
-import { routeChat, type ChatRoute as ChatRouteAnswer, type ChatRouteAsks } from '../../utils/chat-route';
+import { routeChat, screenIdOf, type ChatRoute as ChatRouteAnswer, type ChatRouteAsks } from '../../utils/chat-route';
+import { chatInPlaceRoute, type ChatInPlaceRoute } from '../../utils/held-chats';
+import { openInCommunity } from '../../utils/open-in-community';
+import { postRoute } from '../../utils/post-after-join';
+import { useNodeStatus } from '../NodeStatusContext';
 import { getBlockedUsers, BLOCKLIST_UPDATED_EVENT } from '../../utils/blocklist';
 import { dmPeerName, isDmBlocked } from '../../utils/dm-blocked';
 import { hapticSuccess, hapticWarning } from '../../utils/haptics';
 import { ReviewModal } from '../../components/ReviewModal';
+import { StandingPanel, type StandingLowerStep } from '../../components/StandingDeal';
 import { MemberAvatar } from '../../components/MemberAvatar';
 import { palette } from '../../constants/colors';
 import { useTheme, useStyles } from '../ThemeContext';
 import { CurrencyDisplay } from '../../components/CurrencyDisplay';
 import { useNodeProfile } from '../../utils/use-node-profile';
-import { beansOn } from '../../utils/node-profile';
+import { beansOn, getCachedNodeProfile, type NodeFeatures } from '../../utils/node-profile';
 import { makeChatStyles } from '../../components/chat/styles';
 import { ChatMessageList, scrollChatToBottom } from '../../components/chat/ChatMessageList';
 import { ChatMessageRow } from '../../components/chat/ChatMessageRow';
@@ -63,6 +69,9 @@ import { isMuted, muteMenuLabel, type YourChatMute } from '../../utils/your-grou
 import { chatLineWords } from '../../utils/chat-line-words';
 import { listingHeaderStatusWords } from '../../utils/listing-status-words';
 import { NotDeliveredMark } from '../../components/chat/NotDeliveredMark';
+import { NotSeenLine } from '../../components/chat/NotSeenLine';
+import { chatMoment, takeNotifyMoment, useNotifyLine, useScreenShowing, type NotifyLineOffer } from '../../components/NotifyLine';
+import { notSeenInThread, notSeenWords, notifyWaitedDays } from '@beanpool/core';
 import { Sentence } from '../../components/Sentence';
 import { signedRequestWords } from '../../components/signed-request-lines';
 import { ReportMessageSheet } from '../../components/ReportMessageSheet';
@@ -88,6 +97,18 @@ function keepKeys(prev: string[], next: string[]): string[] {
     return prev.length === next.length && prev.every((k, i) => k === next[i]) ? prev : next;
 }
 
+/** In place (slice S6c): the deals with the person that their own community has answered, by id, and how the asking stands. */
+interface DealsThere { ids: ReadonlyMap<string, { postAuthorPublicKey?: string | null; postType?: string | null; status?: string | null }>; state: 'asking' | 'answered' | 'failed' }
+const DEALS_UNASKED: DealsThere = { ids: new Map(), state: 'asking' };
+/**
+ * In place: whether a deal's own community has answered about it this visit, and its row reads as that answer said (its
+ * status as the node gave it; a node that gave none: any). A row the copy held before the answer was read back offers nothing.
+ */
+function answeredThere(there: DealsThere, deal: { txId: string; status?: string | null }): boolean {
+    const said = there.ids.get(deal.txId);
+    return !!said && (!said.status || said.status === deal.status);
+}
+
 function withTimeout<T>(promise: Promise<T>, ms: number, tooLong: string): Promise<T> {
     return Promise.race([
         promise,
@@ -96,12 +117,12 @@ function withTimeout<T>(promise: Promise<T>, ms: number, tooLong: string): Promi
 }
 
 /** What the route asks the phone (utils/chat-route.ts tests these wirings). */
-const ROUTE_ASKS: ChatRouteAsks = { isHeldGroupChat, knownDmConversationId, getConversationKind };
+const ROUTE_ASKS: ChatRouteAsks = { isHeldGroupChat, isLockedGroupChat, knownDmConversationId, getConversationKind };
 
 /**
  * `/chat/:id` serves several kinds of conversation, and utils/chat-route.ts decides which screen, in this order: a group
- * whose keys this phone has held (its group chat, sealed or refused), a known DM (the DM screen), an event chat, a group's
- * or an enterprise's thread, else a DM. An event chat is its own screen (docs/events-on-the-map.md §2.2): node-readable
+ * whose keys this phone has held (its group chat, sealed or refused), a known DM (the DM screen), a chat this phone has seen
+ * locked (its group chat), an event chat, a group's or an enterprise's thread, else a DM. An event chat is its own screen (docs/events-on-the-map.md §2.2): node-readable
  * `plaintext-v1`, members that follow the RSVPs, a host who can remove a message, read-only once the event ends — none of
  * which the DM pipeline below (E2E, edits, reactions, deals) knows about, and all of which it would quietly get wrong.
  *
@@ -115,33 +136,130 @@ const ROUTE_ASKS: ChatRouteAsks = { isHeldGroupChat, knownDmConversationId, getC
  * link or a push.
  */
 export default function ChatRoute() {
-    const { id, event, group, enterprise, created, name, info } = useLocalSearchParams<{
+    // `communityName` (a held row's, a contact's) is never shown: the name is the one the phone saved (#3305 review F2).
+    const { id, event, group, enterprise, created, name, info, community } = useLocalSearchParams<{
         id?: string; event?: string; group?: string; enterprise?: string; created?: string; name?: string; info?: string;
+        community?: string; communityName?: string;
     }>();
+    const { identity } = useIdentity();
+    // A chat named with a community (slice S2): what this phone holds there decides, before anything draws (#3305 review
+    // F1). A link can carry any id and any address, so only a direct chat that community's own copy already holds opens in
+    // place, at its saved address and under its saved name; the community in use takes the ordinary route; anything else
+    // opens nothing there (utils/held-chats.ts chatInPlaceRoute).
+    const placeKey = id && community ? `${String(community)}\n${String(id)}` : null;
+    const [placed, setPlaced] = useState<{ for: string; answer: ChatInPlaceRoute } | null>(null);
+    useEffect(() => {
+        // Asked once the account on the phone is known (a link can open the app before it has loaded): until then nothing draws.
+        if (!placeKey || !identity?.publicKey) return;
+        let alive = true;
+        setPlaced(null);
+        chatInPlaceRoute(identity.publicKey, String(id), String(community))
+            .catch((): ChatInPlaceRoute => ({ open: 'nothing' }))
+            .then((answer) => { if (alive) setPlaced({ for: placeKey, answer }); });
+        return () => { alive = false; };
+        // The key names the id and the community; the account is read as the answer is asked.
+    }, [placeKey, identity?.publicKey]);
+    const placedNow = placeKey && placed?.for === placeKey ? placed.answer : null;
+    // No community named, or the one in use: the ordinary route.
+    const ordinary = !community || placedNow?.open === 'here';
     // The answer for the id it was asked of: a new id draws nothing until its own answer is in.
     const [route, setRoute] = useState<{ for: string; answer: ChatRouteAnswer } | null>(null);
     useEffect(() => {
-        if (!id) return;
+        if (!id || !ordinary) return;
         let alive = true;
         setRoute(null);
         routeChat(ROUTE_ASKS, String(id), { event: event === '1', thread: group === '1' ? 'group' : enterprise === '1' ? 'enterprise' : null })
             .then(answer => { if (alive) setRoute({ for: String(id), answer }); });
         return () => { alive = false; };
-    }, [id, event, group, enterprise]);
+    }, [id, event, group, enterprise, ordinary]);
 
+    // A direct chat of another community this phone holds, read and written there in place (slice S2): its screen reaches
+    // that community by name for everything.
+    if (id && community && !placedNow) return null;
+    // A group of that community (slice S6): the group's chat, its id as the node makes it.
+    if (id && placedNow?.open === 'in-place' && placedNow.kind === 'group') return <GroupChatView kind="group" id={screenIdOf(String(id))} initialName={name} inPlace={{ community: placedNow.community, name: placedNow.name }} />;
+    // An event of that community (slice S6): the event's chat, with that community's own gates.
+    if (id && placedNow?.open === 'in-place' && placedNow.kind === 'event') return <EventChatView eventId={screenIdOf(String(id))} inPlace={{ community: placedNow.community, name: placedNow.name }} />;
+    // One screen per chat and community (slice S6c): no deal, or anything else, of one is ever shown under another's name.
+    if (id && placedNow?.open === 'in-place') return <ChatScreen key={placedNow.community + ' ' + id} id={String(id)} inPlace={{ community: placedNow.community, name: placedNow.name }} />;
+    if (id && (placedNow?.open === 'move' || placedNow?.open === 'nothing')) return <ChatNotInPlace id={String(id)} where={placedNow} />;
     if (!id || !route || route.for !== String(id)) return null;
     const { view, screenId } = route.answer;
     if (view === 'group' || view === 'group_thread') return <GroupChatView kind="group" id={screenId} justCreated={created === '1'} initialName={name} openInfo={info === '1'} />;
     if (view === 'event') return <EventChatView eventId={screenId} />;
     if (view === 'enterprise_thread') return <GroupChatView kind="enterprise" id={screenId} justCreated={created === '1'} initialName={name} openInfo={info === '1'} />;
-    return <ChatScreen id={screenId} />;
+    return <ChatScreen key={screenId} id={screenId} />;
 }
 
-/** The DM screen, on routeChat's id: a known DM's own spelling, else the link's. */
-function ChatScreen({ id }: { id: string }) {
+/**
+ * A chat named with a community that doesn't open in place (#3305 review F1): nothing of that community's copy is opened,
+ * read or written here, and nothing is asked of its server. A community this phone holds as a member: one tap moves the
+ * phone there and opens the chat, as Chat's held row of a group's chat does (S1, utils/push-notice-switch.ts
+ * openNoticeIn). Any other: only that the chat can't be opened.
+ */
+function ChatNotInPlace({ id, where }: { id: string; where: ChatInPlaceRoute }) {
+    const { colors } = useTheme();
+    const { identity } = useIdentity();
+    const { recheck } = useNodeStatus();
+    const [moving, setMoving] = useState(false);
+    // A tap that moved nothing says so, as Chat's held rows do (app/(tabs)/chats.tsx switchNote): a join or a switch under
+    // way (openNoticeIn's 'held'), or a switch that failed.
+    const [moveNote, setMoveNote] = useState<string | null>(null);
+    const move = where.open === 'move' ? where : null;
+    // As Contacts' own move button (app/contacts.tsx `go`): central tokens, readable light and dark, 44 dp and wrapping.
+    const styles = useStyles(({ colors: c }) => StyleSheet.create({
+        page: { flex: 1, backgroundColor: c.surface.card },
+        header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 12 },
+        back: { width: 44, height: 44, justifyContent: 'center', alignItems: 'flex-start' },
+        body: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 16 },
+        words: { fontSize: 15, color: c.text.body, lineHeight: 21, textAlign: 'center' },
+        go: { minHeight: 44, maxWidth: '100%', paddingHorizontal: 16, borderRadius: 10, backgroundColor: c.brand.fill, alignItems: 'center', justifyContent: 'center' },
+        goText: { fontSize: 15, fontWeight: '800', color: c.text.inverse, textAlign: 'center' },
+    }));
+    const moveThere = async () => {
+        if (!move || !identity?.publicKey || moving) return;
+        setMoveNote(null);
+        setMoving(true);
+        try {
+            const result = await openInCommunity(move.community, `/chat/${id}`, identity.publicKey, recheck);
+            if (result !== 'switched') setMoveNote(t("Something went wrong. Try again in a moment."));
+        } finally {
+            setMoving(false);
+        }
+    };
+    return (
+        <SafeAreaView style={styles.page} edges={['top', 'bottom']}>
+            <View style={styles.header}>
+                <Pressable accessibilityRole="button" accessibilityLabel={t('Back')} onPress={() => leaveScreen(router, 'chat/[id]')} style={styles.back}>
+                    <MaterialCommunityIcons name="arrow-left" size={28} color={colors.text.body} />
+                </Pressable>
+            </View>
+            <View style={styles.body} testID="chat-not-in-place">
+                <Text style={styles.words} accessibilityRole="alert">{t('Could not open this chat.')}</Text>
+                {move ? (
+                    <Pressable accessibilityRole="button" style={styles.go} disabled={moving} onPress={() => void moveThere()}>
+                        <Text style={styles.goText}>{t('Open {community} ›', { community: move.name })}</Text>
+                    </Pressable>
+                ) : null}
+                {move && moveNote ? <Text style={styles.words} accessibilityRole="alert">{moveNote}</Text> : null}
+            </View>
+        </SafeAreaView>
+    );
+}
+
+/**
+ * The DM screen, on routeChat's id: a known DM's own spelling, else the link's. `inPlace`: a DM of another community this
+ * phone holds, read and written there without a switch (slice S2): every read and write below names it (`at`). Its deals are
+ * that community's (slice S6c): read from it, and every step on one asked of it, never of the community in use. What isn't
+ * done there is not offered (photos and voice sent, a profile), or says so and offers the move (a listing, a request to answer).
+ */
+function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string; name: string } }) {
     const { theme, colors } = useTheme();
+    // The community this chat lives in when it is not the one in use: undefined, the one in use, as before.
+    const at = inPlace?.community;
     const { triggerReview, txId: txIdParam, focusTx, prefill } = useLocalSearchParams<{ triggerReview?: string; txId?: string; focusTx?: string; prefill?: string }>();
     const { identity } = useIdentity();
+    const { recheck } = useNodeStatus();
     const [messages, setMessages] = useState<any[]>([]);
     const [activeMessageActionsId, setActiveMessageActionsId] = useState<string | null>(null);
     const [activeEmojiPickerId, setActiveEmojiPickerId] = useState<string | null>(null);
@@ -159,11 +277,20 @@ function ChatScreen({ id }: { id: string }) {
     const [postContext, setPostContext] = useState<any>(null);
     // On a community with Beans off (the worldwide one) a post has no price: the header under it says none.
     const nodeProfile = useNodeProfile();
-    const showsBeans = beansOn(nodeProfile?.features);
+    // In place (slice S6c) that profile is the community in use's: a deal of the chat's own community shows its Beans as that
+    // community says, from what this phone last heard of it (no network; unknown counts as Beans on, as beansOn reads it).
+    const [placeFeatures, setPlaceFeatures] = useState<NodeFeatures | null>(null);
+    React.useEffect(() => {
+        if (!at) return;
+        let live = true;
+        getCachedNodeProfile(at).then(p => { if (live) setPlaceFeatures(p?.features ?? null); }, () => {});
+        return () => { live = false; };
+    }, [at]);
+    const showsBeans = at ? beansOn(placeFeatures) : beansOn(nodeProfile?.features);
     // Voice messages only where the community says it takes them (core voiceLinesOn; a live community, 14 Nov): a node from before
     // voice V2 stores one as words with a sound no one can play. Read at send time from the ref, as the recorder holds the
     // onVoice it was given while a recording waits.
-    const voiceHere = voiceLinesOn(nodeProfile?.features);
+    const voiceHere = !at && voiceLinesOn(nodeProfile?.features);
     const voiceHereRef = useRef(voiceHere);
     voiceHereRef.current = voiceHere;
     // `amount_c`: what the deal holds, whole hundredths of a Bean (null when the phone holds no figure for it).
@@ -180,6 +307,10 @@ function ChatScreen({ id }: { id: string }) {
     const [replyToMessage, setReplyToMessage] = useState<any | null>(null);
     const [editingMessage, setEditingMessage] = useState<any | null>(null);
     const [deals, setDeals] = useState<any[]>([]);
+    // In place (slice S6c): the deals with this person their own community answered since this chat came into view, by id, as
+    // its copy now holds them (syncDealsBetween). A money step shows on no other deal there: a copy not synced since the phone
+    // was last set to it may be weeks old. `failed`: that community didn't answer.
+    const [dealsThere, setDealsThere] = useState<DealsThere>(DEALS_UNASKED);
     const [viewerUri, setViewerUri] = useState<string | null>(null);
     // The first local read has come back (a cold database open is not instant), and what went wrong if it did not.
     const [firstLoadDone, setFirstLoadDone] = useState(false);
@@ -242,6 +373,9 @@ function ChatScreen({ id }: { id: string }) {
     // History-window paging. Refs (not state) because loadMessages is called from
     // long-lived closures (poll interval, ws listener) that must see current values.
     const msgLimitRef = useRef(MESSAGE_PAGE_SIZE);
+    // True from the focus effect's start to its cleanup: a read still on its way once the chat is left asks nothing more
+    // (no mark read, nothing shown), so nothing is asked of a chat in place's community after it is left (#3305 review).
+    const inViewRef = useRef(false);
     const messagesLenRef = useRef(0);
     const loadingOlderRef = useRef(false);
     // While the keyboard is up, KeyboardAvoidingView already lifts the input bar to sit
@@ -306,6 +440,8 @@ function ChatScreen({ id }: { id: string }) {
         headerTextContainer: { flex: 1, justifyContent: 'center' },
         headerTitle: { fontSize: 16, fontWeight: '800', color: colors.text.body, letterSpacing: 0.5 },
         headerSubtitle: { fontSize: 11, color: colors.brand.primary, fontWeight: '600', marginTop: 2 },
+        // A chat in place (slice S2): its community's name in grey under the person's, as Chat's held row says it.
+        headerCommunity: { fontSize: 11, color: colors.text.secondary, fontWeight: '600', marginTop: 2 },
         // The subtitle's row: "🔒 End-to-end encrypted" gives way first at 320 dp and 1.3× text, so "Verified ✓" stays whole.
         headerSubtitleRow: { flexDirection: 'row', alignItems: 'center' },
         headerSubtitleText: { flexShrink: 1 },
@@ -332,6 +468,10 @@ function ChatScreen({ id }: { id: string }) {
         dealBtnCancelText: { color: colors.feedback.danger.fg, fontWeight: '700', fontSize: 13 },
         dealBtnReview: { backgroundColor: theme === 'dark' ? colors.surface.subtle : palette.amber50, borderWidth: 1, borderColor: theme === 'dark' ? colors.border.default : palette.amber200, flex: 1 },
         dealBtnReviewText: { color: theme === 'dark' ? colors.text.body : colors.feedback.warning.fg, fontWeight: '800', fontSize: 13 },
+        standingThere: { paddingHorizontal: 12, paddingTop: 10, backgroundColor: colors.surface.card },
+        dealsUnread: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8, paddingHorizontal: 12, paddingVertical: 10, backgroundColor: colors.surface.card },
+        dealsUnreadText: { flex: 1, minWidth: 160, fontSize: 13, color: colors.text.secondary },
+        dealsUnreadBtn: { flex: 0, minHeight: 44, paddingHorizontal: 16 },
         dealAwaiting: { color: colors.text.secondary, fontSize: 12, fontWeight: '600', fontStyle: 'italic' },
         // Full-screen image viewer
         imageViewerOverlay: { flex: 1, backgroundColor: colors.overlay.imageViewerBg, alignItems: 'center', justifyContent: 'center' },
@@ -462,7 +602,8 @@ function ChatScreen({ id }: { id: string }) {
     useChatSoftInputMode();
 
     const loadRatedTransactions = useCallback(async () => {
-        if (!identity?.publicKey) return;
+        // The release lines' ratings are the community in use's: in place (slice S6c) a deal is rated from its card.
+        if (!identity?.publicKey || at) return;
         try {
             const db = await getDb();
             const ratedRows = await db.getAllAsync<any>(
@@ -479,7 +620,7 @@ function ChatScreen({ id }: { id: string }) {
         } catch (e) {
             console.error("[Chat] Failed to load rated transaction list:", e);
         }
-    }, [identity?.publicKey]);
+    }, [identity?.publicKey, at]);
 
     // Blocked when any key the other person is known by here is on the block list (utils/dm-blocked.ts): the name order
     // may pick their new key after a re-key, and the member blocked the old one (review of #3268, finding 2).
@@ -506,7 +647,18 @@ function ChatScreen({ id }: { id: string }) {
 
     const loadConversationData = useCallback(async () => {
         if (id && identity?.publicKey) {
-            const res = await getConversation(id as string, identity.publicKey);
+            let res: any;
+            try {
+                res = await getConversation(id as string, identity.publicKey, at);
+            } catch (e: any) {
+                // A read refused (in place: that community's copy can't be opened now, or the chat was left meanwhile): its
+                // name is never "Loading..." for good (#3305 review F4), and nothing more is read or asked. The thread's own
+                // read, refused the same way, shows the chat's not-available words (loadMessages).
+                if (!inViewRef.current) return;
+                console.warn('[Chat] Could not read this conversation:', e?.message || e);
+                setPeerName(String(id).slice(0, 8));
+                return;
+            }
             if (res) {
                 setConvRow(res);
                 // Talk's list and Needs you name it by the same rule (utils/dm-blocked.ts dmPeerName): never the conversation's id.
@@ -515,7 +667,7 @@ function ChatScreen({ id }: { id: string }) {
                 setPeerKeys(prev => keepKeys(prev, Array.isArray(res.peerKeys) ? res.peerKeys : []));
                 setIsEncrypted(res.type === 'dm' && !!res.otherPubkey);
                 setPeerAvatar(res.otherAvatar || null);
-                if (res.postId) {
+                if (res.postId && !at) {
                     setPostContext({
                         id: res.postId,
                         title: res.postTitle,
@@ -549,8 +701,8 @@ function ChatScreen({ id }: { id: string }) {
                 } else {
                     setIsDynamicContext(true);
                 }
-                // Track pending transaction for inline action bar
-                if (res.pendingTxId && identity.publicKey) {
+                // Track pending transaction for inline action bar (in place it comes from that community's deals, below)
+                if (res.pendingTxId && identity.publicKey && !at) {
                     setPendingTx({
                         id: res.pendingTxId,
                         amount_c: res.pendingAmount_c ?? null,
@@ -562,7 +714,7 @@ function ChatScreen({ id }: { id: string }) {
 
                 // Consolidated-thread review deep-link: the inbox passes the specific deal's txId
                 // (per-pair threads have no postId, so the post-based trigger above won't fire).
-                if (triggerReview === 'true' && txIdParam && !promptedRef.current && res.otherPubkey) {
+                if (triggerReview === 'true' && txIdParam && !promptedRef.current && res.otherPubkey && !at) {
                     promptedRef.current = true;
                     setPromptReviewForTx({
                         txId: String(txIdParam),
@@ -574,24 +726,56 @@ function ChatScreen({ id }: { id: string }) {
                 setPeerName(String(id).slice(0, 8));
             }
         }
-    }, [id, identity, triggerReview]);
+    }, [id, identity, triggerReview, at]);
 
     // All deals with this peer, from local SQLite. Re-queried on focus, on the poll,
     // and on sync events below so a deal written moments after navigation
     // (e.g. accept-offer → chat) still surfaces without a remount.
     const loadDeals = useCallback(async () => {
-        if (!identity?.publicKey || !peerPubkey) return;
+        if (!identity?.publicKey || !peerPubkey || (at && !inViewRef.current)) return;
         try {
-            const next = await getDealsBetween(identity.publicKey, peerPubkey);
+            const next = await getDealsBetween(identity.publicKey, peerPubkey, at);
+            if (at && !inViewRef.current) return;
             // Polled every few seconds — keep the previous reference when nothing
             // changed so unchanged ticks don't re-render the thread.
             setDeals(prev => JSON.stringify(prev) === JSON.stringify(next) ? prev : next);
         } catch (e) {
             console.warn('[Deals] load failed', e);
         }
-    }, [identity?.publicKey, peerPubkey]);
+    }, [identity?.publicKey, peerPubkey, at]);
 
     React.useEffect(() => { loadDeals(); }, [loadDeals]);
+    // In place (slice S6c): the chat's own community is asked for its deals with this person, one ask at a time; one wanted
+    // while another is on its way (a step just taken) is asked after it, so the newest answer is the last one kept.
+    const dealsAsk = useRef<{ running: Promise<void> | null; again: boolean }>({ running: null, again: false });
+    const askDeals = useCallback((): Promise<void> => {
+        const ask = dealsAsk.current;
+        if (!at || !identity?.publicKey || !peerPubkey || !inViewRef.current) return Promise.resolve();
+        if (ask.running) { ask.again = true; return ask.running; }
+        const me = identity.publicKey;
+        ask.running = (async () => {
+            do {
+                ask.again = false;
+                const ids = await syncDealsBetween(me, peerPubkey, at).catch(() => null);
+                if (!inViewRef.current) return;
+                // The copy as that answer wrote it is read back first: a step shows only on the deal as its community now says
+                // it is, never on the row the copy held before (a release made elsewhere drew Release for one read: #3363 N1).
+                await loadDeals();
+                if (!inViewRef.current) return;
+                setDealsThere(prev => (ids ? { ids, state: 'answered' } : prev.state === 'answered' ? prev : { ids: prev.ids, state: 'failed' }));
+            } while (ask.again && inViewRef.current);
+        })().finally(() => { ask.running = null; });
+        return ask.running;
+    }, [identity?.publicKey, peerPubkey, at, loadDeals]);
+    const askDealsRef = useRef(askDeals);
+    askDealsRef.current = askDeals;
+    // Asked once the person is known, and whenever a deal's own line comes (funded, released, cancelled, a standing deal's).
+    const dealLines = at ? messages.reduce((n, m: any) => n + (m.type === 'system' || m.senderId === 'SYSTEM' ? 1 : 0), 0) : 0;
+    React.useEffect(() => { void askDeals(); }, [askDeals, dealLines]);
+    // The peer's key, once read, changes loadDeals, and the focus effect runs again so an ordinary chat's deals read under
+    // it. In place that re-run would let go of the community's copy and hold it again, cutting the first poll from that
+    // community's server on its way (#3305 review): there the key arriving runs the effects above and nothing else again.
+    const dealsRerun = at ? null : loadDeals;
 
     useFocusEffect(
         useCallback(() => {
@@ -602,6 +786,14 @@ function ChatScreen({ id }: { id: string }) {
             let interval: ReturnType<typeof setInterval> | null = null;
             let appStateSub: any = null;
             promptedRef.current = false;
+            // From here to the cleanup: a follow-up of anything begun meanwhile (a poll, a push, the first sync) that lands
+            // once the chat is left runs nothing (#3305 review). In place, db.ts refuses the copy too (enterChatInPlace).
+            let active = true;
+            inViewRef.current = true;
+            // Held in place (slice S2) before the first read: its copy opens again, once a close still under way is done.
+            if (at) enterChatInPlace(at);
+            // Its deals are that community's word from this visit only (slice S6c).
+            if (at) { setDealsThere(DEALS_UNASKED); void askDealsRef.current(); }
 
             let sub: any = null;
             let wsSub: any = null;
@@ -611,7 +803,10 @@ function ChatScreen({ id }: { id: string }) {
                 loadRatedTransactions();
                 loadDeals();
                 loadMessages().then(() => {
+                    // The whole sync is the community in use's: a chat in place polls its own community below.
+                    if (at || !active) return;
                     syncMessages(identity!.publicKey).then(() => {
+                        if (!active) return;
                         loadConversationData();
                         loadMessages(true);
                         loadRatedTransactions();
@@ -620,12 +815,16 @@ function ChatScreen({ id }: { id: string }) {
                 });
 
                 // Background Poll. The chat is the node's word once its answer is read back here (nodeAnswered).
+                // In place (slice S2): every few seconds from that community's own server, no socket of its own.
+                // A poll or a push whose answer lands once the chat is left: nothing more is read or asked.
+                const afterSingle = async (answered: boolean) => {
+                    if (!active) return;
+                    loadDeals();
+                    await Promise.all([loadConversationData(), loadMessages(true)]);
+                    if (active && answered !== false) setNodeAnswered(true);
+                };
                 const pollSingle = () => {
-                    syncSingleConversation(id as string).then(async (answered) => {
-                        loadDeals();
-                        await Promise.all([loadConversationData(), loadMessages(true)]);
-                        if (answered !== false) setNodeAnswered(true);
-                    });
+                    syncSingleConversation(id as string, at).then(afterSingle);
                 };
 
                 const startPolling = () => {
@@ -657,6 +856,7 @@ function ChatScreen({ id }: { id: string }) {
                 appStateSub = AppState.addEventListener('change', handleAppStateChange);
 
                 sub = DeviceEventEmitter.addListener('sync_data_updated', () => {
+                    if (!active) return;
                     loadConversationData();
                     loadMessages(true);
                     loadRatedTransactions();
@@ -667,23 +867,28 @@ function ChatScreen({ id }: { id: string }) {
                 // conversation immediately with a single targeted fetch, rather
                 // than waiting for the heavier full reconciliation (requestSync)
                 // to finish and emit 'sync_data_updated'.
-                wsSub = DeviceEventEmitter.addListener('ws_activity', () => {
-                    if (AppState.currentState === 'active') {
-                        syncSingleConversation(id as string).then(async (answered) => {
-                            loadDeals();
-                            await Promise.all([loadConversationData(), loadMessages(true)]);
-                            if (answered !== false) setNodeAnswered(true);
-                        });
+                // In place, the doorbell is a push from that community (utils/push-notifications.ts PUSH_RECEIVED_EVENT): the
+                // socket is the community in use's.
+                wsSub = DeviceEventEmitter.addListener(at ? PUSH_RECEIVED_EVENT : 'ws_activity', () => {
+                    if (active && AppState.currentState === 'active') {
+                        syncSingleConversation(id as string, at).then(afterSingle);
+                        // In place, a push may be a deal's step with no line of its own (a standing deal's ask).
+                        if (at) void askDealsRef.current();
                     }
                 });
             }
             return () => {
+                active = false;
+                inViewRef.current = false;
                 if (interval) clearInterval(interval);
                 if (appStateSub) appStateSub.remove();
                 if (sub) sub.remove();
                 if (wsSub) wsSub.remove();
+                // Left: that community's copy open in place closes, and opens for nothing until the chat is back (or its key
+                // code screen holds it: then it closes as that screen goes).
+                if (at) void leaveChatInPlace(at);
             };
-        }, [id, identity, loadConversationData, loadDeals])
+        }, [id, identity, loadConversationData, dealsRerun, at])
     );
 
     // Change signature for the poll-tick compare in loadMessages: every field that
@@ -696,30 +901,49 @@ function ChatScreen({ id }: { id: string }) {
     ).join('\u0002');
 
     const loadMessages = async (isBackgroundPoll = false) => {
+        // Left (the focus effect's cleanup): nothing is read or asked, and one still on its way stops at the next step below
+        // (#3305 review). In place, db.ts refuses that community's copy from the leave on as well (leaveChatInPlace).
+        if (!inViewRef.current) return;
+        // The fact line (slice N3): how long the oldest line unread here waited, read once on this screen from the phone's own
+        // copy, before the thread is read and marked read below, so the named line's effect (after the first read) already
+        // knows. Here, above the key check, which stays straight before the thread's read. Nothing read: no fact line, and
+        // the thread reads as always.
+        if (waitedRef.current === undefined && identity?.publicKey) {
+            try {
+                waitedRef.current = notifyWaitedDays(await oldestUnreadAt(id as string, identity.publicKey, at), Date.now());
+            } catch {
+                waitedRef.current = null;
+            }
+            if (!inViewRef.current) return;
+        }
         // The key check first (DESIGN-dm-key-signal-model §7 S1): it applies the resting rule, so a person not marked
         // verified has already moved to the new key when the thread is read, and no frame shows the paused box or the
         // "Sent from the new key" line for them. Unreadable pins: the banner stays as it was (undefined), and a send says why
         // it refused. A rule-5 record comes back as a change too (unplaced).
-        const change = await getDmKeyChange(id as string).catch(() => undefined);
+        const change = await getDmKeyChange(id as string, at).catch(() => undefined);
         // Read after the check, so it sees the pin as the resting rule left it. Reads only; unreadable pins keep what showed.
-        const codeInfo = await getDmKeyCodeInfo(id as string).catch(() => undefined);
+        const codeInfo = await getDmKeyCodeInfo(id as string, at).catch(() => undefined);
         let data: any[];
         try {
-            data = await getMessages(id as string, { limit: msgLimitRef.current, notices: true });
+            data = await getMessages(id as string, { limit: msgLimitRef.current, notices: true, community: at });
             setLoadError(null);
         } catch (e: any) {
+            // A read refused because the chat was left meanwhile (in place: its copy is closed) is not this chat's error.
+            if (!inViewRef.current) return;
             console.warn('[Chat] Could not read this conversation:', e?.message || e);
             setLoadError(e?.message || t('Could not open this chat.'));
             return;
         } finally {
             setFirstLoadDone(true);
         }
+        // Left while it read: not marked read, nothing asked of the chat's server, nothing shown.
+        if (!inViewRef.current) return;
         // Lines only: the key-changed notices are the phone's own and don't count toward the history window.
         messagesLenRef.current = data.filter((m: any) => !m.keyChangedNotice).length;
         if (change !== undefined) setKeyChange(change);
         if (codeInfo !== undefined) setPeerVerified(dmKeyCodeShowsVerified(codeInfo, keyCodeOf(codeInfo?.peer)));
         if (identity?.publicKey) {
-            await markConversationRead(id as string, identity.publicKey).catch(() => {});
+            await markConversationRead(id as string, identity.publicKey, at).catch(() => {});
         }
 
         setMessages(prev => {
@@ -741,9 +965,9 @@ function ChatScreen({ id }: { id: string }) {
     // moves only to the key whose code the banner showed: if the node offered another meanwhile, nothing moves.
     const handleContinueWithNewKey = async (peer: string) => {
         try {
-            const moved = await acceptOfferedPeer(id as string, peer);
+            const moved = await acceptOfferedPeer(id as string, peer, at);
             if (!moved) {
-                const now = await getDmKeyChange(id as string).catch(() => undefined);
+                const now = await getDmKeyChange(id as string, at).catch(() => undefined);
                 if (now === null) Alert.alert(t('Nothing changed'), t('This chat no longer offers that key, so nothing was moved.'));
                 else Alert.alert(t('Nothing changed'), t('The key on offer changed while you were checking. Look at the new code and check it again.'));
             }
@@ -781,17 +1005,17 @@ function ChatScreen({ id }: { id: string }) {
         if (cancellingRequest) return;
         setCancellingRequest(true);
         try {
-            const answer = await decideMessageRequest(String(id), 'cancel');
+            const answer = await decideMessageRequest(String(id), 'cancel', at);
             const nextRequest = answer.request ?? { ...convRow?.request, nextLineIsRequest: true };
             setConvRow((prev: any) => prev ? { ...prev, request: nextRequest } : prev);
             if (messages.length > 0) {
                 for (const m of messages) {
                     if (m.keyChangedNotice) continue;
-                    await deleteLocalMessage(m.id).catch(() => {});
+                    await deleteLocalMessage(m.id, at).catch(() => {});
                 }
             }
             await loadMessages(true);
-            void syncSingleConversation(String(id));
+            void syncSingleConversation(String(id), at);
         } catch (e: any) {
             Alert.alert(t('Could not cancel request'), e.message ? chatLineWords(e.message) : t('That did not go through. Please try again.'));
         } finally {
@@ -803,8 +1027,25 @@ function ChatScreen({ id }: { id: string }) {
     // the other accepts. Not an edit of that line, which the node and the web allow (PR #2540 review 4394827275).
     const requestLine = requestMode === 'to-me' ? requestLineIn(messages, identity?.publicKey, heldRequest?.at) : null;
     // With no line here, only the node's word says none is left: this phone may just not have it yet.
+    // In place too (slice S3): its report and block go to the chat's own community (submitLineReport, `at`).
     const canReportRequest = !!requestLine || nodeAnswered;
     const requestHoldsSends = requestMode === 'to-me' || requestMode === 'mine-loading' || (requestMode === 'mine-waiting' && !editingMessage);
+    // The named line at the member's own moment (slice N2a; core's rule says whether: each kind once on a phone, one soft ask
+    // a day, never after the phone's no): "Hear when {name} answers." under my first message sent, "Hear when {name} writes
+    // again." under their line read here (a request accepted included), "Hear when {name} says yes." after a request on
+    // their listing (app/post/[id].tsx hands that moment over; it waits for a line to hang under). One per visit.
+    // A visit is while the chat is in front: a screen opened over it (a profile, a listing) and back, and the line is gone.
+    const inFront = useScreenShowing();
+    const notify = useNotifyLine(identity?.publicKey, inFront);
+    const namedFor = convRow && peerPubkey ? peerName : null;
+    const momentRef = useRef<NotifyLineOffer | null>(null);
+    /** Whole days the oldest unread line waited when this screen first read the thread (core notifyWaitedDays); undefined: not read yet. */
+    const waitedRef = useRef<number | null | undefined>(undefined);
+    useEffect(() => {
+        const m = takeNotifyMoment(chatMoment(String(id)));
+        if (m) momentRef.current = m;
+    }, [id]);
+
     // Asked before the composer empties the box, so a refused send keeps what was typed.
     const canSendNow = () => !!identity?.publicKey && !isPeerBlocked && !keyChangePending && !sendingRef.current && !requestLineId && !requestHoldsSends;
 
@@ -822,7 +1063,7 @@ function ChatScreen({ id }: { id: string }) {
         const wasEditing = editingMessage;
         try {
             if (wasEditing) {
-                await withTimeout(editMessage(id as string, wasEditing.id, currentDraft), 15_000, t('Editing is taking too long — please try again.'));
+                await withTimeout(editMessage(id as string, wasEditing.id, currentDraft, at), 15_000, t('Editing is taking too long — please try again.'));
                 setEditingMessage(null);
                 loadMessages(true);
             } else {
@@ -833,11 +1074,13 @@ function ChatScreen({ id }: { id: string }) {
                 // The listing the member came from (Message on a Need or an Offer) goes with this line, sealed beside its words; the
                 // chip is spent once the line is written, and the line itself holds it from there, so a Resend carries it too.
                 const about = chatAboutDrafts.get(String(id));
-                const sentId = await withTimeout(insertMessage(id as string, identity.publicKey, currentDraft, metadata, undefined, about), 15_000, t('Sending is taking too long — please try again.'));
+                const sentId = await withTimeout(insertMessage(id as string, identity.publicKey, currentDraft, metadata, undefined, about, at), 15_000, t('Sending is taking too long — please try again.'));
                 if (about) chatAboutDrafts.drop(String(id));
                 setReplyToMessage(null);
                 // Written here and on its way: the chat waits only once the node has taken it (the effect above).
                 if (requestMode === 'mine-unsent' && typeof sentId === 'string') setRequestLineId(sentId);
+                // A request's moment, if one waits, takes this line instead (the effect below).
+                if (typeof sentId === 'string' && namedFor && !momentRef.current) void notify.offer({ kind: 'answer', name: namedFor, anchor: sentId, align: 'end' });
                 loadMessages();
             }
             setLockNotice(null);
@@ -871,7 +1114,7 @@ function ChatScreen({ id }: { id: string }) {
             { text: t('Cancel'), style: 'cancel' },
             { text: t('Delete'), style: 'destructive', onPress: async () => {
                 try {
-                    await deleteMessageApi(item.id);
+                    await deleteMessageApi(item.id, at);
                     hapticSuccess();
                     loadMessages(true);
                 } catch (e: any) {
@@ -886,7 +1129,7 @@ function ChatScreen({ id }: { id: string }) {
         setMuteOpen(false);
         setMenuOpen(false);
         try {
-            const res = await muteChatApi(id as string, duration);
+            const res = await muteChatApi(id as string, duration, at);
             setMute(duration === 'off' ? null : (res?.mute ?? { conversationId: String(id), mutedUntil: null, always: duration === 'always' }));
         } catch (e: any) {
             Alert.alert(t('Not changed'), chatActionErrorMessage(e));
@@ -907,7 +1150,7 @@ function ChatScreen({ id }: { id: string }) {
             : t('This message could not be sent.');
         Alert.alert(t('Message not delivered'), errorText, [
             { text: t('Discard'), style: 'destructive', onPress: async () => {
-                await deleteLocalMessage(item.id).catch(() => {});
+                await deleteLocalMessage(item.id, at).catch(() => {});
                 loadMessages(true);
             }},
             { text: t('Resend'), onPress: async () => {
@@ -922,7 +1165,7 @@ function ChatScreen({ id }: { id: string }) {
                     // of a duplicate the peer sees twice. insertMessage replaces the
                     // failed row only once the words are locked, so a resend that
                     // can't be locked leaves it here to try again.
-                    const sentId = await insertMessage(id as string, identity.publicKey, item.text, metaStr, item.id);
+                    const sentId = await insertMessage(id as string, identity.publicKey, item.text, metaStr, item.id, undefined, at);
                     if (requestMode === 'mine-unsent' && typeof sentId === 'string') setRequestLineId(sentId);
                     setLockNotice(null);
                 } catch (e: any) {
@@ -942,8 +1185,9 @@ function ChatScreen({ id }: { id: string }) {
     // the same line id (`lineId`, the recording's own) on every try, and the 60 s gives the send up for real (its POST
     // aborted, nothing written here after), so a Send after a timeout is the node's duplicate, never a second message.
     const sendVoice = async (voice: VoiceInput, lineId: string) => {
-        // The community no longer says it takes voice messages (asked again since the recording began): kept, not sent.
-        if (!voiceHereRef.current) {
+        // The community no longer says it takes voice messages (asked again since the recording began): kept, not sent. Never
+        // in place (slice S2): a voice message goes to the community in use.
+        if (!voiceHereRef.current || at) {
             const why = t(VOICE_LINES_WORDS.notTaken);
             setLockNotice(why);
             throw new VoiceNotSentError(why);
@@ -970,7 +1214,8 @@ function ChatScreen({ id }: { id: string }) {
     };
 
     const pickAndSendImage = async () => {
-        if (!identity?.publicKey || sendingRef.current) return;
+        // Photos go to the community in use: not offered in place (slice S2).
+        if (!identity?.publicKey || sendingRef.current || at) return;
         if (!requestTakesPhoto(requestMode) || requestLineId) return;
         // Same phantom-keyboard hazard as the review modal: the source-picker Alert and
         // the image-picker Activity are separate windows — hide the keyboard first.
@@ -1020,6 +1265,7 @@ function ChatScreen({ id }: { id: string }) {
     };
 
     const handleReleaseCredits = async () => {
+        // In place (slice S6c) it is released in the deal's own community, by name (`at`), never in the one in use.
         if (!pendingTx || !identity?.publicKey) return;
         await KeyboardController.dismiss(); // Alert = separate window; see review-modal note
         // English writes one form for both; a language with more forms has them.
@@ -1034,7 +1280,7 @@ function ChatScreen({ id }: { id: string }) {
                     onPress: async () => {
                         setActionLoading(true);
                         try {
-                            await completeMarketplaceTransaction(pendingTx.id, identity.publicKey);
+                            await whileChatInPlace(at, () => completeMarketplaceTransaction(pendingTx.id, identity.publicKey, undefined, at));
                             hapticSuccess();
                             Alert.alert(t('Success'), t('The Beans have been released!'));
                             
@@ -1049,14 +1295,17 @@ function ChatScreen({ id }: { id: string }) {
                             }
                             
                             // Refresh conversation state
-                            syncSingleConversation(id as string).then(() => {
+                            syncSingleConversation(id as string, at).then(() => {
                                 loadConversationData();
                                 loadDeals();
                                 loadMessages(true);
                             });
+                            void askDeals();
                         } catch (e: any) {
                             hapticWarning();
                             Alert.alert(t('Failed'), e.message ? signedRequestWords(e.message) : t('Could not release the Beans.'));
+                            // No answer, or a refusal: what became of it is that community's word, asked again.
+                            void askDeals();
                         } finally {
                             setActionLoading(false);
                         }
@@ -1067,6 +1316,7 @@ function ChatScreen({ id }: { id: string }) {
     };
 
     const handleCancelEscrow = async () => {
+        // In place (slice S6c), in the deal's own community, as the release above.
         if (!pendingTx || !identity?.publicKey) return;
         await KeyboardController.dismiss();
         Alert.alert(
@@ -1080,17 +1330,19 @@ function ChatScreen({ id }: { id: string }) {
                     onPress: async () => {
                         setActionLoading(true);
                         try {
-                            await cancelMarketplaceTransaction(pendingTx.id, identity.publicKey);
+                            await whileChatInPlace(at, () => cancelMarketplaceTransaction(pendingTx.id, identity.publicKey, at));
                             hapticWarning();
                             Alert.alert(t('Cancelled'), t('The hold has been cancelled and the Beans refunded.'));
-                            syncSingleConversation(id as string).then(() => {
+                            syncSingleConversation(id as string, at).then(() => {
                                 loadConversationData();
                                 loadDeals();
                                 loadMessages(true);
                             });
+                            void askDeals();
                         } catch (e: any) {
                             hapticWarning();
                             Alert.alert(t('Failed'), e.message ? signedRequestWords(e.message) : t('Could not cancel the hold.'));
+                            void askDeals();
                         } finally {
                             setActionLoading(false);
                         }
@@ -1106,20 +1358,31 @@ function ChatScreen({ id }: { id: string }) {
     // answer (core's dealStep `to-answer`: the web's strip carries it too, and Talk's Action Required counts it, so the chat
     // it opens must show it). My own request, a declined one and a stranger's are not here.
     const myKey = identity?.publicKey;
+    // In place (slice S6c) that community's copy may not hold a deal's listing: whose it is, and its kind, as its node says them.
+    const shownDeals = React.useMemo(() => (at ? deals.map(d => ({
+        ...d,
+        postAuthorPublicKey: d.postAuthorPublicKey ?? dealsThere.ids.get(d.txId)?.postAuthorPublicKey,
+        postType: d.postType ?? dealsThere.ids.get(d.txId)?.postType,
+    })) : deals), [deals, dealsThere, at]);
     // Which deals and which buttons are core's one rule (dealMoves, through utils/deal-rows): a standing deal's rows never
     // show Release or Cancel, and only its first period asks for a review (DESIGN-standing-deals-upfront-fable §0, §3).
     const activeDeals = React.useMemo(
-        () => (myKey ? deals.filter(d => isChatStripDeal(d, myKey)) : []),
-        [deals, myKey]
+        () => (myKey ? shownDeals.filter(d => isChatStripDeal(d, myKey)) : []),
+        [shownDeals, myKey]
     );
+    // The deals a money step may show on: in place (slice S6c), those their own community has answered this visit.
+    const actDeals = React.useMemo(() => (at ? shownDeals.filter(d => answeredThere(dealsThere, d)) : shownDeals), [shownDeals, dealsThere, at]);
+    // A standing deal's panel is on its listing's page, which doesn't open in place: there it is here, over the cards.
+    const standing = React.useMemo(() => (at && myKey ? shownDeals.filter(d => isLiveStanding(localDealRow(d, myKey))) : []), [shownDeals, at, myKey]);
+    const standingThere = standing.filter(d => answeredThere(dealsThere, d));
 
     // The inline bar's deal, as core reads it: Release and Cancel only where dealMoves offers them. A deal the phone hasn't
     // read yet shows no bar (never a button the node would refuse).
     const pendingMoves = React.useMemo(() => {
         if (!pendingTx || !myKey) return null;
-        const d = deals.find(x => x.txId === pendingTx.id);
+        const d = actDeals.find(x => x.txId === pendingTx.id);
         return d ? localDealMoves(d, myKey) : null;
-    }, [deals, pendingTx, myKey]);
+    }, [actDeals, pendingTx, myKey]);
     const showInlineBar = !!pendingTx && !!pendingMoves?.release && postContext?.status === 'pending';
 
     // Filter out the deal from the top strip if it is currently displayed in the richer bottom Inline Action Bar
@@ -1135,10 +1398,10 @@ function ChatScreen({ id }: { id: string }) {
         let selectedDeal = null;
         const me = identity?.publicKey ?? '';
         if (focusTx) {
-            selectedDeal = deals.find(d => d.txId === focusTx && (localDealMoves(d, me)?.cancelHold || localDealMoves(d, me)?.release));
+            selectedDeal = actDeals.find(d => d.txId === focusTx && (localDealMoves(d, me)?.cancelHold || localDealMoves(d, me)?.release));
         }
         if (!selectedDeal) {
-            selectedDeal = deals.find(d => localDealMoves(d, me)?.release);
+            selectedDeal = actDeals.find(d => localDealMoves(d, me)?.release);
         }
 
         if (selectedDeal) {
@@ -1158,7 +1421,7 @@ function ChatScreen({ id }: { id: string }) {
             setPendingTx(null);
             setPostContext(null);
         }
-    }, [deals, isDynamicContext, focusTx, identity?.publicKey]);
+    }, [actDeals, isDynamicContext, focusTx, identity?.publicKey]);
 
     // postId -> item title, so escrow events can be labelled by deal in the merged timeline.
     const dealTitleByPostId = React.useMemo(() => {
@@ -1176,15 +1439,17 @@ function ChatScreen({ id }: { id: string }) {
             { text: t('Release'), style: 'destructive', onPress: async () => {
                 setActionLoading(true);
                 try {
-                    await completeMarketplaceTransaction(txId, identity.publicKey);
+                    await whileChatInPlace(at, () => completeMarketplaceTransaction(txId, identity.publicKey, undefined, at));
                     hapticSuccess();
                     if (peerPubkey) setPromptReviewForTx({ txId, targetPubkey: peerPubkey, targetCallsign: peerName });
-                    await syncSingleConversation(id as string);
+                    await syncSingleConversation(id as string, at);
+                    await askDeals();
                     await loadDeals();
                     loadMessages(true);
                 } catch (e: any) {
                     hapticWarning();
                     Alert.alert(t('Failed'), e.message ? signedRequestWords(e.message) : t('Could not release the Beans.'));
+                    void askDeals();
                 } finally { setActionLoading(false); }
             }}
         ]);
@@ -1198,14 +1463,16 @@ function ChatScreen({ id }: { id: string }) {
             { text: t('Cancel Deal'), style: 'destructive', onPress: async () => {
                 setActionLoading(true);
                 try {
-                    await cancelMarketplaceTransaction(txId, identity.publicKey);
+                    await whileChatInPlace(at, () => cancelMarketplaceTransaction(txId, identity.publicKey, at));
                     hapticWarning();
-                    await syncSingleConversation(id as string);
+                    await syncSingleConversation(id as string, at);
+                    await askDeals();
                     await loadDeals();
                     loadMessages(true);
                 } catch (e: any) {
                     hapticWarning();
                     Alert.alert(t('Failed'), e.message ? signedRequestWords(e.message) : t('Could not cancel.'));
+                    void askDeals();
                 } finally { setActionLoading(false); }
             }}
         ]);
@@ -1215,14 +1482,120 @@ function ChatScreen({ id }: { id: string }) {
         if (peerPubkey) setPromptReviewForTx({ txId: deal.txId, targetPubkey: peerPubkey, targetCallsign: peerName });
     };
 
+    // ---- In place (slice S6c): a standing deal's steps, and what isn't done here ----
+
+    // Stop, as the listing's page asks it (the panel confirms, in core's words), asked of the deal's own community.
+    const stopThere = async (standingId: string) => {
+        if (!myKey) return;
+        setActionLoading(true);
+        try {
+            await whileChatInPlace(at, () => stopStandingDeal(standingId, myKey, at));
+            hapticSuccess();
+        } catch (e: any) {
+            hapticWarning();
+            Alert.alert(t('Failed'), e?.message ? signedRequestWords(e.message) : t('Something went wrong. Try again in a moment.'));
+        } finally {
+            await askDeals();
+            setActionLoading(false);
+        }
+    };
+    // A short week's lowering, ask, answer or take-back: a refusal goes back to the panel in words, which shows it.
+    const lowerThere = async (step: StandingLowerStep) => {
+        try {
+            await whileChatInPlace(at, async () => {
+                if (step.move === 'lower') await lowerStandingPeriod(step.standingId, step.changeId, step.periodNo, step.beans_c, myKey, at);
+                else if (step.move === 'answer') await answerStandingAsk(step.standingId, step.changeId, step.yes, myKey, at);
+                else await withdrawStandingAsk(step.standingId, step.changeId, myKey, at);
+            });
+        } catch (e: any) {
+            hapticWarning();
+            void askDeals();
+            throw new Error(e?.message ? signedRequestWords(e.message) : t('Something went wrong. Try again in a moment.'));
+        }
+        hapticSuccess();
+        // Wait a little for that community's word, so the card doesn't offer the same step again meanwhile; never long.
+        await Promise.race([askDeals(), new Promise(done => setTimeout(done, 5000))]);
+    };
+    // A listing (its deal's requests are answered there too) opens in its own community: says so, and one tap moves the phone
+    // there through the one switch (utils/open-in-community.ts). A second tap while it moves does nothing.
+    const movingThere = useRef(false);
+    const openThere = async (postId: string, txId?: string) => {
+        // Its id is that community's data: only one in the shape of a listing's id makes a route (#3363 N2).
+        const route = postRoute(postId);
+        if (!inPlace || !identity?.publicKey || !route || movingThere.current) return;
+        movingThere.current = true;
+        try {
+            const moved = await openInCommunity(inPlace.community, `${route}${txId ? `?txId=${encodeURIComponent(txId)}` : ''}`, identity.publicKey, recheck);
+            if (moved !== 'switched') Alert.alert(inPlace.name, t('Something went wrong. Try again in a moment.'));
+        } finally {
+            movingThere.current = false;
+        }
+    };
+    const offerThere = async (title: string | null | undefined, postId: string, txId?: string) => {
+        // No move is offered for an id that is no listing's.
+        if (!inPlace || !postRoute(postId)) return;
+        await Promise.race([KeyboardController.dismiss(), new Promise(r => setTimeout(r, 400))]);
+        Alert.alert(inPlace.name, t('{title} is in {community}. Opens that community.', { title: title || t('Deal'), community: inPlace.name }), [
+            { text: t('Cancel'), style: 'cancel' },
+            { text: t('Open {community} ›', { community: inPlace.name }), onPress: () => { void openThere(postId, txId); } },
+        ]);
+    };
+    /** A listing named in this chat: its page, or in place the offer to open it in its own community. */
+    const openListing = (postId: string, title?: string | null, txId?: string) => {
+        if (at) void offerThere(title, postId, txId);
+        else if (txId) router.push({ pathname: '/post/[id]', params: { id: postId, txId } });
+        else router.push(`/post/${postId}`);
+    };
+
     // ⚡ Bolt: O(1) Map lookup for parent messages in reply threads instead of repeated O(M) .find() scans
     const messagesById = React.useMemo(() => new Map(messages.map(m => [m.id, m])), [messages]);
 
     // Day pills interleaved, then reversed for the inverted list. Shared with every chat so a group's
     // Today / Yesterday / "Mon, 12 May" reads exactly like a DM's (utils/chat-actions).
     const listItems = React.useMemo(() => buildChatListItems(messages), [messages]);
+    // "Not seen yet." under my newest line the other person hasn't seen or answered (core notSeenInThread, slice N4): from
+    // the tick and the times only, the same whoever they are. A notice, a node's line or one shown as nobody's is passed
+    // over, and so is a deleted line (nothing left to see); a line still sending or failed has its own mark. Never while the
+    // chat is a message request: the sender is told only what the node said, and it withholds the other's cursor until they
+    // accept (engine/dm-requests.ts). Worked out when the thread changes.
+    const notSeen = React.useMemo(() => {
+        const myKey = identity?.publicKey;
+        if (!myKey || requestMode !== 'none') return null;
+        const found = notSeenInThread(messages.map((m: any) => ({
+            mine: m.senderId === myKey && !!m.outgoing,
+            at: m.rawTimestamp,
+            seen: !!m.readByPeer,
+            delivered: !m.sendState,
+            counts: !m.keyChangedNotice && m.type !== 'system' && m.senderId !== 'SYSTEM' && !m.unattributed && !m.fromOfferedKey && !isTombstone(m),
+        })), Date.now());
+        return found ? { id: messages[found.index]?.id as string, notSeen: found.notSeen } : null;
+    }, [messages, identity?.publicKey, requestMode]);
+    // The newest line the named line can hang under: a person's, never a notice, a node's line or a deleted one.
+    const newestLine = React.useMemo(() => {
+        for (let i = messages.length - 1; i >= 0; i--) {
+            const m: any = messages[i];
+            if (m.keyChangedNotice || m.type === 'system' || m.senderId === 'SYSTEM' || m.unattributed || m.fromOfferedKey || isTombstone(m)) continue;
+            return { id: String(m.id), mine: !!identity?.publicKey && m.senderId === identity.publicKey };
+        }
+        return null;
+    }, [messages, identity?.publicKey]);
+    useEffect(() => {
+        if (!firstLoadDone || !namedFor || !newestLine || isPeerBlocked || keyChangePending) return;
+        const moment = momentRef.current;
+        if (moment) {
+            momentRef.current = null;
+            void notify.offer({ ...moment, name: moment.name || namedFor, anchor: newestLine.id, align: newestLine.mine ? 'end' : 'start' });
+        } else if (!newestLine.mine && requestMode === 'none') {
+            const again: NotifyLineOffer = { kind: 'again', name: namedFor, anchor: newestLine.id };
+            // It waited a day or more: "This waited 2 days for you. Tell me next time ›" in the named line's place, never both
+            // (amend1 §4.3). Where core's rule won't have the fact line (shown in the last 30 days), the named line as before.
+            const days = waitedRef.current;
+            if (days) void notify.offer({ ...again, fact: days }).then((ok) => { if (!ok) void notify.offer(again); });
+            else void notify.offer(again);
+        }
+    }, [firstLoadDone, namedFor, newestLine?.id, requestMode, isPeerBlocked, keyChangePending]);
     // The listings the messages name (Message on a listing; core chat-about.ts), as this member can read them.
-    const aboutListings = useAboutListings(React.useMemo(() => messages.filter((m) => m.about).map((m) => m.about.postId as string), [messages]));
+    const aboutListings = useAboutListings(React.useMemo(() => (at ? [] : messages.filter((m) => m.about).map((m) => m.about.postId as string)), [messages, at]));
 
     // Who this member is in this chat. The one place the action rules are asked, so a DM and a group chat
     // can never disagree about what tapping a bubble offers.
@@ -1231,18 +1604,20 @@ function ChatScreen({ id }: { id: string }) {
         myPubkey: identity?.publicKey ?? null,
         canPost: !isPeerBlocked,
         isModerator: false,
+        // A report goes to the moderators of the chat's own community: in place, that community's (slice S3).
         reportsLines: true,
     }), [identity?.publicKey, isPeerBlocked]);
 
     // One line reported to the moderators, as its sender's signature and these words (core dm-line-report.ts). `blocks`:
     // Report on a request, which blocks its sender too (utils/request-report.ts). The sheet stays under the dialog until OK.
+    // In place (slice S3), every part of it goes to the chat's own community by name (`at`), never the one in use.
     const submitLineReport = async (reason: string) => {
         if (!reportingLine) return;
         const { item, blocks } = reportingLine;
         try {
             let outcome: RequestReportOutcome = 'reported';
-            if (blocks) outcome = await reportRequestAndBlock(String(id), item, blocks, reason, identity?.publicKey ?? '');
-            else await reportDmLine(String(id), String(item.id), wordsOfLine(item), reason);
+            if (blocks) outcome = await reportRequestAndBlock(String(id), item, blocks, reason, identity?.publicKey ?? '', ...(at ? [at] as const : [] as const));
+            else await reportDmLine(String(id), String(item.id), wordsOfLine(item), reason, at);
             hapticSuccess();
             const notSent = outcome === 'reported' ? null : requestReportNotSentWords(outcome);
             // A report that did not go whole still blocked them (each such sentence ends "They are blocked."): that is the title,
@@ -1311,19 +1686,20 @@ function ChatScreen({ id }: { id: string }) {
                 </View>
                 <Text style={chat.systemTimestamp}>{messageTime(item)}</Text>
 
-                {/* Inline post link — only when it points somewhere the sticky header doesn't already cover */}
+                {/* Inline post link — only when it points somewhere the sticky header doesn't already cover. In place (slice
+                    S6c) it offers the listing's own community: the listing screen reads the community in use. */}
                 {item.metadata?.postId && item.metadata.postId !== postContext?.id && (
                     <Pressable
                         accessibilityRole="button"
                         style={chat.systemActionBtn}
-                        onPress={() => router.push(`/post/${item.metadata.postId}`)}
+                        onPress={() => openListing(item.metadata.postId, dealTitleByPostId[item.metadata.postId])}
                     >
                         <MaterialCommunityIcons name="tag-outline" size={14} color={colors.brand.primary} style={{ marginRight: 4 }} />
                         <Text style={chat.systemActionText}>{t('View Post')}</Text>
                     </Pressable>
                 )}
 
-                {item.systemType === 'ESCROW_RELEASED' && item.metadata?.postId && (() => {
+                {!at && item.systemType === 'ESCROW_RELEASED' && item.metadata?.postId && (() => {
                     // This line's own trade: its transactionId, or for an older line the one that finished with it — the
                     // same rule the web reads it by (review #1980 B1).
                     const lineTxId = releaseLineTradeId(myCompletedTrades, item.metadata, item.rawTimestamp, identity?.publicKey, peerPubkey);
@@ -1399,7 +1775,7 @@ function ChatScreen({ id }: { id: string }) {
     );
 
     // The key code screen for this chat (DESIGN-dm-key-signal-model §3): from the ⋯ menu and from a key-changed notice.
-    const openKeyCode = () => router.push({ pathname: '/chat/key-code', params: { id: String(id) } });
+    const openKeyCode = () => router.push({ pathname: '/chat/key-code', params: at ? { id: String(id), community: at } : { id: String(id) } });
 
     const renderMessage = (item: any) => {
         // The phone's own notice that the key changed and the chat carried on (a person not marked verified): never anyone's words.
@@ -1421,7 +1797,7 @@ function ChatScreen({ id }: { id: string }) {
         const handleEmojiSelect = async (emoji: string) => {
             if (!identity?.publicKey || inRequest) return;
             try {
-                await toggleMessageReactionApi(item.id, identity.publicKey, emoji);
+                await toggleMessageReactionApi(item.id, identity.publicKey, emoji, at);
                 hapticSuccess();
                 setActiveEmojiPickerId(null);
                 setActiveMessageActionsId(null);
@@ -1499,7 +1875,7 @@ function ChatScreen({ id }: { id: string }) {
             )
         ) : null;
 
-        return (
+        const row = (
             <ChatMessageRow
                 item={item}
                 kind="dm"
@@ -1524,7 +1900,7 @@ function ChatScreen({ id }: { id: string }) {
                 editing={editingMessage?.id === item.id}
                 quote={quote}
                 about={item.about ? (
-                    <ChatAboutCard about={item.about} live={aboutListings.get(item.about.postId)} isMe={isMe} onOpen={(postId) => router.push(`/post/${postId}`)} />
+                    <ChatAboutCard about={item.about} live={aboutListings.get(item.about.postId)} isMe={isMe} onOpen={(postId) => openListing(postId, item.about.title)} />
                 ) : null}
                 attachment={item.type === 'image' ? (requestMode === 'to-me' ? (
                     // A request waiting for this member: the photo stays closed, and isn't even fetched, until they accept
@@ -1534,14 +1910,14 @@ function ChatScreen({ id }: { id: string }) {
                     </Text>
                 ) : (
                     // oldLine: conversion code, log row OLDCHAT, remove after 12 Dec 2026.
-                    <ChatImage conversationId={id as string} messageId={item.id} onOpen={openImageViewer} oldLine={!!item.oldLine} keyContext={dmKeyContextOf(keyChange)} />
+                    <ChatImage conversationId={id as string} messageId={item.id} onOpen={openImageViewer} oldLine={!!item.oldLine} keyContext={dmKeyContextOf(keyChange)} community={at} />
                 )) : item.type === 'voice' && !item.oldLine ? (requestMode === 'to-me' ? (
                     // No voice message comes from a request (design §3.5): one that came anyway stays closed, unfetched.
                     <Text testID="request-voice-closed" style={{ color: colors.text.muted, fontStyle: 'italic', padding: 8 }}>
                         <Text aria-hidden={true} importantForAccessibility="no">🎤 </Text>{t('Voice message: shown when you accept')}
                     </Text>
                 ) : (
-                    <VoiceBubble messageId={item.id} isMe={isMe} load={() => getDecryptedVoice(id as string, item.id)} />
+                    <VoiceBubble messageId={item.id} isMe={isMe} load={() => getDecryptedVoice(id as string, item.id, at)} />
                 )) : null}
                 status={status}
                 footer={((item.type === 'image' || item.type === 'voice') && !item.text) || item.integrityNote ? (
@@ -1571,6 +1947,17 @@ function ChatScreen({ id }: { id: string }) {
                 ) : null}
             />
         );
+        // The other person's name only once the chat has said it (never "Loading..."); before, "them".
+        const notSeenText = notSeen && notSeen.id === item.id ? notSeenWords(notSeen.notSeen, convRow ? peerName : null) : null;
+        // Never in a chat blocked, or paused on a new key, since the line was offered (both are read after the thread).
+        const named = notify.line?.anchor === item.id && !isPeerBlocked && !keyChangePending ? notify.view : null;
+        return notSeenText || named ? (
+            <View>
+                {row}
+                {notSeenText ? <NotSeenLine text={notSeenText} /> : null}
+                {named}
+            </View>
+        ) : row;
     };
 
     const menuItems: ChatMenuItem[] = [
@@ -1582,7 +1969,8 @@ function ChatScreen({ id }: { id: string }) {
         {
             icon: 'account-outline',
             label: t('View profile'),
-            hidden: !peerPubkey,
+            // The profile screen reads the community in use: not offered in place (slice S2).
+            hidden: !peerPubkey || !!at,
             onPress: () => {
                 setMenuOpen(false);
                 if (peerPubkey) router.push({ pathname: '/public-profile', params: { publicKey: peerPubkey, callsign: peerName } });
@@ -1610,7 +1998,7 @@ function ChatScreen({ id }: { id: string }) {
                 <Pressable
                     accessibilityRole="button"
                     onPress={() => {
-                        if (peerPubkey) {
+                        if (peerPubkey && !at) {
                             router.push({
                                 pathname: '/public-profile',
                                 params: { publicKey: peerPubkey, callsign: peerName }
@@ -1627,6 +2015,8 @@ function ChatScreen({ id }: { id: string }) {
                     />
                     <View style={styles.headerTextContainer}>
                         <Text style={styles.headerTitle} numberOfLines={1}>{peerName}</Text>
+                        {/* In place (slice S2): the community this chat lives in, its name as the phone saved it, in grey. */}
+                        {inPlace?.name ? <Text style={styles.headerCommunity} numberOfLines={1} testID="chat-in-place-community">{inPlace.name}</Text> : null}
                         <View style={styles.headerSubtitleRow}>
                             <Text style={[styles.headerSubtitle, styles.headerSubtitleText]} numberOfLines={1}>
                                 {isEncrypted ? t('🔒 End-to-end encrypted') : t('Connected via your community')}
@@ -1662,6 +2052,23 @@ function ChatScreen({ id }: { id: string }) {
                 barsRoom={fit.bars}
             >
 
+            {/* In place (slice S6c): this person's standing deals, and the one line that says their community didn't answer
+                about its deals (their money steps wait for its word), with the next try. */}
+            {standingThere.map(d => (
+                <View key={`standing-${d.txId}`} style={styles.standingThere}>
+                    <StandingPanel tx={{ ...localDealRow(d, myKey!), amount_c: d.amount_c ?? null }} actingAs={myKey!} busy={actionLoading}
+                        onStop={() => { void stopThere(String(d.standing_id)); }} onLower={lowerThere} />
+                </View>
+            ))}
+            {!!inPlace && dealsThere.state === 'failed' && (activeDeals.length > 0 || standing.length > 0) && (
+                <View style={styles.dealsUnread} testID="deals-unread">
+                    <Text style={styles.dealsUnreadText} accessibilityRole="alert">{t("Can't reach {name} right now. Check your connection and try again.", { name: inPlace.name })}</Text>
+                    <Pressable accessibilityRole="button" style={[styles.dealBtn, styles.dealBtnReview, styles.dealsUnreadBtn]} onPress={() => { void askDeals(); }}>
+                        <Text style={styles.dealBtnReviewText}>{t('Try again')}</Text>
+                    </Pressable>
+                </View>
+            )}
+
             {/* Pinned active-deals strip — per-deal actions live here (one card per live deal),
                 always visible so a Release/Review is never buried in the conversation scroll. While the key card is up it
                 sits under the card in the page they scroll as, never in the thread (DmKeyChangedPane). */}
@@ -1673,7 +2080,7 @@ function ChatScreen({ id }: { id: string }) {
                                 key={d.txId}
                                 accessibilityRole="button"
                                 style={styles.dealCard}
-                                onPress={() => d.postId && router.push({ pathname: '/post/[id]', params: { id: d.postId, txId: d.txId } })}
+                                onPress={() => d.postId && openListing(d.postId, d.postTitle, d.txId)}
                             >
                                 {/* A per-item deal says how many, as Your deals does: "3 × Solar Panels". */}
                                 <Text style={styles.dealCardTitle} numberOfLines={1}>{d.postTitle ? itemDealTitle(d, d.postTitle) : t('Deal')}</Text>
@@ -1687,9 +2094,18 @@ function ChatScreen({ id }: { id: string }) {
                                     </Text>
                                 )}
                                 {(() => {
-                                const moves = localDealMoves(d, identity!.publicKey);
+                                // In place, no step before the deal's own community has answered about it this visit.
+                                const acts = !at || answeredThere(dealsThere, d);
+                                const moves = acts ? localDealMoves(d, identity!.publicKey) : null;
+                                // What is done only there, said on the card: a request to answer, a deal that community didn't name.
+                                const onlyThere = !!inPlace && !!postRoute(d.postId) && (acts ? !!moves?.answer : dealsThere.state === 'answered');
                                 return (
                                 <View style={styles.dealCardActions}>
+                                    {onlyThere && (
+                                        <Pressable accessibilityRole="button" style={[styles.dealBtn, styles.dealBtnReview]} onPress={() => { void offerThere(d.postTitle, d.postId, d.txId); }}>
+                                            <Text style={styles.dealBtnReviewText} numberOfLines={2}>{t('Open {community} ›', { community: inPlace!.name })}</Text>
+                                        </Pressable>
+                                    )}
                                     {moves?.release && (
                                         <>
                                             <Pressable accessibilityRole="button" accessibilityLabel={d.postTitle ? t('Release Beans for {title}', { title: d.postTitle }) : t('Release Beans for deal')} style={[styles.dealBtn, styles.dealBtnRelease]} disabled={actionLoading} onPress={() => handleReleaseDeal(d.txId, d.amount_c ?? null)}>
@@ -1721,7 +2137,7 @@ function ChatScreen({ id }: { id: string }) {
 
             {/* Sticky Marketplace Header */}
             {postContext && (
-                <Pressable accessibilityRole="button" onPress={() => router.push(`/post/${postContext.id}`)} style={styles.stickyHeader}>
+                <Pressable accessibilityRole="button" onPress={() => openListing(postContext.id, postContext.title)} style={styles.stickyHeader}>
                     <View style={styles.stickyHeaderLeft}>
                         <MaterialCommunityIcons name="shopping-outline" size={24} color={colors.brand.primary} />
                         <View style={{ marginLeft: 12 }}>
@@ -1900,9 +2316,9 @@ function ChatScreen({ id }: { id: string }) {
                                     if (decidingRequest) return;
                                     setDecidingRequest(true);
                                     try {
-                                        const answer = await decideMessageRequest(String(id), 'accept');
+                                        const answer = await decideMessageRequest(String(id), 'accept', at);
                                         setConvRow((prev: any) => prev ? { ...prev, request: answer.request } : prev);
-                                        void syncSingleConversation(String(id));
+                                        void syncSingleConversation(String(id), at);
                                     } catch (e: any) {
                                         // Gone from the node (its opener cancelled it): back to Talk, as Ignore goes.
                                         if (requestIsGone(e)) { router.navigate('/(tabs)/chats'); return; }
@@ -1923,7 +2339,7 @@ function ChatScreen({ id }: { id: string }) {
                                     if (decidingRequest) return;
                                     setDecidingRequest(true);
                                     try {
-                                        await decideMessageRequest(String(id), 'ignore');
+                                        await decideMessageRequest(String(id), 'ignore', at);
                                         router.navigate('/(tabs)/chats');
                                     } catch (e: any) {
                                         if (requestIsGone(e)) { router.navigate('/(tabs)/chats'); return; }
@@ -1954,7 +2370,7 @@ function ChatScreen({ id }: { id: string }) {
                         style={[styles.waitingContainer, { marginBottom: Math.max(insets.bottom, 12) }]}
                     >
                         <Text style={styles.waitingText}>
-                            {t('Sent as a request. {name} will see it under Message requests. You can write more once they accept.', { name: peerName })}
+                            {t('Sent as a message request. {name} will see it under Message requests, without a notification. You can write again once they accept.', { name: peerName })}
                         </Text>
                         <Pressable
                             accessibilityRole="button"
@@ -1982,11 +2398,11 @@ function ChatScreen({ id }: { id: string }) {
                         maxHeight={fit.composer}
                         onVoice={voiceHere && requestMode === 'none' && !requestLineId && !editingMessage ? sendVoice : undefined}
                         voiceOwner={voiceOwner}
-                        leading={
+                        leading={at ? undefined : (
                             <Pressable accessibilityRole="button" accessibilityLabel={t('Attach image')} style={chat.attachBtn} onPress={pickAndSendImage}>
                                 <MaterialCommunityIcons name="plus-circle-outline" size={26} color={colors.text.muted} />
                             </Pressable>
-                        }
+                        )}
                     />
                 )}
                 </View>
@@ -2011,6 +2427,7 @@ function ChatScreen({ id }: { id: string }) {
                     txId={promptReviewForTx.txId}
                     targetPubkey={promptReviewForTx.targetPubkey}
                     targetCallsign={promptReviewForTx.targetCallsign}
+                    community={at}
                     onClose={() => {
                         setPromptReviewForTx(null);
                         if (triggerReview === 'true') {
@@ -2022,6 +2439,7 @@ function ChatScreen({ id }: { id: string }) {
                         setPromptReviewForTx(null);
                         loadRatedTransactions();
                         loadDeals(); // reviewed deal drops off the pinned strip
+                        void askDeals();
                         if (triggerReview === 'true') {
                             router.navigate('/(tabs)/chats');
                         }

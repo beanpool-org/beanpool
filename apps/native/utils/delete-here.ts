@@ -39,7 +39,7 @@ import { clearPendingProfileChange } from './pending-profile-sync';
 import { takeOffSavedList } from './nodes';
 import { addressSpelling, sameCommunityRecord } from './community-index';
 import { SAVED_NODES_STORE_KEY } from './storage-keys';
-import { disconnectFromVault, hasVault, vaultCopyKnown, VaultError } from './vault';
+import { disconnectFromVault, hasVault, vaultCopyKnown, vaultSignInCopyKnown, VaultError } from './vault';
 
 /** How long each community has to answer, as the phone's own membership check (NodeStatusContext). */
 export const MEMBERSHIP_TIMEOUT_MS = 8000;
@@ -71,8 +71,12 @@ export interface KeptCommunity {
 export type DeletePlan =
     /** Other communities keep the key: the delete leaves this one and the phone moves to `next`. */
     | { kind: 'this-one'; here: string; hereName: string; keeps: KeptCommunity[]; next: KeptCommunity }
-    /** The member's last community on this phone: the delete wipes the phone. */
-    | { kind: 'last'; here: string; hereName: string };
+    /**
+     * The member's last community on this phone: the delete wipes the phone. `vaultSignIn`: in a build with BeanPool's key
+     * vault, the phone knows the vault keeps a sign-in's copy of the key (utils/vault.ts `vaultSignInCopyKnown`), which
+     * decides how the confirmation names what the vault's delete removes ({@link vaultCopyGoesLine}). Absent: not known.
+     */
+    | { kind: 'last'; here: string; hereName: string; vaultSignIn?: true };
 
 /**
  * GET /api/community/membership/<key> at `community`, signed by the key as every probe is (membership-probe.ts): a
@@ -163,7 +167,9 @@ export async function planDelete(
     const hereAddress = communityAddress(here);
     const hereName = communityName(saved.find((n) => communityAddress(n.url) === hereAddress) ?? { url: here });
     const keeps = await otherCommunitiesKeeping(here, publicKey, storage, timeoutMs);
-    if (keeps.length === 0) return { kind: 'last', here, hereName };
+    if (keeps.length === 0) {
+        return hasVault() && await vaultSignInCopyKnown(publicKey) ? { kind: 'last', here, hereName, vaultSignIn: true } : { kind: 'last', here, hereName };
+    }
     // A community that said the key is a member before one that couldn't be asked.
     const next = keeps.find((c) => c.membership === 'member') ?? keeps[0];
     return { kind: 'this-one', here, hereName, keeps, next };
@@ -236,8 +242,17 @@ export const NO_OTHER_COMMUNITY_LINE =
 export const SIGN_OUT_FROM_SETTINGS_LINE =
     'To take BeanPool off this phone altogether, switch, then use Settings → Account Deletion & Sign Out → Sign Out (Device Only).';
 
-/** In a build with BeanPool's key vault, under {@link lastCommunityLine}: the key's copies there go first. */
-export const VAULT_COPY_GOES_LINE = "If BeanPool's key vault keeps a locked copy of your key, from a sign-in you linked, it is removed first.";
+/**
+ * In a build with BeanPool's key vault, under {@link lastCommunityLine}: the key's copies there go first, every one of them
+ * ({@link removeVaultCopies}: `disconnectFromVault(.., 'all')`), the half kept for a community's admins too (review of
+ * #3345). `signInCopyKnown` (the plan's `vaultSignIn`, utils/vault.ts `vaultSignInCopyKnown`) decides which copy is named
+ * first: a sign-in's where the phone knows of one; otherwise the admins' half, which is all a phone may know of.
+ */
+export function vaultCopyGoesLine(signInCopyKnown: boolean): string {
+    return signInCopyKnown
+        ? "If BeanPool's key vault keeps a locked copy of your key, from a sign-in you linked, it is removed first, and so is any half kept for your community's admins."
+        : "If BeanPool's key vault keeps half of a locked copy of your key for your community's admins, or a copy from a sign-in you linked, it is removed first.";
+}
 
 /** The last community on the phone: the key goes too. */
 export function lastCommunityLine(plan: Extract<DeletePlan, { kind: 'last' }>, hasWords: boolean): string {
@@ -246,14 +261,51 @@ export function lastCommunityLine(plan: Extract<DeletePlan, { kind: 'last' }>, h
           'words go too. Only go ahead if you have written your 12 words down: they are the way back into any other ' +
           'community you belong to.'
         : `${plan.hereName} is the last community on this phone where you are a member, so this phone's key goes too.`;
-    return hasVault() ? `${line} ${VAULT_COPY_GOES_LINE}` : line;
+    return hasVault() ? `${line} ${vaultCopyGoesLine(!!plan.vaultSignIn)}` : line;
 }
 
 /**
+ * Where each copy BeanPool's key vault keeps of the key has its own Remove after Delete Anyway, from whichever community has
+ * the member then (review of #3369 at bde83114): Account Protection's "Where your account can be brought back from"
+ * (app/ways-back.tsx). Its list asks the vault whatever that community's rule, and gives a sign-in's copy, a half for a
+ * saved community's admins and a stray half each a Remove (components/WaysBackList.tsx, utils/ways-back-state.ts
+ * `strayVaultHalves`). After Delete Anyway the community that held the other half has purged it, so the vault's half is
+ * stray. Never:
+ * - Account Protection's own Remove: CommunityAdminsRow's, for the copy of the community the phone is on now only.
+ * - Account Protection's Disconnect: the vault's copies only where that community's rule is the vault's. One that keeps
+ *   copies itself lists its own there, and one that keeps none offers none (app/(tabs)/settings.tsx fetchProtectionStatus).
+ * Each step is the screen's own word: the header's Settings, Settings' Account Protection row, the row that opens the list
+ * (WAYS_BACK_LINES.title) and the button on each copy (WAYS_BACK_LINES.remove). vault-copy-remove-paths.test.ts holds them
+ * to it, in English and in every catalog.
+ */
+export const VAULT_COPIES_REMOVE_PATH = 'Settings → Account Protection → Where your account can be brought back from → Remove';
+
+/**
+ * After {@link vaultCopyStaysLine}'s words for a sign-in's copy, or for a copy the phone doesn't know of: the vault removed
+ * nothing ({@link removeVaultCopies} asks for every copy at once), so a half kept for a community's admins stays too, and is
+ * removed on the same screen as the sign-in's copy ({@link VAULT_COPIES_REMOVE_PATH}), which the sentence before names. The
+ * phone keeps one value per account (utils/vault.ts `noteVaultCopy`): a sign-in's copy known says nothing of a half beside
+ * it, so the half is named with "If".
+ */
+export const ADMINS_HALF_STAYS_TOO =
+    "If the vault also keeps half of a locked copy of your key for your community's admins, that half stays too. It is " +
+    'removed on the same screen.';
+
+/**
  * The community deleted the account at the member's last one, but BeanPool's key vault did not remove its copy, so
- * nothing on the phone was wiped ({@link DeleteOutcome} 'vault-copy-stays'): above Try Again and Delete Anyway.
+ * nothing on the phone was wiped ({@link DeleteOutcome} 'vault-copy-stays'): above Try Again and Delete Anyway. Each copy
+ * that may stay is named: the admins' half alone where that is all the phone knows of; otherwise a sign-in's copy, known or
+ * not, and any half for the admins beside it ({@link ADMINS_HALF_STAYS_TOO}).
  */
 export function vaultCopyStaysLine(hereName: string, outcome: Extract<DeleteOutcome, { kind: 'vault-copy-stays' }>): string {
+    // Only the admins' half is known (no sign-in's copy): it is no sign-in's, and no sign-in can bring the key back to remove it.
+    if (outcome.copyKnown && outcome.communityOnly) {
+        return `Your account at ${hereName} was deleted, but BeanPool's key vault still keeps half of a locked copy of your ` +
+            `key, the half for your community's admins: it couldn't be removed (${outcome.reason}). Only your key can remove ` +
+            'it, and your key is still on this phone, so you can try again.\n\n' +
+            'Delete Anyway takes your key off this phone and leaves that half at the vault. To remove it later, you would ' +
+            `need your key back and a community that has you, to reach ${VAULT_COPIES_REMOVE_PATH}.`;
+    }
     const copy = outcome.copyKnown
         ? "BeanPool's key vault still keeps a locked copy of your key, from a sign-in you linked"
         : "BeanPool's key vault may keep a locked copy of your key, if you linked Google, Apple or Facebook";
@@ -261,7 +313,7 @@ export function vaultCopyStaysLine(hereName: string, outcome: Extract<DeleteOutc
         'key can remove it, and your key is still on this phone, so you can try again.\n\n' +
         'Delete Anyway takes your key off this phone and leaves that copy at the vault, locked to your sign-in. To ' +
         'remove it later, you would need your key back (with your 12 words or that sign-in) and a community that has ' +
-        'you, to reach Settings → Account Protection → Disconnect.';
+        `you, to reach ${VAULT_COPIES_REMOVE_PATH}. ${ADMINS_HALF_STAYS_TOO}`;
 }
 
 const keyAnd = (hasWords: boolean) => (hasWords ? "This phone's key and 12 words" : "This phone's key");
@@ -365,8 +417,10 @@ export type DeleteOutcome =
      * Deleted at the last community, but BeanPool's key vault did not confirm it removed its copies of the key
      * ({@link removeVaultCopies}): nothing on the phone was wiped, so the key can still sign the Disconnect. The member
      * chooses ({@link finishLastDelete}). `copyKnown`: the phone knows the vault keeps one (utils/vault.ts `vaultCopyKnown`).
+     * `communityOnly`: the copies it knows of are only the half kept for a community's admins, no sign-in's
+     * (`vaultCopyKnown` without `vaultSignInCopyKnown`), so the words name that half, not a sign-in.
      */
-    | { kind: 'vault-copy-stays'; reason: string; copyKnown: boolean };
+    | { kind: 'vault-copy-stays'; reason: string; copyKnown: boolean; communityOnly?: boolean };
 
 /** What the member chose when the vault did not remove its copy ({@link DeleteOutcome} 'vault-copy-stays'). */
 export type VaultCopyChoice = 'try-again' | 'delete-anyway';
@@ -418,8 +472,10 @@ async function wipeAtLast(identity: BeanPoolIdentity): Promise<DeleteOutcome> {
 /** The vault's copies go ({@link removeVaultCopies}), then the wipe; or, when they didn't, nothing is wiped. */
 async function removeVaultCopiesThenWipe(identity: BeanPoolIdentity): Promise<DeleteOutcome> {
     const failed = await removeVaultCopies(identity);
-    if (failed) return { kind: 'vault-copy-stays', reason: failed, copyKnown: await vaultCopyKnown(identity.publicKey) };
-    return wipeAtLast(identity);
+    if (!failed) return wipeAtLast(identity);
+    const copyKnown = await vaultCopyKnown(identity.publicKey);
+    const communityOnly = copyKnown && !(await vaultSignInCopyKnown(identity.publicKey));
+    return { kind: 'vault-copy-stays', reason: failed, copyKnown, communityOnly };
 }
 
 /**

@@ -1,9 +1,11 @@
 import React, { useState, useCallback, useEffect, useRef, useMemo } from 'react';
-import { View, Text, TextInput, Pressable, StyleSheet, SafeAreaView, ScrollView, ActivityIndicator, Image, FlatList, BackHandler, Platform, AppState } from 'react-native';
+import { View, Text, TextInput, Pressable, StyleSheet, SafeAreaView, ScrollView, ActivityIndicator, Image, FlatList, BackHandler, Keyboard, Platform, AppState } from 'react-native';
 import { Alert } from '../utils/keyboard-alert';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { inviteFromScan } from '../utils/invite-scan';
+import { offsetToShow } from '../utils/offset-to-show';
 import { hapticTick } from '../utils/haptics';
 import { createIdentity, loadIdentity, getMnemonic, hasMnemonic, BeanPoolIdentity, StoredKeyUnreadableError, readStoredIdentity } from '../utils/identity';
 import { restoreFromWords, ReplaceNotSaved, type ConfirmReplace } from '../utils/restore-account';
@@ -22,7 +24,7 @@ import { GLOBAL_NODE_URL, GLOBAL_DOOR_MESSAGES, beansOn, checkGlobalDoor, getCac
 // t comes from useWords() inside the screen (live in the member's language), not core's device-language t.
 import {
     bundledAvatarForPubkey, combineKnockTicks, inviteForInviteBox, joinRuleLines, knockTickOf, landingPostId, listingAfterJoinHost, lowercaseRecoveryWords, NAME_BOX_WORDS, notANameIn,
-    photoStepNote, postIdFromInviteLink, splitBold,
+    notifyJoinWords, postIdFromInviteLink, postRulesFor, splitBold,
     type KnockWatchTick, type KnownRule,
     shareAddress,
 } from '@beanpool/core';
@@ -31,11 +33,12 @@ import {
 } from '../components/welcome/welcome-lines';
 import { askGlobalDoorOffer, globalDoorOffer, rememberGlobalDoor } from '../utils/global-door-offer';
 import type { GlobalDoorState } from '../utils/global-entry';
-import { WelcomeDoors } from '../components/WelcomeDoors';
+import { FrontDoor } from '../components/welcome/FrontDoor';
 import { coreSettingsNextWords } from '../components/settings/settings-lines';
 import { RestoreMenu } from '../components/welcome/RestoreMenu';
-import { UsedBefore, StartNewInstead } from '../components/welcome/UsedBefore';
-import { homeView, offersStartNew, type FirstAnswer } from '../utils/first-question';
+import { StartNewInstead } from '../components/welcome/StartNewInstead';
+import { homeView, offersStartNew } from '../utils/first-question';
+import { inviteDoor, inviteOnly, ourButtonReadsClipboard } from '../utils/invite-arrival';
 import {
     MAX_JOIN_NAME, adoptJoinKey, checkNameAtDoor, commitJoinKey, doorWaysOut, joinKeyForThisPhone, joinedUnderNodeName,
     keepJoinedIdentity, nextStepFor, releaseJoinKey, signInAtDoor, submitJoin, submitWordsJoin,
@@ -44,10 +47,11 @@ import {
 import { useDoorWork } from '../utils/use-door-work';
 import { DOOR_WORK_MESSAGES, passDoorCheck, workPastCheck } from '../utils/door-work';
 import { useDoorCheck } from '../components/DoorCheckSheet';
-import { DoorChoices, DoorWorkProgress, WordsBackupNote, WORDS_BACKUP_TEXT } from '../components/WordsDoor';
+import { DoorChoices, DoorWorkProgress, WordsBackupNote } from '../components/WordsDoor';
 import { LinkSignInSheet } from '../components/LinkSignInSheet';
 import { type LinkAnswer } from '../utils/join-link';
-import { startOneWayBack, startOneWayBackPutAway } from '../utils/one-way-back';
+import { startOneWayBack, startOneWayBackPutAway, startOneWayBackShown } from '../utils/one-way-back';
+import { wayBackKeptBefore } from '../utils/way-back-kept';
 import { keepWords } from '../utils/words-kept';
 import { signInCopiesAt, type SignInCopies } from '../utils/vault-config';
 import { copiesRuleForScreen } from '../utils/copies-rule';
@@ -73,7 +77,6 @@ import { copyWordsForAMinute } from '../utils/words-clipboard';
 import { GoogleButton, AppleButton, FacebookButton, GoogleLogo, AppleLogo, FacebookLogo } from '../components/SsoButton';
 import { enrolKeepers, type KeeperEnrolmentResult } from '../utils/keeper-enrolment';
 import { protectionFrom } from '../utils/protection-state';
-import { NO_WORDS_WAY_BACK } from '../utils/no-words-copy';
 import { updateMemberProfile, fetchNodeCallsign, recordOnboardingEvent } from '../utils/db';
 import { explicitEditAvatar } from '../utils/avatar-value';
 import { clearPendingProfileChange, keepPendingProfileChange } from '../utils/pending-profile-sync';
@@ -92,28 +95,40 @@ import { loadPendingCommunityRestore } from '../utils/community-recovery';
 import { landNextOn } from '../utils/member-landing';
 import { visitGlobalAsGuest } from '../utils/global-guest-visit';
 import { LOOK_JOIN, LOOK_LANDING, lookingAroundHere } from '../utils/look-around';
-import {
-    declineNotifications, readNotificationPermissionRecord, readOsNotificationPermission,
-    shouldShowNotificationCard, turnOnNotifications,
-} from '../utils/notification-permission';
 import { SavedNodePicker } from '../components/SavedNodePicker';
 import { getSavedNodes, type SavedNode } from '../utils/nodes';
 import { SSO_PROVIDER_NAMES, type SsoProvider } from '../utils/sso-providers';
 import { returnToApp } from '../utils/sso-signin';
 
 
-import { extractNodeOrigin, holdsInvite, normaliseInviteCode, readInviteText } from '../utils/invite-parser';
+import { extractNodeOrigin, normaliseInviteCode, readInviteText } from '../utils/invite-parser';
 import { fetchKnownRule } from '../utils/known-rule';
 import { holdPostAfterJoin } from '../utils/post-after-join';
 import { joinedForListing } from '../utils/listing-after-join';
 import { latestInviteLink, inviteToApply } from '../utils/welcome-invite';
 import { StepFooter } from '../components/welcome/StepFooter';
+import { StepBar } from '../components/welcome/StepDots';
+import { WayBackTile } from '../components/welcome/WayBackTile';
+import { JOIN_END_WAIT_MS, afterNotify, afterWayBack, doorKeepsSignInCopy, keptBeforeFor, wayBackButton, wayBackKept, wayBackSkipped } from '../utils/join-steps';
+import { NotifyStep } from '../components/welcome/NotifyStep';
+import { laterFromJoin, notifyJoinDue, notifyJoinPathOf, showNotifyJoin, turnOnFromJoin } from '../utils/notify-join-step';
 import { forgetHeldInvite, heldInviteKey, onHeldInvite, readHeldInvite, type HeldInvite } from '../utils/held-invite';
 
 /** The community's answers that mean the code itself is dead: a held invite with one of these is forgotten. Not
  *  'unknown_inviter': the node says it of an inviter paused "for now" too (engine members.ts), so that code stays held until
  *  it lapses. */
 const DEAD_INVITE_REASONS = new Set(['used', 'expired', 'invalid', 'malformed']);
+/** The invite check's answers about the address: the address box is drawn, even for one the invite named. 'unknown_inviter'
+ *  is one: its words say to check it is the right community. */
+const ADDRESS_REASONS = new Set(['invites_off', 'not_a_community', 'unknown_inviter']);
+/** The community an invite in hand is checked at: the one its own link names, else the address in the box. '' for none. */
+function checkedAt(code: string, address: string): string {
+    let origin: string | null;
+    try { origin = extractNodeOrigin(code.trim()); } catch { origin = null; }
+    return normalizeNodeUrl(origin || address.trim());
+}
+/** A code as one community answered it: a community that holds no such code calls a good one 'invalid' too (engine members.ts). */
+const deadKey = (at: string, code: string) => `${normalizeNodeUrl(at)}\n${normaliseInviteCode(code.trim())}`;
 import { doorFromLink, doorLinkKey } from '../utils/global-link';
 import { takeInstallReferrer } from '../utils/install-referrer';
 import { peekRoute } from '../utils/peek-link';
@@ -183,7 +198,12 @@ export default function WelcomeScreen() {
         }
     }
 
-    const { styles, profileStyles, stepperStyles, guideStyles } = useMemo(() => makeStyles(colors, dark), [colors, dark]);
+    // Android draws these screens edge to edge, and react-native's SafeAreaView pads iOS only: the status bar's and the
+    // navigation bar's room is kept here, so words never scroll under the one or end under the other (walk 148, API 26).
+    const insets = useSafeAreaInsets();
+    const barTop = Platform.OS === 'android' ? insets.top : 0;
+    const barBottom = Platform.OS === 'android' ? insets.bottom : 0;
+    const { styles, profileStyles } = useMemo(() => makeStyles(colors, dark, barTop, barBottom), [colors, dark, barTop, barBottom]);
     // Accent ink for text and spinners on the page; filled blue buttons keep blue600 under white text in both.
     const accentInk = dark ? palette.blue400 : palette.blue600;
     const params = useGlobalSearchParams();
@@ -198,15 +218,12 @@ export default function WelcomeScreen() {
     const appliedInvites = useRef(new Set<string>());
     const { identity: accountOnPhone, setIdentity } = useIdentity();
     const { recheck: recheckNodeStatus } = useNodeStatus();
-    const initialMode = (params?.mode && ['home', 'member', 'create', 'recover', 'ssoRecover', 'profileSetup', 'seedBackup', 'onboardingGuide', 'confirmReplace'].includes(params.mode as string))
+    const initialMode = (params?.mode && ['home', 'member', 'create', 'recover', 'ssoRecover', 'profileSetup', 'seedBackup', 'confirmReplace'].includes(params.mode as string))
         ? (params.mode as any)
         : 'home';
-    const [mode, setMode] = useState<'home' | 'member' | 'create' | 'globalJoin' | 'recover' | 'ssoRecover' | 'profileSetup' | 'seedBackup' | 'onboardingGuide' | 'ownerCard' | 'confirmReplace'>(initialMode);
-    // The first question's answer on a phone with no account (utils/first-question.ts): null asks "Used BeanPool before?",
-    // 'new' shows the doors. In memory only: a new start of the app asks again.
-    const [firstAnswer, setFirstAnswer] = useState<FirstAnswer>(null);
+    const [mode, setMode] = useState<'home' | 'member' | 'create' | 'globalJoin' | 'recover' | 'ssoRecover' | 'profileSetup' | 'seedBackup' | 'notify' | 'ownerCard' | 'confirmReplace'>(initialMode);
     useEffect(() => {
-        if (params?.mode && ['home', 'member', 'create', 'recover', 'ssoRecover', 'profileSetup', 'seedBackup', 'onboardingGuide', 'confirmReplace'].includes(params.mode as string)) {
+        if (params?.mode && ['home', 'member', 'create', 'recover', 'ssoRecover', 'profileSetup', 'seedBackup', 'confirmReplace'].includes(params.mode as string)) {
             setMode(params.mode as any);
             // Consume the param. Leaving it set meant any later re-render re-applied it,
             // so "← Back to Restore Options" out of SSO recovery snapped straight back
@@ -221,24 +238,6 @@ export default function WelcomeScreen() {
     const [callsignSuggestions, setCallsignSuggestions] = useState<string[]>([]);
     const [recoveryWords, setRecoveryWords] = useState<string[]>(Array(12).fill(''));
     const [recoveryAnchorUrl, setRecoveryAnchorUrl] = useState('');
-    const [notifVisible, setNotifVisible] = useState(false);
-    const [notifBusy, setNotifBusy] = useState(false);
-    useEffect(() => {
-        if (mode !== 'onboardingGuide') return;
-        let live = true;
-        const check = async () => {
-            const [record, os] = await Promise.all([
-                readNotificationPermissionRecord(),
-                readOsNotificationPermission(),
-            ]);
-            // Where expo-notifications can't load there is nothing to turn on, so no card (as at a first message).
-            if (live) setNotifVisible(os.available && shouldShowNotificationCard(record, os.granted));
-        };
-        void check();
-        // Back from the phone's settings (Turn on when the phone won't ask again): the card goes once they allow it.
-        const sub = AppState?.addEventListener?.('change', (next) => { if (next === 'active') void check(); });
-        return () => { live = false; sub?.remove(); };
-    }, [mode]);
     // Communities this device has joined before. They survive an identity wipe on purpose, so
     // a member recovering on the same phone can tap theirs rather than retype its address.
     const [savedNodes, setSavedNodes] = useState<SavedNode[]>([]);
@@ -409,20 +408,70 @@ export default function WelcomeScreen() {
     const [backupCopiesAt, setBackupCopiesAt] = useState<SignInCopies>(() => signInCopiesAt());
     /** Read the rule again: the sheet found it moved on since the step read it, and linked nothing. */
     const [backupCopiesRead, setBackupCopiesRead] = useState(0);
-    const [inviterName, setInviterName] = useState<string | null>(null);
-    const [inviteCommunityName, setInviteCommunityName] = useState<string | null>(null);
-    /** The community address `inviteCommunityName` was read at (join names N1): the step's heading names it only while the fields still point there. */
-    const [inviteNamedAt, setInviteNamedAt] = useState<string | null>(null);
+    /**
+     * The name screen's greeting (onboarding §3.1 C): who invited and to which community, from the node's invite check (a
+     * read: nothing is made by it), with the address it was read at and the code it was read for. The band names them only
+     * while the fields still hold that code for that address: an inviter belongs to one code, so a new code for the same
+     * community reads "You're invited" until its own check answers (review of #3317). Not heard yet, or offline: the same.
+     */
+    const [greeting, setGreeting] = useState<{ at: string; code: string; community: string | null; inviter: string | null } | null>(null);
+    /**
+     * That same check's refusal, for an address the invite named: said under the band before a name is typed (Join says it
+     * again, after its own check). Kept with the code and the address it was for, as the greeting is.
+     */
+    const [refusal, setRefusal] = useState<{ at: string; code: string; reason?: string } | null>(null);
+    /**
+     * The community an invite named itself (its link, or its message's "Community address" line), with the code it came
+     * with. The address box is for a bare code that names none (onboarding §3.1 B), so it isn't drawn while this holds for
+     * the code and the address in hand.
+     */
+    const [namedByInvite, setNamedByInvite] = useState<{ code: string; at: string } | null>(null);
+    /** The address the invite named turned out not to do (no community there, not answering, not the inviter's), or is being typed: the box is drawn, to put it right. */
+    const [addressAsked, setAddressAsked] = useState(false);
+    /** An invite arrived, naming its community (`at`) or not. The same code typed again alone still has the community its link named. */
+    const noteInviteAddress = useCallback((invite: string, at: string | null | undefined) => {
+        const code = normaliseInviteCode(invite.trim());
+        setAddressAsked(false);
+        setNamedByInvite((was) => (at ? { code, at } : was?.code === code ? was : null));
+    }, []);
+    const codeHere = normaliseInviteCode(inviteCode.trim());
+    /** The address in hand is the one the invite in hand named: not one being typed. */
+    const addressNamed = namedByInvite?.code === codeHere && namedByInvite.at === createAnchorUrl;
+    /**
+     * A community refused an invite: all that follows from its answer but the words, wherever it was heard (the check as the
+     * step opens, Join's, or the one after a redeem it refused), so none says the words and leaves the rest undone (review
+     * of #3361).
+     * - A dead code (used by someone else, expired, not recognised): a link's held invite is never offered again, or every
+     *   launch would reopen this step on it. A good code at the wrong address, or at a community whose invites are off for
+     *   now, stays held. A newer one held meanwhile stays too. And it is set aside with the community that said so (`at`):
+     *   the step's ‹ ({@link goBack}) drops it from hand while that community is the one in hand, and "I have an invite"
+     *   takes no copy of it from the clipboard ({@link handleInviteTap}), so the tap looks for another, never back at the
+     *   dead code. At another address the same code may be live: it stays (review of #3371). A paste or a scan the member
+     *   chooses takes it again, and the community says so again.
+     * - An answer about the address: its box is drawn, to put it right.
+     */
+    const deadCodesRef = useRef(new Map<string, string>());
+    const inviteRefused = useCallback((code: string, reason: string | undefined, at: string) => {
+        if (!reason) return;
+        if (DEAD_INVITE_REASONS.has(reason)) {
+            void forgetHeldInvite(AsyncStorage, code);
+            if (normaliseInviteCode(code.trim())) deadCodesRef.current.set(deadKey(at, code), reason);
+        }
+        if (ADDRESS_REASONS.has(reason)) setAddressAsked(true);
+    }, []);
+    /** iOS 16+ only: the phone holds copied text (`hasStringAsync`, which reads nothing): Apple's button is drawn. */
     const [clipboardMayHaveInvite, setClipboardMayHaveInvite] = useState(false);
-    const [seedCopied, setSeedCopied] = useState(false);
+    /** Your invite's box (onboarding §3.1 B): what is typed there, read only at its Next. */
+    const [inviteDraft, setInviteDraft] = useState('');
+    /** Your invite's one line, after a tap or a Next that brought something that isn't an invite. */
+    const [inviteNote, setInviteNote] = useState<string | null>(null);
 
     // --- The global community's open door (utils/global-join.ts; design §2.3). Sign in once, choose a
     // name, join; then the same steps as an invite. `joinFlow` says which door this wizard came in by. ---
     const [joinFlow, setJoinFlow] = useState<OnboardingFlow>('invite');
-    // Safety Backup's copies: where the community just joined keeps them (the sign-in row's words and what it offers), and
-    // the guide's: whether its Getting Back In card offers a sign-in.
+    // Safety Backup's copies: where the community just joined keeps them (the sign-in row's words and what it offers).
     useEffect(() => {
-        if (mode !== 'seedBackup' && mode !== 'onboardingGuide') return;
+        if (mode !== 'seedBackup') return;
         let live = true;
         void (async () => {
             const url = await currentAnchorUrl().catch(() => null);
@@ -440,7 +489,7 @@ export default function WelcomeScreen() {
     const [doorSignIn, setDoorSignIn] = useState<DoorSignIn | null>(null);
     /** Under the joining spinner while the door's sign-in is asked for once more (utils/global-join.ts `submitJoin`). */
     const [doorNotice, setDoorNotice] = useState<string | null>(null);
-    /** Whether the community being joined trades in Beans: the How it Works step leaves them out if not. */
+    /** Whether the community being joined trades in Beans: the photo step's note says so. */
     const [joinBeansOn, setJoinBeansOn] = useState(true);
     /**
      * The 12-words door (two-doors design §2): whether this door has it (`features.wordsDoor`), the way the member chose
@@ -501,8 +550,8 @@ export default function WelcomeScreen() {
     /** From Next's tap on "Your Name" until it ends: that step is not left mid-join (utils/invite-next.ts `runNext`). */
     const nextOutRef = useRef(false);
 
-    // What the global community's door said this app start (utils/global-door-offer.ts): only the line under home's
-    // "Explore BeanPool worldwide", which is always drawn (components/WelcomeDoors.tsx). Drawn from what is already known
+    // What the global community's door said this app start (utils/global-door-offer.ts): only the line under the front door's
+    // "No invite? Look around", which is always drawn (components/welcome/FrontDoor.tsx). Drawn from what is already known
     // and asked after drawing, never before. Asked again when home comes back into view or the app to the front: free
     // once there is an answer (it is kept for the session), a new ask after none. The door itself asks again anyway.
     const [globalDoor, setGlobalDoor] = useState<GlobalDoorState>(() => globalDoorOffer().state);
@@ -652,6 +701,7 @@ export default function WelcomeScreen() {
         setWaitJoining(yes.url);
         setInviteCode(yes.invite);
         setCreateAnchorUrl(yes.url);
+        noteInviteAddress(yes.invite, yes.url);
         setCallsign(accountOnPhone.callsign || '');
         knockYesRef.current = yes;
         setKnockJoin(yes);
@@ -789,6 +839,57 @@ export default function WelcomeScreen() {
     const wordsMember = (joinFlow === 'global' || joinFlow === 'claim') && joinDoor === 'words' && !linked;
 
     /**
+     * The way back (DESIGN-onboarding-home-landing-fable.md §3.1 E, slice S4). `signInOpen`: "Link a sign-in" was tapped, so
+     * the vault's sentences and the Protect buttons are drawn in its place. `keptBefore`: what the phone already knew of this
+     * account (utils/way-back-kept.ts), read from storage only; false until read, and for a new account, so the step shows.
+     * Read for the account the join holds, or before it holds one (Your name) for the account already on the phone, which an
+     * invite or the global door then joins with (one identity per device): the name screen's dots count the same screens as
+     * the photo's. Kept with the key it was read for, so a reading never speaks for another account.
+     */
+    const [signInOpen, setSignInOpen] = useState(false);
+    const [keptFor, setKeptFor] = useState<{ key: string; kept: boolean } | null>(null);
+    const pendingKey = pendingIdentity?.publicKey ?? null;
+    useEffect(() => {
+        let live = true;
+        void (async () => {
+            const key = pendingKey ?? (await loadIdentity().catch(() => null))?.publicKey ?? null;
+            if (!key) return;
+            const kept = await wayBackKeptBefore(key).catch(() => false);
+            if (live) setKeptFor({ key, kept });
+        })();
+        return () => { live = false; };
+    }, [pendingKey]);
+    const keptBefore = keptBeforeFor(keptFor, pendingKey);
+    /** Only a sign-in whose copy is kept counts: one added with no copy is no way back (utils/join-steps.ts `wayBackKept`). */
+    const signInKept = protection.state === 'covered';
+    /** Kept before the step opens: the join goes past it, with one dot fewer. */
+    const skipWayBack = wayBackSkipped(joinFlow, wayBackKept({ signIn: signInKept, wordsTicked: false, before: keptBefore }));
+    /**
+     * A join resumed on a step after the way back (the notifications screen, the owner's card): what the way back had kept as
+     * it handed over (onboarding-state.ts `wayBackKept`). The tick and a sign-in's answer live only on that screen, so without
+     * it the end of the join would read "not kept" and start Home's card shown over a way back kept. Cleared on the way back
+     * itself, where the screen says again.
+     */
+    const [keptAtHandover, setKeptAtHandover] = useState(false);
+    useEffect(() => { if (mode === 'seedBackup') setKeptAtHandover(false); }, [mode]);
+    /** Kept by now: the step's button reads Let's go (or Next), and Home's card starts put away. */
+    const wayBackIsKept = keptAtHandover || wayBackKept({ signIn: signInKept, wordsTicked: seedConfirmed, before: keptBefore });
+
+    /**
+     * The join's last screen, the soft ask for notifications (slice N1j, DESIGN-notify-and-backup-asks-fable-amend2.md §4):
+     * whether this phone will show it (core's `notifyJoinStep`: an iPhone or Android 13+ that still can ask, never Android 8
+     * to 12), read as the join starts so every step's dots count it (the phone's state is read, never asked), and read again
+     * as the way back hands over (handOverFromWayBack). A restore passes no join and never reads it.
+     */
+    const notifyPath = notifyJoinPathOf(joinFlow, !createAnchorUrl || createAnchorUrl === GLOBAL_NODE_URL);
+    const [notifyDue, setNotifyDue] = useState(false);
+    useEffect(() => {
+        let live = true;
+        void notifyJoinDue(notifyPath).then((due) => { if (live) setNotifyDue(due); });
+        return () => { live = false; };
+    }, [notifyPath]);
+
+    /**
      * Split the words and hand out the pieces, on the way into step 3.
      *
      * The design has this happening silently right after redemption so the screen can REPORT a
@@ -837,15 +938,13 @@ export default function WelcomeScreen() {
         recordOnboardingEvent('protection_shown');
     }, [mode]);
 
-    // The web trampoline copies the invite link to the clipboard before sending
-    // people to the app store, but nothing can read it for them automatically —
-    // so offer a one-tap paste on the home and join screens. hasStringAsync only
-    // reports presence; the clipboard is READ solely on the user's tap, and on
-    // iOS 16+ that tap lands on the system paste button (UIPasteControl), which
-    // never shows the "Allow Paste" popup. Re-check on foreground so copying an
-    // invite in another app and switching back makes the offer appear.
+    // The invite page copies the invite link before sending people to the store (utils/invite-arrival.ts). On iOS 16 and
+    // later only Apple's own paste button reads it with no pop-up, so the front door and Your invite draw that button when
+    // the phone holds copied text. hasStringAsync only reports presence (no notice, no pop-up); nothing is READ but at a
+    // tap. Asked again on foreground, so a link copied in another app makes the button appear. Android and iOS 15 never
+    // ask: their "I have an invite" reads at its tap.
     React.useEffect(() => {
-        if (mode !== 'home' && mode !== 'create') return;
+        if (!Clipboard.isPasteButtonAvailable || (mode !== 'home' && mode !== 'create')) return;
         const check = () => {
             Clipboard.hasStringAsync()
                 .then(has => setClipboardMayHaveInvite(!!has))
@@ -858,44 +957,83 @@ export default function WelcomeScreen() {
         return () => sub.remove();
     }, [mode]);
 
-    // Shared sink for pasted invite content however it arrives: the iOS system
-    // paste button hands us the text directly, the fallback buttons read the
-    // clipboard programmatically.
-    async function applyInviteContent(raw: string, source: 'home' | 'join') {
-        const content = raw?.trim() || '';
-        if (holdsInvite(content)) {
-            await processFullUrl(content);
-            return;
+    /**
+     * Your invite, asked for ("Scan or type it instead ›", or a tap that brought no invite). An invite found earlier (a
+     * link, then ← Back to Home) would draw the name screen in its place: it is set aside in Your invite's box, as the pencil
+     * does, never dropped. Next uses it again, and the copy held on the phone (utils/held-invite.ts) stays until it is
+     * redeemed, so "I have an invite" still finds it (review of #3317).
+     */
+    function openYourInvite() {
+        const found = inviteCodeRef.current;
+        if (found.trim()) {
+            setInviteDraft(found);
+            setInviteCode('');
         }
-        if (source === 'home') {
-            Alert.alert(
-                t('No invite found'),
-                t("Your clipboard doesn't have a BeanPool invite on it. No worries — you can paste or type the code on the next screen."),
-                [{ text: t('OK'), onPress: () => setMode('create') }]
-            );
-            return;
-        }
-        // Join screen: a short single-line paste may be a plain code in a format
-        // we don't recognise (e.g. legacy 6-char codes) — drop it in the field
-        // and let handleCreate normalise it. Anything bigger clearly isn't an
-        // invite, so say so instead of dumping it into the field.
-        if (content && content.length <= 100 && !content.includes('\n')) {
-            setInviteCode(content);
-        } else {
-            Alert.alert(
-                t('No invite found'),
-                t('Your clipboard has something else on it. You can type or paste your invite code below instead.')
-            );
-        }
+        setMode('create');
     }
 
-    async function handleCheckClipboardInvite() {
-        try {
-            const content = (await Clipboard.getStringAsync())?.trim() || '';
-            await applyInviteContent(content, 'home');
-        } catch {
-            setMode('create');
+    /**
+     * What a tap brought back (Apple's button, a scan): kept only if it is an invite, which opens the name screen. Anything
+     * else is dropped here, never shown in a box and never sent: Your invite opens with its one line.
+     */
+    async function takeInvite(raw: string) {
+        const invite = inviteOnly(raw);
+        if (invite) {
+            setInviteNote(null);
+            await processFullUrl(invite);
+            return;
         }
+        setInviteNote(t("That isn't an invite. Type or scan it."));
+        openYourInvite();
+    }
+
+    /**
+     * Our own "I have an invite" (utils/invite-arrival.ts): an invite held on the phone first, never asking for one it has;
+     * then on Android and iOS 15 the clipboard, read at this tap and kept only if it is an invite. On iOS 16 and later
+     * nothing is read (only Apple's button may). No invite found: Your invite. A copied invite its community has called
+     * dead (inviteRefused) is not taken again: Your invite, with that community's words.
+     */
+    async function handleInviteTap() {
+        setError(null);
+        setInviteNote(null);
+        const held = await readHeldInvite(AsyncStorage).catch(() => null);
+        if (held && !inviteCodeRef.current) {
+            setInviteCode(held.invite);
+            noteLandingPost(held.invite, held.post);
+            if (held.server) setCreateAnchorUrl(held.server);
+            noteInviteAddress(held.invite, held.server);
+        } else if (!inviteCodeRef.current && ourButtonReadsClipboard({ os: Platform.OS, pasteButton: Clipboard.isPasteButtonAvailable })) {
+            const invite = inviteOnly(await Clipboard.getStringAsync().catch(() => ''));
+            const dead = invite ? deadAnswerFor(invite) : null;
+            if (invite && !dead) {
+                await processFullUrl(invite);
+                return;
+            }
+            if (dead) setInviteNote(inviteProblemMessage(dead.reason, dead.at));
+        }
+        setMode('create');
+    }
+
+    /** What a community said of this invite's code, if it set the code aside as dead there: the community its link names, else the one in hand. */
+    function deadAnswerFor(invite: string): { reason: string; at: string } | null {
+        let read: { code: string | null; origin: string | null };
+        // An address that isn't plain: processFullUrl refuses it and says why.
+        try { read = readInviteText(invite); } catch { return null; }
+        const at = normalizeNodeUrl(read.origin || createAnchorUrl.trim());
+        const reason = deadCodesRef.current.get(deadKey(at, read.code ?? invite));
+        return reason ? { reason, at } : null;
+    }
+
+    /** Your invite's Next: the box holds an invite (a link, a code, a code typed in small letters), or the one line says not. */
+    function handleInviteNext() {
+        const typed = inviteDraft.trim();
+        const invite = inviteOnly(typed) ?? (typed && !/\s/.test(typed) ? inviteOnly(normaliseInviteCode(typed)) : null);
+        if (!invite) {
+            setInviteNote(t("That isn't an invite. Type or scan it."));
+            return;
+        }
+        setInviteNote(null);
+        void processFullUrl(invite);
     }
 
     const processFullUrl = useCallback(async (fullUrl: string) => {
@@ -919,6 +1057,7 @@ export default function WelcomeScreen() {
         const code = read.code ?? (!fullUrl.startsWith('http') && (fullUrl.startsWith('BP-') || fullUrl.startsWith('INV-')) ? fullUrl : null);
         if (code) {
             setInviteCode(code);
+            noteInviteAddress(code, read.origin);
             // The listing an invite-and-share link was sent from rides on its link only: a code pasted alone leaves the one
             // an earlier link noted as it was, as before.
             if (/[?&]invite=/.test(fullUrl)) noteLandingPost(code, postIdFromInviteLink(fullUrl));
@@ -935,21 +1074,8 @@ export default function WelcomeScreen() {
         const raw = inviteFromScan(data);
         if (!raw) return false;
         setScanner(null);
-        void applyInviteContent(raw, 'join');
+        void takeInvite(raw);
         return true;
-    };
-
-    const handlePasteInvite = async () => {
-        try {
-            const content = (await Clipboard.getStringAsync())?.trim() || '';
-            if (!content) {
-                Alert.alert(t('Nothing to paste'), t('Your clipboard is empty.'));
-                return;
-            }
-            await applyInviteContent(content, 'join');
-        } catch (e) {
-            Alert.alert(t('Failed to read clipboard'), t('Please try pasting the link manually.'));
-        }
     };
 
     React.useEffect(() => {
@@ -994,6 +1120,7 @@ export default function WelcomeScreen() {
                             if (parsed.queryParams.server) {
                                 setCreateAnchorUrl(parsed.queryParams.server as string);
                             }
+                            noteInviteAddress(parsed.queryParams.invite as string, parsed.queryParams.server as string | undefined);
                             setMode('create');
                         }
                     }
@@ -1010,6 +1137,7 @@ export default function WelcomeScreen() {
                         setCreateAnchorUrl(arrival.server);
                         setRecoveryAnchorUrl(arrival.server);
                     }
+                    noteInviteAddress(arrival.invite, arrival.server);
                     setMode('create');
                 }
                 return;
@@ -1033,6 +1161,7 @@ export default function WelcomeScreen() {
                 setInviteCode(referred.invite);
                 noteLandingPost(referred.invite, referred.post);
                 if (referred.server) setCreateAnchorUrl(referred.server);
+                noteInviteAddress(referred.invite, referred.server);
                 setMode('create');
                 return;
             }
@@ -1060,10 +1189,10 @@ export default function WelcomeScreen() {
     inviteCodeRef.current = inviteCode;
     const accountRef = useRef(accountOnPhone);
     accountRef.current = accountOnPhone;
-    // The doors are what the home draws (utils/first-question.ts). Back on them asks "Used BeanPool before?" again with the
-    // mode still 'home', so an Explore still asking reads this, not the mode alone (PR #3209 review).
+    // The front door is what the home draws (utils/first-question.ts), so an Explore still asking reads this, not the mode
+    // alone (PR #3209 review).
     const onDoorsRef = useRef(false);
-    onDoorsRef.current = mode === 'home' && homeView({ hasAccount: !!accountOnPhone, waiting: waitingToJoin, answer: firstAnswer }) === 'doors';
+    onDoorsRef.current = mode === 'home' && homeView({ hasAccount: !!accountOnPhone, waiting: waitingToJoin }) === 'door';
     const applyHeldInvite = useCallback((held: HeldInvite) => {
         const key = heldInviteKey(held);
         if (appliedInvites.current.has(key)) return;
@@ -1072,6 +1201,7 @@ export default function WelcomeScreen() {
         setInviteCode(held.invite);
         noteLandingPost(held.invite, held.post);
         if (held.server) setCreateAnchorUrl(held.server);
+        noteInviteAddress(held.invite, held.server);
         setMode('create');
     }, []);
     useEffect(() => {
@@ -1085,17 +1215,30 @@ export default function WelcomeScreen() {
         });
         return () => { live = false; off(); };
     }, [applyHeldInvite]);
-    /** "Join with an invite": the step opens filled from a held invite, never asking to scan a code the phone has. */
-    const openInviteStep = useCallback(() => {
-        void readHeldInvite(AsyncStorage).then((held) => {
-            if (held && !inviteCodeRef.current) {
-                setInviteCode(held.invite);
-                noteLandingPost(held.invite, held.post);
-                if (held.server) setCreateAnchorUrl(held.server);
-            }
-        }).catch(() => {});
-        setMode('create');
+
+    // The name box is in view on the name step, keyboard or not (walk 148: on a 320 dp phone it sat under the Join footer). A
+    // long greeting or the address box above it can push it past the footer: the step is then scrolled just far enough, as
+    // its parts are laid out, and again once the keyboard has gone (the keyboard's scroll view goes back to where it was).
+    // While the keyboard is up that scroll view keeps the box being typed in clear of it, told when the parts above it move.
+    const nameStepAt = useRef({ view: 0, card: 0, name: 0, height: 0 });
+    const keepNameInView = useCallback(() => {
+        const at = nameStepAt.current;
+        const y = offsetToShow({ top: at.card + at.name, height: at.height, view: at.view }, 12);
+        if (y > 0) inviteStepScroll.current?.scrollTo({ y, animated: false });
     }, []);
+    /** A part's place, as laid out. `opened`: the step's scroll view, whose own layout is the step drawn anew, at its top. */
+    const nameStepMeasured = (part: Partial<typeof nameStepAt.current>, opened = false) => {
+        const was = nameStepAt.current;
+        nameStepAt.current = { ...was, ...part };
+        if (!opened && (Object.keys(part) as Array<keyof typeof was>).every((k) => was[k] === nameStepAt.current[k])) return;
+        if (Keyboard.isVisible()) inviteStepScroll.current?.assureFocusedInputVisible();
+        else keepNameInView();
+    };
+    useEffect(() => {
+        if (mode !== 'create') return;
+        const sub = Keyboard.addListener('keyboardDidHide', keepNameInView);
+        return () => sub.remove();
+    }, [mode, keepNameInView]);
 
     useEffect(() => {
         if (mode !== 'create' || !error) return;
@@ -1212,10 +1355,14 @@ export default function WelcomeScreen() {
             setPendingInviteCode(plan.inviteCode);
             setInviteRedeemed(plan.redeemed);
             if (plan.anchorUrl) setCreateAnchorUrl(plan.anchorUrl);
+            // The community this join was at: not asked for again after a restart, at this step or by the photo step's ‹. The
+            // record is written past the invite check, so a typed one is whole too, and Join draws the box if nothing answers.
+            if (plan.flow === 'invite') noteInviteAddress(plan.inviteCode, plan.anchorUrl);
             if (plan.avatar) setPendingAvatar(plan.avatar);
             setJoinFlow(plan.flow);
             setJoinDoor(plan.joinDoor);
             setClaimedName(plan.communityName);
+            setKeptAtHandover(plan.wayBackKept);
             if (plan.flow === 'global' || plan.flow === 'claim') {
                 if (plan.joinEnrolment) setEnrolment(plan.joinEnrolment);
                 getCachedNodeProfile(plan.anchorUrl)
@@ -1297,17 +1444,43 @@ export default function WelcomeScreen() {
         return () => { cancelled = true; clearTimeout(timer); };
     }, [mode, inviteCode, createAnchorUrl]);
 
+    // The greeting (onboarding §3.1 C): the invite check the join makes, asked as soon as the invite is found, from the node
+    // it names. A read, unsigned: no account is made by it and nothing is redeemed. No answer: the band says "You're invited".
+    useEffect(() => {
+        const code = inviteCode.trim();
+        if (mode !== 'create' || !code) return;
+        let origin: string | null;
+        try { origin = extractNodeOrigin(code); } catch { origin = null; }
+        const nodeUrl = normalizeNodeUrl(origin || createAnchorUrl.trim());
+        if (!nodeUrl || !looksLikeNodeAddress(nodeUrl) || shouldBlockCleartextNodeUrl(nodeUrl)) return;
+        let cancelled = false;
+        const timer = setTimeout(() => {
+            void import('../utils/db').then(({ checkInvite }) => checkInvite(normaliseInviteCode(code), nodeUrl)).then(async (check) => {
+                // A spent code may have been spent by the key on this phone: only Join asks the node that (afterSpentInvite). And
+                // an address being typed is checked half typed too, and may be another community: what it says is only Join's.
+                const refused = !!check && !check.valid && addressNamed && !(check.reason === 'used' && await loadIdentity().catch(() => true));
+                if (cancelled || !check) return;
+                setGreeting({ at: nodeUrl, code: codeHere, community: check.communityName || null, inviter: check.valid ? check.inviterCallsign || null : null });
+                setRefusal(refused ? { at: nodeUrl, code: codeHere, reason: check.reason } : null);
+                if (refused) inviteRefused(codeHere, check.reason, nodeUrl);
+            }).catch(() => {});
+        }, 600);
+        return () => { cancelled = true; clearTimeout(timer); };
+    }, [mode, inviteCode, createAnchorUrl, addressNamed]);
+
     /**
      * The name box given an invite (Marty, 14 Nov 2026, card callsign-link-guard: a member's invite link pasted there became
-     * her name): the invite goes to the invite box as a paste there goes (its code, and the community its link names), the
-     * name box is left empty, and the one line says why. False when `text` holds no invite.
+     * her name): the invite is used as a found invite is (its code, and the community its link names; the greeting band
+     * changes to it), the name box is left empty, and the one line says why. The name screen has no invite box (onboarding
+     * §3.1 B), so the line is the phone's own, not core's "it goes in the invite box", which is the web's (review of #3317).
+     * False when `text` holds no invite.
      */
     function inviteFromNameBox(text: string): boolean {
         const moved = inviteForInviteBox(text);
         if (!moved) return false;
         setCallsign('');
         if (callsignSuggestions.length) setCallsignSuggestions([]);
-        void processFullUrl(moved).then(() => setError(t(NAME_BOX_WORDS[notANameIn(moved) ?? 'inviteCode'])));
+        void processFullUrl(moved).then(() => setError(t("That's an invite, not a name: it's your invite now.")));
         return true;
     }
 
@@ -1348,14 +1521,17 @@ export default function WelcomeScreen() {
         const nodeUrl = normalizeNodeUrl(extractedOrigin || createAnchorUrl.trim() || (__DEV__ ? 'https://127.0.0.1:8443' : ''));
         if (!nodeUrl) {
             setError(t('Enter your community node address — you need it to connect to your community.'));
+            setAddressAsked(true);
             return;
         }
         if (!looksLikeNodeAddress(nodeUrl)) {
             setError(t("That doesn't look right. Try your community name, like riverside, or its full address."));
+            setAddressAsked(true);
             return;
         }
         if (shouldBlockCleartextNodeUrl(nodeUrl)) {
             setError(t('That node address is insecure (http on a public host). Ask your inviter for the https:// address.'));
+            setAddressAsked(true);
             return;
         }
 
@@ -1380,10 +1556,9 @@ export default function WelcomeScreen() {
                 undoCommunity = !!storedIdentity && !(await AsyncStorage.getItem('beanpool_anchor_url'));
 
                 const check = await checkInvite(parsedCode, nodeUrl);
-                // Which community this code is for, said in the step's heading from here on (join names N1), whatever the node
-                // thinks of the code: a refused one is still a code for that community. Kept with the address it was read at.
-                setInviteCommunityName(check?.communityName || null);
-                setInviteNamedAt(nodeUrl);
+                // Which community this code is for, said in the greeting from here on (join names N1), whatever the node thinks
+                // of the code: a refused one is still a code for that community. Kept with the address it was read at.
+                if (check) setGreeting({ at: nodeUrl, code: parsedCode, community: check.communityName || null, inviter: check.valid ? check.inviterCallsign || null : null });
                 // The node has this phone's key already: nothing is redeemed again (below).
                 let inAlready = false;
                 if (check && !check.valid) {
@@ -1407,10 +1582,7 @@ export default function WelcomeScreen() {
                         return;
                     }
                     if (spent !== 'carryOn') {
-                        // A dead code (used by someone else, expired, not recognised): a link's held invite is never offered
-                        // again, or every launch would reopen this step on it. A good code at the wrong address, or at a community
-                        // whose invites are off for now, stays held. A newer one held meanwhile stays too.
-                        if (check.reason && DEAD_INVITE_REASONS.has(check.reason)) void forgetHeldInvite(AsyncStorage, parsedCode);
+                        inviteRefused(parsedCode, check.reason, nodeUrl);
                         setError(inviteProblemMessage(check.reason, nodeUrl));
                         return;
                     }
@@ -1418,8 +1590,6 @@ export default function WelcomeScreen() {
                     // Safety Backup, as the redeem that landed would have gone.
                     inAlready = true;
                 }
-                setInviterName(check?.inviterCallsign || null);
-
                 // Per-node callsign uniqueness: check against the target node BEFORE we
                 // create the identity or register, so a brand-new member picks a name
                 // that's actually free here instead of being silently renamed on the
@@ -1529,11 +1699,13 @@ export default function WelcomeScreen() {
                     setError(t("BeanPool can't read the account on this phone. Restart and try again, or restore with your 12 words."));
                     return;
                 }
-                // A redeem refused for the code itself (spent meanwhile, expired): asked once more, a dead held invite is forgotten
-                // as at the check above. No answer, or a good code: it stays held.
+                // A redeem refused for the code itself (spent meanwhile, expired): asked once more, and what the answer means is
+                // done as at the check above. No answer, or a good code: it stays held.
                 const heldCode = normaliseInviteCode(rawInvite);
                 const again = await import('../utils/db').then(({ checkInvite }) => checkInvite(heldCode, nodeUrl)).catch(() => null);
-                if (again && !again.valid && again.reason && DEAD_INVITE_REASONS.has(again.reason)) void forgetHeldInvite(AsyncStorage, heldCode);
+                if (again && !again.valid) inviteRefused(heldCode, again.reason, nodeUrl);
+                // Nothing answers there: the address it tried is drawn, to be read and put right.
+                if (!again) setAddressAsked(true);
                 // The reason: a lower layer's sentence in the member's language, or the node's own words as they came.
                 setError(t('Failed to register identity: {reason}', { reason: welcomeLineWords(String(err?.message || err)) }));
                 console.error(err);
@@ -1581,11 +1753,16 @@ export default function WelcomeScreen() {
                         };
                         const bodyString = JSON.stringify(payloadObj);
                         const headers = await buildSignedHeaders('POST', `${url}/api/profile/update`, bodyString, pendingIdentity.privateKey, pendingIdentity.publicKey);
+                        // Bounded (utils/join-steps.ts JOIN_END_WAIT_MS): a community that never answers is a photo kept for
+                        // the next sync, never a member held on the join's last screen.
+                        const photoWait = new AbortController();
+                        const photoTimer = setTimeout(() => photoWait.abort(), JOIN_END_WAIT_MS.photo);
                         const res = await fetch(`${url}/api/profile/update`, {
                             method: 'POST',
                             headers,
                             body: bodyString,
-                        });
+                            signal: photoWait.signal,
+                        }).finally(() => clearTimeout(photoTimer));
                         if (res.ok) {
                             // A working style waiting here stays: this publish said nothing of it.
                             await clearPendingProfileChange(url, undefined, undefined, true);
@@ -1601,11 +1778,16 @@ export default function WelcomeScreen() {
 
             await clearPendingOnboarding();
             await AsyncStorage.setItem('beanpool_identity_backed_up', 'true');
-            // The 12-words reminder (DESIGN-home-default-fable.md §2.5): carrying on past the backup step counts as its first
-            // showing, so it starts put away (First steps' line on day one, the card after the first post and after a week).
-            // A record already there (a Yes after the kit just now, or a 12-words join) is kept; a sign-in added ends it at Home.
+            // The 12-words reminder (DESIGN-home-default-fable.md §2.5). "Later" on the way back is true to its word (onboarding
+            // S4, design §3.1 E): Home's "Your way back in" card shows from the first landing, over a record marked done that the
+            // phone does not count as a way back (a sign-in added with no copy). Only a way back kept (a sign-in's copy, the tick,
+            // a Yes after the kit, or one the phone already knew) starts it put away. Over a record the account already has
+            // (utils/one-way-back.ts startOneWayBackShown): one showing now is kept; the 12-words door's own, put away, comes back
+            // up; a reminder put away, or one marked done, is started again about the community just joined. Any record is kept
+            // when a way back is kept (a Yes after the kit just now); a sign-in added ends it at Home.
             const joinedHere = await AsyncStorage.getItem('beanpool_anchor_url').catch(() => null);
-            if (joinedHere) await startOneWayBackPutAway(pendingIdentity.publicKey, joinedHere.replace(/\/+$/, '')).catch(() => undefined);
+            const startReminder = wayBackIsKept ? startOneWayBackPutAway : startOneWayBackShown;
+            if (joinedHere) await startReminder(pendingIdentity.publicKey, joinedHere.replace(/\/+$/, '')).catch(() => undefined);
 
             // Refresh node recognition
             await recheckNodeStatus().catch(() => {});
@@ -2251,7 +2433,7 @@ export default function WelcomeScreen() {
         setGlobalPhase(next === 'restore' ? 'restore' : answer.kind === 'door_closed' ? 'unavailable' : 'closed');
     }
 
-    /** In. From here it is an invite join's steps: photo, Safety Backup, How it Works, then the Market. */
+    /** In. From here it is an invite join's steps: photo, Safety Backup, then Home. */
     async function finishGlobalJoin(joined: BeanPoolIdentity, joinEnrolment: KeeperEnrolmentResult | null, key: JoinKey, way: DoorWay = 'sign-in') {
         // Whose words Safety Backup shows: a key the door made is the member's own new one; the phone's own account's wait
         // for its lock. Read before the record below replaces the door's.
@@ -2368,49 +2550,16 @@ export default function WelcomeScreen() {
 
 
     function goBack() {
+        // A code the community in hand called dead is not kept in hand: "I have an invite" reads the phone again (inviteRefused).
+        const code = inviteCodeRef.current;
+        if (deadCodesRef.current.has(deadKey(checkedAt(code, createAnchorUrl), code))) setInviteCode('');
         setMode('home');
         setError(null);
+        setInviteNote(null);
     }
 
-    // --- Onboarding Progress Stepper ---
-    // Four equal quarters of the row, each label up to three centred lines, shrinking to 0.7 at most: at 320dp and 1.3x
-    // text the four English labels need 237dp on one line even at 0.7 against the row's 184dp (measured with real
-    // shaping), so one line cut them off. Two lines hold every language; the third is for the pseudo-locale's +35%
-    // (utils/__tests__/language-switch-render.test.ts).
-    function OnboardingStepper({ step }: { step: 1 | 2 | 3 | 4 }) {
-        const steps = [t('Your Name'), t('Your Photo'), t('Safety Backup'), t('How it Works')];
-        return (
-            <View style={stepperStyles.container}>
-                {steps.map((label, i) => {
-                    const stepNum = i + 1;
-                    const isActive = stepNum === step;
-                    const isCompleted = stepNum < step;
-                    return (
-                        <React.Fragment key={i}>
-                            {i > 0 && <View style={[stepperStyles.line, (isCompleted || isActive) && stepperStyles.lineActive]} />}
-                            <View style={stepperStyles.stepItem}>
-                                <View style={[stepperStyles.dot, isActive && stepperStyles.dotActive, isCompleted && stepperStyles.dotCompleted]}>
-                                    {isCompleted && <Text style={stepperStyles.dotCheck}>✓</Text>}
-                                </View>
-                                <Text style={[stepperStyles.label, isActive && stepperStyles.labelActive]} numberOfLines={3} adjustsFontSizeToFit minimumFontScale={0.7}>{label}</Text>
-                            </View>
-                        </React.Fragment>
-                    );
-                })}
-            </View>
-        );
-    }
-
-    // --- Copy seed phrase to clipboard ---
-    async function handleCopySeed() {
-        // What the step shows: the member's new words, or the phone's own account's once its lock has passed.
-        const words = pendingWords;
-        if (!words) return;
-        await copyWordsForAMinute(words.join(' '));
-        hapticTick();
-        setSeedCopied(true);
-        setTimeout(() => setSeedCopied(false), 2000);
-    }
+    // No Copy on the way back (Marty's walk, 21 Nov 2026: "Copy All Words" dropped from the 12-word grid): paper only, since
+    // the clipboard hands the words to other apps. Settings and the replace screen keep theirs.
 
     // --- Back-button guard for seed phrase screen ---
     function handleSeedBackPress() {
@@ -2430,7 +2579,7 @@ export default function WelcomeScreen() {
                     setPendingIdentity(null);
                     setPendingAvatar(null);
                     setSeedConfirmed(false);
-                    setSeedCopied(false);
+                    setSignInOpen(false);
                     // Keeper state belongs to the identity being discarded (CR). Left behind, a
                     // member who backs out and starts again is shown the PREVIOUS identity's
                     // keepers — and the effect's `|| enrolment` guard means the new identity
@@ -2464,14 +2613,133 @@ export default function WelcomeScreen() {
     // --- Profile image picker helpers for "Who Are You?" gate ---
     // Moved to AvatarPickerSheet component
 
+    /**
+     * On from the photo: the way back, or past it where a way back is already kept (S4: a sign-in's copy from the global door,
+     * or what the phone knew of this account) to what follows it (the notifications screen, or Home). The record says
+     * seedBackup first, so a join killed on the way in resumes on the way back, which then reads Let's go.
+     */
+    async function toWayBack() {
+        if (skipWayBack) return handOverFromWayBack();
+        setMode('seedBackup');
+    }
+
+    /**
+     * The way back hands over (its button, or the photo where it is skipped): the notifications screen where this phone shows
+     * it (read again now, so a phone that answered meanwhile goes straight on), else {@link afterTheAsk}. The record says the
+     * step and what the way back kept, so a join stopped there resumes there and ends as the way back left it.
+     */
+    async function handOverFromWayBack() {
+        setLoading(true);
+        const due = await notifyJoinDue(notifyPath);
+        setLoading(false);
+        setNotifyDue(due);
+        if (!due) return afterTheAsk();
+        await updatePendingOnboarding({ step: 'notify', wayBackKept: wayBackIsKept }).catch(() => {});
+        setError(null);
+        setEndTried(false);
+        setMode('notify');
+    }
+
+    /** After the notifications screen (or where it doesn't show): a claim's owner's card, which stays last, else Home. */
+    function afterTheAsk() {
+        if (afterNotify(joinFlow) === 'ownerCard') {
+            updatePendingOnboarding({ step: 'ownerCard', wayBackKept: wayBackIsKept }).catch(() => {});
+            setMode('ownerCard');
+            setError(null);
+            return;
+        }
+        setEndTried(true);
+        void handleConfirmSeed();
+    }
+
+    /**
+     * The screen's showing as it is written (the effect below). Each answer waits for it first: "Later" sits where the way
+     * back's "Later" sat, so a double tap there can answer before the showing is kept, and the showing's write would then
+     * land over the answer's (both read the record, then write it). It holds only this phone's work: the phone's state read
+     * (bounded, utils/notify-join-step.ts NOTIFY_JOIN_WAIT_MS) and the record's write. The owner's counts are sent and never
+     * waited on, so neither the pop-up nor the way on stands behind a community's answer (amend2 §4.2).
+     */
+    const notifyShowing = useRef<Promise<void>>(Promise.resolve());
+
+    /**
+     * The join's end has been tried from here ({@link afterTheAsk}): only then is an error on this screen the end's own, drawn
+     * with Try again in place of the two answers. Anything else the welcome screen once said never takes the ask's place.
+     */
+    const [endTried, setEndTried] = useState(false);
+
+    /**
+     * An answer on this screen has been tapped (review of #3335, finding 2): one tap is one end. Set before either answer
+     * waits, so a resumed screen whose phone read comes back "not due" after the tap doesn't end the join a second time,
+     * and a second tap while the first waits does nothing. Cleared as the screen is entered and on ‹.
+     */
+    const answering = useRef(false);
+    useEffect(() => { if (mode === 'notify') answering.current = false; }, [mode]);
+
+    /** "Turn on notifications": the phone's own pop-up, only from this tap; whatever it answers, or if it fails, on. */
+    async function handleNotifyTurnOn() {
+        if (answering.current) return;
+        answering.current = true;
+        setLoading(true);
+        await notifyShowing.current;
+        await turnOnFromJoin(pendingIdentity?.publicKey ?? null);
+        setLoading(false);
+        afterTheAsk();
+    }
+
+    /** "Later": no "no" recorded, the phone's question unspent; on. */
+    async function handleNotifyLater() {
+        if (answering.current) return;
+        answering.current = true;
+        setLoading(true);
+        await notifyShowing.current;
+        await laterFromJoin();
+        setLoading(false);
+        afterTheAsk();
+    }
+
+    /** ‹ on the notifications screen: the way back, or the photo where the way back was skipped. */
+    function backFromNotify() {
+        const to = skipWayBack ? 'profileSetup' : 'seedBackup';
+        answering.current = false;
+        updatePendingOnboarding({ step: to }).catch(() => {});
+        setError(null);
+        setEndTried(false);
+        setMode(to);
+    }
+
+    // The notifications screen drawn: it takes the day's soft ask and is counted (utils/notify-join-step.ts). A join resumed
+    // on it whose phone has answered since (or allows without asking) goes straight on, never stranded on a screen with
+    // nothing to ask.
+    useEffect(() => {
+        if (mode !== 'notify' || !pendingIdentity) return;
+        let live = true;
+        notifyShowing.current = (async () => {
+            const due = await notifyJoinDue(notifyPath);
+            if (!live) return;
+            if (due) await showNotifyJoin();
+            else if (!answering.current) afterTheAsk();
+        })();
+        return () => { live = false; };
+    }, [mode, pendingIdentity?.publicKey]);
+
+    // Android's back button on the notifications screen: as its ‹.
+    React.useEffect(() => {
+        if (mode !== 'notify') return;
+        const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+            if (!loading) backFromNotify();
+            return true;
+        });
+        return () => sub.remove();
+    }, [mode, loading, skipWayBack]);
+
     async function handleCompleteProfile() {
         if (!pendingIdentity) return;
-        // No picture picked: on to the 12 words all the same (rehearsal 14 Oct S9, never a gate); the step said whether
+        // No picture picked: on to the way back all the same (rehearsal 14 Oct S9, never a gate); the step said whether
         // the node asks for one before a first post.
         if (!pendingAvatar) {
             setError(null);
             await updatePendingOnboarding({ step: 'seedBackup', avatar: null }).catch(() => {});
-            setMode('seedBackup');
+            await toWayBack();
             return;
         }
         setLoading(true);
@@ -2515,8 +2783,8 @@ export default function WelcomeScreen() {
 
             await updatePendingOnboarding({ step: 'seedBackup', avatar: pendingAvatar });
 
-            // 3. Profile done — go to seed phrase (Step 3)
-            setMode('seedBackup');
+            // 3. Profile done: the way back (Step 3), or past it where one is kept
+            await toWayBack();
         } catch (err: any) {
             setError(err.message ? welcomeLineWords(err.message) : t('Failed to save profile.'));
         } finally {
@@ -2530,27 +2798,22 @@ export default function WelcomeScreen() {
             <SafeAreaView style={styles.container}>
                 <StatusBar style={dark ? 'light' : 'dark'} />
                 <ScrollView key={mode} contentContainerStyle={styles.scroll}>
-                    <OnboardingStepper step={2} />
+                    {/* ‹ only on an invite's join: a global join or a claim is done by this step (the node has the member), so
+                        there is nothing to go back to: the door would only say "already a member", the claim "already owned". */}
+                    <StepBar
+                        step="photo"
+                        flow={joinFlow}
+                        wayBack={!skipWayBack}
+                        notify={notifyDue}
+                        busy={loading}
+                        onBack={joinFlow === 'invite' ? () => {
+                            updatePendingOnboarding({ step: 'create', avatar: null, redeemed: false }).catch(() => {});
+                            setMode('create'); setPendingIdentity(null); setPendingAvatar(null); setInviteRedeemed(false); setShowAvatarPicker(false); setError(null);
+                        } : undefined}
+                    />
                     <View style={styles.card}>
-                        {inviterName && (
-                            <View style={styles.inviteVerifiedBox}>
-                                <Text style={styles.inviteVerifiedText}>
-                                    <Sentence
-                                        text={inviteCommunityName
-                                            ? t('🎟️ Your invite from {inviter} checks out — welcome to {community}!')
-                                            : t('🎟️ Your invite from {inviter} checks out!')}
-                                        parts={{
-                                            inviter: <Text style={{ fontWeight: 'bold' }}>{inviterName}</Text>,
-                                            community: <Text style={{ fontWeight: 'bold' }}>{inviteCommunityName}</Text>,
-                                        }}
-                                    />
-                                </Text>
-                            </View>
-                        )}
-                        <Text style={styles.title}>{t('📸 Choose your look')}</Text>
-                        <Text style={styles.subtitle}>
-                            {t('Add a photo, or pick a fun avatar — whatever feels like you.')}
-                        </Text>
+                        {/* Who invited, and to where, is said once, on Your name's greeting band (§3.1 C). */}
+                        <Text style={styles.title} accessibilityRole="header">{t('Choose your look')}</Text>
 
                         {/* Preview circle */}
                         <View style={profileStyles.previewContainer}>
@@ -2573,19 +2836,19 @@ export default function WelcomeScreen() {
                             </Text>
                         </View>
 
-                        {/* Choose Photo Button */}
+                        {/* A photo or an avatar, both inside (components/AvatarPickerSheet.tsx; Marty's walk, 21 Nov). */}
                         <Pressable
                             style={styles.secondaryBtn}
                             onPress={() => setShowAvatarPicker(true)}
                             disabled={loading}
                             accessibilityRole="button"
+                            testID="photo-step-choose"
                         >
-                            <Text style={styles.secondaryBtnText}>
-                                {pendingAvatar ? t('Change Photo or Avatar') : t('Choose Photo or Avatar')}
-                            </Text>
+                            <Text style={styles.secondaryBtnText}>{t('Choose a picture')}</Text>
                         </Pressable>
 
-                        {loading && (
+                        {/* Only while a picture is saved: past a kept way back with none, the join finishes from here. */}
+                        {loading && pendingAvatar && (
                             <View style={{ alignItems: 'center', marginVertical: 12 }}>
                                 <ActivityIndicator color={accentInk} />
                                 <Text style={{ color: colors.text.secondary, fontSize: 12, marginTop: 4 }}>{t('Processing image...')}</Text>
@@ -2594,25 +2857,10 @@ export default function WelcomeScreen() {
 
                         {error && <Text style={styles.error}>{error}</Text>}
 
-                        {!pendingAvatar && (
-                            <Text style={styles.subtitle} testID="photo-step-note">{photoStepNote(joinBeansOn)}</Text>
-                        )}
-
-                        {/* A global join or a claim is done by this step (the node has the member), so there is
-                            nothing to go back to: the door would only say "already a member", the claim "already owned". */}
-                        {joinFlow === 'invite' && (
-                        <Pressable
-                            style={styles.backBtn}
-                            onPress={() => {
-                                updatePendingOnboarding({ step: 'create', avatar: null, redeemed: false }).catch(() => {});
-                                setMode('create'); setPendingIdentity(null); setPendingAvatar(null); setInviteRedeemed(false); setShowAvatarPicker(false); setError(null);
-                            }}
-                            disabled={loading}
-                            accessibilityRole="button"
-                            accessibilityLabel={t('Back')}
-                        >
-                            <Text style={styles.backBtnText}>{t('← Back')}</Text>
-                        </Pressable>
+                        {/* Only where the community asks for a picture before a first post (core postRulesFor): elsewhere
+                            "Skip for now" says it is optional. */}
+                        {!pendingAvatar && postRulesFor(joinBeansOn).profilePhoto && (
+                            <Text style={styles.subtitle} testID="photo-step-note">{t('This community asks for a picture before you post.')}</Text>
                         )}
                     </View>
                 </ScrollView>
@@ -2627,7 +2875,7 @@ export default function WelcomeScreen() {
                         {loading ? (
                             <ActivityIndicator color={colors.text.inverse} />
                         ) : (
-                            <Text style={styles.primaryBtnText}>{t('Next →')}</Text>
+                            <Text style={styles.primaryBtnText}>{pendingAvatar ? t('Next') : t('Skip for now')}</Text>
                         )}
                     </Pressable>
                 </StepFooter>
@@ -2642,55 +2890,53 @@ export default function WelcomeScreen() {
         );
     }
 
-    // --- STEP 3: SAFETY BACKUP (seed phrase — reframed) ---
+    // --- STEP 3: A WAY BACK (DESIGN-onboarding-home-landing-fable.md §3.1 E, slice S4): one sentence, two tiles, an honest
+    // "Later". Each tile opens its way back in place: the vault's sentences before any Protect button, or the 12 words. ---
     if (mode === 'seedBackup' && pendingIdentity) {
         // The member's Yes after the kit (components/RecoveryKitButtons.tsx asks it; the kit alone never counts) is "I still
-        // have my 12 words", kept on the account (DESIGN-home-default-fable.md §2.5). So is the tick, carried past Next (below).
+        // have my 12 words", kept on the account (DESIGN-home-default-fable.md §2.5). The tick says so too: the words are kept.
         const keptFromKit = () => {
             const who = pendingIdentity;
+            setSeedConfirmed(true);
             void AsyncStorage.getItem('beanpool_anchor_url').catch(() => null).then(u => keepWords(u, who));
         };
+        const hasWords = hasMnemonic(pendingIdentity);
+        // In by 12 words, the sign-in is linked through the door's own sheet (utils/join-link.ts), or a claim's at its
+        // community; everyone else reads the vault's sentences in place first.
+        const openSignIn = () => {
+            if (!wordsMember) return setSignInOpen(true);
+            if (joinFlow !== 'claim') return setShowLinkSheet(true);
+            // No tick here, so no list of communities in this copy (vault rethink VR5).
+            setSsoListCommunities(false);
+            setShowSsoSheet(true);
+        };
+        // Next where a screen follows (the notifications screen, a claim's owner's card), Let's go into Home; Later until kept.
+        const next = afterWayBack(joinFlow, notifyDue);
+        const button = wayBackButton(wayBackIsKept, next);
         return (
             <SafeAreaView style={styles.container}>
                 <StatusBar style={dark ? 'light' : 'dark'} />
                 <ScrollView key={mode} contentContainerStyle={styles.scroll}>
-                    <OnboardingStepper step={3} />
+                    <StepBar step="wayBack" flow={joinFlow} notify={notifyDue} busy={loading} onBack={handleSeedBackPress} />
                     <View style={styles.card}>
-                        {/* In by 12 words (two-doors design §2.5): what the words are, first; a sign-in is offered below the
-                            tickbox, as a second way back. Once one is added, the panel every sign-in member sees. */}
-                        {wordsMember ? (
-                            <WordsBackupNote colors={colors} />
-                        ) : (
-                        <KeeperProtectionPanel
-                            protection={protection}
-                            hasWords={hasMnemonic(pendingIdentity)}
-                            copyAt={joinFlow === 'claim' ? 'community' : undefined}
-                            copiesAt={backupCopiesAt}
-                            communityName={joinFlow === 'claim' ? claimedName ?? undefined : undefined}
-                            onProtectSso={Platform.OS !== 'web' ? (prov, listCommunities) => {
-                                if (prov) setSsoProvider(prov);
-                                setSsoListCommunities(listCommunities);
-                                setShowSsoSheet(true);
-                            } : undefined}
-                            listCommunitiesFor={pendingIdentity?.publicKey}
-                            listShown={listTickShown}
-                            onListShown={setListTickShown}
-                        />
-                        )}
+                        <Text style={styles.title} accessibilityRole="header" testID="way-back-title">{t('Keep a way back in')}</Text>
+                        {/* True everywhere, and not a threat (DESIGN-notify-and-backup-asks-fable.md §5.1; Marty, 21 Nov): where an
+                            admin can set a member up again, "your account goes" would not be. */}
+                        <Text style={styles.subtitle}>{t('If this phone is lost, this is how you get back in.')}</Text>
                         {linked && (
-                            <Text style={[styles.fieldHint, { marginBottom: 12 }]} accessibilityLiveRegion="polite">✅ {linkedNoticeWords(linked, otherDoorName)}</Text>
+                            <Text style={[styles.fieldHint, { marginTop: 0, marginBottom: 12 }]} accessibilityLiveRegion="polite">✅ {linkedNoticeWords(linked, otherDoorName)}</Text>
                         )}
                         {/* The owner's own way back is also their community's (vault rethink VR8, design §6 door 7): the key a
                             claim makes unlocks the community's sealed backups, and only an owner can bring an owner back. */}
                         {joinFlow === 'claim' && (
-                            <Text style={[styles.fieldHint, { marginBottom: 12 }]} testID="owner-backup-line">
+                            <Text style={[styles.fieldHint, { marginTop: 0, marginBottom: 12 }]} testID="owner-backup-line">
                                 {t("Your key also unlocks this community's backups. Keep your words, and make a second owner, so one can bring the other back.")}
                             </Text>
                         )}
                         {/* The sign-in the member joined with used to protect another account: said here too, as the
                             protection sheet says it (PR #1336 review finding 9). */}
                         {enrolment?.replaced && enrolment.enrolledSso?.[0] && (
-                            <Text style={[styles.fieldHint, { marginBottom: 12 }]} accessibilityLiveRegion="polite">
+                            <Text style={[styles.fieldHint, { marginTop: 0, marginBottom: 12 }]} accessibilityLiveRegion="polite">
                                 {signInReplacedWords(SSO_PROVIDER_NAMES[enrolment.enrolledSso[0] as SsoProvider] ?? enrolment.enrolledSso[0])}
                             </Text>
                         )}
@@ -2704,6 +2950,39 @@ export default function WelcomeScreen() {
                                     {t('For sign-in account recovery (Apple, Google), use the BeanPool app on your phone.')}
                                 </Text>
                             </View>
+                        )}
+
+                        {/* Tile one: Link a sign-in. Opened (or a sign-in's copy already kept), the panel every sign-in member
+                            sees: the vault's sentences as signed off on 27 Oct (SIGN_IN_ROW), "Who can open it ›", then Protect
+                            with. `rowAlone` draws that row alone, never "your 12 words are your primary recovery" again. Where
+                            the community keeps no copies (VR2), its row in the tile's place (NO_COPIES_ROW: why no sign-in can be
+                            linked here), and the 12-words tile alone under it; in by 12 words there, nothing in its place, since
+                            the quiet "Add a sign-in" below still adds one (for the limits, not as a way back). */}
+                        {wordsMember && backupCopiesAt === 'none' ? null : backupCopiesAt === 'none' || signInKept || signInOpen || Platform.OS === 'web' ? (
+                            <KeeperProtectionPanel
+                                protection={protection}
+                                hasWords={hasWords}
+                                rowAlone
+                                colors={colors}
+                                copyAt={joinFlow === 'claim' ? 'community' : undefined}
+                                copiesAt={backupCopiesAt}
+                                communityName={joinFlow === 'claim' ? claimedName ?? undefined : undefined}
+                                onProtectSso={Platform.OS !== 'web' ? (prov, listCommunities) => {
+                                    if (prov) setSsoProvider(prov);
+                                    setSsoListCommunities(listCommunities);
+                                    setShowSsoSheet(true);
+                                } : undefined}
+                                listCommunitiesFor={pendingIdentity?.publicKey}
+                                listShown={listTickShown}
+                                onListShown={setListTickShown}
+                            />
+                        ) : (
+                            <WayBackTile
+                                title={t('Link a sign-in')}
+                                line={Platform.OS === 'ios' ? t('Google, Apple or Facebook') : t('Google or Facebook')}
+                                onPress={openSignIn}
+                                testID="way-back-sign-in"
+                            />
                         )}
 
                         <SsoEnrolSheet
@@ -2729,36 +3008,40 @@ export default function WelcomeScreen() {
                         />
 
                         {/*
-                          The words follow the panel rather than opening the screen.
-                          
-                          A covered member gets them offered, not pushed: keepers are convenience
-                          layered on top and the words remain the floor under all of it, but
-                          meeting somebody who is genuinely protected with a wall of twelve words
-                          to copy down teaches them the panel above was noise. Everyone else sees
-                          them expanded, because for them the words are the actual answer.
+                          Tile two: Write down 12 words. The grid is not on the path (design §3.1 E): it opens at this tap, for
+                          everyone, so nobody is made to read or write 12 words to get in.
 
-                          A phone restored with a sign-in, joining another community, has no words: the
-                          panel says so in one line, and there is no grid, copy or tickbox for words that
-                          don't exist (the grid would otherwise wait on them forever).
+                          A phone restored with a sign-in, joining another community, has no words: no tile, no grid, no
+                          tickbox for words that don't exist (the grid would otherwise wait on them forever).
 
-                          A phone joining another community with the account it already holds: those words are
-                          an established account's, so they are drawn only once Show has passed the phone's lock
-                          (handleShowPendingWords), whether or not a sign-in covers it.
+                          A phone joining another community with the account it already holds: those words are an established
+                          account's, so they are drawn only once the tile's tap has passed the phone's lock
+                          (handleShowPendingWords).
                         */}
-                        {!hasMnemonic(pendingIdentity) ? null : !(pendingWordsAreNew ? protection.showWords || revealWords : !!pendingWords) ? (
-                            <Pressable
-                                style={[styles.secondaryBtn, { marginBottom: 4 }]}
+                        {!hasWords ? null : !(pendingWordsAreNew ? revealWords : !!pendingWords) ? (
+                            <WayBackTile
+                                title={t('Write down 12 words')}
+                                line={t('On paper, kept safe')}
+                                hint={t('Shows the twelve words that can restore your account')}
                                 onPress={pendingWordsAreNew ? () => setRevealWords(true) : handleShowPendingWords}
-                                accessibilityRole="button"
-                                accessibilityHint={t('Shows the twelve words that can restore your account')}
-                            >
-                                <Text style={styles.secondaryBtnText}>{protection.showWords ? t('🔑 Show my 12 words') : t('Rather write down 12 words?')}</Text>
-                            </Pressable>
+                                testID="way-back-words"
+                            />
                         ) : (
                         <>
+                        {/* In by 12 words with no sign-in yet: what the words are, first (two-doors design §2.5). It carries the
+                            recovery truth for them; everyone else reads it in the line under the paper line. */}
+                        {wordsMember && <WordsBackupNote colors={colors} />}
+                        {/* One recovery truth (rehearsal 14 Oct S5, recoveryTruth.test.ts): How it Works' Getting Back In card
+                            said it until slice S5 took that screen off the join; a 12-words member already reads it in the note
+                            above (WordsBackupNote), so it is said here for everyone else whose words are shown. */}
                         <Text style={{ color: colors.text.secondary, fontSize: 13, marginBottom: 16, lineHeight: 18 }}>
                             {t('💡 Write them down on paper and keep it somewhere safe.')}
                         </Text>
+                        {!wordsMember && (
+                            <Text style={{ color: colors.text.secondary, fontSize: 13, marginBottom: 16, lineHeight: 18 }} testID="words-no-reset">
+                                {t('Nobody can reset them: not us, not this community.')}
+                            </Text>
+                        )}
                         {/*
                           Says out loud that this screen is not the only chance. Without it,
                           removing the gate just leaves people guessing whether skipping
@@ -2801,19 +3084,8 @@ export default function WelcomeScreen() {
 
                         <NoScreenLockNote style={[styles.fieldHint, { marginTop: 0, marginBottom: 12 }]} />
 
-                        {/* Copy to clipboard: cleared from it a minute later (utils/words-clipboard.ts) */}
-                        <Pressable
-                            style={[styles.secondaryBtn, { marginBottom: 8 }]}
-                            onPress={handleCopySeed}
-                            accessibilityRole="button"
-                        >
-                            <Text style={styles.secondaryBtnText}>
-                                {seedCopied ? t('✅ Copied!') : t('📋 Copy All Words')}
-                            </Text>
-                        </Pressable>
-                        <CopyClearsNote style={[styles.fieldHint, { marginTop: 0, marginBottom: 12 }]} />
-
-                        {/* Optional, like the tickbox below: Next never waits on the kit (utils/recovery-kit.ts). */}
+                        {/* No Copy here (Marty's walk, 21 Nov): paper only, the clipboard hands the words to other apps. The kit
+                            is optional, like the tickbox below: the button never waits on it (utils/recovery-kit.ts). */}
                         <RecoveryKitButtons words={pendingWords} colors={colors} onKept={keptFromKit} />
 
                         {/*
@@ -2848,22 +3120,15 @@ export default function WelcomeScreen() {
                         </>
                         )}
 
-                        {/* The one secondary action for a 12-words member: skippable, like the tickbox above. In by a
-                            claim, the sign-in's copy is kept by the community claimed, never by us: no global community,
-                            no key vault (Marty, 24 Oct). Where the community keeps no copies (its rule `none`, VR2), a
-                            sign-in is no way back, so the button doesn't call it one, as the web's doesn't. */}
-                        {wordsMember && Platform.OS !== 'web' && (
+                        {/* In by 12 words where the community keeps no copies (its rule `none`, VR2): a sign-in is no way back
+                            there, so it is no tile; it still makes the new-account limits the usual ones (utils/join-link.ts). */}
+                        {wordsMember && Platform.OS !== 'web' && backupCopiesAt === 'none' && (
                             <Pressable
                                 style={[styles.secondaryBtn, { marginTop: 8 }]}
-                                onPress={() => {
-                                    if (joinFlow !== 'claim') return setShowLinkSheet(true);
-                                    // No tick here, so no list of communities in this copy (vault rethink VR5).
-                                    setSsoListCommunities(false);
-                                    setShowSsoSheet(true);
-                                }}
+                                onPress={openSignIn}
                                 accessibilityRole="button"
                             >
-                                <Text style={styles.secondaryBtnText}>{backupCopiesAt === 'none' ? t('Add a sign-in') : t(WORDS_BACKUP_TEXT.addSignIn)}</Text>
+                                <Text style={styles.secondaryBtnText}>{t('Add a sign-in')}</Text>
                             </Pressable>
                         )}
                         <LinkSignInSheet
@@ -2888,16 +3153,6 @@ export default function WelcomeScreen() {
                         />
 
                         {error && <Text style={styles.error}>{error}</Text>}
-
-                        <Pressable
-                            style={styles.backBtn}
-                            onPress={handleSeedBackPress}
-                            disabled={loading}
-                            accessibilityRole="button"
-                            accessibilityLabel={t('Back')}
-                        >
-                            <Text style={styles.backBtnText}>{t('← Back')}</Text>
-                        </Pressable>
                     </View>
                 </ScrollView>
                 {/* The step's main button stays on screen, above the system bar and the keyboard (components/welcome/StepFooter.tsx). */}
@@ -2906,280 +3161,57 @@ export default function WelcomeScreen() {
                         style={[styles.primaryBtn, styles.footerBtn, loading && styles.disabledBtn]}
                         disabled={loading}
                         onPress={() => {
-                            recordOnboardingEvent('protection_choice', seedConfirmed ? 'words' : 'skip');
+                            recordOnboardingEvent('protection_choice', signInKept ? 'sso' : seedConfirmed ? 'words' : 'skip');
                             // The tick is the member's own "I've saved these words": kept on the account as the web's tick
                             // is (DESIGN-home-default-fable.md §2.5), so Home's card and First steps' words line end on every
-                            // device. Not ticked: nothing is said, and the reminder starts put away at the end of sign-up. Sent
-                            // and not waited on: a node that can't hear it yet gets it at the next Home landing (utils/words-kept.ts).
+                            // device. Not ticked and nothing kept: "Later", and Home's card shows from the first landing
+                            // (handleConfirmSeed). Sent and not waited on: a node that can't hear it yet gets it at the next
+                            // Home landing (utils/words-kept.ts).
                             if (seedConfirmed) {
                                 const who = pendingIdentity;
                                 void AsyncStorage.getItem('beanpool_anchor_url').catch(() => null).then(u => keepWords(u, who));
                             }
-                            updatePendingOnboarding({ step: 'onboardingGuide' }).catch(() => {});
-                            setMode('onboardingGuide');
+                            // What follows the way back (utils/join-steps.ts afterWayBack): the notifications screen where this
+                            // phone shows it (slice N1j), else a claim's owner's card, else Home.
+                            void handOverFromWayBack();
                         }}
                         accessibilityRole="button"
+                        testID="way-back-button"
                     >
-                        <Text style={styles.primaryBtnText}>{t('Next →')}</Text>
+                        {loading ? (
+                            <ActivityIndicator color={colors.text.inverse} />
+                        ) : (
+                            <Text style={styles.primaryBtnText}>{button === 'later' ? t('Later') : button === 'next' ? t('Next') : t("Let's go")}</Text>
+                        )}
                     </Pressable>
                 </StepFooter>
             </SafeAreaView>
         );
     }
 
-    // --- STEP 4: ONBOARDING GUIDE (What is BeanPool & ledger rules) ---
-    if (mode === 'onboardingGuide' && pendingIdentity) {
+    // --- THE NOTIFICATIONS SCREEN: the join's last step on a phone that has to ask (slice N1j, amend2 §4), after the way back,
+    // before Home or a claim's owner's card. Named by what the join knows, never asked of a network: the community from the
+    // invite check or the claim's or door's own name, the inviter from the invite check. ---
+    if (mode === 'notify' && pendingIdentity) {
+        const invited = joinFlow === 'invite' && greeting && pendingInviteCode && greeting.code === normaliseInviteCode(pendingInviteCode) ? greeting : null;
+        const words = notifyJoinWords({
+            kind: joinFlow === 'claim' ? 'owner' : notifyPath === 'global' ? 'global' : 'community',
+            community: joinFlow === 'invite' ? invited?.community : notifyPath === 'global' ? null : claimedName,
+            inviter: invited?.inviter,
+        });
         return (
-            <SafeAreaView style={styles.container}>
-                <StatusBar style={dark ? 'light' : 'dark'} />
-                <ScrollView key={mode} contentContainerStyle={styles.scroll}>
-                    <OnboardingStepper step={4} />
-                    <View style={styles.card}>
-                        <Text style={styles.title}>{t('🫘 Welcome to BeanPool')}</Text>
-                        <Text style={styles.subtitle}>
-                            {joinBeansOn ? t("Let's look at how this community economy works.") : t("Here's how BeanPool works.")}
-                        </Text>
-
-                        {/* Cards 1-3 are Beans. A community with Beans off (the global one) gets one card that says so. */}
-                        {joinBeansOn ? (
-                        <>
-                        {/* Card 1: Energy Exchange */}
-                        <View style={guideStyles.card}>
-                            <Text style={guideStyles.cardTitle}>{t('⚡ Energy Exchange Marketplace')}</Text>
-                            <Text style={guideStyles.cardText}>
-                                {t('BeanPool runs on cooperation, not accumulation. The goal is to keep energy flowing.')}
-                            </Text>
-                            <View style={guideStyles.highlightBox}>
-                                <Text style={guideStyles.highlightText}>
-                                    <Sentence
-                                        text={t('🟢 {zero} This means you have given as much value to your community as you have received from it.')}
-                                        parts={{ zero: <Text style={{ fontWeight: 'bold' }}>{t('The best place to be is zero (0 Beans).')}</Text> }}
-                                    />
-                                </Text>
-                            </View>
-                            <View style={[guideStyles.highlightBox, { backgroundColor: 'rgba(245, 158, 11, 0.12)', borderColor: 'rgba(245, 158, 11, 0.35)' }]}>
-                                <Text style={[guideStyles.highlightText, { color: dark ? palette.amber400 : (palette.amber700 || '#b45309') }]}>
-                                    <Sentence
-                                        text={t('🫘 {first} In a community with Beans, to keep the credit pool healthy, list at least one Offer of what you can give back before you can post Needs or accept Offers.')}
-                                        parts={{ first: <Text style={{ fontWeight: 'bold' }}>{t('Contributions First.')}</Text> }}
-                                    />
-                                </Text>
-                            </View>
-                        </View>
-
-                        {/* Card 2: The Ledger Rules */}
-                        <View style={guideStyles.card}>
-                            <Text style={guideStyles.cardTitle}>{t('🪙 The Mutual Credit Ledger')}</Text>
-                            
-                            <View style={guideStyles.bulletRow}>
-                                <Text style={guideStyles.bulletEmoji}>🤝</Text>
-                                <View style={guideStyles.bulletContent}>
-                                    <Text style={guideStyles.bulletTitle}>{t('Trust-Backed Credit')}</Text>
-                                    <Text style={guideStyles.bulletText}>
-                                        {t('Everyone starts with a 0 Bean limit. Complete your first real marketplace trade and your community credit line opens — then it deepens steadily with the value you trade and the people you trade with, up to -2000 Beans. No interest, no bank fees.')}
-                                    </Text>
-                                </View>
-                            </View>
-
-                            <View style={guideStyles.bulletRow}>
-                                <Text style={guideStyles.bulletEmoji}>🌾</Text>
-                                <View style={guideStyles.bulletContent}>
-                                    <Text style={guideStyles.bulletTitle}>{t('Community Commons Pool')}</Text>
-                                    <Text style={guideStyles.bulletText}>
-                                        {t('Positive balances above 200 Beans contribute 1.0% to 2.5% monthly across progressive brackets (the first 200 is fee-free). This prevents hoarding and circulates surplus to fund the Community Commons.')}
-                                    </Text>
-                                </View>
-                            </View>
-
-                            <View style={guideStyles.bulletRow}>
-                                <Text style={guideStyles.bulletEmoji}>⏱️</Text>
-                                <View style={guideStyles.bulletContent}>
-                                    <Text style={guideStyles.bulletTitle}>{t('Reference Rate')}</Text>
-                                    <Text style={guideStyles.bulletText}>
-                                        {t('40 Beans represents roughly 1 hour of community service or time, helping you easily value what you offer or need.')}
-                                    </Text>
-                                </View>
-                            </View>
-                        </View>
-
-                        {/* Card 3: Safe Handshake Held in Trust */}
-                        <View style={guideStyles.card}>
-                            <Text style={guideStyles.cardTitle}>{t('🔒 Held in Trust')}</Text>
-                            <Text style={guideStyles.cardText}>
-                                {t('To ensure fairness, when you accept an offer or request a job, your credits are safely held in a temporary Trust Wallet. They are only released to the provider once you confirm delivery.')}
-                            </Text>
-                        </View>
-                        </>
-                        ) : (
-                        <View style={guideStyles.card}>
-                            <Text style={guideStyles.cardTitle}>{t('🌍 A place to meet')}</Text>
-                            <Text style={guideStyles.cardText}>
-                                {joinFlow === 'global' && createAnchorUrl && createAnchorUrl !== GLOBAL_NODE_URL
-                                    // Another community's open door (slice S2): its own name, never the global community's.
-                                    ? t('{name} has no Beans: credit, the Commons and trading in Beans live in communities that use them, which you join with an invite from a member.', { name: communityName({ url: createAnchorUrl, alias: claimedName }) })
-                                    : t('The global community is for meeting people and finding a community near you. There are no Beans here: credit, the Commons and trading in Beans live in local communities, which you join with an invite from a member.')}
-                            </Text>
-                        </View>
-                        )}
-
-                        {/*
-                          Card 4: how you get back in.
-                          
-                          The design doc's wording for this card describes Phase B — an
-                          account split into pieces held by your phone, your hub and the
-                          person who invited you, any three of which bring you back. None of
-                          that machinery exists yet, so printing it here would tell a brand
-                          new member they are protected by keepers they do not have. That is
-                          precisely the false all-clear this redesign is meant to remove, so
-                          the card says what is true today and gets the keeper wording in
-                          Phase B, when the keepers are real.
-                        */}
-                        <View style={guideStyles.card}>
-                            <Text style={guideStyles.cardTitle}>{t('🔑 Getting Back In')}</Text>
-                            {/* Spaced locally rather than by changing guideStyles.cardText,
-                                which has no marginBottom because the other three cards end on
-                                it. This is the only card where it is followed by bullets. */}
-                            {hasMnemonic(pendingIdentity) ? (
-                                <>
-                                    <Text style={[guideStyles.cardText, { marginBottom: 8 }]}>
-                                        {t('Your 12 words are your primary key to your account across devices. Nobody can reset them: not us, not this community.')}
-                                    </Text>
-                                    <Text style={guideStyles.bulletItem}>
-                                        <Sentence
-                                            text={t('📝 Find them any time under {where}.')}
-                                            parts={{ where: <Text style={{ fontWeight: 'bold' }}>{t('Settings → Recovery Phrase')}</Text> }}
-                                        />
-                                    </Text>
-                                </>
-                            ) : (
-                                <Text style={[guideStyles.cardText, { marginBottom: 8 }]}>{welcomeLineWords(NO_WORDS_WAY_BACK)}</Text>
-                            )}
-                            {/* Not where the community keeps no copies (its rule `none`, VR2): a sign-in linked there brings
-                                nothing back. Left out, not swapped for the no-copies row's sentence, which says none can be
-                                linked: a 12-words member at the global community can still add one, for the limits. */}
-                            {backupCopiesAt !== 'none' && (
-                                <Text style={guideStyles.bulletItem}>
-                                    {t('🤝 On the phone app you can also link a sign-in account (Apple, Google, etc.) under Settings so your community node can help you back onto a new device.')}
-                                </Text>
-                            )}
-                        </View>
-
-                        {/* Card 5: Where to Start */}
-                        <View style={guideStyles.card}>
-                            <Text style={guideStyles.cardTitle}>{t('🚀 Where to Start?')}</Text>
-                            <Text style={guideStyles.bulletItem}>
-                                <Sentence
-                                    text={t('📍 Explore the {map} to find offers (green) and needs (orange) near you.')}
-                                    parts={{ map: <Text style={{ fontWeight: 'bold' }}>{t('Map', undefined, 'tab')}</Text> }}
-                                />
-                            </Text>
-                            <Text style={guideStyles.bulletItem}>
-                                <Sentence
-                                    text={t('💬 Tap {message} on any post to chat securely (E2E encrypted) with neighbors.')}
-                                    parts={{ message: <Text style={{ fontWeight: 'bold' }}>{t('Message', undefined, 'button: write to')}</Text> }}
-                                />
-                            </Text>
-                            <Text style={guideStyles.bulletItem}>
-                                <Sentence
-                                    text={t('➕ Click {post} to list what you need or what you can offer to the community.')}
-                                    parts={{ post: <Text style={{ fontWeight: 'bold' }}>{t('Post', undefined, 'button: publish')}</Text> }}
-                                />
-                            </Text>
-                            {joinBeansOn && (
-                                <Text style={guideStyles.bulletItem}>
-                                    <Sentence
-                                        text={t('💳 Use the {ledger} tab to send credits to neighbors instantly.')}
-                                        parts={{ ledger: <Text style={{ fontWeight: 'bold' }}>{t('Ledger', undefined, 'tab')}</Text> }}
-                                    />
-                                </Text>
-                            )}
-                        </View>
-
-                        {notifVisible && (
-                            <View style={guideStyles.card} testID="guide-notification-card">
-                                <Text style={guideStyles.cardTitle} accessibilityRole="header">{t('Turn on notifications?')}</Text>
-                                <Text style={guideStyles.cardText}>
-                                    {t('So you hear when someone answers you, messages you, or asks to join. Nothing else.')}
-                                </Text>
-                                <Pressable
-                                    style={[styles.primaryBtn, { minHeight: 48, marginTop: 12, marginBottom: 8 }, notifBusy && { opacity: 0.6 }]}
-                                    disabled={notifBusy}
-                                    onPress={async () => {
-                                        if (notifBusy) return;
-                                        setNotifBusy(true);
-                                        try {
-                                            const result = await turnOnNotifications(pendingIdentity?.publicKey);
-                                            // 'settings': the phone's settings opened; nothing is answered yet, so the card stays.
-                                            if (result !== 'settings') setNotifVisible(false);
-                                        } finally {
-                                            setNotifBusy(false);
-                                        }
-                                    }}
-                                    accessibilityRole="button"
-                                    accessibilityState={{ busy: notifBusy, disabled: notifBusy }}
-                                    testID="guide-notification-turn-on"
-                                >
-                                    <Text style={styles.primaryBtnText}>{t('Turn on')}</Text>
-                                </Pressable>
-                                <Pressable
-                                    style={[styles.secondaryBtn, { minHeight: 48 }, notifBusy && { opacity: 0.6 }]}
-                                    disabled={notifBusy}
-                                    onPress={async () => {
-                                        if (notifBusy) return;
-                                        setNotifBusy(true);
-                                        try {
-                                            await declineNotifications();
-                                            setNotifVisible(false);
-                                        } finally {
-                                            setNotifBusy(false);
-                                        }
-                                    }}
-                                    accessibilityRole="button"
-                                    accessibilityState={{ busy: notifBusy, disabled: notifBusy }}
-                                    testID="guide-notification-not-now"
-                                >
-                                    <Text style={[styles.secondaryBtnText, { color: colors.text.secondary }]}>{t('Not now')}</Text>
-                                </Pressable>
-                            </View>
-                        )}
-
-                        {error && <Text style={styles.error}>{error}</Text>}
-
-                        {/* A claim's last step is the owner's card, after these: its own Let's Begin. */}
-                        <Pressable
-                            style={styles.backBtn}
-                            onPress={() => {
-                                updatePendingOnboarding({ step: 'seedBackup' }).catch(() => {});
-                                setMode('seedBackup');
-                                setError(null);
-                            }}
-                            disabled={loading}
-                            accessibilityRole="button"
-                        >
-                            <Text style={styles.backBtnText}>{t('← Back to Backup')}</Text>
-                        </Pressable>
-                    </View>
-                </ScrollView>
-                {/* The step's main button stays on screen, above the system bar and the keyboard (components/welcome/StepFooter.tsx). */}
-                <StepFooter testID="step-footer-guide">
-                    <Pressable
-                        style={[styles.primaryBtn, styles.footerBtn, loading && styles.disabledBtn]}
-                        disabled={loading}
-                        onPress={joinFlow === 'claim' ? () => {
-                            updatePendingOnboarding({ step: 'ownerCard' }).catch(() => {});
-                            setMode('ownerCard');
-                            setError(null);
-                        } : handleConfirmSeed}
-                        accessibilityRole="button"
-                    >
-                        {loading ? (
-                            <ActivityIndicator color={colors.text.inverse} />
-                        ) : (
-                            <Text style={styles.primaryBtnText}>{joinFlow === 'claim' ? t('Next →') : t("Let's Begin! 🚀")}</Text>
-                        )}
-                    </Pressable>
-                </StepFooter>
-            </SafeAreaView>
+            <NotifyStep
+                words={words}
+                flow={joinFlow}
+                wayBack={!skipWayBack}
+                busy={loading}
+                onBack={backFromNotify}
+                onTurnOn={() => void handleNotifyTurnOn()}
+                onLater={() => void handleNotifyLater()}
+                // The join's end failed from here (handleConfirmSeed's message, as the way back and the owner's card show it):
+                // the answer is kept, so the one button tries the end again.
+                failed={endTried && error ? { message: error, retry: t('Try again'), onRetry: afterTheAsk } : null}
+            />
         );
     }
 
@@ -3222,8 +3254,8 @@ export default function WelcomeScreen() {
                         <Pressable
                             style={styles.backBtn}
                             onPress={() => {
-                                updatePendingOnboarding({ step: 'onboardingGuide' }).catch(() => {});
-                                setMode('onboardingGuide');
+                                updatePendingOnboarding({ step: 'seedBackup' }).catch(() => {});
+                                setMode('seedBackup');
                                 setError(null);
                             }}
                             disabled={loading}
@@ -3254,70 +3286,148 @@ export default function WelcomeScreen() {
     }
 
     // --- CREATE NEW IDENTITY ---
-    if (mode === 'create') {
-        // "Join with an invite", then "Join {name}" once the node has checked the code and said whose community it is (join
-        // names N1): only while the code and address fields still name the community it was checked at, as Next reads them.
-        let createStepName: string | null = null;
-        if (inviteCommunityName && inviteNamedAt) {
-            try {
-                const at = normalizeNodeUrl(extractNodeOrigin(inviteCode.trim()) || createAnchorUrl.trim() || (__DEV__ ? 'https://127.0.0.1:8443' : ''));
-                if (at && at === inviteNamedAt) createStepName = inviteCommunityName;
-            } catch { /* an address that is not plain host[:port]: Next says so; no name is claimed for it */ }
-        }
+    // --- YOUR INVITE (onboarding §3.1 B, iPhone design §4.1): only when no invite was found on the phone ---
+    if (mode === 'create' && !inviteCode.trim()) {
+        const scanner = Scanner && (
+            <Scanner
+                hint={t('Point the camera at the QR code on your invite.')}
+                deniedText={t('Allow the camera for BeanPool in your phone settings, or paste your invite below.')}
+                onRead={onInviteScanned}
+                onClose={() => setScanner(null)}
+            />
+        );
         return (
             <SafeAreaView style={styles.container}>
                 <StatusBar style={dark ? 'light' : 'dark'} />
-                <KeyboardAwareScrollView ref={inviteStepScroll} key={mode} contentContainerStyle={styles.scroll} bottomOffset={24 + stepFooterHeight}>
-                    <OnboardingStepper step={1} />
-                    <View style={styles.card}>
-                        <Text style={styles.title} accessibilityRole="header">{createStepName ? t('Join {name}', { name: createStepName }) : t('🎟️ Join with an invite')}</Text>
-
-                        {clipboardMayHaveInvite && !inviteCode && (
-                            <View style={styles.pasteCard}>
-                                <Text style={styles.pasteCardText}>{t('Tap Paste to insert the code from your invite.')}</Text>
-                                {Clipboard.isPasteButtonAvailable ? (
-                                    <Clipboard.ClipboardPasteButton
-                                        onPress={(data) => { if (data.type === 'text') applyInviteContent(data.text, 'join'); }}
-                                        acceptedContentTypes={['plain-text', 'url']}
-                                        displayMode="iconAndLabel"
-                                        backgroundColor={palette.blue600}
-                                        foregroundColor={colors.text.inverse}
-                                        cornerStyle="capsule"
-                                        style={styles.pasteCardSystemBtn}
-                                    />
-                                ) : (
-                                    <Pressable style={styles.pasteCardBtn} onPress={handlePasteInvite} accessibilityRole="button">
-                                        <Text style={styles.pasteCardBtnText}>{t('📋 Paste')}</Text>
-                                    </Pressable>
-                                )}
-                            </View>
-                        )}
-
-                        {/* Scan a QR code, beside Paste (front doors S10): many old Androids have no shortcut to the phone's own camera app. */}
+                <KeyboardAwareScrollView key="invite" contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled" bottomOffset={24 + stepFooterHeight}>
+                    <View style={styles.card} testID="your-invite">
+                        <Text style={styles.title} accessibilityRole="header">{t('Your invite')}</Text>
+                        {/* The camera is asked for at this tap, never before (components/ScanCodeModal.tsx). */}
                         <Pressable style={styles.scanInviteBtn} onPress={() => { void openInviteScanner(); }} accessibilityRole="button" testID="join-scan-invite">
                             <MaterialCommunityIcons name="qrcode-scan" size={20} color={dark ? palette.blue400 : palette.blue600} />
                             <Text style={styles.scanInviteBtnText}>{t('Scan a QR code')}</Text>
                         </Pressable>
+                        <View style={styles.inviteBoxRow}>
+                            <TextInput
+                                style={[styles.input, styles.inviteBoxInput]}
+                                placeholder={t('Invite link or code')}
+                                placeholderTextColor={colors.text.muted}
+                                value={inviteDraft}
+                                onChangeText={(text) => { setInviteDraft(text); if (inviteNote) setInviteNote(null); }}
+                                autoCapitalize="none"
+                                autoCorrect={false}
+                                accessibilityLabel={t('Invite link or code')}
+                                testID="your-invite-box"
+                            />
+                            {/* iOS 16+: Apple's small icon button at the box's end, whenever text is copied; what it hands over is kept only if it is an invite. */}
+                            {Clipboard.isPasteButtonAvailable && clipboardMayHaveInvite && (
+                                <Clipboard.ClipboardPasteButton
+                                    onPress={(data) => { if (data.type === 'text') void takeInvite(data.text); }}
+                                    acceptedContentTypes={['plain-text', 'url']}
+                                    displayMode="iconOnly"
+                                    backgroundColor={colors.action.cta}
+                                    foregroundColor={colors.text.onBrand}
+                                    cornerStyle="large"
+                                    style={styles.inviteBoxPaste}
+                                />
+                            )}
+                        </View>
+                        {inviteNote && <Text style={styles.error} accessibilityLiveRegion="polite" testID="your-invite-note">{inviteNote}</Text>}
+                        <Text style={styles.fieldHint}>{t('Have the link? Tap it again.')}</Text>
+                        <Pressable style={styles.backBtn} onPress={goBack} accessibilityRole="button" accessibilityLabel={t('Back')}>
+                            <Text style={styles.backBtnText}>{t('← Back')}</Text>
+                        </Pressable>
+                    </View>
+                </KeyboardAwareScrollView>
+                <StepFooter testID="step-footer-your-invite" onHeight={setStepFooterHeight}>
+                    <Pressable style={[styles.primaryBtn, styles.footerBtn]} onPress={handleInviteNext} accessibilityRole="button" accessibilityLabel={t('Next')} testID="your-invite-next">
+                        <Text style={styles.primaryBtnText}>{t('Next →')}</Text>
+                    </Pressable>
+                </StepFooter>
+                {scanner}
+            </SafeAreaView>
+        );
+    }
 
-                        <TextInput
-                            style={styles.input}
-                            placeholder={t('Paste your invite link or code')}
-                            placeholderTextColor={colors.text.muted}
-                            value={inviteCode}
-                            onChangeText={setInviteCode}
-                            autoCapitalize="none"
-                            autoCorrect={false}
-                            accessibilityLabel={t('Invite link or code')}
-                        />
+    if (mode === 'create') {
+        // The greeting band (onboarding §3.1 C), from the invite check: who invited and to which community, while the code is the
+        // one it was checked for and the address the one it was checked at, as Join reads them (join names N1). Else "You're
+        // invited": a new code for the same community never shows the previous code's inviter.
+        let greet: { community: string; inviter: string | null } | null = null;
+        // The same check's refusal, while the fields still hold that code for the address the invite named.
+        let refusedWords: string | null = null;
+        if (greeting?.community || refusal) {
+            try {
+                const at = normalizeNodeUrl(extractNodeOrigin(inviteCode.trim()) || createAnchorUrl.trim() || (__DEV__ ? 'https://127.0.0.1:8443' : ''));
+                if (at && greeting?.community && at === greeting.at && greeting.code === codeHere) greet = { community: greeting.community, inviter: greeting.inviter };
+                if (addressNamed && at && refusal && at === refusal.at && refusal.code === codeHere) refusedWords = inviteProblemMessage(refusal.reason, refusal.at);
+            } catch { /* an address that is not plain host[:port]: Join says so; no name is claimed for it */ }
+        }
+        // The address box is for a bare code that names no community (onboarding §3.1 B), or an invite's own address that didn't do.
+        const addressHeld = addressNamed && !addressAsked;
+        const bold = (text: string) => <Text style={styles.greetingName}>{text}</Text>;
+        // What is wrong, as the step opens or at Join. Under a spent code, the way back: it may be a returning member's own old
+        // link, and a fresh invite would make them a second account.
+        const problem = (words: string, spent: boolean, testID?: string) => (
+            <View style={{ marginBottom: 12 }}>
+                <Text style={styles.error} accessibilityLiveRegion="polite" testID={testID}>{words}</Text>
+                {spent && (
+                    <Pressable
+                        style={{ marginTop: 8, paddingVertical: 10, paddingHorizontal: 14, backgroundColor: dark ? colors.feedback.info.bg : (palette.blue50 || '#eff6ff'), borderRadius: 8, borderWidth: 1, borderColor: dark ? colors.feedback.info.border : (palette.blue200 || '#bfdbfe'), alignItems: 'center' }}
+                        onPress={() => leaveUnlessNextIsOut(nextOutRef, () => {
+                            setError(null);
+                            setMode('recover');
+                        })}
+                        disabled={loading}
+                        accessibilityRole="button"
+                    >
+                        <Text style={{ color: dark ? palette.blue400 : (palette.blue600 || '#2563eb'), fontWeight: 'bold', fontSize: 13 }}>
+                            {t('🔑 Recover an existing account with seed phrase →')}
+                        </Text>
+                    </Pressable>
+                )}
+            </View>
+        );
+        return (
+            <SafeAreaView style={styles.container}>
+                <StatusBar style={dark ? 'light' : 'dark'} />
+                <KeyboardAwareScrollView ref={inviteStepScroll} key={mode} contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled" bottomOffset={24 + stepFooterHeight} onLayout={(e) => nameStepMeasured({ view: e.nativeEvent.layout.height }, true)}>
+                    {/* ‹ is the front door. It waits while Join is out: its answer decides where the member goes (utils/invite-next.ts `runNext`). */}
+                    <StepBar step="name" flow={joinFlow} wayBack={!skipWayBack} notify={notifyDue} busy={loading} onBack={() => leaveUnlessNextIsOut(nextOutRef, goBack)} backLabel={t('Back to Home')} />
+                    <View style={styles.card} onLayout={(e) => nameStepMeasured({ card: e.nativeEvent.layout.y })} testID="name-step-card">
+                        <View style={styles.greetingBand} testID="invite-greeting">
+                            <Text style={styles.greetingText} accessibilityRole="header">
+                                {greet?.inviter
+                                    ? <Sentence text={t('{inviter} invited you to {community}')} parts={{ inviter: <Text>{greet.inviter}</Text>, community: bold(greet.community) }} />
+                                    : greet
+                                        ? <Sentence text={t("You're invited to {community}")} parts={{ community: bold(greet.community) }} />
+                                        : t("You're invited")}
+                            </Text>
+                            {/* The pencil: Your invite, to change it. Never while Join is out. */}
+                            <Pressable
+                                style={[styles.greetingEdit, loading && styles.closedWhileNextIsOut]}
+                                onPress={() => leaveUnlessNextIsOut(nextOutRef, () => { setInviteDraft(inviteCode); setInviteCode(''); setInviteNote(null); setError(null); })}
+                                disabled={loading}
+                                accessibilityRole="button"
+                                accessibilityLabel={t('Change the invite')}
+                                testID="invite-greeting-change"
+                            >
+                                <MaterialCommunityIcons name="pencil" size={20} color={colors.text.onBrand} />
+                            </Pressable>
+                        </View>
 
-                        {inviteCode && !inviteCode.startsWith('http') && (
+                        {refusedWords && !error && problem(refusedWords, refusal?.reason === 'used', 'invite-refused')}
+
+                        {inviteCode && !inviteCode.startsWith('http') && !addressHeld && (
                             <>
                                 <TextInput
                                     style={styles.input}
+                                    testID="name-step-address"
                                     placeholder={t('Community name or address (e.g. riverside)')}
                                     placeholderTextColor={colors.text.muted}
                                     value={createAnchorUrl}
-                                    onChangeText={setCreateAnchorUrl}
+                                    // Never hidden under the typing, when what is typed comes to the address the invite named.
+                                    onChangeText={(text) => { setAddressAsked(true); setCreateAnchorUrl(text); }}
                                     autoCapitalize="none"
                                     autoCorrect={false}
                                     keyboardType="url"
@@ -3330,28 +3440,25 @@ export default function WelcomeScreen() {
                             </>
                         )}
 
-                        <Text style={styles.callsignLabel}>{t('What should we call you?')}</Text>
-                        {/* No maxLength: the box would cut a pasted invite link to 20 before it is read. The 20 is kept here. */}
-                        <TextInput
-                            style={styles.callsignInput}
-                            placeholder={t('Your name or nickname')}
-                            placeholderTextColor={colors.text.muted}
-                            value={callsign}
-                            onChangeText={(text) => {
-                                if (inviteFromNameBox(text)) return;
-                                setCallsign(text.slice(0, MAX_JOIN_NAME));
-                                if (callsignSuggestions.length) setCallsignSuggestions([]);
-                            }}
-                            autoFocus={true}
-                            autoCapitalize="words"
-                            accessibilityLabel={t('Your name or nickname')}
-                        />
-                        <Text style={styles.callsignHelper}>
-                            {t('This is your display name — how the community sees you, e.g. Sarah. You can change it later.')}
-                        </Text>
-                        <Text style={styles.callsignTip}>
-                            {t('💡 Tip: adding your suburb helps locals find you!')}
-                        </Text>
+                        <View onLayout={(e) => nameStepMeasured({ name: e.nativeEvent.layout.y, height: e.nativeEvent.layout.height })} testID="name-step-name">
+                            <Text style={styles.callsignLabel}>{t('What should we call you?')}</Text>
+                            {/* No maxLength: the box would cut a pasted invite link to 20 before it is read. The 20 is kept here. */}
+                            <TextInput
+                                style={styles.callsignInput}
+                                placeholder={t('Your name or nickname')}
+                                placeholderTextColor={colors.text.muted}
+                                value={callsign}
+                                onChangeText={(text) => {
+                                    if (inviteFromNameBox(text)) return;
+                                    setCallsign(text.slice(0, MAX_JOIN_NAME));
+                                    if (callsignSuggestions.length) setCallsignSuggestions([]);
+                                }}
+                                autoFocus={true}
+                                autoCapitalize="words"
+                                accessibilityLabel={t('Your name or nickname')}
+                            />
+                        </View>
+                        <Text style={styles.callsignHelper}>{t('You can change it later.')}</Text>
 
                         {callsignSuggestions.length > 0 && (
                             <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginBottom: 12 }}>
@@ -3380,53 +3487,11 @@ export default function WelcomeScreen() {
                             </View>
                         )}
 
-                        {error && (
-                            <View style={{ marginBottom: 12 }}>
-                                <Text style={styles.error}>{error}</Text>
-                                {/* A spent invite: said by the node in English, or by this screen in the member's language. */}
-                                {(error.includes('already been used') || error.includes('already used') || error === inviteProblemMessage('used')) && (
-                                    <Pressable
-                                        style={{ marginTop: 8, paddingVertical: 10, paddingHorizontal: 14, backgroundColor: dark ? colors.feedback.info.bg : (palette.blue50 || '#eff6ff'), borderRadius: 8, borderWidth: 1, borderColor: dark ? colors.feedback.info.border : (palette.blue200 || '#bfdbfe'), alignItems: 'center' }}
-                                        onPress={() => leaveUnlessNextIsOut(nextOutRef, () => {
-                                            setError(null);
-                                            setMode('recover');
-                                        })}
-                                        disabled={loading}
-                                        accessibilityRole="button"
-                                    >
-                                        <Text style={{ color: dark ? palette.blue400 : (palette.blue600 || '#2563eb'), fontWeight: 'bold', fontSize: 13 }}>
-                                            {t('🔑 Recover an existing account with seed phrase →')}
-                                        </Text>
-                                    </Pressable>
-                                )}
-                            </View>
-                        )}
+                        {/* A spent invite: said by the node in English, or by this screen in the member's language. */}
+                        {error && problem(error, error.includes('already been used') || error.includes('already used') || error === inviteProblemMessage('used'))}
 
-                        {/* Restore Existing Identity CTA for returning members (#98). This and Back to Home wait while
-                            Next is out: its answer decides where the member goes (utils/invite-next.ts `runNext`). */}
-                        <View style={styles.restorePromptBox}>
-                            <Text style={styles.restorePromptLabel}>{t('Already have an account or switching phones?')}</Text>
-                            <Pressable
-                                style={[styles.restorePromptBtn, loading && styles.closedWhileNextIsOut]}
-                                onPress={() => leaveUnlessNextIsOut(nextOutRef, () => { setMode('member'); setError(null); })}
-                                disabled={loading}
-                                accessibilityRole="button"
-                                accessibilityLabel={t('Restore existing identity')}
-                            >
-                                <Text style={styles.restorePromptBtnText}>{t('🔑 Restore Existing Identity →')}</Text>
-                            </Pressable>
-                        </View>
-
-                        <Pressable
-                            style={[styles.backBtn, loading && styles.closedWhileNextIsOut]}
-                            onPress={() => leaveUnlessNextIsOut(nextOutRef, goBack)}
-                            disabled={loading}
-                            accessibilityRole="button"
-                            accessibilityLabel={t('Back to Home')}
-                        >
-                            <Text style={styles.backBtnText}>{t('← Back to Home')}</Text>
-                        </Pressable>
-
+                        {/* The ways back for a returning member are the front door's third button (§3.1 A), one ‹ away; a
+                            spent invite still offers one above. */}
                         <Text style={styles.tosText}>
                             <Sentence
                                 text={t('By joining you agree to our {terms} and {privacy}.')}
@@ -3445,10 +3510,11 @@ export default function WelcomeScreen() {
                         onPress={handleCreate}
                         disabled={loading}
                         accessibilityRole="button"
-                        accessibilityLabel={loading ? t('Joining network...') : t('Next')}
+                        accessibilityLabel={loading ? t('Joining network...') : t('Join')}
                         accessibilityState={{ disabled: loading, busy: loading }}
+                        testID="name-step-join"
                     >
-                        {loading ? <ActivityIndicator color={colors.text.inverse} /> : <Text style={styles.primaryBtnText}>{t('Next →')}</Text>}
+                        {loading ? <ActivityIndicator color={colors.text.inverse} /> : <Text style={styles.primaryBtnText}>{t('Join')}</Text>}
                     </Pressable>
                 </StepFooter>
                 {Scanner && (
@@ -3480,11 +3546,15 @@ export default function WelcomeScreen() {
         const signInLine = globalDoorCopies === 'vault'
             ? t('To keep out fake accounts, sign in once with an account you already have. That sign-in also becomes a way back into BeanPool if you lose this phone: BeanPool keeps a locked copy of your account for it, and BeanPool can open that copy. BeanPool never sees your password and never posts anything for you.')
             : doorKeeper.signIn;
+        // The dots count the screens the way chosen leads to (review of #3330): a sign-in whose copy will be kept goes past the
+        // way back, as the account already on the phone does when it kept one; the 12 words, or a door that keeps no copies,
+        // show it. The join holds no copy yet: the photo's skip waits for the one that landed.
+        const doorSkipsWayBack = wayBackSkipped('global', wayBackKept({ signIn: doorKeepsSignInCopy(doorWay, globalDoorCopies), wordsTicked: false, before: keptBefore }));
         return (
             <SafeAreaView style={styles.container}>
                 <StatusBar style={dark ? 'light' : 'dark'} />
-                <KeyboardAwareScrollView key={mode} contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled" bottomOffset={24}>
-                        <OnboardingStepper step={1} />
+                <KeyboardAwareScrollView key={mode} contentContainerStyle={styles.scrollToEnd} keyboardShouldPersistTaps="handled" bottomOffset={24}>
+                        <StepBar step="name" flow="global" wayBack={!doorSkipsWayBack} notify={notifyDue} busy={loading} />
                         <View style={styles.card}>
                             <Text style={styles.title} accessibilityRole="header">{t('🌍 Join the global community')}</Text>
 
@@ -3700,7 +3770,7 @@ export default function WelcomeScreen() {
         return (
             <SafeAreaView style={styles.container}>
                 <StatusBar style={dark ? 'light' : 'dark'} />
-                <ScrollView key={mode} contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
+                <ScrollView key={mode} contentContainerStyle={styles.scrollToEnd} keyboardShouldPersistTaps="handled">
                     <View style={styles.card}>
                         <Text style={styles.title} accessibilityRole="header">{t('🔑 Restore your account')}</Text>
                         <Text style={styles.subtitle}>
@@ -3727,7 +3797,7 @@ export default function WelcomeScreen() {
                         {/* Never a dead end (utils/first-question.ts): a person with no account here who can't get back in may
                             start new, told plainly that it makes a new account. The tap only opens the doors; a join there makes it. */}
                         {offersStartNew(!!accountOnPhone) && (
-                            <StartNewInstead colors={colors} dark={dark} onStartNew={() => { setError(null); setFirstAnswer('new'); setMode('home'); }} />
+                            <StartNewInstead colors={colors} dark={dark} onStartNew={() => { setError(null); setMode('home'); }} />
                         )}
 
                         <Pressable style={styles.backBtn} onPress={goBack} accessibilityRole="button" accessibilityLabel={t('Back to Home')}>
@@ -3752,7 +3822,7 @@ export default function WelcomeScreen() {
         return (
             <SafeAreaView style={styles.container}>
                 <StatusBar style={dark ? 'light' : 'dark'} />
-                <KeyboardAwareScrollView key={mode} contentContainerStyle={styles.scroll} bottomOffset={24}>
+                <KeyboardAwareScrollView key={mode} contentContainerStyle={styles.scrollToEnd} bottomOffset={24}>
                         <View style={styles.card}>
                             <Text style={styles.title}>{t("⚠️ Replace this phone's account?")}</Text>
                             <Text style={styles.subtitle}>
@@ -3866,7 +3936,7 @@ export default function WelcomeScreen() {
             <SafeAreaView style={styles.container}>
                 <StatusBar style={dark ? 'light' : 'dark'} />
                 {/* "handled": with the keyboard up from the words, one tap on a community chip chooses it. */}
-                    <KeyboardAwareScrollView key={mode} contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled" bottomOffset={24}>
+                    <KeyboardAwareScrollView key={mode} contentContainerStyle={styles.scrollToEnd} keyboardShouldPersistTaps="handled" bottomOffset={24}>
                     <View style={styles.card}>
                         <Text style={styles.title}>{t('🔑 Recover Identity')}</Text>
                         <RecoveryWordsEntry words={recoveryWords} onChange={setRecoveryWords} labelStyle={styles.subtitle} colors={colors} />
@@ -3940,7 +4010,7 @@ export default function WelcomeScreen() {
                 <StatusBar style={dark ? 'light' : 'dark'} />
                 {/* "handled", as the 12 words' screen: after typing an address, one tap on a sign-in starts it. Without it,
                     Android before API 30 swallowed that first tap while the field kept focus (measured on API 26). */}
-                <KeyboardAwareScrollView key={mode} contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled" bottomOffset={24}>
+                <KeyboardAwareScrollView key={mode} contentContainerStyle={styles.scrollToEnd} keyboardShouldPersistTaps="handled" bottomOffset={24}>
                         <View style={styles.card}>
                             <Text style={styles.title} accessibilityRole="header">
                                 {t('🌐 Recover with Social Sign-In')}
@@ -4091,7 +4161,7 @@ export default function WelcomeScreen() {
         return (
             <SafeAreaView style={styles.container}>
                 <StatusBar style={dark ? 'light' : 'dark'} />
-                <KeyboardAwareScrollView key={mode} contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled" bottomOffset={24}>
+                <KeyboardAwareScrollView key={mode} contentContainerStyle={styles.scrollToEnd} keyboardShouldPersistTaps="handled" bottomOffset={24}>
                         <View style={styles.card}>
                             <Text style={styles.title} accessibilityRole="header">
                                 {t('🌐 Recover with Social Sign-In')}
@@ -4290,7 +4360,7 @@ export default function WelcomeScreen() {
                             onJoin={(line) => startKnockJoin({ url: line.url, invite: line.invite, name: line.name })}
                             onGotIt={(line) => { void forgetWaitLine(line); }}
                             onAskAnother={() => router.push('/find-community')}
-                            onJoinWithInvite={() => { setError(null); setCallsign(c => c || accountOnPhone.callsign || ''); setMode('create'); }}
+                            onJoinWithInvite={() => { setError(null); setInviteNote(null); setCallsign(c => c || accountOnPhone.callsign || ''); setMode('create'); }}
                             onRestore={() => setMode('member')}
                             styles={styles}
                             accent={colors.text.inverse}
@@ -4301,137 +4371,53 @@ export default function WelcomeScreen() {
         );
     }
 
-    // --- THE FIRST QUESTION (Marty, 12 Nov idea 2) ---
-    // A phone with no account asks "Used BeanPool before?" before the doors (components/welcome/UsedBefore.tsx), so someone
-    // who lost a phone brings their account back instead of making a second one. New here: the doors below. Already a
-    // member: the ways back, with "Start a new account instead" under them. The language switch stays first, as on the doors.
-    if (mode === 'home' && homeView({ hasAccount: !!accountOnPhone, waiting: waitingToJoin, answer: firstAnswer }) === 'question') {
-        return (
-            <SafeAreaView style={styles.container}>
-                <StatusBar style={dark ? 'light' : 'dark'} />
-                <ScrollView contentContainerStyle={styles.homeContent}>
-                    <View style={styles.homeMain}>
-                        <LanguageSwitch />
-                        <Text style={styles.headerTitle}>{t('Welcome to BeanPool')}</Text>
-                        <UsedBefore
-                            colors={colors}
-                            dark={dark}
-                            onNew={() => { setError(null); setFirstAnswer('new'); }}
-                            onReturning={() => { setError(null); setMode('member'); }}
-                        />
-                    </View>
-                </ScrollView>
-            </SafeAreaView>
-        );
-    }
-
-    // --- MAIN WELCOME SCREEN ---
-    // Drawn from the top, not centred: the line under Explore arrives after drawing (and comes and goes as the app returns
-    // to the front), and in a centred column it moved the doors up by half its height; from the top it moves only what is
-    // under it (utils/__tests__/welcome-doors-render.test.ts). Nearly every first launch is a new user, so
-    // the two doors come right under the title (components/WelcomeDoors.tsx, DESIGN-global-entry §B.3): Join with an
-    // invite first and primary, Explore BeanPool worldwide under it, always drawn, so at 320 dp with text at 1.3× both
-    // are above the fold (the long sentence about BeanPool comes after them: above them it pushed Explore under the fold).
-    // Restoring an account on a new phone is a full-width quiet third button under the two doors, above the hint (front doors S10).
+    // --- THE FRONT DOOR (onboarding §3.1 A, slice S1; Marty, 21 Nov 2026) ---
+    // One screen in place of "Used BeanPool before?" and the doors: I have an invite, No invite? Look around, and I've used
+    // BeanPool before (the 12 Nov question's job, on the very first screen), with "More ways in ›" under them. Drawn from the
+    // top: the line under Look around arrives after drawing and moves only what is under it. The language switch stays first.
     return (
         <SafeAreaView style={styles.container}>
             <StatusBar style={dark ? 'light' : 'dark'} />
-            {/* Scrolls: at 320dp and 1.3x text, the sentence about BeanPool and the paste offer are taller than a small phone. */}
             <ScrollView contentContainerStyle={styles.homeContent}>
                 <View style={styles.homeMain}>
                     {/* The language, before anything else: a small switch, never a step (director amendment 2). */}
                     <LanguageSwitch />
-                    <Text style={styles.headerTitle}>{t('Welcome to BeanPool')}</Text>
-
-                    <WelcomeDoors door={globalDoor} joinWithInvite={openInviteStep} openGlobalDoor={() => { void exploreWorldwide(); }} restore={() => setMode('member')} exploring={exploring} styles={styles} />
-
-                    <Text style={styles.homeAbout}>
-                        {t('Trade skills, goods and favours with your local community — no bank, no fees. Your account lives safely on this device: no passwords, no emails, nothing to remember.')}
-                    </Text>
-
-                    {clipboardMayHaveInvite && (Clipboard.isPasteButtonAvailable ? (
-                        <View style={styles.clipboardHintBox}>
-                            <Text style={styles.clipboardHintText}>{t('📋 Been sent an invite? Tap Paste to open it')}</Text>
-                            <Clipboard.ClipboardPasteButton
-                                onPress={(data) => { if (data.type === 'text') applyInviteContent(data.text, 'home'); }}
-                                acceptedContentTypes={['plain-text', 'url']}
-                                displayMode="iconAndLabel"
-                                backgroundColor={palette.blue600}
-                                foregroundColor={colors.text.inverse}
-                                cornerStyle="capsule"
-                                style={styles.homePasteSystemBtn}
-                            />
-                        </View>
-                    ) : (
-                        <Pressable style={styles.clipboardHintBtn} onPress={handleCheckClipboardInvite} accessibilityRole="button">
-                            <Text style={styles.clipboardHintText}>{t('📋 Been sent an invite? Tap to check your clipboard')}</Text>
-                        </Pressable>
-                    ))}
-
-                    {/* Whoever installed a community server claims it here, and the claim makes their account: no invite,
-                        and nothing of ours (app/claim-community.tsx). Quiet, under the fold: the doors and their hint stay
-                        where they are (utils/__tests__/welcome-doors-render.test.ts). */}
-                    {/* A stranger who knows a community (its sign, its website, a friend) asks it by its address or its code, and
-                        the knock makes their account: no invite, and nothing of ours (app/find-community.tsx, slice S3). Quiet,
-                        under the fold, as the claim's link below. */}
-                    <Pressable
-                        style={styles.claimServerLink}
-                        onPress={() => router.push('/find-community')}
-                        accessibilityRole="button"
-                        accessibilityLabel={t('Know a community near you? Ask to join it')}
-                        testID="welcome-ask-to-join"
-                    >
-                        <Text style={styles.claimServerLinkText}>{t('Know a community near you? Ask to join it →')}</Text>
-                    </Pressable>
-
-                    <Pressable
-                        style={styles.claimServerLink}
-                        onPress={() => router.push(CLAIM_NEW_SERVER_ROUTE)}
-                        accessibilityRole="button"
-                        accessibilityLabel={t('Installed BeanPool on a server? Claim it')}
-                        testID="welcome-claim-server"
-                    >
-                        <Text style={styles.claimServerLinkText}>{t('Installed BeanPool on a server? Claim it →')}</Text>
-                    </Pressable>
-                    {/* Back to "Used BeanPool before?" on a phone with no account (utils/first-question.ts). */}
-                    {!accountOnPhone && (
-                        <Pressable style={styles.backBtn} onPress={() => { setError(null); setFirstAnswer(null); }} accessibilityRole="button" accessibilityLabel={t('Back')} testID="welcome-doors-back">
-                            <Text style={styles.backBtnText}>{t('← Back')}</Text>
-                        </Pressable>
-                    )}
+                    <FrontDoor
+                        colors={colors}
+                        door={globalDoor}
+                        exploring={exploring}
+                        appleTile={inviteDoor({ os: Platform.OS, pasteButton: Clipboard.isPasteButtonAvailable, copiedText: clipboardMayHaveInvite }) === 'apple-tile'}
+                        onInvite={() => { void handleInviteTap(); }}
+                        onApplePaste={(text) => { setError(null); void takeInvite(text); }}
+                        onScanOrType={() => { setError(null); setInviteNote(null); openYourInvite(); }}
+                        onLookAround={() => { void exploreWorldwide(); }}
+                        onUsedBefore={() => { setError(null); setMode('member'); }}
+                        onAskToJoin={() => router.push('/find-community')}
+                        onClaim={() => router.push(CLAIM_NEW_SERVER_ROUTE)}
+                    />
                 </View>
             </ScrollView>
         </SafeAreaView>
     );
 }
 
-function makeStyles(colors: AppColors, dark: boolean) {
+/** `barTop` and `barBottom`: an Android phone's status bar and navigation bar, drawn over the screen; 0 on iOS (its SafeAreaView). */
+function makeStyles(colors: AppColors, dark: boolean, barTop: number, barBottom: number) {
 const styles = StyleSheet.create({
-    container: { flex: 1, backgroundColor: colors.surface.page },
-    homeContent: { flexGrow: 1, padding: 24, alignItems: 'center' },
+    // The scroll views end below the status bar: words never pass under its icons.
+    container: { flex: 1, backgroundColor: colors.surface.page, paddingTop: barTop },
+    homeContent: { flexGrow: 1, padding: 24, paddingBottom: 24 + barBottom, alignItems: 'center' },
     homeMain: { width: '100%', alignItems: 'center' },
-    // The two doors (components/WelcomeDoors.tsx), right under the title; the line under Explore when its door can't be used.
+    // The waiting mode's buttons (components/welcome/WaitingToJoin.tsx); the line under a door when it can't be used.
     homeDoors: { width: '100%', alignItems: 'center', marginTop: 16 },
     doorLine: { fontSize: 15, color: colors.text.secondary, textAlign: 'center', lineHeight: 21, marginBottom: 8 },
-    // The sentence about BeanPool, under the doors (it was the subtitle above them).
-    homeAbout: { fontSize: 16, color: colors.text.secondary, textAlign: 'center', lineHeight: 24, marginTop: 20 },
     scroll: { flexGrow: 1, justifyContent: 'center', padding: 24 },
+    // A step with no footer under it (StepFooter keeps the bar's room itself): its last line ends above the navigation bar.
+    scrollToEnd: { flexGrow: 1, justifyContent: 'center', padding: 24, paddingBottom: 24 + barBottom },
     headerTitle: { fontSize: 24, fontWeight: 'bold', color: colors.text.heading, textAlign: 'center', marginBottom: 8 },
     card: { width: '100%', backgroundColor: colors.surface.card, padding: 24, borderRadius: 16, borderWidth: 1, borderColor: colors.border.default, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.06, shadowRadius: 10, elevation: 2 },
-    inviteVerifiedBox: { backgroundColor: 'rgba(34, 197, 94, 0.10)', borderWidth: 1, borderColor: 'rgba(34, 197, 94, 0.35)', borderRadius: 12, padding: 12, marginBottom: 16 },
-    inviteVerifiedText: { color: dark ? palette.emerald400 : (palette.green700 || '#15803d'), fontSize: 14, lineHeight: 20 },
-    clipboardHintBtn: { marginTop: 20, paddingVertical: 10, paddingHorizontal: 16, borderRadius: 999, backgroundColor: 'rgba(59, 130, 246, 0.08)', borderWidth: 1, borderColor: 'rgba(59, 130, 246, 0.3)' },
-    // blue-700 in light: blue-600 was 4.48:1 on the pale blue pill over the page.
-    clipboardHintText: { color: dark ? palette.blue400 : palette.blue700, fontSize: 14, fontWeight: '600', textAlign: 'center' },
-    clipboardHintBox: { marginTop: 20, paddingVertical: 14, paddingHorizontal: 16, borderRadius: 16, backgroundColor: 'rgba(59, 130, 246, 0.08)', borderWidth: 1, borderColor: 'rgba(59, 130, 246, 0.3)', alignItems: 'center', width: '100%' },
-    homePasteSystemBtn: { width: 170, height: 44, marginTop: 12 },
     tosText: { fontSize: 12, color: colors.text.secondary, textAlign: 'center', marginTop: 16, lineHeight: 17 },
     tosLink: { color: dark ? palette.blue400 : palette.blue600, textDecorationLine: 'underline' },
-    inviteOnlyHint: { fontSize: 16, color: colors.text.secondary, textAlign: 'center', lineHeight: 22, marginTop: 4 },
-    // Already a member? Restore, the third button under the two doors (front doors S10): full width, quiet (an outline, no fill),
-    // a 48dp target; its label shrinks to two lines like the doors', so it stays above the fold at 320dp and 1.3x text.
-    restoreBtn: { width: '100%', minHeight: 48, paddingVertical: 10, paddingHorizontal: 12, borderRadius: 14, borderWidth: 1, borderColor: colors.border.strong, backgroundColor: 'transparent', alignItems: 'center', justifyContent: 'center', marginBottom: 8 },
-    restoreBtnText: { color: dark ? palette.blue400 : palette.blue600, fontSize: 15, fontWeight: '700', textAlign: 'center' },
     restoreSecondaryBtn: {
         marginTop: 20,
         paddingVertical: 14,
@@ -4455,62 +4441,28 @@ const styles = StyleSheet.create({
         fontSize: 15,
         fontWeight: '700',
     },
-    // "Installed BeanPool on a server? Claim it →": a quiet link under Restore, a 48dp target, the words wrapping.
-    claimServerLink: { marginTop: 8, minHeight: 48, width: '100%', paddingVertical: 12, paddingHorizontal: 12, alignItems: 'center', justifyContent: 'center' },
-    claimServerLinkText: { color: dark ? palette.blue400 : palette.blue600, fontSize: 15, fontWeight: '600', textAlign: 'center', lineHeight: 21 },
     // The owner's card: the claimed community's full address, wrapped, never cut (the one thing a phishing server can't fake).
     ownerAddress: { fontSize: 15, color: colors.text.secondary, marginTop: 4, marginBottom: 8, lineHeight: 21, fontFamily: 'monospace' },
-    restorePromptBox: {
-        marginTop: 16,
-        padding: 14,
-        borderRadius: 14,
-        backgroundColor: 'rgba(59, 130, 246, 0.08)',
-        borderWidth: 1,
-        borderColor: 'rgba(59, 130, 246, 0.25)',
-        alignItems: 'center',
-        width: '100%',
-    },
-    restorePromptLabel: {
-        color: colors.text.secondary,
-        fontSize: 13,
-        marginBottom: 8,
-        fontWeight: '500',
-        textAlign: 'center',
-    },
-    restorePromptBtn: {
-        width: '100%',
-        paddingVertical: 12,
-        paddingHorizontal: 16,
-        borderRadius: 10,
-        borderWidth: 1,
-        borderColor: palette.blue600,
-        backgroundColor: 'transparent',
-        alignItems: 'center',
-        justifyContent: 'center',
-        minHeight: 44,
-    },
-    restorePromptBtnText: {
-        color: dark ? palette.blue400 : palette.blue600,
-        fontSize: 14,
-        fontWeight: '700',
-    },
     title: { fontSize: 20, fontWeight: 'bold', color: colors.text.heading, marginBottom: 8 },
     subtitle: { fontSize: 14, color: colors.text.secondary, marginBottom: 24, lineHeight: 20 },
     input: { backgroundColor: colors.surface.card, borderWidth: 1, borderColor: colors.border.strong, borderRadius: 12, padding: 14, color: colors.text.heading, fontSize: 16, marginBottom: 16 },
     fieldHint: { fontSize: 13, color: colors.text.secondary, marginTop: -8, marginBottom: 16, lineHeight: 18 },
-    pasteCard: { backgroundColor: 'rgba(59, 130, 246, 0.08)', borderWidth: 1, borderColor: 'rgba(59, 130, 246, 0.3)', borderRadius: 12, padding: 14, marginBottom: 16, alignItems: 'center' },
-    pasteCardText: { color: colors.text.body, fontSize: 14, lineHeight: 20, textAlign: 'center', marginBottom: 12 },
-    pasteCardSystemBtn: { width: 170, height: 44 },
     scanInviteBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 48, paddingVertical: 10, paddingHorizontal: 14, marginBottom: 12, borderRadius: 14, borderWidth: 1, borderColor: colors.border.strong, backgroundColor: 'transparent' },
     scanInviteBtnText: { color: dark ? palette.blue400 : palette.blue600, fontSize: 16, fontWeight: '700', flexShrink: 1, textAlign: 'center' },
-    pasteCardBtn: { backgroundColor: palette.blue600, paddingVertical: 12, paddingHorizontal: 28, borderRadius: 999, alignItems: 'center' },
-    pasteCardBtnText: { color: colors.text.inverse, fontSize: 15, fontWeight: '700' },
+    // Your invite's box, and Apple's small icon button at its end on iOS 16+ (nothing drawn over it).
+    inviteBoxRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
+    inviteBoxInput: { flex: 1 },
+    inviteBoxPaste: { width: 52, height: 52 },
+    // The name screen's greeting: white words on the brand green (5.48:1), the community's name larger; the pencil beside it.
+    greetingBand: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: colors.brand.fill, borderRadius: 14, paddingVertical: 14, paddingLeft: 16, paddingRight: 4, marginBottom: 16 },
+    greetingText: { flex: 1, color: colors.text.onBrand, fontSize: 17, lineHeight: 24, fontWeight: '600' },
+    greetingName: { fontSize: 22, fontWeight: '800' },
+    greetingEdit: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
 
     // Callsign (Step 1) — larger, labeled input
     callsignLabel: { fontSize: 18, fontWeight: '700', color: colors.text.body, marginBottom: 8, marginTop: 8 },
     callsignInput: { backgroundColor: colors.surface.card, borderWidth: 1, borderColor: colors.border.strong, borderRadius: 12, padding: 16, color: colors.text.heading, fontSize: 16, marginBottom: 8 },
-    callsignHelper: { fontSize: 13, color: colors.text.secondary, marginBottom: 4, lineHeight: 18 },
-    callsignTip: { fontSize: 13, color: colors.text.muted, marginBottom: 20, fontStyle: 'italic' },
+    callsignHelper: { fontSize: 13, color: colors.text.secondary, marginBottom: 20, lineHeight: 18 },
 
     // Main welcome buttons
     memberBtn: { backgroundColor: palette.blue600, paddingVertical: 18, paddingHorizontal: 12, borderRadius: 14, alignItems: 'center', width: '100%', marginBottom: 12, shadowColor: palette.blue600, shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.25, shadowRadius: 14, elevation: 6 },
@@ -4654,133 +4606,5 @@ const profileStyles = StyleSheet.create({
     },
 });
 
-// Styles for the onboarding progress stepper
-const stepperStyles = StyleSheet.create({
-    container: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'center',
-        marginBottom: 24,
-        paddingHorizontal: 8,
-    },
-    stepItem: {
-        alignItems: 'center',
-        flex: 1,
-        minWidth: 0,
-    },
-    dot: {
-        width: 12,
-        height: 12,
-        borderRadius: 6,
-        backgroundColor: colors.border.strong,
-        marginBottom: 6,
-    },
-    dotActive: {
-        backgroundColor: palette.blue600,
-        width: 14,
-        height: 14,
-        borderRadius: 7,
-    },
-    dotCompleted: {
-        backgroundColor: palette.green500,
-        width: 14,
-        height: 14,
-        borderRadius: 7,
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
-    dotCheck: {
-        // Dark ink on the green dot in both schemes: white on green500 read 2.28:1, this reads 6.36:1.
-        color: palette.green950,
-        fontSize: 9,
-        fontWeight: '800',
-    },
-    label: {
-        fontSize: 11,
-        color: colors.text.secondary,
-        fontWeight: '500',
-        textAlign: 'center',
-    },
-    labelActive: {
-        color: colors.text.heading,
-        fontWeight: '700',
-    },
-    line: {
-        width: 12,
-        height: 2,
-        backgroundColor: colors.border.strong,
-        marginBottom: 18,
-        marginHorizontal: 2,
-    },
-    lineActive: {
-        backgroundColor: palette.green500,
-    },
-});
-
-const guideStyles = StyleSheet.create({
-    card: {
-        backgroundColor: colors.surface.app,
-        borderWidth: 1,
-        borderColor: colors.border.default,
-        borderRadius: 12,
-        padding: 16,
-        marginBottom: 16,
-    },
-    cardTitle: {
-        fontSize: 16,
-        fontWeight: '700',
-        color: colors.text.body,
-        marginBottom: 8,
-    },
-    cardText: {
-        fontSize: 14,
-        color: dark ? colors.text.secondary : palette.gray600,
-        lineHeight: 20,
-    },
-    highlightBox: {
-        backgroundColor: colors.onboarding.highlightBg,
-        borderWidth: 1,
-        borderColor: colors.onboarding.highlightBorder,
-        borderRadius: 8,
-        padding: 12,
-        marginTop: 10,
-    },
-    highlightText: {
-        fontSize: 13,
-        color: dark ? palette.emerald400 : palette.green800,
-        lineHeight: 18,
-    },
-    bulletRow: {
-        flexDirection: 'row',
-        marginTop: 12,
-        alignItems: 'flex-start',
-    },
-    bulletEmoji: {
-        fontSize: 18,
-        marginRight: 10,
-        marginTop: 2,
-    },
-    bulletContent: {
-        flex: 1,
-    },
-    bulletTitle: {
-        fontSize: 14,
-        fontWeight: '600',
-        color: dark ? colors.text.body : palette.gray700,
-        marginBottom: 2,
-    },
-    bulletText: {
-        fontSize: 13,
-        color: colors.text.secondary,
-        lineHeight: 18,
-    },
-    bulletItem: {
-        fontSize: 13,
-        color: dark ? colors.text.secondary : palette.gray600,
-        lineHeight: 18,
-        marginBottom: 8,
-    }
-});
-
-return { styles, profileStyles, stepperStyles, guideStyles };
+return { styles, profileStyles };
 }

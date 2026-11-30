@@ -46,13 +46,27 @@ TaskManager.defineTask(TASK_NAME, async () => {
 
         // Mail from other communities (slice X3): fetched, written on this phone, then confirmed, so it is deleted there. Under
         // its own budget, inside what is left of iOS's ~30 seconds (utils/outside-chat-live.ts backgroundMailBudget); skipped
-        // when too little is left, so the mail waits for the next wake or the app.
+        // when too little is left, so the mail waits for the next wake or the app. Then the across mail of the phone's other
+        // communities (slice S4), in what is left, every one fetched (mailAfterBackgroundSync).
         try {
-            const { backgroundMailBudget, syncOutsideMailNow } = await import('../utils/outside-chat-live');
-            const budget = backgroundMailBudget(Date.now() - wokeAt);
-            if (budget > 0) await syncOutsideMailNow(budget);
+            const { mailAfterBackgroundSync } = await import('../utils/outside-chat-live');
+            await mailAfterBackgroundSync(wokeAt);
         } catch (e) {
             console.warn('[Pillar] Mail from other communities waits for the next round:', e);
+        }
+
+        // A block or an unblock some community this phone holds hasn't heard yet (offline at the tap, a round cut off: slice
+        // S7a, utils/blocklist.ts syncOwedBlocks): sent in what is left of the window, as the mail is. Nothing owed, nothing
+        // sent.
+        try {
+            const [{ backgroundMailBudget }, { syncOwedBlocks }] = await Promise.all([
+                import('../utils/outside-chat-live'),
+                import('../utils/blocklist'),
+            ]);
+            const budget = backgroundMailBudget(Date.now() - wokeAt);
+            if (budget > 0) await syncOwedBlocks(budget);
+        } catch (e) {
+            console.warn('[Pillar] Blocks still owed wait for the next round:', e);
         }
 
         if (result.success || result.deltaCount > 0) {

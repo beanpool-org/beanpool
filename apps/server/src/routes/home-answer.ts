@@ -74,8 +74,9 @@ import {
     readHomeLayout as readFrameLayout, readSearchSettings, searchTermsFor, HOME_DECIDE_ROWS, HOME_FRAME_LIMITS, dealsNeedingMe, standingNeedsLines,
     openDeals as coreOpenDeals, pinLive, PINS_MAX, type HomeCardInstance, type HomeChatCard, type HomeChatLine, type HomeLayoutV2, type HomeSearchSettings,
     type ShopCounts, type TourRecord, HUNDREDTHS_PER_BEAN, knowledgeToCheckLine, wordsFor, decidePollOrder, firstStepsOver, homeCardType, type HomeNodeFacts,
-    type HomeLearnCard, clipName, servedName,
+    type HomeLearnCard, clipName, servedName, WAY_BACK_ASKS,
 } from '@beanpool/core';
+import { photoFocusAt, type PhotoFocus } from '@beanpool/core';
 import { ENTERPRISE_ON_BOARD_SQL, ONE_PASS_MAX_MEASURED, livePinIds, ON_HOLIDAY_SQL, UNNAMED_COPY_SQL, guestPost, haversineKm, type MarketplacePost, type ShownFrom } from '@beanpool/engine';
 import { db } from '../db/db.js';
 import {
@@ -94,6 +95,7 @@ import type { RemovalDecider } from '../config/removal-decider.js';
 import { getNodeProfile, getProfileSwitches, type NodeFeatures, type NodeProfile, type ProfileSwitches } from '../config/node-profile.js';
 import { getDoor, type Door } from '../config/door.js';
 import { getLocalConfig } from '../config/local-config.js';
+import { readCommunityWelcome } from '../config/community-welcome.js';
 import { nodeRoleOf } from '../engine/node-roles.js';
 import { getAdminQueue, type AdminQueueItem, type AdminSettingsSection } from '../engine/admin-queue.js';
 import { actionableKnockCount, actionableKnocksWaitingDays } from '../engine/knocks.js';
@@ -293,6 +295,8 @@ export interface HomeMe {
 
 export interface MarketItem {
     id: string; type: 'offer' | 'need'; title: string; category: string; price_c?: number; photoUrl: string | null; distanceKm?: number | null; bannerUrl?: string | null;
+    /** The focus of its photo, the part the tile keeps (@beanpool/core photo-focus.ts): only on a row whose photo has one. */
+    photoFocus?: PhotoFocus;
     /** A member's copy of a listing (engine/event-copy.ts): where it is from, and its price there, in words. */
     shownCopy?: true; shownFrom?: ShownFrom; shownPrice?: string;
     /** An Offer priced for each one (core per-item.ts): its unit, how many can be taken now and its price for all of them. Only on such a row. */
@@ -304,7 +308,13 @@ export interface MarketItem {
  * One row of "Asked near you": a neighbour's open Need, with the Market card's own fields for the row (the category tile, the
  * title, the price line and how long ago). `credits` only where Beans are on; `priceType` only when the post has one.
  */
-export interface NeedItem { id: string; title: string; category: string; price_c?: number; priceType?: string; createdAt: string; photoUrl: string | null }
+export interface NeedItem { id: string; title: string; category: string; price_c?: number; priceType?: string; createdAt: string; photoUrl: string | null; photoFocus?: PhotoFocus }
+
+/** A Home row's photo focus (@beanpool/core photo-focus.ts): only where its first photo has one, so every other row reads as before. */
+function photoFocusField(p: { photos?: string[]; photoFocus?: Array<PhotoFocus | null> }): { photoFocus?: PhotoFocus } {
+    const focus = p.photos?.[0] ? photoFocusAt(p, 0) : null;
+    return focus ? { photoFocus: focus } : {};
+}
 /**
  * One line of "Coming up". `startLocal` and `tz` are the host's clock and its zone (DESIGN-event-times §4: the line reads the
  * place's clock, with its zone named only when it differs from the reader's); `online` an event with no place. Each is
@@ -417,10 +427,13 @@ export interface HomeCards {
      * `place`: the node's own place (local-config `location`) to two decimals, for a member; absent when the node has none
      * and on the global profile. `knowledge`: the pages showing in Learn ("{n} things worth knowing", slice K7), to a member
      * where Learn is on, from 1; absent at 0, where Learn is off and to anyone else.
+     * `welcome`: the owners' welcome for new members (config/community-welcome.ts, onboarding slice S6), as they wrote it, to a
+     * reader who reads as a member, null where they have written none; absent to anyone else, and from a server from before it.
      */
     community?: {
         name: string | null; members: number; listings: number; tradesThisMonth?: number; communities?: number; place?: { lat: number; lng: number };
         joined7d?: number | null; eventsSoon?: number | null; commonsPot_c?: number | null; knowledge?: number;
+        welcome?: string | null;
     };
     /**
      * A card of a type that comes in many is keyed by its instance id (`search-k7mq`), not its type; so is any card the
@@ -1189,6 +1202,7 @@ function marketCard(c: Ctx): HomeCards['market'] | undefined {
             id: p.id, type: p.type as 'offer' | 'need', title: clip(p.title, TITLE_CHARS), category: clip(String(p.category ?? ''), CATEGORY_CHARS),
             ...(c.switches.beans ? { price_c: p.price_c } : {}),
             photoUrl: p.photos?.[0] ?? null,
+            ...photoFocusField(p),
             // Only where there is one, so a member's listing and every visitor's row read as before (test-home W3).
             ...(p.authorBannerUrl ? { bannerUrl: p.authorBannerUrl } : {}),
             ...(c.point ? { distanceKm: p.distanceKm ?? null } : {}),
@@ -1233,6 +1247,7 @@ function askedCard(c: Ctx): HomeCards['asked'] | undefined {
         ...(typeof p.priceType === 'string' && bounded(p.priceType, ID_CHARS) ? { priceType: p.priceType } : {}),
         createdAt: p.createdAt,
         photoUrl: p.photos?.[0] ?? null,
+        ...photoFocusField(p),
     }));
     return items.length ? { items } : undefined;
 }
@@ -1266,6 +1281,7 @@ function searchCard(c: Ctx, settings?: Record<string, unknown>): SearchCard {
         id: p.id, type: p.type as 'offer' | 'need', title: clip(p.title, TITLE_CHARS), category: clip(String(p.category ?? ''), CATEGORY_CHARS),
         ...(c.switches.beans ? { price_c: p.price_c } : {}),
         photoUrl: p.photos?.[0] ?? null,
+        ...photoFocusField(p),
         ...(p.authorBannerUrl ? { bannerUrl: p.authorBannerUrl } : {}),
         ...(near ? { distanceKm: p.distanceKm ?? null } : {}),
         ...copyFieldsOf(p),
@@ -1616,6 +1632,17 @@ function communityCard(c: Ctx): HomeCards['community'] {
     // out, a quiet week dropped that card to one line with no listings (review of #3110).
     for (const key of ZERO_LEFT_OUT) if (card[key] === 0) delete card[key];
     for (const key of ZERO_SENT_EMPTY) if (card[key] === 0) card[key] = null;
+    // The owners' welcome for new members (onboarding slice S6): to a reader who reads as a member only, never to a visitor or
+    // a suspended member, last, so every other answer is what it was. Null where they wrote none: present, so an app can tell
+    // a community with none (an owner is asked to write one) from a server from before it, which answers no field. A read
+    // that fails leaves it out, never the card, as the Learn figure above.
+    if (c.member) {
+        try {
+            card.welcome = readCommunityWelcome();
+        } catch (e) {
+            console.warn('[Home] the community\'s welcome could not be read:', (e as Error)?.message || e);
+        }
+    }
     return card;
 }
 
@@ -1718,14 +1745,27 @@ function cardsToBuild(c: Ctx, asked: string[] | undefined, layout: HomeLayout | 
     const joinedMs = joinedAt ? Date.parse(joinedAt) : NaN;
     const findPinned = !Number.isFinite(joinedMs) || c.now - joinedMs < FIND_PINNED_DAYS * DAY_MS;
     if (frame) {
-        // Version 2: the list is the Home. A card not in it is not built; the two always drawn and a pinned find are.
+        // Version 2: the list is the Home. A card not in it is not built; the two always drawn and a pinned find are, and the
+        // cards "Your way back in" goes by (withWayBackAsks).
         const out: HomeCardInstance[] = [...UNHIDEABLE].map(id => ({ id, type: id }));
         if (findPinned) out.push({ id: 'find', type: 'find' });
         for (const card of frame.cards) if (!out.some(o => o.id === card.id)) out.push(isHomeCardId(card.id) ? asBuilt(card.id, card) : card);
-        return out.sort(compareForAsk);
+        return withWayBackAsks(out).sort(compareForAsk);
     }
     const hidden = new Set<string>(layout?.v === 1 ? layout.hidden : []);
-    return HOME_CARD_IDS.filter(id => !hidden.has(id) || UNHIDEABLE.has(id) || (id === 'find' && findPinned)).map(id => ({ id, type: id }));
+    return withWayBackAsks(HOME_CARD_IDS.filter(id => !hidden.has(id) || UNHIDEABLE.has(id) || (id === 'find' && findPinned)).map(id => ({ id, type: id })));
+}
+
+/**
+ * With no `cards=`, where the list holds "Your way back in", the cards its schedule goes by are built too: Your Beans and
+ * Your deals (core `WAY_BACK_ASKS`, its balance and an open deal), on the list or not. The apps ask them with it whatever
+ * the list says (core `cardsToAsk`), and the web app counts a read made with no `cards=` as built for that same set, so its
+ * first landing in a browser has the balance at the first paint (review of #3341). Neither app draws a card not on its list.
+ */
+function withWayBackAsks(out: HomeCardInstance[]): HomeCardInstance[] {
+    if (!out.some(o => o.type === 'safety')) return out;
+    for (const id of WAY_BACK_ASKS) if (!out.some(o => o.id === id)) out.push({ id, type: id });
+    return out;
 }
 
 /** The whole Home, and what its tag is made of besides the answer itself (routes/home.ts homeEtag). */

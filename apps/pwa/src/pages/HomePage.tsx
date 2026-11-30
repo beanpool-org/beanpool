@@ -34,6 +34,7 @@
  */
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { focusObjectPosition } from '../lib/photo-focus';
 import { HOME_DECIDE_ROWS_MAX, TIPS_DONT_SHOW, TIPS_DONT_SHOW_LABEL, allTipsSeen, dismissTips, emptyTipsRecord, findGuidePage, localDay, nextTip, readTipsRecord, restartTips, tipNow, tipOnLanding, tipText, tipsCaption, tipsFor, tipsNextLabel, type TipsRecord, ARRANGE_WORDS, arrangeMovedLine, homeCardHue, homeCardType, readDecideSettings, readSearchSettings, readToolsSettings, type CardHue, SAVE_SEARCH_NOT_NOW, saveSearchLine, saveSearchState, type HomeSearchSettings, capitalFirst, communityAnswersLine, currentLanguage, FIND_COMMUNITY_WORDS, formatCount, formatDate, inviteAskNeedsLine, inviteAskNoticeHere, knockStillAnswerable, t, tn, word, communityShapeSummary, type CommunityShapeFeatures, starterSheet, type PricingGuideItem, type StarterRow, formatHundredths } from '@beanpool/core';
 import type { BeanPoolIdentity } from '../lib/identity';
 import { billDoor } from '../lib/bill-door';
@@ -64,7 +65,7 @@ import {
     NOTICES_SEEN_EVENT, beansAmount, beansLines, cardTitle, closesIn, closesWords, communityFacts, communityLine, communityName, dealStatusLine, dealTitleLine,
     askedFacts, dealsLine, decideLine, distanceText, enterpriseLatestLine, findBody, findListed, findOffersStart, frameOf, groupLastLine, homeEventRepeats, homeEventWhen, homeEventWhere, isHomeCardId,
     joinedLine, monthSummaryLine, nearbyLine, notAnsweringLine, probationSentence, promiseLine, pulseByLine, searchCardFor, shownFrame, shownLayout, skyOf,
-    pinnedFirst, starredFirst, stepLines, tierWords, toggleInterest, tourOverFor, usePhoneAppCardDue, wayBackOf, SKY_NO_PLACE_LINE, WELCOME_WORDS,
+    pinnedFirst, starredFirst, stepLines, tierWords, toggleInterest, tourOverFor, usePhoneAppCardDue, wayBackOf, SKY_NO_PLACE_LINE, WELCOME_ALONE,
     CHAT_CARD_WORDS, chatCardFor, chatLineText, chatLinesShown, type ChatOpeners,
     type HomeAnswer, type HomeCardId, type HomeCards, type HomeMarketItem, type HomeNeedItem, type NeedsItem, type StepLine,
     type HomeFind,
@@ -73,7 +74,7 @@ import {
     FIXED_FIRST, FIXED_LAST, HOME_COLUMN_GAP, HOME_COLUMN_MAX, HOME_HINT_LINE, HOME_PACK_ROW_HEIGHT, SEARCH_OFFLINE_LINE, addCard, addedLine, arrangeCards, askPinned, canMoveCard, moveCardTo, reorderIds,
     canRemoveCard, cardLabelName, cardName, cardOnNode, columnsFor, gridWidth, searchEmptyLine, searchFirstLine, cardOrder, cardsToAsk, changeCardSettings,
     listOf, moveCard, packHome, pickLayout, pickerGroups, placeLifted, pinnedCards, readLayout, removeCard, removedLine, LEARN_OPENS, isArrivingCard, keepCard,
-    resetLayout, undoResetLayout, RESET_DONE_LINE, sameList, settleHeights, type FrameAnswer, type HomeCardInstance, type HomeLayoutV2, type PackHeight, type PackableCard,
+    resetLayout, undoResetLayout, RESET_DONE_LINE, sameList, settleHeights, dismissSafety, dismissWelcomeFrom, type FrameAnswer, type HomeCardInstance, type HomeLayoutV2, type PackHeight, type PackableCard,
 } from '../lib/home-layout';
 import { useArrangeDrag, type HeldPress } from '../lib/arrange-drag';
 import { homeCacheKey, readCachedHome, writeCachedHome } from '../lib/home-cache';
@@ -89,7 +90,7 @@ import { resolveImageUrl } from '../lib/avatar';
 import { resolvePulseThumbnailUrl } from '../lib/pulse';
 import { getBundledGuide, loadBundledGuide } from '../lib/guide';
 import type { Guide } from '@beanpool/core';
-import { ASKED_PUSH_WORDS, askedPushOn, copyPriceLine, eventCopyOf, freePriceWords, shapeFeaturesOf } from '@beanpool/core';
+import { ASKED_PUSH_WORDS, askedPushOn, copyPriceLine, eventCopyOf, freePriceWords, notifyInterestsPromise, shapeFeaturesOf } from '@beanpool/core';
 import { perItemCard, perItemLines } from '@beanpool/core';
 import { BeansText } from '../components/BeansText';
 import { ShopHomeBody } from '../components/shop/ShopHomeBody';
@@ -99,7 +100,9 @@ import { isNodeTooOldError } from '../lib/node-version-gate';
 import {
     endTourLayout, resumeStep, startCardButton, tourRecord, tourSteps, type TourProgress,
 } from '@beanpool/core';
-import { defaultHomeLayout, firstStepsCount, firstStepsLeft, readerMayInvite, welcomeDrawn, welcomeFacts } from '@beanpool/core';
+import { defaultHomeLayout, firstStepsCount, firstStepsLeft, readerMayInvite, welcomeDrawn, welcomeFacts, welcomeShape, welcomeTileLines, WELCOME_TILE_WORDS } from '@beanpool/core';
+import { COMMUNITY_WELCOME_DISMISSED_KEY, communityWelcomeAgainLine, communityWelcomeCard, communityWelcomeWords } from '@beanpool/core';
+import { CommunityWelcomeAgain, HomeWelcomeRow, type CommunityWelcomeProps } from '../components/HomeWelcome';
 import {
     keepPendingTourRecord, lendTourHome, offerTour, pendingTourRecord, readProgress, startTour, takePendingEnd, takeTourAgain, tourRecordRefused, useTour,
 } from '../lib/tour-store';
@@ -110,7 +113,11 @@ import { EXAMPLE_LISTINGS, EXAMPLE_WORDS, exampleLabel } from '../lib/example-li
 import { VISITOR_WORDS } from '../lib/visitor-lobby';
 import { ForumVisitorHome } from '../components/forum/ForumVisitorHome';
 import { LINK_WORDS } from '../components/forum/ForumLinks';
-import { FORUM_VISITOR_WORDS } from '@beanpool/core';
+import { FORUM_VISITOR_WORDS, notifyJoinWords } from '@beanpool/core';
+import { NotifyAsk } from '../components/NotifyAsk';
+import { useNotifyBrowser, useNotifyLine } from '../components/NotifyLine';
+import { useNotifyOnce } from '../lib/use-web-push-member';
+import { notifyPrompterHere } from '../lib/web-push';
 import { ArrangeControls, CardBody, CardMenu, HomeCard, HomeLine, HomeMore, PackedBlock, liftedStyle, packedHeight, useCardContainer, type ArrangeBand } from '../components/HomeCard';
 import { LearnHomeBody } from '../components/LearnHomeBody';
 import { ArrangeStrip, type StripRow } from '../components/ArrangeStrip';
@@ -139,6 +146,8 @@ export const HOME_DOORBELL_DEBOUNCE_MS = HOME_BELL_SETTLE_MS;
 
 /** Find your community's town links ("or type your town", "change", "Cancel"): the link and accent roles, light and dark. */
 /** The find card's buttons, as its Share my area. */
+/** A Home tile's crop with no focus: the Market grid's (core market-card-shell.ts photo.grid), 50% across, 33% down. */
+const HOME_TILE_CROP = { objectPosition: '50% 33%' } as const;
 const FIND_ACTION = 'w-full min-h-[44px] px-4 rounded-xl border border-nature-300 dark:border-nature-700 bg-transparent text-sm font-bold text-nature-900 dark:text-white cursor-pointer break-words focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500';
 /** "Tell me when one starts here", in the phone's words where it has them (FindCommunityBody); t(WATCH_WORDS.…) where shown. */
 export const WATCH_WORDS = {
@@ -223,8 +232,12 @@ function reducedMotion(): boolean {
 
 /** A card that spans the grid's row: Needs you at the top, the community card at the bottom, and the notes under the first card. */
 const FULL_ROW: React.CSSProperties = { gridColumn: '1 / -1' };
-/** Needs you and the community card are full rows of the grid; every other card is one cell (D1, D3). */
-const spansRow = (type: string) => type === FIXED_FIRST || type === FIXED_LAST;
+/**
+ * Needs you and the community card are full rows of the grid; so is the welcome's row (BeanPool's tile and the community's
+ * welcome, DESIGN-onboarding-home-landing-fable.md §5: "the tile takes a whole row of the packed grid"); every other card
+ * is one cell (D1, D3).
+ */
+const spansRow = (type: string) => type === FIXED_FIRST || type === FIXED_LAST || type === 'start' || type === WELCOME_ALONE;
 /** The one-time hint, when it stands in the grid, packed as a full row of it. */
 const NOTE_HINT = 'note-hint';
 /** Arrange's + Add a card tile, packed as a full row under the strip. */
@@ -365,6 +378,7 @@ function MarketListingItem({
     beansOn,
     isVisitor,
     wide,
+    picture = false,
     onNavigate,
     nextImageLoading,
 }: {
@@ -373,6 +387,8 @@ function MarketListingItem({
     beansOn: boolean;
     isVisitor: boolean;
     wide: boolean;
+    /** The Market card's picture tile (slice S8): at every width, the photo at 4:3. A saved search's card keeps `wide`. */
+    picture?: boolean;
     onNavigate: (page: string, id?: string) => void;
     nextImageLoading: () => 'eager' | 'lazy';
 }) {
@@ -397,6 +413,54 @@ function MarketListingItem({
         km ? t('{km} away', { km }) : null,
     ].filter(Boolean).join(', ');
 
+    if (picture) {
+        // "New in the Market" as picture tiles (DESIGN-onboarding-home-landing-fable.md §4.1 item 5, §4.4, slice S8), as the
+        // phone draws them (components/home/MarketTiles.tsx): the photo at 4:3 with OFFER or NEED on its corner, the title in
+        // two lines, the price in the brand's ink. No photo, or one that will not load: the category's tile, never a broken
+        // picture. The whole tile is one button that opens the listing (small-cards-open-the-item).
+        return (
+            <button
+                type="button"
+                onClick={() => onNavigate('marketplace', item.id)}
+                aria-label={label}
+                data-testid={testId}
+                data-tile="picture"
+                className="w-full min-w-0 p-0 pb-1 text-left bg-transparent border-0 hover:bg-bg-hover rounded-xl cursor-pointer flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-accent-fill"
+            >
+                {/* The Market grid's own frame (core market-card-shell.ts photo.grid): 4:3, cropped towards the top third. The slot is
+                    the chip's container (index.css .home-tile-photo), so OFFER/NEED is sized to the photo it sits on. */}
+                <div data-testid="home-photo-slot" className="home-tile-photo relative w-full aspect-[4/3] rounded-xl overflow-hidden shrink-0 bg-bg-hover">
+                    <ListPhoto
+                        photo={photo}
+                        alt=""
+                        loading={photo ? nextImageLoading() : undefined}
+                        decoding="async"
+                        className="w-full h-full object-cover bg-bg-hover"
+                        style={focusObjectPosition(item.photoUrl ? item.photoFocus : null, HOME_TILE_CROP)}
+                        fallback={<CategoryTile category={item.category} size="grid" />}
+                    />
+                    {/* OFFER or NEED, whole, on one line, inside the photo in every language at 320 px and 130% text: 4 px in and
+                        6 px of padding as the phone's chip (market-tile-styles.ts), its size from index.css .home-tile-chip, which
+                        holds it to the photo's room (review of #3322: ПРЕДЛОЖЕНИЕ ran 27.7 px past a 109.6 px photo). */}
+                    <span aria-hidden="true" className={`home-tile-chip absolute top-[4px] left-[4px] px-[6px] py-[2px] rounded-md whitespace-nowrap font-extrabold tracking-wide ${kind === 'NEED' ? 'bg-bp-chip-need-tint text-bp-chip-need-ink' : 'bg-bp-chip-ok-tint text-bp-chip-ok-ink'}`}>
+                        {kind === 'NEED' ? t('NEED', undefined, 'listing type') : t('OFFER', undefined, 'listing type')}
+                    </span>
+                </div>
+                {/* No `block` beside line-clamp-2: Tailwind writes .block after .line-clamp-2, its display:block beats the clamp's
+                    -webkit-box and the title ran to 8 lines (review of #3322). line-clamp-2 sets its own display. */}
+                <span dir="auto" className="mt-1.5 text-sm font-bold leading-snug break-words line-clamp-2 text-text-primary">
+                    {item.pinned && <span aria-hidden="true" data-testid="home-pin">📌 </span>}{item.title}
+                </span>
+                {(price || km) && (
+                    <span className={`block mt-0.5 text-xs break-words ${beansOn && price ? 'font-bold text-bp-ink-brand' : 'text-text-secondary'}`}>
+                        {[price, km].filter(Boolean).join(' · ')}
+                    </span>
+                )}
+                {eachLine}
+            </button>
+        );
+    }
+
     if (wide) {
         return (
             <button
@@ -415,7 +479,7 @@ function MarketListingItem({
                         loading={photo ? nextImageLoading() : undefined}
                         decoding="async"
                         className="w-full h-full object-cover bg-bg-hover"
-                        style={{ objectPosition: '50% 33%' }}
+                        style={focusObjectPosition(item.photoUrl ? item.photoFocus : null, HOME_TILE_CROP)}
                         fallback={<CategoryTile category={item.category} size="grid" />}
                     />
                 </div>
@@ -491,10 +555,11 @@ function MarketBody({
 
     return (
         <div>
+            {/* Picture tiles two a row at every width (slice S8): the node sends four at most (three to a visitor). */}
             <div
                 data-testid="home-market-items"
-                data-layout={wide ? 'tiles' : 'rows'}
-                className={wide ? 'home-tiles-grid grid grid-cols-2 gap-3' : 'flex flex-col'}
+                data-layout="tiles"
+                className="grid grid-cols-2 gap-x-3 gap-y-3"
             >
                 {items.map(item => (
                     <MarketListingItem
@@ -504,6 +569,7 @@ function MarketBody({
                         beansOn={beansOn}
                         isVisitor={isVisitor}
                         wide={wide}
+                        picture
                         onNavigate={onNavigate}
                         nextImageLoading={nextImageLoading}
                     />
@@ -1105,6 +1171,7 @@ function CommunityBody({
     onAddCard,
     onArrange,
     onLearn,
+    welcomeAgain,
 }: {
     cm: NonNullable<HomeCards['community']>;
     profile: string;
@@ -1115,6 +1182,11 @@ function CommunityBody({
     onArrange: () => void;
     /** Opens Learn, from the "{n} things worth knowing" figure (slice K7). */
     onLearn?: () => void;
+    /**
+     * "Riverside's welcome ›" (DESIGN-onboarding-home-landing-fable.md §4.2 "Day 30", the phone's since slice S7): the owners'
+     * words again once the community's welcome has gone (components/HomeWelcome.tsx CommunityWelcomeAgain); absent where there are none.
+     */
+    welcomeAgain?: ReactNode;
 }) {
     const { wide } = useCardContainer();
     // The members' card (design §4.1): a visitor, who reads the lobby's Home, is told none of it.
@@ -1205,6 +1277,7 @@ function CommunityBody({
                     </p>
                 </div>
             )}
+            {welcomeAgain}
             {learnFigure && (
                 <button
                     type="button"
@@ -1247,6 +1320,9 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
     const cacheKey = useMemo(() => homeCacheKey(publicKey), [publicKey, landing]);
 
     const [answer, setAnswer] = useState<HomeAnswer | null>(null);
+    // The join's notifications ask, once, for a member already in (slice N5a): first, and the way-back card waits for the
+    // next landing (never both on one screen).
+    const notifyOnce = useNotifyOnce(identity ?? null, publicKey, currentLanguage(), !!answer);
     // The layout drawn: this browser's copy, or the newcomer's list drawn for an unknown (empty version-1) account list.
     const [layout, setLayout] = useState<HomeLayoutV2 | null>(null);
     const [status, setStatus] = useState<'loading' | 'ready' | 'offline' | 'failed' | 'signed-out'>('loading');
@@ -1258,6 +1334,18 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
     const [interests, setInterests] = useState<string[] | null>(null);
     // Once shown or opened from Tune, the interests card stays for this visit: a first tap must not take it away.
     const [interestsOpen, setInterestsOpen] = useState(false);
+    // What are you into? (slice N5b, the phone's N2b): where the community tells a member when a neighbour asks for something
+    // they starred (core askedPushOn), its note promises that only while this browser can tell them (core
+    // notifyInterestsPromise, the true line), and a star brings "Hear when a neighbour asks for one of these." [Tell me] by
+    // core's rule. The card's Done is leaving it: the line goes for good.
+    const askedPush = askedPushOn(answer?.features);
+    const interestsLine = useNotifyLine(publicKey, interestsOpen, identity ?? null);
+    const interestsPromise = notifyInterestsPromise(askedPush, useNotifyBrowser(publicKey, askedPush));
+    // A star counted here and offered once its render is in (the card is open by then, also on a first tap).
+    const [starred, setStarred] = useState(0);
+    useEffect(() => {
+        if (starred) void interestsLine.offer({ kind: 'star' });
+    }, [starred]);
     // "Your way back in" is drawn: only the card knows (its schedule is in this browser), and it says so before the paint.
     const [safetyDrawn, setSafetyDrawn] = useState(false);
     const [tipsGuide, setTipsGuide] = useState<Guide | null>(() => {
@@ -1962,7 +2050,36 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
     const now = Date.now();
     const myInterests = interests ?? answer?.me?.interests ?? [];
     const hasOpenKnock = knocks.some(k => !k.cancelledAt && knockStillAnswerable(k, now));
-    const shown = answer ? shownFrame(answer, layout, { now, interests: myInterests, interestsOpen, tipsUp: !!tipsView, tourOver, hasOpenKnock, knocks, wordsKeptHere }) : [];
+    /** The reader's role, when Welcome's links need it (roleForWelcome, below). */
+    const [inviteRole, setInviteRole] = useState<string | null | undefined>(undefined);
+    // The community's welcome (core communityWelcomeCard, the phone's one rule from slice S7; here slice W2): a member's, a
+    // newcomer's until its own × (the layout's COMMUNITY_WELCOME_DISMISSED_KEY, on the account), drawn only with something to
+    // say: the owners' words, who brought them, the first one here, or an owner's way to write one. The web's lobby (a visitor)
+    // and a suspended member get none, as the web's other member cards.
+    const welcomeMember = !!answer?.me && !answer.welcome && !visitor && answer.me.standing === 'member';
+    const welcomeDismissedAt = layout?.dismissed?.[COMMUNITY_WELCOME_DISMISSED_KEY] ?? null;
+    const welcomeCard = answer && welcomeMember ? communityWelcomeCard(answer, { role: inviteRole, dismissedAt: welcomeDismissedAt, now }) : null;
+    const communityWelcome: CommunityWelcomeProps | null = answer && welcomeCard ? {
+        card: welcomeCard,
+        onSayHello: (key) => onNavigate('messages', key),
+        // Only where the reader can invite (core readerMayInvite, the phone's rule): where only admins invite, once the node
+        // has said they are an owner or admin.
+        onInvite: readerMayInvite(answer.features, inviteRole) ? () => onNavigate('people-invites') : undefined,
+        // Written in the community's Settings (slice S6), which only its owners open.
+        writeHref: `${getNodeApiUrl()}/settings#from=pwa`,
+        // Its × is kept on the account (dismissWelcomeFrom); focus goes to the first heading left, never to <body>.
+        onAway: () => {
+            if (changeLayout(current => dismissWelcomeFrom(current, Date.now()))) {
+                setTimeout(() => gridRef.current?.querySelector<HTMLElement>('h2[tabindex="-1"]')?.focus(), 0);
+            }
+        },
+    } : null;
+    // "Riverside's welcome ›" on the community card: the owners' words again whenever the welcome itself is not drawn (put away,
+    // or past the newcomer's days), so they are never on Home twice (core communityWelcomeAgainLine, the phone's rule, §4.2).
+    const welcomeAgainWords = answer && welcomeMember && !welcomeCard ? communityWelcomeWords(answer) : null;
+    const welcomeAgainLine = welcomeAgainWords && answer ? communityWelcomeAgainLine(answer) : null;
+    const welcomeAgain = welcomeAgainWords && welcomeAgainLine ? <CommunityWelcomeAgain line={welcomeAgainLine} words={welcomeAgainWords} /> : null;
+    const shown = answer ? shownFrame(answer, layout, { now, interests: myInterests, interestsOpen, tipsUp: !!tipsView, tourOver, hasOpenKnock, knocks, wordsKeptHere, communityWelcome: !!communityWelcome }) : [];
     /** The layout edits start from: the one drawn, or the starter set for a Home never saved once the tour has ended. */
     const drawnBase = () => shownLayout(answerRef.current, drawnRef.current, { tourOver: tourOverRef.current });
     const startUp = shown.some(c => c.type === 'start');
@@ -1986,7 +2103,8 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
     // nothing to show keep their slots in that list, untouched, which is what lets a card move among the ones a member sees.
     const savedIds = new Set(inArrange ? listOf(shownLayout(answer, layout, { tourOver })).map(c => c.id) : []);
     // A card drawn as arriving (slice K7) moves too: the move keeps it first (on the list, stamped), then moves it.
-    const movableNow = inArrange ? shown.filter(c => drawnNow(c) && canMoveCard(c.type, foldedPins) && (savedIds.has(c.id) || isArrivingCard(shownLayout(answer, layout, { tourOver }), c.id))) : [];
+    // The welcome's row is not arrangeable (DESIGN-onboarding-home-landing-fable.md §4.1): it keeps its place and leaves by its own buttons.
+    const movableNow = inArrange ? shown.filter(c => drawnNow(c) && c.type !== 'start' && canMoveCard(c.type, foldedPins) && (savedIds.has(c.id) || isArrivingCard(shownLayout(answer, layout, { tourOver }), c.id))) : [];
     // Dragging a card (A2): the lifted card's place is live, so the cards are laid out in the order the drop would make.
     const movableIds = movableNow.map(c => c.id);
     const drag = useArrangeDrag({ gridRef, enabled: inArrange, onDrop: dropInArrange, ids: movableIds, place: placeInArrange });
@@ -2298,10 +2416,12 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
     useEffect(() => {
         if (publicKey && member) void resendWordsKept(publicKey);
     }, [publicKey, member, landing]);
-    // Welcome's "Invite someone ›" for an owner alone where only admins invite: the reader's role, asked once a page load
-    // (lib/api.ts myNodeRoleOnce) and only then, as the phone holds it (core readerMayInvite). Not heard: no link.
-    const [inviteRole, setInviteRole] = useState<string | null | undefined>(undefined);
-    const roleForWelcome = !!answer && member && answer.features.invites === true && answer.features.door === 'admins' && welcomeFacts(answer).firstHere;
+    // Welcome's "Invite someone ›" for an owner alone where only admins invite, and "Write your community's welcome ›" for an
+    // owner where none is written: the reader's role, asked once a page load (lib/api.ts myNodeRoleOnce) and only then, as the
+    // phone holds it (core readerMayInvite). Not heard: no link.
+    // The prompt is asked about only where an owner would see it (as the phone's usePromptRole does).
+    const roleForWelcome = !!answer && member && ((answer.features.invites === true && answer.features.door === 'admins' && welcomeFacts(answer).firstHere)
+        || (welcomeMember && !!communityWelcomeCard(answer, { role: 'owner', dismissedAt: welcomeDismissedAt, now })?.ownerPrompt));
     useEffect(() => {
         if (!roleForWelcome) return;
         let live = true;
@@ -2395,10 +2515,13 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
     // another community's Home, deleted in a tab this one never heard).
     function toggleChip(id: string) {
         if (!publicKey || landedEpoch() === null) return;
+        const starring = !myInterests.includes(id);
         const next = toggleInterest(myInterests, id);
         setInterests(next);
         setInterestsOpen(true);
         void shareInterests(publicKey, next);
+        // A star, the member's own act: the moment for "Hear when a neighbour asks for one of these." (core's rule decides).
+        if (starring && askedPush) setStarred(n => n + 1);
     }
 
     function openTune() {
@@ -2731,15 +2854,19 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
                     </HomeCard>
                 );
             case 'safety':
-                // The 12-words card, with its own ✕ and schedule kept in this browser (components/OneWayBack.tsx).
+                // The 12-words card, on core's schedule (way-back-schedule.ts, slice B2) with its own ✕ (components/OneWayBack.tsx).
                 // Its "…" (Arrange · Remove) sits over the card's own ✕. The cell comes with the card: put away
-                // or checked, it has nothing to say and takes no cell (PR #2411 review). Who it is for, what works for them
-                // and its schedule's counts are all read from this answer (lib/home-cards.ts wayBackOf), never a request
+                // or kept, it has nothing to say and takes no cell (PR #2411 review). Who it is for, what works for them
+                // and what its schedule goes by are all read from this answer (lib/home-cards.ts wayBackOf), never a request
                 // later, so the card is in its cell at the first paint or not at all (arriving late in the order, it moved
-                // every card after it to another cell).
-                return identity && (
+                // every card after it to another cell). Its ✕ is kept on the account too, and the account's put-away (the
+                // phone's ✕, another browser's) counts here, as the phone reads ours. Never on one screen with the notifications
+                // once card (slice N5a): on a landing that card is drawn, this one waits for the next.
+                return identity && !notifyOnce.landed && (
                     <OneWayBackCard key={id} identity={identity} placement="landing" onSeeWords={onSeeWords} onDrawn={setSafetyDrawn}
                         home={{ ...wayBackOf(a, wordsKeptHere), global: a.profile === 'global' }} onKept={keepWords}
+                        accountPutAwayAt={layout?.dismissed?.safety ?? null}
+                        onPutAway={(at) => { changeLayout(current => dismissSafety(current, at)); }}
                         keepsNoCopies={communityInfo?.recoveryCopies === 'none'} frame={(oneWayBack) => {
                             const band = inArrange ? arrangeBandFor(card) : undefined;
                             return (
@@ -3047,50 +3174,24 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
                     </HomeCard>
                 );
             }
-            case 'start': {
-                // Welcome (DESIGN-home-default-fable.md §2.3): where you are, who brought you, and the tour. No "…": Not now is
-                // its way out. It hides nothing, and two plain links (not a filled button) keep the Market on the first screen.
-                // What it says is core's one rule for both apps (home-welcome.ts welcomeFacts): the global community's own
-                // sentence, no line for an inviter with no name, and "the first one here" only for an owner nobody invited.
-                const welcome = welcomeFacts(a);
-                const inviter = welcome.inviter;
-                const link = 'min-h-[44px] px-1 -mx-1 bg-transparent border-0 rounded-lg text-sm font-bold text-emerald-800 dark:text-emerald-300 cursor-pointer text-left break-words focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500';
-                const said = 'm-0 text-[0.9375rem] text-nature-900 dark:text-nature-100 break-words';
+            case 'start':
+            case WELCOME_ALONE: {
+                // The welcome's row (DESIGN-onboarding-home-landing-fable.md §4.1-§4.3 and §5, slice W2), the phone's S5 tile:
+                // BeanPool's tile while it is drawn (full for seven days, then one band; core welcomeShape, the rule shownFrame
+                // drew it by), and the community's welcome beside it until its own ×. Not a card: no "…", no hold, no arrows.
+                const tile = card.type === 'start' && a.me ? {
+                    shape: welcomeShape(tourOver, a.me.joinedAt, now) ?? 'full',
+                    place: welcomeFacts(a).place,
+                    lines: welcomeTileLines({ profile: String(a.profile), beans: a.features.beans !== false }),
+                    tourLabel: tourProgress && tourProgress.step > 0 ? startCardButton(tourProgress, tourTotal) : t(WELCOME_TILE_WORDS.tour),
+                    onTour: () => { if (publicKey) startTour(publicKey, tourNode, resumeStep(tourProgress, tourTotal)); },
+                    // Got it (and the band's ×) ends the tour 'skipped': the record 1.4.7's Not now writes.
+                    onGotIt: () => applyTourEnd('skipped'),
+                } : null;
+                if (!tile && !communityWelcome) return null;
                 return (
-                    <HomeCard key={id} {...common} menu={undefined}>
-                        {welcome.place && <p data-testid="home-welcome-where" className={said}>{welcome.place}</p>}
-                        {welcome.firstHere ? (
-                            <p data-testid="home-welcome-first" className={`${said} flex flex-wrap items-center gap-x-2`}>
-                                <span className="min-w-0 break-words">{t(WELCOME_WORDS.firstHere)}</span>
-                                {/* Only where the reader can invite (core readerMayInvite, the phone's rule): where only admins
-                                    invite, once the node has said they are an owner or admin. */}
-                                {readerMayInvite(a.features, inviteRole) && (
-                                    <button type="button" data-testid="home-welcome-invite" onClick={() => onNavigate('people-invites')} className={link}>
-                                        {t(WELCOME_WORDS.inviteSomeone)}
-                                    </button>
-                                )}
-                            </p>
-                        ) : inviter ? (
-                            <p data-testid="home-welcome-invited" className={`${said} flex flex-wrap items-center gap-x-2`}>
-                                <span className="min-w-0 break-words">{t(WELCOME_WORDS.invitedYou, { name: inviter.name })}</span>
-                                <button type="button" data-testid="home-welcome-hello" onClick={() => onNavigate('messages', inviter.key)} className={link}>
-                                    {t(WELCOME_WORDS.sayHello)}
-                                </button>
-                            </p>
-                        ) : null}
-                        <div className="flex flex-wrap items-center justify-between gap-x-4">
-                            <button type="button" data-testid="home-start-look"
-                                onClick={() => { if (publicKey) startTour(publicKey, tourNode, resumeStep(tourProgress, tourTotal)); }}
-                                className={link}>
-                                {tourProgress && tourProgress.step > 0 ? startCardButton(tourProgress, tourTotal) : t(WELCOME_WORDS.tour)}
-                            </button>
-                            {/* Its name is its words (WCAG 2.5.3 Label in Name, review of #3114 finding 3): next to "Take the tour ›" they say what it skips. */}
-                            <button type="button" data-testid="home-start-skip" onClick={() => applyTourEnd('skipped')}
-                                className={`${link} text-nature-700 dark:text-nature-200`}>
-                                {t('Not now')}
-                            </button>
-                        </div>
-                    </HomeCard>
+                    <HomeWelcomeRow key={id} id={card.id} tile={tile} community={communityWelcome} side={cols > 1}
+                        quiet={inArrange} style={common.style} onHeight={common.onHeight} />
                 );
             }
             case 'tips': {
@@ -3127,10 +3228,13 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
                     <HomeCard key={id} {...common}>
                         <div ref={interestsCardRef}>
                             {/* Where the community tells a member when a neighbour asks for something they starred (core askedPushOn, cold
-                                start N3), the note says so, as the phone's does; nowhere else. */}
-                            <p className="m-0 mb-2 text-sm text-nature-700 dark:text-nature-200" data-testid="home-interests-note">{askedPushOn(answer?.features)
+                                start N3), the note says so, as the phone's does, only while this browser can tell them (slice N5b); off,
+                                the same note without its promise. Nowhere else. */}
+                            <p className="m-0 mb-2 text-sm text-nature-700 dark:text-nature-200" data-testid="home-interests-note">{interestsPromise
                                 ? t(ASKED_PUSH_WORDS.interestsNote)
-                                : t('Tap what you like: those come first on Home and in the Market. Nothing is hidden.')}</p>
+                                : askedPush
+                                    ? t('Tap a few. What you star comes first here and in the Market.')
+                                    : t('Tap what you like: those come first on Home and in the Market. Nothing is hidden.')}</p>
                             <div className="flex flex-wrap gap-1.5" role="group" aria-label={t('Things you like')}>
                                 {MARKETPLACE_CATEGORIES.map(cat => {
                                     const on = myInterests.includes(cat.id);
@@ -3144,6 +3248,7 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
                                     );
                                 })}
                             </div>
+                            {interestsLine.view && <div className="flex flex-col mt-1">{interestsLine.view}</div>}
                             {myInterests.length > 0 && (
                                 <HomeMore onClick={() => setInterestsOpen(false)} testId="home-interests-done">{t('Done')}</HomeMore>
                             )}
@@ -3365,6 +3470,7 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
                             onAddCard={() => setPickerOpen(true)}
                             onArrange={() => startArrange()}
                             onLearn={() => onNavigate('learn')}
+                            welcomeAgain={welcomeAgain}
                         />
                     </HomeCard>
                 );
@@ -3447,9 +3553,9 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
         load: () => loadChatRows(publicKey),
     } : undefined;
     const offered = pickerOpen && !isVisitor ? pickerGroups(frameOf(a), shownLayout(a, layout, { tourOver }), null, pins, tipsAllSeen ? { tips: t('All tips seen') } : {}) : null;
-    // Welcome is offered only while it can be drawn (DESIGN-home-default-fable.md §2.3: until the tour is taken or Not now,
-    // seven days at most): a card added that never shows is a promise the picker doesn't keep (review B2).
-    const welcomeCan = !!a.me && welcomeDrawn(tourOverFor(a, { tourOver }), a.me.joinedAt, now);
+    // Welcome is offered only while it can be drawn (core welcomeShape, slice W2: until the tour is taken or Got it, full for
+    // seven days, a band to day 30): a card added that never shows is a promise the picker doesn't keep (review B2).
+    const welcomeCan = !!a.me && welcomeShape(tourOverFor(a, { tourOver }), a.me.joinedAt, now) !== null;
     const picker = offered && !welcomeCan
         ? { ...offered, groups: offered.groups.map(g => ({ ...g, rows: g.rows.filter(r => r.type !== 'start') })).filter(g => g.rows.length > 0) }
         : offered;
@@ -3536,6 +3642,13 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
                     <p data-testid="home-offline" className="m-0 mb-2 text-xs text-nature-700 dark:text-nature-200">{t(HOME_WORDS.offline)}</p>
                 )}
                 {visitor?.joinCard}
+                {notifyOnce.open && (
+                    // The join's words (core's, the phone's card): this community by name, the global community's own line.
+                    <div className="max-w-xl">
+                        <NotifyAsk form="card" busy={notifyOnce.busy} failed={notifyOnce.failed} onTurnOn={notifyOnce.turnOn} onLater={notifyOnce.later}
+                            words={notifyJoinWords({ kind: a.profile === 'global' ? 'global' : 'community', community: a.profile === 'global' ? null : a.cards.community?.name, prompter: notifyPrompterHere(publicKey) })} />
+                    </div>
+                )}
                 {startOpen && <StartCommunityScreen demandLine={circleDemandLine((answer?.cards?.find as HomeFind | undefined)?.demand)} onClose={() => setStartOpen(false)} />}
                 {saveNote && (
                     <p data-testid="home-save-search-note" className="m-0 mb-3 pl-3 py-1 flex items-center gap-2 rounded-xl bg-bg-card border border-border-primary text-sm text-text-primary">

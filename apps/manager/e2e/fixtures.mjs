@@ -801,6 +801,11 @@ const FUNNEL_ROWS = (() => {
     rows.push({ day: day(2), event: 'protection_choice', variant: 'once:words', count: 4 });
     rows.push({ day: day(3), event: 'protection_choice', variant: 'once:skip', count: 1 });
     rows.push({ day: day(3), event: 'guide_complete', variant: 'once', count: 4 });
+    // The join's notifications screen (slice N1c): drawn, and each of its three answers, once per person.
+    rows.push({ day: day(3), event: 'notify_shown', variant: 'once', count: 3 });
+    rows.push({ day: day(3), event: 'notify_choice', variant: 'once:on', count: 1 });
+    rows.push({ day: day(4), event: 'notify_choice', variant: 'once:later', count: 1 });
+    rows.push({ day: day(4), event: 'notify_choice', variant: 'once:no', count: 1 });
     // Older rows from builds that counted every showing. A node really does hold these beside the
     // new ones, and the screen has to leave them out and say so rather than adding them in.
     rows.push({ day: day(0), event: 'protection_shown', variant: 'A', count: 2 });
@@ -1200,6 +1205,11 @@ function memberCounts() {
         doorMembers: live.filter((mm) => String(mm.invitedBy ?? '').startsWith('open:')).length,
         owners: live.filter((mm) => mm.nodeRole === 'owner').length,
         platforms,
+        // The owner's count (notifications N6): members (not the community's own accounts) with a phone, of members.
+        notify: {
+            phones: live.filter((mm) => !mm.isTreasury && ['ios', 'android'].includes(String(mm.platform || '').toLowerCase())).length,
+            members: live.filter((mm) => !mm.isTreasury).length,
+        },
     };
 }
 
@@ -1583,6 +1593,14 @@ export function mockResponse(method, pathname, searchParams, bodyText) {
                 closingOn: typeof body.closingOn === 'string' ? body.closingOn : null, acceptingKnocks: true, why: [],
             },
         });
+    }
+
+    // The welcome for new members (onboarding S6, Node Identity): an owner's few lines; a POST answers what was sent, trimmed,
+    // or null for none, as the node keeps it.
+    if (pathname === '/api/local/admin/community-welcome') {
+        const body = m === 'POST' && bodyText ? JSON.parse(bodyText) : {};
+        if (m !== 'POST') return ok({ welcome: "Welcome! Market day is Saturday at the hall.\nPost what you grow, make or can lend." });
+        return ok({ welcome: typeof body.welcome === 'string' && body.welcome.trim() ? body.welcome.trim() : null });
     }
 
     // ---- registrar ----

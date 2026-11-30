@@ -2,7 +2,7 @@
  * Typed Node Client — Communicates with sovereign node REST and WebSocket APIs
  */
 
-import { audienceOf, isHundredths, type AddressReach } from '@beanpool/core';
+import { audienceOf, isHundredths, type AddressReach, type NotifyReach } from '@beanpool/core';
 import { downloadNotice, type DownloadNotice } from './backup-shortfall';
 import { freshProofRefusal, proofField, proofHeader, statusSentence, t, throwIfFreshProof, type FreshProofRefusal } from './fresh-proof';
 
@@ -316,6 +316,8 @@ export interface NodeDataPayload {
     escrowDisputesCount?: number;
     /** Requests to join waiting for an answer (front doors S1); absent from a server from before them. */
     knockCount?: number;
+    /** Local knowledge suggestions waiting for an owner or admin to check (engine/knowledge-drafts.ts). */
+    knowledgeDraftCount?: number;
     /** Each member's posts and messages counts; no member's trades (queue item 29). */
     memberStats?: Record<string, unknown>;
     /**
@@ -346,6 +348,8 @@ export interface NodeDataCounts {
     doorMembers: number;
     owners: number;
     platforms: { ios: number; android: number; web: number; unknown: number };
+    /** The owner's count (notifications N6): members a phone can notify, of how many. None from a node before it. */
+    notify?: NotifyReach;
 }
 
 export function normalizeNodeUrl(rawUrl: string): string {
@@ -973,6 +977,10 @@ export function normalizeNodeData(raw: unknown): NodeDataPayload {
 
     if (typeof data.knockCount === 'number') {
         result.knockCount = data.knockCount;
+    }
+
+    if (typeof data.knowledgeDraftCount === 'number') {
+        result.knowledgeDraftCount = data.knowledgeDraftCount;
     }
 
     return result;
@@ -2151,8 +2159,9 @@ export interface HarvesterNodeState {
     status: 'idle' | 'harvesting' | 'ok' | 'error';
     error: string | null;
     dbSizeBytes: number;
-    memberCount: number;
-    postCount: number;
+    /** Null when the node shares no counts (its owners turned "Share Member Count" off). */
+    memberCount: number | null;
+    postCount: number | null;
     identityStatus: 'secured' | 'partial' | 'missing';
     /** Why the keys are not secured, in words (e.g. a token-only node: database only). */
     identityNote?: string | null;

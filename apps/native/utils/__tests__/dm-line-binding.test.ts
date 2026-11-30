@@ -84,20 +84,13 @@ vi.mock('@react-native-async-storage/async-storage', () => ({
 vi.mock('expo-crypto', async () => ({ randomUUID: (await import('node:crypto')).randomUUID, getRandomBytes: (n: number) => new Uint8Array(n) }));
 vi.mock('expo-constants', () => ({ default: { expoConfig: undefined } }));
 vi.mock('../identity', () => ({ loadIdentity: vi.fn(async () => ({ ...h.me, callsign: 'Me' })) }));
-// Front doors S3 (#2524 finding 4): createConversationApi makes the first-message notification ask for every DM start.
-// Recorded here with what the node had been asked by then (onAsk), so a test can tell the ask came first.
-const firstMessageAsk = vi.hoisted(() => ({
-    calls: [] as Array<{ action: string; key: string | null | undefined; seen: unknown }>,
-    onAsk: null as null | (() => unknown),
-    fail: false,
-}));
-vi.mock('../notification-permission', () => ({
-    askNotificationPermissionOnAction: vi.fn(async (action: string, key?: string | null) => {
-        firstMessageAsk.calls.push({ action, key, seen: firstMessageAsk.onAsk?.() });
-        if (firstMessageAsk.fail) throw new Error('the ask failed');
-        return 'unanswered';
-    }),
-}));
+// Slice N2a (it ends front doors S3's first-message ask, #2524 finding 4): starting a DM asks nothing about notifications;
+// the named line comes under the first message sent, in the chat. Any use of the notifications module is recorded here.
+const notifyModule = vi.hoisted(() => ({ used: [] as string[] }));
+vi.mock('../notification-permission', () => {
+    const used = (name: string) => vi.fn(async () => { notifyModule.used.push(name); return false; });
+    return { offerNamedLine: used('offerNamedLine'), turnOnNotifications: used('turnOnNotifications'), readOsNotificationPermission: used('readOsNotificationPermission') };
+});
 vi.mock('../nodes', () => ({ getDatabaseFilenameForNode: vi.fn((url: string | null) => (url && url.includes('castlemaine') ? 'community_castlemaine.db' : 'beanpool_mullum.beanpool.org.db')), addSavedNode: vi.fn(async () => {}) }));
 vi.mock('../canonical-profile', () => ({ getCanonicalProfile: vi.fn(async () => null), saveCanonicalProfile: vi.fn(async () => {}) }));
 vi.mock('../crypto', async (orig) => ({
@@ -108,9 +101,15 @@ vi.mock('../crypto', async (orig) => ({
 import { dmLineSigOf, dmLineSigVerifies } from '@beanpool/core';
 // Old chat's photos and cards: the frozen 1.2.36 lines (conversion code, log row OLDCHAT, remove after 12 Dec 2026).
 import { DM_OLD_LINES, DM_OLD_LINE_TIMES, DM_VECTOR_CONVERSATION, DM_VECTOR_PEOPLE } from '@beanpool/core/dm-line-vectors';
-import { reportDmLine, getDb, getMessages, syncMessages, syncSingleConversation, createConversationApi, insertMessage, editMessage, sendImageMessage, getDecryptedAttachment, getConversations, getConversationKind, getConversation, isHeldGroupChat, knownDmConversationId, groupScreenKeyringFor, isDmKeyChangePending, isDmUnplaced, _resetDmPeerPinsForTests, getDmKeyChange, acceptOfferedPeer, markDmPeerVerified, removeDmPeerVerification } from '../db';
+import { reportDmLine, getDb, getMessages, syncMessages, syncSingleConversation, createConversationApi, insertMessage, editMessage, sendImageMessage, getDecryptedAttachment, getConversations, getConversationKind, getConversation, isHeldGroupChat, isLockedGroupChat, knownDmConversationId, groupScreenKeyringFor, isDmKeyChangePending, _resetDmPeerPinsForTests, getDmKeyChange, acceptOfferedPeer, markDmPeerVerified, removeDmPeerVerification } from '../db';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { refusedSendNotice, dmLineSlotText, DM_OFFERED_KEY_LINE, DM_UNPLACED_LINE } from '../dm-lock';
+
+/**
+ * Rule 5's card, as the DM screen reads it (app/chat/[id].tsx: getDmKeyChange's `unplaced`, which turns the box off with
+ * DM_UNPLACED_LINE): first sight found lines it couldn't place and no single key is listed, so there is no key to continue with.
+ */
+const unplacedCard = async (id: string): Promise<boolean> => !!(await getDmKeyChange(id))?.unplaced;
 import { dmKeyChangeCopy } from '../dm-key-change';
 import { DM_PIN_STORE_UNREAD_TEXT } from '../dm-peer-pins';
 import { routeChat } from '../chat-route';
@@ -119,7 +118,7 @@ import { chatPreviewWords } from '../chat-line-words';
 import { GROUP_KEYS_FOR_DM_TEXT } from '../group-chat-lines';
 import { GROUP_KEY_STORE_UNREAD_TEXT } from '../group-chat-keys';
 import { CACHE_NAMES_DONE_KEY } from '../cache-file-migration';
-import { dmPeerPinsStoreKey, dmLinesAtUpdateStoreKey, dmConversationsSeenStoreKey } from '../storage-keys';
+import { dmPeerPinsStoreKey, dmLinesAtUpdateStoreKey, dmConversationsSeenStoreKey, dmVerifiedKeysStoreKey } from '../storage-keys';
 import { chatChoices, chatPickList } from '../home-chat';
 import * as phoneCrypto from '../e2e-crypto';
 // The web app's own modules, as its MessagesPage uses them: what it seals, and how it reads a thread.
@@ -288,6 +287,8 @@ async function keyNotices(conv: { id: string } | string): Promise<string[]> {
     return (await getMessages(typeof conv === 'string' ? conv : conv.id, { notices: true })).filter((m: any) => m.keyChangedNotice).map((m: any) => String(m.id));
 }
 void removeDmPeerVerification;
+/** The keys one account marked verified, as stored (DESIGN-s7-blocks-verified-everywhere §3.2: one list per account). */
+const verifiedKeysOf = (who: Person): string[] => Object.keys(JSON.parse(h.store.get(dmVerifiedKeysStoreKey(who.publicKey)) ?? '{"keys":{}}').keys).sort();
 /** Change one account's stored pins in one file behind the app's back (what slice 2's Continue writes, a pin lost). */
 function editStoredPins(who: Person, change: (pins: Record<string, any>) => void, file = FILE_A): void {
     const value = JSON.parse(h.store.get(dmPeerPinsStoreKey(who.publicKey, file))!);
@@ -473,6 +474,31 @@ describe('a line\'s signature, and its report', () => {
         expect(sent.disclosure).toEqual({ v: 1, ciphertext: line.ciphertext, nonce: line.nonce, conversationId: dm.id, words: 'Shall I cancel the order?' });
         expect(signedBy({ ...sent.disclosure, id: question.id }, ana, ben)).toBe(true);
         expect(JSON.stringify(sent)).not.toContain(node.lines.find((l) => l.id === answer.id)!.ciphertext);
+    });
+});
+
+// sendImageMessage writes its line after the node's 200 (#3300 r2 decide). A poll that writes the same line inside that window
+// (the node's own row, by its id) came first, and the send's plain INSERT then failed on the id: the photo had gone, and the
+// member was told it hadn't.
+describe('a photo whose line a poll writes before the send does', () => {
+    it('the send ends well, and the line is one row: the one the poll wrote, the node\'s', async () => {
+        await aQuestionAndAnAnswer();
+        await phoneOf(ana);
+        (globalThis as any).fetch = async (url: string, init?: any) => {
+            const r: any = await fetchMock(url, init);
+            if ((init?.method ?? 'GET') === 'POST' && new URL(url).pathname === '/api/messages/send' && r.ok) {
+                (globalThis as any).fetch = fetchMock;
+                await syncMessages(ana.publicKey);   // the poll, between the 200 and the send's own write
+            }
+            return r;
+        };
+        const sent = node.lines.length;
+        await expect(sendImageMessage(dm.id, 'data:image/jpeg;base64,UkFDRQ==', 'the gate')).resolves.toBeUndefined();
+        expect(node.lines.length).toBe(sent + 1);
+        const line = node.lines.at(-1)!;
+        expect(sql.prepare('SELECT ciphertext, nonce, type FROM messages WHERE id = ?').all(line.id))
+            .toEqual([{ ciphertext: line.ciphertext, nonce: line.nonce, type: 'image' }]);
+        expect(await lineOf(dm, line.id)).toMatchObject({ from: ana.publicKey, text: 'the gate', note: null });
     });
 });
 
@@ -1318,7 +1344,7 @@ describe('a twin the node writes of a DM\'s id, in other capitals, with someone 
     // Beside Ana and Ben's DM the node lists a "DM" under the same id in other capitals, with Ana and a puppet of its own,
     // and lists it first. Ana's phone holds both. Tapping Ben's row (or any link to that very id) opens Ben's thread, and
     // the line Ana sends from it opens for Ben, never for the puppet. ChatRoute's asks are app/chat/[id].tsx's.
-    const ROUTE_ASKS = { isHeldGroupChat, knownDmConversationId, getConversationKind };
+    const ROUTE_ASKS = { isHeldGroupChat, isLockedGroupChat, knownDmConversationId, getConversationKind };
     /** The DM guard's list for Ana in this community's file (§3.4 amendment 7 §3: one per account and file). */
     const DM_SEEN = () => `beanpool_dm_conversations_seen:${ana.publicKey.toLowerCase()}:${FILE_A}`;
     let puppet: Person;
@@ -1526,7 +1552,7 @@ describe('the key a DM is sealed to is the one this phone pinned for it, not the
             rowsWritten: rowsOf(id) - rows,
         };
     }
-    const ROUTE_ASKS = { isHeldGroupChat, knownDmConversationId, getConversationKind };
+    const ROUTE_ASKS = { isHeldGroupChat, isLockedGroupChat, knownDmConversationId, getConversationKind };
 
     it('P1 (T5 replayed): the node drops the DM, then lists it again with PUPPET: Ben\'s lines still read, and the send is refused before anything is written or sent', async () => {
         await aQuestionAndAnAnswer();
@@ -1754,7 +1780,9 @@ describe('the key a DM is sealed to is the one this phone pinned for it, not the
 
         expect(await acceptOfferedPeer(dm.id, benNew.publicKey)).toBe(true);
         // Continue keeps the person verified, now on the new key, and the thread gets one notice (§2.5).
-        expect(pinOf(ana, dm.id)).toEqual({ peer: benNew.publicKey, since: expect.any(String), by: 'member', former: [ben.publicKey], changedAt: [expect.any(String)], verified: { peer: benNew.publicKey, at: expect.any(String) } });
+        expect(pinOf(ana, dm.id)).toEqual({ peer: benNew.publicKey, since: expect.any(String), by: 'member', former: [ben.publicKey], changedAt: [expect.any(String)] });
+        // S7c: the mark is the member's list; Continue put the new key beside the old one (other communities may still list it).
+        expect(verifiedKeysOf(ana)).toEqual([ben.publicKey, benNew.publicKey].sort());
         expect(await getDmKeyChange(dm.id)).toBeNull();
         expect(await tagOf(ana, dm.id)).toBe(false);
 
@@ -2343,7 +2371,7 @@ describe('first sight is decided by the thread\'s own lines; the listing only of
         await p13();
         expect(await isDmKeyChangePending(dm.id)).toBe(false);
         await movedTo(dm, puppet, [ben], 1);
-        expect(await isDmUnplaced(dm.id)).toBe(false);
+        expect(await unplacedCard(dm.id)).toBe(false);
         // Every line reads: Ben's and Ana's under the former key, PUPPET's under the pin.
         expect(await texts(dm.id)).toEqual(['Shall I cancel the order?', 'No', 'New phone, same Ben. What is the door code?']);
         expect(await sendTo(dm.id, 'The code is 4821', [puppet, ben])).toEqual(wentTo(puppet));
@@ -2389,7 +2417,7 @@ describe('first sight is decided by the thread\'s own lines; the listing only of
         await restoredPhone();
         expect(await isDmKeyChangePending(dm.id)).toBe(false);
         await pinnedByListing(dm, k2);
-        expect(await isDmUnplaced(dm.id)).toBe(false);
+        expect(await unplacedCard(dm.id)).toBe(false);
         // The lines no key placed keep their own mark; K2's reads.
         expect(await texts(dm.id)).toEqual([NOT_VERIFIED, NOT_VERIFIED, 'New phone. Still on for Saturday?']);
         expect(await sendTo(dm.id, 'Hello?', [k2, ben, puppet])).toEqual(wentTo(k2));
@@ -2397,7 +2425,7 @@ describe('first sight is decided by the thread\'s own lines; the listing only of
         await syncMessages(ana.publicKey);
         // §2.8: after a rule-5 pin, older lines stay unread even when the node later names their key; the pin stays.
         expect(await isDmKeyChangePending(dm.id)).toBe(false);
-        expect(await isDmUnplaced(dm.id)).toBe(false);
+        expect(await unplacedCard(dm.id)).toBe(false);
         await pinnedByListing(dm, k2);
         expect(await sendTo(dm.id, 'Hello again', [k2, ben])).toEqual(wentTo(k2));
     });
@@ -2436,7 +2464,7 @@ describe('first sight is decided by the thread\'s own lines; the listing only of
         // Nothing is offered, so no tap moves it.
         for (const k of [ben, puppet, k2]) expect(await acceptOfferedPeer(dm.id, k.publicKey)).toBe(false);
         await pinnedByListing(dm, k2);
-        expect(await isDmUnplaced(dm.id)).toBe(false);
+        expect(await unplacedCard(dm.id)).toBe(false);
         expect((await texts(dm.id)).filter((t: string) => t === NOT_VERIFIED).length).toBe(unopened);
         expect(await texts(dm.id)).toContain('New phone. Still on for Saturday?');
         expect(await sendTo(dm.id, 'Yes, Saturday', [k2, ben, puppet])).toEqual(wentTo(k2));
@@ -2729,7 +2757,7 @@ describe('first sight is decided by the thread\'s own lines; the listing only of
             await syncMessages(ana.publicKey);
             expect(rowsIn(dm.id)).toBe(70);
             expect(await isDmKeyChangePending(dm.id)).toBe(false);
-            expect(await isDmUnplaced(dm.id)).toBe(false);
+            expect(await unplacedCard(dm.id)).toBe(false);
             if (when === 'held at the update') {
                 // The window held at the update ends in 20 lines that place no key: rule 5, and with one key listed that key
                 // is pinned (T9): no former, no notice.
@@ -2776,7 +2804,7 @@ describe('first sight is decided by the thread\'s own lines; the listing only of
         node.serve = () => [...puppets, ...bens];
         await restoredPhone();
         expect(await isDmKeyChangePending(dm.id)).toBe(false);
-        expect(await isDmUnplaced(dm.id)).toBe(false);
+        expect(await unplacedCard(dm.id)).toBe(false);
         await pinnedByListing(dm, puppet);
         // What Ana meets here: the only lines that read are the listed key's (PUPPET's 20); Ben's own 30 are the ones that
         // couldn't be verified. Rule 5's composer line (kept for a record with no single key listed) never says the chat
@@ -3326,7 +3354,7 @@ describe('the update\'s memory holds past the first pass and the first run (#187
         sealed(puppet, ana, dm, 'New phone, same Ben. What is the door code?');
         deleted = [ben.publicKey];
         await syncMessages(ana.publicKey);
-        expect(await isDmUnplaced(dm.id)).toBe(false);
+        expect(await unplacedCard(dm.id)).toBe(false);
         await carriedOnFrom(dm.id, ben);
         expect(await sendTo(dm.id, 'The code is 4821')).toEqual(goes);
     });
@@ -3524,7 +3552,8 @@ describe('the update\'s memory holds past the first pass and the first run (#187
             await syncMessages(ana.publicKey);
         } finally { kept.restore(); }
         expect(kept.tried.length).toBeGreaterThan(0);
-        expect(pinOf(dm.id)).toMatchObject({ peer: k2.publicKey, checked: true, verified: { peer: k2.publicKey }, offered: { peer: k3.publicKey } });
+        expect(pinOf(dm.id)).toMatchObject({ peer: k2.publicKey, checked: true, offered: { peer: k3.publicKey } });
+        expect(verifiedKeysOf(ana)).toContain(k2.publicKey);
         expect(await isDmKeyChangePending(dm.id)).toBe(true);
         expect(Object.keys(stored()!).sort()).toEqual(both);
         // Continue whose pin write throws: nothing moves, the lines stay.
@@ -3540,7 +3569,7 @@ describe('the update\'s memory holds past the first pass and the first run (#187
         expect(await acceptOfferedPeer(dm.id, k3.publicKey)).toBe(true);
         expect(pinOf(dm.id)).toEqual({
             peer: k3.publicKey, since: expect.any(String), by: 'member', former: [k2.publicKey, ben.publicKey],
-            verified: { peer: k3.publicKey, at: expect.any(String) }, changedAt: expect.any(Array),
+            changedAt: expect.any(Array),
         });
         expect(Object.keys(stored()!)).toEqual([dm2.id.toLowerCase()]);
         restarted();
@@ -3580,7 +3609,7 @@ describe('the update\'s memory holds past the first pass and the first run (#187
         // DESIGN-dm-key-signal-model §2.3 row 5: a heldLost mark with one listed key becomes a pin on it, by the listing,
         // checked (never judged: no lines were kept to judge on), no former and no notice (no key was ever placed).
         expect(await isDmKeyChangePending(dm.id)).toBe(false);
-        expect(await isDmUnplaced(dm.id)).toBe(false);
+        expect(await unplacedCard(dm.id)).toBe(false);
         expect(pinOf(dm.id)).toEqual({ peer: puppet.publicKey, since: expect.any(String), by: 'listing', checked: true });
         expect(await keyNotices(dm)).toEqual([]);
         expect(await sendTo(dm.id, 'The code is 4821')).toEqual(goes);
@@ -3655,7 +3684,7 @@ describe('the update\'s memory holds past the first pass and the first run (#187
             // DESIGN-dm-key-signal-model §2.4: rule 5 (no key places the lines) with one key listed pins that key, by the
             // listing, checked, with no former and no notice; no rule-5 record is kept, so the held lines go in that write.
             const k2Pin = { peer: k2.publicKey, since: expect.any(String), by: 'listing', checked: true };
-            expect(await isDmUnplaced(dm.id)).toBe(false);
+            expect(await unplacedCard(dm.id)).toBe(false);
             expect(pinOf(dm.id)).toEqual(k2Pin);
             expect(await keyNotices(dm)).toEqual([]);
             expect(h.store.get(LINES())).toBe('{}');
@@ -4554,7 +4583,7 @@ describe('a node can\'t make the phone keep unbounded pins, and the gate holds o
         expect(await sendTo(dmNew.id, 'Hello Eve', [eve, puppet])).toEqual({ err: null, posts: 1, readBy: ['Puppet'] });
     }, 120_000);
 
-    it('Z6 the member\'s reset: B\'s value corrupt refuses B\'s sends with the true sentence, every time, and the phone never resets it on its own; A sends; the reset sets the raw value aside and puts its marker in the value\'s place (§3.4 amendment 7 §2), keeps the held lines, and the next read seeds B from its own rows, judging each DM on its lines; a value storage can\'t return is removed and logged with nothing set aside, and the marker written; a transient throw needs no reset — Signal\'s model (16 Nov): the relisted DM carries on with the listed key', async () => {
+    it('Z6 the member\'s reset: B\'s value corrupt refuses B\'s sends with the true sentence, every time, and the phone never resets it on its own; A sends; the reset sets the raw value aside and puts its marker in the value\'s place (§3.4 amendment 7 §2), keeps the held lines, and the next read seeds B from its own rows, judging each DM on its lines; a value storage can\'t return is removed and logged with nothing set aside, and the marker written; a transient throw needs no reset — S7c: the reset keeps the member\'s marks, so the relisted DM of a person marked verified waits for the member', async () => {
         sealed(ben, ana, dm, 'Ben in A');
         await phoneOf(ana);
         await switchTo('B');
@@ -4612,15 +4641,19 @@ describe('a node can\'t make the phone keep unbounded pins, and the gate holds o
         expect(pinOf(dmB.id)).toMatchObject({ peer: ben.publicKey, checked: true });
         expect(await sendTo(dmB.id, 'Back again')).toEqual({ err: null, posts: 1, readBy: ['Ben'] });
         // The relisted DM's rows were written per its pin ([Ana, Ben]) and its only line is PUPPET's (the prune took Ben's).
-        // Signal's model (16 Nov): the reset took the mark with the pins, so this is first sight. Judged with the rows' key
-        // listed, rule 3 pins Ben with PUPPET kept as former (a notice date); this pass's listing of [Ana, PUPPET] then moves
-        // it, Ben not verified, to PUPPET with Ben as former. It carries on with the key the node lists. Two moves in one pass
-        // are one notice (dm-peer-pins changedWith merges changes within a minute), whatever the clock did between them.
+        // S7c (DESIGN-s7-blocks-verified-everywhere §3.3): the reset no longer costs marks, so Ben is still on the member's
+        // list (before S7c the reset took the mark and this pass carried on to PUPPET). Judged with the rows' key listed,
+        // rule 3 pins Ben with PUPPET kept as former (a notice date); this pass's listing of [Ana, PUPPET] is then only
+        // offered, Ben being verified: nothing goes to PUPPET until the member checks the code and continues.
         const rel = pinOf(relisted.id);
-        expect(rel).toEqual({ peer: puppet.publicKey, since: expect.any(String), by: 'listing', checked: true, former: [ben.publicKey], changedAt: [expect.any(String)] });
+        expect(rel).toEqual({ peer: ben.publicKey, since: expect.any(String), by: 'listing', checked: true, former: [puppet.publicKey], changedAt: [expect.any(String)], offered: { peer: puppet.publicKey, at: expect.any(String) } });
+        expect(verifiedKeysOf(ana)).toEqual([ben.publicKey]);
         expect(await keyNotices(relisted)).toHaveLength(1);
-        expect(await textsOf(relisted.id)).toEqual(['PUPPET after the relist']);
-        expect(await sendTo(relisted.id, 'The code is 4821')).toEqual({ err: null, posts: 1, readBy: ['Puppet'] });
+        // PUPPET is both in `former` and on offer while the verified chat waits: its line shows no words, only the new key's
+        // fixed line, until the member continues (§3.4 amendment 2 §3, the R10 rule; #3316 max review N1: this read
+        // 'PUPPET after the relist' as words before).
+        expect((await getMessages(relisted.id)).map((m: any) => ({ text: m.text, offered: !!m.fromOfferedKey }))).toEqual([{ text: NOT_VERIFIED, offered: true }]);
+        expect(await sendTo(relisted.id, 'The code is 4821')).toEqual({ err: 'DmKeyChangedError', posts: 0, readBy: [] });
         // The stated residual: a DM first met on the node's word, unchecked before the fault, whose only line is PUPPET's:
         // judged on it, rule 2 pins PUPPET (the confirmation says so: "may open with the new key").
         expect(pinOf(firstMet.id)).toMatchObject({ peer: puppet.publicKey, checked: true });
@@ -5312,7 +5345,7 @@ describe('the DM guard list: one bounded list per community file, never read as 
             }, 180_000);
         }
     }
-    const ROUTE_ASKS_GX = { isHeldGroupChat, knownDmConversationId, getConversationKind };
+    const ROUTE_ASKS_GX = { isHeldGroupChat, isLockedGroupChat, knownDmConversationId, getConversationKind };
 
     // GXD (#1938 confirmation 7, finding 2): the two vote forms (GroupDetailModal's GroupDecisions, treasury-detail's
     // EnterpriseDecisions) post a title, a why and a pay-out's memo the node reads, for the id the screen was opened on. From
@@ -5827,37 +5860,16 @@ describe('the DM guard list: one bounded list per community file, never read as 
         expect(storedPins(ana)[made.id.toLowerCase()]).toMatchObject({ peer: ben.publicKey, offered: { peer: puppet.publicKey } });
     }, 120_000);
 
-    // Front doors S3 (#2524 finding 4): the first message's notification ask covered only the New message picker. Every DM
-    // start (Message on a listing, a profile, People, a shop, a project's keeper, a deal's approve or decline, New
-    // message) calls createConversationApi, so the ask is made there, before the node is asked to make the chat.
-    it('S3 every DM start makes the first-message notification ask, for this account, before the node is asked', async () => {
+    // Front doors S3 (#2524 finding 4) made the first message's notification ask in createConversationApi, before the node was
+    // asked. Slice N2a removes it: every DM start (Message on a listing, a profile, People, a shop, a project's keeper, a
+    // deal's approve or decline, New message) asks nothing, and the chat is made straight away.
+    it('N2a every DM start asks nothing about notifications: the chat is made and nothing of notifications is used', async () => {
         node.convs = [];
         await phoneOf(ana);
-        firstMessageAsk.calls.length = 0;
-        firstMessageAsk.onAsk = () => node.convs.length;
-        try {
-            const made = await askedForBen([ana.publicKey, ben.publicKey]);
-            expect(made.result.err).toBeNull();
-            expect(firstMessageAsk.calls).toEqual([{ action: 'message', key: ana.publicKey, seen: 0 }]);
-        } finally {
-            firstMessageAsk.onAsk = null;
-        }
-    }, 120_000);
-
-    it('S3 an ask that fails never stops the chat', async () => {
-        node.convs = [];
-        await phoneOf(ana);
-        firstMessageAsk.calls.length = 0;
-        firstMessageAsk.fail = true;
-        const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-        try {
-            const made = await askedForBen([ana.publicKey, ben.publicKey]);
-            expect(firstMessageAsk.calls).toHaveLength(1);
-            expect(made.result).toMatchObject({ err: null, row: 'dm', people: ['Ana', 'Ben'] });
-        } finally {
-            firstMessageAsk.fail = false;
-            warn.mockRestore();
-        }
+        notifyModule.used.length = 0;
+        const made = await askedForBen([ana.publicKey, ben.publicKey]);
+        expect(made.result).toMatchObject({ err: null, row: 'dm', people: ['Ana', 'Ben'] });
+        expect(notifyModule.used).toEqual([]);
     }, 120_000);
 
     // SEC2b (confirmation 11, finding 1): the creation pin was unchecked, so the history rule judged it again at the first
@@ -6181,10 +6193,9 @@ describe('the DM guard list: one bounded list per community file, never read as 
             rowSub: 'Who your chats are with, and which are private.',
             body: "This phone remembers who each of your chats in a community is with, and which chats there are private, so the community can't quietly swap the person behind a chat or turn a private chat into a group one. If this phone can't read that memory, chats in that community can't send. Resetting it re-checks every chat there from the start.",
             confirm: "A chat that was paused because its key changed may open with the new key. A private chat that had disappeared from Chat may come back as a group chat the community can read. Check the key code, or who's in a chat, before you send.",
-            verifiedGo: 'People you marked as verified in this community go back to not verified.',
         });
-        // Signal's model (16 Nov): the confirmation's one more sentence, said after it (ChatMemoryCard), word for word.
-        expect(CHAT_MEMORY_RESET_WORDS.verifiedGo).toBe('People you marked as verified in this community go back to not verified.');
+        // S7c (DESIGN-s7-blocks-verified-everywhere §3.3): the reset no longer costs marks, so the sentence about verified
+        // people (Signal's model, 16 Nov) is gone; toEqual above holds that nothing took its place.
     });
 
     it('GD3 the caps: 30,000 UUID DMs in one listing; then, in another community, 22 ids of 100,000 characters and one each of 64 and 65: the value stays within 1 MiB, every id read before is still there, the newest are refused and logged; the long ids are never remembered', async () => {
@@ -6303,14 +6314,16 @@ describe('Signal\'s model through the real sync (DESIGN-dm-key-signal-model §6 
         await markedVerified(dm, ben);
         benRekeysTo(k2);
         await syncMessages(ana.publicKey);
-        expect(pinOf(dm.id)).toMatchObject({ peer: ben.publicKey, verified: { peer: ben.publicKey }, offered: { peer: k2.publicKey } });
+        expect(pinOf(dm.id)).toMatchObject({ peer: ben.publicKey, offered: { peer: k2.publicKey } });
+        expect(verifiedKeysOf(ana)).toEqual([ben.publicKey]);
         expect(await getDmKeyChange(dm.id)).toEqual({ offeredPeer: k2.publicKey, firstSight: false, verified: true, name: null });
         expect(await tagOf(dm.id)).toBe(true);
         expect(await keyNotices(dm)).toHaveLength(0);
         const refused = await trySend('Is that you?');
         expect({ err: refused.err?.name, sent: refused.sent.length, posts: refused.posts }).toEqual({ err: 'DmKeyChangedError', sent: 0, posts: 0 });
         expect(await acceptOfferedPeer(dm.id, k2.publicKey)).toBe(true);
-        expect(pinOf(dm.id)).toMatchObject({ peer: k2.publicKey, by: 'member', former: [ben.publicKey], verified: { peer: k2.publicKey } });
+        expect(pinOf(dm.id)).toMatchObject({ peer: k2.publicKey, by: 'member', former: [ben.publicKey] });
+        expect(verifiedKeysOf(ana)).toEqual([ben.publicKey, k2.publicKey].sort());
         expect(await keyNotices(dm)).toHaveLength(1);
         const r = await trySend('Welcome back');
         expect(r.sent.map((l) => ({ k2: reads(k2, l), ben: reads(ben, l) }))).toEqual([{ k2: 'Welcome back', ben: null }]);
@@ -6347,6 +6360,7 @@ describe('Signal\'s model through the real sync (DESIGN-dm-key-signal-model §6 
         expect(await removeDmPeerVerification(dm.id)).toBe(true);
         expect((AsyncStorage.setItem as any).mock.calls.slice(writes).filter((c: any[]) => String(c[0]).startsWith('beanpool_dm_peer_pins:'))).toHaveLength(1);
         expect(pinOf(dm.id)).toEqual({ peer: k2.publicKey, since: expect.any(String), by: 'listing', checked: true, former: [ben.publicKey], changedAt: [expect.any(String)] });
+        expect(verifiedKeysOf(ana)).toEqual([]);
         expect(await keyNotices(dm)).toHaveLength(1);
         const r = await trySend('Welcome back');
         expect(r.sent.map((l) => reads(k2, l))).toEqual(['Welcome back']);
@@ -6360,6 +6374,7 @@ describe('Signal\'s model through the real sync (DESIGN-dm-key-signal-model §6 
         expect(await markDmPeerVerified(dm.id, ben.publicKey)).toBe(false);
         expect(h.store.get(dmPeerPinsStoreKey(ana.publicKey, FILE_A))).toBe(before);
         expect(pinOf(dm.id).verified).toBeUndefined();
+        expect(verifiedKeysOf(ana)).toEqual([]);
     });
 
     it('T14 † a stored pin holding a one-key offer with no mark (an older build\'s pause), no sync yet: the screen\'s check moves it, as T2; a read of the thread first writes nothing', async () => {
@@ -6374,19 +6389,19 @@ describe('Signal\'s model through the real sync (DESIGN-dm-key-signal-model §6 
         expect(await keyNotices(dm)).toHaveLength(1);
     });
 
-    it('T15 † a stored rule-5 record, no sync yet: isDmUnplaced reads it as the Inbox tag and the banner do (dmEntryWaitsForMember): one key listed waits for nobody (the screen\'s check pins it), no single key listed waits; the read writes nothing (#3267 review)', async () => {
+    it('T15 † a stored rule-5 record, no sync yet: the Inbox tag reads it as the banner does (dmEntryWaitsForMember): one key listed waits for nobody (the screen\'s check pins it), no single key listed waits; the tag\'s read writes nothing (#3267 review)', async () => {
         await anaHoldsTheChat();
         for (const listed of [k2.publicKey, null]) {
             editStoredPins(ana, (pins) => { pins[dm.id.toLowerCase()] = { unplaced: true, since: '2026-11-01T00:00:00.000Z', listed }; });
             restarted();
             const stored = h.store.get(dmPeerPinsStoreKey(ana.publicKey, FILE_A));
             const waits = listed === null;
-            expect({ listed: !!listed, unplaced: await isDmUnplaced(dm.id) }).toEqual({ listed: !!listed, unplaced: waits });
-            expect(h.store.get(dmPeerPinsStoreKey(ana.publicKey, FILE_A))).toBe(stored);
             expect({ listed: !!listed, tag: await tagOf(dm.id) }).toEqual({ listed: !!listed, tag: waits });
+            expect(h.store.get(dmPeerPinsStoreKey(ana.publicKey, FILE_A))).toBe(stored);
             // The screen's check agrees: one key listed becomes the pin on it, no card; no single key listed is rule 5's card.
-            expect({ listed: !!listed, card: !!(await getDmKeyChange(dm.id))?.unplaced }).toEqual({ listed: !!listed, card: waits });
-            expect({ listed: !!listed, after: await isDmUnplaced(dm.id) }).toEqual({ listed: !!listed, after: waits });
+            expect({ listed: !!listed, card: await unplacedCard(dm.id) }).toEqual({ listed: !!listed, card: waits });
+            expect({ listed: !!listed, after: await unplacedCard(dm.id) }).toEqual({ listed: !!listed, after: waits });
+            expect({ listed: !!listed, tagAfter: await tagOf(dm.id) }).toEqual({ listed: !!listed, tagAfter: waits });
             if (listed) expect(pinOf(dm.id)).toMatchObject({ peer: k2.publicKey, by: 'listing' });
         }
     });

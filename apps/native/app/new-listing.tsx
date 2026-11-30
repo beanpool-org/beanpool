@@ -26,6 +26,7 @@ import { Alert } from '../utils/keyboard-alert';
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 import { useKeepCaretVisible } from '../components/useKeepCaretVisible';
 import { PerItemFields } from '../components/PerItemFields';
+import { CashAlsoNeededField, ListingLocationRow, ListingReachField } from '../components/ListingFormFields';
 import MapView, { Marker, PROVIDER_DEFAULT } from 'react-native-maps';
 import { MapAreaRing } from '../components/MapAreaRing';
 import * as Location from 'expo-location';
@@ -40,8 +41,11 @@ import {
 } from '@beanpool/core';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { createPost, getBalance, getReachablePeers } from '../utils/db';
+import { noteNotifyMoment, LISTING_MOMENT } from '../components/NotifyLine';
 import { hasUsableAvatar as sharedHasUsableAvatar } from '../utils/profile-status';
-import { askForPostPhoto } from '../utils/post-photo';
+import { askForPostPhotos } from '../utils/post-photo';
+import { usePhotoFocusList } from '../utils/use-photo-focus-list';
+import { PhotoFocusAdjust } from '../components/PhotoFocusAdjust';
 import { useIdentity } from './IdentityContext';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { PricingInfoModal } from '../components/info-content/PricingInfoModal';
@@ -249,6 +253,7 @@ export default function NewListingScreen() {
         photoAdd: { width: 44, height: 44, borderRadius: 12, borderWidth: 2, borderStyle: 'dashed', borderColor: colors.border.strong, justifyContent: 'center', alignItems: 'center', backgroundColor: colors.surface.app },
         photoAddIcon: { fontSize: 20 },
         photoCount: { color: colors.text.muted, fontSize: 11, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 6 },
+        photoHint: { color: colors.text.secondary, fontSize: 12, marginBottom: 6 },
 
         // Submit
         submitBtn: { paddingVertical: 12, borderRadius: 14, alignItems: 'center', marginBottom: 8, marginTop: 4 },
@@ -316,6 +321,9 @@ export default function NewListingScreen() {
     const [postReachPeers, setPostReachPeers] = useState<string[]>([]);
     const [reachablePeerList, setReachablePeerList] = useState<{ peerId: string; callsign: string | null }[]>([]);
     const [postPhotos, setPostPhotos] = useState<string[]>([]);
+    // Each photo's focus, the part its card keeps (core photo-focus.ts): held by the photo itself, so it goes wherever that
+    // photo goes in postPhotos (taken off, several picked at once, or the list put in whole by a saved draft).
+    const photoFocus = usePhotoFocusList();
     const [postLat, setPostLat] = useState<number | null>(null);
     const [postLng, setPostLng] = useState<number | null>(null);
     const [pinDropMode, setPinDropMode] = useState(false);
@@ -421,7 +429,7 @@ export default function NewListingScreen() {
     const resetNewPost = () => {
         setAlsoOnGlobal(false);
         setPostType('offer'); setPostCategory(''); setPostTags([]); setPostFreeTags([]); setPostTitle(''); setPostDescription('');
-        setPostCredits(''); setPickedPriceType('fixed'); setPostItemCount(''); setPostItemLot(''); setItemRefusal(null); setPostRepeatable(false); setPostPhotos([]);
+        setPostCredits(''); setPickedPriceType('fixed'); setPostItemCount(''); setPostItemLot(''); setItemRefusal(null); setPostRepeatable(false); setPostPhotos([]); photoFocus.resetFrom([]);
         setPostLat(null); setPostLng(null); setPinDropMode(false); setValidationErrors(new Set());
         setValidationToast(''); setPostReach('local'); setPostReachPeers([]);
     };
@@ -639,8 +647,10 @@ export default function NewListingScreen() {
 
     const pickPhoto = async () => {
         if (postPhotos.length >= 5) return;
-        // The shared sheet: Camera, Gallery, and Browse files on Android, closed by Back (utils/post-photo).
-        askForPostPhoto((photo) => setPostPhotos(prev => [...prev, photo]));
+        // The shared sheet: Camera, Gallery, and Browse files on Android, closed by Back (utils/post-photo). Gallery and Browse
+        // files pick up to the room left in one go, each photo handed over in the order picked.
+        // The photos this pick added open Adjust by themselves, one after another (Marty, 28 Nov 2026).
+        askForPostPhotos(5 - postPhotos.length, (photo) => setPostPhotos(prev => (prev.length < 5 ? [...prev, photo] : prev)), undefined, photoFocus.added);
     };
 
     const showPricingGuide = () => {
@@ -716,6 +726,7 @@ export default function NewListingScreen() {
                 lat: postLat,
                 lng: postLng,
                 photos: postPhotos.length > 0 ? JSON.stringify(postPhotos) : null,
+                photoFocus: photoFocus.forPhotos(postPhotos),
                 created_at: new Date().toISOString(),
                 // #143 step 4 — per-listing reach (fallback to 'local' if 'peers' selected without chosen targets)
                 reach: (postReach === 'peers' && postReachPeers.length === 0) ? 'local' : postReach,
@@ -738,6 +749,8 @@ export default function NewListingScreen() {
                 leave();
                 return;
             }
+            // Its named line, "Hear when someone answers." (slice N2a), is on Your deals, where the post lands.
+            noteNotifyMoment(LISTING_MOMENT, { kind: 'listing' });
             setTimeout(() => {
                 resetNewPost();
                 setShowNewPost(false);
@@ -981,8 +994,10 @@ export default function NewListingScreen() {
                                 {postPhotos.map((uri, i) => (
                                     uri && typeof uri === 'string' && uri.trim() !== '' && uri !== 'null' && uri !== 'undefined' ? (
                                         <View key={i} style={styles.photoThumb}>
-                                            <RNImage source={{ uri }} style={styles.photoImg} />
-                                            <Pressable accessibilityRole="button" accessibilityLabel={t('Remove photo')} accessibilityHint={t('Removes this photo')} style={styles.photoRemove} onPress={() => setPostPhotos(prev => prev.filter((_, j) => j !== i))}>
+                                            <Pressable accessibilityRole="button" accessibilityLabel={t('Choose what the card shows')} testID={`photo-adjust-${i}`} onPress={() => photoFocus.open(uri)}>
+                                                <RNImage source={{ uri }} style={styles.photoImg} />
+                                            </Pressable>
+                                            <Pressable accessibilityRole="button" accessibilityLabel={t('Remove photo')} accessibilityHint={t('Removes this photo')} style={styles.photoRemove} onPress={() => { setPostPhotos(prev => prev.filter((_, j) => j !== i)); photoFocus.removed(); }}>
                                                 <Text style={styles.photoRemoveText}>✕</Text>
                                             </Pressable>
                                         </View>
@@ -995,30 +1010,25 @@ export default function NewListingScreen() {
                                 )}
                             </View>
                             <Text style={styles.photoCount}>{upperCase(photoRequired ? t('{n}/5 photos', { n: postPhotos.length }) : t('{n}/5 photos (optional)', { n: postPhotos.length }))}</Text>
+                            {postPhotos.length > 0 ? <Text style={styles.photoHint}>{t('Tap a photo to choose what its card shows.')}</Text> : null}
+                            <PhotoFocusAdjust
+                                visible={photoFocus.adjusting !== null}
+                                uri={photoFocus.adjusting}
+                                focus={photoFocus.at(photoFocus.adjusting)}
+                                step={photoFocus.step}
+                                onCancel={photoFocus.close}
+                                onDone={photoFocus.done}
+                                onSkip={photoFocus.skip}
+                            />
 
                             {/* Location */}
-                            <Text style={styles.sectionLabel}>{upperCase(t('Location'))} <Text style={styles.requiredStar}>*</Text></Text>
-                            <View style={styles.locationRow}>
-                                <Pressable
-                                    accessibilityRole="button"
-                                    style={[styles.locationChip, postLat != null && !pinDropMode && styles.locationChipActive, fieldBorder('location')]}
-                                    onPress={useMyLocation}
-                                >
-                                    <Text style={styles.locationChipIcon}>📍</Text>
-                                    <Text style={styles.locationChipLabel}>{t('My location')}</Text>
-                                </Pressable>
-                                <Pressable
-                                    accessibilityRole="button"
-                                    style={[styles.locationChip, fieldBorder('location')]}
-                                    onPress={enterPinDrop}
-                                >
-                                    <Text style={styles.locationChipIcon}>📌</Text>
-                                    <Text style={styles.locationChipLabel}>{t('Drop a pin')}</Text>
-                                </Pressable>
-                                {postLat != null && postLng != null && (
-                                    <Text style={styles.locationConfirmInline}>{t('✓ Set')}</Text>
-                                )}
-                            </View>
+                            <ListingLocationRow
+                                hasLocation={postLat != null && postLng != null}
+                                pinDropActive={pinDropMode}
+                                invalid={validationErrors.has('location')}
+                                onUseMyLocation={useMyLocation}
+                                onDropPin={enterPinDrop}
+                            />
 
                             {/* Where there are no Beans, a note instead of the price section below. */}
                             {!showsBeans && (
@@ -1085,7 +1095,7 @@ export default function NewListingScreen() {
                                         const parsed = parseHundredths(postCredits);
                                         if (parsed.ok && parsed.value > 0) {
                                             const net = formatHundredths(parsed.value - feeOf(parsed.value));
-                                            return postType === 'offer' ? t('1.5% fee: You will receive {amount} B.', { amount: net }) : t('1.5% fee: Fulfiller receives {amount} B.', { amount: net });
+                                            return postType === 'offer' ? t('1.5% fee: You will receive {amount} Beans.', { amount: net }) : t('1.5% fee: Fulfiller receives {amount} Beans.', { amount: net });
                                         }
                                         return t('1.5% transaction fee funds community projects & solvency.');
                                     })()}{' '}<Text style={{ color: colors.feedback.warning.fg, fontWeight: 'bold' }}>{t('Learn more ⓘ')}</Text>
@@ -1104,90 +1114,24 @@ export default function NewListingScreen() {
                             </Pressable>
                             )}
 
-                            {/* #108 Cash-also-needed toggle. The nudge appears on tick, where the
-                                decision is being made. No amount field: the app can escrow beans, not
-                                cash, so a figure would imply it settles money it never touches.
-                                On a Need the poster is the one who pays, so the same flag reads the
-                                other way round there (Marty, 14 Nov 2026). */}
-                            <Pressable accessibilityRole="button" accessibilityState={{ selected: postCashAlsoNeeded }} style={styles.repeatableRow} onPress={() => setPostCashAlsoNeeded(!postCashAlsoNeeded)}>
-                                <View style={[styles.checkbox, postCashAlsoNeeded && styles.checkboxCash]}>
-                                    {postCashAlsoNeeded && <Text style={[styles.checkboxTick, { color: colors.text.onGold }]}>✓</Text>}
-                                </View>
-                                <Text style={styles.repeatableText}>{postType === 'need' ? t("💸 I'll pay cash too — for fuel or materials") : t('💸 Cash also needed — for fuel or materials')}</Text>
-                            </Pressable>
-                            {postCashAlsoNeeded && (
-                                <Text style={styles.cashNudge}>
-                                    {postType === 'need'
-                                        ? t('Cash covers fuel or materials the helper buys — at cost, not their time or tools.')
-                                        : t('Cash is for fuel and consumables you paid for — not your time, not your tools. At cost, no markup. Agree the details in chat; the app never handles the money.')}
-                                </Text>
-                            )}
+                            {/* #108 Cash-also-needed toggle (shared with edit form). */}
+                            <CashAlsoNeededField
+                                checked={postCashAlsoNeeded}
+                                onChange={setPostCashAlsoNeeded}
+                                type={postType}
+                            />
 
                             <ShowOnGlobalTick enabled={nodeProfile?.profile === 'local' && postLat !== null && postLng !== null} checked={alsoOnGlobal} onChange={setAlsoOnGlobal} listing need={postType === 'need'} />
                             {alsoOnGlobal && <TakeQuestionsTick checked={takesQuestions} onChange={setTakesQuestions} />}
 
-                            {/* #143 step 4 — how far this listing travels. Shown ONLY when this community actually has
-                                trading partners: a reach chooser on a node with no peers is a decision about nothing.
-                                Default stays "Stays here", because a member who has never heard of federation has not
-                                agreed to their listing appearing somewhere else. */}
-                            {reachablePeerList.length > 0 && (
-                                <View style={styles.reachSection}>
-                                    <Text style={styles.reachLabel}>{t('Where does this travel?')}</Text>
-                                    <View style={styles.reachButtonRow}>
-                                        {([
-                                            { value: 'local' as const, label: t('🏠 Stays here') },
-                                            { value: 'peers' as const, label: t('🤝 Chosen') },
-                                            { value: 'everywhere' as const, label: t('🌏 Everywhere') },
-                                        ]).map(opt => (
-                                            <Pressable
-                                                key={opt.value}
-                                                accessibilityRole="button"
-                                                accessibilityState={{ selected: postReach === opt.value }}
-                                                style={[
-                                                    styles.reachButton,
-                                                    postReach === opt.value && styles.reachButtonActive,
-                                                ]}
-                                                onPress={() => setPostReach(opt.value)}
-                                            >
-                                                <Text style={[
-                                                    styles.reachButtonText,
-                                                    postReach === opt.value && styles.reachButtonTextActive,
-                                                ]}>{opt.label}</Text>
-                                            </Pressable>
-                                        ))}
-                                    </View>
-                                    {postReach === 'peers' && (
-                                        <View style={styles.reachPeerRow}>
-                                            {reachablePeerList.map((p, index) => {
-                                                const on = postReachPeers.includes(p.peerId);
-                                                const peerLabel = p.callsign || (p.peerId ? t('Peer {id}', { id: p.peerId.slice(-8) }) : t('Peer'));
-                                                return (
-                                                    <Pressable
-                                                        key={p.peerId || index}
-                                                        accessibilityRole="button"
-                                                        accessibilityLabel={t('Community {name}', { name: peerLabel })}
-                                                        accessibilityState={{ selected: on }}
-                                                        style={[
-                                                            styles.reachPeerChip,
-                                                            on && styles.reachPeerChipActive,
-                                                        ]}
-                                                        onPress={() => setPostReachPeers(prev =>
-                                                            on ? prev.filter(x => x !== p.peerId) : [...prev, p.peerId])}
-                                                    >
-                                                        <Text style={[
-                                                            styles.reachPeerChipText,
-                                                            on && styles.reachPeerChipTextActive,
-                                                        ]}>{on ? '✓ ' : ''}{peerLabel}</Text>
-                                                    </Pressable>
-                                                );
-                                            })}
-                                            {postReachPeers.length === 0 && (
-                                                <Text style={styles.reachPeerHint}>{t('Tap a community to include it')}</Text>
-                                            )}
-                                        </View>
-                                    )}
-                                </View>
-                            )}
+                            {/* #143 step 4 — how far this listing travels (shared with edit form). */}
+                            <ListingReachField
+                                reach={postReach}
+                                onReachChange={setPostReach}
+                                reachPeers={postReachPeers}
+                                onReachPeersChange={setPostReachPeers}
+                                peerList={reachablePeerList}
+                            />
                         </ScrollView>
 
                         {/* Sticky Submit */}

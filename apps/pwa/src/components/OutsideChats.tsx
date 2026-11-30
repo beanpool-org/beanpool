@@ -11,20 +11,21 @@
  */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import {
-    OUTSIDE_LINE_TEXT_MAX, OUTSIDE_REACTIONS, OUTSIDE_WRITES_STAY_THERE, outsideLineActions, outsideLineShown, t, type OutsideChange, type OutsideChangeKind,
+    ACROSS_FIRST_LINE_NOTE, OUTSIDE_LINE_TEXT_MAX, OUTSIDE_REACTIONS, OUTSIDE_WRITES_STAY_THERE, acrossFirstLineNoteUnder, outsideLineActions, outsideLineShown, t,
+    type OutsideChange, type OutsideChangeKind,
 } from '@beanpool/core';
 import { blockUser } from '../lib/blocklist';
 import { ChatConfirmDialog } from './ChatConfirmDialog';
 import { ReportModal } from './ReportModal';
 import { draftKey, draftSent, keepEdit, keptDraft, takeEdit, useKeptDraft } from '../lib/chat-drafts';
 import {
-    OUTSIDE_CHATS_EVENT, OUTSIDE_SEND_MS, OutsideMailError, outsideContext, outsideErrorWords, reportOutsideLine, ring, sendFromBox, sendOutsideChange,
-    syncOutsideMailNow,
+    OUTSIDE_CHATS_EVENT, OUTSIDE_SEND_MS, OutsideMailError, heldReceiptsOn, outsideContext, outsideErrorWords, outsideQuiet, reportOutsideLine, ring, sendFromBox, sendOutsideChange,
+    setOutsideQuiet, syncOutsideMailNow,
 } from '../lib/outside-mail';
 import type { OutsideChat, OutsideLine, OutsideLineState } from '../lib/outside-chat-store';
 
 /** Core's sentence, the phone's too (@beanpool/core outside-devices.ts): my own lines stay where I wrote them (X2b). */
-const LINES = { writesStayThere: OUTSIDE_WRITES_STAY_THERE };
+const LINES = { writesStayThere: OUTSIDE_WRITES_STAY_THERE, firstLineNote: ACROSS_FIRST_LINE_NOTE };
 
 /** How often an open chat asks for what waits, while it is on screen. */
 const POLL_MS = 15_000;
@@ -148,6 +149,8 @@ export function OutsideChatThread({ chatId, onBack, onAccepted }: { chatId: stri
     }, [boxKey]);
     const [busy, setBusy] = useState(false);
     const [note, setNote] = useState<string | null>(null);
+    // The across mute (slice S4): their lines ring nothing, as this browser keeps it and my server was told.
+    const [quiet, setQuiet] = useState(false);
     const alive = useRef(true);
     const endRef = useRef<HTMLDivElement | null>(null);
 
@@ -159,10 +162,15 @@ export function OutsideChatThread({ chatId, onBack, onAccepted }: { chatId: stri
         const c = await ctx.store.chat(ctx.identity.publicKey, chatId).catch(() => null);
         const l = c ? await ctx.store.lines(ctx.identity.publicKey, c.id).catch(() => []) : [];
         const x = c ? await ctx.store.changes(ctx.identity.publicKey, c.id).catch(() => []) : [];
+        const q = c ? await outsideQuiet(ctx, c.peerKey).catch(() => false) : false;
         if (!alive.current) return;
         setChat(c);
         setLines(l);
         setChanges(x);
+        setQuiet(q);
+        // Opened: a chat whose first line the member-here mark let in straight away lets its held receipts go (core
+        // outsideHeldReceipts); a request opened still holds them ("They will not know you saw this unless you accept").
+        if (c) await heldReceiptsOn(ctx, c.id, 'open').catch(() => null);
     }, [chatId]);
 
     useEffect(() => {
@@ -237,10 +245,24 @@ export function OutsideChatThread({ chatId, onBack, onAccepted }: { chatId: stri
         const ctx = await outsideContext();
         if (!ctx || !chat) return;
         await ctx.store.decide(ctx.identity.publicKey, chat.id, state);
+        await heldReceiptsOn(ctx, chat.id, state === 'open' ? 'accept' : 'decline').catch(() => null);
         ring();
         if (state === 'declined') { onBack(); return; }
         onAccepted?.();
         await load();
+    };
+
+    /** Their lines ring nothing, or ring again: my server told first, then kept here (lib/outside-mail.ts setOutsideQuiet). */
+    const toggleQuiet = async () => {
+        const ctx = await outsideContext().catch(() => null);
+        if (!ctx || !chat) return;
+        try {
+            await setOutsideQuiet(ctx, chat.peerKey, !quiet);
+            setQuiet(!quiet);
+            setNote(null);
+        } catch (e) {
+            setNote(e instanceof OutsideMailError && e.message && !/^HTTP \d+$/.test(e.message) ? e.message : t('That did not go through. Please try again.'));
+        }
     };
 
     const block = async () => {
@@ -254,6 +276,8 @@ export function OutsideChatThread({ chatId, onBack, onAccepted }: { chatId: stri
             setNote((e as Error).message);
             return;
         }
+        const ctx = await outsideContext().catch(() => null);
+        if (ctx) await heldReceiptsOn(ctx, chat.id, 'block').catch(() => null);
         await decide('declined');
     };
 
@@ -269,6 +293,7 @@ export function OutsideChatThread({ chatId, onBack, onAccepted }: { chatId: stri
             throw new Error(e instanceof OutsideMailError && e.message && !/^HTTP \d+$/.test(e.message) ? e.message : t('That did not go through. Please try again.'));
         }
         await blockUser(chat.peerKey).catch(() => false);
+        await heldReceiptsOn(ctx, chat.id, 'block').catch(() => null);
         await ctx.store.decide(ctx.identity.publicKey, chat.id, 'declined').catch(() => undefined);
         ring();
     };
@@ -282,8 +307,13 @@ export function OutsideChatThread({ chatId, onBack, onAccepted }: { chatId: stri
                 <button type="button" onClick={onBack} style={{ ...button, flex: '0 0 auto', background: 'none', border: 'none', paddingLeft: 0 }}>
                     <span aria-hidden="true">‹ </span>{t('Back to chats')}
                 </button>
+                {chat && chat.state === 'open' && (
+                    <button type="button" data-testid="outside-chat-quiet" aria-pressed={quiet} onClick={() => void toggleQuiet()} style={{ ...button, flex: '0 0 auto', marginLeft: 'auto' }}>
+                        {quiet ? t('Unmute') : t('Mute notifications')}
+                    </button>
+                )}
                 {chat && chat.state !== 'request' && (
-                    <button type="button" data-testid="outside-chat-block" onClick={() => void block()} style={{ ...danger, flex: '0 0 auto', marginLeft: 'auto' }}>
+                    <button type="button" data-testid="outside-chat-block" onClick={() => void block()} style={{ ...danger, flex: '0 0 auto', marginLeft: chat.state === 'open' ? undefined : 'auto' }}>
                         {t('Block')}
                     </button>
                 )}
@@ -309,7 +339,9 @@ export function OutsideChatThread({ chatId, onBack, onAccepted }: { chatId: stri
                         )}
                     </div>
                     <div role="log" style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                        {lines.map((l) => {
+                        {lines.map((l, _i, all) => {
+                            // Under my first line while they have written nothing here (slice S5 part 2: core acrossFirstLineNoteUnder).
+                            const noteHere = me !== null && acrossFirstLineNoteUnder(all, me, chat.restored) === l.id;
                             const mine = l.author === me;
                             // The line with its changes applied (X6): its writer's newest edit, each person's newest reaction, or deleted.
                             const shown = outsideLineShown(l, changes, me ?? '');
@@ -337,6 +369,7 @@ export function OutsideChatThread({ chatId, onBack, onAccepted }: { chatId: stri
                                         {tick && <span data-testid="outside-line-state" style={{ display: 'block', fontSize: '0.75rem', textAlign: 'right', opacity: 0.9 }}>{tick}</span>}
                                         {why && <span data-testid="outside-line-why" style={{ display: 'block', fontSize: '0.75rem', opacity: 0.9, ...wrap }}>{why}</span>}
                                     </div>
+                                    {noteHere && <span data-testid="outside-first-line-note" style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', textAlign: 'right', ...wrap }}>{t(LINES.firstLineNote)}</span>}
                                     {shown.reactions.length > 0 && (
                                         <div data-testid="outside-line-reactions" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.25rem' }}>
                                             {shown.reactions.map((r) => (

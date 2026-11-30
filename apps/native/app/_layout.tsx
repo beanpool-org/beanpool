@@ -15,7 +15,7 @@ import { startWebSocketSync, stopWebSocketSync } from '../services/ws-client';
 import { askOtherCommunitiesNow, registerPushInPickedLanguage, retryPushRegistrations, setupNotificationResponseHandler, showBadgeSum } from '../services/push-notifications';
 import { registerWhenNotificationsAllowed } from '../utils/notification-permission';
 import { initDB, clearDB, redeemInvite, pushProfileToServer } from '../utils/db';
-import { normaliseInviteCode, extractInviteToken, deepLinkNodeOrigin } from '../utils/invite-parser';
+import { normaliseInviteCode, extractInviteToken, deepLinkNodeOrigin, isLinkWithoutInvite } from '../utils/invite-parser';
 import { parseRekeyLink } from '../utils/rekey-redeem';
 import { shouldBlockCleartextNodeUrl, UnsafeNodeAddressError } from '../utils/node-url';
 import { followRekeyedBlocks, retryPendingReports, syncBlocks } from '../utils/blocklist';
@@ -412,6 +412,9 @@ function RootLayoutNav() {
             if (isComponentMounted.current) router.push({ pathname: '/rekey-code', params: { link: currentUrl } });
             return;
         }
+
+        // Any other link that carries no invite (a chat's `beanpool://chat/<id>?community=…`, walk 147): never an invite.
+        if (isLinkWithoutInvite(currentUrl)) return;
 
         const inviteToken = extractInviteToken(currentUrl);
         // Valid invite tokens must be present, and not be full HTTP URLs or paths
@@ -1070,9 +1073,11 @@ function RootLayoutNav() {
                 <Stack.Screen name="calendar" options={{ animation: 'slide_from_right' }} />
                 {/* Learn, the reference shelf of Local knowledge: a stack screen with its own Back row, no tab (DESIGN-local-knowledge-fable.md amended §2.11). */}
                 <Stack.Screen name="learn" options={{ animation: 'slide_from_right' }} />
-                {/* Its form and My suggestions (slice K4), stack screens with their own Back row too. */}
+                {/* Its form, My suggestions, and To check (slice K4), stack screens with their own Back row too. */}
                 <Stack.Screen name="learn/new" options={{ animation: 'slide_from_right' }} />
                 <Stack.Screen name="learn/mine" options={{ animation: 'slide_from_right' }} />
+                <Stack.Screen name="learn/check" options={{ animation: 'slide_from_right' }} />
+                <Stack.Screen name="learn/check/[id]" options={{ animation: 'slide_from_right' }} />
                 <Stack.Screen name="beanpool" options={{ animation: 'slide_from_right' }} />
                 <Stack.Screen name="find-community" options={{ animation: 'slide_from_right' }} />
                 <Stack.Screen name="community-card" options={{ animation: 'slide_from_right' }} />
@@ -1187,10 +1192,12 @@ export default function RootLayout() {
         // An account that left this phone with no connection: its push alerts stop once each of its communities has
         // its leave statement (utils/push-leave.ts). Now, on each return, and with the 5-minute sync below.
         presentLeaveStatements();
-        // The member's blocks reach the community the phone is set to (utils/blocklist.ts syncBlocks): the first run of this
-        // build sends the blocks the phone held before it. Now, on each return, and with the 5-minute sync below; nothing is
-        // sent when nothing changed. Just before it, a block of someone since re-keyed follows them to their new key
-        // (followRekeyedBlocks: one read, only while the account has blocks).
+        // The member's blocks reach every community this phone holds, the one in use first, side by side (utils/blocklist.ts
+        // syncBlocks; slice S7a): the first run of this build sends the blocks the phone held before it. Now, on each return,
+        // and with the 5-minute sync below; nothing is sent when nothing changed. Just before it, a block of someone since
+        // re-keyed at any of them follows them to their new key (followRekeyedBlocks: one read at each, which also finds a
+        // block made in the web app or on another device, slice S7b). The background sync sends what is still owed
+        // (services/background-task.ts).
         void followRekeyedBlocks();
         void syncBlocks();
         // A push registration that didn't land (no connection, no answer, an error), and any community on the phone that

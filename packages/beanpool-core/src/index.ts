@@ -55,6 +55,8 @@ export * from './beans-sign.js';
 export * from './address-reach.js';
 export * from './android-on-node-words.js';
 export * from './first-trade-words.js';
+// The owner's count on the Members page (notifications N6): members a phone can notify, of how many; a count, never names.
+export * from './notify-reach.js';
 export * from './need-answer-words.js';
 export * from './listing-price.js';
 export * from './post-type-lines.js';
@@ -85,6 +87,7 @@ export * from './show-on-global.js';
 export * from './beanpool-defaults.js';
 export * from './peek-ticket.js';
 export * from './find-community.js';
+export * from './knock-message.js';
 export * from './place-circle.js';
 export * from './address-lookup.js';
 export * from './feedback.js';
@@ -109,6 +112,11 @@ export * from './node-request-signing.js';
 export * from './address-list.js';
 export * from './relay-envelope.js';
 export * from './outside-chat.js';
+// Which chat Message opens: an existing chat, the community you share, else across (S5 part 2); a community, all its addresses.
+export * from './message-path.js';
+// Let in once, one rule over plain facts for both apps (S3b; the web's in S5 part 3).
+export * from './let-in.js';
+export * from './community-homes.js';
 // A guest in a group hosted by another community: the step their phone takes from the host's roster (G1b).
 export * from './group-guest-steps.js';
 export * from './group-guest-chat.js';
@@ -123,6 +131,8 @@ export * from './claim-proof.js';
 export * from './jury-draw.js';
 export * from './jury-card.js';
 export * from './push-notice.js';
+// Which new events tell a local community, and whom (`event.new`; notifications amend2 slice NEa).
+export * from './new-event-push.js';
 export * from './vault-wire.js';
 export * from './door-work.js';
 export * from './blocked-beans-note.js';
@@ -156,7 +166,14 @@ export * from './chat-list-order.js';
 export * from './chat-links.js';
 export * from './tour.js';
 export * from './first-steps.js';
+// When notifications may be raised, and what a phone keeps of the answers (DESIGN-notify-and-backup-asks-fable-amend2.md, slice N1).
+export * from './notify-ask.js';
+export * from './event-notices.js';
+// When Home's "Your way back in" card comes back (DESIGN-notify-and-backup-asks-fable.md §5.2, amend2 slice B1).
+export * from './way-back-schedule.js';
 export * from './home-welcome.js';
+export * from './join-steps.js';
+export * from './community-welcome.js';
 export * from './help-map.js';
 export * from './brand-colours.js';
 export * from './look.js';
@@ -170,6 +187,7 @@ export * from './start-something.js';
 export * from './starter-offers.js';
 export * from './starter-sheet.js';
 export * from './deal-step.js';
+export * from './not-seen.js';
 export * from './standing-deal.js';
 export * from './enterprise-pledge.js';
 export * from './needs-you.js';
@@ -178,6 +196,8 @@ export * from './invited-by.js';
 export * from './market-fill.js';
 export * from './market-order.js';
 export * from './market-card-shell.js';
+// A listing photo's focus: the part of it a card's crop keeps (Marty, 26 Nov 2026).
+export * from './photo-focus.js';
 export * from './pins.js';
 export * from './fresh-banner.js';
 export * from './map-stack.js';
@@ -224,12 +244,16 @@ export * from './calendar-month.js';
 export * from './share-says.js';
 export * from './requests-cleared-words.js';
 export * from './bills.js';
+// One rule for every money write an app sends again with its retry id: a day from its first sending, inside the node's days.
+export * from './money-retry.js';
 // A price for each one, a count, and a price for all of them (DESIGN-per-item-price-fable.md, slice P0).
 export * from './per-item.js';
 // The seller's fields for it: the boxes, the live line, the carry-over, what a create and an edit send (slice P4).
 export * from './per-item-form.js';
 // The buyer's "How many would you like?" box and both sides' deal lines (slice P3).
 export * from './per-item-deal.js';
+// "Buy for {enterprise}": a keeper takes up a member's Offer priced for each one for the enterprise (stall slice 2).
+export * from './enterprise-take-up.js';
 // Private contacts (scratch/fable-design/DESIGN-private-contacts-fable.md slice C0): the lock, the list, contacts files.
 export * from './contacts-crypto.js';
 export * from './contacts-list.js';
@@ -239,3 +263,5 @@ export * from './contacts-invite.js';
 export * from './contacts-former-words.js';
 // Local knowledge's card on the Pulse (slice KP, apps): what it draws from PULSE_KNOWLEDGE_WORDS, and one card a day across pages.
 export * from './pulse-knowledge-card.js';
+// Several photos picked in one go: the first that fit the room left, in the order picked, and how many were left out (both apps).
+export * from './photos-that-fit.js';

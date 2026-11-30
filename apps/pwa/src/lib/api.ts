@@ -3,7 +3,7 @@
  *
  * Base URL is same-origin (the PWA is served by the node).
  */
-import type { CircleCard, CircleDemand, ShownFromLine, PinDays } from '@beanpool/core';
+import type { CircleCard, CircleDemand, PhotoFocus, ShownFromLine, PinDays, TakeUpBody } from '@beanpool/core';
 import { loadIdentity, type BeanPoolIdentity } from './identity';
 import { crossOriginLanguageHeaders, languageHeaders } from './language';
 import type { RepeatPattern, ScopedDecisionList, ScopedEffect, GroupEffect, TourRecord, CommunityCard, UnreadAnswer, JuryTurnout, ServedJury, WaitingVoucherRow } from '@beanpool/core';
@@ -46,6 +46,11 @@ import { wrapLng } from './listings-near';
 import { NOTICES_SEEN_EVENT, type HomeAnswer, type HomeCommunity } from './home-cards';
 import { ringProfileSaved } from './profile-saved';
 import { refuseIfNodeTooOld } from './node-version-gate';
+import { isDmEncryptedNonce } from '@beanpool/core';
+import { noteAnsweredLocked } from './group-chat-keys';
+import { answerShowsLock } from './group-chat-lines';
+import { GROUP_HOLD_EVENT_TEXT, readableLineTo } from './group-hold';
+import { sharedFigure } from './shared-figure';
 import { rememberLastPhoto } from './last-photo';
 import type { HomeLayoutV2 } from './home-layout';
 import type { MyEvent } from './event-extras';
@@ -170,8 +175,8 @@ export async function signReEnrollAsk(code: string, privateKeyHex: string): Prom
     return { signature: await signReEnroll(base, code, memberSigner(privateKeyHex)), signedFor: host };
 }
 
-// Base request helper with auth
-export async function request<T>(method: string, path: string, body?: any, signal?: AbortSignal): Promise<T> {
+// Base request helper with auth. `leaving`: a readable chat line's last ask (lib/group-hold.ts readableLineTo).
+export async function request<T>(method: string, path: string, body?: any, signal?: AbortSignal, leaving?: () => void): Promise<T> {
     // One ask, signed afresh each time (a signature carries its own nonce, so an ask is never sent twice as it was).
     const send = async (): Promise<Response> => {
         const opts: RequestInit = {
@@ -208,6 +213,8 @@ export async function request<T>(method: string, path: string, body?: any, signa
 
         const baseUrl = getNodeApiUrl();
         if (baseUrl) await refuseIfNodeTooOld(baseUrl, signal);
+        // Nothing is awaited between it and the request.
+        leaving?.();
         return fetch(`${baseUrl}${path}`, opts);
     };
 
@@ -397,6 +404,10 @@ export interface CommunityInfo {
         /** Present, and true, only once this node takes up an Offer priced for each one (DESIGN-per-item-price-fable.md §6; core
          *  perItemOffered): the create and edit forms offer the unit Each only then. Absent (until every slice is merged, or an older node): not offered. */
         perItem?: true;
+        /** Present, and true, only where a keeper can take up a member's Offer priced for each one for their enterprise in one
+         *  tap (POST /api/treasury/:treasury/take-up; core enterpriseTakeUpOffered): the item page shows "Buy for {enterprise}"
+         *  only then (stall slice 2). Absent (the global community, any of its four switches off, an older node): no such button. */
+        enterpriseTakeUp?: true;
         /** Present, and true, only where this community has a forum (core forumOn): the Chat tab's top is then Chats · Forum
          *  (pages/ChatTabPage.tsx, slice T0). Absent (its owners switched it off, or an older node): the tab as before. */
         forum?: true;
@@ -420,6 +431,8 @@ export interface CommunityInfo {
     primaryAddress?: string | null;
     /** The BeanPool names it had before, still accepted: the web app opened at one says it has moved. */
     formerAddresses?: string[];
+    /** True: `formerAddresses` leaves out every name it lost (core community-homes.ts). Absent: a node from before it said so. */
+    formerExcludesLost?: boolean;
     /**
      * The node's default language (design M5: an operator setting, global's English), one of core's LANGS. It applies to
      * a browser with no choice of its own and a language BeanPool doesn't write (lib/language.ts). Absent: English.
@@ -771,7 +784,11 @@ export async function getCommunityHealth(): Promise<CommunityHealth> {
     return request('GET', '/api/community/health');
 }
 
-export async function checkMembership(publicKey: string): Promise<{ isMember: boolean; callsign: string | null }> {
+/**
+ * This community's answer to the key's own membership probe. `standing`, to a member: 'suspended' while their account is
+ * suspended or paused (still a member; this community refuses their lines to other communities and a new chat), else 'member'.
+ */
+export async function checkMembership(publicKey: string): Promise<{ isMember: boolean; callsign: string | null; standing?: 'member' | 'suspended' }> {
     return request('GET', `/api/community/membership/${encodeURIComponent(publicKey)}`);
 }
 
@@ -1476,6 +1493,8 @@ export interface DmRequest {
      * their lines (PR #2404 review 4356625513). Absent from the other person's view.
      */
     nextLineIsRequest?: boolean;
+    /** Accepted by the reader's own act (the node's RequestView): what let in once counts of a request (lib/let-in.ts). */
+    acceptedByYou?: true;
 }
 
 /** A request waiting for the reader, as their conversation list gives it apart from their chats. */
@@ -1549,6 +1568,21 @@ export async function createConversationApi(
     return request('POST', '/api/messages/conversation', { type, participants, createdBy, name, postId });
 }
 
+/**
+ * A chat line for the DM and generic routes: sealed to a person, it goes; any other is readable, and goes only past the one
+ * check for those, whatever the screen that sends it asked (lib/group-hold.ts readableLineTo).
+ */
+async function leavingUnlessSealed(conversationId: string, nonce: string, attachment?: MessageAttachment): Promise<(() => void) | undefined> {
+    const sealed = isDmEncryptedNonce(nonce) && (!attachment || isDmEncryptedNonce(attachment.nonce));
+    return sealed ? undefined : (await readableLineTo(conversationId)).leaving;
+}
+
+/** A chat's own answer that shows it locked: noted before any screen has it, so nothing readable goes to it from this page. */
+function notedIfLocked<T>(conversationId: string, answer: T): T {
+    if (answerShowsLock(answer)) noteAnsweredLocked(conversationId);
+    return answer;
+}
+
 export async function sendMessageApi(
     conversationId: string,
     authorPubkey: string,
@@ -1562,17 +1596,23 @@ export async function sendMessageApi(
     /** The caller giving up (a voice send's 60 s, lib/voice.ts voiceSendWithin): the request is aborted. */
     signal?: AbortSignal,
 ): Promise<{ success: boolean; message: ApiMessage }> {
-    return request('POST', '/api/messages/send', { conversationId, authorPubkey, ciphertext, nonce, type, attachment, metadata, id }, signal);
+    const leaving = await leavingUnlessSealed(conversationId, nonce, attachment);
+    return request('POST', '/api/messages/send', { conversationId, authorPubkey, ciphertext, nonce, type, attachment, metadata, id }, signal, leaving);
 }
 
-/** Edit a line: a DM line's new words carry their new signature in their own ciphertext (core dm-crypto.ts, format 4). */
+/**
+ * Edit a line: a DM line's new words carry their new signature in their own ciphertext (core dm-crypto.ts, format 4). One
+ * that goes readable names its chat (`readableIn`): with none, it is refused.
+ */
 export async function editMessageApi(
     messageId: string,
     authorPubkey: string,
     ciphertext: string,
     nonce: string,
+    readableIn = '',
 ): Promise<{ success: boolean; message: ApiMessage }> {
-    return request('POST', '/api/messages/edit', { messageId, authorPubkey, ciphertext, nonce });
+    const leaving = await leavingUnlessSealed(readableIn, nonce);
+    return request('POST', '/api/messages/edit', { messageId, authorPubkey, ciphertext, nonce }, undefined, leaving);
 }
 
 /** Report one line of a direct message with what this reporter hands over for it (core dm-line-report.ts). */
@@ -1588,8 +1628,9 @@ export async function toggleMessageReactionApi(
     return request('POST', '/api/messages/react', { messageId, authorPubkey, emoji });
 }
 
-export async function getConversations(publicKey: string): Promise<ConversationsAnswer> {
-    return request('GET', `/api/messages/conversations/${encodeURIComponent(publicKey)}`);
+/** `signal`: the caller gives up on it (let in once's time limit, lib/let-in.ts); without one, nothing changes. */
+export async function getConversations(publicKey: string, signal?: AbortSignal): Promise<ConversationsAnswer> {
+    return request('GET', `/api/messages/conversations/${encodeURIComponent(publicKey)}`, undefined, signal);
 }
 
 /**
@@ -1653,7 +1694,7 @@ export interface GroupChatAnswer {
 }
 
 export async function getGroupChat(groupId: string, limit = 50): Promise<GroupChatAnswer> {
-    return request('GET', `/api/groups/${encodeURIComponent(groupId)}/chat?limit=${limit}`);
+    return notedIfLocked(groupId, await request<GroupChatAnswer>('GET', `/api/groups/${encodeURIComponent(groupId)}/chat?limit=${limit}`));
 }
 
 export async function deleteMessageApi(messageId: string): Promise<{ success: boolean; message?: ApiMessage }> {
@@ -1668,11 +1709,11 @@ export async function muteChatApi(conversationId: string, duration: '8h' | '1w' 
     return request('POST', '/api/messages/mute', { conversationId, duration });
 }
 
-export async function getConversationMessages(conversationId: string, limit = 50): Promise<{
+export async function getConversationMessages(conversationId: string, limit = 50, signal?: AbortSignal): Promise<{
     conversation: Conversation;
     messages: ApiMessage[];
 }> {
-    return request('GET', `/api/messages/${encodeURIComponent(conversationId)}?limit=${limit}`);
+    return notedIfLocked(conversationId, await request<{ conversation: Conversation; messages: ApiMessage[] }>('GET', `/api/messages/${encodeURIComponent(conversationId)}?limit=${limit}`, undefined, signal));
 }
 
 // ===================== LEDGER =====================
@@ -1762,11 +1803,11 @@ export async function sendTransfer(from: string, to: string, amount_c: number, m
     return request('POST', '/api/ledger/transfer', { from, to, amount_c, memo });
 }
 
-export async function getTransactions(publicKey?: string, limit = 50): Promise<Transaction[]> {
+export async function getTransactions(publicKey?: string, limit = 50, signal?: AbortSignal): Promise<Transaction[]> {
     const params = new URLSearchParams();
     if (publicKey) params.set('publicKey', publicKey);
     params.set('limit', String(limit));
-    return request('GET', `/api/ledger/transactions?${params}`);
+    return request('GET', `/api/ledger/transactions?${params}`, undefined, signal);
 }
 
 // ===================== MARKETPLACE =====================
@@ -1807,6 +1848,10 @@ export interface MarketplacePost {
     /** #108: a real cash outlay is involved (fuel / consumables used up doing the job). No amount by
      *  design — the app never touches the money, so terms are agreed in the chat. */
     cashAlsoNeeded?: boolean;
+    /** #143 step 4: how far the listing travels ('local' | 'peers' | 'everywhere'). */
+    reach?: PostReach;
+    /** Peer ids named when `reach === 'peers'` (returned to the listing's author). */
+    reachPeers?: string[];
     acceptedBy?: string;
     acceptedByCallsign?: string;
     acceptedAt?: string;
@@ -1817,6 +1862,8 @@ export interface MarketplacePost {
     /** How far from the point a read gave (`lat`/`lng`), as the node measured it: km, null for a listing with no place. */
     distanceKm?: number | null;
     photos?: string[];
+    /** Each photo's focus, the part a card's crop keeps, beside `photos` (@beanpool/core photo-focus.ts). Only on a post with one. */
+    photoFocus?: Array<PhotoFocus | null>;
     tags?: string | string[];
     /** The tags its author typed, absent for none (DESIGN-tags-free-entry-fable.md §2). */
     freeTags?: string[];
@@ -2011,6 +2058,8 @@ export async function createMarketplacePost(post: {
     lat?: number;
     lng?: number;
     photos?: string[];
+    /** Each photo's focus, beside `photos` (@beanpool/core photo-focus.ts): sent only when the member set one; null clears it on an edit. */
+    photoFocus?: Array<PhotoFocus | null> | null;
     repeatable?: boolean;
     cashAlsoNeeded?: boolean;
     tags?: string[];
@@ -2432,9 +2481,10 @@ export async function commissionListing(postId: string, amount_c?: number): Prom
     return request('POST', '/api/federation/commission', amount_c === undefined ? { postId } : { postId, amount_c });
 }
 
-export async function removeMarketplacePost(id: string, authorPublicKey: string): Promise<{ success: boolean }> {
+/** `post`: the listing as the page had it, so its copy on global comes down even where this browser holds no pair for it. */
+export async function removeMarketplacePost(id: string, authorPublicKey: string, post?: MarketplacePost): Promise<{ success: boolean }> {
     const answer = await request<{ success: boolean }>('POST', '/api/marketplace/posts/remove', { id, authorPublicKey });
-    onGlobalCopy((copy, identity) => copy.stopShowing(id, identity));
+    onGlobalCopy((copy, identity) => copy.stopShowing(id, identity, post?.id === id ? post : undefined));
     return answer;
 }
 
@@ -2459,7 +2509,12 @@ export async function updateMarketplacePost(
         lat?: number;
         lng?: number;
         repeatable?: boolean;
+        cashAlsoNeeded?: boolean;
+        reach?: PostReach;
+        reachPeers?: string[];
         photos?: string[];
+        /** Each photo's focus, beside `photos` (@beanpool/core photo-focus.ts): sent only when the member set one; null clears it on an edit. */
+        photoFocus?: Array<PhotoFocus | null> | null;
         tags?: string[];
         /** Named only when the member changed them: absent leaves them, [] clears them. */
         freeTags?: string[];
@@ -2682,13 +2737,13 @@ export async function unpinMarketplacePost(
 
 /** Newest first; the node answers 50 when no `limit` is given, and at most 200 a page. */
 export async function getMyMarketplaceTransactions(
-    publicKey: string, status?: string, limit?: number, offset?: number
+    publicKey: string, status?: string, limit?: number, offset?: number, signal?: AbortSignal
 ): Promise<MarketplaceTransaction[]> {
     const params = new URLSearchParams({ publicKey });
     if (status) params.set('status', status);
     if (limit) params.set('limit', String(limit));
     if (offset) params.set('offset', String(offset));
-    return request('GET', `/api/marketplace/transactions?${params}`);
+    return request('GET', `/api/marketplace/transactions?${params}`, undefined, signal);
 }
 
 // ===================== RATINGS =====================
@@ -2787,8 +2842,8 @@ export interface FriendEntry {
     avatarUrl?: string | null;
 }
 
-export async function getFriends(publicKey: string): Promise<FriendEntry[]> {
-    return request('GET', `/api/friends/${publicKey}`);
+export async function getFriends(publicKey: string, signal?: AbortSignal): Promise<FriendEntry[]> {
+    return request('GET', `/api/friends/${publicKey}`, undefined, signal);
 }
 
 export async function addFriendApi(ownerPubkey: string, friendPubkey: string): Promise<{ success: boolean; friend: FriendEntry }> {
@@ -3408,8 +3463,9 @@ export async function deleteCrowdfundProject(projectId: string, creatorPubkey?: 
 
 // Operator actions — signed as the operator; the treasury id rides the URL path (so it clears the
 // requireSignature spoof-guard, which pins body *pubkey fields to the signer). `photos`: JPEG data URLs, at most five
-// (lib/photo-resize.ts), checked by the node as a member's own listing's are.
-export async function treasuryPostOffer(treasury: string, body: { category: string; title: string; description?: string; price_c: number; priceType?: string; repeatable?: boolean; photos?: string[]; tags?: string[]; freeTags?: string[] }): Promise<{ success: boolean; post: any }> {
+// (lib/photo-resize.ts), checked by the node as a member's own listing's are. An Offer priced `each` carries `unitsLeft`, how many,
+// and `lot`, an optional price for all of them (core per-item-form), held by the node to a member's own listing's rules.
+export async function treasuryPostOffer(treasury: string, body: { category: string; title: string; description?: string; price_c: number; priceType?: string; repeatable?: boolean; unitsLeft?: number; lot?: { price_c: number }; photos?: string[]; tags?: string[]; freeTags?: string[] }): Promise<{ success: boolean; post: any }> {
     return request('POST', `/api/treasury/${encodeURIComponent(treasury)}/offer`, body);
 }
 export async function treasuryPostNeed(treasury: string, body: { category: string; title: string; description?: string; price_c: number; priceType?: string; photos?: string[]; tags?: string[]; freeTags?: string[] }): Promise<{ success: boolean; post: any }> {
@@ -3428,6 +3484,8 @@ export async function treasuryPostEvent(treasury: string, body: {
     lat?: number;
     lng?: number;
     photos?: string[];
+    /** Each photo's focus, beside `photos` (@beanpool/core photo-focus.ts): sent only when the member set one; null clears it on an edit. */
+    photoFocus?: Array<PhotoFocus | null> | null;
     tags?: string[];
     freeTags?: string[];
     /** ISO UTC. The end is optional; the node sets start + 2 hours. */
@@ -3456,6 +3514,15 @@ export async function treasuryReject(treasury: string, transactionId: string): P
 }
 export async function treasuryComplete(treasury: string, transactionId: string, hours?: number): Promise<{ success: boolean }> {
     return request('POST', `/api/treasury/${encodeURIComponent(treasury)}/complete`, { transactionId, hours });
+}
+/**
+ * "Buy for {enterprise}" (stall slice 2): a keeper takes up a member's Offer priced for each one for the enterprise, which
+ * the node holds and releases at once (POST /api/treasury/:treasury/take-up, slice 1). The body is core takeUpBody: the
+ * member's own accept fields and a retry id, no key (the enterprise rides the path, the keeper is the signer). Always 200
+ * once Beans are held, `released` saying whether it was paid (core takeUpAnswerOf); a refusal throws with its code.
+ */
+export async function treasuryTakeUp(treasury: string, body: TakeUpBody): Promise<{ success: boolean; released: boolean; replay?: boolean; error?: string }> {
+    return request('POST', `/api/treasury/${encodeURIComponent(treasury)}/take-up`, body);
 }
 export async function treasurySweep(treasury: string, amount_c: number): Promise<{ success: boolean; swept_c: number; balance_c: number }> {
     return request('POST', `/api/treasury/${encodeURIComponent(treasury)}/sweep`, { amount_c });
@@ -3662,11 +3729,13 @@ export interface EnterpriseThreadMessage {
 }
 
 export async function getEnterpriseThread(treasury: string, limit = 50, offset = 0): Promise<{ conversation: any; messages: EnterpriseThreadMessage[]; readOnly: boolean }> {
-    return request('GET', `/api/treasury/${encodeURIComponent(treasury)}/thread?limit=${limit}&offset=${offset}`);
+    return notedIfLocked(treasury, await request<{ conversation: any; messages: EnterpriseThreadMessage[]; readOnly: boolean }>('GET', `/api/treasury/${encodeURIComponent(treasury)}/thread?limit=${limit}&offset=${offset}`));
 }
 
+/** Readable by design, so never to a chat this browser has seen locked (lib/group-hold.ts readableLineTo). */
 export async function postEnterpriseThreadMessage(treasury: string, text: string, clientId?: string): Promise<{ success: boolean; message: EnterpriseThreadMessage }> {
-    return request('POST', `/api/treasury/${encodeURIComponent(treasury)}/thread/message`, { text, clientId });
+    const { leaving } = await readableLineTo(treasury, GROUP_HOLD_EVENT_TEXT);
+    return request('POST', `/api/treasury/${encodeURIComponent(treasury)}/thread/message`, { text, clientId }, undefined, leaving);
 }
 
 export async function removeEnterpriseThreadMessage(treasury: string, messageId: string): Promise<{ success: boolean; message: EnterpriseThreadMessage }> {
@@ -3708,11 +3777,13 @@ export interface EventThreadView {
 
 /** The chat of one event. The host and everyone marked Going may read it; everyone else gets a 403. */
 export async function getEventChat(postId: string, limit = 50, offset = 0): Promise<EventThreadView> {
-    return request('GET', `/api/marketplace/posts/${encodeURIComponent(postId)}/chat?limit=${limit}&offset=${offset}`);
+    return notedIfLocked(postId, await request<EventThreadView>('GET', `/api/marketplace/posts/${encodeURIComponent(postId)}/chat?limit=${limit}&offset=${offset}`));
 }
 
+/** Readable by design, so never to a chat this browser has seen locked (lib/group-hold.ts readableLineTo). */
 export async function postEventChatMessage(postId: string, text: string, clientId?: string): Promise<{ success: boolean; message: EventThreadMessage }> {
-    return request('POST', `/api/marketplace/posts/${encodeURIComponent(postId)}/chat/message`, { text, clientId });
+    const { leaving } = await readableLineTo(postId, GROUP_HOLD_EVENT_TEXT);
+    return request('POST', `/api/marketplace/posts/${encodeURIComponent(postId)}/chat/message`, { text, clientId }, undefined, leaving);
 }
 
 export async function removeEventChatMessage(postId: string, messageId: string): Promise<{ success: boolean; message: EventThreadMessage }> {
@@ -3923,16 +3994,20 @@ export async function saveHomePreferences(publicKey: string, preferences: { 'hom
 
 // ===================== DIAGNOSTICS & NODE STATS =====================
 
-export async function getNodeStats(): Promise<{ members: number; posts: number; transactions: number } | null> {
+/**
+ * The node's counts for Settings → Diagnostics, or null where the node did not answer. Each count is null where the node
+ * left it out (Share Member Count off, and this reader not answered as a member: lib/shared-figure.ts), never 0.
+ */
+export async function getNodeStats(): Promise<{ members: number | null; posts: number | null; transactions: number | null } | null> {
     try {
         const health = await request<{
-            tree?: { totalMembers?: number };
-            activity?: { totalPosts?: number; totalTransactions?: number };
+            tree?: { totalMembers?: unknown };
+            activity?: { totalPosts?: unknown; totalTransactions?: unknown };
         }>('GET', '/api/community/health');
         return {
-            members: health?.tree?.totalMembers ?? 0,
-            posts: health?.activity?.totalPosts ?? 0,
-            transactions: health?.activity?.totalTransactions ?? 0,
+            members: sharedFigure(health?.tree?.totalMembers),
+            posts: sharedFigure(health?.activity?.totalPosts),
+            transactions: sharedFigure(health?.activity?.totalTransactions),
         };
     } catch {
         return null;

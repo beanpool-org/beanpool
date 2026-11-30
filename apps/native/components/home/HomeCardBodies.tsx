@@ -18,10 +18,13 @@ import {
     type HomeAnswer, type HomeCards, type HomeMarketItem, type HomeNeedItem, type HomeSearchCard, type StepLine,
 } from '../../utils/home-cards';
 import { LEARN_HOME_WORDS, learnFigureCount } from '@beanpool/core';
-import { ARRANGE_WORDS, ASKED_PUSH_WORDS, HOME_DECIDE_ROWS_MAX, TIPS_DONT_SHOW, TIPS_DONT_SHOW_LABEL, copyFromLine, copyPriceLine, eventCopyOf, formatCount, freePriceWords, inviteAskNoticeHere, isHundredths, perItemLine, perItemOf, readSearchSettings, t, tipText, tipsNextLabel, tn, communityShapeSummary, type CommunityShapeFeatures, type SkyToday, type TipsView } from '@beanpool/core';
+import { ARRANGE_WORDS, ASKED_PUSH_WORDS, HOME_DECIDE_ROWS_MAX, TIPS_DONT_SHOW, TIPS_DONT_SHOW_LABEL, copyFromLine, eventCopyOf, formatCount, inviteAskNoticeHere, isHundredths, notifyInterestsPromise, readSearchSettings, t, tipText, tipsNextLabel, tn, communityShapeSummary, type CommunityShapeFeatures, type NotifyPhone, type SkyToday, type TipsView } from '@beanpool/core';
+import { useNotifyLine } from '../NotifyLine';
 import { TIER_WORDS } from '../../utils/trust-tier';
 import { getBundledGuide } from '../../utils/guide';
-import { FabAware, HOME_TARGET_DP, HomeButton, HomeLink, HomeRow, communityLinksStyle, homeStyles } from './HomeParts';
+import { FabAware, HOME_TARGET_DP, HomeButton, HomeLink, HomeRow, communityLinksStyle, homeStyles, onNode } from './HomeParts';
+import { MarketTiles, marketItemWords } from './MarketTiles';
+import { ProgressRing } from './WelcomeTile';
 
 /**
  * What each Home card says (design §3.1, §9), from the answer the screen holds. Every line is one target into a screen
@@ -30,14 +33,6 @@ import { FabAware, HOME_TARGET_DP, HomeButton, HomeLink, HomeRow, communityLinks
 
 /** Lines kept as word() in utils/home-cards.ts and core, shown here in the member's language. */
 const LINES = { searchOffline: SEARCH_OFFLINE_LINE, tipsDontShow: TIPS_DONT_SHOW, tipsDontShowLabel: TIPS_DONT_SHOW_LABEL };
-
-/** A path from the node ("/api/…") made an address on it; a full address as it is. */
-export function onNode(nodeUrl: string | null, path: string | null | undefined): string | null {
-    if (!path) return null;
-    if (/^https?:\/\//i.test(path)) return path;
-    if (!nodeUrl || !path.startsWith('/')) return null;
-    return `${nodeUrl.replace(/\/+$/, '')}${path}`;
-}
 
 export function NeedsBody({ entries, colors, onOpen }: { entries: NeedsYouEntry[]; colors: AppColors; onOpen: (e: NeedsYouEntry) => void }) {
     const s = homeStyles(colors);
@@ -60,10 +55,17 @@ export function NeedsBody({ entries, colors, onOpen }: { entries: NeedsYouEntry[
     );
 }
 
-export function StepsBody({ left, count, note, colors, onStep }: {
-    /** Only the lines left (DESIGN-home-default-fable.md §2.4): a finished row is never drawn, the count says it. */
+/**
+ * First steps as a tick list (scratch/fable-design/DESIGN-onboarding-home-landing-fable.md §4.1 item 4, slice S5): a progress
+ * ring beside "1 of 4 done" on top, then one round tick per line, each an action a few words long. A line left opens its
+ * action; a line done is ticked and opens nothing. The card still leaves when no line is left or its days are up.
+ */
+export function StepsBody({ lines, left, count, note, colors, onStep }: {
+    /** Every line, done or not, in their order: the done ones ticked. */
+    lines: StepLine[];
+    /** The lines left: each opens its action. */
     left: StepLine[];
-    /** "2 of 5 done" (core `firstStepsCount`), one quiet line under the rows. */
+    /** "2 of 5 done" (core `firstStepsCount`), beside the ring. */
     count: string;
     /** The global node's new-account limits in a sentence (utils/home-cards.ts `probationSentence`), under the lines. */
     note?: string | null;
@@ -72,22 +74,38 @@ export function StepsBody({ left, count, note, colors, onStep }: {
 }) {
     const s = homeStyles(colors);
     const offerUndone = left.some(l => l.id === 'offer');
+    const done = lines.filter(l => l.done).length;
+    const tick = (on: boolean) => (
+        <View
+            style={{ width: 24, height: 24, borderRadius: 12, borderWidth: 2, borderColor: on ? colors.brand.primary : colors.text.secondary, backgroundColor: on ? colors.brand.primary : 'transparent', alignItems: 'center', justifyContent: 'center', marginRight: 10 }}
+            importantForAccessibility="no-hide-descendants"
+            testID={on ? 'home-steps-tick-on' : 'home-steps-tick-off'}
+        >
+            {on && <Text style={{ fontSize: 14, lineHeight: 16, fontWeight: '900', color: colors.surface.card }}>✓</Text>}
+        </View>
+    );
     return (
         <>
-            {left.map(l => (
+            {/* Its colours inline, where the contrast check reads them (s.* from homeStyles is a table it cannot follow). */}
+            {!!count && (
+                <View style={{ flexDirection: 'row', alignItems: 'center', columnGap: 12, marginBottom: 6 }}>
+                    <ProgressRing done={done} of={lines.length} ink={colors.brand.primary} track={colors.border.strong} hole={colors.surface.card} />
+                    <Text style={{ flex: 1, fontSize: 18, lineHeight: 24, fontWeight: '800', color: colors.text.heading }} testID="home-steps-count">{count}</Text>
+                </View>
+            )}
+            {lines.map(l => (
                 <HomeRow
                     key={l.id}
                     colors={colors}
                     text={l.text}
-                    a11y={t('{step}, not done yet', { step: l.text })}
-                    onPress={() => onStep(l.id)}
+                    a11y={l.done ? t('{step}, done', { step: l.text }) : t('{step}, not done yet', { step: l.text })}
+                    onPress={l.done ? undefined : () => onStep(l.id)}
                     testID={`home-step-${l.id}`}
                     lines={4}
-                    left={<Text style={[s.trailing, { fontSize: 18, color: colors.text.secondary }]} importantForAccessibility="no">☐</Text>}
+                    left={tick(l.done)}
+                    right={l.done ? undefined : <Text style={[s.trailing, { fontSize: 18, color: colors.text.secondary }]} importantForAccessibility="no">›</Text>}
                 />
             ))}
-            {/* Its colours inline, where the contrast check reads them (s.* from homeStyles is a table it cannot follow). */}
-            {!!count && <Text style={{ fontSize: 13, lineHeight: 18, color: colors.text.secondary, marginTop: 4, marginBottom: 6 }} testID="home-steps-count">{count}</Text>}
             {!!note && <Text style={[s.note, { marginTop: 4 }]} testID="home-steps-limits">{note}</Text>}
             {offerUndone && (
                 <FabAware id="steps:offer" style={s.buttonRow}>
@@ -98,15 +116,31 @@ export function StepsBody({ left, count, note, colors, onStep }: {
     );
 }
 
+/** The phone's answer once a Tell me on this card was allowed (the note's promise is true from that moment). */
+const ALLOWED_HERE: NotifyPhone = { available: true, granted: true, canAskAgain: true };
+
 /**
  * What are you into? `askedPush`: the community tells a member when a neighbour asks for something they starred (core
- * askedPushOn, cold start N3), and the note says so there and nowhere else.
+ * askedPushOn, cold start N3). The note says so only there, and only while this phone allows notifications (`phone`, the
+ * phone's own answer; core notifyInterestsPromise, slice N2b's true line): off, or not read yet, it promises nothing.
+ * Where the community sends that push, a star brings one named line under the chips, "Hear when a neighbour asks for one of
+ * these." [Tell me], by core's rule (once on a phone, one soft ask a day, never after the phone's no); `showing` is whether
+ * Home is the screen in front, as leaving is the line's no.
  */
-export function InterestsBody({ interests, colors, onToggle, askedPush = false }: { interests: readonly string[]; colors: AppColors; onToggle: (id: string) => void; askedPush?: boolean }) {
+export function InterestsBody({ interests, colors, onToggle, askedPush = false, phone = null, showing = true }: {
+    interests: readonly string[]; colors: AppColors; onToggle: (id: string) => void; askedPush?: boolean; phone?: NotifyPhone | null; showing?: boolean;
+}) {
     const s = homeStyles(colors);
+    const notify = useNotifyLine(null, showing);
+    const promise = notifyInterestsPromise(askedPush, notify.line?.state === 'done' ? ALLOWED_HERE : phone);
+    const toggle = (id: string) => {
+        const starring = !interests.includes(id);
+        onToggle(id);
+        if (starring && askedPush) void notify.offer({ kind: 'star' });
+    };
     return (
         <>
-            <Text style={s.note} testID="home-interests-note">{askedPush ? t(ASKED_PUSH_WORDS.interestsNote) : t('Tap a few. What you star comes first here and in the Market.')}</Text>
+            <Text style={s.note} testID="home-interests-note">{promise ? t(ASKED_PUSH_WORDS.interestsNote) : t('Tap a few. What you star comes first here and in the Market.')}</Text>
             <FabAware id="interests:chips" style={s.chips}>
                 {POST_CATEGORIES.map(c => {
                     const on = interests.includes(c.id);
@@ -114,7 +148,7 @@ export function InterestsBody({ interests, colors, onToggle, askedPush = false }
                     return (
                         <Pressable
                             key={c.id}
-                            onPress={() => onToggle(c.id)}
+                            onPress={() => toggle(c.id)}
                             style={({ pressed }) => [s.chip, on && s.chipOn, pressed && !on && s.pressed]}
                             accessibilityRole="button"
                             accessibilityState={{ selected: on }}
@@ -126,6 +160,7 @@ export function InterestsBody({ interests, colors, onToggle, askedPush = false }
                     );
                 })}
             </FabAware>
+            {notify.view}
         </>
     );
 }
@@ -388,7 +423,8 @@ export function MarketBody({ items, examples, nodeUrl, showsBeans, colors, onSee
 }) {
     return (
         <>
-            {items.map(p => <MarketRow key={p.id} p={p} nodeUrl={nodeUrl} showsBeans={showsBeans} colors={colors} testID={`home-market-${p.id}`} />)}
+            {/* Picture tiles, two a row (slice S8, MarketTiles.tsx); a saved search's card keeps the rows (MarketRow). */}
+            <MarketTiles items={items} nodeUrl={nodeUrl} showsBeans={showsBeans} colors={colors} />
             {items.length === 0 && (
                 <View testID="home-market-empty-tiles" style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 10, paddingVertical: 12 }}>
                     {(['food', 'services', 'tools', 'garden'] as const).map(cat => (
@@ -405,24 +441,13 @@ export function MarketBody({ items, examples, nodeUrl, showsBeans, colors, onSee
     );
 }
 
-/** One listing as the Market card draws it: photo, title, price or distance, Offer or Need; opens the listing. */
+/** One listing as a saved search's card draws it: photo, title, price or distance, Offer or Need; opens the listing. */
 function MarketRow({ p, nodeUrl, showsBeans, colors, testID }: { p: HomeMarketItem; nodeUrl: string | null; showsBeans: boolean; colors: AppColors; testID: string }) {
     const s = homeStyles(colors);
     const type = p.type === 'need' ? colors.market.need : colors.market.offer;
     const word = p.type === 'need' ? t('NEED') : t('OFFER');
-    // A listing priced at 0 reads Free, as on the Market's card (core listing-price.ts); a price never sent draws nothing.
-    // An Offer priced for each one says so in words, with how many are left and the price for all of them while it is on offer (core
-    // per-item.ts perItemLine, DESIGN-per-item-price-fable.md §2.1): "300 Beans each · 20 left · or all for 5,500", "Free · 20 left".
-    const each = showsBeans && !eventCopyOf(p) ? perItemOf(p) : null;
-    const price = each ? perItemLine(each) : showsBeans && isHundredths(p.price_c) ? (freePriceWords(p.price_c, p.type) ?? beansAmount(p.price_c)) : null;
-    const far = formatDistance(p.distanceKm);
-    const copy = eventCopyOf(p);
-    const facts = [copy ? copyPriceLine(copy) : price, far].filter(Boolean).join(' · ');
-    const category = categoryLabel(p.category);
-    const values = { title: sentence(p.title), facts, category };
-    const a11y = p.type === 'need'
-        ? (facts ? t('Need: {title} {facts}. {category}. Opens the listing.', values) : t('Need: {title} {category}. Opens the listing.', values))
-        : (facts ? t('Offer: {title} {facts}. {category}. Opens the listing.', values) : t('Offer: {title} {category}. Opens the listing.', values));
+    // The facts line and the screen reader's sentence are the Market card's tile's own (MarketTiles.tsx marketItemWords).
+    const { facts, a11y, category } = marketItemWords(p, showsBeans);
     return (
         <HomeRow
             colors={colors}
@@ -737,7 +762,7 @@ function LearnFigure({ n, colors, onLearn }: { n: unknown; colors: AppColors; on
  * The community's card, last on Home, with the frame's two ways in (CARD-FRAME §1.1): "Add a card ›" and "Arrange ›",
  * each its own 48 dp target in a row that wraps (at 320 dp with text at 1.3× they stand on two rows, right-aligned).
  */
-export function CommunityBody({ card, profile, invitesOn, features, colors, onOpenShape, onAdd, onArrange, arrangeRef, onLearn }: {
+export function CommunityBody({ card, profile, invitesOn, features, colors, onOpenShape, onAdd, onArrange, arrangeRef, onLearn, welcomeAgain }: {
     card: HomeCards['community'] | undefined;
     profile: string;
     invitesOn: boolean;
@@ -751,6 +776,11 @@ export function CommunityBody({ card, profile, invitesOn, features, colors, onOp
     arrangeRef?: React.RefObject<View | null>;
     /** Opens Learn, from the "{n} things worth knowing" figure (slice K7). */
     onLearn?: () => void;
+    /**
+     * "Riverside's welcome ›" (DESIGN-onboarding-home-landing-fable.md §4.2 "Day 30", slice S7): the owners' words again once
+     * the community's welcome card has gone (CommunityWelcomeCard.tsx CommunityWelcomeAgain); absent where there are none.
+     */
+    welcomeAgain?: React.ReactNode;
 }) {
     const shapeSummary = communityShapeSummary(features);
     const isFirstMember = profile !== 'global' && (card?.members ?? 0) <= 1;
@@ -792,6 +822,7 @@ export function CommunityBody({ card, profile, invitesOn, features, colors, onOp
                 <HomeRow colors={colors} text={row1Text} a11y={row1Text} lines={2} testID="home-community-row-members" />
                 {row2Text && <HomeRow colors={colors} text={row2Text} a11y={row2Text} lines={2} testID="home-community-row-trades" />}
                 {row3Text && <HomeRow colors={colors} text={row3Text} a11y={row3Text} lines={2} testID="home-community-row-listings" />}
+                {welcomeAgain}
                 <LearnFigure n={card.knowledge} colors={colors} onLearn={onLearn} />
                 {shapeSummary && <HomeRow colors={colors} text={`${shapeSummary} ›`} a11y={shapeSummary} lines={4} onPress={onOpenShape} testID="home-community-shape-summary" />}
                 {(onAdd || onArrange) && (
@@ -807,6 +838,7 @@ export function CommunityBody({ card, profile, invitesOn, features, colors, onOp
     return (
         <>
             {!!line && <HomeRow colors={colors} text={line} a11y={line} lines={3} testID="home-community-line" />}
+            {welcomeAgain}
             <LearnFigure n={card?.knowledge} colors={colors} onLearn={onLearn} />
             {shapeSummary && <HomeRow colors={colors} text={`${shapeSummary} ›`} a11y={shapeSummary} lines={4} onPress={onOpenShape} testID="home-community-shape-summary" />}
             {(onAdd || onArrange) && (
@@ -902,62 +934,5 @@ export function SearchBody({ settings, card, nodeUrl, showsBeans, colors, onMore
                     a11y={q ? t('See more listings for {words} in the Market', { words: q }) : t('See more listings for this search in the Market')} onPress={() => onMore(q)} testID="home-search-more" />
             )}
         </>
-    );
-}
-
-/**
- * Welcome (DESIGN-home-default-fable.md §2.3, the Getting started card re-cut): where you are, who brought you, and the
- * one-minute tour, as plain links, never a filled button (that pushed the Market off the first screen at 320 dp x 1.3,
- * and a filled button says "do this first" about the one thing that is optional). Each link keeps a 44 dp row and wraps
- * whole to its own row where the two don't fit. No "…": Not now is its way out.
- *
- * - `place`: "You're in Byron Shire BeanPool." (null when the community's name isn't known: the line isn't drawn).
- * - `inviter`: "Ana invited you. Say hello ›", opening the chat with them (the node's `me.invitedBy`; none, not drawn).
- * - `firstHere`: an owner alone on a new community: "You're the first one here." with "Invite someone ›" where they can.
- */
-export function WelcomeBody({ place, inviter, firstHere, tourLabel, colors, onSayHello, onInvite, onTour, onNotNow }: {
-    place: string | null;
-    inviter: string | null;
-    firstHere: boolean;
-    tourLabel: string;
-    colors: AppColors;
-    onSayHello: () => void;
-    /** Absent: the reader can't invite here, so "You're the first one here." stands alone. */
-    onInvite?: () => void;
-    onTour: () => void;
-    onNotNow: () => void;
-}) {
-    const s = homeStyles(colors);
-    const link = (text: string, onPress: () => void, testID: string, a11y?: string) => (
-        <Pressable
-            onPress={onPress}
-            style={({ pressed }) => [{ minHeight: HOME_TARGET_DP, justifyContent: 'center' }, pressed && { backgroundColor: colors.surface.subtle }]}
-            accessibilityRole="button"
-            accessibilityLabel={a11y ?? text}
-            testID={testID}
-        >
-            <Text style={{ fontSize: 15, fontWeight: '700', color: colors.text.link }}>{text}</Text>
-        </Pressable>
-    );
-    const say = { fontSize: 15, lineHeight: 21, color: colors.text.body } as const;
-    return (
-        <View>
-            {!!place && <Text style={[say, { fontWeight: '700', color: colors.text.heading }]} testID="home-start-words">{place}</Text>}
-            {firstHere ? (
-                <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 8 }}>
-                    <Text style={say} testID="home-start-first">{t("You're the first one here.")}</Text>
-                    {onInvite && link(t('Invite someone ›'), onInvite, 'home-start-invite')}
-                </View>
-            ) : inviter ? (
-                <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 8 }}>
-                    <Text style={say} testID="home-start-inviter">{t('{name} invited you.', { name: inviter })}</Text>
-                    {link(t('Say hello ›'), onSayHello, 'home-start-hello', t('Say hello to {name}', { name: inviter }))}
-                </View>
-            ) : null}
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: 20 }}>
-                {link(tourLabel, onTour, 'home-start-look')}
-                {link(t('Not now'), onNotNow, 'home-start-skip', t('Skip the tour'))}
-            </View>
-        </View>
     );
 }

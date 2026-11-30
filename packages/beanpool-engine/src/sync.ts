@@ -3,7 +3,7 @@
 // Extracted from apps/server/src/state-engine.ts.
 
 import type Database from 'better-sqlite3';
-import { freeTagsOf, parseReachPeers, pollOtherOption } from '@beanpool/core';
+import { freeTagsOf, parseReachPeers, photoFocusFromStored, pollOtherOption } from '@beanpool/core';
 
 type Db = Database.Database;
 
@@ -570,6 +570,8 @@ export interface SyncCommunitySettings {
         core_settings_lock?: string | null;
         /** Whether members' locked contact lists are kept: `off`, or null for on, the default (apps/server config/contact-copies.ts). */
         contact_copies?: string | null;
+        /** The owners' welcome for new members, plain text, or null for none, the default (apps/server config/community-welcome.ts). */
+        community_welcome?: string | null;
     };
     /** Fields of the `node_config` row's object: the service area and the directory's switches. */
     directory: {
@@ -1135,6 +1137,8 @@ function postOfRow(row: any): MarketplacePost {
         ...(typeof row.tags === 'string' && row.tags ? { tags: row.tags.split(' ').filter(Boolean) } : {}),
         // The tags its author typed, as the main server holds them (apps/server engine/sync.ts postFreeTags): none said is none.
         ...(freeTagsOf(row.free_tags).length > 0 ? { freeTags: freeTagsOf(row.free_tags) } : {}),
+        // Each photo's focus, as the main server holds it (apps/server engine/sync.ts postPhotoFocus): none said is none.
+        ...(photoFocusFromStored(row.photo_focus) ? { photoFocus: photoFocusFromStored(row.photo_focus)! } : {}),
         // A member's copy from their own community, as the main server holds it (apps/server engine/sync.ts postShownFrom).
         ...(row.shown_from_host != null ? { shownFromHost: row.shown_from_host } : {}),
         ...(row.shown_from_post_id != null ? { shownFromPostId: row.shown_from_post_id } : {}),
@@ -1712,7 +1716,9 @@ export function exportSyncState(
             : db.prepare(`SELECT * FROM ${table}`).all() as any[];
 
     // Each member's preferences (holiday, notification settings, reminder defaults) travel with their row, in one query:
-    // every writer moves the member's updated_at, so a delta that carries a change carries the member (design G2b).
+    // every writer moves the member's updated_at, so a delta that carries a change carries the member (design G2b). All
+    // but one: the server's engine/asked-push.ts writes its daily stamp alone, so a standby takes that stamp only with the
+    // row's next change or a whole copy (a standby promoted that day may send one more of that push).
     const preferencesOf = new Map<string, Record<string, string>>();
     try {
         const prefRows = (delta

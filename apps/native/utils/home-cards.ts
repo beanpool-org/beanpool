@@ -30,13 +30,15 @@ import {
     knockStillAnswerable, capitalFirst, inviteAskNeedsLine, freePriceWords, FORUM_VISITOR_WORDS, forumPublicOn,
     copyFromLine, eventCopyOf, type ShownFromLine, reorderIds, newInstanceId, readChatSettings, homeChatPicked,
     HOME_BELL_SETTLE_MS, crowdBellDelayMs, createHomeBellSettle, isCrowdDoorbell, type HomeBellTimers,
-    FIRST_STEPS_WORDS, firstStepsCount, firstStepsLeft, firstStepsOver, welcomeDrawn, welcomeFacts as coreWelcomeFacts, type WelcomeFacts,
-    readerMayInvite, arrivingCards, keepArrivedCard, learnHomeLines, type HomeLearnCard, type LearnHomeOpens,
+    FIRST_STEPS_WORDS, firstStepsCount, firstStepsLeft, firstStepsOver, welcomeShape, type WelcomeShape, welcomeFacts as coreWelcomeFacts, type WelcomeFacts,
+    readerMayInvite, arrivingCards, keepArrivedCard, knowledgeToCheckLine, learnHomeLines, type HomeLearnCard, type LearnHomeOpens,
+    COMMUNITY_WELCOME_DISMISSED_KEY,
 } from '@beanpool/core';
 import { communityOrigin } from './community-origin';
 import { TIER_WORDS } from './trust-tier';
 import { toolHomeCardIds } from '../tools/index';
 import type { ShopHomeCard } from './shop';
+import type { PhotoFocus } from '@beanpool/core';
 import { eventHomeWhen } from './events';
 import {
     NEEDS_YOU_PRIORITY, buildNeedsYou, closesInWords, isOwnInviteChange,
@@ -68,11 +70,11 @@ export const HOME_DRAWN: ReadonlySet<HomeCardId> = new Set([
     ...toolHomeCardIds(),
 ]);
 /**
- * The doors the Learn card may open beyond a page and Learn (core learnHomeLines): the form (slice K4, app/learn/new.tsx), so an
- * owner's or admin's "Add the first thing…" is drawn. To check is K4's second part, not on the phone yet, so "N to check ›" is
- * not drawn and Home doesn't send `lands=learn` (the node sends `toCheck` only to an app that does).
+ * The doors the Learn card may open beyond a page and Learn (core learnHomeLines): To check (app/learn/check.tsx), so an
+ * owner's or admin's "N to check ›" is drawn, and the form (app/learn/new.tsx), so "Add the first thing…" is drawn. Home
+ * sends `lands=learn`, matching the web app.
  */
-export const LEARN_OPENS: LearnHomeOpens = { addFirst: true };
+export const LEARN_OPENS: LearnHomeOpens = { toCheck: true, addFirst: true };
 
 /** A tool's card this build draws: worked out on the phone from the tool's document, so the node sends nothing for it. */
 export const isToolHomeCard = (type: HomeCardId): boolean => type.startsWith('tool-') && HOME_DRAWN.has(type);
@@ -162,6 +164,8 @@ export interface HomeNeedsItem extends NeedsYouEntry { closesAt?: string }
 export interface HomeMarketItem {
     /** `price_c`: the price, whole hundredths of a Bean, only where Beans are on. */
     id: string; type: 'offer' | 'need'; title: string; category: string; price_c?: number; photoUrl: string | null; distanceKm?: number | null; bannerUrl?: string | null;
+    /** The focus of its photo, the part the tile keeps (core photo-focus.ts): only on a row whose photo has one. */
+    photoFocus?: PhotoFocus | null;
     /** A member's copy on the global community (@beanpool/core eventCopyOf): where it is from, and its price there in words. */
     shownCopy?: boolean | null; shownFrom?: ShownFromLine | null; shownPrice?: string | null;
     /** An Offer priced for each one (core per-item.ts): only on such a row, so every other row and an older node's read as they did. */
@@ -276,6 +280,11 @@ export interface HomeCards {
         joined7d?: number | null; eventsSoon?: number | null; commonsPot_c?: number | null;
         /** The pages Learn shows this member, from 1 (slice K7): absent at 0, where Learn is off, and from an older node. */
         knowledge?: number;
+        /**
+         * The owners' welcome for new members (onboarding S6, drawn by S7's card, core `communityWelcomeCard`), as they wrote
+         * it: to a member only, null where they wrote none, absent from a server from before it. Never translated.
+         */
+        welcome?: string | null;
     };
 }
 
@@ -550,6 +559,10 @@ export function cardOrder(layout: HomeLayout | null, pinned: readonly HomeCardId
         count.set(c.type, n + 1);
         placed.push(c);
     }
+    // The welcome tile is not arrangeable (DESIGN-onboarding-home-landing-fable.md §4.1, slice S5): it stands at the top of the
+    // list wherever a saved Home has it, under Needs you (and under a pinned Find your community), and leaves by its own buttons.
+    const welcome = placed.findIndex(c => c.type === 'start');
+    if (welcome > 0) placed.unshift(...placed.splice(welcome, 1));
     const order: HomeCardInstance[] = [{ id: FIXED_FIRST, type: FIXED_FIRST }, ...placed, { id: FIXED_LAST, type: FIXED_LAST }];
     if (!pinned.includes('find')) return order;
     const at = order[1]?.type === 'safety' ? 2 : 1;
@@ -558,8 +571,11 @@ export function cardOrder(layout: HomeLayout | null, pinned: readonly HomeCardId
 
 /** Whether a card can be removed: everything but `needs`, `community` and a pinned card (§1.3). */
 export const canRemoveCard = (type: HomeCardId, pinned: readonly HomeCardId[] = []): boolean => !FIXED.has(type) && !pinned.includes(type);
-/** Whether a card can be moved: the same cards; `needs` stays first, a pinned card under it, and `community` last. */
-export const canMoveCard = (type: HomeCardId, pinned: readonly HomeCardId[] = []): boolean => !FIXED.has(type) && !pinned.includes(type);
+/**
+ * Whether a card can be moved: the same cards; `needs` stays first, a pinned card under it, and `community` last. Welcome
+ * stays at the top too (S5, {@link cardOrder}).
+ */
+export const canMoveCard = (type: HomeCardId, pinned: readonly HomeCardId[] = []): boolean => !FIXED.has(type) && !pinned.includes(type) && type !== 'start';
 
 /**
  * The cards Arrange folds, in `order` (DESIGN-home-layout-fable.md §3.2): whatever is drawn now, and every other card on
@@ -699,6 +715,16 @@ export const resetLayout = (layout: HomeLayout | null, now: number): HomeLayout 
 export function dismissSafety(layout: HomeLayout | null, now: number): HomeLayout {
     const l = layout ?? defaultHomeLayout();
     return { ...l, dismissed: { ...l.dismissed, safety: at(now) }, updatedAt: at(now) };
+}
+
+/**
+ * The community's welcome was put away by its × (DESIGN-onboarding-home-landing-fable.md §4.3, slice S7): when, in the same
+ * `dismissed` map, under core's {@link COMMUNITY_WELCOME_DISMISSED_KEY}, so every device of the account follows. A Home never
+ * saved keeps the default list it was drawing (Welcome included): nothing else on it changes.
+ */
+export function dismissCommunityWelcome(layout: HomeLayout | null, now: number): HomeLayout {
+    const l = layout ?? defaultHomeLayout();
+    return { ...l, dismissed: { ...l.dismissed, [COMMUNITY_WELCOME_DISMISSED_KEY]: at(now) }, updatedAt: at(now) };
 }
 
 // Lines kept here and shown through t() where they are drawn (app/(tabs)/index.tsx, components/home).
@@ -875,6 +901,9 @@ export const canTailor = (answer: Pick<HomeAnswer, 'me'> | null | undefined): bo
  * draws (review of #1699, finding 5). With none yet, every type in the list is asked, and the answer says which stay.
  * Find your community is asked as before (by its pin, and wherever the list names it): the node builds it only where
  * its directory is, and keeping it keeps a local member's address what their first read's was, so a return is a 304.
+ * Where "Your way back in" is asked, Your Beans and Your deals are too, on the list or not (core `WAY_BACK_ASKS`): its
+ * schedule goes by the balance and an open deal, so it keeps the web's days whatever the member keeps on Home (review of
+ * #3341). Home draws only the list.
  */
 export function cardsToAsk(
     layout: HomeLayout | null, pinned: readonly HomeCardId[] = [], answer?: Pick<HomeAnswer, 'profile' | 'features'> & { cards?: HomeCards; me?: HomeMe | null } | null,
@@ -883,11 +912,7 @@ export function cardsToAsk(
     // has answered, the caller passes the global node's profile when the phone's copy says it is that one (index.tsx
     // `globalAsk`, §2.9); with nothing known, the node builds none it doesn't show (routes/home-answer.ts `shownHere`), and
     // once an answer is in hand only those it shows are asked (review of #1699, finding 5).
-    const base = layout ?? defaultHomeLayout();
-    return frameCardsToAsk(base, pinned).filter(id => {
-        const type = base.cards.find(l => l.id === id)?.type ?? id;
-        return HOME_DRAWN.has(type) && (!answer || type === 'find' || cardOnNode(type, answer));
-    });
+    return frameCardsToAsk(layout ?? defaultHomeLayout(), pinned, type => HOME_DRAWN.has(type) && (!answer || type === 'find' || cardOnNode(type, answer)));
 }
 
 /**
@@ -946,6 +971,8 @@ export interface HomeDrawContext {
     tourOver?: boolean;
     /** The tour was started again on this phone (Take the tour again) before the account's answer says "open". */
     tourOpen?: boolean;
+    /** BeanPool's part of the welcome was drawn first for another community on this phone (utils/welcome-part.ts): no tile here. */
+    welcomeElsewhere?: boolean;
     /** First steps' "Hear when someone answers you" (utils/notification-permission.ts `notifyStep`); absent or null: no such line. */
     notify?: boolean | null;
 }
@@ -967,12 +994,17 @@ export const tourOverFor = (answer: Pick<HomeAnswer, 'me'>, ctx: Pick<HomeDrawCo
     !!ctx.tourOver || tourEnded(answer.me?.tour);
 
 /**
- * Whether Welcome is drawn for this reader (DESIGN-home-default-fable.md §2.3, core `welcomeDrawn`): a member's, until the
- * tour ends (on the account, or on this phone just now), and at most seven days after joining. A join date not heard leaves
- * it to the tour alone.
+ * How the welcome tile is drawn for this reader (DESIGN-onboarding-home-landing-fable.md §4.2-§4.3, core `welcomeShape`): a
+ * member's, full for seven days after joining, then one band, until the tour ends or Got it (on the account, or on this phone
+ * just now). Never where BeanPool's part was drawn first for another community on this phone (`welcomeElsewhere`,
+ * utils/welcome-part.ts). A join date not heard keeps it full.
  */
-export const welcomeUp = (answer: Pick<HomeAnswer, 'me'>, ctx: Pick<HomeDrawContext, 'tourOver' | 'tourOpen' | 'now'> = {}): boolean =>
-    !!answer.me && welcomeDrawn(!ctx.tourOpen && tourOverFor(answer, ctx), answer.me.joinedAt, ctx.now ?? Date.now());
+export const welcomeShapeFor = (answer: Pick<HomeAnswer, 'me'>, ctx: Pick<HomeDrawContext, 'tourOver' | 'tourOpen' | 'now' | 'welcomeElsewhere'> = {}): WelcomeShape =>
+    !answer.me || ctx.welcomeElsewhere ? null : welcomeShape(!ctx.tourOpen && tourOverFor(answer, ctx), answer.me.joinedAt, ctx.now ?? Date.now());
+
+/** Whether the welcome tile is drawn at all, full or as its band ({@link welcomeShapeFor}). */
+export const welcomeUp = (answer: Pick<HomeAnswer, 'me'>, ctx: Pick<HomeDrawContext, 'tourOver' | 'tourOpen' | 'now' | 'welcomeElsewhere'> = {}): boolean =>
+    welcomeShapeFor(answer, ctx) !== null;
 
 /**
  * Welcome's lines (§2.3), from the one Home answer, by core's one rule for both apps (`welcomeFacts`, home-welcome.ts):
@@ -1009,7 +1041,7 @@ export interface StepLine {
  * The two lines First steps ends with on both nodes (DESIGN-home-default-fable.md §2.4, §2.9), each only where it applies:
  * "Keep your 12 words safe" while the node says the words are the only way back (`steps.words` false, or true once kept),
  * and "Hear when someone answers you" on a phone that has to ask (`notify`, utils/notification-permission.ts
- * `notifyStep`: null on Android 8 to 12, after a Not now, or where notifications can't load).
+ * `notifyStep`: null on Android 8 to 12, after the phone's no, or where notifications can't load; it stays through a Later).
  */
 function lastLines(steps: NonNullable<HomeCards['steps']>, notify: boolean | null | undefined): StepLine[] {
     const lines: StepLine[] = [];
@@ -1211,8 +1243,8 @@ export function cardsToDraw(answer: HomeAnswer, layout: HomeLayout | null, ctx: 
             case 'find': return isFindCard(c.find);
             case 'steps': return firstSteps(answer, ctx).show;
             case 'interests': return !!answer.me && (ctx.interests.length === 0 || ctx.tuneOpen);
-            // Welcome (DESIGN-home-default-fable.md §2.3): a member's only, never a visitor's, until the tour is done, Not now,
-            // or seven days after joining, whichever comes first (core `welcomeDrawn`). The picker offers it only then.
+            // The welcome tile (DESIGN-onboarding-home-landing-fable.md §4.1-§4.3): a member's only, never a visitor's, until the
+            // tour is done or Got it; full for seven days, a band after (core `welcomeShape`). The picker offers it only then.
             case 'start': return welcomeUp(answer, ctx);
             // A member's only, never a visitor's; a suspended member still learns the app.
             case 'tips': return !!answer.me && !!ctx.tipsUp;
@@ -1338,7 +1370,13 @@ export function mergeNeeds(
     // A vote lands on Commons → Decide: never on a node without it (the node sends none there; this keeps it so).
     const lands = (i: HomeNeedsItem) => i.target.to !== 'decide' || !features || decideOnNode(features);
     const fromNode = (node ?? []).filter(i => !phoneHas(i.kind) && !sameStanding(i) && lands(i))
-        .map((i): NeedsYouEntry => ({ kind: i.kind, count: i.count, accent: i.accent, label: i.kind === 'ask' ? capitalFirst(inviteAskNeedsLine(i.count)) : voteLabelHere(i, now), target: i.target }));
+        .map((i): NeedsYouEntry => ({
+            kind: i.kind,
+            count: i.count,
+            accent: i.accent,
+            label: i.kind === 'ask' ? capitalFirst(inviteAskNeedsLine(i.count)) : i.kind === 'learn' ? knowledgeToCheckLine(i.count) : voteLabelHere(i, now),
+            target: i.target,
+        }));
     const fromPhone = (local?.entries ?? []).map(e => {
         // One deal the node names too: its words carry the listing's title.
         // A standing deal's live line keeps the phone's own words (translated, the day count from this clock).
@@ -1628,4 +1666,14 @@ export function createDoorbellDebounce(
 /** Home's crowd rule for this member (index.tsx): who counts as a crowd's bell, and this device's own random wait. */
 export function homeCrowdFor(me: () => string | null | undefined): { is: (data: unknown) => boolean; delayMs: () => number } {
     return { is: data => isCrowdDoorbell(data, me()), delayMs: () => crowdBellDelayMs() };
+}
+
+/**
+ * What Home's answer says is live for the notifications card (slice N3, core `notifyLive`): the open deals (Your deals'
+ * `open`, asked with "Your way back in" whether or not the card is on Home) and the events with the member's own answer
+ * (Coming up's rows, where that card is asked). The member's listings and waiting lines are read from the phone itself
+ * (utils/db.ts getMyPosts, getMyLinesWaiting). Nothing new is asked of the node.
+ */
+export function homeNotifyLive(answer: { cards?: Pick<HomeCards, 'deals' | 'events'> } | null | undefined): { deals: number | null; events: HomeEventItem[] | null } {
+    return { deals: answer?.cards?.deals?.open ?? null, events: answer?.cards?.events?.items ?? null };
 }

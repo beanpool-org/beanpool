@@ -22,7 +22,7 @@ import { router, ErrorBoundary, useLocalSearchParams, useNavigation } from 'expo
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import {
     CONTACTS_LIMITS, addPeopleWords, cleanContactName, contactInviteAsk, contactInviteAskWords, contactInviteCancelWords, contactInviteCodes, contactInviteNoWords, contactInviteOut,
-    contactInviteWords, contactInvitedLine, emptyContactsList, forgetContactInvite, formatCount, formerContactsWords, linkContactToInvite, newContactId, putContact,
+    contactInviteWords, contactInvitedLine, emptyContactsList, forgetContactInvite, formatCount, formerContactsWords, linkContactToInvite, newContactId, nodeHomeOf, putContact,
     removeContact, removeEveryContact, t, tn, type Contact, type ContactInviteUsed, type ContactsList, type MyInviteSeen,
 } from '@beanpool/core';
 import { Alert } from '../utils/keyboard-alert';
@@ -35,10 +35,15 @@ import { communityLabel, contactsOf, contactsWhereWords, shareContactsFile, useC
 import { checkContactsHere, contactsKeptAt, editContacts, syncContacts } from '../utils/contacts-sync';
 import { setAsideDamaged } from '../utils/contacts-store';
 import { sameCommunity } from '../utils/push-pins';
-import { BLOCKLIST_UPDATED_EVENT, getBlockedUsers, unblockUser } from '../utils/blocklist';
-import { createConversationApi, getChattedWithMembers, getFriendsLocal } from '../utils/db';
+import { BLOCKLIST_UPDATED_EVENT, getBlockedUsers, unblockUser, withoutBlockedPeople } from '../utils/blocklist';
+import { createConversationApi, getChattedWithMembers, getFriendsLocal, isNoCopyInPlace } from '../utils/db';
 import { CONTACTS_FORMER_CHANGED_EVENT, deleteFormerCopies, formerNoticeHere, peopleToAdd, withPeopleAdded, type BeanPoolPerson } from '../utils/contacts-former';
-import { switchCommunity } from '../utils/use-communities';
+import { communitySwitchUnderWay, switchCommunity } from '../utils/use-communities';
+import { acrossRefusedWords, anchorUrl, existingChatRoute, messagePathOnPhone, openAcrossChat, startChatInPlace } from '../utils/message-anyone';
+import { messageInHeldCommunity, takeMessageAfterSwitch } from '../utils/message-after-switch';
+import { getPendingOnboarding } from '../utils/onboarding-state';
+import { useNodeStatus } from './NodeStatusContext';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { signedRequestWords } from '../components/signed-request-lines';
 import { cancelContactInvite, readMyInvites } from '../utils/contact-invites';
 import { useScreenKeyboardOffset } from '../components/useScreenKeyboardOffset';
@@ -60,7 +65,8 @@ export default function ContactsScreen() {
     const screenKeyboard = useScreenKeyboardOffset();
     const view = useContacts(identity);
     // Opened from Chat's "Import contacts" (no list yet), it starts on Import, and Back from there goes back to Chat.
-    const { start } = useLocalSearchParams<{ start?: string }>();
+    // Opened where the phone landed after Contacts' own Message moved it (utils/message-after-switch.ts): whom it was for.
+    const { start, message: messageAsked } = useLocalSearchParams<{ start?: string; message?: string }>();
     const startedOnImport = start === 'import';
     const [screen, setScreen] = useState<Screen>(startedOnImport ? { kind: 'import' } : { kind: 'list' });
     const [info, setInfo] = useState(false);
@@ -243,13 +249,17 @@ export default function ContactsScreen() {
         ));
     }
     // "Add people I've chatted with and my friends" (C6): everyone this phone has a chat of two with here, and the member's
-    // friends here, each once, linked by hand to this community; nobody already linked. One tap to count them, one to add.
+    // friends here, each once, linked by hand to this community; nobody already linked, and nobody blocked anywhere or blocked
+    // once (utils/blocklist.ts withoutBlockedPeople, slice S7b). One tap to count them, one to add.
     const addPeople = async () => {
         if (!anchor) return;
         let people: BeanPoolPerson[];
         try {
             const [chats, friends] = await Promise.all([getChattedWithMembers(identity.publicKey), getFriendsLocal(identity.publicKey)]);
-            people = [...chats, ...friends].map((p: { publicKey?: unknown; callsign?: unknown }) => ({ key: String(p.publicKey ?? ''), callsign: String(p.callsign ?? '') }));
+            const found = [...chats, ...friends].map((p: { publicKey?: unknown; callsign?: unknown; keys?: unknown }) => ({
+                key: String(p.publicKey ?? ''), callsign: String(p.callsign ?? ''), keys: Array.isArray(p.keys) ? p.keys.filter((k): k is string => typeof k === 'string') : [],
+            }));
+            people = (await withoutBlockedPeople(identity.publicKey, found)).map(({ key, callsign }) => ({ key, callsign }));
         } catch {
             Alert.alert(t('Contacts'), addPeopleWords.unread());
             return;
@@ -270,7 +280,7 @@ export default function ContactsScreen() {
         if (done && !yes) Alert.alert(t('Not linked'), contactInviteNoWords());
     };
     return shell(t('Contacts'), <>
-        <ListScreen view={view} list={list} busy={busy} me={identity.publicKey}
+        <ListScreen view={view} list={list} busy={busy} me={identity.publicKey} messageAsked={messageAsked ?? null}
             onOpen={(id) => { setCancelToo(false); setScreen({ kind: 'contact', id }); }} onAdd={() => setScreen({ kind: 'add' })} onImport={() => setScreen({ kind: 'import' })} onInfo={() => setInfo(true)}
             onRemoveAll={() => change((l) => removeEveryContact(l))} onAddPeople={anchor ? () => void addPeople() : null}
             onInvite={anchor ? setInviting : null} ask={(c) => (anchor ? contactInviteAsk(c, mine ?? [], isHere) : null)} onAnswer={(c, used, yes) => void answer(c, used, yes)} />
@@ -320,8 +330,10 @@ function saveFile(list: ContactsList | null) {
     ]);
 }
 
-function ListScreen({ view, list, busy, me, onOpen, onAdd, onImport, onInfo, onRemoveAll, onAddPeople, onInvite, ask, onAnswer }: {
+function ListScreen({ view, list, busy, me, messageAsked, onOpen, onAdd, onImport, onInfo, onRemoveAll, onAddPeople, onInvite, ask, onAnswer }: {
     view: ContactsView; list: ContactsList | null; busy: boolean; me: string;
+    /** The person a move to this community was for, as the landing named them (utils/message-after-switch.ts). */
+    messageAsked: string | null;
     onOpen: (id: string) => void; onAdd: () => void; onImport: () => void; onInfo: () => void; onRemoveAll: () => Promise<boolean>;
     /** "Add people I've chatted with and my friends" (C6); null where the phone is on no community of the member's. */
     onAddPeople: (() => void) | null;
@@ -356,6 +368,7 @@ function ListScreen({ view, list, busy, me, onOpen, onAdd, onImport, onInfo, onR
         ];
     }, [people, q]);
     const here = (community: string) => !!view.anchor && sameCommunity(community, view.anchor);
+    const { recheck } = useNodeStatus();
 
     const message = async (key: string) => {
         if (opening) return;
@@ -371,6 +384,88 @@ function ListScreen({ view, list, busy, me, onOpen, onAdd, onImport, onInfo, onR
             setOpening(null);
         }
     };
+    // Landed here after Message moved the phone to this community: the chat with that person opens, once, unless the member
+    // blocked them here (their row then says Blocked, with Unblock, as for anyone in the community in use).
+    useEffect(() => {
+        const key = view.anchor ? takeMessageAfterSwitch(me, view.anchor, messageAsked) : null;
+        if (!key) return;
+        void getBlockedUsers().catch(() => [] as string[]).then((list) => { if (!list.includes(key)) void message(key); });
+        // Only the community the phone landed in and the person named matter; `message` is this render's.
+    }, [me, view.anchor, messageAsked]);
+    // A contact in another community this phone holds: the chat starts and opens there in place, nothing switches (slice
+    // S2). Only when that community's copy can't be opened in place (not on the phone yet, a move or a delete under way)
+    // does Message move the phone there as before (S0, utils/message-after-switch.ts).
+    const messageThere = async (key: string, community: string) => {
+        if (opening) return;
+        setOpening(key);
+        // Started by the address the phone saved, held in place while it starts (utils/message-anyone.ts startChatInPlace): a
+        // chat of that community left a moment ago doesn't refuse it, and the copy closes as it lets go unless the chat holds it.
+        try {
+            const conv = await startChatInPlace(me, key, community);
+            setOpening(null);
+            router.push({ pathname: '/chat/[id]', params: { id: conv.id, community: conv.community, communityName: communityLabel(view, community) } });
+            return;
+        } catch (e: any) {
+            if (!isNoCopyInPlace(e)) {
+                setOpening(null);
+                const isOffline = !e?.message || /off-grid|network|fetch failed|failed to fetch|offline|timeout|abort/i.test(e.message);
+                Alert.alert(t('Error'), isOffline ? t('Connect to your community to start a chat.') : signedRequestWords(e.message));
+                return;
+            }
+        }
+        const moved = await messageInHeldCommunity(key, community, {
+            storage: AsyncStorage,
+            publicKey: me,
+            joinUnderWay: () => getPendingOnboarding().then((p) => !!p, () => true),
+            switchUnderWay: communitySwitchUnderWay,
+            switchTo: switchCommunity,
+            recheck,
+        });
+        setOpening(null);
+        // A switch that didn't happen says so, in the words the Communities list uses (useCommunities.switchTo).
+        if (moved !== 'switched') Alert.alert(t("Couldn't switch community"), t('Please try again.'));
+    };
+    // Message on a contact (slice S5 part 2, utils/message-anyone.ts; DESIGN-no-switch-messaging-fable.md §3): an existing
+    // chat with them wins (here, in a held community in place, or across), else the community the phone shares with them
+    // (the one in use first, then one it holds), else a chat across from their link. A refusal says why: someone blocked
+    // on this phone's own list (Marty 22 Nov, the S7 rule) is refused on every path, an existing chat included (#3354
+    // review), in the across path's words. Nothing it opens or makes is a chat the member can't write in now (the rule's
+    // invariant): a chat across they declined, or to someone in a community shared by any of its addresses, is no existing chat.
+    // Where it can't be said for certain whose the contact's address is, nothing opens: the question Contacts always asked for a
+    // community this phone isn't set to, to switch to that address (round 6), so no line is written where no one reads it.
+    const offerSwitch = (name: string, address: string) => {
+        const community = communityLabel(view, address);
+        Alert.alert(
+            t('Switch to this community'),
+            t('{name} is in {community}. Switch to {community} to message them?', { name, community }),
+            // A switch that fails says so, in the words the Communities list uses (useCommunities.switchTo).
+            [{ text: t('Cancel'), style: 'cancel' }, { text: t('Switch'), onPress: () => {
+                switchCommunity(address).catch((e) => Alert.alert(t("Couldn't switch community"), e?.message || t('Please try again.')));
+            } }],
+        );
+    };
+    const messageAnyone = async (c: Contact) => {
+        if (opening) return;
+        const links = c.links.map((l) => ({ community: l.community, key: l.key, name: c.name }));
+        setOpening(links[0]?.key ?? c.id);
+        const path = await messagePathOnPhone(me, links, view.communities).catch(() => ({ open: 'nothing' as const }));
+        setOpening(null);
+        if (path.open === 'blocked') Alert.alert(t('Message', undefined, 'button: write to'), t('You have blocked this user. Messaging is disabled.'));
+        // Nothing to open (the link's address isn't a community's, or a read failed): said, never a tap that does nothing.
+        else if (path.open === 'nothing') Alert.alert(t('Message', undefined, 'button: write to'), t('Please try again.'));
+        else if (path.open === 'existing') router.push(existingChatRoute(path.chat, await anchorUrl(), (community) => communityLabel(view, community)) as any);
+        else if (path.open === 'shared') await (here(path.community) ? message(path.key) : messageThere(path.key, path.community));
+        else if (path.open === 'switch') offerSwitch(c.name, path.community);
+        else if (path.open === 'across') {
+            setOpening(path.key);
+            const opened = await openAcrossChat(path).catch(() => ({ refused: 'no-community' as const }));
+            setOpening(null);
+            if ('chatId' in opened) router.push(`/outside-chat/${opened.chatId}`);
+            else if ('here' in opened) await message(opened.here);
+            else if (opened.refused === 'uncertain') offerSwitch(c.name, links.find((l) => nodeHomeOf(l.community) === path.home)?.community ?? `https://${path.home}`);
+            else Alert.alert(t('Message', undefined, 'button: write to'), acrossRefusedWords(opened.refused));
+        }
+    };
     const action = (c: Contact) => {
         const link = c.links.find((l) => here(l.community)) ?? c.links[0];
         if (!link) {
@@ -382,18 +477,12 @@ function ListScreen({ view, list, busy, me, onOpen, onAdd, onImport, onInfo, onR
                 </Pressable>
             );
         }
+        // Any community but the one in use: one Message, through the path rule (slice S5 part 2): an existing chat wins, else
+        // a community the phone holds (in place, S2), else a chat across from their link. No switch, no question.
         if (!here(link.community)) {
-            const community = communityLabel(view, link.community);
             return (
-                <Pressable accessibilityRole="button" style={styles.btn} onPress={() => Alert.alert(
-                    t('Switch to this community'),
-                    t('{name} is in {community}. Switch to {community} to message them?', { name: c.name, community }),
-                    // A switch that fails says so, in the words the Communities list uses (useCommunities.switchTo).
-                    [{ text: t('Cancel'), style: 'cancel' }, { text: t('Switch'), onPress: () => {
-                        switchCommunity(link.community).catch((e) => Alert.alert(t("Couldn't switch community"), e?.message || t('Please try again.')));
-                    } }],
-                )}>
-                    <Text style={styles.btnText}>{t('Open {community} ›', { community })}</Text>
+                <Pressable accessibilityRole="button" style={styles.go} disabled={opening !== null} onPress={() => void messageAnyone(c)}>
+                    <Text style={styles.goText}>{t('Message', undefined, 'button: write to')}</Text>
                 </Pressable>
             );
         }
@@ -408,7 +497,7 @@ function ListScreen({ view, list, busy, me, onOpen, onAdd, onImport, onInfo, onR
             );
         }
         return (
-            <Pressable accessibilityRole="button" style={styles.go} disabled={opening !== null} onPress={() => void message(link.key)}>
+            <Pressable accessibilityRole="button" style={styles.go} disabled={opening !== null} onPress={() => void messageAnyone(c)}>
                 <Text style={styles.goText}>{t('Message', undefined, 'button: write to')}</Text>
             </Pressable>
         );

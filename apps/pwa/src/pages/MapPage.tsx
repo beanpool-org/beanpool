@@ -12,8 +12,12 @@
 import { offerNeedSubmit } from '../lib/offer-need-submit';
 import { placelessListingNote, looksLikeStreetAddress, PLACE_WORDS, POLL_DAYS_DEFAULT, pollOtherLines, pollWeekGroupNote, pollWeekNotice, type PollDays } from '@beanpool/core';
 import { POST_TYPE_LINES, upperCase, feeOf, formatHundredths, parseHundredths } from '@beanpool/core';
+import { photoFocusByPhoto, photoFocusForPhotos, storedPhotoFocus, type PhotoFocus } from '@beanpool/core';
+import { PhotoFocusDialog } from '../components/PhotoFocusDialog';
+import { cardObjectPosition, usePhotoFocusByPhoto } from '../lib/photo-focus';
 import { carryTotalToEach, perItemCreateFields, perItemFeeLine, perItemLines, priceUnitsOffered, type PerItemField } from '@beanpool/core';
 import { PerItemFields } from '../components/PerItemFields';
+import { CashAlsoNeededField, ListingReachField, RepeatableField } from '../components/ListingFormFields';
 import { useMyArea, useNearbyLimits } from '../lib/member-area';
 import { useLearn } from '../lib/learn';
 import { usePollNextStart } from '../lib/poll-week';
@@ -76,6 +80,7 @@ import { ShowOnGlobalTick, TakeQuestionsTick, showEventOnGlobal, useTakeQuestion
 import { marked, useCommunityInfo, useFeatureMode, useReadsOwn } from '../lib/features';
 import { LocalCommunityLine } from '../components/LocalCommunityMark';
 import { PricingGuideModal } from '../components/PricingGuideModal';
+import { PhotosLeftOut, pickedPostPhotos, usePhotosLeftOut } from '../components/PostPhotoPicker';
 import type { ComposerDraft } from '../tools/builder';
 import { linkForumThing } from '../lib/forum';
 import { LOCAL_COMMUNITY_LINES, postRulesFor } from '@beanpool/core';
@@ -425,6 +430,15 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     const [newPostReachPeers, setNewPostReachPeers] = useState<string[]>([]);
     const [reachablePeerList, setReachablePeerList] = useState<ReachablePeer[]>([]);
     const [newPostPhotos, setNewPostPhotos] = useState<string[]>([]);
+    // Each photo's focus, the part its card keeps (core photo-focus.ts): held by the photo itself, so it goes wherever that photo
+    // goes in newPostPhotos (taken off, several picked at once, the list put in whole), and the Adjust dialog opens on the photo,
+    // not its place. And the focus an event edit opened with, to send only a change.
+    const newPostFocus = usePhotoFocusByPhoto();
+    const { resetFrom: resetNewPostFocus } = newPostFocus;
+    const eventFocusFrom = useRef<string | null>(null);
+    // The form's photos cleared (a post made, a form reset): their focus goes with them.
+    useEffect(() => { if (newPostPhotos.length === 0) resetNewPostFocus([]); }, [newPostPhotos.length, resetNewPostFocus]);
+    const [photosLeftOut, notePhotosLeftOut] = usePhotosLeftOut(newPostPhotos.length);
     const [composerShop, setComposerShop] = useState<ShopToggleState>({ kind: 'hidden' });
     const [composerInShop, setComposerInShop] = useState(false);
     const cancelDraftShopRef = useRef<(() => void) | null>(null);
@@ -692,6 +706,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         setNewPostReach('local');
         setNewPostReachPeers([]);
         setNewPostPhotos(openDraft.photos ?? []);
+        notePhotosLeftOut(0, 0); // a list put in whole is no pick: no 'left out' line (review of #3391)
+        resetNewPostFocus(openDraft.photos ?? []); // and no focus: a tool's photos carry none (review of #3390)
         setAudienceScope('public');
         setTargetGroupId('');
         setPostLat(null);
@@ -1260,7 +1276,10 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         if (errors.size > 0) return;
 
         const id = eventEdit.id;
-        const payload = eventEditPayload(eventEdit.before, currentEventForm());
+        const payload: Parameters<typeof updateMarketplacePost>[2] = eventEditPayload(eventEdit.before, currentEventForm());
+        // Its photo's focus, when the host changed it (or the photos, which carry their focus with them on the node).
+        const focusNow = newPostFocus.forPhotos(newPostPhotos);
+        if (storedPhotoFocus(focusNow) !== eventFocusFrom.current) payload.photoFocus = focusNow;
         if (Object.keys(payload).length === 0) {
             closeEventForm();
             onNavigate?.('marketplace', id);
@@ -1324,6 +1343,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 description: newPostDescription.trim(),
                 ...(eventOnline ? { eventOnline: true } : { lat: postLat!, lng: postLng! }),
                 photos: newPostPhotos,
+                ...focusBody(),
                 audienceScope: eventAudienceScope,
                 ...(eventAudienceScope === 'group' && targetGroupId ? { targetGroupId } : {}),
                 ...eventClockBody(eventStart, eventEnd, eventOnline, zone),
@@ -1501,6 +1521,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 ...(audienceScope !== 'group' && newPostReach === 'peers' ? { reachPeers: newPostReachPeers } : {}),
                 ...(postLat != null && postLng != null ? { lat: postLat, lng: postLng } : {}),
                 photos: newPostPhotos,
+                ...focusBody(),
                 audienceScope,
                 ...(newPostTags.length > 0 ? { tags: newPostTags } : {}),
                 ...(newPostFreeTags.length > 0 ? { freeTags: newPostFreeTags } : {}),
@@ -2088,6 +2109,12 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             setNewPostTitle(form.title);
             setNewPostDescription(form.description);
             setNewPostPhotos(form.photos);
+            notePhotosLeftOut(0, 0);
+            // The list put in whole: each photo's focus as the event holds it, held by photo, and that list read the same way,
+            // so an edit that changes nothing sends nothing.
+            const eventFocus = (source as { photoFocus?: unknown }).photoFocus;
+            resetNewPostFocus(form.photos, eventFocus);
+            eventFocusFrom.current = storedPhotoFocus(photoFocusForPhotos(form.photos, photoFocusByPhoto(form.photos, eventFocus)));
             setEventStart(form.start);
             setEventEnd(form.end);
             setEventRepeat(form.repeat ?? 'never');
@@ -2267,15 +2294,29 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         );
     }
 
+    /** The form's focus points for the post's body: named only when the member set one (core photo-focus.ts). */
+    function focusBody(): { photoFocus?: Array<PhotoFocus | null> } {
+        const list = newPostFocus.forPhotos(newPostPhotos);
+        return list ? { photoFocus: list } : {};
+    }
+
     function renderPhotoPicker(required: boolean) {
         return (
             <div className="mb-5">
                 <div className="flex gap-2 flex-wrap items-center">
                     {newPostPhotos.map((photo, i) => (
                         <div key={i} className="relative">
-                            <img src={photo} alt={t('photo {n}', { n: i + 1 })} className="w-16 h-16 object-cover rounded-xl border border-nature-200 shadow-sm" />
                             <button
-                                onClick={() => setNewPostPhotos(prev => prev.filter((_, j) => j !== i))}
+                                type="button"
+                                data-testid={`photo-adjust-${i}`}
+                                onClick={() => newPostFocus.open(photo)}
+                                aria-label={t('Choose what the card shows')}
+                                className="block p-0 border-0 bg-transparent rounded-xl cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                            >
+                                <img src={photo} alt={t('photo {n}', { n: i + 1 })} className="w-16 h-16 object-cover rounded-xl border border-nature-200 shadow-sm" />
+                            </button>
+                            <button
+                                onClick={() => { setNewPostPhotos(prev => prev.filter((_, j) => j !== i)); newPostFocus.removed(); }}
                                 aria-label={t('Remove photo')}
                                 className="absolute -top-1.5 -right-1.5 w-6 h-6 bg-bp-danger-fill hover:bg-bp-danger-hover border-none rounded-full text-bp-danger-on text-[11px] font-bold cursor-pointer flex items-center justify-center shadow-md transition-colors transform hover:scale-110"
                             >
@@ -2289,38 +2330,44 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                             <input
                                 type="file"
                                 accept="image/*"
+                                multiple
                                 className="hidden"
                                 onChange={(e) => {
-                                    const file = e.target.files?.[0];
-                                    if (!file) return;
-                                    const reader = new FileReader();
-                                    reader.onload = () => {
-                                        const img = new Image();
-                                        img.onload = () => {
-                                            const canvas = document.createElement('canvas');
-                                            const MAX = 800;
-                                            let w = img.width, h = img.height;
-                                            if (w > h) { if (w > MAX) { h = Math.round(h * MAX / w); w = MAX; } }
-                                            else { if (h > MAX) { w = Math.round(w * MAX / h); h = MAX; } }
-                                            canvas.width = w; canvas.height = h;
-                                            canvas.getContext('2d')!.drawImage(img, 0, 0, w, h);
-                                            const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
-                                            setNewPostPhotos(prev => [...prev.slice(0, 4), dataUrl]);
-                                        };
-                                        img.src = reader.result as string;
-                                    };
-                                    reader.readAsDataURL(file);
+                                    // Several in one go, up to the room left, each through the same 800 px redraw, in the order picked.
+                                    const files = Array.from(e.target.files ?? []);
                                     e.target.value = '';
+                                    if (files.length === 0) return;
+                                    const before = newPostPhotos.length;
+                                    void pickedPostPhotos(files, 5 - before).then((picked) => {
+                                        if (picked.photos.length > 0) setNewPostPhotos(prev => [...prev, ...picked.photos].slice(0, 5));
+                                        // The photos this pick added open Adjust by themselves, one after another (Marty, 28 Nov 2026).
+                                        newPostFocus.added(picked.photos);
+                                        notePhotosLeftOut(picked.leftOut, Math.min(5, before + picked.photos.length));
+                                    });
                                 }}
                             />
                         </label>
                     )}
                 </div>
+                <PhotosLeftOut leftOut={photosLeftOut} />
                 <p className={`text-xs font-semibold mt-2 uppercase tracking-wide ${required && validationErrors.has('photos') && newPostPhotos.length === 0 ? 'text-red-500' : 'text-nature-400'}`}>
                     {newPostPhotos.length === 0
                         ? (required ? t('0/5 photos (at least 1 required)') : t('0/5 photos (optional)'))
                         : t('{n}/5 photos', { n: newPostPhotos.length })}
                 </p>
+                {newPostPhotos.length > 0 && (
+                    <p className="m-0 mt-1 text-sm text-nature-600 dark:text-nature-300">{t('Tap a photo to choose what its card shows.')}</p>
+                )}
+                {newPostFocus.adjusting !== null && newPostPhotos.includes(newPostFocus.adjusting) && (
+                    <PhotoFocusDialog
+                        src={newPostFocus.adjusting}
+                        focus={newPostFocus.at(newPostFocus.adjusting)}
+                        step={newPostFocus.step}
+                        onCancel={newPostFocus.close}
+                        onDone={newPostFocus.done}
+                        onSkip={newPostFocus.skip}
+                    />
+                )}
                 {visitorNote && (
                     <p data-testid="composer-visitor-note" className="m-0 mt-2 text-sm text-nature-600 dark:text-nature-300">{visitorNote}</p>
                 )}
@@ -2690,6 +2737,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                     photo={previewPost.photos?.[0]}
                                     fallback={<span className={LIST_PHOTO_FILL}><CategoryTile category={previewPost.category} kind="listing" size="thumb" /></span>}
                                     alt="" className={`${LIST_PHOTO_FILL} object-cover`}
+                                    style={cardObjectPosition(previewPost, previewPost.photos?.[0])}
                                 />
                             </div>
                             <div className={LIST_TEXT}>
@@ -3554,8 +3602,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                     // The fee as the node takes it: core feeOf, whole hundredths, truncated once.
                                     const net = parsed - feeOf(parsed);
                                     return newPostType === 'offer'
-                                        ? t('1.5% fee: You will receive {amount} B.', { amount: formatHundredths(net) })
-                                        : t('1.5% fee: Fulfiller receives {amount} B.', { amount: formatHundredths(net) });
+                                        ? t('1.5% fee: You will receive {amount} Beans.', { amount: formatHundredths(net) })
+                                        : t('1.5% fee: Fulfiller receives {amount} Beans.', { amount: formatHundredths(net) });
                                 }
                                 return t('1.5% transaction fee funds community projects & solvency.');
                             })()}{' '}<span className="text-amber-600 dark:text-amber-500 font-bold underline decoration-dotted underline-offset-2 ml-1">{t('Learn more ⓘ')}</span>
@@ -3564,41 +3612,20 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
 
                         {/* Repeatable toggle: not on Each, where the count takes its place (DESIGN-per-item-price-fable.md D4) */}
                         {!eachChosen && (
-                        <label className="flex items-center gap-3 text-sm font-medium text-nature-700 dark:text-nature-400 cursor-pointer py-2 px-1 mb-1">
-                            <input
-                                type="checkbox"
+                            <RepeatableField
                                 checked={newPostRepeatable}
-                                onChange={e => setNewPostRepeatable(e.target.checked)}
-                                className="w-5 h-5 rounded border-nature-300 text-blue-600 focus:ring-blue-500 shadow-sm accent-blue-600 cursor-pointer transition-all"
+                                onChange={setNewPostRepeatable}
+                                testId="composer-repeatable"
                             />
-                            {t('🔁 Repeatable — keep listing active for ongoing bookings')}
-                        </label>
                         )}
 
-                        {/* #108 Cash-also-needed toggle. The nudge sits directly under the box, because the
-                            moment of ticking is where the rule actually lands. No amount field by design:
-                            the app can escrow beans, not cash, and a figure would imply it settles money it
-                            never touches. On a Need the poster is the one who pays, so the same flag reads the
-                            other way round there, in the phone's words (Marty, 14 Nov 2026). */}
-                        <label className="flex items-center gap-3 text-sm font-medium text-nature-700 dark:text-nature-400 cursor-pointer py-2 px-1">
-                            <input
-                                type="checkbox"
-                                checked={newPostCashAlsoNeeded}
-                                onChange={e => setNewPostCashAlsoNeeded(e.target.checked)}
-                                className="w-5 h-5 rounded border-nature-300 text-amber-600 focus:ring-amber-500 shadow-sm accent-amber-600 cursor-pointer transition-all"
-                            />
-                            {newPostType === 'need' ? t("💸 I'll pay cash too — for fuel or materials") : t('💸 Cash also needed — for fuel or materials')}
-                        </label>
-                        {newPostCashAlsoNeeded && (
-                            <p className="text-[13px] leading-snug text-amber-700 dark:text-amber-500 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl px-3 py-2 mb-1">
-                                {newPostType === 'need' ? t('Cash covers fuel or materials the helper buys — at cost, not their time or tools.') : <Sentence
-                                    text={t('Cash is for fuel and consumables you paid for — {notTools}. At cost, no markup. Agree the details in chat; the app never handles the money.')}
-                                    parts={{
-                                        notTools: <strong>{t('not your time, not your tools')}</strong>
-                                    }}
-                                />}
-                            </p>
-                        )}
+                        {/* #108 Cash-also-needed toggle (shared with edit form). */}
+                        <CashAlsoNeededField
+                            checked={newPostCashAlsoNeeded}
+                            onChange={setNewPostCashAlsoNeeded}
+                            type={newPostType === 'need' ? 'need' : 'offer'}
+                            testId="composer-cash-also-needed"
+                        />
 
                         {newPostType === 'offer' && audienceScope === 'public' && composerShop.kind !== 'hidden' && (
                             <div className="py-2 px-1">
@@ -3611,87 +3638,16 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                             </div>
                         )}
 
-                        {/* #143 step 4 — how far this listing travels. Shown ONLY when this community actually has
-                            trading partners: a reach chooser on a node with no peers is a decision about nothing.
-                            Default stays "Stays here", because a member who has never heard of federation has not
-                            agreed to their listing appearing somewhere else.
-
-                            THE COPY IS ABOUT TRAVEL, NOT VISIBILITY, and that distinction is the whole point. This
-                            read "Who can see this?" over a "Just here" button, which promises more than the code
-                            keeps: reach decides what this node hands a PEER that asks over libp2p, and every board
-                            has always been a public HTTPS read, so anyone with the node's URL can list every active
-                            listing regardless. That is by design (Rule 9 — reach is a discovery filter, not an
-                            access control), so the honest fix is the words, not a guarantee we cannot make. */}
-                        {audienceScope !== 'group' && reachablePeerList.length > 0 && (
-                            <div className="py-2 px-1">
-                                <label id="reach-chooser-label" className="block text-sm font-medium text-nature-700 dark:text-nature-300 mb-1.5">{t('Where does this travel?')}</label>
-                                {/* role="group" with aria-pressed toggles, NOT role="radiogroup" with role="radio"
-                                    (review suggestion, departed from deliberately): a radiogroup promises arrow-key
-                                    navigation between options, and implementing the role without the keys leaves a
-                                    screen-reader user told "1 of 3" by a control that does not respond to arrows.
-                                    A labelled group of pressed-state buttons is complete exactly as written. */}
-                                <div className="flex gap-2" role="group" aria-labelledby="reach-chooser-label">
-                                    {([
-                                        { value: 'local' as const, label: t('🏠 Stays here') },
-                                        { value: 'peers' as const, label: t('🤝 Chosen') },
-                                        { value: 'everywhere' as const, label: t('🌏 Everywhere') },
-                                    ]).map(opt => (
-                                        <button
-                                            key={opt.value}
-                                            type="button"
-                                            onClick={() => setNewPostReach(opt.value)}
-                                            aria-pressed={newPostReach === opt.value}
-                                            className={`flex-1 text-xs font-medium rounded-xl px-2 py-2.5 border transition-all min-h-[44px] ${
-                                                newPostReach === opt.value
-                                                    ? 'bg-nature-700 dark:bg-nature-600 text-white border-nature-700 dark:border-nature-500 shadow-sm'
-                                                    : 'bg-white dark:bg-nature-800 text-nature-700 dark:text-nature-300 border-nature-300 dark:border-nature-700'
-                                            }`}
-                                        >
-                                            {opt.label}
-                                        </button>
-                                    ))}
-                                </div>
-                                {newPostReach === 'peers' && (
-                                    <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label={t('Communities this listing is aimed at')}>
-                                        {reachablePeerList.map(p => {
-                                            const on = newPostReachPeers.includes(p.peerId);
-                                            return (
-                                                <button
-                                                    key={p.peerId}
-                                                    type="button"
-                                                    onClick={() => setNewPostReachPeers(prev =>
-                                                        on ? prev.filter(x => x !== p.peerId) : [...prev, p.peerId])}
-                                                    aria-pressed={on}
-                                                    className={`text-xs rounded-full px-3 py-2 border transition-all min-h-[36px] ${
-                                                        on
-                                                            ? 'bg-nature-700 dark:bg-nature-600 text-white border-nature-700 dark:border-nature-500'
-                                                            : 'bg-white dark:bg-nature-800 text-nature-700 dark:text-nature-300 border-nature-300 dark:border-nature-700'
-                                                    }`}
-                                                >
-                                                    {on ? '✓ ' : ''}{p.callsign || t('Peer {id}', { id: p.peerId.slice(-8) })}
-                                                </button>
-                                            );
-                                        })}
-                                    </div>
-                                )}
-                                {/* "Chosen" with nothing ticked is a real dead end — the listing silently stays home —
-                                    so it reads as a warning rather than as neutral help text. Not a blocking error:
-                                    staying home is a valid outcome, and refusing the post would be worse than
-                                    honouring the safe default. */}
-                                <p className={`text-[13px] leading-snug mt-1.5 ${
-                                    newPostReach === 'peers' && newPostReachPeers.length === 0
-                                        ? 'text-amber-600 dark:text-amber-400 font-medium'
-                                        : 'text-nature-500 dark:text-nature-400'
-                                }`}>
-                                    {newPostReach === 'local'
-                                        ? t("Stays on this community's board.")
-                                        : newPostReach === 'everywhere'
-                                            ? t('Appears on the board of every community you trade with, and they can buy it.')
-                                            : newPostReachPeers.length > 0
-                                                ? t('Appears on the board of the communities you ticked.')
-                                                : t('⚠️ Tick at least one community, or it stays here.')}
-                                </p>
-                            </div>
+                        {/* #143 step 4 — how far this listing travels (shared with edit form). */}
+                        {audienceScope !== 'group' && (
+                            <ListingReachField
+                                reach={newPostReach}
+                                onReachChange={setNewPostReach}
+                                reachPeers={newPostReachPeers}
+                                onReachPeersChange={setNewPostReachPeers}
+                                peerList={reachablePeerList}
+                                testId="composer-reach"
+                            />
                         )}
 
                         {/* Description */}

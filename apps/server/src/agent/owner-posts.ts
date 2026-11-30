@@ -772,7 +772,7 @@ const STOPPED_MEANWHILE = 'This assistant was disconnected, or may no longer pos
  * "May post for me", and the owners' switch "Allow AI assistants" still on. Read again after any wait (photo fetches, uploads).
  */
 export function grantMayStillPost(grant: AgentGrant, now = Date.now()): boolean {
-    if (getLocalConfig().aiAssistantsAllowed === false) return false;
+    if (getLocalConfig().aiAssistantsAllowed !== true) return false; // off unless an owner turned it on (risk 3)
     const live = grantStillLive(grant.id, now);
     if (!live || live.role !== 'owner' || live.member !== grant.member) return false;
     const oauth = listOAuthGrants(now).find((g) => g.id === grant.id);
@@ -930,9 +930,14 @@ function createPoll(grant: AgentGrant, args: Record<string, unknown>): ToolResul
     }
 }
 
-/** The photo rule every create states, since its schema cannot require "one of three" (schemaRequired). */
+/**
+ * The photo rule every create states, since its schema cannot require "one of three" (schemaRequired). Whose a photo must be:
+ * "Only pictures the member took, owns or may use." (DESIGN-learn-web-pictures-fable.md Question 4, slice 1; Marty, 22 Nov 2026,
+ * "All six of Fable's picks"): the Market keeps taking photo_urls as it does, with this one sentence. It stays after the first
+ * sentence, which owner-seeds.ts ONE_PICTURE cuts for a group's or an enterprise's one picture.
+ */
 const PHOTOS_RULE = `1 to ${AGENT_POST_PHOTOS_MAX} photos are required, from photo_urls, photo_ids and photos together; the server makes each `
-    + `${PHOTO_MAX_SIDE} px with no metadata, as the apps do. Never a photo of people you were not given to post`;
+    + `${PHOTO_MAX_SIDE} px with no metadata, as the apps do. Only pictures the member took, owns or may use. Never a photo of people you were not given to post`;
 const PHOTOS_SCHEMA = {
     type: 'array', maxItems: AGENT_POST_PHOTOS_MAX,
     items: { type: 'string', description: 'a JPEG or WebP image as base64 (data:image/jpeg;base64,… or the bare base64)' },
@@ -1075,6 +1080,8 @@ export const OWNER_POST_TOOLS: AgentTool[] = [
         ownerOnly: true,
         posts: true,
         write: true,
+        // photo_urls: this server fetches any public address it is given.
+        openWorld: true,
         // Read each time the tools are listed (agent/mcp-route.ts): whether a price is required follows the Beans switch.
         get inputSchema() { return ownerListingSchema(); },
         outputSchema: POST_OUT,
@@ -1089,6 +1096,8 @@ export const OWNER_POST_TOOLS: AgentTool[] = [
         ownerOnly: true,
         posts: true,
         write: true,
+        // photo_urls: this server fetches any public address it is given.
+        openWorld: true,
         get inputSchema() { return ownerListingSchema(); },
         outputSchema: POST_OUT,
         // As the owner only: an enterprise's Need is create_enterprise_listing's.
@@ -1103,6 +1112,8 @@ export const OWNER_POST_TOOLS: AgentTool[] = [
         ownerOnly: true,
         posts: true,
         write: true,
+        // photo_urls: this server fetches any public address it is given.
+        openWorld: true,
         inputSchema: {
             type: 'object',
             properties: {
@@ -1169,6 +1180,8 @@ export const OWNER_POST_TOOLS: AgentTool[] = [
         ownerOnly: true,
         posts: true,
         write: true,
+        // photo_urls: this server fetches any public address it is given.
+        openWorld: true,
         // Read each time the tools are listed, as create_offer's: whether a price is required follows the Beans switch.
         get inputSchema() { return enterpriseListingSchema(); },
         outputSchema: POST_OUT,
@@ -1854,6 +1867,8 @@ export const OWNER_TEND_TOOLS: AgentTool[] = [
         ownerOnly: true,
         posts: true,
         write: true,
+        // photo_urls: this server fetches any public address it is given.
+        openWorld: true,
         inputSchema: {
             type: 'object',
             properties: {

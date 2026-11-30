@@ -14,7 +14,10 @@
  * - **Write, then confirm; receipts owed before the confirm** (syncOutsideMail): each item fetched is checked here again,
  *   gated (core gateOutsideItem), written, and only then confirmed (which deletes it at the server); a write that fails
  *   is never confirmed. The receipt for a line written is owed in this browser before the confirm, and posted by this round
- *   or the next until my server takes it (flushReceipts), so no stop between the confirm and the receipt loses it.
+ *   or the next until my server takes it (flushReceipts), so no stop between the confirm and the receipt loses it. A line
+ *   the member-here mark let in (slice S5), and every later line of its chat, is owed but HELD (core outsideReceiptWhen;
+ *   Marty, 22 Nov 2026): sent only once the member accepts, answers or opens that chat ({@link heldReceiptsOn}), never for a
+ *   sender blocked meanwhile, so its sender sees Sent, as a blocked sender does, until then. The phone's rule.
  * - **Typed words never lost** ({@link sendFromBox}): the box empties only once the line is kept here.
  *
  * **Each device for itself** (X2b: scratch/fable-design/decisions/DECISION-outside-door.md; the phone's X2b, the same
@@ -42,15 +45,16 @@
  * whenever it was kept for another address, so this browser never signs as a community it no longer talks to.
  */
 import {
-    ADDRESS_CARD_NAME_MAX, OUTSIDE_DEVICE_ID, addressCardName, addressCardVerifies, audienceOf, gateOutsideItem, isOutsideChangeKind, newDmMessageId, newOutsideDeviceId,
-    nodeHomeOf, openOutsideChange, openOutsideLine, outsideChangeVerdict, outsideLineReportedWords, outsideLineShown, outsideReceiptPayload, readRelayEnvelope, relayConversationId,
-    relayEnvelopeVerifies, relayPayloadHash, sealOutsideChange, sealOutsideLine, t, type AddressCard, type OutsideChange, type OutsideChangeKind, type RelayEnvelope,
-    type RelayEnvelopeFields, type RelayItem,
+    ADDRESS_CARD_NAME_MAX, OUTSIDE_DEVICE_ID, addressCardName, addressCardVerifies, audienceOf, gateOutsideItem, heldFromMemberHere, isOutsideChangeKind, newDmMessageId, newOutsideDeviceId,
+    nodeHomeOf, openOutsideChange, openOutsideLine, outsideChangeVerdict, outsideHeldReceipts, outsideLineReportedWords, outsideLineShown, outsideReceiptPayload, outsideReceiptWhen,
+    readRelayEnvelope, relayConversationId, relayEnvelopeVerifies, relayPayloadHash, requestsHereOfMail, sealOutsideChange, sealOutsideLine, t, type AddressCard, type OutsideChange,
+    type OutsideChangeKind, type OutsideReceiptAction, type RelayEnvelope, type RelayEnvelopeFields, type RelayItem,
 } from '@beanpool/core';
 import { nodeAddress, signAddressCardFor, signedMailFetch, signRelayEnvelopeFor } from './api';
 import { accountEpoch, accountEpochHolds, onAccountEpochEnd } from './account-epoch';
 import { communityInfoOnce } from './visitor-lobby-gate';
-import { getBlocklistStatus, isUserBlocked, loadBlocklist } from './blocklist';
+import { getBlocklistStatus, isUserBlocked, loadBlocklist, unblockedInThisPage } from './blocklist';
+import { letInOnWeb } from './let-in';
 import { loadIdentity, type BeanPoolIdentity } from './identity';
 import { outsideChatStore, outsideCommunityOf, type OutsideChat, type OutsideChatStore, type OutsideLineState } from './outside-chat-store';
 
@@ -61,6 +65,25 @@ export const DEVICE_META = 'device';
 const HOME_META = 'home';
 const HOME_FRESH_MS = 60 * 60_000;
 const PAGES_MAX = 10;
+/**
+ * How long a first line waits at my server while whether its sender was let in can't be read (#3366 review N1): at most
+ * WAIT_ROUNDS_MAX rounds, and at most WAIT_MS since this browser first left it, whichever comes first; then the door's rule
+ * meets it as before (not let in: dropped and confirmed). A round counts only WAIT_ROUND_GAP_MS or more after the last one
+ * that counted: rounds run every 15 s while Messages shows, and again at each chat opened, so three could pass in seconds.
+ */
+const WAIT_ROUNDS_MAX = 3;
+const WAIT_ROUND_GAP_MS = 60_000;
+const WAIT_MS = 30 * 60_000;
+/**
+ * At most this many lines wait at once, half a page of my server's mail (relay-mail.ts MAIL_FETCH_PAGE, 50): past it the
+ * oldest waiting are dropped as before, so a page with more behind it always confirms some, and the round reaches what is
+ * behind them (a line in a chat already open, a change, a blob) in the same round (#3366 review N1).
+ */
+const WAITING_MAX = 25;
+/** Where the waits are kept, per community and account, so a reload doesn't start them again. */
+const WAIT_META = 'waiting';
+/** A wait is kept no longer than my server keeps its item (relay-mail.ts MAIL_HELD_DAYS, 30), and a day. */
+const WAIT_KEPT_MS = 31 * 24 * 60 * 60_000;
 const RESEND_WITHIN_MS = 6 * 24 * 60 * 60_000;
 /** A receipt stays owed while its sender's server keeps its line's row (relay-outbox.ts OUTBOX_KEPT_MS). */
 const RECEIPT_KEPT_MS = 30 * 24 * 60 * 60_000;
@@ -77,6 +100,18 @@ export interface OutsideMailContext {
     store: OutsideChatStore;
     /** Whether the account blocked this key. Throws when that can't be known: the item then waits, unconfirmed. */
     isBlocked: (key: string) => Promise<boolean>;
+    /** Whether the member unblocked this key in this page (lib/blocklist.ts unblockedInThisPage): a doubt, as the phone's `once`. Left out: never. */
+    unblocked?: (key: string) => boolean;
+    /**
+     * Whether the member let this sender in (let in once, S5 part 3: lib/let-in.ts letInOnWeb, core's rule over this
+     * community's facts, a block first): their first line across, with no chat here, opens one, door open or not. One per
+     * round, read at its first ask. Null: not known this round (a read it needs failed, and may pass later; never a
+     * refusal), so a first line the door would drop waits at my server, unconfirmed, for a later round (#3366 review F2),
+     * within its bound (WAIT_ROUNDS_MAX, WAIT_MS, WAITING_MAX: #3366 review N1). Each of its reads has its own time limit,
+     * well inside the round's (lib/let-in.ts LET_IN_TIME; #3366 review N2): one that doesn't answer is a read that failed,
+     * so it never ends the round at that line. Left out: nobody is.
+     */
+    letIn?: (key: string) => Promise<boolean | null>;
     signal?: AbortSignal;
     /**
      * Whether this still acts for the account and the community it was made for ({@link outsideContext}): false once the
@@ -156,7 +191,7 @@ function boundedBySignal(ctx: OutsideMailContext): OutsideMailContext {
     };
     const store = Object.fromEntries(Object.entries(ctx.store).map(([k, v]) =>
         [k, typeof v === 'function' ? bound((...a: unknown[]) => (v as (...a: unknown[]) => Promise<unknown>).apply(ctx.store, a)) : v]));
-    return { ...ctx, store: store as OutsideChatStore, isBlocked: bound(ctx.isBlocked) };
+    return { ...ctx, store: store as OutsideChatStore, isBlocked: bound(ctx.isBlocked), ...(ctx.letIn ? { letIn: bound(ctx.letIn) } : {}) };
 }
 
 /**
@@ -223,7 +258,7 @@ export async function chatsShown(ctx: Pick<OutsideMailContext, 'identity' | 'sto
  * A chat begun from someone's card (components/AddressCardPanel.tsx): opened here, a declined one too, and its id. Null, with
  * nothing changed, when the account blocked them. The phone's openChatFromCard.
  */
-export async function openChatFromCard(ctx: Pick<OutsideMailContext, 'identity' | 'store' | 'isBlocked'>, card: Pick<AddressCard, 'key' | 'home' | 'name'>): Promise<string | null> {
+export async function openChatFromCard(ctx: Pick<OutsideMailContext, 'identity' | 'store' | 'isBlocked'>, card: Pick<AddressCard, 'key' | 'home'> & { name: string | null }): Promise<string | null> {
     if (await ctx.isBlocked(card.key)) return null;
     const chatId = relayConversationId(ctx.identity.publicKey, card.key);
     await ctx.store.openChat(ctx.identity.publicKey, chatId, { key: card.key, home: card.home, name: card.name });
@@ -236,6 +271,38 @@ export async function doorOpen(ctx: Pick<OutsideMailContext, 'store' | 'identity
 
 export async function setDoor(ctx: Pick<OutsideMailContext, 'store' | 'identity'>, open: boolean): Promise<void> {
     await ctx.store.setMeta(ctx.identity.publicKey, DOOR_META, open ? 'open' : 'closed');
+}
+
+/** The across mute's mark, kept with the chats by the other person's key (slice S4; the phone's utils/outside-mail.ts). */
+const quietMeta = (key: string) => `quiet:${key}`;
+
+/** Whether the member made `key` quiet in this browser (slice S4, the across mute). */
+export async function outsideQuiet(ctx: Pick<OutsideMailContext, 'store' | 'identity'>, key: string): Promise<boolean> {
+    return (await ctx.store.getMeta(ctx.identity.publicKey, quietMeta(key))) === '1';
+}
+
+/**
+ * The across mute (slice S4, scratch/fable-design/DESIGN-no-switch-messaging-fable.md §3 "Mutes"), the phone's rule: my
+ * server told first, "no push for this key" (POST /api/mail/quiet), then kept here with the chats. Throws OutsideMailError
+ * with my server's words when it refuses, and nothing is kept.
+ */
+export async function setOutsideQuiet(ctx: OutsideMailContext, key: string, quiet: boolean): Promise<void> {
+    await post(ctx, '/api/mail/quiet', { key, quiet });
+    await ctx.store.setMeta(ctx.identity.publicKey, quietMeta(key), quiet ? '1' : '0');
+}
+
+/**
+ * The keys my server says I made quiet (its mailbox answer's `quiet`, #3310 review F2; the phone's utils/outside-mail.ts),
+ * kept for this account where this browser never kept a mark of its own for that key: signed in afresh after a re-key or a
+ * restore, the chat shows muted as my server holds it. A mark kept here (the member's own Mute or Unmute) stands.
+ */
+async function learnQuiet(ctx: Pick<OutsideMailContext, 'identity' | 'store'>, keys: unknown): Promise<void> {
+    if (!Array.isArray(keys)) return;
+    const me = ctx.identity.publicKey;
+    for (const key of keys) {
+        if (typeof key !== 'string' || !/^[0-9a-f]{64}$/.test(key) || key === me) continue;
+        if ((await ctx.store.getMeta(me, quietMeta(key))) === null) await ctx.store.setMeta(me, quietMeta(key), '1');
+    }
 }
 
 // ── Finding someone in another community by name (N1, @beanpool/core find-by-name.ts; the phone's utils/outside-mail.ts) ──
@@ -361,6 +428,8 @@ export async function sendOutsideLine(ctx: OutsideMailContext, chatId: string, t
     const at = Date.now();
     const envelope = await envelopeFor(ctx, { kind: 'dm-line', itemId: messageId, recipient: chat.peerKey, recipientHome: chat.peerHome, at }, payload);
     await ctx.store.addMine(me, { id: messageId, chatId, author: me, text, replyTo: null, at, item: JSON.stringify({ envelope, payload }) });
+    // An answer lets go the receipts this chat holds (core outsideHeldReceipts): sent at the next round.
+    await heldReceiptsOn(ctx, chatId, 'answer').catch((e) => console.warn('[OutsideMail] Held receipts wait for the next step:', e?.message ?? e));
     onKept?.();
     let answered: Array<{ itemId: string; state: string }>;
     try {
@@ -479,8 +548,39 @@ export async function failUnsent(ctx: Pick<OutsideMailContext, 'identity' | 'sto
     }
 }
 
-/** `changes`: changes to lines (X6) applied here. */
-export interface SyncOutcome { written: number; changes: number; requests: number; dropped: number; confirmed: number; ticks: number }
+/**
+ * `changes`: changes to lines (X6) applied here. `waiting`: first lines left at my server, unconfirmed, for a later round,
+ * because whether their sender was let in could not be read this round (at most WAITING_MAX). A line that waited its
+ * bound, or was one too many to wait, is counted in `dropped`.
+ */
+export interface SyncOutcome { written: number; changes: number; requests: number; dropped: number; confirmed: number; ticks: number; waiting: number }
+
+/** A first line's wait (#3366 review N1): when this browser first left it, how many rounds have counted, the last one's time. */
+interface Wait { since: number; rounds: number; last: number }
+
+/** The waits kept here, each still within my server's keeping; anything unreadable is no wait at all. */
+async function keptWaits(ctx: OutsideMailContext, now: number): Promise<Map<string, Wait>> {
+    const waits = new Map<string, Wait>();
+    let kept: unknown = null;
+    try { kept = JSON.parse((await ctx.store.getMeta(ctx.identity.publicKey, WAIT_META)) ?? 'null'); } catch { /* none */ }
+    if (!kept || typeof kept !== 'object') return waits;
+    for (const [id, w] of Object.entries(kept as Record<string, Partial<Wait> | null>)) {
+        const since = Number(w?.since), rounds = Number(w?.rounds), last = Number(w?.last);
+        if (Number.isFinite(since) && Number.isFinite(rounds) && Number.isFinite(last) && Math.abs(now - since) < WAIT_KEPT_MS) waits.set(id, { since, rounds, last });
+    }
+    return waits;
+}
+
+/**
+ * A line's wait after this round, or null once it has waited its bound: WAIT_ROUNDS_MAX rounds, each a WAIT_ROUND_GAP_MS
+ * or more after the last that counted, or WAIT_MS since it first waited, whichever first. Either way, should this browser's
+ * clock move back.
+ */
+function waitOn(kept: Wait | undefined, now: number): Wait | null {
+    if (!kept) return { since: now, rounds: 1, last: now };
+    const next = Math.abs(now - kept.last) >= WAIT_ROUND_GAP_MS ? { since: kept.since, rounds: kept.rounds + 1, last: now } : kept;
+    return next.rounds > WAIT_ROUNDS_MAX || Math.abs(now - kept.since) >= WAIT_MS ? null : next;
+}
 
 /**
  * One round: unsent lines sent again, then my items' ticks applied (every page of them first), then what waits for this
@@ -488,13 +588,19 @@ export interface SyncOutcome { written: number; changes: number; requests: numbe
  * a write that fails leaves its item unconfirmed.
  */
 export async function syncOutsideMail(ctx: OutsideMailContext, now = Date.now()): Promise<SyncOutcome> {
-    const out: SyncOutcome = { written: 0, changes: 0, requests: 0, dropped: 0, confirmed: 0, ticks: 0 };
+    const out: SyncOutcome = { written: 0, changes: 0, requests: 0, dropped: 0, confirmed: 0, ticks: 0, waiting: 0 };
     const me = ctx.identity.publicKey;
     await resendUnsent(ctx, now).catch((e) => console.warn('[OutsideMail] Unsent lines wait for the next round:', e?.message ?? e));
+    await forgetBlockedHeld(ctx).catch((e) => console.warn('[OutsideMail] Held receipts are looked at again next round:', e?.message ?? e));
     const open = await doorOpen(ctx);
     const device = await mailDevice(ctx);
     const tried = new Set<string>();
     const owe = (env: RelayEnvelope) => ctx.store.oweReceipt(me, { id: env.itemId, key: env.senderKey, home: env.senderHome }, now);
+    // The lines left at my server for a later round, oldest first: each once, though a later page serves it again. Each
+    // one's wait, kept here across rounds and reloads, bounds it (#3366 review N1).
+    const waitingIds = new Set<string>();
+    const waits = await keptWaits(ctx, now);
+    let waitsKept = JSON.stringify(Object.fromEntries(waits));
     for (let page = 0; page < PAGES_MAX; page++) {
         const stop = stopOf(ctx);
         if (stop) throw stop;
@@ -505,10 +611,18 @@ export async function syncOutsideMail(ctx: OutsideMailContext, now = Date.now())
         // another device) opens here first. While more ticks wait, this page's items are left: unconfirmed, they come again
         // with the next page, and are judged once every tick is in.
         out.ticks += await applyTicks(ctx, Array.isArray(answer?.outbox) ? answer.outbox : [], now);
+        // The keys I made quiet, as my server holds them (#3310 review F2): kept where this browser kept no mark of its own.
+        if (page === 0) await learnQuiet(ctx, answer?.quiet).catch((e) => console.warn('[OutsideMail] The quiet keys wait for the next round:', e?.message ?? e));
         if (answer?.outboxMore) continue;
         const held: any[] = Array.isArray(answer?.items) ? answer.items : [];
+        // This community's own rule for a first line across from a member here (slice S5): its `dmRequests` switch, as my
+        // server says it in this same answer, beside the marks it judged under that switch (PR #3347 review F2), never the
+        // community's info read at page load. Not said (a server from before it): requests on, the strict side.
+        const requestsHere = requestsHereOfMail(answer);
         const done: string[] = [];
         let writeFailed = false;
+        // This page's lines left waiting, in its order (oldest first).
+        const pageWaiting: string[] = [];
         for (const h of held) {
             const env = readRelayEnvelope(h?.envelope);
             if (!env) continue;
@@ -523,13 +637,38 @@ export async function syncOutsideMail(ctx: OutsideMailContext, now = Date.now())
                     continue;
                 }
                 const chat = await ctx.store.chat(me, chatId);
+                // From a member here (slice S5): my own server's mark beside the item, never the envelope's; this community's
+                // own rule then decides, as on the phone (core gateOutsideItem).
+                const memberHere = heldFromMemberHere(h);
+                const theirs = chat ? { state: chat.state, theirLines: await ctx.store.theirLines(me, chatId, env.senderKey) } : null;
+                const blocked = await ctx.isBlocked(env.senderKey);
+                // Let in once (S5 part 3): asked only for a first line with no chat here, from someone not blocked, as on the phone.
+                const letInSaid = !chat && !blocked && env.kind === 'dm-line' && ctx.letIn ? await ctx.letIn(env.senderKey) : false;
+                const letIn = letInSaid === true;
                 const verdict = gateOutsideItem({
                     kind: env.kind,
-                    chat: chat ? { state: chat.state, theirLines: await ctx.store.theirLines(me, chatId, env.senderKey) } : null,
+                    chat: theirs,
                     doorOpen: open,
-                    blocked: await ctx.isBlocked(env.senderKey),
+                    blocked,
+                    letIn,
+                    memberHere,
+                    requestsHere,
                 });
-                if (verdict === 'drop') { done.push(env.itemId); out.dropped++; continue; }
+                if (verdict === 'drop') {
+                    // Not known this round whether they were let in (a read that failed, never a refusal): the first line the
+                    // door would drop is left at my server, unconfirmed, for a later round; the round goes on (#3366 review F2).
+                    // Only within its bound (#3366 review N1): once it has waited that long, it is dropped, as before.
+                    if (letInSaid === null) {
+                        const wait = waitingIds.has(env.itemId) ? waits.get(env.itemId) : waitOn(waits.get(env.itemId), now);
+                        if (wait) {
+                            waits.set(env.itemId, wait);
+                            waitingIds.add(env.itemId);
+                            pageWaiting.push(env.itemId);
+                            continue;
+                        }
+                    }
+                    done.push(env.itemId); out.dropped++; continue;
+                }
                 if (verdict === 'change') {
                     // A change to a line (X6), judged by core's one rule: applied, or dropped here; confirmed either way.
                     let change: OutsideChange | null = null;
@@ -550,11 +689,17 @@ export async function syncOutsideMail(ctx: OutsideMailContext, now = Date.now())
                 } catch {
                     done.push(env.itemId); out.dropped++; continue;
                 }
+                // Its Delivered (core outsideReceiptWhen, Marty 22 Nov 2026): a line the mark let in marks its chat held, before the
+                // line is written; a chat marked held sends none of its receipts (later lines' too) until the member accepts,
+                // answers or opens it (heldReceiptsOn).
+                if (outsideReceiptWhen({ verdict, chat, letIn, memberHere }) === 'held') await ctx.store.holdReceipts(me, env.senderKey, chatId);
                 await ctx.store.writeTheirs(me, {
                     id: env.itemId, chatId, author: env.senderKey, text: opened.text, replyTo: opened.replyToId, at: env.at,
                     sealed: JSON.stringify({ envelope: env, payload: h.payload }),
                 }, { home: env.senderHome, name: opened.name }, verdict, now);
-                await owe(env);   // past the gate only a line is written: its receipt owed before it is confirmed
+                // Past the gate only a line is written: its receipt owed before it is confirmed (and sent only once its chat no
+                // longer holds it: lib/outside-chat-store.ts owedReceipts).
+                await owe(env);
                 done.push(env.itemId);
                 if (verdict === 'request') out.requests++; else out.written++;
             } catch (e) {
@@ -564,12 +709,64 @@ export async function syncOutsideMail(ctx: OutsideMailContext, now = Date.now())
                 break;
             }
         }
+        // At most WAITING_MAX lines wait at once (#3366 review N1): past it, this page's oldest waiting are dropped as before.
+        // My server serves the oldest unconfirmed first, so a page with more behind it always confirms some, and the round
+        // goes on to the lines behind them.
+        for (let over = waitingIds.size - WAITING_MAX; over > 0 && pageWaiting.length; over--) {
+            const id = pageWaiting.shift()!;
+            waitingIds.delete(id);
+            done.push(id); out.dropped++;
+        }
         if (done.length) out.confirmed += Number((await post(ctx, '/api/mail/confirm', { ids: done, device }))?.confirmed) || 0;
+        // The waits as they stand after this page, kept before anything else can stop the round: a line confirmed waits no more.
+        for (const id of done) waits.delete(id);
+        const waitsNow = JSON.stringify(Object.fromEntries(waits));
+        if (waitsNow !== waitsKept) { await ctx.store.setMeta(me, WAIT_META, waitsNow); waitsKept = waitsNow; }
         // This page's receipts, and any an earlier round didn't get to post.
         await flushReceipts(ctx, now, tried);
-        if (writeFailed || !answer?.more) break;
+        // A page that confirmed nothing, its lines left for a later round, would come again as it is: the round ends there.
+        if (writeFailed || !answer?.more || (pageWaiting.length && !done.length)) break;
     }
+    out.waiting = waitingIds.size;
     return out;
+}
+
+/**
+ * What the member just did in chat `chatId` (open it, accept it, answer it, decline it, block them), for the receipts it
+ * holds (core outsideHeldReceipts, Marty 22 Nov 2026): let go, to be sent at the next round, once (the chat's mark goes with
+ * them, so later lines are receipted as any other); kept held; or forgotten, never to be sent. A block that can't be read
+ * (`isBlocked` throws), or one undone in this page (`unblocked`), is a doubt: it holds an open, to be asked again at the
+ * next step, never an Accept or an answer (S5 part 2). Nothing when the chat holds none. The phone's rule.
+ */
+export async function heldReceiptsOn(ctx: Pick<OutsideMailContext, 'identity' | 'store' | 'isBlocked' | 'unblocked'>, chatId: string, action: OutsideReceiptAction): Promise<'send' | 'hold' | 'forget' | null> {
+    const me = ctx.identity.publicKey;
+    const chat = await ctx.store.chat(me, chatId);
+    if (!chat || !(await ctx.store.receiptsHeld(me, chat.peerKey))) return null;
+    let blocked = action === 'block';
+    let barred = false;
+    if (!blocked) {
+        try { blocked = await ctx.isBlocked(chat.peerKey); } catch { barred = true; }
+        // A block undone in this page is a doubt too (S5 part 2: `once` lined up with the phone): it holds an open, never an Accept or an answer.
+        if (!blocked && ctx.unblocked?.(chat.peerKey)) barred = true;
+    }
+    const what = outsideHeldReceipts({ action, state: chat.state, blocked, barred });
+    if (what === 'send') await ctx.store.releaseReceipts(me, chat.peerKey);
+    else if (what === 'forget') await ctx.store.forgetHeldReceipts(me, chat.peerKey);
+    return what;
+}
+
+/**
+ * A round's look at the chats holding receipts: those whose sender is blocked now (isBlocked, the account's list as this page
+ * read it), a block made outside that chat included (a profile, another tab or device), forget them.
+ */
+async function forgetBlockedHeld(ctx: OutsideMailContext): Promise<void> {
+    const me = ctx.identity.publicKey;
+    for (const peer of await ctx.store.heldReceiptPeers(me)) {
+        const chat = await ctx.store.chat(me, relayConversationId(me, peer));
+        // A block that can't be read now: held, looked at again next round.
+        const what = outsideHeldReceipts({ action: 'none', state: chat?.state ?? 'request', blocked: await ctx.isBlocked(peer).catch(() => false), barred: false });
+        if (what === 'forget') await ctx.store.forgetHeldReceipts(me, peer);
+    }
 }
 
 /** The receipts owed, each sender's to their home, 50 ids a receipt; one my server doesn't take stays owed, behind the rest. */
@@ -665,7 +862,12 @@ function standingNow(): Standing {
 export async function outsideContext(here: Standing = standingNow()): Promise<OutsideMailContext | null> {
     const identity = await loadIdentity().catch(() => null);
     if (!identity?.privateKey || !here.holds()) return null;
-    return { nodeUrl: here.nodeUrl, identity, store: outsideChatStore(here.nodeUrl, here.holds), isBlocked: blockedHere, holds: here.holds };
+    const unblocked = (k: string) => unblockedInThisPage(k);
+    return {
+        nodeUrl: here.nodeUrl, identity, store: outsideChatStore(here.nodeUrl, here.holds), isBlocked: blockedHere, unblocked, holds: here.holds,
+        // Let in once (S5 part 3): this community's list first, a block undone in this page a doubt; read at the round's first ask.
+        letIn: letInOnWeb(identity, async (k) => unblocked(k) || await blockedHere(k)),
+    };
 }
 
 /**
@@ -729,6 +931,8 @@ function roundWithDeadline(deadlineMs: number): Promise<SyncOutcome | null> {
                 if (on === false && await failUnsent(ctx, t("This community doesn't take messages from other communities.")) > 0 && holds()) ring();
                 return null;
             }
+            // This community's own rule for a first line across from a member here (slice S5) comes in each page of mail,
+            // with the marks (syncOutsideMail): never from the info read once at page load.
             const out = await syncOutsideMail(ctx);
             if ((out.written || out.requests || out.ticks) && holds()) ring();
             return out;

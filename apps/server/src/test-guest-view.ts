@@ -311,6 +311,9 @@ async function main(): Promise<void> {
 
     await initTls();
     initStateEngine();
+    // The AI-assistant door is OFF unless an owner turns it on (risk 3, 18 Nov): the sweep opens it, so its routes are swept
+    // as a guest finds them on a node whose owners allowed assistants (the larger surface).
+    (await import('./config/local-config.js')).updateLocalConfig({ aiAssistantsAllowed: true });
     const port = await https.startHttpsServer(0);
     BASE = `https://localhost:${port}`;
     // This suite reads the whole directory as a member, to compare what a member and a guest get of the people. Where `openMembership` is on (the global node's default) those reads are refused, which
@@ -1264,6 +1267,8 @@ async function main(): Promise<void> {
             'POST /api/names/health/settings': { debtLinePct: 90, quietDays: 30 },
             'POST /api/local/admin/community-health': { debtLinePct: 90 },
             'POST /api/local/admin/start-community-url': { url: 'https://start.example.org/how' },
+            // The welcome for new members (owner only): past the body checks to the write.
+            'POST /api/local/admin/community-welcome': { welcome: 'Sentinel welcome for new members' },
             // The listing promise's ticks and closing day (owner only): past the body checks to the write.
             'POST /api/local/admin/directory/promise': { reports: true, notice: true, closingOn: null },
             // An enterprise's keepers' vote: paying Alice out of the enterprise, and a yes on a vote.
@@ -1416,6 +1421,8 @@ async function main(): Promise<void> {
             'GET /api/local/admin/vouchers/me',
             'GET /api/local/admin/community-health', 'POST /api/local/admin/community-health', 'GET /api/local/admin/community-shape', 'POST /api/local/admin/community-shape', 'POST /api/local/admin/community-shape/advice',
             'POST /api/local/admin/start-community-url',
+            // The welcome for new members (onboarding slice S6): an owner's or admin's read, an owner's change.
+            'GET /api/local/admin/community-welcome', 'POST /api/local/admin/community-welcome',
             'POST /api/local/admin/ledger-audit', 'POST /api/local/admin/ledger-rebaseline', 'POST /api/local/admin/logs',
             'GET /api/local/admin/members/:pubkey/burst', 'POST /api/local/admin/members/:pubkey/burst/hide',
             'POST /api/local/admin/members/:pubkey/burst/remove',
@@ -1477,7 +1484,7 @@ async function main(): Promise<void> {
             'POST /api/marketplace/posts/:id/close', 'GET /api/marketplace/posts/:id/other-answers', 'POST /api/marketplace/posts/:id/other-answers/:answerId/report', 'POST /api/marketplace/posts/:id/other-answers/:answerId/remove', 'GET /api/marketplace/posts/:id/photos/:orderNum', 'POST /api/marketplace/posts/:id/rsvp',
             'POST /api/marketplace/posts/:id/let-in',
             'POST /api/marketplace/posts/:id/pin', 'POST /api/marketplace/posts/:id/unpin',
-            'POST /api/marketplace/posts/:id/vote', 'POST /api/marketplace/posts/accept', 'POST /api/marketplace/posts/pause',
+            'POST /api/marketplace/posts/:id/vote', 'POST /api/marketplace/posts/accept', 'POST /api/marketplace/posts/copies/confirm', 'POST /api/marketplace/posts/pause',
             'POST /api/marketplace/posts/remove', 'POST /api/marketplace/posts/request', 'POST /api/marketplace/posts/resume', 'POST /api/marketplace/posts/takes-questions',
             'POST /api/marketplace/posts/update', 'GET /api/marketplace/transactions', 'POST /api/marketplace/transactions/approve',
             'POST /api/marketplace/transactions/cancel', 'POST /api/marketplace/transactions/cancel-request',
@@ -1519,6 +1526,8 @@ async function main(): Promise<void> {
             // The mailbox between communities (routes/relay.ts): another server's signed request, and a member's own mail.
             'POST /api/relay/mail', 'POST /api/mail/send', 'GET /api/mail', 'GET /api/mail/blob/:itemId', 'POST /api/mail/confirm',
             'POST /api/mail/device/forget', 'POST /api/mail/report', 'POST /api/relay/complaint',
+            // The across mute (slice S4): a member's own "no push for this key".
+            'POST /api/mail/quiet',
             // Group guests at the guest's own community (engine/group-guest-home.ts, G1b): the host's signed notice, a member's own.
             'POST /api/relay/group', 'GET /api/mail/group', 'POST /api/mail/group/confirm',
             // Finding someone in another community by name (routes/find-by-name.ts, N1): a member's own, and another server's signed look-up.
@@ -1560,7 +1569,7 @@ async function main(): Promise<void> {
             'GET /api/treasuries', 'GET /api/treasuries/map', 'GET /api/treasuries/statuses',
             'POST /api/treasury', 'GET /api/treasury/:treasury', 'POST /api/treasury/:treasury/approve', 'DELETE /api/treasury/:treasury/backing',
             'GET /api/treasury/:treasury/backing', 'POST /api/treasury/:treasury/backing', 'POST /api/treasury/:treasury/backing/release',
-            'POST /api/treasury/:treasury/complete', 'POST /api/treasury/:treasury/event', 'POST /api/treasury/:treasury/keepers/:pubkey/remove',
+            'POST /api/treasury/:treasury/complete', 'POST /api/treasury/:treasury/take-up', 'POST /api/treasury/:treasury/event', 'POST /api/treasury/:treasury/keepers/:pubkey/remove',
             'POST /api/treasury/:treasury/keepers/changes/:changeId/object', 'POST /api/treasury/:treasury/keepers/request',
             'GET /api/treasury/:treasury/keepers/requests', 'POST /api/treasury/:treasury/keepers/requests/:requestId/approve',
             'POST /api/treasury/:treasury/keepers/requests/:requestId/decline', 'POST /api/treasury/:treasury/keepers/step-down',
@@ -1597,10 +1606,10 @@ async function main(): Promise<void> {
             'GET /api/local/admin/agent/suggestions', 'POST /api/local/admin/agent/suggestions/:id/decline',
             // What an owner's assistant took down (agent/takedowns-route.ts): a person's own session only.
             'GET /api/local/admin/agent/takedowns', 'POST /api/local/admin/agent/takedowns/put-back', 'POST /api/local/admin/agent/takedowns/:id/remove-now',
-            // The OAuth door (agent/oauth-route.ts): metadata, registration, the consent page and its two calls, token, revoke.
+            // The OAuth door (agent/oauth-route.ts): metadata, registration, the consent page and its three calls, token, revoke.
             'GET /.well-known/oauth-protected-resource', 'GET /.well-known/oauth-protected-resource/mcp', 'GET /.well-known/oauth-authorization-server',
             'POST /oauth/register', 'GET /oauth/authorize', 'POST /oauth/authorize/:id/wait', 'POST /oauth/authorize/:id/confirm',
-            'POST /oauth/token', 'POST /oauth/revoke',
+            'POST /oauth/authorize/:id/asks', 'POST /oauth/token', 'POST /oauth/revoke',
         ]);
         const ID_BY_PREFIX: Array<[RegExp, string]> = [
             [/^\/api\/shops\//, aliceShop],

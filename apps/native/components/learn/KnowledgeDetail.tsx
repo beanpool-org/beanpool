@@ -13,7 +13,7 @@
  * on a live Learn, to a member with a key. The node's refusal shows in its own words (learnRefusal), never a success it didn't give.
  */
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, DeviceEventEmitter, Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
@@ -33,12 +33,17 @@ import { reportAbuse, signedGet, signedRequestWithMethod } from '../../utils/db'
 import { Alert } from '../../utils/keyboard-alert';
 import { useLearnMode } from '../../utils/use-learn-mode';
 import { reportedAlertBody } from '../../utils/reportReasons';
+import { withGlyphsThisPhoneHas } from '../../utils/glyphs-here';
+
+/** The page's own space under its last line, over the navigation bar's (insets.bottom). */
+const CONTENT_BOTTOM_DP = 48;
 import { signedRequestWords } from '../signed-request-lines';
 import { LANGUAGE_NAMES } from '../../utils/language-choice';
 import type { KnowledgePage } from '../../utils/learn-copy';
+import { anchorUrl } from '../../utils/node-post';
 import { ChipText } from './KnowledgeRowCard';
 import { LEARN_LINES, monthYear, topicOf } from './learn-lines';
-import { LEARN_KEEP, pageActions } from './learn-keep';
+import { LEARN_KEEP, LEARN_PAGE_READ, pageActions, pagePhotoUri, pagePhotosOf } from './learn-keep';
 import { learnRefusal } from './learn-write';
 import { useLearnWriter } from './useLearnWriter';
 import { ForumLinkedTopics } from '../forum/ForumLinks';
@@ -100,7 +105,7 @@ export function KnowledgeDetail({ page: held, beansLive = false }: { page: Knowl
     const insets = useSafeAreaInsets();
     const { identity } = useIdentity();
     const { colors } = useTheme();
-    const [viewerUri, setViewerUri] = useState<string | null>(null);
+    const [viewer, setViewer] = useState<{ photos: string[]; index: number } | null>(null);
     const [reporting, setReporting] = useState(false);
     // Keeping it right (K5): the node's answer to an action, shown until the copy catches up (a new `held` drops it); this
     // member's tap and its count; "Still right" done; the out-of-date note being written (null: shut); the node's refusal.
@@ -139,14 +144,18 @@ export function KnowledgeDetail({ page: held, beansLive = false }: { page: Knowl
             .catch(() => { /* offline: the count is the copy's, and a tap asks the node */ });
         return () => { gone = true; };
     }, [held.id, acts.helped, reads]);
+    /** The node's newer page, shown until the copy catches up; one read before the answer already shown gives way to it, as on the web. */
+    const showAnswer = (next: KnowledgePage) => setAnswered((was) => (was && was.id === next.id && !!was.updatedAt && !!next.updatedAt && was.updatedAt > next.updatedAt ? was : next));
     /** One action, signed: the node's answer redraws the page; its refusal is shown in its own words, and nothing else changes. */
     const act = async (method: string, path: string, body?: unknown, after?: (answer: any) => void) => {
         if (busy) return;
         setBusy(true);
         setRefusal(null);
         try {
-            const answer = await signedRequestWithMethod(method, path, body, { withStatus: true });
-            if (answer?.post?.knowledge) setAnswered(answer.post);
+            // The community asked, taken with the ask: the answer names the page's pictures by path, and they are drawn from there.
+            const nodeUrl = await anchorUrl();
+            const answer = await signedRequestWithMethod(method, path, body, { withStatus: true, anchorUrl: nodeUrl });
+            if (answer?.post?.knowledge) showAnswer({ ...answer.post, nodeUrl });
             after?.(answer);
         } catch (e) {
             setRefusal(learnRefusal(e));
@@ -154,6 +163,14 @@ export function KnowledgeDetail({ page: held, beansLive = false }: { page: Knowl
             setBusy(false);
         }
     };
+    // An owner's or admin's Edit (app/learn/new.tsx) hands back the node's page, after a save or the read after "This page's photos
+    // changed": shown as an action's answer is, until the copy catches up, so a picture taken off is gone from here at once.
+    useEffect(() => {
+        const sub = DeviceEventEmitter.addListener(LEARN_PAGE_READ, (p: KnowledgePage | null | undefined) => {
+            if (p && p.id === held.id && p.knowledge) showAnswer(p);
+        });
+        return () => sub.remove();
+    }, [held.id]);
     const at = `/api/knowledge/posts/${encodeURIComponent(page.id)}`;
     const styles = useStyles(({ colors }) => StyleSheet.create({
         container: { flex: 1, backgroundColor: colors.surface.page },
@@ -165,7 +182,7 @@ export function KnowledgeDetail({ page: held, beansLive = false }: { page: Knowl
         backArrow: { fontSize: 22, fontWeight: '600', color: colors.brand.primary, marginTop: -2 },
         backText: { fontSize: 16, fontWeight: '600', color: colors.brand.primary },
         kind: { flex: 1, textAlign: 'center', fontSize: 12, fontWeight: '800', letterSpacing: 1, color: colors.chip.learn.fg, marginRight: 44 },
-        content: { padding: 16, paddingBottom: 48, gap: 12 },
+        content: { padding: 16, paddingBottom: CONTENT_BOTTOM_DP, gap: 12 },
         chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
         title: { fontSize: 24, fontWeight: '800', color: colors.text.heading },
         written: { fontSize: 13, color: colors.text.secondary },
@@ -219,7 +236,10 @@ export function KnowledgeDetail({ page: held, beansLive = false }: { page: Knowl
     const rating = useMemberRating(k.gathered ? null : page.authorPublicKey);
     const readerLang = currentLanguage();
     const writtenIn = k.lang && k.lang !== readerLang ? (LANGUAGE_NAMES as Record<string, string>)[k.lang] ?? null : null;
-    const photos = (page.photos ?? []).filter((p) => typeof p === 'string' && p !== '');
+    // A page from the copy names its pictures whole (utils/db.ts getKnowledgePost, on its own community); the node's answer (a page
+    // read by its link, an action's or an Edit's) names them by path, on the community asked, which it carries (`nodeUrl`). Nothing is
+    // read as they are drawn, so the carousel stays the one on screen when an answer takes the copy's place (review of #3355).
+    const photos = pagePhotosOf(page).map((p) => pagePhotoUri(p, page.nodeUrl)).filter((p): p is string => p !== null);
     const sources = (k.sources ?? []).filter((s) => s && openableSource(s.url));
     const leave = () => { if (router.canGoBack()) router.back(); else router.replace('/learn' as any); };
 
@@ -232,7 +252,8 @@ export function KnowledgeDetail({ page: held, beansLive = false }: { page: Knowl
                 </Pressable>
                 <Text style={styles.kind} accessibilityRole="header">{inCapitalsOf(t(KNOWLEDGE_NAMES.kind))}</Text>
             </View>
-            <ScrollView contentContainerStyle={styles.content}>
+            {/* Its last lines clear the navigation bar the page is drawn under (walk-s6: "Checked…" and "Thank …" under Android 8's). */}
+            <ScrollView contentContainerStyle={[styles.content, { paddingBottom: CONTENT_BOTTOM_DP + insets.bottom }]}>
                 <View style={styles.chips}>
                     <ChipText bg="learn">{t(LEARN_LINES.emojiTopic, { emoji: topic.emoji, topic: inCapitalsOf(t(topic.label)) })}</ChipText>
                     {pinned ? <ChipText bg="learn">{t(LEARN_LINES.pinned)}</ChipText> : null}
@@ -252,13 +273,14 @@ export function KnowledgeDetail({ page: held, beansLive = false }: { page: Knowl
                 {/* Its own tags (Learn's tags): each opens Learn on a search for it, never the Market. */}
                 <PostTagChips tags={[]} freeTags={page.freeTags} freeTagLabel={(tag) => t(KNOWLEDGE_TAG_WORDS.searchFor, { tag })}
                     onFreeTag={(tag) => router.push({ pathname: '/learn', params: { q: encodeURIComponent(tag) } } as any)} />
-                {photos.length > 0 ? <PhotoCarousel photos={photos} height={220} borderRadius={14} onOpen={(_i, uri) => setViewerUri(uri)} /> : null}
+                {photos.length > 0 ? <PhotoCarousel photos={photos} height={220} borderRadius={14} onOpen={(index, _uri, shown) => setViewer({ photos: shown, index })} /> : null}
                 {sources.length > 0 ? (
                     <View style={{ gap: 8 }}>
                         <Text style={styles.label}>{t(LEARN_LINES.sources)}</Text>
-                        {sources.map((s) => (
+                        {/* Keyed by place, not address: a typed source and the node's credit for a picture may share one (§9 slice 4). */}
+                        {sources.map((s, i) => (
                             <Pressable
-                                key={s.url}
+                                key={`source-${i}`}
                                 accessibilityRole="link"
                                 accessibilityLabel={t('{label}, opens in your browser', { label: s.label || hostOf(s.url) })}
                                 onPress={() => { void Linking.openURL(s.url).catch(() => {}); }}
@@ -266,7 +288,9 @@ export function KnowledgeDetail({ page: held, beansLive = false }: { page: Knowl
                                 testID="knowledge-source"
                             >
                                 <View style={styles.sourceText}>
-                                    <Text style={styles.sourceLabel} numberOfLines={2}>{s.label || hostOf(s.url)}</Text>
+                                    {/* Never cut: a label is at most 80 characters, and a picture's credit ("📷 1 · maker · licence") must
+                                        show whole at 320 dp and 1.3x text (§9 slice 4), so it wraps. */}
+                                    <Text style={styles.sourceLabel}>{s.label || hostOf(s.url)}</Text>
                                     <Text style={styles.sourceHost} numberOfLines={1}>{hostOf(s.url)}</Text>
                                 </View>
                                 <Text style={styles.sourceOut}>↗</Text>
@@ -294,7 +318,7 @@ export function KnowledgeDetail({ page: held, beansLive = false }: { page: Knowl
                             handOverSend({ to: page.authorPublicKey ?? '', note: knowledgeThankNote(page.title ?? '') });
                             router.push('/(tabs)/ledger');
                         }}>
-                        <Text style={styles.toolText}>{t(KNOWLEDGE_THANK.button, { name: page.authorCallsign ?? '' })}</Text>
+                        <Text style={styles.toolText}>{withGlyphsThisPhoneHas(t(KNOWLEDGE_THANK.button, { name: page.authorCallsign ?? '' }))}</Text>
                     </Pressable>
                 ) : null}
                 {/* The forum's topics that link this page (forum slice F9, "From the forum"): only those this member may read. */}
@@ -393,7 +417,7 @@ export function KnowledgeDetail({ page: held, beansLive = false }: { page: Knowl
                     </View>
                 ) : null}
             </ScrollView>
-            {viewerUri ? <ChatPhotoViewer uri={viewerUri} onClose={() => setViewerUri(null)} /> : null}
+            {viewer ? <ChatPhotoViewer uri={viewer.photos[viewer.index]} photos={viewer.photos} index={viewer.index} onClose={() => setViewer(null)} /> : null}
         </View>
     );
 }

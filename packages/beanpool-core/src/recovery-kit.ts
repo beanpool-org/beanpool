@@ -28,13 +28,13 @@ export const KIT_TITLE = 'Your BeanPool recovery kit';
 export const KIT_WARNING = 'Anyone who has these 12 words can sign in as you. Keep this page somewhere safe. Never photograph it or send it in a chat.';
 
 /**
- * On a phone, worded as the app's restore screens are (apps/native/app/welcome.tsx): the welcome screen's "Already a
- * Member? Restore Account", then "Recover with 12 Words" on "Restore your account", then the words, the community, and
- * "Recover Identity".
+ * On a phone, worded as the app's restore screens are (apps/native/app/welcome.tsx): the front door's "I've used
+ * BeanPool before" (onboarding S1, 21 Nov 2026), then "Recover with 12 Words" on "Restore your account", then the words,
+ * the community, and "Recover Identity".
  */
 export const KIT_RESTORE_STEPS = [
     'Install BeanPool on your phone and open it.',
-    'Tap “🔑 Already a Member? Restore Account →”.',
+    "Tap “I've used BeanPool before”.",
     'Tap “🔑 Recover with 12 Words”.',
     'Type your 12 words in order, one in each box.',
     'Type your community’s name or address (written above).',
@@ -48,14 +48,14 @@ export const KIT_RESTORE_STEPS = [
  *   community whose door is open (components/WebJoin.tsx): "Already have BeanPool?", then "Use my 12 words";
  * - the lobby on a node whose door is shut (pages/WelcomePage.tsx, `start === 'restore'`): "Already have BeanPool?",
  *   then "🔑 Recover with 12 Words";
- * - an invite-only community (WelcomePage's "🎟️ Join with Invite Code"): "🔑 Restore Existing Identity →" at the
- *   bottom of the page, then "🔑 Recover with 12 Words".
+ * - an invite-only community (WelcomePage's front door, slice W1): "I've used BeanPool before", then
+ *   "🔑 Recover with 12 Words".
  * Every way ends at the twelve boxes and "Recover Identity". The address is the community, so there is no community
  * box on the web.
  */
 export const KIT_WEB_RESTORE_STEPS = [
     'Open your community’s address (written above) in a web browser.',
-    'Click “Already have BeanPool?”. If the page asks for an invite code instead, click “🔑 Restore Existing Identity →” at the bottom of the page.',
+    "Click “Already have BeanPool?”. If the page shows “I've used BeanPool before” instead, click that.",
     'Click “Use my 12 words” or “🔑 Recover with 12 Words”, whichever the page shows.',
     'Type your 12 words in order, one in each box.',
     'Click “Recover Identity”. Your name and picture come back once you’re in.',

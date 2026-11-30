@@ -1,6 +1,6 @@
 {
   "name": "@beanpool/core",
-  "version": "1.4.1",
+  "version": "1.4.7",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -49,6 +49,11 @@
       "types": "./dist/contacts-vectors.d.ts",
       "import": "./dist/contacts-vectors.js",
       "default": "./dist/contacts-vectors.js"
+    },
+    "./photo-focus-vectors": {
+      "types": "./dist/photo-focus-vectors.d.ts",
+      "import": "./dist/photo-focus-vectors.js",
+      "default": "./dist/photo-focus-vectors.js"
     },
     "./door-work": {
       "types": "./dist/door-work.d.ts",

@@ -11,6 +11,7 @@
 import { describe, it, expect } from 'vitest';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import { joinSteps, stepDot } from '../join-steps';
 
 const root = path.join(__dirname, '..', '..');
 const welcome = fs.readFileSync(path.join(root, 'app/welcome.tsx'), 'utf8');
@@ -21,17 +22,19 @@ const theme = fs.readFileSync(path.join(root, 'utils/drawn-colours.ts'), 'utf8')
 /** The source of one step: from its `if (mode === '<mode>'` to the next step's. */
 function step(mode: string): string {
     // The screen's own branch, at the render's indent (an effect's `if (mode === 'create' && …)` is deeper).
-    const start = welcome.indexOf(`\n    if (mode === '${mode}'`);
+    // A mode written with its own quote and what follows it (the invite step's two branches) is matched as written.
+    const start = welcome.indexOf(`\n    if (mode === '${mode.includes("'") ? mode : `${mode}'`}`);
     expect(start, mode).toBeGreaterThan(-1);
     const next = welcome.indexOf('\n    if (mode === ', start + 10);
     return welcome.slice(start, next === -1 ? undefined : next);
 }
 
 const STEPS: Array<{ mode: string; scroll: string; button: RegExp; testID: string }> = [
-    { mode: 'create', scroll: '</KeyboardAwareScrollView>', button: /onPress=\{handleCreate\}/, testID: 'step-footer-invite' },
+    // Your invite (onboarding §3.1 B): its own branch of 'create', drawn only when no invite was found.
+    { mode: "create' && !inviteCode.trim()", scroll: '</KeyboardAwareScrollView>', button: /onPress=\{handleInviteNext\}/, testID: 'step-footer-your-invite' },
+    { mode: "create') {", scroll: '</KeyboardAwareScrollView>', button: /onPress=\{handleCreate\}/, testID: 'step-footer-invite' },
     { mode: 'profileSetup', scroll: '</ScrollView>', button: /onPress=\{handleCompleteProfile\}/, testID: 'step-footer-profile' },
     { mode: 'seedBackup', scroll: '</ScrollView>', button: /recordOnboardingEvent\('protection_choice'/, testID: 'step-footer-words' },
-    { mode: 'onboardingGuide', scroll: '</ScrollView>', button: /t\("Let's Begin! 🚀"\)/, testID: 'step-footer-guide' },
     { mode: 'ownerCard', scroll: '</ScrollView>', button: /t\("Let's Begin! 🚀"\)/, testID: 'step-footer-owner' },
 ];
 
@@ -51,10 +54,36 @@ describe('the join steps\' main button is in a footer that stays on screen', () 
         });
     }
 
+    // The notifications screen (slice N1j) is its own component: both its buttons in its StepFooter, after its scroll view, so
+    // neither scrolls away at 320 dp with 1.3x text (amend2 §4.2); "Later" a full 48 dp target.
+    it('the notifications screen: both buttons in its StepFooter, after the scroll view', () => {
+        expect(step('notify')).toContain('<NotifyStep');
+        const src = fs.readFileSync(path.join(root, 'components/welcome/NotifyStep.tsx'), 'utf8');
+        const scrollEnd = src.indexOf('</ScrollView>');
+        const open = src.indexOf('<StepFooter testID="step-footer-notify"');
+        const close = src.indexOf('</StepFooter>', open);
+        expect(scrollEnd).toBeGreaterThan(-1);
+        expect(open).toBeGreaterThan(scrollEnd);
+        const inFooter = src.slice(open, close);
+        expect(inFooter).toMatch(/onPress=\{onTurnOn\}/);
+        expect(inFooter).toMatch(/onPress=\{onLater\}/);
+        expect(inFooter.indexOf('onPress={onTurnOn}')).toBeLessThan(inFooter.indexOf('onPress={onLater}'));
+        expect(src.slice(0, scrollEnd)).not.toMatch(/onPress=\{on(TurnOn|Later)\}/);
+        expect(src).toMatch(/later: \{ minHeight: 48,/);
+        // Its bar is the join's last dot: 4 of 4 on an invite or a door, 3 of 3 on a claim (utils/join-steps.ts).
+        expect(src).toMatch(/<StepBar step="notify" flow=\{flow\} wayBack=\{wayBack\} notify busy=\{busy\}/);
+        expect(stepDot(joinSteps('invite', { notify: true }), 'notify')).toEqual({ at: 4, of: 4 });
+        expect(stepDot(joinSteps('global', { notify: true }), 'notify')).toEqual({ at: 4, of: 4 });
+        expect(stepDot(joinSteps('claim', { notify: true }), 'notify')).toEqual({ at: 3, of: 3 });
+    });
+
     it('the invite step keeps its fields clear of the footer while typing', () => {
-        const src = step('create');
+        const src = step("create') {");
         expect(src).toMatch(/bottomOffset=\{24 \+ stepFooterHeight\}/);
         expect(src).toMatch(/<StepFooter testID="step-footer-invite" onHeight=\{setStepFooterHeight\}>/);
+        const invite = step("create' && !inviteCode.trim()");
+        expect(invite).toMatch(/bottomOffset=\{24 \+ stepFooterHeight\}/);
+        expect(invite).toMatch(/<StepFooter testID="step-footer-your-invite" onHeight=\{setStepFooterHeight\}>/);
     });
 
     it('the footer rides above the keyboard and the system bar, from the central colour tokens', () => {

@@ -146,6 +146,19 @@ export function messageRequestsStoreKey(publicKey: string, file: string): string
     return `${MESSAGE_REQUESTS_STORE_PREFIX}${publicKey.toLowerCase()}:${file}`;
 }
 
+/** Every {@link messageRequestsSeenStoreKey} key starts with this. */
+export const MESSAGE_REQUESTS_SEEN_STORE_PREFIX = 'beanpool_message_requests_seen:';
+
+/**
+ * How far one account had opened Chat's Message requests list in one community file (core dm-requests.ts RequestsSeen,
+ * JSON): the row's red dot shows while something newer waits (Marty, 19 Nov 2026). Times and counts (with the addresses of
+ * the phone's other communities where requests waited), nothing of who wrote. Per (account, file), as the list it marks is; Sign Out and Replace wipe every one by
+ * {@link MESSAGE_REQUESTS_SEEN_STORE_PREFIX} (utils/identity.ts wipeIdentityScopedStorage).
+ */
+export function messageRequestsSeenStoreKey(publicKey: string, file: string): string {
+    return `${MESSAGE_REQUESTS_SEEN_STORE_PREFIX}${publicKey.toLowerCase()}:${file}`;
+}
+
 /**
  * The key each of one account's direct messages in one community file is sealed to, as this phone pinned it
  * (utils/dm-peer-pins.ts): `{ pins }`, conversation id lower-cased → pin. One value per (account, file), so no community's
@@ -156,6 +169,16 @@ export function messageRequestsStoreKey(publicKey: string, file: string): string
  */
 export function dmPeerPinsStoreKey(publicKey: string, file: string): string {
     return `beanpool_dm_peer_pins:${publicKey.toLowerCase()}:${file}`;
+}
+
+/**
+ * The keys one account marked as verified on this phone (utils/dm-verified-keys.ts, DESIGN-s7-blocks-verified-everywhere §3.2):
+ * `{ keys: { <key>: <date> } }`. One per account, outside every community's file: a chat in any community is verified
+ * exactly when the key it is sealed to is here. Written only by the member's own taps; no sync, carry or community reset
+ * touches it. Kept when the account leaves the phone, as its block list is, and never read for another account.
+ */
+export function dmVerifiedKeysStoreKey(publicKey: string): string {
+    return `beanpool_dm_verified_keys:${publicKey.toLowerCase()}`;
 }
 
 /**
@@ -196,6 +219,18 @@ export function dmLinesAtUpdateStoreKey(publicKey: string, file: string): string
     return `beanpool_dm_lines_at_update:${publicKey.toLowerCase()}:${file}`;
 }
 
+/** Every {@link groupUnsentStoreKey} key starts with this: Sign Out and Replace wipe them (utils/identity.ts). */
+export const GROUP_UNSENT_STORE_PREFIX = 'beanpool_group_unsent:';
+
+/**
+ * The group's and enterprise's chat lines one account wrote in one community file that its node never took, by chat
+ * (utils/group-unsent.ts): shown again as not delivered after a relaunch, with Resend and Discard. `file`: the name db.ts
+ * opens the community under.
+ */
+export function groupUnsentStoreKey(publicKey: string, file: string): string {
+    return `${GROUP_UNSENT_STORE_PREFIX}${publicKey.toLowerCase()}:${file}`;
+}
+
 /**
  * Every key above kept per (account, community file): what goes with a community's copy when it moves to its new address
  * (utils/community-copy-carry.ts). A new key per account and file belongs here too, with its add-only way into a value
@@ -205,7 +240,7 @@ export function dmLinesAtUpdateStoreKey(publicKey: string, file: string): string
  */
 export const PER_FILE_STORE_KEYS: readonly ((publicKey: string, file: string) => string)[] = [
     dmPeerPinsStoreKey, dmPeerPinsSetAsideStoreKey, dmConversationsSeenStoreKey, dmConversationsSeenSetAsideStoreKey, dmLinesAtUpdateStoreKey,
-    messageRequestsStoreKey,
+    messageRequestsStoreKey, messageRequestsSeenStoreKey, groupUnsentStoreKey,
 ];
 
 /**
@@ -345,10 +380,12 @@ export function vaultConnectWantedStoreKey(publicKey: string): string {
 }
 
 /**
- * What this phone knows about a key vault copy for one account: '1' kept (it deposited one, restored the account from
- * one, or a status read listed one), '0:<ms>' none (a status read listed none, at that time), absent unknown (a restore
- * with the 12 words clears it). The app-open check and the Settings banner skip only a "none" less than a week old
- * (utils/vault.ts `vaultCopyKnowledge`, `VAULT_NONE_KEPT_MS`).
+ * What this phone knows about a key vault copy for one account: '1' a sign-in's copy kept (it deposited one for a sign-in,
+ * restored the account from one, or a status read listed one), 'c' only the half kept for a community's admins (a
+ * community deposit, or a status read listing community copies alone), '0:<ms>' none (a status read listed none, at that
+ * time), absent unknown (a restore with the 12 words clears it). Both '1' and 'c' are "kept" for what is still there to
+ * remove or ask about (utils/vault.ts `vaultCopyKnowledge`); only '1' is a way back (`vaultSignInCopyKnown`). The app-open
+ * check and the Settings banner skip only a "none" less than a week old (`VAULT_NONE_KEPT_MS`).
  */
 export function vaultCopyKnownStoreKey(publicKey: string): string {
     return `beanpool_vault_copy_known:${publicKey.toLowerCase()}`;
@@ -418,6 +455,16 @@ export const HOME_STORE_PREFIX = 'beanpool_home:';
 
 /** The community a Home key is kept under: its record's name (community-index.ts), in one spelling. */
 const homeCommunity = (url: string) => communityKeyOf(url).trim().replace(/\/+$/, '').toLowerCase();
+
+/**
+ * BeanPool's part of Home's welcome, seen once per phone (scratch/fable-design/DESIGN-onboarding-home-landing-fable.md §4.3,
+ * slice S5): the community whose Home first drew the WELCOME TO BEANPOOL! tile for this account here, named in the value
+ * through the community's record (utils/welcome-part.ts), so a second community on the same phone shows only its own
+ * welcome. A Home key, so it leaves with the account; lost with the app's data, which only shows the tile once more.
+ */
+export function homeWelcomePartStoreKey(publicKey: string): string {
+    return `${HOME_STORE_PREFIX}welcome-part:${publicKey.toLowerCase()}`;
+}
 
 export function homeAnswerStoreKey(publicKey: string, url: string): string {
     return `${HOME_STORE_PREFIX}answer:${publicKey.toLowerCase()}:${homeCommunity(url)}`;

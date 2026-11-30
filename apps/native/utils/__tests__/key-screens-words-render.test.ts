@@ -23,7 +23,7 @@ import { createRoot, type Root } from 'react-dom/client';
 // Some screens don't import React (Metro's automatic JSX runtime); this runner compiles JSX the classic way.
 (globalThis as any).React = ReactAll;
 
-const alerts = vi.hoisted(() => ({ said: [] as string[] }));
+const alerts = vi.hoisted(() => ({ said: [] as string[], pressable: [] as Array<{ text?: string; onPress?: () => void }> }));
 vi.mock('react-native', async () => (await import('./key-words-harness')).nativeMock(alerts));
 const nav = vi.hoisted(() => ({ params: {} as Record<string, string | undefined>, back: 0, replaced: [] as unknown[] }));
 vi.mock('expo-router', async () => {
@@ -162,10 +162,10 @@ vi.mock('../takeover-unlock', async (importOriginal) => ({
     approveUnlock: async () => unlock.outcome,
 }));
 // Linking a device: the code read, where it may go, and the phone's lock.
-const pair = vi.hoisted(() => ({ target: null as any, unlocked: 'no-device-lock' as string }));
+const pair = vi.hoisted(() => ({ target: null as any, unlocked: 'no-device-lock' as string, read: null as any }));
 vi.mock('../pair-device-target', async (importOriginal) => ({
     ...(await importOriginal<typeof import('../pair-device-target')>()),
-    readPairingCode: () => ({ kind: 'pairing', qr: { nodeUrl: 'https://mullum.example', sessionId: 's1', desktopPubHex: 'cd'.repeat(32) } }),
+    readPairingCode: () => pair.read ?? ({ kind: 'pairing', qr: { nodeUrl: 'https://mullum.example', sessionId: 's1', desktopPubHex: 'cd'.repeat(32) } }),
     transferTarget: () => pair.target,
 }));
 vi.mock('../node-admin', async (importOriginal) => ({
@@ -211,6 +211,9 @@ beforeEach(() => {
     document.body.appendChild(host);
     root = createRoot(host);
     alerts.said.length = 0;
+    alerts.pressable = [];
+    pair.read = null;
+    nav.replaced.length = 0;
     nav.params = {};
     nav.back = 0;
     camera.granted = true;
@@ -342,7 +345,7 @@ describe('an owner\'s 12 words check in the pseudo-locale', () => {
 describe('signing a computer in, in the pseudo-locale', () => {
     const qr = { nodeUrl: 'https://mullum.example', pairingId: 'p1', shortCode: 'K7F3QX' };
     const look = (agent: unknown = null) => ({
-        kind: 'ok', browser: 'Firefox on Linux', expiresAt: 0, expiresInSeconds: 95, askedSecondsAgo: 12, fromAddress: '203.0.113.7', sameNetwork: true, agent,
+        kind: 'ok', browser: 'Firefox on Linux', expiresAt: 0, expiresInSeconds: 95, askedSecondsAgo: 12, fromAddress: '203.0.113.7', sameNetwork: true, otherNetwork: false, agent,
     });
 
     it('a code it can\'t read: the alert', async () => {
@@ -355,11 +358,27 @@ describe('signing a computer in, in the pseudo-locale', () => {
         expect(clean()).toEqual([]);
     });
 
+    it("the web app's Link with Mobile App code: says it is Link a device's, and opens it (Marty, 24 Nov)", async () => {
+        nav.params = { community: 'Riverbend' };
+        signin.scan = { kind: 'device-link' };
+        await renderIn('xx', SettingsSigninScreen);
+        await scan();
+        expect(alerts.said.slice(0, 2)).toEqual([
+            pseudoLocalise('A code to link a device'),
+            pseudoLocalise('That code copies your own account to a browser. Open Settings → Link a device and scan it there.'),
+        ]);
+        expect(clean()).toEqual([]);
+        const open = alerts.pressable.find((b) => b.text === pseudoLocalise('Open Link a device'));
+        expect(open, 'the alert opens Link a device').toBeTruthy();
+        await act(async () => { open!.onPress!(); });
+        expect(nav.replaced).toEqual(['/pair-device']);
+    });
+
     it('the question, the computer\'s lines, the time left; then the digits; then a refusal', async () => {
         nav.params = { community: 'Riverbend' };
         signin.scan = { kind: 'ok', qr };
         signin.look = look();
-        signin.outcome = { kind: 'approved', confirmCode: '42' };
+        signin.outcome = { kind: 'approved', confirmCode: '047193' };
         await renderIn('xx', SettingsSigninScreen);
         await scan();
         expect(host.textContent).toContain(pseudoLocalise(SIGNIN_QUESTION));
@@ -368,20 +387,33 @@ describe('signing a computer in, in the pseudo-locale', () => {
         // 320 - 2 × 20 (the sheet's padding) - 2 × 12 (the box's).
         expect(unfit(host, 320 - 40 - 24, WRITTEN)).toEqual([]);
         await click(buttonWith('Sign in'), 'Sign in');
-        expect(host.textContent).toContain(pseudoLocalise('On the computer, type {code}').replace('{code}', '42'));
+        expect(host.textContent).toContain(pseudoLocalise('On the computer, type {code}').replace('{code}', '047 193'));
         expect(host.textContent).toContain(pseudoLocalise("The computer opens {name}'s Settings only when these are typed there, within 30 seconds. If no computer in front of you is asking for them, do nothing: nobody gets in.").replace('{name}', 'Riverbend'));
         expect(clean()).toEqual([]);
+    });
+
+    it('a computer on another network than the phone: the loud line, in words, at 320 dp (risk 2)', async () => {
+        nav.params = { community: 'Riverbend' };
+        signin.scan = { kind: 'ok', qr };
+        signin.look = { ...look(), sameNetwork: false, otherNetwork: true };
+        await renderIn('xx', SettingsSigninScreen);
+        await scan();
+        expect(host.textContent).toContain(pseudoLocalise('The computer is on a different network from this phone. If it is not your own computer, in front of you, tap No.'));
+        expect(clean()).toEqual([]);
+        expect(unfit(host, 320 - 40, WRITTEN)).toEqual([]);
     });
 
     it('an assistant asking to connect, and a screen lock missing', async () => {
         nav.params = { community: 'Riverbend' };
         signin.scan = { kind: 'ok', qr };
-        signin.look = look({ name: 'Claude', sendsTo: 'api.example.com' });
+        signin.look = look({ name: 'Claude', sendsTo: 'api.example.com', asks: { canPost: true, canModerate: true } });
         signin.outcome = { kind: 'no-device-lock' };
         await renderIn('xx', SettingsSigninScreen);
         await scan();
         expect(host.textContent).toContain(pseudoLocalise('Sends what it reads to: {host}').replace('{host}', 'api.example.com'));
+        expect(host.textContent).toContain(pseudoLocalise('Ticked on the computer: May take down posts for me, at once.'));
         expect(clean()).toEqual([]);
+        expect(unfit(host, 320 - 40 - 24, WRITTEN)).toEqual([]);
         await click(buttonWith('Connect'), 'Connect');
         expect(alerts.said).toEqual(expect.arrayContaining([pseudoLocalise('Set a screen lock first'), pseudoLocalise(NO_DEVICE_LOCK_MESSAGE)]));
         expect(clean()).toEqual([]);
@@ -458,6 +490,23 @@ describe('linking a device, in the pseudo-locale', () => {
         await click(buttonWith('Confirm & Link Device'), 'Confirm');
         expect(host.textContent).toContain(pseudoLocalise("Your phone has no screen lock, so BeanPool will not send your account. Set a PIN, pattern or password in your phone's Settings, under Security, then try again."));
         expect(clean()).toEqual([]);
+    });
+
+    it("a node's Settings sign-in code: says it is Manage this community from a computer's, sends nothing, and opens it (Marty, 24 Nov)", async () => {
+        // Before: any QR that isn't a pairing code was ignored, so the camera just sat on it.
+        pair.read = { kind: 'settings-signin' };
+        await renderIn('xx', PairDeviceScreen);
+        await scan('beanpool-settings-signin:v1?…');
+        expect(alerts.said.slice(0, 2)).toEqual([
+            pseudoLocalise('A code to sign a computer in'),
+            pseudoLocalise("That code signs a computer in to your community's Settings. For owners, admins and moderators: open Settings → Manage this community from a computer (Moderate, for a moderator) and scan it there."),
+        ]);
+        expect(clean()).toEqual([]);
+        expect(host.textContent, 'no sheet: nothing is read for sending').not.toContain(pseudoLocalise('Public Key'));
+        const open = alerts.pressable.find((b) => b.text === pseudoLocalise('Open Manage from a computer'));
+        expect(open, 'the alert opens Manage this community from a computer').toBeTruthy();
+        await act(async () => { open!.onPress!(); });
+        expect(nav.replaced).toEqual(['/settings-signin']);
     });
 
     it('no camera yet', async () => {

@@ -16,7 +16,7 @@
 import { useEffect, useState } from 'react';
 import {
     KNOWLEDGE_EMOJI, KNOWLEDGE_FRONT_ROWS, KNOWLEDGE_LIMITS, KNOWLEDGE_NAMES, KNOWLEDGE_SEARCH_MAX, KNOWLEDGE_TOPICS, KNOWLEDGE_TOPIC_PAGE, compareKnowledge,
-    isKnowledgeTopic, knowledgeFeatureMode, knowledgeFirstLine, knowledgeTagsDiffer, knowledgeTopic, pinLive, t, type FeatureMode, type KnowledgeDraftMine,
+    isKnowledgeTopic, knowledgeFeatureMode, knowledgeFirstLine, knowledgeTagsDiffer, knowledgeTopic, ownKnowledgeSources, pinLive, t, type FeatureMode, type KnowledgeDraftMine,
     type KnowledgeDraftToCheck, type KnowledgeDraftWhole, type KnowledgeFields, type KnowledgeFront, type KnowledgeHelped, type KnowledgeRow,
     type KnowledgeSearch, type KnowledgeSource, type KnowledgeTopicPage,
 } from '@beanpool/core';
@@ -226,6 +226,12 @@ export interface LearnInput {
     note?: string;
     /** Its own tags (free tags only, as the picker stores them). Sent as held: [] takes a page's off (an edit, "Edit first"). */
     freeTags?: string[];
+    /**
+     * An owner's or admin's "Edit" that took a picture off (DESIGN-learn-web-pictures-fable.md §9 slice 3): the page's pictures it
+     * keeps, each as the page gave it (LearnPost.photos, never a number). Left out when none was taken off: the node then leaves the
+     * pictures as they are, so an Edit of the words alone never meets another owner's or admin's photo change.
+     */
+    keepPhotos?: string[];
 }
 
 /** The first thing the form must say before it sends (§3.3's refusals), or null when it may go. */
@@ -399,12 +405,20 @@ export function clearLearnOutdated(id: string): Promise<{ post: LearnPost }> {
     return request('POST', `/api/knowledge/posts/${encodeURIComponent(id)}/outdated/clear`);
 }
 
-/** An owner's or admin's "Edit": the whole form, in the page's own language (the writer's, §2.8), never its photos. */
+/**
+ * An owner's or admin's "Edit": the whole form, in the page's own language (the writer's, §2.8), never a new photo. When a picture
+ * was taken off, `photos` is the list it keeps (LearnInput.keepPhotos): the node takes the rest off for everyone, or refuses with
+ * "This page's photos changed. Open it again." when another owner or admin changed them after the form opened.
+ */
 export function editLearnPage(page: LearnPost, input: LearnInput): Promise<{ post: LearnPost }> {
     const words: Partial<LearnInput> = learnInputToSend(input);
     delete words.photos;
     delete words.lang;
-    return request('POST', `/api/knowledge/posts/${encodeURIComponent(page.id)}/edit`, { ...words, ...(page.knowledge.lang ? { lang: page.knowledge.lang } : {}) });
+    return request('POST', `/api/knowledge/posts/${encodeURIComponent(page.id)}/edit`, {
+        ...words,
+        ...(page.knowledge.lang ? { lang: page.knowledge.lang } : {}),
+        ...(input.keepPhotos ? { photos: [...input.keepPhotos] } : {}),
+    });
 }
 
 const sameSources = (a: readonly KnowledgeSource[], b: readonly KnowledgeSource[]) =>
@@ -423,7 +437,8 @@ export function learnFixToSend(page: LearnPost, input: LearnInput): Record<strin
     if (now.body !== page.description.trim()) out.body = now.body;
     if (now.topic !== page.category) out.topic = now.topic;
     if ((now.place ?? '') !== (page.knowledge.place ?? '').trim()) out.place = now.place;
-    if (!sameSources(now.sources ?? [], page.knowledge.sources ?? [])) out.sources = now.sources;
+    // Against the page's own sources: the node's credit rows for its pictures are never in the form, never a change (DESIGN-learn-web-pictures §6.3).
+    if (!sameSources(now.sources ?? [], ownKnowledgeSources(page.knowledge.sources ?? []))) out.sources = now.sources;
     if (now.freeTags && knowledgeTagsDiffer(now.freeTags, page.freeTags)) out.freeTags = now.freeTags;
     return out;
 }

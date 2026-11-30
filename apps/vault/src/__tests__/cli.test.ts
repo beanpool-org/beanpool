@@ -52,16 +52,18 @@ afterEach(async () => {
 });
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
-function cli(args: string[], opts: { input?: string; env?: Record<string, string> } = {}): Promise<{ code: number | null; out: string }> {
+// `out` is stdout and stderr in the order their chunks arrived, which is NOT the order they were written: two pipes
+// race. `stdout`/`stderr` are each in order. Never assert an order across the two from `out` (it flaked on CI, 26 Nov).
+function cli(args: string[], opts: { input?: string; env?: Record<string, string> } = {}): Promise<{ code: number | null; out: string; stdout: string; stderr: string }> {
     return new Promise(resolve => {
         const child = spawn(process.execPath, [compiledCli, ...args], {
             cwd: VAULT_ROOT, stdio: ['pipe', 'pipe', 'pipe'], env: { ...process.env, VAULT_CUSTODIAN_PASSPHRASE: '', ...opts.env },
         });
-        let out = '';
-        child.stdout.on('data', (d: Buffer) => { out += d.toString(); });
-        child.stderr.on('data', (d: Buffer) => { out += d.toString(); });
+        let out = '', stdout = '', stderr = '';
+        child.stdout.on('data', (d: Buffer) => { out += d.toString(); stdout += d.toString(); });
+        child.stderr.on('data', (d: Buffer) => { out += d.toString(); stderr += d.toString(); });
         child.stdin.end(opts.input ?? '');
-        child.once('exit', code => resolve({ code, out }));
+        child.once('exit', code => resolve({ code, out, stdout, stderr }));
     });
 }
 
@@ -335,6 +337,62 @@ describe('vault-custodian release', () => {
         const stale = await cli(['release', 'sign', '--dir', out, '--key', keys[1], '--yes', ...feed]);
         expect(stale.code).toBe(1);
         expect(stale.out).toContain('it follows 1.0.0, but the newest release is 1.0.1');
+    });
+
+    it('the README\'s routine API release on a chip-checked vault keeps the chip check; dropping it takes its own flag and signs as a DOWNGRADE', async () => {
+        const custodians = [0, 1, 2].map(() => custodianKey(crypto.randomBytes(32)));
+        const keys = custodians.map((c, i) => keyFile(`d${i}.json`, c));
+        const image = { ukiSha256: crypto.randomBytes(32).toString('hex'), roothash: crypto.randomBytes(32).toString('hex') };
+        // Signed with its keys in another order than the tool's parser keeps them: carried as signed, and not "changed".
+        const hostPolicy = {
+            hosts: [{
+                chipIds: ['ab'.repeat(64)], requireAliasCheck: true, minTcb: { snp: 29, bootloader: 4, tee: 0, microcode: 222 }, policies: ['0000030000000000'],
+                launches: [{ source: 'computed' as const, measurement: 'cd'.repeat(48), firmwareSha256: 'ef'.repeat(32), ukiSha256: image.ukiSha256 }],
+                product: 'Milan', profile: 'servury',
+            }],
+            signer: 'vcek' as const, platform: 'sev-snp' as const,
+        };
+        const feedDir = path.join(dir, 'snp-release-feed');
+        const r1 = makeRelease({ version: '1.0.0', previous: null, custodianKeys: custodians, signers: custodians.slice(0, 2), image, hostPolicy });
+        publish(feedDir, r1);
+        const feed = ['--feed-dir', feedDir, '--root-keys', rootKeysFile('d-root.json', custodians)];
+        const bundle = path.join(dir, 'api-snp.mjs');
+        writeFileSync(bundle, 'console.log("an API update");\n');
+        const policyOf = (out: string) => (JSON.parse(readFileSync(path.join(out, MANIFEST_ASSET), 'utf8')) as { hostPolicy: unknown }).hostPolicy;
+
+        // README "Making one", as written: no host-policy flag. The chip check goes forward unchanged.
+        const routine = path.join(dir, 'p-routine');
+        const proposed = await cli(['release', 'propose', '--version', '1.0.1', '--same-image', '--same-custodians', '--api-bundle', bundle, '--out', routine, ...feed]);
+        expect(proposed.code).toBe(0);
+        expect(JSON.stringify(policyOf(routine))).toBe(JSON.stringify((JSON.parse(r1.manifestText) as { hostPolicy: unknown }).hostPolicy));
+        expect(proposed.out).not.toMatch(/host policy .*\(changed\)/);
+        expect(proposed.out).not.toContain('DOWNGRADE');
+
+        // A file naming none is refused, and nothing is written.
+        const noneFile = path.join(dir, 'none-policy.json');
+        writeFileSync(noneFile, JSON.stringify({ platform: 'none' }));
+        const byFile = path.join(dir, 'p-none-file');
+        const refused = await cli(['release', 'propose', '--version', '1.0.1', '--same-image', '--same-custodians', '--api-bundle', bundle, '--host-policy', noneFile, '--out', byFile, ...feed]);
+        expect(refused.code).not.toBe(0);
+        expect(refused.out).toContain('drops the sev-snp hardware check that 1.0.0 requires');
+        expect(existsSync(path.join(byFile, MANIFEST_ASSET))).toBe(false);
+
+        // --host-policy-none drops it, and propose, sign and verify each show it as a downgrade.
+        const drop = path.join(dir, 'p-drop');
+        const dropped = await cli(['release', 'propose', '--version', '1.0.1', '--same-image', '--same-custodians', '--api-bundle', bundle, '--host-policy-none', '--out', drop, ...feed]);
+        expect(dropped.code).toBe(0);
+        expect(policyOf(drop)).toEqual({ platform: 'none' });
+        expect(dropped.out).toMatch(/host policy +\{"platform":"none"\} +\(changed\)\n\n!!! DOWNGRADE: 1\.0\.0 requires the sev-snp hardware check/);
+        const declined = await cli(['release', 'sign', '--dir', drop, '--key', keys[0], ...feed], { input: 'no\n' });
+        expect(declined.code).toBe(1);
+        expect(declined.out).toContain('!!! DOWNGRADE: 1.0.0 requires the sev-snp hardware check before any share goes. This release has none.');
+        // The release (with the DOWNGRADE lines) goes to stdout before the yes prompt is asked on stderr (cli.ts sign:
+        // describeRelease is printed, then confirmYes). Across two pipes the arrival order is a race, so check each stream.
+        expect(declined.stdout).toContain('!!! DOWNGRADE');
+        expect(declined.stdout).not.toContain('You are signing exactly this release');
+        expect(declined.stderr).toContain('You are signing exactly this release');
+        expect(existsSync(path.join(drop, SIGNATURES_ASSET))).toBe(false);
+        expect((await cli(['release', 'verify', '--dir', drop, ...feed])).out).toContain('!!! DOWNGRADE');
     });
 
     it('a release with a new image takes the image build\'s image.json, and only under the version the image was built as', async () => {

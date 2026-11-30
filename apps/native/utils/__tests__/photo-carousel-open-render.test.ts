@@ -46,7 +46,10 @@ vi.mock('../db', () => ({ deletePost: vi.fn(), reportAbuse: vi.fn(), createConve
 vi.mock('../../app/IdentityContext', () => ({ useIdentity: () => ({ identity: { publicKey: 'me-key' } }) }));
 vi.mock('../../app/ThemeContext', async () => {
     const { lightColors } = await import('../../constants/colors');
-    return { useStyles: (make: (t: { theme: string; colors: unknown }) => unknown) => make({ theme: 'light', colors: lightColors }) };
+    return {
+        useTheme: () => ({ theme: 'light', colors: lightColors }),
+        useStyles: (make: (t: { theme: string; colors: unknown }) => unknown) => make({ theme: 'light', colors: lightColors }),
+    };
 });
 vi.mock('../../components/EventCopyDoor', () => ({ EventCopyDoor: () => null }));
 vi.mock('../../components/PostTagChips', () => ({ PostTagChips: () => null }));
@@ -75,9 +78,9 @@ describe('PhotoCarousel with onOpen', () => {
         expect(onOpen).not.toHaveBeenCalled();
         await act(async () => { buttons()[1].click(); });
         expect(onOpen).toHaveBeenCalledTimes(1);
-        expect(onOpen).toHaveBeenCalledWith(1, B);
+        expect(onOpen).toHaveBeenCalledWith(1, B, [A, B]);
         await act(async () => { buttons()[0].click(); });
-        expect(onOpen).toHaveBeenLastCalledWith(0, A);
+        expect(onOpen).toHaveBeenLastCalledWith(0, A, [A, B]);
     });
 
     it('one photo is one button; the counter and the dots are not buttons', async () => {
@@ -94,7 +97,7 @@ describe('PhotoCarousel with onOpen', () => {
         await draw(createElement(PhotoCarousel, { photos: ['', 'null', A, '   ', B], height: 216, onOpen }));
         expect(buttons().map((b) => b.getAttribute('aria-label'))).toEqual(['Photo 1 of 2', 'Photo 2 of 2']);
         await act(async () => { buttons()[1].click(); });
-        expect(onOpen).toHaveBeenCalledWith(1, B);
+        expect(onOpen).toHaveBeenCalledWith(1, B, [A, B]);
     });
 });
 
@@ -129,6 +132,7 @@ describe('the small cards gain no press from this (memory small-cards-open-the-i
         'components/ListPhoto.tsx',
         'components/EventCard.tsx',
         'components/home/HomeCardBodies.tsx',
+        'components/home/MarketTiles.tsx',
         'components/ListingCopyLine.tsx',
     ])('%s neither imports the carousel nor the photo viewer', (file) => {
         const src = source(file);

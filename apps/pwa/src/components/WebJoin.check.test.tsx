@@ -5,13 +5,16 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { checkDoorWorkChallenge, checkDoorWorkSolution, makeDoorWorkChallenge, solveDoorWorkSync } from '@beanpool/core/door-work';
+import {
+    checkDoorWorkChallenge, checkDoorWorkSolution, makeDoorWorkChallenge, solveDoorWorkSync,
+} from '@beanpool/core/door-work';
 import { WebJoin } from './WebJoin';
 import { generateIdentity, loadPendingJoin, savePendingJoin, PENDING_JOIN_TTL_MS } from '../lib/identity';
 import { readAuthReturn, requestDoorWork, doorCheckUrl, doorOutcome, joinVerdict, resetCapturedAuthReturn, wordsWorkRefusal } from '../lib/web-join';
 import { WordsWork } from '../lib/words-work';
 import { memoryIndexedDB } from '../lib/memory-indexeddb';
 import type { DoorWorkSolver } from '../lib/door-work';
+import { cheapDoorWorkDigest, cheapDoorWorkHashed, resetCheapDoorWorkHashed } from './door-work.test-support';
 
 const ORIGIN = 'https://global.beanpool.org';
 const PAGE = 'https://check.beanpool.org/';
@@ -25,7 +28,9 @@ function json(status: number, body: unknown): Response {
     return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 }
 
-const solver: DoorWorkSolver = (challenge) => ({ done: Promise.resolve(solveDoorWorkSync(challenge)), cancel: () => {} });
+// The door's work at a cheap target (18 Nov nightly): door-work.test-support.ts says why and what stays real.
+const cheapDigest = cheapDoorWorkDigest;
+const solver: DoorWorkSolver = (challenge) => ({ done: Promise.resolve(solveDoorWorkSync(challenge, cheapDigest)), cancel: () => {} });
 
 /**
  * The node, busy: work only with a good token (or a pass from one), and a join only with work. `joinAsks`: it got busy
@@ -55,7 +60,7 @@ function busyNode(o: { goodToken?: string; joinAsks?: boolean; asksAgain?: boole
             joins.push(body);
             if (o.joinAsks && !passed) return json(429, CHECK_REQUIRED);
             const c = checkDoorWorkChallenge(body.work?.challenge, { workKey: WORK_KEY, key, door: 'words' });
-            if (!c.ok || !checkDoorWorkSolution(body.work.challenge, body.work.counters).ok) return json(400, { error: 'bad', code: 'work_invalid' });
+            if (!c.ok || !checkDoorWorkSolution(body.work.challenge, body.work.counters, cheapDigest).ok) return json(400, { error: 'bad', code: 'work_invalid' });
             return json(200, { success: true, member: { callsign: body.callsign }, door: 'words' });
         }
         if (path === '/api/join/sso-nonce') return json(200, { nonce: 'n', expiresInSeconds: 600, providers: ['google'], clientIds: { google: 'web' } });
@@ -169,9 +174,13 @@ describe('the join', () => {
     it('back with a token, the join carries on by itself and the member is in', async () => {
         const p = await pendingHere({ checkHop: true });
         const node = busyNode({ goodToken: '0.tok' });
+        resetCheapDoorWorkHashed();
         const { onJoined } = renderJoin({ authReturn: readAuthReturn('/app/auth/check', '#token=0.tok') });
         await waitFor(() => expect(onJoined).toHaveBeenCalledTimes(1));
         expect(onJoined.mock.calls[0][0]).toMatchObject({ door: 'words' });
+        // The work this join carried was solved and checked on the cheap target: kilobytes hashed, not hundreds of megabytes.
+        expect(cheapDoorWorkHashed()).toBeGreaterThan(0);
+        expect(cheapDoorWorkHashed()).toBeLessThan(1_000_000);
         expect(node.works[0]).toEqual({ door: 'words', turnstile: '0.tok' });
         expect(node.joins).toHaveLength(1);
         expect((await loadPendingJoin())?.identity.publicKey ?? p.identity.publicKey).toBe(p.identity.publicKey);

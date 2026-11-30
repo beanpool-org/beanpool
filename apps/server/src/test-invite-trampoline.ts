@@ -243,7 +243,7 @@ function runTrampoline(search: string, ua: string, origin = 'https://mullum.bean
     const leaveAndComeBack = () => {
         for (const state of ['hidden', 'visible']) { document.visibilityState = state; for (const fn of docHandlers.visibilitychange ?? []) fn({}); }
     };
-    const pageshow = () => { for (const fn of winHandlers.pageshow ?? []) fn({ persisted: true }); };
+    const pageshow = (persisted = true) => { for (const fn of winHandlers.pageshow ?? []) fn({ persisted }); };
     /** The ids of the install area's elements that show something (an empty line shows nothing), in page order. */
     const empty = (e: FakeEl) => e.children.every((n) => 'text' in n && !n.text.trim());
     const installOrder = () => el('installArea').children.filter((c): c is FakeEl => c instanceof FakeEl && shows(c) && !empty(c)).map((c) => c.id);
@@ -628,8 +628,13 @@ async function main() {
         // Back by Safari's back button (the page restored from its cache) and back after iOS reloaded the page.
         const cached = runTrampoline(Q, IPHONE, RIVER, { exec: 'no', clipboard: 'rejects' });
         cached.click('iosStore');
+        // Initial load pageshow (persisted: false) fires after an early tap before the user ever left: must not promote.
+        cached.pageshow(false);
+        assert(cached.installOrder()[0] === 'iosLead' && cached.el('openAppBtn').className === 'cta secondary', 'iPhone: initial pageshow (persisted: false) does not prematurely promote Open your invite in BeanPool');
         await settle();
-        cached.pageshow();
+        cached.pageshow(false);
+        assert(cached.installOrder()[0] === 'iosLead', 'iPhone: pageshow with persisted: false after a failed copy still does not promote');
+        cached.pageshow(true);
         assert(cached.installOrder()[0] === 'openAppBtn', 'iPhone: after a failed copy, the page restored from Safari\'s cache comes back with the invite\'s button on top');
         const cachedOk = runTrampoline(Q, IPHONE, RIVER, { exec: 'yes' });
         cachedOk.click('iosStore');

@@ -482,7 +482,7 @@ export function renderInviteTrampoline(opts: { webJoin: boolean; lang?: Lang | n
     });
     function cameBack(){ if (copy === null) return; back = true; show(); }
     document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible') cameBack(); });
-    window.addEventListener('pageshow', cameBack);
+    window.addEventListener('pageshow', function(e){ if (e && e.persisted) cameBack(); });
     try {
       var kept = JSON.parse(window.sessionStorage.getItem(KEPT) || 'null');
       if (kept && kept.code === code) {

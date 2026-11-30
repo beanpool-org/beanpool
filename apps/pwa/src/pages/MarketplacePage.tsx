@@ -4828,7 +4828,8 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                     >
                                         {t('✕ HIDE')}
                                     </button>
-                                    <h4 className="text-xs font-black text-violet-800 dark:text-violet-400 uppercase tracking-widest mb-1.5 flex items-center gap-1.5">
+                                    {/* Clear of ✕ HIDE (absolute, top right): at 320 px and 1.3x text the heading wraps instead of running under it. */}
+                                    <h4 data-testid="for-you-panel-heading" className="text-xs font-black text-violet-800 dark:text-violet-400 uppercase tracking-widest mb-1.5 pr-16 flex items-center gap-1.5">
                                         <span>★</span> {t('Customize Interests')}
                                     </h4>
                                     <p className="text-nature-500 dark:text-nature-400 text-xs mb-3">

@@ -1,12 +1,12 @@
 /**
- * A member's Home, kept on their account: which cards are on it (`home.layout`) and the categories they starred
- * (`interests`). Two keys of member_preferences (design: scratch/global-node/DESIGN-home-dashboard-fable.md §4.2,
+ * A member's Home, kept on their account: which cards are on it (`home.layout`) and what they starred (`interests`: Market
+ * categories and themes, @beanpool/core interests.ts, issue #3408 slice I2). Two keys of member_preferences (design: scratch/global-node/DESIGN-home-dashboard-fable.md §4.2,
  * §4.3; slice H1), saved through setMemberPreferences and served by getMemberPreferences to their owner alone.
  *
- * - **Unknown ids are dropped, never refused.** A phone newer than the node knows cards and categories the node doesn't, and
+ * - **Unknown ids are dropped, never refused.** A phone newer than the node knows cards and interests the node doesn't, and
  *   one older doesn't know the node's newest: either way the rest of what it sent is kept. Repeats are dropped too.
- * - **Bounded before anything is dropped.** More than 32 ids in a list of the layout (or 32 dismissals), or more than 17
- *   interests, is refused whole, with a sentence; so is any shape that isn't the one below, or a date that isn't one.
+ * - **Bounded before anything is dropped.** More than 32 ids in a list of the layout (or 32 dismissals), or more than core's
+ *   count of interests (INTEREST_IDS, 22: the Market's 17 categories and five themes), is refused whole, with a sentence; so is any shape that isn't the one below, or a date that isn't one.
  * - **`needs` and `community` can't be hidden or dismissed** (the card that costs a member something if missed, and the one
  *   that holds Arrange), so either is dropped from `hidden` and `dismissed`. `find`'s first 30 days on the global node are
  *   the Home route's to honour: it is stored like any other card.
@@ -38,7 +38,7 @@
  * The rows travel to a standby inside the member's row, as every preference does (replication-manifest.ts).
  */
 import {
-    HOME_FRAME_MESSAGES, PRICING_CATEGORIES, TOUR_PREF_KEY, TOUR_RECORD_MESSAGE, checkHomeLayout, checkTourRecord, readHomeLayout,
+    HOME_FRAME_MESSAGES, INTEREST_IDS as CORE_INTEREST_IDS, TOUR_PREF_KEY, TOUR_RECORD_MESSAGE, checkHomeLayout, checkTourRecord, readHomeLayout,
     readTourRecord, type HomeLayoutV2, type TourRecord,
 } from '@beanpool/core';
 import { db } from '../db/db.js';
@@ -69,12 +69,15 @@ export type HomeCardId = (typeof HOME_CARD_IDS)[number];
 /** The cards a member can't hide (or dismiss): `needs`, and `community`, which carries Arrange. */
 export const UNHIDEABLE_HOME_CARDS: readonly HomeCardId[] = ['needs', 'community'];
 
-/** The category ids a member can star: the 17 the Market and the composer use. */
-export const INTEREST_IDS: readonly string[] = PRICING_CATEGORIES.map((c) => c.id);
+/**
+ * The ids a member can star: core's one list (@beanpool/core interests.ts), the Market's 17 categories and the themes found
+ * by a listing's tags. Never kept a second time here; GET /api/home and /api/community/info say it as `features.interestIds`.
+ */
+export const INTEREST_IDS: readonly string[] = CORE_INTEREST_IDS;
 
 /** The most ids a list of the layout (order, hidden) or its dismissals may carry, counted before anything is dropped. */
 export const MAX_LAYOUT_IDS = 32;
-/** The most interests a member may send, counted before anything is dropped: one of each category. */
+/** The most interests a member may send, counted before anything is dropped: one of each interest core names. */
 export const MAX_INTERESTS = INTEREST_IDS.length;
 
 /** A member's version-1 Home layout as it is stored and served (today's apps). */
@@ -98,13 +101,13 @@ export const HOME_LAYOUT_SHAPE_MESSAGE =
     'A Home layout is { v: 1, order: [card ids], hidden: [card ids], dismissed: { card id: date }, updatedAt: date }.';
 export const HOME_LAYOUT_TOO_MANY_MESSAGE = `A Home layout names at most ${MAX_LAYOUT_IDS} cards in each list.`;
 export const HOME_LAYOUT_DATE_MESSAGE = 'A date in a Home layout is a date and time, as 2026-10-02T15:40:00.000Z.';
-export const INTERESTS_SHAPE_MESSAGE = 'Interests are a list of category ids, such as ["food", "garden"].';
-export const INTERESTS_TOO_MANY_MESSAGE = `Interests name at most ${MAX_INTERESTS} categories, one of each.`;
+export const INTERESTS_SHAPE_MESSAGE = 'Interests are a list of interest ids, such as ["food", "music"].';
+export const INTERESTS_TOO_MANY_MESSAGE = `Interests name at most ${MAX_INTERESTS} interests, one of each.`;
 export const HOME_MEMBERS_ONLY_MESSAGE = 'Only a member of this community keeps a Home here.';
 
 const CARDS: ReadonlySet<string> = new Set(HOME_CARD_IDS);
 const UNHIDEABLE: ReadonlySet<string> = new Set(UNHIDEABLE_HOME_CARDS);
-const CATEGORIES: ReadonlySet<string> = new Set(INTEREST_IDS);
+const INTERESTS_KNOWN: ReadonlySet<string> = new Set(INTEREST_IDS);
 /** The longest date text taken: an ISO date with a six-digit year and an offset is 35 characters. */
 const MAX_DATE_LENGTH = 40;
 
@@ -212,7 +215,7 @@ export function parseHomeLayout(value: unknown, now: Date = new Date()): HomeLay
 /** A member's interests, as they sent them, made what is kept. THROWS a sentence for the member on a body it refuses. */
 export function parseInterests(value: unknown): string[] {
     if (!Array.isArray(value)) throw new Error(INTERESTS_SHAPE_MESSAGE);
-    return knownIds(value, CATEGORIES, { shape: INTERESTS_SHAPE_MESSAGE, max: MAX_INTERESTS, tooMany: INTERESTS_TOO_MANY_MESSAGE });
+    return knownIds(value, INTERESTS_KNOWN, { shape: INTERESTS_SHAPE_MESSAGE, max: MAX_INTERESTS, tooMany: INTERESTS_TOO_MANY_MESSAGE });
 }
 
 /** A stored layout through the same checks, or null when it isn't one. */
@@ -230,7 +233,7 @@ export function readStoredInterests(stored: string | null | undefined): string[]
     if (typeof stored !== 'string') return null;
     try {
         const list = JSON.parse(stored);
-        return Array.isArray(list) ? knownIds(list, CATEGORIES, null) : null;
+        return Array.isArray(list) ? knownIds(list, INTERESTS_KNOWN, null) : null;
     } catch {
         return null;
     }

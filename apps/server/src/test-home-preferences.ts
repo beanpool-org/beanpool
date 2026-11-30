@@ -1,13 +1,14 @@
 /**
  * Test Suite: a member's Home, kept on their account (slice H1 of scratch/global-node/DESIGN-home-dashboard-fable.md, §4.2
- * and §4.3): `home.layout` (which cards they moved, hid or dismissed) and `interests` (the categories they starred), two keys
+ * and §4.3): `home.layout` (which cards they moved, hid or dismissed) and `interests` (what they starred), two keys
  * of POST/GET /api/members/preferences, through the real signature middleware.
  *
  *  1. A member saves a layout and interests; the answer carries back what was kept, and their own read serves both, the
  *     layout as an object and the interests as a list. A member who never set them reads neither key.
- *  2. Unknown card and category ids are dropped, not refused (a phone newer or older than the node), and so are repeats.
+ *  2. Unknown card and interest ids are dropped, not refused (a phone newer or older than the node), and so are repeats.
  *     `needs` and `community` can't be hidden, so a hide of either is dropped too.
- *  3. Refused whole, nothing written: more than 32 ids in a list of the layout, more than 17 interests, a layout or a list
+ *  3. Refused whole, nothing written: more than 32 ids in a list of the layout, more than 22 interests (core's 17 Market
+ *     categories and its five themes, #3408 slice I2; a save of all 22 is kept), a layout or a list
  *     of the wrong shape, an id that isn't text, a version other than 1, a date that isn't one; and a body with a valid
  *     push setting beside a refused Home key.
  *  4. The last write wins by `updatedAt`: an older layout leaves the newer one in place (and the answer says which is
@@ -62,11 +63,17 @@ function assert(cond: boolean, msg: string): void {
     if (cond) { passed++; console.log(`✓ ${msg}`); } else { console.error(`✗ ${msg}`); }
 }
 
-/** The design's catalogue (§3.1) and the 17 categories (@beanpool/core PRICING_CATEGORIES), as the apps send them. */
+/**
+ * The design's catalogue (§3.1), the 17 categories (@beanpool/core PRICING_CATEGORIES) and the five themes (core interests.ts,
+ * #3408 slice I2), as the apps send them: written out, so a change to core's list shows here.
+ */
 const CARDS = ['needs', 'safety', 'find', 'steps', 'tips', 'interests', 'deals', 'enterprise', 'events', 'market', 'decide',
     'groups', 'joined', 'pulse', 'beans', 'notices', 'invite', 'community'];
 const CATEGORIES = ['food', 'services', 'labour', 'tools', 'goods', 'garden', 'housing', 'transport', 'education', 'arts',
     'health', 'care', 'animals', 'tech', 'energy', 'mindset', 'general'];
+const THEMES = ['sport', 'music', 'fun', 'clothing', 'culture'];
+/** Every id a member can star: 22. */
+const INTERESTS = [...CATEGORIES, ...THEMES];
 
 interface Id { pk: string; priv: crypto.KeyObject; name: string }
 function newId(name: string): Id {
@@ -172,7 +179,7 @@ async function main(): Promise<void> {
         ['33 ids in the order, every one a real card repeated', { 'home.layout': { v: 1, order: [...CARDS, ...CARDS] } }],
         ['33 hidden ids', { 'home.layout': { v: 1, hidden: many(33) } }],
         ['33 dismissals', { 'home.layout': { v: 1, dismissed: manyDismissed } }],
-        ['18 interests', { interests: [...CATEGORIES, 'food'] }],
+        ['23 interests', { interests: [...INTERESTS, 'food'] }],
         ['a layout that is a list', { 'home.layout': ['market'] }],
         ['a layout that is text', { 'home.layout': '{"v":1}' }],
         ['a layout that is null', { 'home.layout': null }],
@@ -203,13 +210,15 @@ async function main(): Promise<void> {
     }
     const sentence = (await save(ann, { 'home.layout': { v: 1, order: many(33) } })).body?.error ?? '';
     assert(/32/.test(sentence) && !/sqlite|undefined|TypeError/i.test(sentence), `the refusal says the limit in words (${sentence})`);
-    const sentence17 = (await save(ann, { interests: [...CATEGORIES, 'food'] })).body?.error ?? '';
-    assert(/17/.test(sentence17), `and the interests' limit too (${sentence17})`);
+    const sentence22 = (await save(ann, { interests: [...INTERESTS, 'food'] })).body?.error ?? '';
+    assert(/\b22\b/.test(sentence22) && !/categor/i.test(sentence22), `and the interests' limit too, in words of interests (${sentence22})`);
+    const shape = (await save(ann, { interests: 'food' })).body?.error ?? '';
+    assert(/interest ids/.test(shape) && !/categor/i.test(shape), `and the shape's sentence speaks of interest ids (${shape})`);
     const unknownKey = (await save(ann, { made_up: true })).body?.error ?? '';
     assert(unknownKey.includes('home.layout') && unknownKey.includes('interests'), `a made-up key's refusal names the Home keys among those saved here (${unknownKey})`);
-    const allCards = await save(ann, { 'home.layout': { v: 1, order: [...CARDS].reverse(), updatedAt: iso(-20_000) }, interests: [...CATEGORIES] });
-    assert(allCards.status === 200 && allCards.body?.['home.layout']?.order?.length === 18 && allCards.body?.interests?.length === 17,
-        `every card in the order and all 17 interests are fine (${allCards.status}, ${allCards.body?.['home.layout']?.order?.length} cards, ${allCards.body?.interests?.length} interests)`);
+    const allCards = await save(ann, { 'home.layout': { v: 1, order: [...CARDS].reverse(), updatedAt: iso(-20_000) }, interests: [...INTERESTS] });
+    assert(allCards.status === 200 && allCards.body?.['home.layout']?.order?.length === 18 && JSON.stringify(allCards.body?.interests) === JSON.stringify(INTERESTS),
+        `every card in the order and all 22 interests, themes included, are kept in the order sent (${allCards.status}, ${allCards.body?.['home.layout']?.order?.length} cards, ${allCards.body?.interests?.length} interests)`);
     const clear = await save(ann, { interests: [] });
     assert(clear.status === 200 && JSON.stringify(clear.body?.interests) === '[]' && JSON.stringify((await read(ann)).body?.interests) === '[]',
         `an empty list clears the interests (${show(clear)})`);
@@ -301,12 +310,12 @@ async function main(): Promise<void> {
     };
     const eve = makeMember('Eve');
     const plain = await read(eve);
-    const fullSave = await save(eve, { 'home.layout': fullest, interests: [...CATEGORIES] });
+    const fullSave = await save(eve, { 'home.layout': fullest, interests: [...INTERESTS] });
     const layoutBytes = Buffer.byteLength(stored(eve.pk, 'home.layout') ?? '');
     const interestBytes = Buffer.byteLength(stored(eve.pk, 'interests') ?? '');
     const fullRead = await read(eve);
     assert(fullSave.status === 200 && layoutBytes > 0 && layoutBytes < 1024, `the most a layout can hold, every card moved, hidden and dismissed, is stored in ${layoutBytes} bytes (under 1 KB)`);
-    assert(interestBytes < 256, `all 17 interests in ${interestBytes} bytes`);
+    assert(interestBytes < 256, `all 22 interests in ${interestBytes} bytes`);
     assert(fullRead.status === 200 && fullRead.bytes < 2048,
         `the whole own read with both is one signed GET of ${fullRead.bytes} bytes (${plain.bytes} without them; under 2 KB), and a save one signed POST answering ${fullSave.bytes} bytes`);
     console.log(`  measured: read ${plain.bytes} B → ${fullRead.bytes} B with the fullest Home; stored layout ${layoutBytes} B, interests ${interestBytes} B; save answer ${fullSave.bytes} B`);

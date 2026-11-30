@@ -52,7 +52,7 @@
  */
 import { db } from '../db/db.js';
 import { prepared, readWhileUnchanged, MAX_POST_PHOTOS } from '@beanpool/engine';
-import { askedPushSent, newEventPushSent } from '@beanpool/core';
+import { INTEREST_IDS, askedPushSent, newEventPushSent } from '@beanpool/core';
 import { noteTakeoverInputsChanged } from '../services/takeover-signal.js';
 import { isPrivatePreview, privatePreviewAtBoot } from './private-preview.js';
 import { PRICE_UNITS_KG_YEAR_BUILT } from '../engine/post-fields.js';
@@ -381,6 +381,12 @@ export interface NodeFeatures {
      *  where it is true: a server from before it would refuse the event, or keep it from everyone but its host. */
     onlineEvents: boolean;
     pins: boolean;
+    /** The ids a member can star here, in the picker's order (@beanpool/core INTEREST_IDS: the Market's 17 categories and the
+     *  themes a listing's tags are matched to; #3408, slice I2). A capability of the build, on every profile, as `pins`
+     *  is: an app draws a chip only for an id named here (core interestsShown), so a star never quietly goes out on a
+     *  server that would drop it. Absent (a server from before it): the apps draw the 17 categories, as before. The list
+     *  of what can be starred, never who starred what: stars stay their owner's alone. */
+    interestIds: readonly string[];
     /** A member can ask an admin to invite someone here: with `door` 'admins', what core offersInviteAsk reads. */
     inviteAsks: boolean;
     /** New accounts have daily limits; `GET /api/community/me` says a member's own. */
@@ -752,6 +758,8 @@ export function getNodeFeatures(): NodeFeatures {
         onlineEvents: true,
         // And pins (engine/pins.ts): an app offers one only where the node says so (DESIGN-pinning-fable.md §2.11).
         pins: true,
+        // And the interests a member can star (core's one list, #3408 slice I2): the apps draw a chip only for these.
+        interestIds: INTEREST_IDS,
         // And an ask that an admin invite someone (engine/invite-asks.ts): answered with an invite, so never where invites
         // are off. An app offers one only where the node says so, and where only admins invite (`door`).
         inviteAsks: s.invites,

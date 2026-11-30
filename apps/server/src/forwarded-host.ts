@@ -6,12 +6,19 @@
  * ctx.href and ctx.URL took the host a client named, and ctx.protocol, ctx.secure (and so each cookie's Secure flag) the scheme
  * it named. useOwnHostAndScheme turns that off and puts one rule in its place:
  *
- *   - The scheme: https when the socket is TLS. On the plain port, https only when a proxy this server trusts (client-ip.ts
- *     isTrustedProxy: loopback, TRUSTED_PROXIES, the gateway with the ports on loopback, the one rule a client's address is read
- *     by) says the leg before it was https: X-Forwarded-Proto's first hop, or Forwarded: proto= when no X-Forwarded-Proto came
+ *   - The scheme: https when the socket is TLS. On the plain port, https when a sender that may say how the visitor arrived
+ *     (maySayScheme: a proxy this server trusts, by client-ip.ts isTrustedProxy, or any private-range sender) says the leg
+ *     before it was https: X-Forwarded-Proto's first hop, or Forwarded: proto= when no X-Forwarded-Proto came
  *     (saysHttpsBefore, the plain port's gate reads the same).
  *     Cloudflare overwrites X-Forwarded-Proto with the scheme the visitor used, so the tunnel's is the visitor's real one; Caddy
- *     and Traefik set it themselves, nginx when told to. From anyone else: http, whatever they say.
+ *     and Traefik set it themselves, nginx when told to. From a public sender that is not a trusted proxy (a visitor straight
+ *     over the internet, Cloudflare's edge): http, whatever they say.
+ *     Looser than the address rule on purpose (design scratch/fable-design/DESIGN-proxy-trust-safe-default-fable.md, P1,
+ *     Marty 30 Nov 2026): who the visitor is decides other people's limits, so only a trusted proxy names it; whether the
+ *     visitor came over https changes only the sender's own answer (its cookies' Secure flag, the plain port's redirect, the
+ *     address printed in a few links of that answer), and a same-machine tunnel or web server the owner has not named yet
+ *     arrives from a private address. Believing it there means such a server is never sent round a 301 loop: the worst case of
+ *     an unnamed proxy is one shared set of limits, never a server that has gone dark.
  *   - The host: the Host header the request carried (HTTP/2's :authority), from everyone. X-Forwarded-Host is believed from no
  *     one, a trusted proxy included: Cloudflare "passes all HTTP request headers to your origin web server" and adds only its
  *     own, X-Forwarded-Host not among them (developers.cloudflare.com/fundamentals/reference/http-headers, read 18 Nov 2026), so
@@ -24,6 +31,7 @@
 import type { IncomingMessage } from 'node:http';
 import type Koa from 'koa';
 import { isTrustedProxy } from './client-ip.js';
+import { isPrivateSource } from './direct-lan.js';
 
 /**
  * The schemes that say the leg before came over TLS: https, and wss for a live-updates socket (Traefik's forwardedheaders
@@ -50,11 +58,22 @@ export function saysHttpsBefore(req: { forwardedProto?: string | undefined; forw
 
 const one = (v: string | string[] | undefined): string | undefined => (Array.isArray(v) ? v.join(',') : v);
 
-/** The scheme this request reached (above): the socket's own, or https from a trusted proxy that says so. */
+/**
+ * Whether the sender at `remoteAddress` may say how the visitor arrived, https or not (above): a proxy this server trusts
+ * (isTrustedProxy, the address rule), or any private-range or loopback sender (direct-lan.ts isPrivateSource: RFC 1918,
+ * link-local, IPv6 unique-local and link-local). Never a public sender this server has not been told to trust: a visitor
+ * straight over the internet, or Cloudflare's edge (which is trusted for CF-Connecting-IP only). This says nothing about
+ * the visitor's address: client-ip.ts believes that from isTrustedProxy alone.
+ */
+export function maySayScheme(remoteAddress: string | undefined): boolean {
+    return isTrustedProxy(remoteAddress) || isPrivateSource(remoteAddress);
+}
+
+/** The scheme this request reached (above): the socket's own, or https from a sender that may say so and does. */
 export function reachedScheme(req: Pick<IncomingMessage, 'headers'> & { socket?: { remoteAddress?: string; encrypted?: boolean } | null }): 'https' | 'http' {
     const socket = req.socket;
     if (socket?.encrypted) return 'https';
-    if (!socket || !isTrustedProxy(socket.remoteAddress)) return 'http';
+    if (!socket || !maySayScheme(socket.remoteAddress)) return 'http';
     return saysHttpsBefore({ forwardedProto: one(req.headers['x-forwarded-proto']), forwarded: one(req.headers.forwarded) }) ? 'https' : 'http';
 }
 

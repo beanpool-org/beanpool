@@ -64,6 +64,7 @@ import { startAcmeScheduler } from './services/acme/schedule.js';
 import { startDnsShim } from './dns-shim.js';
 import { startHttpServer } from './http-server.js';
 import { startHttpsServer } from './https-server.js';
+import { trustInWords } from './client-ip.js';
 import { startP2P } from './p2p.js';
 import { initConnectorManager, connectAll } from './connector-manager.js';
 import { registerHandshakeHandler } from './handshake.js';
@@ -258,6 +259,9 @@ async function main() {
 
     // Step 6: HTTPS server (PWA + Settings API)
     await startHttpsServer(PORT_HTTPS);
+    // Who this server believes about a visitor's address, and the https rule (client-ip.ts trustInWords): once, at start,
+    // so an owner behind a tunnel or web server of their own can read it before any visitor comes.
+    console.log(`🔎 ${trustInWords()}`);
     // Step 6.1: the wash analysis's first refresh, in the background, now the server listens (state-engine.ts
     // startWashTradingRefreshAtBoot): the first floor read finds it landed. Not awaited.
     void startWashTradingRefreshAtBoot();

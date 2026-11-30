@@ -152,6 +152,36 @@ export function isTrustedProxy(peer: string | undefined): boolean {
     return trustConfig.dockerHost && net.isIPv4(ip) && defaultGateways().has(ip);
 }
 
+/**
+ * Who this server believes, in words, for the start-up line in Docker's log (index.ts; design
+ * scratch/fable-design/DESIGN-proxy-trust-safe-default-fable.md, P1): the one place an owner can read it without waiting for a
+ * visitor. Names the setting that made Docker's gateway believed, the TRUSTED_PROXIES entries taken (the owner's own
+ * proxies, never a visitor's address) and how many could not be read, and, while the gateway is not believed, the one fix.
+ * Says the https rule too (forwarded-host.ts maySayScheme), which is looser on purpose so that it never takes a server dark.
+ */
+export function trustInWords(): string {
+    const listed: string[] = [];
+    let unreadable = 0;
+    for (const e of trustConfig.extra) {
+        if (addCidr(new net.BlockList(), e)) listed.push(e.trim()); else unreadable++;
+    }
+    const believed = [
+        trustConfig.loopback ? "this server's own tunnel (inside its container)" : null,
+        listed.length ? `the proxies TRUSTED_PROXIES lists (${listed.join(', ')})` : null,
+        trustConfig.cloudflare ? "Cloudflare's edge, for CF-Connecting-IP only" : null,
+    ].filter(Boolean);
+    const gateway = trustConfig.dockerHost
+        ? `Docker's gateway: believed (${portsOnLoopback() ? `${PORTS_ON_LOOPBACK_ENV}=yes` : `TRUSTED_PROXIES=${DOCKER_HOST_ENTRY}`}), for a tunnel or web server on this machine.`
+        : "Docker's gateway: not believed, so everyone reached through a tunnel or web server on this machine shares one set of limits.";
+    const ignored = unreadable === 0 ? ''
+        : unreadable === 1 ? ` 1 TRUSTED_PROXIES entry is not an IP, a CIDR or ${DOCKER_HOST_ENTRY}, and is ignored.`
+            : ` ${unreadable} TRUSTED_PROXIES entries are not an IP, a CIDR or ${DOCKER_HOST_ENTRY}, and are ignored.`;
+    const fix = trustConfig.dockerHost ? '' : ' A tunnel or web server on this machine? See the operator manual, Rate limits: Behind a proxy or tunnel of your own.';
+    return `Visitors' addresses are believed from: ${believed.join('; ') || 'nobody'}. ${gateway}${ignored}`
+        + ' Whether a visitor came over https is also taken from any private address, since it decides only that sender\'s own answer: a proxy not named yet is never sent round a redirect loop.'
+        + fix;
+}
+
 function isCloudflareEdge(ip: string): boolean {
     return trustConfig.cloudflare && inList(cloudflareEdge, ip);
 }

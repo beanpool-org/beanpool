@@ -17,8 +17,9 @@
  *      address only with the ports on loopback (BEANPOOL_PORTS_ON_LOOPBACK or docker-host); a neighbour, a public peer
  *      (direct mode) and loopback (the tunnel in this container) are the same every way.
  *   3. The whole table: each way a request can arrive x each setting (nothing set, TRUSTED_PROXIES=docker-host, the
- *      ports on loopback, a proxy's own IP, an IP and the ports on loopback) -> the visitor's address the server believes
- *      and whether it believes the visitor came over https (the plain port's answer, on a server with a certificate of
+ *      ports on loopback, a proxy's own IP, an IP and the ports on loopback) -> two columns: the visitor's address the server
+ *      believes (as #3293 built it, cell for cell), and whether it believes the visitor came over https, which every
+ *      private sender may say so an unnamed proxy is never sent round a loop (P1, "never dark"; the plain port's answer, on a server with a certificate of
  *      its own, through the real listener, and Koa's ctx.protocol there: forwarded-host.ts reachedScheme). Then what keeps BEANPOOL_PORTS_ON_LOOPBACK beside the ports: docker-compose.yml
  *      never passes it on from .env, and the manual's override sets it in the same file as the 127.0.0.1 ports.
  *
@@ -54,9 +55,9 @@ const READERS: Record<string, string> = {
     'client-ip.ts': 'the resolver: forwarding headers only from isTrustedProxy (loopback, TRUSTED_PROXIES, docker-host) and CF-Connecting-IP from Cloudflare\'s edge',
     'https-server.ts': 'the live-updates upgrade and the dashboard label call resolveClientIp; every request\'s ctx.request.ip is clientIp(ctx) (rows: socket, allowlist)',
     'http-server.ts': 'cf-connecting-ip only routes a request on to the HTTPS app, which resolves the address itself; the tests\' socket hook',
-    'plain-http-gate.ts': 'a tunnel\'s or proxy\'s claim only from isTrustedProxy; the hall only by direct-lan.ts (row: plain port)',
+    'plain-http-gate.ts': 'a tunnel\'s or proxy\'s claim about the scheme from a private sender or isTrustedProxy (forwarded-host.ts maySayScheme), never about the address; the hall only by direct-lan.ts (row: plain port)',
     'direct-lan.ts': 'the hall and the APK: a private source that is not a default gateway, with no proxy header at all (row: hall)',
-    'forwarded-host.ts': 'the scheme a request reached: X-Forwarded-Proto or Forwarded: proto= only from isTrustedProxy, by the socket\'s address (test-forwarded-host.ts)',
+    'forwarded-host.ts': 'the scheme a request reached: X-Forwarded-Proto or Forwarded: proto= from a private sender or isTrustedProxy (maySayScheme), by the socket\'s address; never the visitor\'s address (test-forwarded-host.ts)',
     // agent/mcp-route.ts read the socket's address to decide whether to believe X-Forwarded-Host; it now reads Koa's ctx.host,
     // which believes X-Forwarded-Host from no one (forwarded-host.ts, test-forwarded-host.ts; row: assistant metadata).
 };
@@ -90,7 +91,7 @@ const { startHttpServer, _setPlainConnectionHookForTests } = await import('./htt
 const { startHttpsServer } = await import('./https-server.js');
 const { updateGatewayConfig, DEFAULT_GATEWAY_CONFIG, updateLocalConfig } = await import('./config/local-config.js');
 const { resetGatewayRateLimit } = await import('./gateway-rate-limit.js');
-const { resolveClientIp, isTrustedProxy, standsForMany, setTrustConfigForTests, portsOnLoopback } = await import('./client-ip.js');
+const { resolveClientIp, isTrustedProxy, standsForMany, setTrustConfigForTests, portsOnLoopback, trustInWords } = await import('./client-ip.js');
 const { _setDefaultGatewaysForTests } = await import('./default-gateways.js');
 const { isDirectLanRequest } = await import('./direct-lan.js');
 const { reachedScheme } = await import('./forwarded-host.js');
@@ -300,20 +301,30 @@ console.log('\n— the plain port, with a certificate of its own —');
     check('the server now holds a certificate of its own', tlsMod.holdsOwnCertificate(() => [OWN]));
     const plain = (from: string, hostHeader: string, extra: Record<string, string> = {}) => rawStatus(from, '/api/version', { Host: hostHeader, ...extra });
     const TUNNEL_NAME = 'riverside.beanpool.org';
+    // Never dark (design DESIGN-proxy-trust-safe-default-fable.md, P1, Marty 30 Nov 2026): a private sender may say how the
+    // visitor arrived, so a tunnel or web server on this machine that nobody named yet is served, not sent round a 301 loop;
+    // what it says about WHO the visitor is still counts for nothing (the address beside each row).
     trusting(null);
     let s = await plain(GATEWAY, TUNNEL_NAME);
-    check('the gateway naming a beanpool.org host is redirected', s === 301, String(s));
+    check('the gateway naming a beanpool.org host is served (never a loop), and its forged address is not believed',
+        s === 200 && resolveClientIp(GATEWAY, forged(0)) === GATEWAY, String(s));
     s = await plain(GATEWAY, OWN, { 'X-Forwarded-Proto': 'https' });
-    check('the gateway saying X-Forwarded-Proto: https is redirected', s === 301, String(s));
+    check('the gateway saying X-Forwarded-Proto: https is served (never a loop)', s === 200, String(s));
+    s = await plain(GATEWAY, OWN);
+    check('the gateway naming the own domain with no https claim is redirected', s === 301, String(s));
     s = await plain(NEIGHBOUR, TUNNEL_NAME);
-    check('a neighbour naming a beanpool.org host is redirected', s === 301, String(s));
+    check('a neighbour naming a beanpool.org host is served, and its forged address is not believed',
+        s === 200 && resolveClientIp(NEIGHBOUR, forged(0)) === NEIGHBOUR, String(s));
     s = await plain('127.0.0.1', TUNNEL_NAME);
     check('loopback (the tunnel in this container) is served', s === 200, String(s));
+    s = await plain('192.0.2.44', TUNNEL_NAME, { 'X-Forwarded-Proto': 'https' });
+    check('a public sender naming a beanpool.org host and saying https is redirected', s === 301, String(s));
     trusting('docker-host');
     s = await plain(GATEWAY, TUNNEL_NAME);
     check('with docker-host: the host\'s tunnel naming a beanpool.org host is served', s === 200, String(s));
     s = await plain(NEIGHBOUR, TUNNEL_NAME);
-    check('with docker-host: a neighbour is still redirected', s === 301, String(s));
+    check('with docker-host: a neighbour is served too, and its forged address is still not believed',
+        s === 200 && resolveClientIp(NEIGHBOUR, forged(0)) === NEIGHBOUR, String(s));
     trusting(null);
 }
 
@@ -323,20 +334,25 @@ console.log('\n3. Each way a request arrives x each setting: the visitor\'s addr
     const OWN = 'beans.example.org'; // the address the section above gave this server, with a certificate of its own
     const VISITOR = '203.0.113.50'; // the address a proxy writes for its visitor, or a forger claims
     const PROXY_IP = '192.0.2.10'; // a proxy on another machine, listed by its own address
-    /** Every way a request reaches the server, and when the server may believe what it says: always (loopback), with the
-     *  ports on loopback ('host'), when listed by its address ('ip'), never. Cloudflare's edge is believed for
-     *  CF-Connecting-IP alone, never for X-Forwarded-For or X-Forwarded-Proto. */
-    const ARRIVALS: Array<{ how: string; from: string; believed: 'always' | 'host' | 'ip' | 'never'; cloudflare?: true }> = [
-        { how: 'the tunnel in this container (a .beanpool.org name)', from: '127.0.0.1', believed: 'always' },
-        { how: 'the gateway: a tunnel or web server on this machine, or whoever Docker\'s port proxy hands on', from: GATEWAY, believed: 'host' },
-        { how: 'the gateway written ::ffff:-mapped', from: `::ffff:${GATEWAY}`, believed: 'host' },
-        { how: 'a neighbouring container', from: NEIGHBOUR, believed: 'never' },
-        { how: 'a unique-local IPv6 neighbour', from: 'fd00::7', believed: 'never' },
-        { how: 'a proxy on another machine', from: PROXY_IP, believed: 'ip' },
-        { how: 'a visitor straight over the internet (an IP or own domain, no proxy)', from: '192.0.2.44', believed: 'never' },
-        { how: 'a visitor straight over IPv6', from: '2001:db8::7', believed: 'never' },
-        { how: 'a member on the local network', from: '192.168.1.20', believed: 'never' },
-        { how: 'Cloudflare\'s proxy in front (a proxied A record)', from: '162.158.1.1', believed: 'never', cloudflare: true },
+    /** Every way a request reaches the server, and two columns (design DESIGN-proxy-trust-safe-default-fable.md, P1):
+     *  - believed, the visitor's ADDRESS: always (loopback), with the ports on loopback ('host'), when listed by its address
+     *    ('ip'), never. Cloudflare's edge is believed for CF-Connecting-IP alone, never for X-Forwarded-For. Unchanged from
+     *    #3293, cell for cell: the looser https rule below never leaks into it.
+     *  - https, whether the visitor came over HTTPS (the plain port's gate, Koa's ctx.protocol): 'yes' in every setting for
+     *    loopback and every private-range sender (a wrong answer changes only that sender's own; believing it means an
+     *    unnamed same-machine proxy is never sent round a 301 loop), 'ip' for a public proxy only when it is listed, 'no' for
+     *    a visitor straight over the internet and for Cloudflare's edge. */
+    const ARRIVALS: Array<{ how: string; from: string; believed: 'always' | 'host' | 'ip' | 'never'; https: 'yes' | 'ip' | 'no'; cloudflare?: true }> = [
+        { how: 'the tunnel in this container (a .beanpool.org name)', from: '127.0.0.1', believed: 'always', https: 'yes' },
+        { how: 'the gateway: a tunnel or web server on this machine, or whoever Docker\'s port proxy hands on', from: GATEWAY, believed: 'host', https: 'yes' },
+        { how: 'the gateway written ::ffff:-mapped', from: `::ffff:${GATEWAY}`, believed: 'host', https: 'yes' },
+        { how: 'a neighbouring container', from: NEIGHBOUR, believed: 'never', https: 'yes' },
+        { how: 'a unique-local IPv6 neighbour', from: 'fd00::7', believed: 'never', https: 'yes' },
+        { how: 'a proxy on another machine', from: PROXY_IP, believed: 'ip', https: 'ip' },
+        { how: 'a visitor straight over the internet (an IP or own domain, no proxy)', from: '192.0.2.44', believed: 'never', https: 'no' },
+        { how: 'a visitor straight over IPv6', from: '2001:db8::7', believed: 'never', https: 'no' },
+        { how: 'a member on the local network', from: '192.168.1.20', believed: 'never', https: 'yes' },
+        { how: 'Cloudflare\'s proxy in front (a proxied A record)', from: '162.158.1.1', believed: 'never', https: 'no', cloudflare: true },
     ];
     const SETTINGS: Array<{ label: string; proxies: string | null; ports: string | null; host: boolean; ip: boolean }> = [
         { label: 'nothing set', proxies: null, ports: null, host: false, ip: false },
@@ -355,25 +371,43 @@ console.log('\n3. Each way a request arrives x each setting: the visitor\'s addr
     for (const set of SETTINGS) {
         trusting(set.proxies, set.ports);
         const wrong: string[] = [];
+        /** The address column alone: unchanged from #3293, cell for cell. */
+        const wrongAddress: string[] = [];
         for (const a of ARRIVALS) {
             const believed = a.believed === 'always' || (a.believed === 'host' && set.host) || (a.believed === 'ip' && set.ip);
             const wantAddress = believed || a.cloudflare ? VISITOR : a.from.replace(/^::ffff:/, '');
+            const wantHttps = a.https === 'yes' || (a.https === 'ip' && set.ip);
             const gotAddress = resolveClientIp(a.from, { 'cf-connecting-ip': VISITOR, 'x-forwarded-for': VISITOR, 'x-forwarded-proto': 'https' });
             // The plain port on a server with a certificate of its own: served = it believes the visitor came over https,
             // 301 = it sends them to https (and a proxy saying https for them round a loop).
             const status = await rawStatus(a.from, '/api/version', { Host: OWN, ...claims });
             const gotHttps = status === 200 ? true : status === 301 ? false : null;
             cells++;
-            if (gotAddress !== wantAddress) wrong.push(`${a.how}: address ${gotAddress}, want ${wantAddress}`);
-            if (gotHttps !== believed) wrong.push(`${a.how}: plain port ${status}, want ${believed ? 200 : 301}`);
+            if (gotAddress !== wantAddress) wrongAddress.push(`${a.how}: address ${gotAddress}, want ${wantAddress}`);
+            if (gotHttps !== wantHttps) wrong.push(`${a.how}: plain port ${status}, want ${wantHttps ? 200 : 301}`);
             // Koa's ctx.protocol on the plain port (forwarded-host.ts reachedScheme, #3297): the same answer by the same rule.
             const koa = reachedScheme({ headers: { 'x-forwarded-proto': 'https' }, socket: { remoteAddress: a.from, encrypted: false } });
-            if (koa !== (believed ? 'https' : 'http')) wrong.push(`${a.how}: ctx.protocol ${koa}, want ${believed ? 'https' : 'http'}`);
+            if (koa !== (wantHttps ? 'https' : 'http')) wrong.push(`${a.how}: ctx.protocol ${koa}, want ${wantHttps ? 'https' : 'http'}`);
+            // No https claim at all: the plain port redirects and ctx.protocol is http, from every sender but loopback.
+            const bareStatus = await rawStatus(a.from, '/api/version', { Host: OWN, 'CF-Connecting-IP': VISITOR, 'X-Forwarded-For': VISITOR });
+            const wantBare = a.from === '127.0.0.1' ? 200 : 301;
+            if (bareStatus !== wantBare) wrong.push(`${a.how}: plain port with no https claim ${bareStatus}, want ${wantBare}`);
+            const bareKoa = reachedScheme({ headers: {}, socket: { remoteAddress: a.from, encrypted: false } });
+            if (bareKoa !== 'http') wrong.push(`${a.how}: ctx.protocol with no https claim ${bareKoa}, want http`);
         }
+        // The start-up line (client-ip.ts trustInWords) says the same: Docker's gateway believed with the ports on loopback, the
+        // listed proxy named, and the one fix while the gateway is not believed.
+        const words = trustInWords();
+        const wantGateway = set.host ? "Docker's gateway: believed (" : "Docker's gateway: not believed";
+        if (!words.includes(wantGateway)) wrong.push(`start-up line lacks "${wantGateway}": ${words}`);
+        if (words.includes(PROXY_IP) !== set.ip) wrong.push(`start-up line ${set.ip ? 'lacks' : 'names'} ${PROXY_IP}: ${words}`);
+        if (words.includes('Rate limits: Behind a proxy or tunnel of your own') === set.host) wrong.push(`start-up line's fix ${set.host ? 'shown though the gateway is believed' : 'missing'}: ${words}`);
+        if (words.includes(VISITOR)) wrong.push(`start-up line names a visitor's address: ${words}`);
         // A believed peer that names nobody is its own address: nothing to believe.
         const bare = resolveClientIp(GATEWAY, {});
-        if (bare !== GATEWAY) wrong.push(`the gateway with no forwarding header: ${bare}`);
-        check(`${set.label}: every way in gives the address and scheme it should (${ARRIVALS.length} rows)`, wrong.length === 0, wrong.join('; '));
+        if (bare !== GATEWAY) wrongAddress.push(`the gateway with no forwarding header: ${bare}`);
+        check(`${set.label}: the address column, every way in (${ARRIVALS.length} rows)`, wrongAddress.length === 0, wrongAddress.join('; '));
+        check(`${set.label}: the https column and the start-up line, every way in (${ARRIVALS.length} rows)`, wrong.length === 0, wrong.join('; '));
         check(`${set.label}: portsOnLoopback() is ${set.ports !== null && /^(yes|true|1)$/i.test(set.ports)}`,
             portsOnLoopback() === (set.ports !== null && /^(yes|true|1)$/i.test(set.ports)));
     }

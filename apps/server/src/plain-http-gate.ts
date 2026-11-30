@@ -9,21 +9,25 @@
  * app, an API answer, a cookie or a live-updates socket in cleartext. The redirect goes to the same host when it is one
  * of this community's addresses, else to its main one.
  *
- * Which requests came through a tunnel is read from the socket first. A header counts only from a proxy this server trusts
- * (client-ip.ts isTrustedProxy, the one rule the client's address is read by too), never from any other source, private
- * or public: Docker's port proxy hands an IPv6 visitor from the internet on from the bridge gateway, and a neighbour on
- * beanpool-shared is on a private range (security inventory 17 Nov 2026, risk 5).
+ * Which requests came through a tunnel is read from the socket first. A header counts only from a sender that may say how
+ * the visitor arrived (forwarded-host.ts maySayScheme: a proxy this server trusts, by client-ip.ts isTrustedProxy, or any
+ * private-range sender), never from a public source it has not been told to trust. That is looser than the address rule on
+ * purpose (design scratch/fable-design/DESIGN-proxy-trust-safe-default-fable.md, P1, Marty 30 Nov 2026): Docker's port proxy
+ * hands an IPv6 visitor from the internet on from the bridge gateway, and a neighbour on beanpool-shared is on a private
+ * range, so neither is believed about WHO the visitor is (security inventory 17 Nov 2026, risk 5); but what they say here
+ * decides only their own answer (a page in cleartext to the one who lied about https), and believing it keeps a server
+ * behind its owner's own tunnel or web server, not named yet, from being sent round a 301 loop: never dark.
  *   - loopback (127.0.0.0/8, ::1, ::ffff:127.x): cloudflared run by this server as its child, in the same container,
  *     dials LOOPBACK_ORIGIN (tunnel-connector.ts); so do the registrar's name watch and anything else inside the container.
  *     A connection from outside the container never has a loopback source: the container has its own network namespace.
  *   - a host-level tunnel: cloudflared on the host dials localhost:<published port>, and Docker's port proxy hands that on
  *     from the bridge gateway, never from loopback. With the ports published on 127.0.0.1 and BEANPOOL_PORTS_ON_LOOPBACK
- *     beside them (or TRUSTED_PROXIES=docker-host) the gateway is trusted, and its requests that name a beanpool.org host (which a browser only ever reaches through
- *     Cloudflare, where TLS for that name ends) are let through; else that tunnel is sent round a 301 loop on a node that
- *     holds a certificate of its own.
+ *     beside them (or TRUSTED_PROXIES=docker-host) the gateway is trusted for the visitor's address too; with or without that,
+ *     its requests that name a beanpool.org host (which a browser only ever reaches through Cloudflare, where TLS for that
+ *     name ends) are let through, since the gateway is a private sender (above).
  *   - a web server or proxy of the operator's own in front (the operator manual, "Behind a web server or proxy of your
- *     own"), listed in TRUSTED_PROXIES (or, on the same machine, with the ports on loopback), that holds the certificate and passes
- *     requests on to this port. Where it says the visitor's request came over https (X-Forwarded-Proto: https, which Caddy
+ *     own"), on a private address (the same machine, another container, the local network) or listed in TRUSTED_PROXIES,
+ *     that holds the certificate and passes requests on to this port. Where it says the visitor's request came over https (X-Forwarded-Proto: https, which Caddy
  *     and Traefik send by themselves for a page and nginx when told to, or wss, which Traefik sends instead for a
  *     live-updates socket that reached it over TLS; or, from a proxy that sends no X-Forwarded-Proto at all, RFC 7239's
  *     Forwarded: proto=https or proto=wss), it is let through, else it would be sent round the same loop once this server
@@ -31,15 +35,14 @@
  *     never read, since Cloudflare passes a visitor's own Forwarded header on untouched while it sets X-Forwarded-Proto
  *     itself (saysHttpsBefore).
  * Any other source is redirected, whatever host or header it sends (the hall's own exemption apart, which takes no
- * header at all: hallMayReach): what lets a request through is a claim about the leg before it, which only a proxy the
- * operator named makes.
+ * header at all: hallMayReach): what lets a request through is a claim about the leg before it, which only a private sender
+ * or a proxy the operator named makes.
  */
 
 import type Koa from 'koa';
 import { configuredAddresses, isBeanPoolName, isLoopbackHost, normalizeAddress, primaryAddress } from './engine/own-addresses.js';
 import { isDirectLanRequest, isLoopbackSource } from './direct-lan.js';
-import { isTrustedProxy } from './client-ip.js';
-import { saysHttpsBefore } from './forwarded-host.js';
+import { maySayScheme, saysHttpsBefore } from './forwarded-host.js';
 import { lightsOutOn } from './services/lights-out.js';
 import { holdsOwnCertificate, servedHosts, servesCaCertificateFor } from './services/tls.js';
 import { acmeTargets } from './services/acme/schedule.js';
@@ -104,15 +107,16 @@ export { saysHttpsBefore };
 
 /**
  * Whether the plain listener answers this request as it always has (the tunnel's delegation, the trust page, the
- * CF_RECORD_NAME redirect): on a node with no certificate of its own; from loopback; from a proxy this server trusts
- * (isTrustedProxy) naming a beanpool.org host (a host-level tunnel) or saying the request came over https before it (a
- * proxy of the operator's own); from the hall Wi-Fi as lights-out allows (hallMayReach). Everything else gets the redirect.
+ * CF_RECORD_NAME redirect): on a node with no certificate of its own; from loopback; from a sender that may say how the
+ * visitor arrived (maySayScheme: a private-range sender, or a proxy this server trusts) naming a beanpool.org host (a
+ * host-level tunnel) or saying the request came over https before it (a proxy of the operator's own); from the hall Wi-Fi
+ * as lights-out allows (hallMayReach). Everything else gets the redirect.
  */
 export function plainHttpAnswersAsBefore(req: PlainRequest): boolean {
     if (isLoopbackSource(req.remoteAddress)) return true;
     if (!holdsOwnCertificate(certifiedHosts)) return true;
     if (hallMayReach(req)) return true;
-    if (!isTrustedProxy(req.remoteAddress)) return false;
+    if (!maySayScheme(req.remoteAddress)) return false;
     const host = req.host ? normalizeAddress(req.host) : null;
     return (!!host && isBeanPoolName(host)) || saysHttpsBefore(req);
 }

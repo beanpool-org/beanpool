@@ -23,7 +23,7 @@
  *     one, a trusted proxy included: Cloudflare "passes all HTTP request headers to your origin web server" and adds only its
  *     own, X-Forwarded-Host not among them (developers.cloudflare.com/fundamentals/reference/http-headers, read 18 Nov 2026), so
  *     through our tunnel it is the visitor's own words, under the Host that Cloudflare routed by. cloudflared keeps that Host,
- *     and so do Caddy and Traefik; nginx needs `proxy_set_header Host $host;` (the operator manual, Address and peers).
+ *     and so do Caddy and Traefik; nginx needs `proxy_set_header Host $host;` (the operator manual, Address, identity and peers).
  *
  * A reader that needs the host or scheme reads ctx.host / ctx.hostname / ctx.protocol / ctx.secure / ctx.origin, never the
  * X-Forwarded-* headers themselves (test-forwarded-host.ts holds the list of readers and fails on a new one).

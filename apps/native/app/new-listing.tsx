@@ -70,6 +70,7 @@ import {
 } from '../utils/market-global';
 import { twoParagraphs } from '../utils/alert-words';
 
+import { readDevicePosition } from '../utils/device-position';
 const CATEGORIES = POST_CATEGORIES;
 /** A line kept as word() in utils/market-global.ts, shown here in the member's language. */
 const LINES = { noBeansEditNote: NO_BEANS_EDIT_NOTE };
@@ -620,14 +621,14 @@ export default function NewListingScreen() {
             }
         }
         if (status !== 'granted') return;
-        try {
-            const loc = await Location.getCurrentPositionAsync({});
-            const lat = Math.round(loc.coords.latitude * 10000) / 10000;
-            const lng = Math.round(loc.coords.longitude * 10000) / 10000;
-            setPostLat(lat); setPostLng(lng); setPinDropMode(false);
-            setValidationErrors(prev => { const n = new Set(prev); n.delete('location'); return n; });
-            mapRef.current?.animateToRegion({ latitude: lat, longitude: lng, latitudeDelta: 0.02, longitudeDelta: 0.01 }, 500);
-        } catch { Alert.alert(t("Error"), t("Could not get your location. Try 'Drop a pin' instead.")); }
+        // Also on a phone without Google Play services, where expo-location alone finds nothing (utils/device-position.ts).
+        const here = await readDevicePosition(Location);
+        if (!here) { Alert.alert(t("Error"), t("Could not get your location. Try 'Drop a pin' instead.")); return; }
+        const lat = Math.round(here.latitude * 10000) / 10000;
+        const lng = Math.round(here.longitude * 10000) / 10000;
+        setPostLat(lat); setPostLng(lng); setPinDropMode(false);
+        setValidationErrors(prev => { const n = new Set(prev); n.delete('location'); return n; });
+        mapRef.current?.animateToRegion({ latitude: lat, longitude: lng, latitudeDelta: 0.02, longitudeDelta: 0.01 }, 500);
     };
 
     const enterPinDrop = () => {

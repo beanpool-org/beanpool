@@ -82,7 +82,9 @@ vi.mock('../../components/AvatarPickerSheet', () => ({
 vi.mock('../../components/MemberAvatar', () => ({
     MemberAvatar: ({ avatarUrl, size }: { avatarUrl?: string | null; size?: number }) => createElement('span', { 'data-avatar': avatarUrl ?? '', 'data-size': String(size ?? '') }),
 }));
-vi.mock('../use-node-profile', () => ({ useNodeProfile: () => ({ profile: 'local', features: { beans: true, invites: true }, checkedAt: new Date().toISOString() }) }));
+// A local community (Beans on, so a photo is asked before a post) unless a test says otherwise.
+const node = vi.hoisted(() => ({ features: { beans: true, invites: true } as Record<string, unknown> }));
+vi.mock('../use-node-profile', () => ({ useNodeProfile: () => ({ profile: 'local', features: node.features, checkedAt: new Date().toISOString() }) }));
 vi.mock('../identity', () => ({ updateCallsign: vi.fn(async () => null) }));
 // This community's row for the member, as the members sync left it; null: it holds none for the member yet.
 const community = vi.hoisted(() => ({ row: null as null | Record<string, unknown> }));
@@ -133,6 +135,7 @@ beforeEach(() => {
     last.value = { avatar: LAST_PHOTO, from: FIRST };
     saved.nodes = [{ url: FIRST, alias: 'First Beans' }, { url: HERE, alias: 'Second Beans' }];
     scheme.theme = 'light';
+    node.features = { beans: true, invites: true };
     requests = [];
     (globalThis as any).fetch = vi.fn(async (url: string, init?: { method?: string; body?: string }) => {
         requests.push({ url, method: init?.method ?? 'GET', body: init?.body });
@@ -190,12 +193,27 @@ describe('joining offers the last photo as a tickbox that starts off', () => {
         // The photo is shown only as the thing on offer (the small picture inside the offer), never as this community's.
         expect(previewPhoto()).toBe('');
         expect(box.querySelector('[data-size="40"]')!.getAttribute('data-avatar')).toBe(LAST_PHOTO);
-        // Nothing is chosen yet, so the step cannot go on: the box did not tick itself.
+        // Nothing is chosen yet and the box did not tick itself. This community asks for a photo before a post, so the step
+        // cannot go on, and says why (profile-setup-photo-rule.test.ts has the whole table).
+        expect(box.getAttribute('aria-checked')).toBe('false');
         expect(button('Done')!.getAttribute('aria-disabled')).toBe('true');
+        expect(document.querySelector('[data-testid="photo-step-wait"]')!.textContent).toBe('Posting here needs a photo you choose.');
         expect(requests).toEqual([]);
         // Ticking it is the member's own act, and is what lets the step go on.
         await tick();
         expect(button('Done')!.getAttribute('aria-disabled')).toBeNull();
+        expect(document.querySelector('[data-testid="photo-step-wait"]')).toBeNull();
+    });
+
+    it('where no photo is asked (Beans off), with nothing picked, Done goes on and keeps the default picture: no avatar is sent, nothing of the offer', async () => {
+        node.features = { beans: false, invites: true };
+        await render();
+        expect(previewPhoto()).toBe('');
+        expect(button('Done')!.getAttribute('aria-disabled')).toBeNull();
+        await click('Done');
+        expect(published()).toEqual([{ publicKey: KEY }]);
+        expect(JSON.stringify(requests)).not.toContain(LAST_PHOTO);
+        expect(calls.updateMemberProfile.map(c => c.data.avatar_url)).toEqual([undefined]);
     });
 
     it('names the community by its host when the phone keeps no name for it, and plainly when it does not know where the photo came from', async () => {

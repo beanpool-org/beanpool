@@ -22,6 +22,8 @@ import { palette, type AppColors } from '../constants/colors';
 import { useOnboardingColors } from './ThemeContext';
 import { AreaPicker } from '../components/AreaPicker';
 import { profileSteps, rememberAreaPlace, type ProfileStep } from '../utils/member-area';
+import { composerNeedsProfilePhoto } from '../utils/market-global';
+import { getCachedNodeProfile } from '../utils/node-profile';
 import { NAME_BOX_WORDS, notANameIn, t } from '@beanpool/core';
 
 type Step = ProfileStep;
@@ -57,6 +59,17 @@ export default function ProfileSetupScreen() {
     // (utils/member-area.ts); a local community's wizard is unchanged. The last step's button is Done: How it Works left
     // the join on the phone (DESIGN-onboarding-home-landing-fable.md §3.1, slice S5b; Home's welcome tile says it now).
     const stepOrder = profileSteps(nodeProfile?.features);
+    // Whether this community asks for a photo before a post: the same test the post gate makes (new-listing.tsx openComposer,
+    // utils/market-global.ts composerNeedsProfilePhoto), from the screen's copy of the node's profile, else the phone's saved
+    // one. Until it answers, the local rule (it asks). The accept gate asks wherever deals are on, which is only where Beans
+    // are on, so where the post gate holds (server config/node-profile.ts: Beans off switches escrow off).
+    const [photoAsked, setPhotoAsked] = useState(true);
+    useEffect(() => {
+        let cancelled = false;
+        void composerNeedsProfilePhoto(nodeProfile?.features, async () => getCachedNodeProfile(await AsyncStorage.getItem('beanpool_anchor_url')))
+            .then(asked => { if (!cancelled) setPhotoAsked(asked); });
+        return () => { cancelled = true; };
+    }, [nodeProfile?.features]);
     const [anchorUrl, setAnchorUrl] = useState<string | null>(null);
     useEffect(() => {
         AsyncStorage.getItem('beanpool_anchor_url').then(setAnchorUrl).catch(() => setAnchorUrl(null));
@@ -135,10 +148,14 @@ export default function ProfileSetupScreen() {
         else void handleFinish();
     };
 
-    // What the wizard SHOWS: this session's pick, else this community's current photo. It is also what
-    // "do you have an avatar yet?" means for the Next button, so someone whose photo is already on the
-    // node is not forced to re-pick one to get through a step they only opened to change their name.
+    // What the wizard SHOWS: this session's pick, else this community's current photo, else (null) the default picture
+    // MemberAvatar draws for this member.
     const displayAvatar = pendingAvatar ?? nodeAvatar;
+    // The wizard never says Done while the app still counts the profile unfinished here. Where this community asks for a
+    // photo, the photo step's Next and Done wait for one the member picks (or the one it holds already): the default picture
+    // the step shows is no photo to the post and accept gates (utils/profile-status.ts hasUsableAvatar), and a Done that went
+    // on with it sent the member from the gate's "Set up profile" back to the same gate. Elsewhere they go on with the default.
+    const photoWaits = photoAsked && !displayAvatar;
 
     // The box is ticked exactly while the photo it offers is this session's pick: picking another photo un-ticks it,
     // un-ticking it takes the offered photo back out, and nothing is ticked by itself.
@@ -191,7 +208,11 @@ export default function ProfileSetupScreen() {
 
     async function handleFinish() {
         // One Done at a time: the last step's button, or the area step's save or skip, while a publish is still out.
-        if (!identity || !nameOk || !displayAvatar || finishing.current) return;
+        // With no photo picked where none is asked, the member keeps the picture the step shows (MemberAvatar's default) and
+        // no avatar is sent. Where one is asked and none is picked, Done is not reached from the photo step (photoWaits);
+        // from a later step it goes back there, where the step says why.
+        if (!identity || !nameOk || finishing.current) return;
+        if (photoWaits) { setStep('avatar'); return; }
         finishing.current = true;
         setLoading(true);
         setError(null);
@@ -426,23 +447,28 @@ export default function ProfileSetupScreen() {
                                 </Text>
                             </Pressable>
                             {error && <Text style={styles.error}>{error}</Text>}
+                            {/* Why Done (or Next) waits: only while it does. */}
+                            {photoWaits && (
+                                <Text style={styles.photoWait} testID="photo-step-wait" accessibilityLiveRegion="polite">{t('Posting here needs a photo you choose.')}</Text>
+                            )}
                             {lastStep ? (
                                 <Pressable
-                                    style={[styles.primaryBtn, (!displayAvatar || loading) && styles.disabledBtn]}
-                                    disabled={!displayAvatar || loading}
+                                    style={[styles.primaryBtn, (photoWaits || loading) && styles.disabledBtn]}
+                                    disabled={photoWaits || loading}
                                     onPress={handleFinish}
                                     accessibilityRole="button"
                                     accessibilityLabel={loading ? t('Saving profile...') : t('Done')}
-                                    accessibilityState={{ disabled: !displayAvatar || loading, busy: loading }}
+                                    accessibilityState={{ disabled: photoWaits || loading, busy: loading }}
                                 >
                                     {loading ? <ActivityIndicator color={colors.text.inverse} /> : <Text style={styles.primaryBtnText}>{t('Done ✓')}</Text>}
                                 </Pressable>
                             ) : (
                                 <Pressable
-                                    style={[styles.primaryBtn, !displayAvatar && styles.disabledBtn]}
-                                    disabled={!displayAvatar}
+                                    style={[styles.primaryBtn, photoWaits && styles.disabledBtn]}
+                                    disabled={photoWaits}
                                     onPress={nextStep}
                                     accessibilityRole="button"
+                                    accessibilityState={{ disabled: photoWaits }}
                                 >
                                     <Text style={styles.primaryBtnText}>{t('Next →')}</Text>
                                 </Pressable>
@@ -530,6 +556,8 @@ return StyleSheet.create({
     backBtn: { padding: 12, alignItems: 'center', marginTop: 4 },
     backBtnText: { color: colors.text.secondary, fontSize: 14, fontWeight: '600' },
     error: { color: colors.feedback.danger.fg, fontSize: 13, marginBottom: 12, textAlign: 'center' },
+    // The photo step's one line while Done waits for a photo: the subtitle's ink, centred over the button it explains.
+    photoWait: { color: colors.text.secondary, fontSize: 14, lineHeight: 20, marginBottom: 12, textAlign: 'center' },
     // Name-step availability hints
     hintMuted: { color: colors.text.secondary, fontSize: 13, marginTop: -8, marginBottom: 12 },
     hintOk: { color: dark ? palette.emerald400 : (palette.green700 || '#15803d'), fontSize: 13, fontWeight: '600', marginTop: -8, marginBottom: 12 },

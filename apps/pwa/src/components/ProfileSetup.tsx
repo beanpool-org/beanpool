@@ -6,12 +6,13 @@
  * so saving the avatar never wipes them.
  */
 import { useState, useEffect, useRef } from 'react';
-import { AVATAR_PICTURE, notANameLine, t } from '@beanpool/core';
+import { AVATAR_PICTURE, notANameLine, postRulesFor, t } from '@beanpool/core';
 import { updateMemberProfile, getMemberProfile, registerMember, nodeAddress } from '../lib/api';
 import { updateCallsign, type BeanPoolIdentity } from '../lib/identity';
 import { adoptNodeName, nodeNameFor } from '../lib/member-name';
 import { resolveAvatarUrl } from '../lib/avatar';
 import { lastPhotoToOffer, lastPhotoFrom } from '../lib/last-photo';
+import { communityInfoOnce } from '../lib/visitor-lobby-gate';
 import { AvatarPresetPicker } from './AvatarPresetPicker';
 import { OnboardingGuide } from './OnboardingGuide';
 import { usePictureCrop } from './PictureCropDialog';
@@ -42,6 +43,19 @@ export function ProfileSetup({ identity, onDone, onIdentityUpdated }: Props) {
     const [error, setError] = useState<string | null>(null);
     const fileInputRef = useRef<HTMLInputElement>(null);
     const cameraInputRef = useRef<HTMLInputElement>(null);
+    // Whether this community asks for a photo before a post (core postRulesFor), from the node's Beans switch in the page's
+    // shared read, as the post gate reads it (pages/MapPage.tsx tryOpenComposer). A read that fails keeps the local rule (it
+    // asks), and so does the wizard until the read answers. The accept gate asks wherever deals are on, which is only where
+    // Beans are on (the server switches escrow off with Beans).
+    const [photoAsked, setPhotoAsked] = useState(true);
+
+    useEffect(() => {
+        let cancelled = false;
+        Promise.resolve().then(() => communityInfoOnce()).catch(() => null).then((info) => {
+            if (!cancelled) setPhotoAsked(postRulesFor((info?.features as { beans?: unknown } | undefined)?.beans !== false).profilePhoto);
+        });
+        return () => { cancelled = true; };
+    }, []);
 
     useEffect(() => {
         (async () => {
@@ -67,6 +81,11 @@ export function ProfileSetup({ identity, onDone, onIdentityUpdated }: Props) {
 
     const nameOk = callsign.trim().length >= 2;
     const avatarOk = !!resolveAvatarUrl(avatar);
+    // The wizard never says Done while the app still counts the profile unfinished here. Where this community asks for a
+    // photo, the photo step's Next waits for one the member picks (or the one it holds already): the default picture the
+    // step shows is no photo to the post and accept gates (lib/profile-status.ts), and a Done that went on with it sent the
+    // member from the gate's "Set up profile" back to the same gate. Elsewhere Next goes on with the default.
+    const photoWaits = photoAsked && !avatarOk;
     // Ticked exactly while the offered photo is the pick: choosing another photo un-ticks it, and un-ticking takes it back
     // out (this community held none when it was offered, so none comes back).
     const offerTicked = photoOffer !== null && avatar === photoOffer.avatar;
@@ -101,6 +120,8 @@ export function ProfileSetup({ identity, onDone, onIdentityUpdated }: Props) {
     async function handleFinish() {
         if (!navigator.onLine) { setError(t('You need to be online to save your profile.')); return; }
         if (!nameOk) return;
+        // Not reached from the photo step while it waits (photoWaits); from a later step, back there, where the step says why.
+        if (photoWaits) { setError(null); setStep('avatar'); return; }
         setSaving(true);
         setError(null);
         try {
@@ -220,9 +241,16 @@ export function ProfileSetup({ identity, onDone, onIdentityUpdated }: Props) {
                             {cropper.dialog}
                         </div>
                         {error && <p className="text-red-500 dark:text-red-300 text-sm mt-3">{error}</p>}
+                        {/* Why Next waits: only while it does. */}
+                        {photoWaits && (
+                            <p data-testid="photo-step-wait" aria-live="polite" className="text-sm text-center font-semibold text-nature-700 dark:text-nature-200 mb-3 leading-relaxed">
+                                {t('Posting here needs a photo you choose.')}
+                            </p>
+                        )}
                         <button
                             onClick={() => { setError(null); setStep('guide'); }}
-                            className="w-full py-3.5 rounded-xl font-bold text-[15px] transition-all shadow-md bg-nature-900 dark:bg-white text-white dark:text-nature-900 hover:opacity-90 cursor-pointer"
+                            disabled={photoWaits}
+                            className={`w-full py-3.5 rounded-xl font-bold text-[15px] transition-all shadow-md ${photoWaits ? 'bg-nature-300 dark:bg-nature-700 text-white/70 cursor-not-allowed' : 'bg-nature-900 dark:bg-white text-white dark:text-nature-900 hover:opacity-90 cursor-pointer'}`}
                         >
                             {t('Next →')}
                         </button>

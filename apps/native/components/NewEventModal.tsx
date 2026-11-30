@@ -71,6 +71,7 @@ import { EventRepeatFields } from './EventRepeatFields';
 import { onlineEventsOn } from '../utils/node-profile';
 import { readsOwn } from '../utils/reads-own';
 import { eventLineWords } from './event-lines';
+import { readDevicePosition } from '../utils/device-position';
 
 /** Marked in utils/events.ts, translated here where they are shown. */
 const LINES = { pinWarning: EVENT_PIN_WARNING, pinHint: EVENT_PIN_HINT };
@@ -464,9 +465,11 @@ export function NewEventModal({ visible, onClose, onSuccess, prefill, initialPin
                 return;
             }
             if (status !== 'granted') return;
-            const loc = await Location.getCurrentPositionAsync({});
-            placePin(loc.coords.latitude, loc.coords.longitude);
-            centreMap(loc.coords.latitude, loc.coords.longitude);
+            // Also on a phone without Google Play services (utils/device-position.ts); none found is the same "unavailable".
+            const here = await readDevicePosition(Location);
+            if (!here) throw new Error('no position');
+            placePin(here.latitude, here.longitude);
+            centreMap(here.latitude, here.longitude);
         } catch {
             Alert.alert(t('Location unavailable'), t('Tap the map to place the pin instead.'));
         }

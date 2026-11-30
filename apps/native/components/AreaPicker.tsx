@@ -19,6 +19,7 @@ import { AREA_TOWN_SEARCH_WORDS, t, word, type AddressResult } from '@beanpool/c
 import { AddressSearch } from './AddressSearch';
 import { useWords } from './LanguageProvider';
 import { AREA_READING_TIMEOUT_MS, AREA_WORDS, areaWhyLine, withTimeLimit, writeMemberArea, type MemberArea } from '../utils/member-area';
+import { readPhoneOwnPosition } from '../utils/device-position';
 import type { NodeFeatures } from '../utils/node-profile';
 import { palette, type AppColors } from '../constants/colors';
 import { useOnboardingColors } from '../app/ThemeContext';
@@ -109,10 +110,15 @@ export function AreaPicker({ url, identity, features, onSaved, onSkip, skipLabel
                 return;
             }
             setBusy('location');
-            const loc = await withTimeLimit(Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Low }), AREA_READING_TIMEOUT_MS);
+            const loc = await withTimeLimit(Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Low }), AREA_READING_TIMEOUT_MS)
+                .catch(() => null);
             if (gen !== generation.current) return;
-            if (!loc) throw new Error('no reading in time');
-            await save({ lat: loc.coords.latitude, lng: loc.coords.longitude }, null, 'location', gen);
+            // None, as on a phone without Google Play services: the phone's own providers (utils/device-position.ts).
+            const plain = loc ? null : await readPhoneOwnPosition(AREA_READING_TIMEOUT_MS);
+            if (gen !== generation.current) return;
+            const here = loc ? { lat: loc.coords.latitude, lng: loc.coords.longitude } : plain ? { lat: plain.latitude, lng: plain.longitude } : null;
+            if (!here) throw new Error('no reading in time');
+            await save(here, null, 'location', gen);
         } catch {
             if (gen !== generation.current) return;
             setBusy(null);

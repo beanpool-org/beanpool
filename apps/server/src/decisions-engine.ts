@@ -2718,7 +2718,7 @@ export function mayBePaused(member: { publicKey: string; status?: string | null 
  * written: pauseChainRefusal refuses with PauseRefusedError, which takes the caller's transaction with it. `freshProof`
  * says the route asked the owner's fresh proof (the tripwire). A pause made again within 30 days of a vote that ended
  * without removing them (an owner's, with a new reason) says so on its card (`secondPause`). The owners are told of every
- * pause, how many in the day and who acted (an admin, an owner, the admin password), never whom (notePauseForOwners).
+ * pause, how many in the day and who acted (an admin, an owner, the server), never whom (notePauseForOwners).
  */
 export function pauseMember(subject: Member, actor: string | null, reason: string, by: RoleChangeBy, opts: { freshProof?: boolean } = {}): Decision {
     const refusal = pauseChainRefusal(subject.publicKey, actor, reason, opts);
@@ -3791,7 +3791,7 @@ function secondPauseSentence(second: { after: SecondPauseAfter }): string {
 
 /**
  * The owners are told of every pause (design §3.4 rule 4), on the channel that carries an admin's removals: one sec.members
- * line a day counting them, in the words of who acted ("by an admin", "by an owner", "by the admin password"), never whom,
+ * line a day counting them, in the words of who acted ("by an admin", "by an owner", "by the server itself"), never whom,
  * nor why (services/security-signal.ts), under the actor's own bound as a removal is. A pause that held a role aside is
  * told by its role line alone ("A moderator lost that role, suspended by an admin": dropNodeRoleRow, sec.role, pushed),
  * so one pause is one line in the admin's hour. Called inside the pause's transaction: the alert book tells it once that is
@@ -3799,8 +3799,11 @@ function secondPauseSentence(second: { after: SecondPauseAfter }): string {
  */
 function notePauseForOwners(decisionId: string, actor: string | null, heldRole: boolean, branchOf = 0): void {
     if (heldRole) return;
-    const actorRole = actor === 'owner:password' ? 'admin password' : !actor ? 'server' : isOwnerLevelActor(actor) ? 'owner' : 'admin';
-    const how = { 'admin password': 'by the admin password', server: 'by the server itself', owner: 'by an owner', admin: 'by an admin' }[actorRole];
+    // 'owner:password' counts as an owner here (isOwnerLevelActor): only owners ever held that password, and no sign-in
+    // makes the actor since it went (Marty, 11 Nov 2026: key sign-in only). A key session, an owner's automation token and a
+    // break-glass code each carry the owner's key (admin-auth.ts), and resolveAdminActor refuses one with no live role.
+    const actorRole = !actor ? 'server' : isOwnerLevelActor(actor) ? 'owner' : 'admin';
+    const how = { server: 'by the server itself', owner: 'by an owner', admin: 'by an admin' }[actorRole];
     noteSecurityEvent({
         key: 'sec.members', detail: '',
         // A branch's pause (pauseBranch) is one line of its own: one act, however many accounts it paused.
@@ -4012,10 +4015,11 @@ export function ownerDecideTooFew(decisionId: string, actor: string, reason: unk
         WHERE id = ? AND status = 'open' AND owner_decided_at IS NULL
     `).run(now, actor, clean, now, decisionId).changes > 0;
     if (!written) return { success: false, status: 409, error: OWNER_DECISION_ALREADY };
-    const actorRole = actor === 'owner:password' ? 'admin password' : 'owner';
+    // Only an owner decides (ownerDecisionRefusal), so the line says so; 'owner:password' too, which no sign-in makes now
+    // (notePauseForOwners).
     noteSecurityEvent({
-        key: 'sec.members', detail: '', perDay: OWNER_ALERT_WORDS.removalsDecidedByOwner(actorRole === 'owner' ? 'by an owner' : 'by the admin password'),
-        actor, actorRole,
+        key: 'sec.members', detail: '', perDay: OWNER_ALERT_WORDS.removalsDecidedByOwner('by an owner'),
+        actor, actorRole: 'owner',
     });
     console.log(`[Decisions] ${decisionId}: too few members could vote on this removal, so an owner decided it (carried out when the vote `
         + 'closes if it is still too few)');

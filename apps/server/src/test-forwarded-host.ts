@@ -13,9 +13,10 @@
  *      until it is listed; a read that went away fails too, so the list can't go stale. Only the rule itself, the plain
  *      port's gate and the hall's test read a forwarding header. No `app.proxy = true`, and every Koa app takes the rule.
  *   2. The table, through the real listeners (the plain listener's test hook gives each accepted socket the row's address):
- *      a forged X-Forwarded-Host changes nothing from anyone; a forged X-Forwarded-Proto changes nothing from an untrusted
- *      peer, and from the tunnel in this container (loopback) or, with TRUSTED_PROXIES=docker-host, the host's tunnel, it
- *      does. Three sinks: the assistant door's issuer (host), the Apple probe's redirect address (scheme and host), the
+ *      a forged X-Forwarded-Host changes nothing from anyone; a forged X-Forwarded-Proto changes nothing from a public
+ *      peer, and from the tunnel in this container (loopback), the gateway or a neighbour (any private sender: P1, never
+ *      dark, design scratch/fable-design/DESIGN-proxy-trust-safe-default-fable.md) it does, with or without
+ *      TRUSTED_PROXIES=docker-host. Three sinks: the assistant door's issuer (host), the Apple probe's redirect address (scheme and host), the
  *      Settings sign-in cookie's Secure flag (scheme).
  *
  *   BEANPOOL_DATA_DIR=$(mktemp -d) pnpm exec tsx src/test-forwarded-host.ts
@@ -49,8 +50,8 @@ console.log('\n1. Every server file that reads a request\'s host or scheme is li
  * app.proxy believed X-Forwarded-Host and X-Forwarded-Proto from any peer; "now" is forwarded-host.ts's rule.
  */
 const READERS: Record<string, { reads: number; rule: string }> = {
-    'forwarded-host.ts': { reads: 2, rule: 'the rule: X-Forwarded-Proto and Forwarded: proto= only from isTrustedProxy on a plain socket; X-Forwarded-Host never' },
-    'plain-http-gate.ts': { reads: 7, rule: 'the plain port\'s gate (#3293): the Host header, and https claimed only from isTrustedProxy (saysHttpsBefore, shared with the rule); unchanged' },
+    'forwarded-host.ts': { reads: 2, rule: 'the rule: X-Forwarded-Proto and Forwarded: proto= on a plain socket only from maySayScheme (isTrustedProxy or a private sender, P1: it changes only the sender\'s own answer); X-Forwarded-Host never' },
+    'plain-http-gate.ts': { reads: 7, rule: 'the plain port\'s gate (#3293): the Host header, and https claimed only from maySayScheme (saysHttpsBefore, shared with the rule): a private sender or a trusted proxy, never a public one' },
     'direct-lan.ts': { reads: 6, rule: 'the hall and the APK: ANY forwarding header means not the hall; the Host header must name a local-network host; unchanged' },
     'client-ip.ts': { reads: 1, rule: 'a Forwarded header from an untrusted peer marks it as a forwarder (the address rule, #3293); names no host or scheme' },
     'https-server.ts': { reads: 1, rule: '/trust on the HTTPS app (ctx.hostname): before, a forged X-Forwarded-Host chose CA file or app page for the forger\'s own answer (the CA is public); now the Host' },
@@ -226,23 +227,33 @@ function trusting(entries: string | null) {
     resetGatewayRateLimit();
 }
 
-const PEERS: Array<{ name: string; from: string | null; trusted: (dockerHost: boolean) => boolean }> = [
-    { name: 'loopback (the tunnel in this container)', from: null, trusted: () => true },
-    { name: 'the gateway (a tunnel on the host, or whoever Docker\'s port proxy hands on)', from: GATEWAY, trusted: (d) => d },
-    { name: 'a neighbouring container', from: NEIGHBOUR, trusted: () => false },
-    { name: 'a public peer (direct mode)', from: PUBLIC, trusted: () => false },
+/**
+ * Whether each peer may say the visitor came over https (forwarded-host.ts maySayScheme): a trusted proxy or any private
+ * sender, so the gateway and a neighbour may with or without docker-host (P1, never dark: their word changes only their own
+ * answer, and an unnamed same-machine proxy is never sent round a loop). Never a public peer. Who the VISITOR is stays the
+ * trusted proxies' word alone (test-client-ip-trust.ts).
+ */
+const PEERS: Array<{ name: string; from: string | null; saysScheme: (dockerHost: boolean) => boolean }> = [
+    { name: 'loopback (the tunnel in this container)', from: null, saysScheme: () => true },
+    { name: 'the gateway (a tunnel on the host, or whoever Docker\'s port proxy hands on)', from: GATEWAY, saysScheme: () => true },
+    { name: 'a neighbouring container', from: NEIGHBOUR, saysScheme: () => true },
+    { name: 'a public peer (direct mode)', from: PUBLIC, saysScheme: () => false },
 ];
 
 for (const dockerHost of [false, true]) {
     trusting(dockerHost ? 'docker-host' : null);
     console.log(`\n— TRUSTED_PROXIES ${dockerHost ? '= docker-host' : 'unset'}: X-Forwarded-Host: ${FORGED_HOST}, X-Forwarded-Proto: https —`);
     for (const peer of PEERS) {
-        const trusted = peer.trusted(dockerHost);
+        const says = peer.saysScheme(dockerHost);
         const got = await sinks(false, peer.from, { 'X-Forwarded-Proto': 'https' });
-        const scheme = trusted ? 'https' : 'http';
+        const scheme = says ? 'https' : 'http';
         check(`${peer.name}: the issuer names the Host, never X-Forwarded-Host`, got.issuer === `https://${HOST}` && !got.forgedShown, `${got.issuer}${got.forgedShown ? ', forged host shown' : ''}`);
-        check(`${peer.name}: the probe's address is ${scheme}://${HOST} (X-Forwarded-Proto ${trusted ? 'believed: a trusted proxy' : 'ignored'})`, got.probe === `${scheme}://${HOST}`, got.probe);
-        check(`${peer.name}: the sign-in cookie is ${trusted ? 'Secure' : 'not Secure'}`, got.cookie === (trusted ? 'Secure' : 'not Secure'), got.cookie);
+        check(`${peer.name}: the probe's address is ${scheme}://${HOST} (X-Forwarded-Proto ${says ? 'believed: a trusted proxy or a private sender' : 'ignored: a public peer'})`, got.probe === `${scheme}://${HOST}`, got.probe);
+        check(`${peer.name}: the sign-in cookie is ${says ? 'Secure' : 'not Secure'}`, got.cookie === (says ? 'Secure' : 'not Secure'), got.cookie);
+        if (peer.from !== null) {
+            const bare = await sinks(false, peer.from, {});
+            check(`${peer.name}: with no X-Forwarded-Proto, http and a cookie that is not Secure`, bare.probe === `http://${HOST}` && bare.cookie === 'not Secure', `${bare.probe}, ${bare.cookie}`);
+        }
     }
 }
 
@@ -272,6 +283,9 @@ console.log('\n— the rule on its own —');
     check('a handler-level stand-in without a socket is http', reachedScheme({ headers: { 'x-forwarded-proto': 'https' } }) === 'http');
     check('loopback in its ::ffff: spelling is trusted', reachedScheme(req('::ffff:127.0.0.1', { 'x-forwarded-proto': 'https' })) === 'https');
     check('a public peer is http whatever it says', reachedScheme(req(PUBLIC, { 'x-forwarded-proto': 'https', forwarded: 'proto=https' })) === 'http');
+    check('Cloudflare\'s edge is http whatever it says (trusted for CF-Connecting-IP alone)', reachedScheme(req('162.158.1.1', { 'x-forwarded-proto': 'https' })) === 'http');
+    check('a private sender saying https is https; saying nothing, http', reachedScheme(req('192.168.1.20', { 'x-forwarded-proto': 'https' })) === 'https'
+        && reachedScheme(req('fd00::7', { forwarded: 'proto=https' })) === 'https' && reachedScheme(req('192.168.1.20', {})) === 'http');
     check('TLS is https whatever anyone says', reachedScheme(req(PUBLIC, { 'x-forwarded-proto': 'http' }, true)) === 'https');
 }
 

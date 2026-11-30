@@ -12,15 +12,17 @@
  *      the community's addresses, else to its main one; the path and query kept, `//elsewhere` kept on the host;
  *   3. from loopback (cloudflared in this container, the registrar's watch) all of that is served as before, IPv4-mapped
  *      loopback too;
- *   4. Docker's bridge gateway naming a beanpool.org host is redirected (an IPv6 visitor arrives from there too: security
- *      inventory 17 Nov 2026, risk 5), and served as a host-level tunnel only with TRUSTED_PROXIES=docker-host; a
- *      neighbouring container is redirected either way; the gateway naming any other host is redirected, and a public
- *      source naming a beanpool.org host is redirected; a proxy of the operator's own (saying X-Forwarded-Proto: https, or
- *      Forwarded: proto=https with no X-Forwarded-Proto) is served only when TRUSTED_PROXIES names it (or docker-host, for
- *      the gateway), a public source sending the same headers is redirected, and a visitor's Forwarded: proto=https never
- *      overrules the proxy's X-Forwarded-Proto: http; a live-updates socket with Traefik's X-Forwarded-Proto: wss is
- *      upgraded, one with ws redirected; 4c. saysHttpsBefore's answer for each header combination, wss and ws among them;
- *   5. IPv6: a public source is redirected, a unique-local one naming a beanpool.org host only when it is listed;
+ *   4. never dark (design scratch/fable-design/DESIGN-proxy-trust-safe-default-fable.md, P1, Marty 30 Nov 2026): Docker's
+ *      bridge gateway or a neighbouring container naming a beanpool.org host is served, with or without
+ *      TRUSTED_PROXIES=docker-host, since a private sender may say how the visitor arrived; what it says about WHO the
+ *      visitor is still counts only from a trusted proxy (security inventory 17 Nov 2026, risk 5: an IPv6 visitor arrives
+ *      from the gateway too); the gateway naming any other host with no https claim is redirected, and a public source
+ *      naming a beanpool.org host is redirected; a proxy of the operator's own (saying X-Forwarded-Proto: https, or
+ *      Forwarded: proto=https with no X-Forwarded-Proto) is served from a private address whether or not it is listed,
+ *      a public source sending the same headers is redirected, and a visitor's Forwarded: proto=https never overrules the
+ *      proxy's X-Forwarded-Proto: http; a live-updates socket with Traefik's X-Forwarded-Proto: wss is upgraded, one with
+ *      ws redirected; 4c. saysHttpsBefore's answer for each header combination, wss and ws among them;
+ *   5. IPv6: a public source is redirected, a unique-local one naming a beanpool.org host is served, listed or not;
  *   6. the ACME challenge route answers from the Internet on a node with a certificate, unknown tokens 404, never a
  *      redirect;
  *   7. a certificate that expires before it is renewed keeps the redirect: a lapse never reopens port 80 in cleartext;
@@ -58,7 +60,7 @@ const { primaryAddress } = await import('./engine/own-addresses.js');
 const challenge = await import('./services/acme/challenge.js');
 const store = await import('./services/acme/store.js');
 const gate = await import('./plain-http-gate.js');
-const { setTrustConfigForTests } = await import('./client-ip.js');
+const { setTrustConfigForTests, resolveClientIp } = await import('./client-ip.js');
 const { _setDefaultGatewaysForTests } = await import('./default-gateways.js');
 const { LOOPBACK_ORIGIN } = await import('./services/tunnel-connector.js');
 const { acmeTargets } = await import('./services/acme/schedule.js');
@@ -182,8 +184,9 @@ console.log('\n3. From loopback (the tunnel in this container) as before');
 }
 
 // Docker's bridge gateway: where a host-level cloudflared arrives from, and where Docker's port proxy hands on an IPv6
-// visitor from the internet (security inventory 17 Nov 2026, risk 5). Until then a private source naming a beanpool.org
-// host, or saying X-Forwarded-Proto: https, was let through whoever it was; now only a proxy the server trusts is.
+// visitor from the internet (security inventory 17 Nov 2026, risk 5). A private source naming a beanpool.org host, or
+// saying X-Forwarded-Proto: https, is let through whoever it is (P1, never dark): that decides only its own answer. Its
+// word on the visitor's address counts only from a proxy the server trusts (client-ip.ts; the address checks below).
 const GATEWAY = '172.18.0.1';
 const TUNNEL_NAME = 'riverside.beanpool.org';
 _setDefaultGatewaysForTests([GATEWAY]);
@@ -193,22 +196,27 @@ const trusting = (entries?: string) => {
     setTrustConfigForTests(undefined);
 };
 
-console.log('\n4. Docker\'s bridge gateway naming a beanpool.org host: redirected, unless TRUSTED_PROXIES=docker-host');
+console.log('\n4. Docker\'s bridge gateway naming a beanpool.org host: served (never dark), its forged address never believed unless trusted');
 {
     trusting();
     const tunnel = await get(GATEWAY, '/api/version', TUNNEL_NAME);
-    check(`/api from ${GATEWAY} naming ${TUNNEL_NAME} is redirected (an IPv6 visitor arrives from there too)`, tunnel.status === 301, `${tunnel.status}`);
+    check(`/api from ${GATEWAY} naming ${TUNNEL_NAME} is served with nothing set: a host-level tunnel nobody named yet is never sent round a loop`, tunnel.status === 200, `${tunnel.status}`);
     const mapped = await get(`::ffff:${GATEWAY}`, '/api/version', TUNNEL_NAME);
-    check(`the same from ::ffff:${GATEWAY} is redirected`, mapped.status === 301, `${mapped.status}`);
+    check(`the same from ::ffff:${GATEWAY} is served`, mapped.status === 200, `${mapped.status}`);
     const neighbour = await get('172.18.0.5', '/api/version', TUNNEL_NAME);
-    check('a neighbouring container naming a beanpool.org host is redirected', neighbour.status === 301, `${neighbour.status}`);
+    check('a neighbouring container naming a beanpool.org host is served (its own answer)', neighbour.status === 200, `${neighbour.status}`);
+    const forgedHop = { 'cf-connecting-ip': '203.0.113.7', 'x-forwarded-for': '203.0.113.7' };
+    check('… but neither is believed about the visitor\'s address with nothing set (client-ip.ts, unchanged)',
+        resolveClientIp(GATEWAY, forgedHop) === GATEWAY && resolveClientIp('172.18.0.5', forgedHop) === '172.18.0.5');
     trusting('docker-host');
     const hostTunnel = await get(GATEWAY, '/api/version', TUNNEL_NAME);
     check(`with docker-host (ports on 127.0.0.1): ${GATEWAY} naming ${TUNNEL_NAME} is served, the host's tunnel`, hostTunnel.status === 200, `${hostTunnel.status}`);
     const hostMapped = await get(`::ffff:${GATEWAY}`, '/api/version', TUNNEL_NAME);
     check(`… from ::ffff:${GATEWAY} too`, hostMapped.status === 200, `${hostMapped.status}`);
     const stillNeighbour = await get('172.18.0.5', '/api/version', TUNNEL_NAME);
-    check('… and a neighbouring container on the same network is still redirected', stillNeighbour.status === 301, `${stillNeighbour.status}`);
+    check('… and a neighbouring container on the same network is served too', stillNeighbour.status === 200, `${stillNeighbour.status}`);
+    check('… whose forged address is still not believed, while the host\'s tunnel\'s is',
+        resolveClientIp('172.18.0.5', forgedHop) === '172.18.0.5' && resolveClientIp(GATEWAY, forgedHop) === '203.0.113.7');
     const lan = await get(GATEWAY, '/api/version', OWN);
     check('… the gateway naming the own domain is redirected', redirected(lan, `https://${OWN}/api/version`), `${lan.status}`);
     trusting();
@@ -231,9 +239,11 @@ console.log('\n4b. A web server or proxy of the operator\'s own in front, saying
         raw(from, `GET /api/version HTTP/1.1\r\nHost: ${host}\r\n${header}\r\nConnection: close\r\n\r\n`);
     trusting();
     const untrusted = await via(GATEWAY, 'X-Forwarded-Proto: https');
-    check('the gateway with X-Forwarded-Proto: https, not trusted, is redirected', untrusted.status === 301, `${untrusted.status}`);
+    check('the gateway with X-Forwarded-Proto: https, not trusted, is served (never dark: no loop)', untrusted.status === 200, `${untrusted.status}`);
     const untrustedV6 = await via('fd12::3', 'X-Forwarded-Proto: HTTPS', '127.0.0.1:8080');
-    check('a unique-local source with X-Forwarded-Proto: HTTPS, not listed, is redirected', untrustedV6.status === 301, `${untrustedV6.status}`);
+    check('a unique-local source with X-Forwarded-Proto: HTTPS, not listed, is served', untrustedV6.status === 200, `${untrustedV6.status}`);
+    const untrustedHttp = await via(GATEWAY, 'X-Forwarded-Proto: http');
+    check('the gateway with X-Forwarded-Proto: http, not trusted, is redirected', untrustedHttp.status === 301, `${untrustedHttp.status}`);
     trusting('docker-host');
     const xfp = await via(GATEWAY, 'X-Forwarded-Proto: https');
     check('with docker-host: the gateway with X-Forwarded-Proto: https is served (no loop)', xfp.status === 200, `${xfp.status}`);
@@ -279,7 +289,9 @@ console.log('\n4b. A web server or proxy of the operator\'s own in front, saying
     check('… and so is a live-updates socket with the same two headers', wsBoth.status === 301, `${wsBoth.status}`);
     trusting();
     const wsUntrusted = await wsUpgrade(GATEWAY);
-    check('a live-updates socket from the gateway saying https, not trusted, is refused with a 301', wsUntrusted.status === 301, `${wsUntrusted.status}`);
+    check('a live-updates socket from the gateway saying https, not trusted, is upgraded (never dark)', wsUntrusted.status === 101, `${wsUntrusted.status}`);
+    const wsPublic = await wsUpgrade(PUBLIC);
+    check('… and from a public source saying https, refused with a 301', wsPublic.status === 301, `${wsPublic.status}`);
 }
 
 console.log('\n4c. saysHttpsBefore: each header combination and its answer');
@@ -342,7 +354,7 @@ console.log('\n5. IPv6');
     const pub = await get('2001:db8::5', '/api/version', OWN);
     check('a public IPv6 source is redirected', redirected(pub, `https://${OWN}/api/version`), `${pub.status}`);
     const ula = await get('fd00::1', '/api/version', TUNNEL_NAME);
-    check('a unique-local IPv6 source naming a beanpool.org host, not listed, is redirected', ula.status === 301, `${ula.status}`);
+    check('a unique-local IPv6 source naming a beanpool.org host, not listed, is served (a private sender)', ula.status === 200, `${ula.status}`);
     trusting('fd00::1');
     const listed = await get('fd00::1', '/api/version', TUNNEL_NAME);
     check('the same source listed in TRUSTED_PROXIES naming a beanpool.org host is served', listed.status === 200, `${listed.status}`);

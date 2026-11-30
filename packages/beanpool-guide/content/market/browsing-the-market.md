@@ -38,7 +38,7 @@ While there are words in the search, a button **Save this search to Home** appea
 The row of buttons under the search chooses what you see:
 
 - **All**, **Offers** or **Needs**.
-- **For You:** posts in the categories you star under **Customize interests** (the same stars you set on Home), and your upcoming events, the ones you said you are going to or are interested in.
+- **For You:** posts that match what you star under **Customize interests** (the same stars you set on Home), and your upcoming events, the ones you said you are going to or are interested in.
 - **Events** and **Polls**.
 
 The second row narrows it down. On the phone:

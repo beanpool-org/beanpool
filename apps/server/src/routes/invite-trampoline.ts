@@ -165,7 +165,8 @@ export function renderInviteTrampoline(opts: { webJoin: boolean; lang?: Lang | n
   .coderow { display:flex; align-items:center; gap:10px; }
   #code { flex:1; min-width:0; font-family:ui-monospace,"SF Mono",Menlo,monospace;
     font-size:18px; font-weight:600; color:var(--accent); letter-spacing:0.04em;
-    word-break:break-all; -webkit-user-select:text; user-select:text; }
+    word-break:break-all; direction:ltr; unicode-bidi:isolate; -webkit-user-select:text; user-select:text; }
+  .codecard[dir="rtl"] #code { text-align:right; }
   .copybtn { flex-shrink:0; border:1px solid var(--line); background:var(--card2); color:var(--ink);
     font-size:13px; font-weight:600; padding:9px 13px; border-radius:10px; cursor:pointer; }
   .copybtn:active { transform:scale(0.97); }
@@ -448,12 +449,27 @@ export function renderInviteTrampoline(opts: { webJoin: boolean; lang?: Lang | n
     openAppBtn.href = 'beanpool://' + appQuery;
     put(openAppBtn, W.openFirst);
     put(document.getElementById('codeLabel'), W.codeLabel);
+    if (W.codeLabel.dir) codecard.setAttribute('dir', W.codeLabel.dir); else codecard.removeAttribute('dir');
     // No Copy on the card: a page whose badge could not copy can't copy from a button either (plain http://, say), and
     // after a copy that worked it only makes people wonder whether to copy again. The code is text, to read and type, or
     // to select for the phone's own Copy.
     copyBtn.hidden = true;
     // The address the app asks for beside a typed code: the host on https, the whole origin on plain http.
-    put(codeAt, { t: W.codeAt.t.split('{address}').join(location.protocol === 'https:' ? location.host : origin), lang: W.codeAt.lang, dir: W.codeAt.dir });
+    // Isolate {address} in <bdi dir="ltr"> so RTL languages (ar/fa/ur) never reorder punctuation in http:// or :port.
+    var addr = location.protocol === 'https:' ? location.host : origin;
+    var atParts = W.codeAt.t.split('{address}');
+    codeAt.textContent = '';
+    if (W.codeAt.lang) codeAt.setAttribute('lang', W.codeAt.lang); else codeAt.removeAttribute('lang');
+    if (W.codeAt.dir) codeAt.setAttribute('dir', W.codeAt.dir); else codeAt.removeAttribute('dir');
+    for (var i = 0; i < atParts.length; i++) {
+      if (i > 0) {
+        var bdi = document.createElement('bdi');
+        bdi.setAttribute('dir', 'ltr');
+        bdi.textContent = addr;
+        codeAt.appendChild(bdi);
+      }
+      if (atParts[i]) codeAt.appendChild(document.createTextNode(atParts[i]));
+    }
     codeAt.hidden = false;
     installArea.parentNode.insertBefore(codeArea, installArea.nextSibling);
 

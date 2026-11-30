@@ -1,8 +1,8 @@
 {
   "schema": 2,
-  "version": 8,
+  "version": 9,
   "language": "sw",
-  "hash": "1872abf76caa175d3fd90f5e2f7b4b389f4f153e16a600047e5fc0fcbbeb8601",
+  "hash": "368ef83d035811a84cef2654e3417a4ea65eaa0d56d0d710b2fee42e5ea91300",
   "sections": [
     {
       "id": "about",
@@ -44,6 +44,7 @@
         "your-shop",
         "my-deals",
         "a-deal-step-by-step",
+        "bills",
         "when-a-deal-goes-wrong"
       ]
     },
@@ -60,11 +61,15 @@
     {
       "id": "talk",
       "title": "Gumzo",
-      "summary": "Ujumbe, vikundi na soga zao, watu na marafiki, soga za matukio, kunyamazisha, kutaja, na ufunguo uliobadilika.",
+      "summary": "Ujumbe, jumbe za sauti, jukwaa, vikundi na soga zao, watu na marafiki, anwani zako za faragha, watu wa jumuiya nyingine, soga za matukio, kunyamazisha, kutaja, na ufunguo uliobadilika.",
       "slugs": [
         "messages",
+        "voice-messages",
+        "forum",
         "groups",
         "people",
+        "contacts",
+        "other-communities",
         "event-chat",
         "mute",
         "mentions",
@@ -74,7 +79,7 @@
     {
       "id": "pulse",
       "title": "Mwenendo",
-      "summary": "Kile majirani wanashiriki, video za Jifunze, na kuongeza chaneli zako.",
+      "summary": "Kile majirani wanashiriki, video za Jinsi inavyofanya kazi, na kuongeza chaneli zako.",
       "slugs": [
         "the-pulse",
         "learn",
@@ -84,12 +89,13 @@
     {
       "id": "commons",
       "title": "Mali za Pamoja",
-      "summary": "Maamuzi na kupiga kura, maharagwe ya pamoja, vikundi, miradi na wasimamizi. Kura za maoni na matukio pia yapo; unayapata katika Soko.",
+      "summary": "Maamuzi na kupiga kura, maharagwe ya pamoja, vikundi, miradi na wasimamizi, na Maarifa ya eneo kwenye Jifunze. Kura za maoni na matukio pia yapo; unayapata katika Soko.",
       "slugs": [
         "decisions",
         "proposing-a-decision",
         "polls",
         "events",
+        "local-knowledge",
         "enterprises",
         "keepers",
         "commons-fund"
@@ -206,7 +212,7 @@
           "type": "ul",
           "items": [
             "Zawadi inaweza kutoka tu kwa maharagwe uliyo nayo. Haiwezi kamwe kukupeleka chini ya sifuri.",
-            "Unaweza kutuma zawadi mara tu unapokamilisha biashara katika soko. Biashara ya maharagwe 1 au 2 tu ni ndogo sana kuhesabiwa.",
+            "Unaweza kutuma zawadi mara tu unapokamilisha biashara katika soko, hata iwe ndogo kiasi gani.",
             "Zawadi hazina ada."
           ]
         },
@@ -220,7 +226,7 @@
         },
         {
           "type": "p",
-          "text": "Kikomo chako cha mkopo huanzia sifuri. Hufunguka unapokamilisha biashara yako ya kwanza sokoni (biashara ya maharagwe 1 au 2 tu ni ndogo sana kuhesabiwa). Mtu ambaye jumuiya yako imemchagua kuwakaribisha wageni anaweza pia kukupa mwanzo mdogo kwa kukudhamini: maharagwe 25, 50 au 100."
+          "text": "Kikomo chako cha mkopo huanzia sifuri. Hufunguka unapokamilisha biashara yako ya kwanza sokoni, hata iwe ndogo kiasi gani. Mtu ambaye jumuiya yako imemchagua kuwakaribisha wageni anaweza pia kukupa mwanzo mdogo kwa kukudhamini: maharagwe 25, 50 au 100."
         },
         {
           "type": "p",
@@ -242,17 +248,13 @@
         },
         {
           "type": "p",
-          "text": "Uaminifu huweka kiwango cha kina ambacho **ungeweza** kwenda. Ofa zako zilizo mtandaoni huweka kiwango cha kina ambacho **unaruhusiwa** kwenda hivi sasa. Unapata kiwango kidogo kati ya viwili hivyo."
+          "text": "Unaweza kutumia tu kiasi cha kikomo chako cha mkopo ambacho Ofa zako zinazotumika zinafungua. Bila Ofa inayotumika, hakuna kinachofunguka."
         },
         {
           "type": "ul",
           "items": [
-            "Bila Ofa zozote mtandaoni: huwezi kwenda chini ya sifuri.",
-            "Ofa 1: hadi 200 chini ya sifuri.",
-            "Ofa 2: hadi 500.",
-            "Ofa 3: hadi 1,000.",
-            "Ofa 4: hadi 1,500.",
-            "Ofa 5: hadi 2,000."
+            "Ofa moja inayotumika hufungua kila kitu ambacho watu wanakudhamini (dhamana, zawadi ya kikomo cha mkopo, kima cha chini kinachojulikana) na 200 za kwanza ulizojipatia.",
+            "Ulichojipatia kwa biashara hufunguka kwa hatua: Ofa 2 hufungua 500 yake, 3 hufungua 1,000, 4 hufungua 1,500 na 5 hufungua 2,000."
           ]
         },
         {
@@ -652,7 +654,7 @@
         },
         {
           "type": "p",
-          "text": "Zawadi inahitaji mambo mawili. Lazima uwe umekamilisha biashara katika soko (maharagwe 1 au 2 ni madogo sana kuhesabiwa), na unaweza kutoa tu maharagwe uliyo nayo. Zawadi haiwezi kukupeleka chini ya sifuri kamwe."
+          "text": "Zawadi inahitaji mambo mawili. Lazima uwe umekamilisha biashara katika soko, hata iwe ndogo kiasi gani, na unaweza kutoa tu maharagwe uliyo nayo. Zawadi haiwezi kukupeleka chini ya sifuri kamwe."
         },
         {
           "type": "h2",
@@ -1004,21 +1006,21 @@
         },
         {
           "type": "h2",
-          "text": "Kuanza"
+          "text": "Karibu na ziara"
         },
         {
           "type": "p",
-          "text": "Nyumbani ya mwanachama mpya huanza ikiwa karibu tupu: kadi moja, **Kuanza**, kati ya **Inakuhitaji** na **Jumuiya yako** (kwenye jumuiya ya kimataifa, **Tafuta jumuiya yako** inabaki juu yake). Inasema \"Hapa ni Nyumbani yako. Unachagua kile kinachowekwa hapa. Kabla hujaanza, tazama vichupo vingine kwa dakika moja.\""
+          "text": "Nyumbani ya mwanachama mpya ina kadi zake tangu sekunde ya kwanza (tazama hapa chini). Ya kwanza ni **Karibu**, kati ya **Inakuhitaji** na zingine (katika jumuiya ya dunia nzima, **Tafuta jumuiya yako** inabaki juu yake). Inasema uko katika jumuiya gani na nani alikualika, pamoja na **Salimia ›** kufungua gumzo naye. Mmiliki aliye peke yake katika jumuiya mpya, ambaye hakualikwa na mtu, huona \"Wewe ndiye wa kwanza hapa.\" badala yake, pamoja na **Mwalike mtu ›** pale anapoweza kualika. **Karibu** huondoka ziara ikikamilika au ikirukwa, unapogusa **Si sasa**, au siku saba baada ya kujiunga, chochote kitakachotangulia."
         },
         {
           "type": "ul",
           "items": [
-            "**Look around** huanzisha ziara fupi. Upau ulio chini ya skrini hupeleka programu kwenye kila kichupo kwa zamu na kueleza kusudi lake, sentensi moja au mbili kwa kila hatua, ukiwa na maelezo mafupi kama vile **Hatua ya 2 kati ya 8** juu (nambari inategemea programu na vichupo vya jumuiya yako). Gusa **Endelea** ili kuendelea, au **Ruka** ili kusimama. Kichupo kilicho nyuma ya upau hufanya kazi kama kawaida: gusa chochote, au gusa kichupo kingine na ziara itakufuata huko.",
-            "Hatua ya mwisho inarudi kwenye Nyumbani: **Add your first cards**. Gusa kadi ili kuiweka kwenye Nyumbani, au **Kadi zaidi** kwa orodha nzima. Gusa **Imekamilika**. Kama hukuchagua chochote, Nyumbani huanza na zile tano za kawaida (hapa chini).",
-            "**Ruka**, kwenye kadi au upau, humaliza ziara. Ikiwa hujaweka kadi kwenye Nyumbani wewe mwenyewe, inakupa zile tano za kawaida. Ikiwa umeweka (kutoka **Ongeza kadi**, au chaguo kwenye hatua ya mwisho ya ziara), Nyumbani huweka kadi ulizochagua.",
+            "**Fanya ziara ›** huanzisha ziara fupi. Upau ulio chini ya skrini hupeleka programu kwenye kila kichupo kwa zamu na kueleza kusudi lake, sentensi moja au mbili kwa kila hatua, ukiwa na maelezo mafupi kama vile **Hatua ya 2 kati ya 8** juu (nambari inategemea programu na vichupo vya jumuiya yako). Gusa **Endelea** ili kuendelea, au **Ruka** ili kusimama. Kichupo kilicho nyuma ya upau hufanya kazi kama kawaida: gusa chochote, au gusa kichupo kingine na ziara itakufuata huko.",
+            "Hatua ya mwisho inarudi Nyumbani na kusema \"Hiyo ndiyo ziara. Nyumbani huanza na kadi chache. Ongeza kadi na Panga viko chini kabisa.\" Gusa **Imekamilika**.",
+            "**Ruka** kwenye upau, au **Si sasa** kwenye **Karibu**, humaliza ziara. Kwa njia yoyote, **Karibu** huondoka Nyumbani na hakuna kinachoongezwa: kadi zako tayari zipo.",
             "Ziara haianzi yenyewe kamwe. Ukifunga programu katikati, kadi inasema \"Endelea na ziara katika hatua ya 3\".",
             "Imekamilika au Ruka huhifadhiwa kwenye akaunti yako, kwa hivyo kadi hairudi kwenye simu au vivinjari vyako vingine. Ili kuona ziara tena, gusa **?** juu na **Fanya ziara tena**.",
-            "Ikiwa ulikuwa umeweka Nyumbani yako kabla ziara haijakuwepo, hakuna kinachobadilika kwako. **Kuanza** iko kwenye **Ongeza kadi**, chini ya **Kuanza**, ukiitaka."
+            "Ikiwa ulikuwa umeweka Nyumbani yako kabla ziara haijakuwepo, hakuna kinachobadilika kwako."
           ]
         },
         {
@@ -1038,7 +1040,7 @@
         },
         {
           "type": "p",
-          "text": "Kwenye simu na kwenye programu ya wavuti, Nyumbani yako ni orodha ya kadi unazochagua. Baada ya ziara, zile tano za kawaida ni: **Hatua za kwanza**, **Vidokezo**, **Vipya Sokoni** (**Karibu nawe** kwenye jumuiya ya kimataifa), **Zinazokuja** na **Kutoka kwa jumuiya yako**. **Unapenda nini?** na **Njia yako ya kurudi** huja pia, na huonekana tu wakati zina kitu cha kusema. **Inakuhitaji** huwa juu kila wakati na **Jumuiya yako** huwa chini kila wakati."
+          "text": "Kwenye simu na kwenye programu ya wavuti, Nyumbani yako ni orodha ya kadi unazochagua. Nyumbani ya mwanachama mpya huanza na orodha hii, kwa mpangilio huu: **Karibu**, **Njia yako ya kurudi**, **Vipya Sokoni** (**Karibu nawe** katika jumuiya ya dunia nzima), **Hatua za kwanza**, **Unapenda nini?**, **Zinazokuja**, **Mwenendo**, **Maharagwe yako**, **Yaliyoombwa karibu nawe**, **Makubaliano yako**, **Vikundi vyako**, **Amua**, **Kutoka kwa jumuiya yako**, **Waliojiunga**, **Vidokezo** na **Jua na mwezi**. Kila kadi huonekana tu inapokuwa na jambo la kusema, kwa hiyo siku ya kwanza utaona baadhi yake, na zingine zitatokea mahali pake zikiwa na kitu. Katika jumuiya ya dunia nzima hakuna **Maharagwe yako**, **Makubaliano yako** wala **Amua**. **Inakuhitaji** iko juu kila wakati na **Jumuiya yako** chini kila wakati. Programu ya wavuti hupanga mpangilio huohuo katika safu zake."
         },
         {
           "type": "ul",
@@ -1049,7 +1051,7 @@
             "**Jua na mwezi** huuliza eneo la nani litumike kabla ya kuongezwa: **Jumuiya yako** (chaguo la kawaida) au **Eneo lako**.",
             "Nyumbani hubeba kadi 24 zaidi. Inapojaa, orodha inasema hivyo, na unaondoa kadi ili kuongeza nyingine.",
             "Kadi zako huhifadhiwa kwenye akaunti yako, kwa hivyo zinakufuata kwenye simu na vivinjari vyako vingine. Ikiwa seva ya jumuiya yako bado haijasasishwa, zinabaki kwenye simu hii au kwenye kivinjari hiki, na **Hariri nyumbani** inasema \"Seva ya jumuiya yako inahitaji sasisho kabla kadi zako hazijakufuata kwenye vifaa vingine.\" Zinatumiwa tena kila wakati unapofungua Nyumbani.",
-            "Ikiwa ulikuwa tayari umehamisha au kuficha kadi kabla ya mabadiliko haya, Nyumbani yako inabaki na mpangilio wako, bila kadi ulizokuwa umezificha. Ikiwa hukuwa umefanya hivyo, unaona **Kuanza** peke yake, na **Ruka** au **Imekamilika** ya ziara inakupa zile tano, au kadi ulizochagua (hapo juu). Ikiwa ulijiunga zaidi ya wiki moja iliyopita, Nyumbani pia inakuambia mara moja, chini ya **Kuanza** mara ya kwanza inapofunguka: \"Nyumbani sasa inaanza na kadi chache. Ongeza kadi inarudisha zilizobaki.\""
+            "Ikiwa ulikuwa tayari umehamisha au kuficha kadi kabla ya mabadiliko haya, Nyumbani yako inabaki na mpangilio wako, bila kadi ulizokuwa umezificha. Kama sivyo, utaona orodha iliyo juu."
           ]
         },
         {
@@ -1086,9 +1088,9 @@
             "**Utafutaji uliohifadhiwa:** matangazo yanayolingana na maneno unayochagua. Unaweza kuwa nazo hadi tano. Mstari wake wa kwanza ni maneno yako na umbali, kama vile \"mayai · ndani ya km 5\". Kisha huja hadi matangazo manne, kila moja likifungua tangazo; **Tazama zaidi** hufungua Soko likiwa na maneno yako tayari kwenye utafutaji wake. Hupata kile ambacho utafutaji wa Soko hupata, kwa hivyo \"mayai\" hupata pia matangazo yenye maneno yenye maana inayofanana sana. Wakati hakuna kinacholingana inasema hivyo, kama vile \"Hakuna mayai ndani ya km 5 sasa hivi\". Utafutaji ambao umrurongeza hivi karibuni au kuubadilisha bila muunganisho unasema \"Inaonyesha jumuiya yako inapojibu\" hadi seva ya jumuiya yako itakapojibu. Ili kubadilisha maneno, gusa **…** kisha **Mipangilio…**: kadi inabaki pale ilipo.",
             "**Vikundi vyako:** vikundi na soga zako, pamoja na idadi ya jumbe ambazo hazijasomwa.",
             "**Waliojiunga:** watu waliojiunga wiki hii. Kwenye jumuiya ya eneo huonyesha majina na picha za nyuso. Kwenye jumuiya ya kimataifa huonyesha idadi tu, kulingana na eneo, na bila majina.",
-            "**Mwenendo:** machapisho yaliyoshirikiwa na majirani kutoka chaneli za nje kama YouTube na blogu, kategoria zenye nyota zikiwa za kwanza. Gusa **Ona yote** ili kufungua Pulse.",
+            "**Mwenendo:** machapisho yaliyoshirikiwa na majirani kutoka njia za nje kama YouTube na blogu, kategoria zenye nyota zikiwa za kwanza. Unaonyesha hadi machapisho matatu ya wiki iliyopita, na hakuna kitu kikiwa hakuna kilichoshirikiwa. Kwenye programu ya wavuti kila moja ina picha ndogo, kichwa, aliyeshiriki na lini; kwenye kadi pana (480 px na zaidi), kama vigae viwili kwa safu. Gusa **Ona yote** ili kufungua Mwenendo. Nyumbani ya mwanachama mpya ina kadi hii baada ya **Zinazokuja**.",
             "**Jua na mwezi:** mwezi wa usiku wa leo na mawio na machweo ya leo, katika mstari mmoja, kama vile \"🌔 Waxing gibbous, 72% · Mawio 6:12 · Machweo 17:48\". Simu au kivinjari chako hujihesabia chenyewe: kadi haiombi chochote kutoka kwa seva ya jumuiya yako. Inatumia eneo la jumuiya yako, lililokadiriwa hadi takriban kilomita moja, au eneo lako mahali ambapo jumuiya yako haina eneo (kwenye jumuiya ya kimataifa daima ni eneo lako). Kwenye jumuiya ya kimataifa, simu inaweza pia kutumia mahali ilipokuwa mara ya mwisho, lakini pale tu ambapo tayari umeruhusu programu kutumia eneo lako: haiombi kamwe. Ikiwa uliandika mji wako katika **Tafuta jumuiya yako**, simu hutumia huo badala yake. Ili kutumia eneo lako hata pale ambapo jumuiya yako ina eneo, gusa **…** kisha **Mipangilio…** na uchague **Eneo lako**. Saa ziko kwenye saa ya simu au ya kompyuta yako mwenyewe, kwa hivyo unaposafiri unaziona kwa saa za eneo lako. Mwezi unachorwa kama unavyoonekana kutoka upande huo wa ikweta. Mahali ambapo jua halichomozi au halitui leo, inasema hivyo, kama vile \"Jua linawaka siku nzima\" au \"Hakuna machweo leo\". Ikiwa hakuna eneo linalojulikana, kadi haionekani, na **Hariri nyumbani** inasema \"Hakuna cha kuonyesha sasa: hakuna eneo linalojulikana.\" Kisomaji skrini hukisoma kwa maneno, kama vile \"Mwezi unaongezeka, asilimia 72 ya mwanga. Mawio saa 12:12 asubuhi. Machweo saa 11:48 jioni.\"",
-            "**Maharagwe yako:** salio lako na kikomo cha mkopo (nafasi ya kutumia). Si kwenye jumuiya ya kimataifa. Huko simu huonyesha kadi ya mfano badala yake: kile Maharagwe hufanya katika jumuiya ya eneo, na **Ona mfano wa leja**. Inakuja mara tu ziara inapokamilika au kurukwa (wakati **Kuanza** bado ipo, hatua ya Leja ya ziara huonyesha mfano huo), na inabaki hadi uguse **Ficha kadi hii**, hata baada ya **Hatua za kwanza** kuondoka.",
+            "**Maharagwe yako:** salio lako na kikomo cha mkopo (nafasi ya kutumia). Si kwenye jumuiya ya kimataifa. Huko simu huonyesha kadi ya mfano badala yake: kile Maharagwe hufanya katika jumuiya ya eneo, na **Ona mfano wa leja**. Inakuja mara tu ziara inapokamilika au kurukwa (wakati **Karibu** bado ipo, hatua ya Leja ya ziara huonyesha mfano huo), na inabaki hadi uguse **Ficha kadi hii**, hata baada ya **Hatua za kwanza** kuondoka.",
             "**Kutoka kwa jumuiya yako:** matangazo na taarifa kutoka kwa wasimamizi wa jumuiya yako.",
             "**Kuza jumuiya yako:** inakuruhusu kualika wanachama wapya baada ya Ofa yako ya kwanza, mahali ambapo mialiko imewashwa. Si kwenye jumuiya ya kimataifa. Kwenye simu, mahali ambapo wasimamizi pekee ndio wanaoalika, huonekana tu kwa mmiliki au msimamizi. Kwenye programu ya wavuti haionekani huko kabisa.",
             "**Jumuiya yako:** kadi ya mwisho, ikiwa na jina la jumuiya yako kama kichwa (**Jumuiya ya kimataifa** kwenye jumuiya ya kimataifa). Inaonyesha idadi ya wanachama na biashara mwezi huu; kwenye jumuiya ya kimataifa, wanachama na idadi ya jumuiya zilizoorodheshwa. Ina **Ongeza kadi** na **Hariri nyumbani**. Kadi hii inabaki chini kabisa na haiwezi kuhamishwa au kuondolewa."
@@ -1096,7 +1098,7 @@
         },
         {
           "type": "p",
-          "text": "Kwenye simu, wakati jumuiya yako imehamia anwani mpya, kadi iliyo juu ya hizi zote huuliza ikiwa itumike: tazama \"Jumuiya yako inapohamia anwani mpya\" katika \"Zaidi ya jumuiya moja\"."
+          "text": "Kwenye simu, simu yako ikiwa imehamia yenyewe kwenye anwani nyingine ya jumuiya yako, mstari mmoja juu ya hizi zote husema hivyo, mara moja (lakini si inaporudi kwenye anwani kuu): tazama \"Jumuiya yako ikibadilisha anwani yake\" katika \"Zaidi ya jumuiya moja\"."
         },
         {
           "type": "h2",
@@ -1109,7 +1111,7 @@
         {
           "type": "ul",
           "items": [
-            "**Inakuhitaji**, **Kuanza** na **Jumuiya yako**. **Kuanza** ina **Ruka** badala yake.",
+            "**Inakuhitaji**, **Karibu** na **Jumuiya yako**. **Karibu** ina **Si sasa** badala yake.",
             "**Njia yako ya kurudi**, kwenye simu. Ina **✕** yake yenyewe.",
             "**Tafuta jumuiya yako**, wakati wa siku zako 30 za kwanza kwenye jumuiya ya kimataifa."
           ]
@@ -1149,7 +1151,7 @@
             "**＋ Ongeza kadi** huja kwanza. Hufungua orodha ileile kama **Ongeza kadi** kwenye Nyumbani.",
             "Kisha hufuata kadi zilizo kwenye Nyumbani yako, kwa mpangilio wako. Kila moja ina mishale ya juu na chini na **…** yake yenyewe (Mipangilio…, Sogeza juu, Sogeza chini, Ondoa). Utafutaji uliohifadhiwa huorodheshwa kwa maneno yake, na kwa **Ofa** au **Mahitaji** unapotafuta moja tu, kama vile \"mayai\" au \"Mahitaji · mayai\", kwa hivyo utafutaji miwili ni safu mbili tofauti.",
             "Kadi isiyo na chochote cha kuonyesha hivi sasa inasema **Hakuna cha kuonyesha sasa**. **Vidokezo** inasema **Vidokezo vyote vimeonekana** mara tu unapoona kila kidokezo, na **Jua na mwezi** inasema **Hakuna cha kuonyesha sasa: hakuna eneo linalojulikana.** wakati hakuna eneo la kuanzia kufanya kazi.",
-            "Gusa **Rudisha ya kawaida** ili kurudi kwenye kadi tano za kawaida.",
+            "**Rudisha ya kawaida**, chini ya kadi ya mwisho, hurudisha orodha ambayo mwanachama mpya huanza nayo (bila **Karibu**), kisha kadi ulizotengeneza mwenyewe, kama utafutaji uliohifadhiwa, gumzo au **Zana zako**, kwa mpangilio wako. Nyumbani husema \"Nyumbani imerudi kama ilivyoanza.\" pamoja na **Tendua**, inayorudisha Nyumbani uliyokuwa nayo awali.",
             "Hakuna swichi na hakuna orodha iliyofichwa: kadi uliyoiondoa iko kwenye **Ongeza kadi**.",
             "Kadi ambazo jumuiya yako inaweza kuonyesha pekee ndizo zilizoorodheshwa, kwenye simu na kwenye programu ya wavuti. Kwa mfano, orodha ya jumuiya ya kimataifa haina **Maharagwe yako** au **Makubaliano yako**: huko, Leja na **Biashara Zangu** huonyesha mifano kutoka jumuiya ya eneo badala yake.",
             "**Inakuhitaji** daima inabaki juu, na **Jumuiya yako** daima inabaki chini.",
@@ -1235,7 +1237,7 @@
         },
         {
           "type": "p",
-          "text": "Huna mwaliko, lakini kuna jumuiya karibu nawe? Jiunge na jumuiya ya kimataifa, kisha uiombe jumuiya hiyo ikuruhusu kuingia: mwanachama wake yeyote anaweza, au, katika jumuiya ambayo wasimamizi pekee ndio wanaoalika, wasimamizi wake. Tazama \"Kupata jumuiya iliyo karibu nawe\"."
+          "text": "Huna mwaliko, lakini kuna jumuiya karibu nawe? Jiunge na jumuiya ya kimataifa, kisha uiombe jumuiya hiyo ikuruhusu kuingia: mwanachama wake yeyote anaweza, au, katika jumuiya ambayo wasimamizi pekee ndio wanaoalika, wasimamizi wake. Tayari mwanachama mahali fulani, na uliomba kutoka **Nyumbani** ya programu ya wavuti? Kadi yake ya kusubiri ina **Niambie wakijibu** pia, na jibu la ndiyo linaonekana kwenye kengele. Tazama \"Kupata jumuiya iliyo karibu nawe\"."
         },
         {
           "type": "p",
@@ -1538,6 +1540,24 @@
         {
           "type": "p",
           "text": "Unabaki kuwa mwanachama wa jumuiya ya kimataifa, na unaweza kubadili kati yao: tazama \"Zaidi ya jumuiya moja\"."
+        },
+        {
+          "type": "h2",
+          "text": "Kwenye programu ya wavuti"
+        },
+        {
+          "type": "p",
+          "text": "Unaweza kuomba pia kutoka kwenye kadi ya **Tafuta jumuiya yako** kwenye **Nyumbani** ya programu ya wavuti, na kusubiri hapo."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Unaposubiri, kadi ya kusubiri ina **Niambie wakijibu**. Gusa **Nieleze**, na kivinjari chako kinakuuliza kwanza; kisha **Tutakuarifu hapa {name} atakapojibu.** Jumuiya uliyoiomba inakijulisha kivinjari hiki yenyewe, hata ukurasa ukiwa umefungwa, na hakuna kingine. Jumuiya uliyomo haihifadhi chochote cha ombi lako.",
+            "Kwenye iPhone inafanya kazi tu kutoka kwenye skrini ya kwanza, na kadi inasema jinsi. Mahali ambapo kivinjari hakiwezi kujulishwa, kadi inasema hivyo, ikiwa na **Pata programu** kwanza kwenye simu; Nyumbani bado huangalia jibu kila baada ya dakika chache ikiwa wazi.",
+            "Kugusa arifa hufungua **Nyumbani** kwenye jumuiya hiyo kwenye kadi, ikiwa na **Jiunge** na jina lake. Arifa isiyotoka kwenye jumuiya hiyo haifungui chochote na inasema hivyo.",
+            "Kengele iliyo juu pia inaonyesha **🎉 {name} amekubali.** hadi uiguse au uguse **Jiunge**. Kuigusa hufungua mahali pale pale.",
+            "**Jiunge** hufungua ukurasa wa jumuiya kwenye kivinjari hiki na kuleta akaunti yako nawe: maneno yale yale 12. Ombi lako likijibiwa na kutumika, kughairiwa au kutokuwa wazi tena, kivinjari hiki huacha kujulishwa."
+          ]
         },
         {
           "type": "h2",
@@ -2630,19 +2650,17 @@
         },
         {
           "type": "h2",
-          "text": "Jumuiya yako inapohamia anwani mpya"
+          "text": "Jumuiya yako ikibadilisha anwani yake"
         },
         {
           "type": "p",
-          "text": "Jumuiya inaweza kuhamia anwani mpya: kwa mfano, kutoka kwa nambari ya seva yake (kama vile 203.0.113.5) hadi kwa jina. Kwenye simu, Nyumbani basi huonyesha kadi juu: **Jumuiya hii pia ipo kwenye beans.example.org. Je, utumie anwani hiyo kuanzia sasa?** Inaonyesha tu baada ya simu yako kukagua na seva ya jumuiya kuwa anwani mpya ni jumuiya ileile."
+          "text": "Jumuiya inaweza kujibu kwenye anwani zaidi ya moja, na wamiliki wake huchagua ipi ni anwani yake kuu."
         },
         {
           "type": "ul",
           "items": [
-            "Gusa **Tumia anwani mpya**. Simu yako huhamia huko ikiwa na kile inachoweka kwa ajili ya jumuiya hiyo, ujumbe wako ukiwemo, na kuifungua jumuiya tena, kama vile unapobadili.",
-            "Gusa **Si sasa**, na kadi huuliza tena baada ya siku 7. Simu yako haihami kamwe yenyewe.",
-            "Ikiwa anwani mpya inajibu kama jumuiya tofauti, programu inasema **Simu hii inabaki pale ilipo**, na huweka anwani iliyo nayo. Ikiwa ukaguzi hauwezi kufanywa, inasema **Hakuna kilichobadilika. Jaribu tena baada ya muda mfupi.**",
-            "Ikiwa anwani ya zamani iliacha kujibu kabla simu yako haijasikia kuhusu mpya, hakuna kinachoweza kuiambia simu yako jumuiya ilienda wapi. Waombe wamiliki wake anwani mpya, kisha uguse haragwe, kisha **Ongeza jumuiya**, na uiandike hapo."
+            "**Kwenye simu, hakuna unachohitaji kufanya.** Simu yako hukagua anwani za jumuiya yako yenyewe na huhamia anwani kuu mara inapojibu kwa ufunguo wa jumuiya yako yenyewe. Anwani ambayo simu yako inatumia ikiacha kujibu, au isipojibu tena kama jumuiya yako, simu hutumia anwani nyingine iliyojibu kwa ufunguo huo na hurudi mara anwani kuu inapojibu. Nyumbani husema hivyo kwa mstari mmoja, mara moja. Ikiwa hakuna iliyojibu hivyo, simu hubaki pale ilipo. Hakuna kingine kinachobadilika, ikiwemo ujumbe wako.",
+            "**Kwenye programu ya wavuti,** njia yako ya kuingia ni ya anwani uliyofungua, kwa hiyo programu ya wavuti hubaki hapo na huendelea kufanya kazi. Mstari mtulivu juu hutaja anwani kuu. Gusa **Ifungue huko** ili uende huko, kisha uingie huko kwa **Unganisha kivinjari hiki kutoka kwenye simu yako**, au kwa njia yako ya kuingia au maneno yako 12."
           ]
         },
         {
@@ -2916,6 +2934,18 @@
             "Simu kisha huonyesha **tarakimu nne**. Ziandike kwenye kompyuta na ubonyeze **Thibitisha**. Akaunti yako huenda kwenye kompyuta baada ya hapo tu. Majaribio matatu yasiyo sahihi na hakuna kinachotumwa: tengeneza msimbo mpya. Kamwe usisome tarakimu hizo kwa sauti au kuzituma kwa mtu yeyote.",
             "Ikiwa simu inasema programu yake ni ya zamani sana, sasisha programu ya BeanPool juu yake, kisha uchanganue msimbo mpya."
           ]
+        },
+        {
+          "type": "h2",
+          "text": "Arifa"
+        },
+        {
+          "type": "p",
+          "text": "Programu ya wavuti inaweza kukuambia kilichotokea, kama simu: arifa zilezile, chini ya swichi zilezile. Ziwashe katika **Mipangilio**, kisha **Arifa**, kwenye safu ya kwanza, **Kwenye kifaa hiki**. Kivinjari chako kinakuuliza kwanza, kwa mguso huo. Kivinjari cha kompyuta hujulishwa kikiwa kinafanya kazi, Safari kwenye Mac na kivinjari cha simu hata kikiwa kimefungwa, na iPhone tu kutoka kwenye skrini ya kwanza. Mahali ambapo kivinjari hakiwezi kujulishwa, kengele iliyo juu bado inaorodhesha kilichotokea, na kwenye kivinjari cha simu **Pata programu** inakuja kwanza. Tazama \"Arifa\"."
+        },
+        {
+          "type": "p",
+          "text": "Uliomba jumuiya nyingine ikuruhusu kuingia, kutoka kwenye kadi ya **Tafuta jumuiya yako** kwenye **Nyumbani**? Kadi yake ya kusubiri ina **Niambie wakijibu**, na jumuiya hiyo inakijulisha kivinjari hiki jibu lake yenyewe. Kugusa arifa, au **🎉 {name} amekubali.** kwenye kengele, hufungua **Nyumbani** kwenye jumuiya hiyo, ikiwa na **Jiunge**. Tazama \"Kupata jumuiya iliyo karibu nawe\"."
         },
         {
           "type": "h2",
@@ -3543,6 +3573,158 @@
       ]
     },
     {
+      "slug": "bills",
+      "title": "Ombi la malipo",
+      "summary": "Kumwomba mtu akulipe maharagwe kwa jambo fulani. Ombi la malipo halijilipi lenyewe; mtu huyo huchagua kama atalipa. Kwa sasa, ombi la malipo linaweza kuambatana na mwaliko.",
+      "sourceHash": "c53eee0e25384e01",
+      "source-hash": "c53eee0e25384e01",
+      "section": "market",
+      "related": [
+        "joining",
+        "standing-deals",
+        "credit-line",
+        "a-deal-step-by-step",
+        "blocking",
+        "reporting"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Ombi la malipo ni nini"
+        },
+        {
+          "type": "p",
+          "text": "Ombi la malipo linamwomba mwanachama mmoja akulipe maharagwe kadhaa. Linaonyesha linatoka kwa nani, ni la nini na ni maharagwe mangapi. **Ombi la malipo halijilipi lenyewe. Hakuna kinachochukuliwa chenyewe.** Mtu linalomfikia huchagua kama atalipa, na anaweza kukataa."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Ni la nini:** herufi 3 hadi 80, kwa maneno yako mwenyewe.",
+            "**Maharagwe mangapi:** zaidi ya 0, na 2,000 kwa kiwango cha juu.",
+            "Si makubaliano. Hakuna kinachoshikiliwa kwa amana, hakuna maoni, na ombi la malipo lililolipwa halijengi kikomo cha mkopo cha mtu yeyote. Uaminifu na mkopo hupatikana kwenye Soko, katika makubaliano."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "BeanPool na jumuiya yako hazitumi kamwe maombi ya malipo. Ombi la malipo daima humtaja mwanachama aliyelituma."
+        },
+        {
+          "type": "h2",
+          "text": "Maombi ya malipo kwenye programu leo"
+        },
+        {
+          "type": "p",
+          "text": "Kwa sasa, mahali pekee pa kutuma ombi la malipo ni mwaliko: unaweza kuongeza ombi la malipo kwa mtu unayemwalika (hapa chini). Mtu anayejiunga bado hawezi kuliona ombi la malipo kwenye programu, kwa hiyo bado hawezi kulilipa pia. Linamngoja. Tazama \"Inakuja hivi karibuni\" mwishoni mwa ukurasa huu."
+        },
+        {
+          "type": "h2",
+          "text": "Kuongeza ombi la malipo kwenye mwaliko"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Fungua **Mialiko**: kwenye simu, mtu mwenye alama ya kujumlisha juu kulia; kwenye programu ya wavuti, **Watu**, kisha **Mialiko**. Tazama \"Kujiunga na BeanPool\".",
+            "Chini ya dokezo (na chini ya **Wadhamini**, kama wewe ni mdhamini), gusa **Ongeza bili kwa ajili yao (si lazima)**. Visanduku viwili vinafunguka: **Ni la nini?** na **Maharagwe mangapi?**",
+            "Chini yake inasema utakachopokea, kama vile **Unapokea 59.10 kati ya maharagwe 60: 1.5% inakwenda kwa jumuiya.**, na **Wanachagua kama watalipa, mara tu watakapokuwa wamejiunga. Hakuna kinachochukuliwa chenyewe.**",
+            "Gusa **Tengeneza Tiketi** (kwenye programu ya wavuti, **Tengeneza Mwaliko Mpya**). Ombi la malipo linaenda na mwaliko tu wakati sehemu imefunguliwa: ifunge na mwaliko unaenda bila ombi la malipo. Ulichoandika kinabaki, endapo utaifungua tena.",
+            "Ombi moja la malipo kwa kila mwaliko. Ombi la malipo haliwezi kuwekwa kwenye tiketi iliyotengenezwa bila muunganisho. Kama jibu halirudi, programu inasema haijulikani kama mwaliko ulitengenezwa, na **Jaribu tena ombi lilelile la malipo ukiwa mtandaoni: kama ulitengenezwa, utapata mwaliko huo, si wa pili.**",
+            "Kwenye simu, mwaliko wa jina lililo kwenye orodha ya majina hauna sehemu ya ombi la malipo."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Wanachoona.** Unaposhiriki mwaliko, ujumbe unasema **Rob pia amekutumia ombi la malipo ya kulipa kwa maharagwe ukishajiunga.** Haulitaji kiasi kamwe. Kujiunga hakuonyeshi ombi la malipo kamwe wala hakulisubiri: hakuna kitu katika kujiunga kinachouliza kulihusu."
+        },
+        {
+          "type": "p",
+          "text": "**Wakati hakuna aliyetumia mwaliko.** Chini ya **Inasubiri** mwaliko unasema **bili ya maharagwe 60**. Ukiufuta, programu inasema **Aliye na kiungo hataweza kukitumia, na bili iliyokwenda nacho imeondolewa.** Mwaliko ambao hakuna anayeutumia ndani ya siku zake 30 unaisha, na ombi lake la malipo linaisha pamoja nao."
+        },
+        {
+          "type": "p",
+          "text": "**Wakishajiunga.** Ombi la malipo linakuwa lao tangu wanapojiunga kwa mwaliko huo, na linasubiri siku 30 kuanzia siku hiyo. Udhamini kwenye mwaliko huohuo unawapa mkopo, lakini hauwezi kulipa ombi lako la malipo: ombi la kwanza kutoka kwako linaweza kulipwa tu kwa maharagwe walio nayo, hadi nyinyi wawili mmemaliza makubaliano (tazama hapa chini)."
+        },
+        {
+          "type": "h2",
+          "text": "Kulipa ombi la malipo"
+        },
+        {
+          "type": "p",
+          "text": "Hizi ni sheria ambazo seva ya jumuiya yako huzishika kwa kila ombi la malipo."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Kulipa kunahamisha maharagwe mara moja na kwa kudumu. Hakuwezi kutenduliwa.",
+            "Ada ya jumuiya ya 1.5% hukatwa kutoka kwa anachopokea mtumaji, kama katika makubaliano yoyote. Ombi la malipo la maharagwe 60 linampa mtumaji 59.10, na 0.90 inakwenda kwenye Mali za Pamoja za jumuiya yako.",
+            "**Ombi la kwanza hulipwa kwa maharagwe uliyo nayo.** Kama wewe na mtumaji mmemaliza makubaliano kwenye tangazo (yeyote kati yenu akilipa), au mna makubaliano ya kudumu yanayoendelea, unaweza kulipa ombi lake kutoka kikomo chako cha mkopo, kadiri Ofa zako zinazotumika zinavyokifungua (tazama \"Kikomo chako cha mkopo\"). Vinginevyo, ombi la malipo kutoka kwake linaweza kulipwa tu kwa maharagwe uliyo nayo: halitakushusha chini ya sifuri kamwe.",
+            "Kukataa ni kimya. Mtumaji hajulishwi: ombi lake la malipo linasomeka \"halijalipwa\" hadi litakapoisha.",
+            "Ombi la malipo linasubiri siku 30 tangu kukufikia, kisha linaisha. Hadi litakapolipwa, mtumaji anaweza kuliondoa.",
+            "Programu haikukumbushi kamwe kuhusu ombi la malipo. Ombi la malipo kutoka kwa mtu ambaye hujawahi kumwongeza, kumwandikia wala kufanya naye biashara halileti arifa wala haliongezi chochote kwenye hesabu yoyote.",
+            "Ombi la malipo kutoka kwa mtu uliyemzuia halionyeshwi kwako kamwe, na haliwezi kulipwa.",
+            "Mmoja wenu akifuta akaunti yake, au akiondolewa kwenye jumuiya, maombi ya malipo kati yenu yanaisha, na hakuna kinacholipwa."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Mipaka"
+        },
+        {
+          "type": "p",
+          "text": "Ili mtu yeyote asiwamiminie watu maombi ya malipo, katika saa 24 zozote mwanachama mmoja anaweza kutuma:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "maombi 10 ya malipo;",
+            "kati ya hayo, 3 kwa watu ambao hajawahi kumaliza nao makubaliano. Ombi la malipo kwenye mwaliko ni mojawapo ya hayo 3."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Na wakati wowote:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "maombi 3 ya malipo kwa mtu mmoja ndani ya siku 30 ambayo hayajalipwa. Lililokataliwa linahesabiwa, na lililoondolewa pia, kwa hiyo mpaka huo haukuambii kamwe kwamba ombi lilikataliwa.",
+            "maombi 20 ya malipo yaliyotoka ambayo hayajalipwa."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ukivuka mpaka, seva inasema ni lini unaweza kutuma zaidi, kama vile **Umetuma maombi 10 ya malipo leo. Zaidi kuanzia 16 Nov, 14:30 UTC.** Mipaka ya biashara ni mara kumi ya ya mwanachama."
+        },
+        {
+          "type": "p",
+          "text": "Ikiwa wanachama watatu tofauti wataripoti maombi ya malipo ya mtu mmoja ndani ya siku 7, maombi yake ya malipo yanawekwa kando kwa muda: hawezi kutuma hata moja, na hakuna lake linaloweza kulipwa, hadi wamiliki au wasimamizi watakapoangalia ripoti. Wamiliki wanaarifiwa."
+        },
+        {
+          "type": "h2",
+          "text": "Mazuri kujua"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Biashara.** Biashara bado haiwezi kulipa maombi ya malipo, kwa hiyo hakuna anayeweza kuitumia ombi la malipo.",
+            "**Mahali palipo na maombi ya malipo.** Maombi ya malipo yanahitaji maharagwe. Jumuiya ya kimataifa na jumuiya isiyo na maharagwe hazina maombi ya malipo, na **Ongeza bili kwa ajili yao** haipo."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Inakuja hivi karibuni"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Kutuma ombi la malipo kwa mwanachama yeyote, kutoka wasifu wake au kutoka upande wako wa makubaliano ya kudumu.",
+            "Kuona maombi ya malipo yaliyotumwa kwako na yale uliyotuma, ndani ya **Makubaliano yako**.",
+            "Kulipa ombi la malipo, kulikataa, kumzuia aliyelituma au kumripoti, pamoja na mstari unaosema salio lako lingekuwa wapi baada ya kulipa.",
+            "Mstari chini ya **Inakuhitaji** kwa ombi la malipo linalokusubiri."
+          ]
+        }
+      ]
+    },
+    {
       "slug": "when-a-deal-goes-wrong",
       "title": "Makubaliano yakiharibika",
       "summary": "Kughairi makubaliano, na kinachotokea msipoweza kukubaliana.",
@@ -3935,7 +4117,7 @@
           "type": "ul",
           "items": [
             "Kutoka kwenye wasifu: fungua wasifu wake na uguse **Tuma ujumbe**. Unaweza pia kumwongeza kama rafiki hapo.",
-            "Kutoka **Gumzo**: gusa kitufe cha penseli, kisha mpate mtu huyo kwa jina. Kwenye jumuiya ya kimataifa, Ujumbe Mpya huorodhesha watu uliyofanya nao makubaliano na marafiki zako. Ili kumpata mtu mwingine yeyote, andika angalau herufi 2 za jina lao.",
+            "Kutoka **Gumzo**: gusa kitufe cha penseli, kisha mpate mtu huyo kwa jina. Kwenye jumuiya ya kimataifa, Ujumbe Mpya huorodhesha watu uliyofanya nao makubaliano na marafiki zako. Ili kumpata mtu mwingine yeyote, andika angalau herufi 2 za jina lao. Ili kumwandikia mtu aliye wa jumuiya nyingine, tazama \"Watu wa jumuiya nyingine\".",
             "Kutoka kwenye orodha ya wanachama: **Gumzo**, kisha **Watu**, na uguse 💬 kando ya jina la mwanachama katika **Jumuiya** au **Marafiki**.",
             "Kutoka kwenye chapisho: gusa **Ujumbe** na jina la mtu."
           ]
@@ -4051,12 +4233,336 @@
       ]
     },
     {
+      "slug": "voice-messages",
+      "title": "Jumbe za sauti",
+      "summary": "Rekodi ujumbe badala ya kuuandika, kwenye gumzo na mtu mmoja au gumzo lililofungwa la kikundi. Mahali unapoweza kutuma, kusikiliza, seva inauhifadhi kwa muda gani, na nini kinabaki cha faragha.",
+      "help": "Shikilia maikrofoni ili kurekodi na uachilie ili kutuma. Telezesha kushoto kughairi, juu kufunga. Hadi dakika 3. Seva huuhifadhi siku 30.",
+      "sourceHash": "2d16565dd0af8fbe",
+      "source-hash": "2d16565dd0af8fbe",
+      "section": "talk",
+      "related": [
+        "messages",
+        "groups",
+        "reporting",
+        "notifications",
+        "privacy",
+        "forum"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Mahali unapoweza kutuma"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Kwenye gumzo na mtu mmoja**, mara tu linapokuwa gumzo la kawaida: si wakati ujumbe wako wa kwanza bado ni ombi la ujumbe.",
+            "**Kwenye gumzo la kikundi**, ambapo limefungwa mwanzo hadi mwisho.",
+            "Kwenye simu, na kwenye programu ya wavuti katika Chrome, Edge na Safari."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Jumbe za sauti haziwezi kutumwa kwenye gumzo za matukio au za biashara (seva ya jumuiya inaweza kuzisoma), kwenye ombi la ujumbe, kwenye jukwaa, au kwenye gumzo na mtu wa jumuiya nyingine. Maikrofoni huonekana tu pale seva ya jumuiya yako inapopokea jumbe za sauti: seva ya zamani haipokei, na hapo hakuna maikrofoni. Hilo likibadilika ukiwa unarekodi, rekodi inahifadhiwa na kisanduku kinasema \"Jumuiya hii bado haipokei jumbe za sauti. Hakuna kilichotumwa.\""
+        },
+        {
+          "type": "p",
+          "text": "Ujumbe wa sauti ambao mtu anakutumia kwenye ombi la ujumbe huonekana kama \"🎤 Ujumbe wa sauti: huonekana ukikubali\". Haupakuliwi hadi ukubali."
+        },
+        {
+          "type": "h2",
+          "text": "Kurekodi kwenye simu"
+        },
+        {
+          "type": "p",
+          "text": "Kisanduku kikiwa tupu, kitufe cha kutuma ni maikrofoni."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Kishikilie ili kurekodi, na uachilie ili kutuma.** Maikrofoni inageuka nyekundu na saa inaendelea unaporekodi.",
+            "**Telezesha kushoto kughairi** (\"Telezesha ili kughairi\"). Hakuna kinachotumwa.",
+            "**Telezesha juu kufunga**, kisha unaweza kuachilia. Gusa simamisha, kisha uusikilize tena, uufute kwa pipa la taka, au uutume.",
+            "Fupi kuliko sekunde moja haitumi chochote, na \"Shikilia ili kurekodi\" inaonekana juu ya kisanduku.",
+            "Rekodi inaweza kuwa hadi dakika 3. Kwenye 3:00 inasimama yenyewe na inasubiri uitume.",
+            "Msomaji wa skrini akiwa umewashwa, au maandishi yakiwa makubwa mara 1.5 au zaidi, hakuna cha kushikilia: gusa ili kuanza (**Rekodi ujumbe wa sauti**), kisha gusa simamisha."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Mara ya kwanza, kushikilia maikrofoni huomba tu simu iruhusu BeanPool kuitumia. Haiombi kabla ya hapo. Ikiwa maikrofoni imezimwa kwa BeanPool, programu inasema \"Maikrofoni imezimwa kwa BeanPool\" pamoja na **Fungua Mipangilio**."
+        },
+        {
+          "type": "p",
+          "text": "Kubadilisha hadi programu nyingine husimamisha rekodi na kuihifadhi ili uitume au uifute: haitumwi yenyewe kamwe. Kuondoka kwenye gumzo hutupa rekodi ambayo hujaituma. Ujumbe wa sauti ukishindwa kutumwa, programu inasema \"Ujumbe wa sauti haujatumwa\" na kuhifadhi rekodi, ili ujaribu tena."
+        },
+        {
+          "type": "h2",
+          "text": "Kurekodi kwenye programu ya wavuti"
+        },
+        {
+          "type": "p",
+          "text": "Bofya maikrofoni ili kuanza, na usimamishe ukimaliza. Kisha uusikilize tena, uufute, au uutume. Kubofya kwa mara ya kwanza huomba kivinjari chako kiruhusu tovuti kutumia maikrofoni. Kivinjari kikikataa, programu ya wavuti inasema \"Maikrofoni imezimwa kwa tovuti hii. Iruhusu kwenye mipangilio ya tovuti ya kivinjari, kisha ujaribu tena.\" Fupi kuliko sekunde moja haitumi chochote: \"Ni mfupi mno kutumwa. Rekodi angalau sekunde moja.\""
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Firefox** inaweza kucheza jumbe za sauti lakini haiwezi kuzirekodi. Badala yake programu ya wavuti inasema \"Kivinjari hiki hakiwezi kurekodi jumbe za sauti. Chrome, Edge, Safari na programu ya simu zinaweza.\"",
+            "**Ukurasa wa jumuiya uliofunguliwa kwa http ya kawaida**, kama kwenye mtandao wa nyumbani, hauwezi kurekodi pia: \"Jumbe za sauti haziwezi kurekodiwa kwenye anwani hii. Programu ya simu inaweza.\""
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Kusikiliza"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Gusa cheza. Buruta kando ya wimbi ili kusogea ndani yake.",
+            "Kitufe cha kasi hupitia 1×, 1.5×, 2×, na kukumbuka chaguo lako.",
+            "Moja inapoisha, ujumbe wa sauti unaofuata moja kwa moja kwenye gumzo hucheza wenyewe, ikiwa si wako na hujaucheza. Ni mmoja tu anayecheza kwa wakati mmoja.",
+            "Kwenye simu unacheza kupitia spika, hata simu ikiwa imewekwa kimya. Unasimama unapoondoka kwenye gumzo, au kubadilisha hadi programu nyingine. Kwenye programu ya wavuti unasimama unapoondoka kwenye gumzo.",
+            "Hakuna anayeambiwa kwamba ulisikiliza. Vitiki viwili vya buluu bado vinasema ujumbe umesomwa."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Kwenye simu, orodha yako ya gumzo huonyesha \"🎤 Ujumbe wa sauti\"; vivyo hivyo kadi ya gumzo kwenye Nyumbani na jibu lililonukuliwa, katika programu zote mbili. Arifa inasema tu \"Una ujumbe mpya.\" (kwenye kikundi, \"Ujumbe mpya katika mojawapo ya vikundi vyako.\")."
+        },
+        {
+          "type": "p",
+          "text": "Jumbe za sauti haziwezi kuhaririwa. Unaweza kufuta wako, kama ujumbe wowote: tazama \"Ujumbe\"."
+        },
+        {
+          "type": "p",
+          "text": "Ujumbe wa sauti usipochezeka, unasema sababu: \"Ujumbe huu wa sauti hauwezi kuchezwa.\" (kwenye programu ya wavuti, \"Ujumbe huu wa sauti hauwezi kuchezwa kwenye kivinjari hiki.\" pale kivinjari hakiwezi kucheza sauti), au \"Ujumbe wa sauti haupatikani. Gusa ili ujaribu tena.\""
+        },
+        {
+          "type": "h2",
+          "text": "Unahifadhiwa kwa muda gani"
+        },
+        {
+          "type": "p",
+          "text": "Seva ya jumuiya yako huhifadhi ujumbe wa sauti kwa siku 30, kisha hufuta sauti. Ujumbe unabaki kwenye gumzo."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Kwenye simu**, sauti ulizotuma au kucheza zinahifadhiwa kwenye simu, hadi MB 200, za zamani zaidi zikiondoka kwanza. Ujumbe wa sauti uliocheza huko bado unachezeka baada ya siku 30.",
+            "**Kwenye programu ya wavuti**, hakuna kinachohifadhiwa kwenye kivinjari. Baada ya siku 30, na kwenye simu ambayo haikuucheza kamwe, ujumbe unasema \"Ujumbe huu wa sauti haupo tena kwenye seva.\"",
+            "Ujumbe wa sauti ulioripotiwa kwenye gumzo la kikundi huhifadhiwa kwa ajili ya wasimamizi ripoti inaposubiri."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Jumbe za sauti zinahesabiwa katika picha unazoweza kutuma kwa siku (MB 100 kwa siku isipokuwa jumuiya yako iweke kiasi kingine). Ukivuka, programu inasema \"Umeshiriki picha nyingi leo. Jaribu tena kesho.\""
+        },
+        {
+          "type": "h2",
+          "text": "Nini ni cha faragha"
+        },
+        {
+          "type": "p",
+          "text": "Ujumbe wa sauti hufungwa kwenye simu yako au kwenye kivinjari chako kabla ya kutumwa, kwa funguo zile zile kama picha kwenye gumzo hilo, na kutiwa saini na wewe. Seva ya jumuiya yako haiwezi kuusikiliza. Inajua ukubwa wake, unaoonyesha takriban urefu wake, na nani alimtumia nani, na lini. Urefu wake na wimbi lake viko ndani ya kufuli."
+        },
+        {
+          "type": "p",
+          "text": "Unaweza kuripoti ujumbe wa sauti kama unavyoripoti ujumbe wowote (tazama \"Kuripoti tatizo\"). Wasimamizi wa jumuiya yako bado hawawezi kucheza ujumbe wa sauti ulioripotiwa kwenye Mipangilio: wanaona kwamba uliripotiwa, nani aliutuma na sababu yako."
+        },
+        {
+          "type": "p",
+          "text": "Kufuta akaunti yako hufuta kila ujumbe wa sauti ulioutuma kutoka kwenye seva ya jumuiya yako. Tazama \"Kuondoka au kufuta akaunti yako\"."
+        }
+      ]
+    },
+    {
+      "slug": "forum",
+      "title": "Jukwaa",
+      "summary": "Mada zenye kichwa na majibu chini yake, katika sehemu, kwa wanachama wa jumuiya yako. Mahali lilipo, kuchapisha, mada ya kwanza ya mtu mpya kwenye jumuiya ya kimataifa, kufuatilia mada, na nani anaweza kulisoma.",
+      "help": "Mada na majibu kwa jumuiya yako. Gusa Jukwaa juu ya Gumzo. Seva yake ndiyo inayoshika maneno: halijafungwa kama gumzo la mtu mmoja.",
+      "sourceHash": "eabd0557b9c4d296",
+      "source-hash": "eabd0557b9c4d296",
+      "section": "talk",
+      "related": [
+        "messages",
+        "notifications",
+        "reporting",
+        "blocking",
+        "global-community-limits",
+        "what-the-admins-can-see",
+        "voice-messages"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Mahali lilipo"
+        },
+        {
+          "type": "p",
+          "text": "Gusa **Gumzo** kwenye safu ya vichupo. Pale ambapo jumuiya yako ina jukwaa, juu ya **Gumzo** kuna kitufe cha kubadilisha: **Gumzo** na **Jukwaa**. **Gumzo** lina ujumbe na vikundi vyako, kama awali. **Jukwaa** ni jukwaa. Pale ambapo wamiliki wa jumuiya yako wamezima jukwaa, au seva yake ni ya zamani, hakuna kitufe cha kubadilisha na **Gumzo** linaonekana kama kawaida. Ni sawa kwenye simu na kwenye programu ya wavuti."
+        },
+        {
+          "type": "p",
+          "text": "Kila jumuiya ina jukwaa isipokuwa wamiliki wake walizime, kwenye Mipangilio chini ya **Mipangilio ya msingi**. Wanapolizima, mada zake zinahifadhiwa hadi litakapowashwa tena, na wanachama wanaambiwa kwenye Nyumbani: \"Wamiliki wa jumuiya yako wamebadilisha jinsi inavyofanya kazi: jukwaa limezimwa. Mada zake zinahifadhiwa hadi litakapowashwa tena.\""
+        },
+        {
+          "type": "p",
+          "text": "Kwenye simu unaweza pia kuongeza kadi ya **Jukwaa** kwenye Nyumbani kwa **Ongeza kadi**: inaonyesha mada mpya zaidi, pamoja na **Fungua jukwaa ›**. Programu ya wavuti bado haina kadi ya Jukwaa."
+        },
+        {
+          "type": "p",
+          "text": "Ikiwa simu hii imejiunga pia na jumuiya ya kimataifa, jukwaa la kila jumuiya yako nyingine linaonyesha **Jukwaa la dunia nzima ›**. Ligusa ili ubadilishe hadi jukwaa la jumuiya ya kimataifa. Programu ya wavuti haina safu hii."
+        },
+        {
+          "type": "h2",
+          "text": "Sehemu na mada"
+        },
+        {
+          "type": "p",
+          "text": "Jukwaa lina sehemu, na kila mada iko katika mojawapo. **Sehemu zote** juu huchagua sehemu ya kuonyeshwa, au zote. Mada zilizobandikwa zinakuja kwanza, kisha mada yenye jibu jipya zaidi. Kila mada inaonyesha ina majibu mangapi, na **Majibu mapya** inaashiria mada unayofuatilia yenye majibu ambayo hujayasoma."
+        },
+        {
+          "type": "p",
+          "text": "Jukwaa la jumuiya ya kimataifa linaanza na sehemu hizi: **Habari kutoka BeanPool**, **Jitambulishe**, **Anzisha jumuiya karibu nawe**, **Ujuzi na jinsi ya kufanya** na **Mawazo kwa ajili ya BeanPool**. Katika **Habari kutoka BeanPool** ni wamiliki na wasimamizi pekee wanaoanzisha mada; yeyote anaweza kuzijibu. Jukwaa la jumuiya ya mtaa linaanza na **Jumla** na **Mawazo kwa jumuiya yetu**."
+        },
+        {
+          "type": "h2",
+          "text": "Kuanzisha mada"
+        },
+        {
+          "type": "p",
+          "text": "Gusa **＋ Mada mpya**. Chagua **Sehemu**, andika **Kichwa** (hadi herufi 100) na **Unataka kusema nini?** (hadi 5,000), na ukipenda, **Mahali, kwa maneno (si lazima)** kama \"karibu na ukumbi wa mji\" (hadi herufi 80). Mahali ni maneno tu: kamwe si pini kwenye ramani. Unaweza kuongeza hadi picha 3, zinazopunguzwa hadi upeo wa px 800 upande mrefu zaidi. Kisha gusa **Chapisha mada**."
+        },
+        {
+          "type": "h2",
+          "text": "Kujibu"
+        },
+        {
+          "type": "p",
+          "text": "Fungua mada na uandike kwenye **Andika jibu…** chini, hadi herufi 3,000, kisha gusa **Tuma**. Kitufe cha picha huongeza hadi picha 3 (**📎** kwenye programu ya wavuti). Majibu yameorodheshwa chini ya mada kwa mpangilio yalivyoandikwa, 30 kwa wakati mmoja: **Onyesha majibu zaidi** huleta yanayofuata."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Kujibu jibu moja:** gusa **⋯** kwenye jibu hilo, kisha **Jibu**. Jibu lako linalinukuu, kama gumzo linavyofanya. **Usinukuu** huondoa nukuu.",
+            "**Kumtaja mtu:** andika **@** na jina lake, hadi watu 5 kwa kila chapisho.",
+            "**Viungo:** anwani ya wavuti kwenye chapisho inaweza kuguswa, hadi 5 kwa kila chapisho.",
+            "**Kwenye simu**, jibu ambalo hujalituma hubaki kwenye kisanduku, pamoja na nukuu na picha zake, utakapofungua mada tena."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Kila mwanachama anaweza kuanzisha hadi mada 10 na kuandika hadi majibu 100 katika saa 24 zozote. Wamiliki na wasimamizi wana kikomo cha jumuiya yao wenyewe badala yake. Machapisho uliyoyaondoa bado yanahesabiwa."
+        },
+        {
+          "type": "p",
+          "text": "Hakuna jumbe za sauti kwenye jukwaa."
+        },
+        {
+          "type": "h2",
+          "text": "Menyu ya chapisho"
+        },
+        {
+          "type": "p",
+          "text": "Gusa **⋯** kwenye chapisho kupata **Jibu**, **Nakili**, **Ripoti**, **Zuia** pamoja na jina la mtu huyo, na kwenye machapisho yako mwenyewe **Ondoa**."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Ondoa** huuliza kwanza: \"Uondoe chapisho hili? Maneno na picha zake zitatoweka kwa kila mtu.\" Chapisho hilo kisha linasomeka **Imeondolewa na mwandishi wake**.",
+            "Kuondoa chapisho la kwanza la mada yako mwenyewe: ikiwa hakuna mwingine aliyejibu, mada nzima inatoweka. Ikiwa wengine wamejibu, kichwa chake na maneno ya mwanzo vinatoweka, inasomeka **Mada iliyoondolewa**, inafungwa, na majibu yao yanabaki.",
+            "Programu bado hazina **Hariri**. Ili kubadilisha ulichoandika, kiondoe na ukiandike tena."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**⋯** juu ya mada ina **Nyamazisha mada hii** na **Funga mada hii**. Mada inaweza kufungwa na mwandishi wake, mmiliki au msimamizi. Mada iliyofungwa bado inaweza kusomwa, na inasema \"Mada hii imefungwa, kwa hivyo haipokei majibu mapya.\""
+        },
+        {
+          "type": "h2",
+          "text": "Kufuatilia mada"
+        },
+        {
+          "type": "p",
+          "text": "Unafuatilia mada unapoianzisha au kujibu ndani yake. Kengele juu ya mada hufuatilia mada uliyoisoma tu (**Fuatilia mada hii**), na kuigusa tena huacha (**Unafuatilia: gusa ili uache**). **Nyamazisha mada hii** huweka mada uliyomo kimya."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Jibu kwenye mada unayofuatilia hutengeneza safu moja kwenye kengele yako na arifa moja: \"Kuna jibu jipya kwenye mada unayofuatilia.\" Majibu zaidi huongezwa kwenye safu ile ile hadi ufungue mada, ili mada yenye shughuli nyingi isijaze arifa zako. Jibu humwarifu wafuatiliaji 200 wa mada kwa upeo, wale waliokuwa hai hivi karibuni zaidi ndani yake wakitangulia.",
+            "Mtu anapokutaja, arifa inasema \"Ulitajwa katika jukwaa.\", mara moja tu kwa saa kutoka kwa mtu yule yule.",
+            "Arifa hizi zina swichi yake: **Jukwaa** (\"Majibu kwenye mada unazofuatilia, kutajwa, na mada za kwanza\") kwenye mipangilio yako ya arifa, kwenye simu na kwenye programu ya wavuti. Tazama \"Arifa\"."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Kutafuta"
+        },
+        {
+          "type": "p",
+          "text": "**Tafuta kwenye jukwaa** hupata mada na majibu yenye kila neno ulilolitaja, mapya kwanza. Unaweza kutafuta hadi mara 100 katika saa 24 zozote. Utafutaji haukuonyeshi kamwe chapisho lililoondolewa au kufichwa, mada inayosubiri ukaguzi wa kwanza, au machapisho ya mtu uliyemzuia."
+        },
+        {
+          "type": "h2",
+          "text": "Mpya kwenye jumuiya ya kimataifa: mada yako ya kwanza"
+        },
+        {
+          "type": "p",
+          "text": "Kwenye jumuiya ya kimataifa akaunti mpya huanza taratibu:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Unaweza kujibu mara moja.",
+            "Mada yako ya kwanza husubiri msimamizi aiangalie kabla mtu mwingine yeyote kuiona. Fomu inasema hivyo: \"Mada yako ya kwanza hukaguliwa na msimamizi kabla haijaonekana.\", pamoja na saa ngapi huchukua kwa kawaida, zilizokokotolewa kutoka ukaguzi wa kwanza 20 wa mwisho. Inaposubiri, jukwaa linaonyesha \"Mada yako ya kwanza “…” inasubiri ukaguzi wa kwanza.\", pamoja na **Iondoe** ili kuirudisha. Mada moja tu inaweza kusubiri kwa wakati mmoja.",
+            "Msimamizi anapoichapisha, kengele yako inasema: \"Mada yako ya kwanza “…” imechapishwa kwenye jukwaa. Kuanzia sasa mada zako zitachapishwa mara moja.\" Wasipoichapisha, unaambiwa sababu, kamwe si nani aliyeangalia. Ikiwa hakuna anayeiangalia ndani ya siku 30, inarudi kwako, na unaweza kuianzisha tena.",
+            "Akaunti yako ikiwa mpya, picha huwekwa tu kwenye mada hiyo ya kwanza, ambako msimamizi huziona kwanza. Viungo kwenye machapisho yako vinaonekana kama maneno ya kawaida, na kumtaja mtu hakumwarifu.",
+            "Unaweza kuanzisha mada 2 na kuandika majibu 10 katika saa 24 zozote (1 na 5 ikiwa ulijiunga kwa maneno 12)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Akaunti yako huacha kuwa mpya siku zake za kwanza zinapoisha (saa 72 na machapisho 3 yaliyo bado hewani; siku 7 ikiwa ulijiunga kwa maneno 12), msimamizi anapochapisha mojawapo ya mada zako, au unapopewa wadhifa. Machapisho ya jukwaa yaliyo bado hewani yanahesabiwa miongoni mwa machapisho hayo. Kwenye jumuiya ya mtaa hakuna ukaguzi wa kwanza: kila mada huchapishwa mara moja."
+        },
+        {
+          "type": "p",
+          "text": "Ikiwa wewe ni mmiliki au msimamizi kwenye jumuiya ya kimataifa, **Inasubiri ukaguzi wa kwanza** pamoja na nambari huonekana juu ya jukwaa. Ifungue na uguse **Sawa, ichapishe**, au **Hapana** kisha sababu (**Kwa nini?**): **Taka au ulaghai**, **Maudhui ya kuudhi**, **Inapotosha**, **Si salama au ni haramu kisheria** au **Inakiuka sheria za jumuiya hii**, kisha **Kataa**."
+        },
+        {
+          "type": "h2",
+          "text": "Nani anaweza kulisoma"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Jukwaa la jumuiya ya mtaa** ni la wanachama wake. Hakuna mwingine anayeweza kulisoma.",
+            "**Jukwaa la jumuiya ya kimataifa** linaweza kusomwa leo na wanachama wa jumuiya ya kimataifa. Kabla ya chapisho lako la kwanza huko, ujumbe unasema \"Yeyote kwenye wavuti anaweza kusoma jukwaa hili, pamoja na jina lako. Si picha yako, eneo lako wala wasifu wako.\", pamoja na **Chapisha** na **Si sasa**. Kurasa za jukwaa lenyewe kwenye wavuti bado hazijajengwa: unaambiwa sasa, ili kisicho chochote unachoandika kisiwe cha umma kwa mshangao zitakapokuja. Seva haipokei chapisho la kwanza hadi uwe umeuona.",
+            "**Halijafungwa kama gumzo la mtu mmoja.** Kama Soko, seva ya jumuiya yako inashika maneno na picha, na watu wanaoiendesha wanaweza kuzisoma. Wamiliki, wasimamizi wa jumuiya yako wanaweza kusoma kila sehemu.",
+            "Huoni kamwe machapisho ya mtu uliyemzuia. Mada yake uliyokuwa umeifungua inasema \"Ulimzuia {name}, kwa hivyo mada yake haionekani tena kwako.\" pamoja na jina lake. Tazama \"Kuzuia mtu\".",
+            "Kufuta akaunti yako huondoa maneno na picha kwenye kila chapisho ulilolandika; kila moja kisha linasomeka **Imeondolewa na mwandishi wake**. Tazama \"Kuondoka au kufuta akaunti yako\"."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Kuripoti chapisho"
+        },
+        {
+          "type": "p",
+          "text": "Gusa **⋯** kwenye chapisho, kisha **Ripoti**. \"Wasimamizi wa jumuiya wataona chapisho hili na sababu yako.\" Sababu ni zile zile kama kila mahali pengine. Tazama \"Kuripoti tatizo\"."
+        },
+        {
+          "type": "p",
+          "text": "Kwenye jumuiya ya kimataifa, chapisho linaloripotiwa na watu wa kutosha hufichwa hadi msimamizi aliangalie; wengine wanasoma **Imefichwa wasimamizi wanapokagua**. Msimamizi kisha analiondoa, nalo linasomeka **Imeondolewa na msimamizi**, au analionyesha tena. Ikiwa ni chapisho lako, unaambiwa kila hatua, na sababu likiondolewa. Akaunti yenye machapisho matatu yaliyoondolewa na wasimamizi ndani ya siku 30 inanyamazishwa, pale jumuiya inapotumia kunyamazisha kiotomatiki: ikinyamazishwa haiwezi kuanzisha mada wala kujibu, lakini bado inaweza kuondoa au kufunga yake yenyewe."
+        }
+      ]
+    },
+    {
       "slug": "groups",
       "title": "Vikundi",
       "summary": "Vikundi vyako na soga zao, kuzungumza ndani yake, kuanzisha kikundi, kualika watu, kujiunga kwa mwaliko, na kura za kikundi.",
       "help": "Vikundi vyako na soga zao. Anzisha kikundi, alika watu, au fungua ili kuzungumza na kupiga kura pamoja.",
-      "sourceHash": "5093ecbc7c68e8dc",
-      "source-hash": "5093ecbc7c68e8dc",
+      "sourceHash": "7669768827172c66",
+      "source-hash": "7669768827172c66",
       "section": "talk",
       "related": [
         "messages",
@@ -4087,7 +4593,7 @@
         },
         {
           "type": "p",
-          "text": "Gusa **Gumzo**, kisha **Vikundi**. Kila kikundi ulimo kimeorodheshwa hapo, ujumbe mpya zaidi ukiwa kwanza, kukiwa na miradi unayoongoza au unayofanyia kazi (🎯), biashara za kijamii unazosimamia (🥖) na matukio unayoandaa au unayohudhuria (📅). Gumzo la biashara ya kijamii ni mjadala wake wa hadharani: mwanachama yeyote wa jumuiya yako anaweza kulisoma. Tazama \"Ujumbe\". Kila kimoja kinaonyesha ujumbe wake wa hivi karibuni na jumbe ngapi ambazo hujazisoma. Katika gumzo lililolindwa kwa njia fiche mstari unaonyesha nani aliyeandika mara ya mwisho na **🔒 Ujumbe**, si maneno yenyewe."
+          "text": "Gusa **Gumzo**, kisha **Vikundi**. Kila kikundi ulimo kimeorodheshwa hapo, ujumbe mpya zaidi ukiwa kwanza, kukiwa na miradi unayoongoza au unayofanyia kazi (🎯), biashara za kijamii unazosimamia (🥖) na matukio unayoandaa au unayohudhuria (📅), mara mtu anapoandika kwenye gumzo la tukio. Gumzo la biashara ya kijamii ni mjadala wake wa hadharani: mwanachama yeyote wa jumuiya yako anaweza kulisoma. Tazama \"Ujumbe\". Kila kimoja kinaonyesha ujumbe wake wa hivi karibuni na jumbe ngapi ambazo hujazisoma. Katika gumzo lililolindwa kwa njia fiche mstari unaonyesha nani aliyeandika mara ya mwisho na **🔒 Ujumbe**, si maneno yenyewe."
         },
         {
           "type": "ul",
@@ -4099,7 +4605,15 @@
         },
         {
           "type": "p",
-          "text": "Kwenye simu, orodha hiyohiyo iko katika **Hazina ya Pamoja**, chini ya **Vikundi**, kama **Vikundi vyako**, bila nambari za jumbe ambazo hazijasomwa. Inafungua gumzo hizohizo."
+          "text": "Kwenye simu, **Mali za Pamoja** huonyesha **Yako** juu ya **Vikundi**: kwanza biashara za kijamii na miradi unayosimamia (pamoja na kitufe cha **Dhibiti** ili kuziendesha), kisha vikundi ulimo, vinavyofungua gumzo hizohizo."
+        },
+        {
+          "type": "h2",
+          "text": "Miduara ya mahali"
+        },
+        {
+          "type": "p",
+          "text": "Kwenye jumuiya ya kimataifa, programu huunda aina moja ya kikundi yenyewe: **place circle** (mduara wa mahali), kwa watu wanaosubiri karibu na mahali pamoja ambao walisema wangesaidia kuanzisha jumuiya. Ni wanachama wake pekee wanaoweza kukiona, na jina lake, lengo lake na nani anayeweza kujiunga hubaki kama yalivyo. Tazama \"Kupata jumuiya iliyo karibu nawe\"."
         },
         {
           "type": "h2",
@@ -4108,21 +4622,22 @@
         {
           "type": "ul",
           "items": [
-            "Kwenye simu, katika **Gumzo**, chini ya **Vikundi**, gusa **Kikundi kipya**. Au katika **Hazina ya Pamoja**, chini ya **Vikundi**, gusa kitufe cha duara cha **+**. Zote mbili zinafungua fomu ileile ya **Unda Kikundi**. (Kwenye alama ndogo ya **Miradi** au **Biashara**, alama ya **+** inaanzisha mradi au biashara ya kijamii badala yake.)",
-            "Kwenye programu ya wavuti, fungua **Hazina ya Pamoja**, kisha **Vikundi**, na uguse **+ Unda Kikundi**. Unabaki kwenye **Hazina ya Pamoja** baada ya hapo. Ili kualika watu, fungua kikundi na uguse **Alika watu**. Unaweza pia kufungua **Gumzo**, kugusa **Vikundi**, kisha **Kikundi kipya**: hiyo inakupeleka moja kwa moja kwenye gumzo la kikundi kipya.",
+            "Kwenye simu, katika **Gumzo**, chini ya **Vikundi**, gusa **Kikundi kipya**. Au gusa **+** kwenye **Mali za Pamoja**, kisha **Anzisha kitu** na uchague **Kikundi cha gumzo**. Zote mbili zinafungua fomu ya **Unda Kikundi**.",
+            "Kwenye programu ya wavuti, fungua **Mali za Pamoja**, kisha **Vikundi**, na uguse **Anzisha kitu** kisha uchague **Kikundi cha gumzo**. Unabaki kwenye **Mali za Pamoja** baada ya hapo. Ili kualika watu, fungua kikundi na uguse **Alika watu**. Unaweza pia kufungua **Gumzo**, kugusa **Vikundi**, kisha **Kikundi kipya**: hiyo inakupeleka moja kwa moja kwenye gumzo la kikundi kipya.",
+            "Kila kikundi kina picha: ile ya aina yake tayari imechaguliwa, na hufuata **Kitengo** hadi utakapochagua moja mwenyewe. Ili kuchagua nyingine, gusa **Chagua nyingine**. Kwenye simu inatoa kamera yako, picha zako na picha zilizo tayari. Kwenye programu ya wavuti inaonyesha picha zilizo tayari, na **Chagua picha** huchagua moja yako mwenyewe.",
             "Kipe **Jina la Kikundi**, hadi vibambo 60, na, ukipenda, **Madhumuni / Maelezo**, hadi vibambo 300: kikundi ni cha nini na ni kwa ajili ya nani.",
-            "Chagua **Kitengo**: **Mzunguko wa Kijamii**, **Mengineyo**, **Kikundi Kazi** au **Chama cha Wataalamu**. Kwenye simu **Mzunguko wa Kijamii** unachaguliwa kwa ajili yako. Kwenye programu ya wavuti ni **Kikundi Kazi**.",
+            "Chagua **Kitengo**: **Mzunguko wa Kijamii**, **Mengineyo**, **Kikundi Kazi** au **Chama cha Wataalamu**. **Mzunguko wa Kijamii** unachaguliwa kwa ajili yako.",
             "Chagua **Sera ya Kujiunga**: **Wazi**, **Omba Kujiunga** au **Kwa Mwaliko Tu**.",
             "Gusa **Unda Kikundi**. Unakuwa **mratibu mkuu** wake. Kwenye simu, programu inakupeleka moja kwa moja kwenye gumzo la kikundi kipya."
           ]
         },
         {
           "type": "p",
-          "text": "Unaweza kuanzisha hadi vikundi 5 ndani ya saa 24 zozote."
+          "text": "Unaweza kuanzisha hadi vikundi 5 ndani ya saa 24 zozote. Mmiliki au msimamizi anaweza kuanzisha vingi kadiri **Owner and admin limit** ya wamiliki inavyoruhusu (100 isipokuwa mmiliki akiibadilisha)."
         },
         {
           "type": "p",
-          "text": "Maharagwe yakihusika? Anzisha mradi au biashara ya kijamii badala yake, kutoka chini ya vitengo hivyo: kwenye simu **Anzisha mradi au biashara ya kijamii**, kwenye wavuti **Anzisha mradi** au **Anzisha biashara ya kijamii**. Tazama \"Miradi na biashara za pamoja\"."
+          "text": "Maharagwe yakihusika? Anzisha mradi au biashara ya kijamii badala yake: gusa **Anzisha kitu** (kwenye simu, kitufe cha duara cha **+**) kwenye **Mali za Pamoja**, kisha uchague **Mradi** au **Biashara** (au kutoka kwenye kiungo kilicho chini ya fomu ya kikundi, **Anzisha mradi au shirika →**). Tazama \"Miradi na biashara za pamoja\"."
         },
         {
           "type": "h2",
@@ -4130,18 +4645,22 @@
         },
         {
           "type": "p",
-          "text": "Unaweza kualika watu kwenye simu na kwenye programu ya wavuti. Kwenye simu, gumzo la kikundi kipya linauliza **Je, ungependa kumwalika nani?**"
+          "text": "Unaweza kualika watu kwenye simu na kwenye programu ya wavuti. Kwenye simu, gumzo la kikundi kipya linauliza **Unataka kumwalika nani?**"
         },
         {
           "type": "ul",
           "items": [
-            "Gusa **Alika watu**, weka alama ya vema kwa watu unaowataka, na uguse kitufe kilicho chini (kwa mfano **Alika watu 2**).",
+            "Gusa **Waalike watu**, weka alama ya vema kwa watu unaowataka, na uguse kitufe kilicho chini (kwa mfano **Alika watu 2**). Mwanzo mfupi wa ufunguo huonekana chini ya jina la kila mtu ili uweze kutofautisha watu wenye jina moja.",
             "Au gusa **Si sasa** ili kuruka."
           ]
         },
         {
           "type": "p",
-          "text": "Baadaye, mratibu anaweza kualika watu kutoka kwenye menyu ya **⋮** ya gumzo, **Alika watu**. Kwenye programu ya wavuti, mratibu hufungua kikundi na kugusa **Alika watu**, huweka alama ya vema kwa watu hao, na kugusa kitufe kilicho chini kwa njia hiyohiyo. Kila mtu unayemwalika huona kikundi katika **Hazina ya Pamoja**, chini ya **Vikundi**, kikiwa kimetiwa alama ya **UMEALIKWA** katika programu ya simu (kwenye simu, katika jumuiya isiyo na kichupo cha **Hazina ya Pamoja**, chini ya **Tafuta vikundi** katika **Gumzo**). Programu ya wavuti haitii alama mialiko bado: huko, wanafungua kikundi na kugusa **Kubali mwaliko**. Wanapojiunga, gumzo linasema hivyo."
+          "text": "Baadaye, mratibu anaweza kualika watu kutoka kwenye menyu ya **⋮** ya gumzo, **Waalike watu**. Kwenye programu ya wavuti, mratibu hufungua kikundi na kugusa **Alika watu**, huweka alama ya vema kwa watu hao, na kugusa kitufe kilicho chini kwa njia hiyohiyo. Kila mtu unayemwalika anaarifiwa: arifa kwenye simu yake, \"Umealikwa kujiunga na kikundi.\", na mstari katika **Inakuhitaji** kwenye ukurasa wake wa Nyumbani (kwenye simu na kwenye programu ya wavuti, pia aikoni juu). Hakuna mtu mwingine anayepata arifa, hata wanachama wengine wa kikundi. Pia wanaona kikundi katika **Mali za Pamoja**, chini ya **Vikundi**, kikiwa kimetiwa alama ya **AMEALIKWA** (kwenye simu, katika jumuiya isiyo na kichupo cha **Mali za Pamoja**, chini ya **Tafuta vikundi** katika **Gumzo**). Wanapojiunga, gumzo linasema hivyo."
+        },
+        {
+          "type": "p",
+          "text": "Ukiondoa mwaliko na kumwalika mtu huyohuyo tena, hapati arifa ya pili ndani ya saa moja. Mtu aliyekuzuia bado anapata mwaliko, bila arifa."
         },
         {
           "type": "h2",
@@ -4150,7 +4669,7 @@
         {
           "type": "ul",
           "items": [
-            "Kwenye simu, gusa jina la kikundi juu ya gumzo ili kuona kikundi: wanachama wake, **Ondoka Kwenye Kikundi**, na kwa waratibu, **Zana za Mratibu**. Kwenye programu ya wavuti, gusa jina la kikundi juu ya gumzo lake, au fungua kikundi kutoka **Hazina ya Pamoja**, chini ya **Vikundi**.",
+            "Kwenye simu, gusa jina la kikundi juu ya gumzo ili kuona kikundi: wanachama wake, **Ondoka Kwenye Kikundi**, na kwa waratibu, **Zana za Mratibu**. Kwenye programu ya wavuti, gusa jina la kikundi juu ya gumzo lake, au fungua kikundi kutoka **Pamoja**, chini ya **Vikundi**.",
             "Menyu ya **⋮** ina **Alika watu** (waratibu), **Nyamazisha arifa** (au **Acha Kunyamazisha**), **Tafuta katika gumzo hili**, **Thibitisha simu mpya** na **Taarifa za kikundi**. Utafutaji unaendeshwa kwenye simu yako, si kwenye seva ya jumuiya yako.",
             "Kujiunga, kuondoka na mabadiliko ya majukumu huonekana kwenye gumzo kama mistari midogo ya kijivu.",
             "Andika **@** na jina la mtu ili kumtahadharisha. Tazama \"Kutaja (@jina)\".",
@@ -4159,21 +4678,21 @@
         },
         {
           "type": "p",
-          "text": "Gumzo la kikundi limelindwa kwa njia fiche kutoka mwisho hadi mwisho: ni wanachama wa kikundi pekee wanaoweza kulisoma, si watu wanaoendesha seva ya jumuiya yako. Juu ya kisanduku cha ujumbe inasema **Mwisho-hadi-mwisho umesimbwa kwa njia fiche**. Seva ya jumuiya yako bado inaona nani aliyeandika, lini, nani aliyetajwa, ujumbe gani ambao kila mstari unajibu, na maoni ya emoji."
+          "text": "Gumzo la kikundi limelindwa kwa njia fiche kutoka mwisho hadi mwisho: ni wanachama wa kikundi pekee wanaoweza kulisoma, si watu wanaoendesha seva ya jumuiya yako. Juu ya kisanduku cha ujumbe inasema **Imesimbwa mwanzo hadi mwisho**. Seva ya jumuiya yako bado inaona nani aliyeandika, lini, nani aliyetajwa, ujumbe gani ambao kila mstari unajibu, maoni ya emoji, na mistari ipi ni picha na kila moja ina ukubwa gani."
         },
         {
           "type": "ul",
           "items": [
-            "Unaona gumzo kuanzia siku uliyojiunga pekee. Hakuna kilichoandikwa kabla kinachoonyeshwa, na simu yako haishikilii ufunguo wake kamwe. Bado unaona mistari ya kijivu ya awali, lakini si maneno ya mtu yeyote.",
+            "Unaona gumzo kuanzia siku uliyojiunga pekee. Hakuna kilichoandikwa kabla kinachoonyeshwa, na simu yako haishikilii ufunguo wake kamwe. Bado unaona mistari ya kijivu ya awali, lakini si maneno wala picha za mtu yeyote.",
             "Mtu anapoondolewa, au anapoondoka, kikundi hutengeneza ufunguo mpya. Katika kikundi cha watu 10 au zaidi gumzo linasema **Kuweka gumzo salama kwa ajili ya watu N…** wakati simu yako inapotengeneza.",
-            "Ujumbe ambao hauwezi kufungwa hautumwi. Huonyesha **! haijawasilishwa**, na mstari ulio juu ya kisanduku cha ujumbe unaweza kusema sababu. Uguse ili **Tuma tena** au **Tupa**.",
+            "Ujumbe ambao hauwezi kufungwa hautumwi. Huonyesha **! haijawasilishwa**, na mstari ulio juu ya kisanduku cha ujumbe unaweza kusema sababu. Uguse ili **Tuma tena** au **Tupa**; kwenye programu ya wavuti, tumia **Jaribu tena** au **Tupa** kwenye ujumbe.",
             "Ujumbe ambao hauthibitishwi kuwa umeandikwa na mwanachama huonyeshwa kama **Haijathibitishwa**, kama wa mtu asiyejulikana, ukiwa na **Ujumbe huu haukuweza kuthibitishwa.** Ujumbe ambao ufunguo wake haujafika kwenye simu yako bado unasomeka **Inasubiri ufunguo wa ujumbe huu.**",
             "Ikiwa seva ya jumuiya yako ni ya zamani na haiwezi kulinda gumzo za kikundi bado, gumzo linasema seva inaweza kulisoma, na kwamba litalindwa mara seva itakaposasishwa. Inaposasishwa, jumbe za awali za kikundi, ambazo seva ingeweza kuzisoma, zinaondolewa, na mstari katika gumzo unasema hivyo. Kila ujumbe wa awali basi unasomeka **Ujumbe wa awali uliondolewa wakati gumzo hili lilipofungwa**, na kadhaa mfululizo huonyeshwa kama mstari mmoja, kama vile **Jumbe 11 za awali ziliondolewa wakati gumzo hili lilipofungwa**."
           ]
         },
         {
           "type": "p",
-          "text": "Kwenye programu ya wavuti gumzo zako za kikundi zipo katika **Gumzo**, zikiwa zimetiwa alama ya 👥. Unaweza kusoma na kuandika hapo, zikiwa zimelindwa kutoka mwisho hadi mwisho kama ilivyo kwenye simu: jibu, toa hisia, hariri kwa dakika 15 na utafute kwenye gumzo. Kunyamazisha, **Futa** na **Ondoa** ziko kwenye simu pekee. Kwenye programu ya wavuti, gusa jina la kikundi juu ya gumzo lake ili kufungua kikundi; mratibu anaweza kualika watu kutoka huko. Gumzo la biashara ya kijamii halijalindwa kwa njia fiche: tazama \"Ujumbe\"."
+          "text": "Kwenye programu ya wavuti gumzo zako za kikundi zipo katika **Gumzo**, zikiwa zimetiwa alama ya 👥. Unaweza kusoma na kuandika hapo, zikiwa zimelindwa kutoka mwisho hadi mwisho kama ilivyo kwenye simu: jibu, toa hisia, hariri kwa dakika 15, futa, ondoa, nyamazisha arifa, tafuta kwenye gumzo na uripoti ujumbe wa mtu (**Ripoti**, chini yake). Gusa jina la kikundi juu ya gumzo lake ili kufungua kikundi; mratibu anaweza kualika watu kutoka huko. Gumzo la biashara ya kijamii halijalindwa kwa njia fiche: tazama \"Ujumbe\"."
         },
         {
           "type": "h2",
@@ -4187,10 +4706,11 @@
           "type": "ul",
           "items": [
             "**Jibu** hulinukuu juu ya kile utakachoandika baadaye. Gusa nukuu ili kurudi kwenye kile inachojibu.",
-            "**Hisia** hufungua emoji saba. Moja kwa kila mtu; iguse tena ili kuiondoa. Hisia huonekana kama beji chini ya ujumbe.",
-            "**Hariri**, kwenye jumbe zako mwenyewe, kwa dakika 15. Ujumbe basi huonyesha **imehaririwa**.",
-            "**Futa**, kwenye jumbe zako mwenyewe, wakati wowote. Huuliza **Ungependa kufuta kwa kila mtu?** mara moja, na ujumbe basi unasomeka **Ujumbe huu ulifutwa** kwa kila mtu katika kikundi.",
-            "**Ondoa**, kwa waratibu, kwenye ujumbe wa mtu mwingine yeyote. Huuliza mara moja, na ujumbe basi unasomeka **Umeondolewa na mratibu**. Ujumbe wako mwenyewe ni **Futa**, si **Ondoa**."
+            "**Itikia** hufungua emoji saba. Moja kwa kila mtu; iguse tena ili kuiondoa. Hisia huonekana kama beji chini ya ujumbe.",
+            "**Hariri**, kwenye jumbe zako mwenyewe, kwa dakika 15. Ujumbe basi huonyesha **imehaririwa**. Picha haziwezi kuhaririwa.",
+            "**Futa**, kwenye jumbe zako mwenyewe, wakati wowote. Huuliza **Futa kwa kila mtu?** mara moja, na ujumbe basi unasomeka **Ujumbe huu ulifutwa** kwa kila mtu katika kikundi.",
+            "**Ondoa**, kwa waratibu, kwenye ujumbe wa mtu mwingine yeyote. Huuliza mara moja, na ujumbe basi unasomeka **Umeondolewa na mratibu**. Ujumbe wako mwenyewe ni **Futa**, si **Ondoa**.",
+            "**Ripoti** (bendera), kwenye ujumbe wa mtu mwingine yeyote. Chagua sababu, ongeza maneno machache ukipenda, na uguse **Wasilisha ripoti**. Wasimamizi wa jumuiya yako wanapata ujumbe huo mmoja, pamoja na picha yake ikiwa ina picha, na aliyeutuma, na hakuna kingine kwenye gumzo. Tazama \"Kuripoti tatizo\"."
           ]
         },
         {
@@ -4199,15 +4719,23 @@
         },
         {
           "type": "p",
-          "text": "Chini ya ujumbe wako mwenyewe: saa wakati unatumwa, alama ya vema mara tu seva ya kikundi inapokuwa nayo, au **! haijawasilishwa** ikiwa haikuweza kutumwa — gusa hiyo ili **Tuma tena** au **Tupa**. Hakuna alama mbili za bluu za vema katika kikundi: kikundi hakina msomaji mmoja pekee."
+          "text": "Chini ya ujumbe wako mwenyewe: saa wakati unatumwa, alama ya vema mara tu seva ya kikundi inapokuwa nayo, au **! haijawasilishwa** ikiwa haikuweza kutumwa — gusa hiyo ili **Tuma tena** au **Tupa**, au kwenye programu ya wavuti tumia **Jaribu tena** au **Tupa** kwenye ujumbe. Hakuna alama mbili za bluu za vema katika kikundi: kikundi hakina msomaji mmoja pekee."
         },
         {
           "type": "p",
-          "text": "Picha haziwezi kutumwa katika gumzo la kikundi, na makubaliano hayawezi kuanzishwa ndani yake. Zote mbili ni za gumzo kati ya watu wawili. Tazama \"Ujumbe\"."
+          "text": "Katika gumzo la kikundi lililofungwa, unaweza kutuma picha moja kwa kila ujumbe, ikiwa na maelezo au bila, kwenye simu na kwenye wavuti. Picha hufanywa zisizozidi px 800 kwa upande wake mrefu zaidi. Gusa picha ili kuifungua kwa skrini nzima, kwenye simu na kwenye wavuti. Picha katika gumzo la kikundi zimesimbwa kwa njia fiche kama maneno: ni wanachama wa kikundi pekee wanaoweza kuzifungua, na kwa muda tu waliokuwa ndani ya kikundi (mgeni haoni picha za kabla hajajiunga; mwanachama aliyeondolewa haoni yoyote ya baada ya kuondolewa). Picha ambayo haiwezi kufunguliwa, kama ile ambayo mtu mwingine aliibadilisha kwenye seva, inasomeka **🔒 Picha haipatikani**. Ujumbe wa picha hauwezi kuhaririwa. Unaweza kufutwa kama ujumbe wowote (na mwandishi; mratibu anaweza kuuondoa), kwenye simu na kwenye wavuti."
         },
         {
           "type": "p",
-          "text": "**Mwangalizi** anaweza kusoma gumzo lakini hawezi kuandika ndani yake, kutoa hisia au kujibu."
+          "text": "Katika gumzo la kikundi lililofungwa unaweza pia kutuma ujumbe wa sauti, kwenye simu na kwenye programu ya wavuti: kwenye simu, shikilia maikrofoni na uiachilie ili kutuma; kwenye programu ya wavuti, ibofye ili kuanza. Tazama \"Jumbe za sauti\"."
+        },
+        {
+          "type": "p",
+          "text": "Makubaliano hayawezi kuanzishwa katika gumzo la kikundi: makubaliano ni ya gumzo kati ya watu wawili. Tazama \"Ujumbe\"."
+        },
+        {
+          "type": "p",
+          "text": "**Mwangalizi** anaweza kusoma gumzo lakini hawezi kuandika ndani yake, kutoa hisia au kujibu. Anaweza kuripoti ujumbe."
         },
         {
           "type": "p",
@@ -4228,9 +4756,9 @@
         {
           "type": "ul",
           "items": [
-            "**Nina simu yangu ya zamani au maneno 12 ya zamani**: andika maneno yako 12 ya zamani kwenye simu mpya, na jumbe za awali zitafunguka. Simu yako ya zamani inaonyesha **Akaunti hii ilihamia kwenye simu mpya**, ikiwa na kitufe cha kuonyesha maneno hayo nyuma ya kufuli yake. Ni maneno yako mwenyewe: yaandike kwenye simu yako mpya pekee, kamwe usiandike kwenye simu ambayo mtu mwingine anakunyoshea.",
+            "**Nina simu yangu ya zamani au maneno yangu 12 ya zamani**: andika maneno yako 12 ya zamani kwenye simu mpya, na jumbe za awali zitafunguka. Simu yako ya zamani inaonyesha **Akaunti hii imehamia kwenye simu mpya**, ikiwa na kitufe cha kuonyesha maneno hayo nyuma ya kufuli yake. Ni maneno yako mwenyewe: yaandike kwenye simu yako mpya pekee, kamwe usiandike kwenye simu ambayo mtu mwingine anakunyoshea.",
             "**Mwombe mwanachama wa kikundi athibitishe simu hii**: simu yako mpya inaonyesha msimbo. Kutana na mwanachama wa kikundi ana kwa ana; wanafungua menyu ya gumzo la kikundi, wanagusa **Thibitisha simu mpya** na kuuchanganua. Simu yao inaikabidhi yako funguo za awali inazoshikilia kwa ajili ya vikundi mnavyoshiriki.",
-            "**Ziache zikiwa zimefungwa**: hakuna kinachobadilika. Jumbe zako mwenyewe za wakati huo zitaonekana chini ya jina lako, bila maneno yake."
+            "**Zibaki zimefungwa**: hakuna kinachobadilika. Jumbe zako mwenyewe za wakati huo zitaonekana chini ya jina lako, bila maneno yake."
           ]
         },
         {
@@ -4247,13 +4775,13 @@
         },
         {
           "type": "p",
-          "text": "Kwenye simu, katika **Hazina ya Pamoja**, chini ya **Vikundi**, **Vikundi unavyoweza kujiunga navyo** huorodhesha vikundi ambavyo haumo. Vichuje kwa aina ukitumia vitufe vilivyo juu ya orodha. Kwenye programu ya wavuti, **Vikundi** huorodhesha kila kikundi unachoweza kukiona, vyako vikiwa vimetiwa alama ya jukumu lako; **Vikundi vyangu** huonyesha vyako pekee. Kila kimoja huonyesha mwanzo wa maelezo yake. Fungua kikundi ili kusoma yote, kisha:"
+          "text": "Katika **Mali za Pamoja**, chini ya **Vikundi**, vikundi ulimo viko kwanza chini ya **Yako**. Chini yake, orodha inaonyesha unachoweza kujiunga nacho, pamoja na kichwa kinachotaja kinachoonyeshwa (kama **Vikundi, miradi na biashara za hapa**, kinachobadilika pamoja na vitufe vidogo **Zote**, **Miradi**, **Mashirika** na **Vikundi vya gumzo**). Kila kimoja huonyesha mwanzo wa maelezo yake. Fungua kikundi ili kusoma yote, kisha:"
         },
         {
           "type": "ul",
           "items": [
             "**Jiunge na Kikundi** ikiwa kiko wazi kwa mtu yeyote;",
-            "**Omba Kujiunga** ikiwa mratibu anaidhinisha wanachama. Unaona **Ombi Linasubiri Kuidhinishwa** hadi watakapofanya hivyo."
+            "**Omba Kujiunga** ikiwa mratibu anaidhinisha wanachama. Unaona **Ombi Linasubiri Uidhinisho** hadi watakapofanya hivyo."
           ]
         },
         {
@@ -4266,7 +4794,7 @@
         },
         {
           "type": "p",
-          "text": "Kwenye simu, jumuiya ya ndani isiyo na Maharagwe haina kichupo cha **Hazina ya Pamoja**. Huko, gusa **Gumzo**, kisha **Vikundi**, kisha **Tafuta vikundi**: inafungua orodha ileile. Kabla hujawa katika kikundi chochote, kiungo ni **Tafuta kikundi cha kujiunga**. Jumuiya ya kimataifa ina kichupo cha **Hazina ya Pamoja**: vikundi vyake viko huko, chini ya mfano kutoka kwa jumuiya ya eneo (tazama \"Maharagwe na jumuiya ya kimataifa\")."
+          "text": "Kwenye simu, jumuiya ya ndani isiyo na Maharagwe wala Maamuzi haina kichupo cha **Mali za Pamoja**. Huko, gusa **Gumzo**, kisha **Vikundi**, kisha **Tafuta vikundi**: inafungua orodha ileile. Kabla hujawa katika kikundi chochote, kiungo ni **Tafuta kikundi cha kujiunga nacho**. Ikiwa Maamuzi yamewashwa, kichupo cha **Mali za Pamoja** kinabaki kwa ajili ya Maamuzi na vikundi. Jumuiya ya kimataifa ina kichupo cha **Mali za Pamoja**: vikundi vyake viko huko, chini ya mfano kutoka kwa jumuiya ya eneo (tazama \"Maharagwe na jumuiya ya kimataifa\")."
         },
         {
           "type": "p",
@@ -4282,20 +4810,25 @@
         },
         {
           "type": "p",
-          "text": "Kikundi ulichoalikwa kinaonekana katika **Hazina ya Pamoja**, chini ya **Vikundi**, kikiwa kimetiwa alama ya **UMEALIKWA** katika programu ya simu. Kwenye simu, katika jumuiya isiyo na kichupo cha **Hazina ya Pamoja**, kiko chini ya **Tafuta vikundi** katika **Gumzo**. Kiguse ili kuona mwaliko: nani aliyekualika, kikundi ni nini, nani yumo (kwa kikundi cha mwaliko tu, ni wangapi), na nani anayeweza kusoma gumzo lake. Kwenye simu:"
+          "text": "Mtu anapokualika kwenye kikundi, simu yako inapata arifa, \"Umealikwa kujiunga na kikundi.\", na **Inakuhitaji** inaonyesha mwaliko, kwenye Nyumbani na, kwenye simu na kwenye programu ya wavuti, kama aikoni juu (bahasha). Gusa arifa au mstari ili kufungua mwaliko. Unabaki katika **Inakuhitaji** hadi ujiunge au ukatae, au mratibu auondoe. Arifa hii huja pamoja na arifa zako za **Ujumbe wa Moja kwa Moja**, kwa hivyo haiji ukizizima."
+        },
+        {
+          "type": "p",
+          "text": "Kikundi ulichoalikwa pia kinaonekana katika **Mali za Pamoja**, chini ya **Vikundi**, kikiwa kimetiwa alama ya **AMEALIKWA**. Kwenye simu, katika jumuiya isiyo na kichupo cha **Mali za Pamoja**, kiko chini ya **Tafuta vikundi** katika **Gumzo**. Kiguse ili kuona mwaliko: nani aliyekualika, kikundi ni nini, nani yumo (kwa kikundi cha mwaliko tu, ni wangapi), na nani anayeweza kusoma gumzo lake. Kwenye simu:"
         },
         {
           "type": "ul",
           "items": [
             "Gusa **Jiunge na kikundi**. Unatua kwenye gumzo lake.",
             "Gusa **Si sasa** ili kuamua baadaye. Mwaliko unabaki.",
+            "Gusa **Kataa mwaliko** ili kukataa. Programu inauliza mara moja zaidi, kisha mwaliko unaondoka, kutoka **Inakuhitaji** pia. Aliyekualika anaweza kukualika tena.",
             "Ikiwa inasema **Mwaliko huu hauko wazi tena**, ulibatilishwa. Mwombe yeyote aliyekualika akualike tena.",
             "Ikiwa inasema **Haikuweza kufungua kikundi hiki**, simu yako haikuweza kufikia seva ya jumuiya yako. Gusa **Jaribu tena**."
           ]
         },
         {
           "type": "p",
-          "text": "Programu ya wavuti haitii alama mialiko bado. Fungua kikundi katika **Hazina ya Pamoja**, chini ya **Vikundi**, na uguse **Kubali mwaliko**. Unajiunga nacho na kubaki kwenye ukurasa wa kikundi."
+          "text": "Kwenye programu ya wavuti, gusa mstari katika **Inakuhitaji** kwenye Nyumbani, au kikundi kilichotiwa alama ya **AMEALIKWA** katika **Mali za Pamoja**, chini ya **Vikundi**, na uguse **Kubali mwaliko**. Unajiunga nacho na kubaki kwenye ukurasa wa kikundi. Ili kukataa, gusa **Kataa mwaliko** chini yake."
         },
         {
           "type": "h2",
@@ -4303,7 +4836,7 @@
         },
         {
           "type": "p",
-          "text": "Kwenye wavuti, fungua kikundi katika **Hazina ya Pamoja**, chini ya **Vikundi**, na uguse **Chapisha kwa** na jina lake. Programu ya simu haiwezi kuchapisha kwenye kikundi ambacho tayari umo ndani yake bado. Wanachama wa kikundi pekee ndio wanaoona chapisho hilo. Linaonyeshwa Sokoni likiwa na kufuli na jina la kikundi."
+          "text": "Kwenye wavuti, fungua kikundi katika **Pamoja**, chini ya **Vikundi**, na uguse **Chapisha kwa** na jina lake. Programu ya simu haiwezi kuchapisha kwenye kikundi ambacho tayari umo ndani yake bado. Wanachama wa kikundi pekee ndio wanaoona chapisho hilo. Linaonyeshwa Sokoni likiwa na kufuli na jina la kikundi."
         },
         {
           "type": "h2",
@@ -4311,7 +4844,11 @@
         },
         {
           "type": "p",
-          "text": "Mratibu huangalia kikundi. Yeyote aliyekiunda ndiye **mratibu mkuu** wake, na kadi ya kikundi inawataja, kama **Mratibu mkuu: Ali**. Katika orodha ya wanachama mstari wao umetiwa alama ya **KIONGOZI**."
+          "text": "Mratibu huangalia kikundi. Yeyote aliyekiunda ndiye **mratibu mkuu** wake, na kadi ya kikundi inawataja, kama **Mratibu mkuu: Ali**. Katika orodha ya wanachama mstari wao umetiwa alama ya **MKUU**."
+        },
+        {
+          "type": "p",
+          "text": "Mratibu yeyote anaweza kubadilisha picha ya kikundi: fungua kikundi (kwenye simu, **Taarifa za kikundi** katika menyu ya **⋮** ya gumzo lake) na uguse **Badilisha picha** (kwenye programu ya wavuti, pia **Chagua picha**). Kikundi daima huwa na picha; inaweza kubadilishwa, kamwe haiondolewi."
         },
         {
           "type": "p",
@@ -4331,17 +4868,17 @@
         {
           "type": "ul",
           "items": [
-            "kubadilisha jukumu la mwanachama au mwangalizi (**Jukumu** kwenye simu, orodha kunjuzi kwenye programu ya wavuti), ikiwa ni pamoja na kumfanya kuwa mratibu;",
+            "kubadilisha jukumu la mwanachama au mwangalizi (**Wajibu** kwenye simu, orodha kunjuzi kwenye programu ya wavuti), ikiwa ni pamoja na kumfanya kuwa mratibu;",
             "kumwondoa mwanachama au mwangalizi (**✕**)."
           ]
         },
         {
           "type": "p",
-          "text": "Mratibu huondoa chapisho kutoka kwenye chapisho lenyewe, na kwenye simu ujumbe katika gumzo. Jina la kikundi na maelezo hayawezi kubadilishwa katika programu bado."
+          "text": "Mratibu huondoa chapisho kutoka kwenye chapisho lenyewe, na ujumbe katika gumzo. Jina la kikundi na maelezo hayawezi kubadilishwa katika programu bado."
         },
         {
           "type": "p",
-          "text": "Ni **mratibu mkuu** pekee anayeweza kumwondoa mratibu, au kumwondolea mtu jukumu la mratibu. Kando ya mstari ambao huwezi kuufanyia kazi, hakuna **Jukumu** au **✕** inayoonyeshwa kabisa — hiyo ni programu inayokuambia si kazi yako kufanya."
+          "text": "Ni **mratibu mkuu** pekee anayeweza kumwondoa mratibu, au kumwondolea mtu jukumu la mratibu. Kando ya mstari ambao huwezi kuufanyia kazi, hakuna **Wajibu** au **✕** inayoonyeshwa kabisa — hiyo ni programu inayokuambia si kazi yako kufanya."
         },
         {
           "type": "p",
@@ -4389,7 +4926,7 @@
         },
         {
           "type": "p",
-          "text": "Wanachama wa kikundi wanaweza kupiga kura pamoja kuhusu mambo ya kikundi chenyewe. Fungua kikundi (kwenye simu, gusa jina lake juu ya gumzo lake; kwenye wavuti, kifungue katika **Hazina ya Pamoja**, chini ya **Vikundi**): kura zake ziko chini ya **Maamuzi**, juu kwenye ukurasa. Watu walio katika kikundi pekee ndio wanaoziona."
+          "text": "Wanachama wa kikundi wanaweza kupiga kura pamoja kuhusu mambo ya kikundi chenyewe. Fungua kikundi (kwenye simu, gusa jina lake juu ya gumzo lake; kwenye wavuti, kifungue katika **Pamoja**, chini ya **Vikundi**): kura zake ziko chini ya **Maamuzi**, juu kwenye ukurasa. Watu walio katika kikundi pekee ndio wanaoziona."
         },
         {
           "type": "p",
@@ -4404,8 +4941,8 @@
           "items": [
             "**Chagua mratibu mkuu mpya**: mtu yeyote katika kikundi isipokuwa mwangalizi, wewe mwenyewe ukiwemo.",
             "**Mteue mtu kuwa mratibu**, au **Mteue mratibu kuwa mwanachama**. Kura haibadilishi kamwe jukumu la kiongozi mkuu; ili kubadilisha kiongozi mkuu, piga kura ya kumpata mpya.",
-            "**Mwondoe mtu** kutoka kwenye kikundi. Si kiongozi mkuu, na si wewe mwenyewe: ili kwenda, ondoka kwenye kikundi.",
-            "**Badilisha nani anayeweza kujiunga**: wazi kwa mtu yeyote, watu huomba na mratibu huwaruhusu kuingia, au kwa mwaliko tu.",
+            "**Ondoa mtu** kutoka kwenye kikundi. Si kiongozi mkuu, na si wewe mwenyewe: ili kwenda, ondoka kwenye kikundi.",
+            "**Badilisha anayeweza kujiunga**: wazi kwa mtu yeyote, watu huomba na mratibu huwaruhusu kuingia, au kwa mwaliko tu.",
             "**Funga kikundi.** Gumzo lake linabaki kusomwa, lakini halipokei jumbe mpya, machapisho au wanachama, na kura zake zingine zilizo wazi zinamalizika. Machapisho yake yanaondolewa Sokoni."
           ]
         },
@@ -4534,11 +5071,318 @@
       ]
     },
     {
+      "slug": "contacts",
+      "title": "Anwani zako za faragha",
+      "summary": "Orodha ya anwani ambayo wewe tu unaweza kuifungua, kwenye simu au kivinjari chochote na katika kila jumuiya uliyomo. Kuleta watu, kuwaalika, na kile ambacho seva ya jumuiya yako inaweza kuona na isichoweza.",
+      "help": "Anwani zako za faragha. Wewe tu unaweza kufungua orodha. Leta watu kutoka simuni au faili ya anwani, ongeza mtu kwa mkono, au waalike.",
+      "sourceHash": "feb5f08e450fe4f9",
+      "source-hash": "feb5f08e450fe4f9",
+      "section": "talk",
+      "related": [
+        "messages",
+        "people",
+        "blocking",
+        "privacy",
+        "recovery",
+        "leaving-or-deleting"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Ni nini"
+        },
+        {
+          "type": "p",
+          "text": "Orodha yako ya anwani ni ya akaunti yako, si ya simu na si ya jumuiya moja. Ingia kwenye simu au kivinjari chochote, katika jumuiya yako yoyote, nayo iko hapo. Ni hiari: hakuna kitu kinachokuwepo, kwenye simu yako wala kwenye seva yoyote, hadi uongeze anwani ya kwanza."
+        },
+        {
+          "type": "p",
+          "text": "Si sawa na Marafiki. Rafiki ni wa jumuiya moja, na anaona kwamba umemwongeza. Anwani zako ni za faragha: hakuna anayeambiwa kwamba yumo kwenye orodha yako, na inaweza kuwa na watu ambao hawako kwenye BeanPool. Tazama \"Watu na marafiki\"."
+        },
+        {
+          "type": "h2",
+          "text": "Kuifungua"
+        },
+        {
+          "type": "p",
+          "text": "Gusa **Gumzo**."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Kwenye simu:** gusa kitufe cha watu kando ya penseli, kwenye safu yenye kisanduku cha kutafuta. Hadi utakapokitumia au kukifunga, mstari chini ya safu hiyo unasema **Leta anwani zako pamoja nawe.**, pamoja na **Leta anwani** na ⓘ.",
+            "**Kwenye programu ya wavuti:** gusa **👥 Leta anwani** kando ya **✉️ Ujumbe Mpya wa Moja kwa Moja**. Kinasomeka **👥 Anwani** ukishakuwa na mtu kwenye orodha yako. ⓘ kando yake inasema orodha inatunzwa vipi."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Safu ya kwanza ya **Ujumbe Mpya**, katika programu zote mbili, pia inaifungua."
+        },
+        {
+          "type": "h2",
+          "text": "Kuleta watu"
+        },
+        {
+          "type": "p",
+          "text": "Skrini ya **Anwani** ina **＋ Ongeza**, **Leta** na **⋯**."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Kutoka anwani za simu hii** (programu ya simu): gusa **Leta**, kisha **Kutoka anwani za simu hii**. Hapo tu ndipo simu yako inauliza kama BeanPool inaweza kuona anwani zako. BeanPool huzisoma tu, haizibadilishi kamwe, na huzisoma mara moja: haizifuatilii. Ili kuleta mpya baadaye, gusa **Leta** tena. Ukikataa, unaweza kuchagua faili ya anwani au kuongeza watu kwa mkono.",
+            "**WhatsApp** haina usafirishaji wake yenyewe: inatumia anwani za simu yako, kwa hiyo kuziingiza kunaleta hizo pia. Anwani ulizohifadhi ndani ya WhatsApp pekee hazimo kwenye anwani za simu yako: kwanza zihifadhi kwenye simu yako ndani ya WhatsApp.",
+            "**Kutoka faili ya anwani (.vcf):** hakuna ruhusa inayohitajika. Ukurasa wa wavuti hauwezi kusoma anwani za simu yako, kwa hiyo kwenye programu ya wavuti hii ndiyo njia: hamisha anwani zako kama faili, kisha leta faili hiyo. **Ninawezaje kuhamisha faili ya anwani?** kwenye simu, na ukurasa wa Leta wa programu ya wavuti, vinaonyesha hatua za simu ya Android, iPhone na Google Contacts. Faili inasomwa kwenye simu yako au kwenye kivinjari chako. Haipakiwi.",
+            "**Chagua kutoka anwani za simu hii:** kwenye kivinjari cha simu kinachotoa hili, kama Chrome kwenye Android, programu ya wavuti inaonyesha kitufe hiki. Kivinjari chako kinaonyesha anwani zako nawe unatia tiki wale unaotaka kuwaleta.",
+            "**Kwa mkono:** **＋ Ongeza**, kisha jina, nambari ya simu, barua pepe na dokezo."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Kabla ya kitu chochote kuongezwa unaona **Chagua utakaowaleta**, na kila mtu ametiwa tiki isipokuwa watu ambao tayari wamo kwenye orodha yako na vipengee visivyo na nambari wala barua pepe. Ondoa tiki kwa yeyote, kisha gusa **Leta**. Hakuna kinachoongezwa, na hakuna kinachotoka kwenye simu yako au kivinjari chako, kabla hujaigusa."
+        },
+        {
+          "type": "p",
+          "text": "Unaweza kuweka hadi anwani 2,000. Kila moja huweka jina, hadi nambari 5, hadi barua pepe 3 na dokezo. Picha, makazi na siku za kuzaliwa zilizomo kwenye faili huachwa."
+        },
+        {
+          "type": "h2",
+          "text": "Watu walio kwenye BeanPool"
+        },
+        {
+          "type": "p",
+          "text": "Orodha yako ina sehemu mbili: **Kwenye BeanPool** na **Bado hawako kwenye BeanPool**. BeanPool haifananishi nambari za simu kamwe, kwa hiyo baada ya kuleta kila mtu yuko chini ya **Bado hawako kwenye BeanPool**. Anwani huhamia **Kwenye BeanPool** kwa mkono wako mwenyewe tu:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Kwenye programu ya wavuti,** kwenye wasifu wa mwanachama, gusa **＋ Ongeza kwenye anwani zangu**. Jina unalotoa ni lako tu, na hawaambiwi. Jina likiwa tayari kwenye orodha yako, unaulizwa kama ni mtu yuleyule. Kisha wasifu unaonyesha **Kwenye anwani zako kama** na jina.",
+            "**Mtu anapojiunga kwa mwaliko uliomtumia anwani** (tazama hapa chini), nawe unasema ni yeye.",
+            "**Kwenye simu,** **⋯**, kisha **Ongeza watu niliogumzana nao na marafiki zangu** huongeza kila mtu uliyegumzana naye au uliyemwongeza kama rafiki katika jumuiya uliyomo."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Chini ya **Kwenye BeanPool**, **Tuma ujumbe** hufungua gumzo. Mtu akiwa kwenye jumuiya yako nyingine, kitufe kinaitaja: simu inatoa kukuhamishia huko, na programu ya wavuti inafungua programu ya wavuti ya jumuiya hiyo. Mwanachama uliyemzuia anaonyesha **Amezuiwa** na **Ondoa kizuizi**. Kumzuia mtu hakumtoi kwenye anwani zako, na kumtoa hakumwondolei kizuizi. Kuwa kwenye anwani zako hakumruhusu yeyote kuvuka maombi ya ujumbe."
+        },
+        {
+          "type": "h2",
+          "text": "Kumwalika mtu"
+        },
+        {
+          "type": "p",
+          "text": "Kwa mtu aliye chini ya **Bado hawako kwenye BeanPool**, gusa **Alika**. Ni mwaliko mmoja kwa mtu mmoja, na unafanya kazi mara moja, kwa siku 30. Utume kutoka kwenye programu zako mwenyewe: **Shiriki…**, **Ujumbe mfupi** (kwenye simu, wakiwa na nambari), **Barua pepe** (kwenye programu ya wavuti, wakiwa na barua pepe) au **Nakili**. BeanPool haitumi chochote yenyewe. Mwaliko hauna dokezo: jina lao, nambari na barua pepe havitumwi kwa seva ya jumuiya yako. Kisha safu inasema ulipowaalika."
+        },
+        {
+          "type": "p",
+          "text": "Hakuna kitufe cha kuwaalika wote: kila mwaliko ni wa mtu mmoja, unaotumwa na wewe."
+        },
+        {
+          "type": "p",
+          "text": "Mtu anapojiunga kwa mwaliko huo, safu inauliza kama ni yeye. Viungo hupitishwa kwa wengine, kwa hiyo inauliza badala ya kudhani. **Ndiyo** inamhamishia **Kwenye BeanPool**. **Hapana** inaiacha anwani kama ilivyokuwa: mtu mwingine alitumia mwaliko, na kama hilo ni tatizo, mwambie msimamizi."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Katika jumuiya ambapo wasimamizi pekee huwaalika watu, kitufe kinamwomba msimamizi badala yake, kwa ombi la kawaida. Wasimamizi wataona jina la kwanza unaloandika hapo.",
+            "Jumuiya ya kimataifa haipokei mialiko. Hapo unaweza kushiriki kiungo chake badala yake. Tazama \"Kujiunga na BeanPool\".",
+            "Kumtoa mtu ambaye mwaliko wake bado uko nje kunatoa **Pia ghairi mwaliko niliotuma**."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Inatunzwa wapi"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Orodha yako imefungwa kwenye simu yako au kivinjari chako kwa ufunguo wa akaunti yako, ule ambao maneno yako 12 huunda. Wewe tu unaweza kuifungua.",
+            "Kila jumuiya yako hutunza nakala moja iliyofungwa kwa ajili yako. Watu wanaoendesha seva hizo hawawezi kuisoma, na hakuna isipokuwa wewe anayeweza kutengeneza moja kwa jina lako. Jumuiya unayoitazama tu kama mgeni haipati nakala.",
+            "Chini ya skrini ya **Anwani** inasema orodha yako inatunzwa wapi, kama **Imetunzwa kwenye simu hii na:** na majina ya jumuiya zako. Baada ya mabadiliko, orodha yako husubiri hadi dakika 15 kabla ya kwenda kwenye jumuiya zako, kwa hiyo wakati wa kuhifadhi haukuambii ulichofanya sasa hivi.",
+            "Programu ya simu huweka kila jumuiya yako ikiwa ya kisasa. Programu ya wavuti huhifadhi tu kwenye jumuiya ambayo programu yake ya wavuti umeifungua.",
+            "Wamiliki wa jumuiya wanaweza kuchagua kutotunza orodha za anwani. Hapo chini ya skrini inasema jumuiya hiyo haitunzi orodha za anwani, na orodha yako inabaki kwenye simu yako na kwenye jumuiya zako nyingine.",
+            "Kwenye simu mpya au kivinjari kipya, akaunti yako ikishafika, orodha yako inarudi kutoka kwenye nakala za jumuiya zako: **Anwani zako zimerudi** na watu wangapi.",
+            "**Ondoka** kwenye programu ya wavuti hufuta orodha kutoka kwenye kivinjari hicho. Mabadiliko yako ya karibuni yakiwa hayajafika kwenye jumuiya yako bado, Mipangilio inasema hivyo kwanza na kutoa **Hifadhi sasa**. Kwenye simu, orodha iliyofungwa inabaki chini ya akaunti yako unapoondoka, na hakuna mwingine kwenye simu anayeweza kuifungua.",
+            "**⋯**, kisha **Hifadhi nakala kama faili (.vcf)**, hukupa orodha yako yote ya kwenda nayo popote. Faili hiyo haijafungwa: yeyote aliye nayo anaweza kuisoma. Iweke mahali salama."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Seva ya jumuiya yako inaweza kuona nini na isichoweza"
+        },
+        {
+          "type": "p",
+          "text": "Haiwezi kuona majina, nambari, barua pepe au madokezo kwenye orodha yako, wala ni nani kati yao walio wanachama wa BeanPool. Hakuna aliye kwenye orodha yako anayeambiwa."
+        },
+        {
+          "type": "p",
+          "text": "Inaweza kuona:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "kwamba unatunza orodha hapo, na takriban ni ndefu kiasi gani: kwa hatua za 16 KB, kamwe si idadi ya watu;",
+            "ilipohifadhiwa, ikiongezwa au kupunguzwa na ule ucheleweshaji;",
+            "unachofanya hadharani, kama ilivyokuwa ikiweza daima: kwamba ulitengeneza mwaliko (kamwe kwa ajili ya nani), nani alijiunga nao, na unamtumia nani ujumbe."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Inaweza kukataa nakala yako, kuifuta, au kurudisha ya zamani. Haiwezi kuisoma, wala kutengeneza moja kwa jina lako. Nakala ya zamani haiwezi kutengua mabadiliko ambayo simu yako au kivinjari chako tayari vina, na simu mpya iliyopewa nakala ya zamani na jumuiya yako moja hupata mpya kutoka kwa nyingine."
+        },
+        {
+          "type": "p",
+          "text": "Kwenye programu ya wavuti, kufunga kunafanywa na programu ambayo seva ya jumuiya yako inatuma kwa kivinjari chako, kwa hiyo seva isiyo mwaminifu inaweza kutuma programu inayovujisha orodha yako iliyofunguliwa. Programu ya simu inatoka kwenye duka la programu. Hilo hilo ni kweli kwa gumzo kwenye programu ya wavuti: tazama \"Ujumbe\"."
+        },
+        {
+          "type": "p",
+          "text": "Gumzo kati ya watu wawili na gumzo za vikundi zimesimbwa mwanzo hadi mwisho, daima: hakuna cha kuwasha. Soga za matukio na soga za biashara hazijasimbwa hivyo: seva ya jumuiya yako inaweza kuzisoma."
+        },
+        {
+          "type": "h2",
+          "text": "Kuwaondoa watu"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Gusa anwani, kisha **Ondoa kwenye anwani**. Hakuna anayeambiwa. Gumzo zako, na urafiki wako kama upo, vinabaki kama vilivyo.",
+            "**⋯**, kisha **Ondoa wote**, hufuta orodha yako kwenye kila kifaa na kwenye nakala ya kila jumuiya: nakala ya kila jumuiya inakuwa orodha tupu iliyofungwa simu yako au kivinjari chako kitakapohifadhi huko wakati ujao. Huwezi kutengua hili, kwa hiyo hifadhi nakala kama faili kwanza kama unaweza kuwataka."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Ukipoteza simu yako"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Maneno yako 12, kuingia kulikounganishwa, au wasimamizi wa jumuiya yako kurudisha akaunti yako, yote yanakupa ufunguo uleule, kwa hiyo orodha yako inarudi pamoja na akaunti yako.",
+            "Ukipoteza simu yako na maneno yako 12, na huna kuingia wala msimamizi anayeweza kukurudisha, orodha yako ya anwani haiwezi kufunguliwa tena. Kuhifadhi nakala kama faili kunakukinga na hilo.",
+            "Msimamizi akikupa ufunguo mpya baadaye, unapata ufunguo mpya, na orodha yako ilifungwa kwa ule wa zamani. Jumuiya iliyokubadilishia ufunguo hutunza orodha hiyo ya zamani iliyofungwa kwa mwaka mmoja. Kwenye simu, **Anwani** inasema **Anwani zako zimefungwa kwa ufunguo wako wa zamani. Ukipata maneno yako 12 ya zamani siku yoyote, unaweza kuzifungua hapa.** **Fungua kwa maneno yangu 12 ya zamani** inaileta kwenye orodha yako mpya, na **Ifute** inaifuta kabisa. Programu ya wavuti inasema hivyo hivyo, na inakupeleka kwenye programu ya simu ili kuifungua. Baada ya mwaka inafutwa.",
+            "Kubadilisha ufunguo kunahamishia gumzo zako na marafiki kwenye ufunguo wako mpya, kwa hiyo kwenye simu **Ongeza watu niliogumzana nao na marafiki zangu** huwarudisha watu hao. Unaweza pia kuleta tena kutoka kwenye simu yako."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ukifuta akaunti yako katika jumuiya, au ikikuondoa, jumuiya hiyo hufuta nakala yake. Simu yako na jumuiya zako nyingine zinabaki na zao. Tazama \"Kuondoka au kufuta akaunti yako\"."
+        }
+      ]
+    },
+    {
+      "slug": "other-communities",
+      "title": "Watu wa jumuiya nyingine",
+      "summary": "Mtumie ujumbe mtu aliye wa jumuiya nyingine. Kadi yako ya anwani, swichi zinazowawezesha watu kukufikia, kumpata mtu kwa jina lake kamili, na kile kila jumuiya inachohifadhi.",
+      "help": "Onyesha kadi yako ya anwani, au mtafute mtu kwa jina lake kamili ikiwa amekubali. Ujumbe wake wa kwanza ni ombi: wewe ndiye unayechagua kama utaukubali.",
+      "sourceHash": "10e6343765465d89",
+      "source-hash": "10e6343765465d89",
+      "section": "talk",
+      "related": [
+        "messages",
+        "contacts",
+        "blocking",
+        "privacy",
+        "communities"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Ni nini"
+        },
+        {
+          "type": "p",
+          "text": "Unaweza kumwandikia mtu aliye wa jumuiya nyingine ya BeanPool, bila kujiunga nayo. Jumuiya yake na yako hupitisha jumbe kati yenu. Ujumbe wako wa kwanza ni ombi la ujumbe: yeye ndiye anayechagua kama atalikubali, kama ilivyo kwa mwanachama wa jumuiya yako mwenyewe."
+        },
+        {
+          "type": "p",
+          "text": "Inafanya kazi tu pale jumuiya zote mbili zinapopokea ujumbe kutoka jumuiya nyingine. Wamiliki wao ndio huamua. Pale ambapo yako haipokei, programu haionyeshi kadi ya anwani wala **Mtu wa jumuiya nyingine**."
+        },
+        {
+          "type": "h2",
+          "text": "Kadi yako ya anwani"
+        },
+        {
+          "type": "p",
+          "text": "Kadi yako ya anwani ni msimbo wa QR na kiungo chenye jina lako na jumuiya yako. Yeyote unayemwonyesha anaweza kukutumia ombi moja la ujumbe kutoka jumuiya yake mwenyewe."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Kwenye simu:** fungua **Mipangilio**, kisha **Kadi yangu ya anwani**. Gusa **Onyesha kadi yangu**, kisha onyesha msimbo, au gusa **Shiriki kadi yangu** ili kutuma kiungo.",
+            "**Kwenye programu ya wavuti:** fungua **Gumzo**, kisha **✉️ Ujumbe Mpya wa Moja kwa Moja**, kisha **🌐 Mtu wa jumuiya nyingine**. Gusa **Onyesha kadi yangu**, kisha **Nakili kiungo** au **Shiriki kadi yangu**."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Chini ya kadi kuna swichi: **Watu wa jumuiya nyingine wanaweza kunitumia ombi la ujumbe kwenye simu hii** (kwenye programu ya wavuti, **kwenye kivinjari hiki**). Kila simu au kivinjari unachotumia kina swichi yake. Ikiwa imezimwa, hakuna mtu wa jumuiya nyingine anayeweza kukufikia hapo."
+        },
+        {
+          "type": "h2",
+          "text": "Kupatikana kwa jina lako"
+        },
+        {
+          "type": "p",
+          "text": "Bila kadi, hakuna mtu wa jumuiya nyingine anayeweza kukupata, isipokuwa uwashe **Watu wa jumuiya nyingine wanaweza kunipata kwa jina**. Iko chini ya kadi yako ya anwani, na imezimwa hadi utakapoiwasha. Kuiwasha pia huwasha swichi iliyo juu kwa simu hii au kivinjari hiki."
+        },
+        {
+          "type": "p",
+          "text": "Kisha mtu wa jumuiya nyingine anayeandika jina lako kamili, kama unavyolitumia hapa, hupata kadi yako ya anwani, na anaweza kukutumia ombi la ujumbe. Hakuna anayeweza kuona orodha ya majina, na hakuna anayeweza kutafuta kwa sehemu ya jina."
+        },
+        {
+          "type": "h2",
+          "text": "Kumwandikia mtu"
+        },
+        {
+          "type": "p",
+          "text": "Katika **Gumzo**, fungua **Ujumbe Mpya** (kitufe cha penseli; kwenye programu ya wavuti **✉️ Ujumbe Mpya wa Moja kwa Moja**), kisha **Mtu wa jumuiya nyingine**."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Kadi yake:** gusa **Changanua kadi** na uelekeze kamera kwenye msimbo wa QR wa kadi yake, au bandika kiungo alichokutumia chini ya **Bandika kiungo cha kadi**, kisha gusa **Soma kadi**. Kwenye programu ya wavuti, **Changanua kadi** huonekana tu pale ambapo kivinjari kinaweza kusoma msimbo wa QR.",
+            "**Jina lake:** chini ya **Mtu wa jumuiya nyingine**, andika **Anwani ya jumuiya yake**, kisha **Jina lake kamili**, na uguse **Tafuta**. Ni watu waliokubali pekee wanaoweza kupatikana.",
+            "Ikiwa hakuna mtu mwenye jina hilo, au hajakubali, unaona mstari uleule: **Hakuna mtu mwenye jina hilo anayepokea ujumbe hapa.** Kamwe hausemi ni lipi.",
+            "Unaweza kutafuta majina 10 kwa siku. Jina lina hadi herufi 60."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Kadi yake inaonyesha jina lake na jumuiya yake. Jina kutoka jumuiya nyingine ni neno lake mwenyewe, na halikaguliwi hapa kamwe, kwa hiyo kando ya jumuiya daima inasema **jina halijathibitishwa hapa**, kwenye kadi na kwenye gumzo lenu. Andika **Ujumbe wako wa kwanza**, kisha gusa **Tuma ombi la ujumbe**."
+        },
+        {
+          "type": "p",
+          "text": "Gumzo linaonekana kwenye orodha yako ya gumzo, likiwa na jumuiya yake chini ya jina lake. Hadi jumuiya yake itakapoupokea, ujumbe wako unasema **Inasubiri jumuiya yake**."
+        },
+        {
+          "type": "h2",
+          "text": "Ombi kutoka jumuiya nyingine"
+        },
+        {
+          "type": "p",
+          "text": "Ombi linaonyesha nani aliandika na kutoka jumuiya gani: **‹jina› kutoka ‹jumuiya› anataka kukutumia ujumbe.** Hatajua kwamba umeliona isipokuwa ukikubali. Gusa **Kubali** ili kujibu, **Kataa** ili kusema hapana, au **Zuia**."
+        },
+        {
+          "type": "p",
+          "text": "Unaweza kuripoti ujumbe, kama katika gumzo lolote. Tazama \"Kuripoti tatizo\" na \"Kuzuia mtu\"."
+        },
+        {
+          "type": "h2",
+          "text": "Kile kila jumuiya inachohifadhi"
+        },
+        {
+          "type": "p",
+          "text": "Hakuna jumuiya inayohifadhi nakala ya gumzo hizi. Kila ujumbe huhifadhiwa tu kwenye simu au kivinjari kinachoupokea. Kwenye simu, gumzo linasema **Imehifadhiwa kwenye simu hii pekee. Jumuiya yako haihifadhi nakala.** Kwa hiyo simu mpya, au simu iliyowekwa kutoka maneno yako 12, haina jumbe zako za awali katika gumzo hizi."
+        },
+        {
+          "type": "p",
+          "text": "Kila ujumbe hufungwa kwenye simu au kivinjari kinachoutuma, kwa ajili ya mtu mmoja anayeandikiwa: hakuna jumuiya inayoweza kuusoma. Jumuiya hizo mbili huona kwamba ujumbe ulipita kati yenu, na lini, kama jumuiya yako inavyoona kwa ujumbe ulio ndani yake."
+        }
+      ]
+    },
+    {
       "slug": "event-chat",
       "title": "Soga ya tukio",
       "summary": "Zungumza na mwenyeji na kila mtu anayeenda kwenye tukio.",
-      "sourceHash": "5db33c065b67e6b8",
-      "source-hash": "5db33c065b67e6b8",
+      "sourceHash": "6da207cb35f1e3c7",
+      "source-hash": "6da207cb35f1e3c7",
       "section": "talk",
       "related": [
         "events",
@@ -4562,13 +5406,13 @@
         {
           "type": "ul",
           "items": [
-            "Fungua tukio na uguse **Fungua gumzo la tukio**.",
-            "Au lipate katika **Gumzo**, chini ya **Vikundi**, likiwa limetiwa alama ya 📅 **Tukio**. Kwenye programu ya wavuti lipo katika kichupo cha **Gumzo**, pamoja na gumzo zako zingine."
+            "Fungua tukio na uguse **Piga gumzo na wanaohudhuria**. Kukiwa na jumbe ambazo hujazisoma, kitufe kinaonyesha ni ngapi, kwa mfano **3 mpya**.",
+            "Mara mtu anapoandika ndani yake, linapatikana pia katika **Gumzo**, chini ya **Vikundi**, likiwa limetiwa alama ya 📅 **Tukio**. Kwenye programu ya wavuti lipo katika kichupo cha **Gumzo**, pamoja na gumzo zako zingine. Hadi wakati huo halipo kwenye orodha hizo: lifungue kutoka kwenye tukio."
           ]
         },
         {
           "type": "p",
-          "text": "Juu kabisa, kisanduku kilichobandikwa huonyesha **Dokezo kwa watu wanaohudhuria** la mwenyeji, kama vile anwani kamili. Gusa jina la tukio juu kabisa (kwenye programu ya wavuti, **Tazama tukio**) ili kurudi kwenye tukio."
+          "text": "Juu kabisa, kisanduku kilichobandikwa huonyesha **Dokezo kwa watu wanaokwenda** la mwenyeji, kama vile anwani kamili. Gusa jina la tukio juu kabisa (kwenye programu ya wavuti, **Tazama tukio**) ili kurudi kwenye tukio."
         },
         {
           "type": "h2",
@@ -4585,7 +5429,7 @@
         {
           "type": "ul",
           "items": [
-            "Gumzo za matukio hazijalindwa kwa njia fiche kutoka mwisho hadi mwisho. Mwenyeji, kila mtu anayeenda (ambapo mwenyeji huwaruhusu watu kuingia, wale ambao mwenyeji amewaruhusu kuingia), na watu wanaoendesha seva ya jumuiya yako wanaweza kuzisoma. Gumzo linasema hivyo juu ya kisanduku cha ujumbe.",
+            "Gumzo za matukio hazijalindwa kwa njia fiche kutoka mwisho hadi mwisho. Mwenyeji, kila mtu anayeenda (ambapo mwenyeji huwaruhusu watu kuingia, wale ambao mwenyeji amewaruhusu kuingia), na watu wanaoendesha seva ya jumuiya yako wanaweza kuzisoma. Gumzo linasema hivyo juu ya kisanduku cha ujumbe. Kwa sababu seva inaweza kusoma gumzo, picha haziwezi kutumwa katika gumzo la tukio.",
             "Mwenyeji anaweza kuondoa ujumbe wowote. Uguse, kisha **Ondoa**. Kisha inasema \"imeondolewa na mwenyeji\".",
             "Gumzo la tukio halina kujibu, halina hisia za emoji, halina kuhariri na halina kufuta ujumbe wako mwenyewe — tofauti na gumzo na mtu au gumzo la kikundi. Mwombe mwenyeji aondoe kitu unachojutia. Ukifuta akaunti yako, kila ujumbe ulioandika hapa unasomeka **Ujumbe huu ulifutwa**.",
             "Tukio linapoisha au linapoghairiwa, gumzo linakuwa la kusoma tu. Gumzo la tukio linalojirudia hubaki wazi kati ya tarehe: hadi tarehe yake ya mwisho ikiwa mwenyeji aliweka **Hadi**, na hadi mwenyeji alighairi tukio ikiwa hakuweka. Siku thelathini baada ya mwisho linaondoka."
@@ -4708,9 +5552,9 @@
     {
       "slug": "key-changed",
       "title": "Soga ikisema ufunguo wa jina umebadilika",
-      "summary": "Kwa nini soga inasimama kutuma, jinsi ya kuangalia nambari ya ufunguo na mhusika, na wakati wa kuendelea.",
-      "sourceHash": "c6be30fdc4888113",
-      "source-hash": "c6be30fdc4888113",
+      "summary": "Maana ya mstari wa kijivu kuhusu ufunguo uliobadilika, jinsi ya kukagua msimbo wa ufunguo na mhusika, na kazi ya Weka alama ya kuthibitishwa.",
+      "sourceHash": "d4dfaf863af532c6",
+      "source-hash": "d4dfaf863af532c6",
       "section": "talk",
       "related": [
         "messages",
@@ -4724,29 +5568,33 @@
         },
         {
           "type": "p",
-          "text": "Kila ujumbe kati ya watu wawili umefungwa ili simu ya yule mtu mwingine pekee ndiyo iweze kuufungua. Umefungwa kwa **ufunguo** wao, si kwa jina lao. Simu yako inakumbuka ni ufunguo gani ambao imekuwa ikifunga gumzo lenu kwake."
+          "text": "Kila ujumbe kati ya watu wawili umefungwa ili simu ya yule mtu mwingine pekee ndiyo iweze kuufungua. Umefungwa kwa **ufunguo** wao, si kwa jina lao. Jumuiya yako huorodhesha ni ufunguo gani ulio wa mtu huyo, na simu yako inakumbuka ni ufunguo gani ambao imekuwa ikifunga gumzo lenu kwake."
         },
         {
           "type": "p",
-          "text": "Ikiwa jumuiya yako sasa inataja ufunguo tofauti kwa mtu huyo, simu yako inasimama na kukuambia, badala ya kutuma kimyakimya kwenye ufunguo mpya. Juu ya gumzo unaona **Ufunguo unaotumika na \"Ben\" umebadilika.** Kisanduku cha ujumbe kinakuwa cha kijivu na kinasema kutuma kumesitishwa."
-        },
-        {
-          "type": "p",
-          "text": "Jumbe zako za awali pamoja naye kwa kawaida bado zinasomeka kama hapo awali. Kwenye simu uliyotoka kuirejesha hivi karibuni au kuiweka upya, jumbe kutoka kwa ufunguo mpya zinasomeka **Umetumwa kutoka kwa ufunguo mpya. Utaonyeshwa baada ya kuendelea.** hadi utakapoamua."
-        },
-        {
-          "type": "p",
-          "text": "Hii ni kwenye programu ya simu. Programu ya wavuti haikumbuki funguo bado."
+          "text": "Jumuiya yako inapoorodhesha ufunguo mpya kwa mtu huyo, kile ambacho simu yako hufanya kinategemea jambo moja: kama ulimtia alama ya kuthibitishwa kwenye simu hii."
         },
         {
           "type": "h2",
-          "text": "Kwa nini inaweza kutokea"
+          "text": "Mtu ambaye hujamtia alama ya kuthibitishwa"
+        },
+        {
+          "type": "p",
+          "text": "Gumzo linaendelea na ufunguo mpya. Simu yako huandika mstari mmoja wa kijivu kwenye gumzo, kwa mfano: **Ufunguo wa Ben umebadilika. Kwa kawaida hii inamaanisha aliingia tena kwenye akaunti yake kwenye simu mpya. Gusa ili kuona msimbo wake wa ufunguo.**"
+        },
+        {
+          "type": "p",
+          "text": "Hakuna kinachositishwa, gumzo halipati lebo katika **Gumzo**, na jumbe zako za awali bado zinasomeka. Mstari huo upo kukujulisha, si kukuonya. Uguse ili kuona msimbo wake wa ufunguo."
+        },
+        {
+          "type": "h2",
+          "text": "Kwa nini ufunguo unaweza kubadilika"
         },
         {
           "type": "ul",
           "items": [
-            "**Walipata simu mpya na kubadilisha ufunguo.** Hii ndiyo sababu ya kawaida. Ufunguo wao wa zamani umeondoka, kwa hivyo wana mpya.",
-            "**Kitu si sawa.** Seva ya jumuiya huorodhesha nani yumo katika kila gumzo. Seva iliyotaka kusoma jumbe zako inaweza kuweka ufunguo wa mtu mwingine nyuma ya jina la rafiki yako. Jina linaonekana sahihi, lakini ufunguo hauonekani sawa."
+            "**Aliingia tena kwenye akaunti yake kwenye simu mpya.** Hii ndiyo sababu ya kawaida. Msimamizi alihamisha akaunti yake kwenye simu mpya, kwa hivyo ana ufunguo mpya.",
+            "**Kitu si sawa.** Seva ya jumuiya huorodhesha nani yumo katika kila gumzo. Seva iliyotaka kusoma jumbe zako inaweza kuweka ufunguo wa mtu mwingine nyuma ya jina la rafiki yako. Jina linaonekana sahihi, lakini ufunguo si sahihi."
           ]
         },
         {
@@ -4755,21 +5603,17 @@
         },
         {
           "type": "h2",
-          "text": "Kagua msimbo wa ufunguo na mhusika"
+          "text": "Kagua msimbo wa ufunguo wa mtu"
         },
         {
           "type": "ul",
           "items": [
-            "Bango linaonyesha msimbo: tarakimu 20 katika makundi matano ya tarakimu nne.",
-            "Mwombe mhusika afungue **Mipangilio**, kisha **Ulinzi wa Akaunti**, na akusomee **Msimbo wa ufunguo wangu**.",
-            "**Msimbo wa ufunguo wangu** uko kwenye programu ya simu pekee. Ikiwa mtu huyo anatumia programu ya wavuti pekee, hawezi kukusomea bado: gusa **Si sasa** hadi atakapoweza kufungua programu ya simu.",
+            "Kwenye gumzo, gusa **⋯** juu, kisha **Msimbo wa ufunguo**. Kugusa mstari wa kijivu pia huufungua.",
+            "Unaona msimbo wake wa ufunguo: tarakimu 20 katika makundi matano ya tarakimu nne.",
+            "Mwombe mhusika akusomee **Msimbo wa ufunguo wangu**. Kwenye programu ya simu uko katika **Mipangilio**, chini ya **Ulinzi wa Akaunti**. Kwenye programu ya wavuti uko katika **Mipangilio**, chini ya **AKAUNTI & KITAMBULISHO**.",
             "Ukague **ana kwa ana, au kwenye simu au simu ya video** ambapo unajua hakika ni wao. Usiukague kwa ujumbe katika BeanPool: ikiwa ufunguo si sahihi, yeyote anayejibu pia si sahihi.",
-            "Ikiwa kila tarakimu inalingana, weka alama ya vema kwenye **Nilikagua na Ben: msimbo wa ufunguo katika Mipangilio yake unalingana na huu**, kisha uguse **Endelea na ufunguo mpya**."
+            "Ikiwa kila tarakimu inalingana, gumzo hili kweli ni naye. Kisha unaweza kugusa **Weka alama ya kuthibitishwa**."
           ]
-        },
-        {
-          "type": "p",
-          "text": "Kuanzia wakati huo na kuendelea jumbe zako huenda kwenye ufunguo mpya. Bango na lebo ya **ufunguo umebadilika** kwenye gumzo katika **Gumzo** huondoka, na jumbe zako za awali bado zinasomeka."
         },
         {
           "type": "p",
@@ -4777,91 +5621,47 @@
         },
         {
           "type": "h2",
-          "text": "Ikiwa msimbo haulingani, au huwezi kukagua"
+          "text": "Weka alama ya kuthibitishwa"
         },
         {
           "type": "p",
-          "text": "Gusa **Si sasa**. Hakuna kinachotumwa na hakuna kinachobadilika. Unaweza kurudi kwenye gumzo baadaye."
+          "text": "**Weka alama ya kuthibitishwa** hufanya simu yako ikuulize kabla ya kutuma kwa ufunguo mpya wa mtu huyu. Kisha skrini ya msimbo wa ufunguo inaonyesha **Imethibitishwa ✓**, na vivyo hivyo sehemu ya juu ya gumzo, kando ya **🔒 Imesimbwa mwanzo hadi mwisho** chini ya jina lake."
         },
         {
           "type": "p",
-          "text": "Gumzo lililositishwa linaweza kubaki limesitishwa hadi utakapoendelea. Hakuna njia nyingine ya kuendelea kuzungumza ndani yake: jumuiya yako huweka gumzo moja kwa ajili yenu nyote wawili, kwa hivyo kuanzisha gumzo jipya na mtu yuleyule hufungua gumzo hilohilo."
+          "text": "Alama hiyo huhifadhiwa kwenye simu hii pekee, kwa gumzo hili katika jumuiya hii. Programu ya wavuti haina alama hiyo, na kuweka upya kumbukumbu ya gumzo ya jumuiya (hapo chini) huiondoa."
+        },
+        {
+          "type": "p",
+          "text": "Ili kuiondoa, fungua **Msimbo wa ufunguo** tena, gusa **Ondoa uthibitisho**, na uthibitishe kwa **Ondoa uthibitisho**."
+        },
+        {
+          "type": "h2",
+          "text": "Ikiwa ufunguo wa mtu uliyemtia alama ya kuthibitishwa unabadilika"
+        },
+        {
+          "type": "p",
+          "text": "Simu yako inasimama na kukuuliza, badala ya kutuma kwa ufunguo mpya. Juu ya gumzo unaona **Ufunguo unaotumika na \"Ben\" umebadilika.** Bango linaanza na **Ulimtia Ben alama ya kuthibitishwa, kwa hivyo simu hii inauliza kabla ya kutuma kwa ufunguo mpya.** na linaonyesha msimbo mpya wa ufunguo."
+        },
+        {
+          "type": "p",
+          "text": "Kisanduku cha ujumbe kinakuwa cha kijivu, na juu yake kuna **Ufunguo wa Ben umebadilika, kwa hivyo kutuma kumesitishwa.** Ujumbe kutoka kwa ufunguo mpya unasomeka **Umetumwa kutoka kwa ufunguo mpya. Utaonyeshwa baada ya kuendelea.** hadi utakapoamua. Gumzo linaonyesha lebo ya **ufunguo umebadilika** katika **Gumzo**."
+        },
+        {
+          "type": "p",
+          "text": "Kagua msimbo mpya na mhusika, kama hapo juu. Ikiwa kila tarakimu inalingana, weka alama ya vema kwenye **Nilithibitisha na Ben: msimbo wa ufunguo katika Mipangilio yao unalingana na huu.**, kisha uguse **Endelea na ufunguo mpya**. Kuanzia hapo jumbe zako huenda kwenye ufunguo mpya, Ben anabaki na **Imethibitishwa ✓**, bango na lebo huondoka, na jumbe zako za awali bado zinasomeka."
+        },
+        {
+          "type": "p",
+          "text": "Ikiwa msimbo haulingani, au huwezi kukagua, gusa **Si sasa**. Hakuna kinachotumwa na hakuna kinachobadilika. Gumzo linabaki limesitishwa hadi utakapoendelea: jumuiya yako huweka gumzo moja kwa ajili yenu nyote wawili, kwa hivyo kuanzisha gumzo jipya na mtu yuleyule hufungua gumzo hilohilo."
         },
         {
           "type": "p",
           "text": "Ikiwa msimbo haulingani, usiendelee. Mjulishe mhusika na wasimamizi wa jumuiya yako: mtu fulani anaweza kuwa anajaribu kusoma jumbe zako."
         },
         {
-          "type": "h2",
-          "text": "Ikiwa bango halitoi ufunguo wa kuendelea nao"
-        },
-        {
           "type": "p",
-          "text": "Wakati mwingine jumuiya haiorodheshi ufunguo mmoja kwa mtu huyo katika gumzo kati ya watu wawili: inaorodhesha kadhaa, au hakuna. Basi hakuna ufunguo wa kuendelea nao, kwa hivyo bango linasema hivyo na kutoa tu **Si sasa**. Hakuna kinachotumwa. Zungumza na mtu huyo ana kwa ana au kwa simu. Simu yako hukagua gumzo tena yenyewe wakati orodha ya jumuiya inapobadilika, na gumzo jipya na mtu yuleyule ni gumzo hilohilo."
-        },
-        {
-          "type": "h2",
-          "text": "Ikiwa bango linasema simu yako inakagua gumzo tangu mwanzo"
-        },
-        {
-          "type": "p",
-          "text": "Baada ya kurejesha simu yako kutoka kwa maneno yako 12, au kuisasisha programu, simu yako hukagua kila gumzo kulingana na jumbe zake za awali. Ikiwa hizo zilitoka kwa ufunguo tofauti na ule ambao jumuiya yako sasa inatoa kwa ajili ya mtu huyo, bango huanza na **Simu hii inakagua gumzo hili tangu mwanzo, kama inavyofanya baada ya kurejesha au kuisasisha programu.** Kagua msimbo na mtu huyo kama hapo juu. Baada ya kuweka upya kumbukumbu ya gumzo ya jumuiya huanza na **Kumbukumbu ya gumzo ya jumuiya hii iliwekwa upya, kwa hivyo simu hii inakagua gumzo hili tangu mwanzo.** badala yake."
-        },
-        {
-          "type": "h2",
-          "text": "Kumbukumbu ya gumzo"
-        },
-        {
-          "type": "p",
-          "text": "Simu yako huweka kumbukumbu ndogo kwa kila jumuiya: ni ufunguo gani ambao kila gumzo lako linatumia, na ni gumzo zipi zilizo za faragha. Huwekwa kwenye simu, na seva ya jumuiya haiwezi kuhamisha gumzo kwenye ufunguo mwingine yenyewe: ni wewe pekee unayeweza, kwenye bango. Hubaki kwenye simu unapoondoka, kwa hivyo kuondoka na kuingia tena hakulifuti. Simu haiweki upya yenyewe kamwe."
-        },
-        {
-          "type": "p",
-          "text": "Unaweza kuiweka upya kwa ajili ya jumuiya moja: fungua **Mipangilio**, gusa **Kumbukumbu ya gumzo** chini ya **AKAUNTI & KITAMBULISHO**, gusa **Weka upya** kando ya jumuiya, soma onyo, na uguse **Weka upya** tena. Programu inakuelekeza hapa pale tu inaposema haikuweza kusoma kumbukumbu hiyo na kujaribu tena hakukusaidia."
-        },
-        {
-          "type": "p",
-          "text": "Baada ya kuweka upya, simu yako hukagua kila gumzo katika jumuiya hiyo tena tangu mwanzo, kutoka kwenye jumbe inazoshikilia. Gumzo ambalo jumbe zake zilitoka kwa ufunguo tofauti na ule ambao jumuiya inatoa sasa huonyesha bango tena, likianza na **Kumbukumbu ya gumzo ya jumuiya hii iliwekwa upya, kwa hivyo simu hii inakagua gumzo hili tangu mwanzo.** Kagua msimbo na mtu huyo kama hapo juu."
-        },
-        {
-          "type": "p",
-          "text": "Mambo mawili yanaweza kubadilika baada ya kuweka upya, na onyo linasema hivyo kabla hujathibitisha: gumzo lililositishwa kwa sababu ufunguo wake ulibadilika linaweza kufunguka na ufunguo mpya, na gumzo la faragha lililopotea kutoka kwa Gumzo linaweza kurudi kama gumzo la kikundi ambalo jumuiya inaweza kulisoma. Kagua msimbo wa ufunguo, au nani yumo kwenye gumzo, kabla ya kutuma."
-        },
-        {
-          "type": "p",
-          "text": "Kuweka upya hakusaidii kwa gumzo ambalo simu yako haiwezi kulilinganisha na ufunguo mmoja: linakaguliwa tena na kusimama tena. Kagua msimbo na mtu huyo badala yake (hapo juu)."
-        },
-        {
-          "type": "p",
-          "text": "Hii ni kwenye programu ya simu. Programu ya wavuti haina kumbukumbu ya gumzo."
-        },
-        {
-          "type": "h2",
-          "text": "Ikiwa bango linasema simu yako haiwezi kulinganisha gumzo na ufunguo mmoja"
-        },
-        {
-          "type": "p",
-          "text": "Wakati mwingine jumbe za awali katika gumzo zilifungwa kwa funguo ambazo simu yako haiwezi kuzilinganisha na mtu mmoja. Juu ya kisanduku cha ujumbe inasema **Simu hii haiwezi kulinganisha gumzo hili na ufunguo mmoja, kwa hivyo kutuma kumezimwa.** na bango linaonyesha msimbo wa ufunguo ambao jumuiya yako sasa inaorodhesha kwa ajili ya mtu huyo."
-        },
-        {
-          "type": "p",
-          "text": "Baadhi ya jumbe bado zinaweza kuonekana. Huenda zisitoke kwa mtu ambaye jina lake liko kwenye gumzo: jumbe zao za awali zinaweza kuwa zile zinazosoma **Ujumbe huu haukuweza kuthibitishwa, kwa hivyo hauonyeshwi.** Hizo zinabaki hivyo, hata baada ya wewe kuendelea."
-        },
-        {
-          "type": "p",
-          "text": "Kagua msimbo na mtu huyo kama ilivyo hapo juu, ana kwa ana au kwa simu. Ikiwa unalingana, weka alama ya vema kwenye kisanduku na uguse **Endelea na ufunguo mpya**: kuanzia wakati huo na kuendelea jumbe zako huenda kwenye ufunguo huo. Ikiwa haulingani, au huwezi kukagua, gusa **Si sasa**. Gumzo jipya na mtu yuleyule ni gumzo hilohilo, kwa hivyo hakuna kingine cha kujaribu. Ikiwa jumuiya haiorodheshi ufunguo mmoja kwa ajili yao, bango hutoa **Si sasa** pekee, na simu yako hukagua gumzo tena yenyewe wakati orodha ya jumuiya inapobadilika."
-        },
-        {
-          "type": "h2",
-          "text": "Kile ambacho simu yako inaweza kukagua, na isichoweza"
-        },
-        {
-          "type": "p",
-          "text": "Simu yako hukagua gumzo kulingana na jumbe ambazo tayari inazo. Simu iliyorejeshwa, au simu iliyopo wakati wa sasisho, inaongozwa tu na seva inayozuia au inayozunguka sehemu ya zamani zaidi ya gumzo katika kile inachotuma. Simu ambayo tayari ilikuwa na sehemu hiyo ya zamani zaidi haiongozwi na chochote ambacho seva inatuma baada ya sasisho."
-        },
-        {
-          "type": "p",
-          "text": "Kwa hivyo simu uliyotoka kuirejesha hivi karibuni, au uliyotoka kuisasisha, inaweza kupotoshwa kuhusu ufunguo wa gumzo. Bango haliwezi kuzuia hilo. **Thibitisha ufunguo uliobadilika ana kwa ana**, au kwenye simu ambapo unajua hakika ni wao."
+          "text": "Kwenye skrini ya msimbo wa ufunguo, **Ondoa uthibitisho** pia humaliza usitishaji: gumzo linaendelea na ufunguo mpya, bila ukaguzi."
         },
         {
           "type": "h2",
@@ -4870,6 +5670,82 @@
         {
           "type": "p",
           "text": "Wakati jumuiya yako inapoweza kuonyesha kuwa akaunti ilibadilishiwa ufunguo, bango linasema hivyo, kwa mfano: **Jumuiya hii inasema akaunti ilibadilishiwa ufunguo mnamo 3 Okt 2026.** Hiyo inakusaidia kuelewa kilichotokea, lakini haichukui nafasi ya kukagua msimbo: seva inaweza kusema hivyo pia."
+        },
+        {
+          "type": "h2",
+          "text": "Ikiwa hakuna ufunguo wa kuendelea nao"
+        },
+        {
+          "type": "p",
+          "text": "Wakati mwingine jumuiya haiorodheshi ufunguo mmoja kwa mtu huyo katika gumzo kati ya watu wawili: inaorodhesha kadhaa, au hakuna. Basi hakuna ufunguo wa kufungia jumbe zako, iwe ulimtia alama ya kuthibitishwa au la. Bango linasema hivyo na linatoa **Si sasa** pekee, hakuna kinachotumwa, na gumzo linaonyesha lebo ya **ufunguo umebadilika** katika **Gumzo**. Skrini ya msimbo wa ufunguo inasema **Jumuiya hii haiorodheshi ufunguo mmoja tu wa Ben katika gumzo hili, kwa hivyo kutuma kunasubiri.**"
+        },
+        {
+          "type": "p",
+          "text": "Zungumza na mtu huyo ana kwa ana au kwa simu. Simu yako hukagua gumzo tena yenyewe wakati orodha ya jumuiya inapobadilika, na gumzo jipya na mtu yuleyule ni gumzo hilohilo."
+        },
+        {
+          "type": "p",
+          "text": "Ikiwa simu yako pia haikuweza kulinganisha jumbe za awali na ufunguo mmoja, juu ya kisanduku cha ujumbe kuna **Simu hii haiwezi kulinganisha gumzo hili na ufunguo mmoja, kwa hivyo kutuma kumezimwa. Unachoweza kusoma hapa huenda hakitoki kwake.**, na skrini ya msimbo wa ufunguo haina msimbo wa kuonyesha."
+        },
+        {
+          "type": "h2",
+          "text": "Baada ya kurejesha simu yako au kuisanidi upya"
+        },
+        {
+          "type": "p",
+          "text": "Simu yako hukagua kila gumzo kulingana na jumbe za awali inazoshikilia. Ikiwa jumbe hizo zilitoka kwa ufunguo wa zamani kuliko ule ambao jumuiya yako inaorodhesha sasa, gumzo linaendelea na ufunguo ulioorodheshwa, jumbe za awali bado zinasomeka, na mstari wa kijivu unaonekana mara moja."
+        },
+        {
+          "type": "p",
+          "text": "Ikiwa simu yako haiwezi kulinganisha baadhi yake na ufunguo wowote, gumzo bado linaendelea na ufunguo ambao jumuiya yako inaorodhesha, bila mstari. Ujumbe ambao haikuweza kuufungua unasomeka **Ujumbe huu haukuweza kuthibitishwa, kwa hivyo hauonyeshwi.** Unabaki hivyo."
+        },
+        {
+          "type": "h2",
+          "text": "Kumbukumbu ya gumzo"
+        },
+        {
+          "type": "p",
+          "text": "Simu yako huweka kumbukumbu ndogo kwa kila jumuiya: ni ufunguo gani ambao kila gumzo lako linatumia, nani uliyemtia alama ya kuthibitishwa, na ni gumzo zipi zilizo za faragha. Huwekwa kwenye simu. Hubaki kwenye simu unapoondoka, kwa hivyo kuondoka na kuingia tena hakuifuti. Simu haiiweki upya yenyewe kamwe."
+        },
+        {
+          "type": "p",
+          "text": "Unaweza kuiweka upya kwa ajili ya jumuiya moja: fungua **Mipangilio**, gusa **Kumbukumbu ya gumzo** chini ya **AKAUNTI & KITAMBULISHO**, gusa **Weka upya** kando ya jumuiya, soma onyo, na uguse **Weka upya** tena. Programu inakuelekeza hapa pale tu inaposema haikuweza kusoma kumbukumbu hiyo na kujaribu tena hakukusaidia."
+        },
+        {
+          "type": "p",
+          "text": "Baada ya kuweka upya, simu yako hukagua kila gumzo katika jumuiya hiyo tena tangu mwanzo, kutoka kwenye jumbe inazoshikilia, kama inavyofanya baada ya kurejesha."
+        },
+        {
+          "type": "p",
+          "text": "Onyo linasema kinachoweza kubadilika kabla hujathibitisha. Gumzo lililositishwa kwa sababu ufunguo wake ulibadilika linaweza kufunguka na ufunguo mpya. Gumzo la faragha lililopotea kutoka kwa Gumzo linaweza kurudi kama gumzo la kikundi ambalo jumuiya inaweza kulisoma. Watu uliowatia alama ya kuthibitishwa katika jumuiya hii wanarudi kuwa hawajathibitishwa. Kagua msimbo wa ufunguo, au nani yumo kwenye gumzo, kabla ya kutuma."
+        },
+        {
+          "type": "p",
+          "text": "Hii ni kwenye programu ya simu. Programu ya wavuti haina kumbukumbu ya gumzo."
+        },
+        {
+          "type": "h2",
+          "text": "Kwenye programu ya wavuti"
+        },
+        {
+          "type": "p",
+          "text": "Programu ya wavuti haikumbuki funguo. Kila unapotuma, inafunga ujumbe wako kwa ufunguo mmoja ambao jumuiya yako inaorodhesha kwa mtu huyo, na ikiwa inaorodhesha kadhaa au hakuna, ujumbe wako hautumwi. Kwa hivyo haionyeshi mstari wa kijivu wala bango, na haina **Weka alama ya kuthibitishwa**: gumzo na mtu uliyemtia alama ya kuthibitishwa kwenye simu yako halisitishwi kwenye programu ya wavuti."
+        },
+        {
+          "type": "p",
+          "text": "Bado unaweza kusoma misimbo ya ufunguo huko. **Msimbo wa ufunguo wangu** uko katika **Mipangilio**, chini ya **AKAUNTI & KITAMBULISHO**. Katika gumzo kati ya watu wawili, menyu ya **⋮** ina **Msimbo wa ufunguo**: inaonyesha msimbo wa mtu huyo, na inasema kwamba kivinjari hakikumbuki misimbo ya ufunguo."
+        },
+        {
+          "type": "h2",
+          "text": "Kile ambacho simu yako inaweza kukagua, na isichoweza"
+        },
+        {
+          "type": "p",
+          "text": "Kwa mtu ambaye hujamtia alama ya kuthibitishwa, orodha ya jumuiya yako huamua ufunguo kila unapobadilika, na simu yako inakujulisha kwa mstari wa kijivu. Kwenye simu ambayo tayari ilikuwa na gumzo, ufunguo uliobadilika huacha mstari kila mara. Simu uliyotoka kuirejesha inaweza kupotoshwa: seva inayozuia jumbe za zamani zaidi haiachi mstari."
+        },
+        {
+          "type": "p",
+          "text": "Mstari huo hauwezi kutofautisha simu mpya na ufunguo uliobadilishwa kwa hila. Ni msimbo wa ufunguo pekee unaoweza, na ni **Weka alama ya kuthibitishwa** pekee inayofanya simu yako isimame wakati ujao. Ikiwa gumzo ni muhimu kwako, kagua msimbo ana kwa ana, au kwenye simu ambapo unajua hakika ni wao, na umtie alama ya kuthibitishwa."
         }
       ]
     },
@@ -4878,8 +5754,8 @@
       "title": "Mwenendo",
       "summary": "Kile ambacho majirani wako hutengeneza na kushiriki kwingine, katika mlisho mmoja.",
       "help": "Viungo ambavyo majirani wametengeneza au kushiriki, katika mlisho mmoja. Gusa kimoja kufungua.",
-      "sourceHash": "5a5a0ba505806e0a",
-      "source-hash": "5a5a0ba505806e0a",
+      "sourceHash": "48edba7a67cbc8e2",
+      "source-hash": "48edba7a67cbc8e2",
       "section": "pulse",
       "related": [
         "home",
@@ -4895,7 +5771,11 @@
         },
         {
           "type": "p",
-          "text": "Fungua Mwenendo kutoka kwenye kadi ya **Mwenendo** kwenye **Nyumbani**: gusa chapisho, au uguse **Ona yote**. Ikiwa haipo kwenye Nyumbani kwako, irudishe kwa **Ongeza kadi** kwenye simu, au **Hariri nyumbani** kwenye programu ya wavuti. Kwenye simu unaweza pia kuifungua kutoka **Mipangilio**, chini ya **Mwenendo**."
+          "text": "Fungua **Soko** na uguse **Mwenendo** karibu na juu. Kichupo cha **Soko** kinabaki kimewaka wakati Mwenendo umefunguliwa. Kwenye programu ya wavuti pia upo kwenye menyu ya pembeni, chini ya **Soko**."
+        },
+        {
+          "type": "p",
+          "text": "Pia upo kwenye **Nyumbani**, kama kadi ya **Mwenendo**, jirani akishiriki kitu ndani ya wiki iliyopita: gusa chapisho, au uguse **Ona yote**. Ikiwa haupo kwenye Nyumbani kwako, uurudishe kwa **Ongeza kadi**. Kwenye simu unaweza pia kuufungua kutoka **Mipangilio**, chini ya **Mwenendo**."
         },
         {
           "type": "p",
@@ -4961,22 +5841,27 @@
         },
         {
           "type": "p",
-          "text": "Gusa **+ Njia** juu kabisa. Tazama \"Kushiriki chaneli zako\"."
+          "text": "Gusa **Ongeza kwenye Mwenendo** chini kulia. Mwenendo ukiwa tupu, kitufe kiko katikati ya ukurasa badala yake. Ili kushiriki chapisho, ongeza kwanza njia ambayo chapisho hilo liko: gusa **Njia zako** juu. Tazama \"Kushiriki chaneli zako\"."
+        },
+        {
+          "type": "p",
+          "text": "Kwenye jumuiya ya kimataifa, Mwenendo bado haukuombi chochote: hakuna **Ongeza kwenye Mwenendo**, na programu ya wavuti haipendekezi machapisho ya kushiriki. Hilo litasubiri hadi kuongeza huko kuwe na kanuni kwa wanachama wapya. **Njia zako** hufanya kazi huko kama kwenye jumuiya yoyote: ongeza njia na machapisho yake bado yanaingia, na unaweza kushiriki chapisho kutoka huko."
         }
       ]
     },
     {
       "slug": "learn",
-      "title": "Sehemu ya Jifunze",
+      "title": "Video: Jinsi inavyofanya",
       "summary": "Video fupi kuhusu BeanPool, na kurasa za mwongozo zinazoambatana nazo.",
-      "sourceHash": "166271998bd0833a",
-      "source-hash": "166271998bd0833a",
+      "sourceHash": "82b7f80c056f15e8",
+      "source-hash": "82b7f80c056f15e8",
       "section": "pulse",
       "related": [
         "the-pulse",
         "the-bean",
         "how-it-works",
-        "your-channels"
+        "your-channels",
+        "local-knowledge"
       ],
       "blocks": [
         {
@@ -4985,18 +5870,15 @@
         },
         {
           "type": "p",
-          "text": "Kwenye simu, fungua **Mwenendo** na uguse **Jifunze**. Kwenye programu ya wavuti, fungua Mwenendo na uguse **Jinsi inavyofanya kazi** juu kabisa. Inajumuisha:"
-        },
-        {
-          "type": "ul",
-          "items": [
-            "video kutoka BeanPool kuhusu jinsi inavyofanya kazi;",
-            "**Tafakari ya Kila Siku**, wazo fupi linalobadilika kila asubuhi. Iguse ili kufungua tafakari ya siku."
-          ]
+          "text": "Fungua **Mwenendo** na uguse **Jinsi inavyofanya kazi** juu kabisa, kwenye simu na kwenye programu ya wavuti. Ina video kutoka BeanPool kuhusu jinsi inavyofanya kazi."
         },
         {
           "type": "p",
-          "text": "Wanachama wanaweza kuongeza chaneli zao wenyewe za mafunzo kwenye Jifunze pia, kwa kuchagua mada **Jinsi inavyofanya kazi** wanapoongeza chaneli. Video hizo ni za wanachama wenyewe, si za BeanPool: kagua nani aliyechapisha video kabla ya kufuata ushauri wake."
+          "text": "Hii si **Jifunze**, kurasa za jumuiya yako yenyewe za mambo yanayostahili kujulikana kuhusu unapoishi: tazama \"Maarifa ya eneo\"."
+        },
+        {
+          "type": "p",
+          "text": "Wanachama wanaweza kuongeza chaneli zao wenyewe za mafunzo hapa pia, kwa kuchagua mada **Jinsi inavyofanya kazi** wanapoongeza chaneli. Video hizo ni za wanachama wenyewe, si za BeanPool: kagua nani aliyechapisha video kabla ya kufuata ushauri wake."
         },
         {
           "type": "h2",
@@ -5008,15 +5890,15 @@
         },
         {
           "type": "p",
-          "text": "Kwenye simu, katika njia ya Jifunze, gusa picha ya video na itacheza hapo kwenye kadi. Hakuna kinachopakiwa kutoka YouTube hadi utakapogusa. Kwenye programu ya wavuti, kugusa video huifungua kwenye YouTube katika kichupo kipya. Tazama \"Mwenendo\"."
+          "text": "Kwenye simu, chini ya **Jinsi inavyofanya kazi**, gusa picha ya video na itacheza hapo kwenye kadi. Hakuna kinachopakiwa kutoka YouTube hadi utakapogusa. Kwenye programu ya wavuti, kugusa video huifungua kwenye YouTube katika kichupo kipya. Tazama \"Mwenendo\"."
         },
         {
           "type": "p",
-          "text": "Wakati BeanPool inapotengeneza video kwa ajili ya ukurasa wa mwongozo, na ipo katika njia ya Jifunze ya jumuiya yako, ukurasa huonyesha **Tazama:** na jina la video juu kabisa. Iguse ili kufungua video kwenye YouTube. Ikiwa hakuna video ya ukurasa huo, au hauko mtandaoni, kiungo hicho hakionekani tu."
+          "text": "Wakati BeanPool inapotengeneza video kwa ajili ya ukurasa wa mwongozo, na ipo kwenye Mwenendo wa jumuiya yako chini ya **Jinsi inavyofanya kazi**, ukurasa huonyesha **Tazama:** na jina la video juu kabisa. Iguse ili kufungua video kwenye YouTube. Ikiwa hakuna video ya ukurasa huo, au hauko mtandaoni, kiungo hicho hakionekani tu."
         },
         {
           "type": "p",
-          "text": "Ni video za BeanPool zenyewe tu ndizo zinazoonekana kwenye ukurasa wa mwongozo. Video anayoongeza mwanachama kwenye Jifunze haionekani hapo kamwe, hata kama inaitwa nini."
+          "text": "Ni video za BeanPool zenyewe tu ndizo zinazoonekana kwenye ukurasa wa mwongozo. Video anayoongeza mwanachama chini ya **Jinsi inavyofanya kazi** haionekani hapo kamwe, hata kama inaitwa nini."
         },
         {
           "type": "h2",
@@ -5036,8 +5918,8 @@
       "slug": "your-channels",
       "title": "Kushiriki chaneli zako",
       "summary": "Weka chaneli zako za YouTube, blogu, Instagram na nyinginezo kwenye Mwenendo.",
-      "sourceHash": "bc8099cfeda70bea",
-      "source-hash": "bc8099cfeda70bea",
+      "sourceHash": "40a7c578cf3fdbbd",
+      "source-hash": "40a7c578cf3fdbbd",
       "section": "pulse",
       "related": [
         "the-pulse",
@@ -5053,7 +5935,7 @@
         {
           "type": "ul",
           "items": [
-            "Kwenye **Mwenendo**, gusa **+ Njia**. Kwenye simu unaweza pia kufungua **Mipangilio** na kugusa **Vituo & Maonyesho**.",
+            "Kwenye **Mwenendo**, gusa **Njia zako** juu. Kwenye simu unaweza pia kufungua **Mipangilio** na kugusa **Vituo & Maonyesho**.",
             "Gusa **+ Ongeza njia**.",
             "Chini ya **Unachapisha wapi?**, chagua tovuti husika.",
             "Andika au ubandike **Kiungo au jina lako la mtumiaji**.",
@@ -5613,6 +6495,188 @@
       ]
     },
     {
+      "slug": "local-knowledge",
+      "title": "Maarifa ya eneo",
+      "summary": "Jifunze, rafu ya jumuiya yako ya mambo yanayostahili kujulikana: kupata ukurasa, kupendekeza mmoja, kuuweka sahihi, na jinsi mmiliki au msimamizi anavyokagua kila mmoja.",
+      "sourceHash": "2705787026927df5",
+      "source-hash": "2705787026927df5",
+      "section": "commons",
+      "related": [
+        "home",
+        "the-pulse",
+        "browsing-the-market",
+        "reporting",
+        "admins-ai-assistants",
+        "gifts"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Ni nini"
+        },
+        {
+          "type": "p",
+          "text": "**Jifunze** ni mahali jumuiya yako inapohifadhi **Maarifa ya eneo**: kurasa fupi kuhusu mahali hapa, zilizoandikwa na wanachama. Jinsi uchakataji taka unavyofanya kazi kwenye jaa, nani wa kumpigia barabara ikifurika, wapi pa kupanda basi. Mmiliki au msimamizi hukagua kila ukurasa kabla ya mtu mwingine yeyote kuuona."
+        },
+        {
+          "type": "p",
+          "text": "Jifunze ipo kwenye jumuiya ya mtaa, wamiliki wake wakiwa wameiwasha. Kwenye jumuiya ya kimataifa inaonyesha kurasa chache tu za mfano kutoka Example Valley, kwa sababu yeyote anaweza kujiunga huko kwa maneno 12 na hakuna anayeweza kukagua nani anajua mahali. Jiunge na jumuiya ya mtaa ili kuitumia."
+        },
+        {
+          "type": "h2",
+          "text": "Kufungua Jifunze"
+        },
+        {
+          "type": "p",
+          "text": "Jifunze haina kichupo chake. Unaifikia kutoka:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Nyumbani:** kadi ya **Jifunze jambo la hapa**. Gusa ukurasa, au **Ona yote**. Kadi ya **Jumuiya yako** pia ina mstari kama \"mambo 6 yanayostahili kujulikana\" unaofungua Jifunze. Tazama \"Nyumbani\".",
+            "**Soko:** andika maneno kwenye kisanduku cha kutafuta. Jifunze ikiwa na kurasa zinazolingana, mstari mmoja unakaa juu ya matokeo, kama **📖 Katika Jifunze: 2 kwa \"jaa\" ›**. Uguse ili kufungua Jifunze huku maneno yako tayari yametafutwa. Kurasa za Maarifa ya eneo hazichanganywi kamwe na orodha za Soko.",
+            "**Mwenendo:** ukurasa mpya unapoingia kwenye Jifunze, Mwenendo unaonyesha kadi ndogo, **Maarifa mapya ya eneo**, mara moja kwa siku kwa kiwango cha juu. Iguse ili kufungua ukurasa. Tazama \"Mwenendo\".",
+            "**Weka tangazo:** chagua **📖 Maarifa ya eneo** ili kuandika ukurasa (tazama hapa chini). Kwenye programu ya wavuti ni kitufe kwenye paneli ya Chapisho Jipya."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Gusa **Rudi** ili kurudi ulipotoka."
+        },
+        {
+          "type": "h2",
+          "text": "Kupata ukurasa"
+        },
+        {
+          "type": "p",
+          "text": "Jifunze imepangwa kwa mada, kamwe si kwa tarehe: 🚨 Dharura, 🚰 Huduma za hapa, 🚌 Kusafiri, 🌿 Kilimo na wanyama, ⛑️ Afya na msaada, 🏞️ Mahali na historia na 💡 Vizuri kujua. Kila mada inaonyesha hadi kurasa tatu, zile zilizosaidia wanachama wengi zaidi kwanza; gusa **Ona yote** kwa zilizobaki. Chipu zilizo juu zinaonyesha mada moja kwa wakati."
+        },
+        {
+          "type": "p",
+          "text": "Andika kwenye **Tafuta kwenye Jifunze** ili kutafuta vichwa, maneno, mahali na lebo. Kama hakuna kinacholingana, gusa **Tafuta \"…\" kwenye Soko ›** ili kutafuta huko. Kwenye ukurasa, gusa lebo ili kuitafuta kwenye Jifunze."
+        },
+        {
+          "type": "p",
+          "text": "Kwenye simu, Jifunze pia inafanya kazi bila muunganisho: inaonyesha kurasa ambazo simu yako tayari inazo, pamoja na \"Haikuweza kufikia jumuiya yako; inaonyesha tulichokuwa nacho.\" Programu ya wavuti inahitaji muunganisho."
+        },
+        {
+          "type": "h2",
+          "text": "Kusoma ukurasa"
+        },
+        {
+          "type": "p",
+          "text": "Ukurasa huweka jibu kwanza: mada yake, kichwa na kinachofaa kujulikana, kisha **Wapi:** kama unahusu mahali, lebo zake na picha zake. Chini ya **Vyanzo** kuna kurasa za wavuti ambapo unaweza kukagua. Kila kimoja kinaonyesha kiko kwenye tovuti gani, na kinafunguka kwenye kivinjari chako."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Imekaguliwa** na mwezi: wakati mmiliki au msimamizi alipothibitisha ukurasa mara ya mwisho. **Imekaguliwa zaidi ya mwaka mmoja uliopita**, kwa rangi ya kaharabu, inamaanisha hakuna aliyeuthibitisha kwa zaidi ya mwaka.",
+            "**Imeandikwa na**: mwanachama aliyeandika. Mguse ili kuona wasifu wake. Ukurasa ambao mmiliki au msimamizi aliukusanya na msaidizi wao wa AI unasema **Imekusanywa na msaidizi kutoka vyanzo hapo juu. Imekaguliwa na** na jina lao.",
+            "**Imeandikwa kwa** na lugha: ukurasa uko katika lugha tofauti na ile unayotumia BeanPool.",
+            "**Huenda imepitwa na wakati.**, kwenye kisanduku cha kaharabu: mwandishi, mmiliki au msimamizi anadhani sehemu yake huenda imebadilika. Soma maelezo chini yake, na ukague vyanzo."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Kila ukurasa unaisha na mstari uleule: \"Maarifa ya eneo yameandikwa na wanachama. Kagua chanzo kabla ya kutegemea.\""
+        },
+        {
+          "type": "h2",
+          "text": "Hii ilisaidia"
+        },
+        {
+          "type": "p",
+          "text": "Kama ukurasa ulikusaidia, gusa **👍 Hii ilisaidia**. Gusa tena ili kuirudisha. Ukurasa unaonyesha wanachama wangapi ulisaidia, kama **Imesaidia 12**, na kamwe si nani. Huwezi kuigusa kwenye ukurasa wako mwenyewe."
+        },
+        {
+          "type": "h2",
+          "text": "Mwongozaji wa eneo"
+        },
+        {
+          "type": "p",
+          "text": "Mwanachama aliyeandika kurasa 3 ambazo sasa ziko kwenye Jifunze, na kila mmoja umewasaidia angalau wanachama 3, huonyesha **🗺️ Mwongozaji wa eneo**: kwenye mstari wa **Imeandikwa na** wa kurasa zake, na kwenye wasifu wake. Kurasa zilizokusanywa na msaidizi wa AI hazihesabiwi. Huondoka tena ikiwa kurasa zake zitaondoka, au ikiwa Jifunze itazimwa. Ni shukrani tu: haitoi Maharagwe na haimruhusu mtu yeyote kufanya jambo lolote zaidi."
+        },
+        {
+          "type": "h2",
+          "text": "Kumshukuru mwandishi"
+        },
+        {
+          "type": "p",
+          "text": "Chini ya ukurasa ulioandikwa na mtu mwingine, gusa kitufe chenye jina lake, kama vile **🫘 Mshukuru Ada**. Kinafungua fomu ya kawaida ya Leja ya kutuma Maharagwe, mwandishi akiwa amechaguliwa na maelezo kama **Asante kwa “Basi la kwenda mjini”** yakiwa yamejazwa. Badilisha kiasi au maelezo, kisha uitume kama zawadi yoyote ya Maharagwe yako mwenyewe. Hakuna mtu mwingine anayelipa chochote. Kitufe huonekana tu pale jumuiya yako inapotumia Maharagwe, na si kwenye ukurasa uliokusanywa na msaidizi wa AI. Tazama \"Kutuma zawadi\"."
+        },
+        {
+          "type": "h2",
+          "text": "Kupendekeza ukurasa"
+        },
+        {
+          "type": "p",
+          "text": "Gusa **＋ Pendekeza maarifa** chini ya Jifunze, au chagua **📖 Maarifa ya eneo** kwenye **Weka tangazo**. Andika kuhusu jinsi kitu kinavyofanya kazi, wapi pa kwenda au nani wa kumpigia: kamwe si kuhusu mtu binafsi, na daima kwa maneno yako mwenyewe."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Kichwa** na **Kinachofaa kujulikana** vinahitajika: weka jibu kwanza, kisha maelezo. Chagua **Mada**.",
+            "**Wapi**, viungo chini ya **Watu wanaweza kukagua hili wapi?** (hadi 5), lebo na picha ni hiari. Weka picha yako mwenyewe tu: bila picha, ukurasa unaonyesha picha ya mada yake.",
+            "Gusa **Tuma kwa wasimamizi**. Hakuna mtu mwingine anayeuona hadi mmiliki au msimamizi auangalie."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Unaweza kuwa na mapendekezo 3 yanayosubiri kwa wakati mmoja, na kutuma 5 kwa siku. Ili kupendekeza, wasifu wako unahitaji jina na picha, kama kuchapisha kwenye Soko."
+        },
+        {
+          "type": "p",
+          "text": "Jibu linakujia kama arifa: **Maarifa yako ya eneo yameingia**, au **Maarifa yako ya eneo hayakuongezwa**, pamoja na sababu na maneno yoyote aliyoongeza mmiliki au msimamizi. Arifa haisemi kamwe nani alijibu."
+        },
+        {
+          "type": "h2",
+          "text": "Mapendekezo yangu"
+        },
+        {
+          "type": "p",
+          "text": "Unapokuwa na kitu kinachosubiri, Jifunze inaonyesha mstari kama **1 chako kinasubiri msimamizi ›**. Gusa ili kuona **Mapendekezo yangu**: kila moja linasema **Jipya** au **Marekebisho** na tangu lini linasubiri. Gusa **Lirudishe** ili kuliondoa kabla halijajibiwa. Yaliyojibiwa yanabaki kwenye orodha kwa siku 30, yakiwa na alama **Imeongezwa** au **Haikuongezwa** pamoja na sababu."
+        },
+        {
+          "type": "h2",
+          "text": "Kuna kilichobadilika?"
+        },
+        {
+          "type": "p",
+          "text": "Kwenye ukurasa wowote, gusa **Kuna kilichobadilika? Pendekeza marekebisho**. Sema chini ya **Nini kilibadilika?** nini ni tofauti sasa, kama \"Jaa limefungwa Jumatatu tangu Machi\", na ubadilishe maneno ukipenda, au tuma maelezo peke yake. Mmiliki au msimamizi hukagua kwanza: ukurasa unabaki kama ulivyo hadi wakati huo. Unaweza kuwa na marekebisho moja yanayosubiri kwa kila ukurasa. Unapata jibu kama **Marekebisho yako yameingia** au **Marekebisho yako hayakutumika**."
+        },
+        {
+          "type": "p",
+          "text": "Mwandishi wa ukurasa pia anaweza kugusa **Weka alama kuwa imepitwa na wakati** na kusema kwa nini. Hilo linaweka kisanduku cha kaharabu kwenye ukurasa hadi mmiliki au msimamizi atakapoondoa alama."
+        },
+        {
+          "type": "h2",
+          "text": "Kwa wamiliki na wasimamizi"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Unachoandika mwenyewe kinaingia kwenye Jifunze mara moja: kitufe kinasema **＋ Ongeza maarifa ya eneo**, kisha **Chapisha**. Mwenendo unalitangaza.",
+            "**Za kukagua** ipo kwenye programu ya wavuti: Jifunze inaonyesha mstari kama **3 za kukagua ›**, na kengele inasema mwanachama anapopendekeza kitu. Fungua pendekezo ili kuliona kama wanachama watakavyoliona. Kwa marekebisho, unaona kilichobadilika kando ya ukurasa kama ulivyo sasa. Kisha **Idhinisha**, **Hariri kwanza**, au **Si huu** pamoja na sababu. Kuidhinisha ukurasa mpya kunauongeza kwenye Jifunze na kuutangaza kwenye Mwenendo. Rasimu kutoka kwa msaidizi wa AI inasubiri hadi utie alama kwenye **Nimefungua vyanzo na vinasema hivi.**",
+            "Kwenye ukurasa wowote: **Hariri** inaubadilisha mara moja, **Bado ni sahihi** inauthibitisha kama ulivyo na kuweka **Imekaguliwa** kuwa mwezi huu, na **Weka alama kuwa imepitwa na wakati** au **Ondoa alama** inaweka au kuondoa kisanduku cha kaharabu.",
+            "**Za kukagua** pia inaorodhesha kurasa ambazo hakuna aliyezithibitisha kwa mwaka, chini ya **Hazijakaguliwa kwa mwaka**.",
+            "Ili kuondoa ukurasa, fungua Mipangilio: chini ya **People & Safety → Triage & Moderation**, chagua **Local knowledge** kwenye **Type Filter** ya orodha ya machapisho na uufute."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Kwenye simu, Za kukagua inakuja kwenye sasisho la baadaye: tumia programu ya wavuti kwa hilo."
+        },
+        {
+          "type": "h2",
+          "text": "Kuna tatizo kwenye ukurasa"
+        },
+        {
+          "type": "p",
+          "text": "Gusa **🚩 Ripoti** chini ya ukurasa na uchague sababu, kama kwa chapisho lolote. Tazama \"Kuripoti tatizo\". Watu wanaoendesha jumuiya yako wanaliangalia, na mmiliki au msimamizi anaweza kuondoa ukurasa."
+        }
+      ]
+    },
+    {
       "slug": "enterprises",
       "title": "Miradi na biashara za pamoja",
       "summary": "Miradi ya pamoja yenye maharagwe yake yenyewe: pata moja, liunge mkono, au anza lako.",
@@ -5980,9 +7044,9 @@
         {
           "type": "ul",
           "items": [
-            "**Salio lako**, na takriban saa ngapi za msaada inazolingana nazo, kwa maharagwe 40 kwa saa.",
+            "**Salio lako**, na takriban saa ngapi za msaada inazolingana nazo, kwa maharagwe 40 kwa saa, na kikomo chako cha mkopo.",
             "**Mali za Pamoja:** hazina ya pamoja ya jumuiya yako.",
-            "**Kiwango cha Chini cha Mkopo:** jinsi unavyoweza kwenda chini ya sifuri.",
+            "**Kikomo cha mkopo:** jinsi unavyoweza kwenda chini ya sifuri, kama kiasi: 500 inamaanisha unaweza kushuka hadi −500. Tazama \"Kikomo chako cha mkopo\".",
             "Maharagwe yako mangapi yanayoshikiliwa katika makubaliano yanayoendelea, yanapokuwepo.",
             "**Mzunguko wa Jumuiya:** huonyeshwa unaposhikilia maharagwe. Tazama \"Ada ya mzunguko\".",
             "**Ahadi za miradi:** maharagwe uliyoahidi kwa miradi, ikiwa yapo.",
@@ -5991,7 +7055,7 @@
         },
         {
           "type": "p",
-          "text": "Kwenye programu ya wavuti kichupo cha Mkoba ni kifupi zaidi: **Kiwango cha Chini cha Mkopo**, **Hazina ya Pamoja**, **Tuma Maharagwe** na **Mzunguko wa Jumuiya**. Salio lako liko juu ya Leja."
+          "text": "Kwenye programu ya wavuti kichupo cha Mkoba ni kifupi zaidi: **Kikomo cha mkopo**, **Hazina ya Pamoja**, **Tuma Maharagwe** na **Mzunguko wa Jumuiya**. Salio lako liko juu ya Leja."
         },
         {
           "type": "h2",
@@ -6015,7 +7079,7 @@
         },
         {
           "type": "p",
-          "text": "Kwenye simu, gusa **ⓘ** kando ya Salio lako kwa maelezo mafupi ya salio lako na kiwango chako cha chini."
+          "text": "Kwenye simu, gusa **ⓘ** kando ya Salio lako kwa maelezo mafupi ya salio lako na kikomo chako cha mkopo. Kadi iliyo juu ya Leja inajieleza yenyewe: iguse, kwenye simu au wavuti, kwa ajili ya **Maharagwe yako na kikomo chako cha mkopo**."
         }
       ]
     },
@@ -6047,20 +7111,30 @@
         },
         {
           "type": "p",
-          "text": "Kwenye **Leja**, chini ya salio lako, upau huonyesha mahali ulipo:"
+          "text": "Kwenye **Leja**, juu kabisa, kadi inaonyesha mahali ulipo. Sentensi mbili zinatoa jumla, kwa mfano \"Unadaiwa maharagwe 50\" na \"Unaweza kutumia 450 zaidi kati ya kikomo chako cha mkopo cha 500.\""
+        },
+        {
+          "type": "p",
+          "text": "Chini yake kuna upau wenye rangi kama upinde wa mvua:"
         },
         {
           "type": "ul",
           "items": [
-            "sifuri ipo katikati;",
-            "upande wa kushoto ni **kikomo chako**, kiwango cha chini kabisa unachoweza kufika;",
-            "alama zilizo upande wa kushoto huonyesha jinsi Ofa zako zinavyokuruhusu kwenda chini zaidi;",
-            "zaidi ya **+200** upande wa kulia ndipo ada ya mzunguko inapoanzia."
+            "nukta ni mahali salio lako lilipo sasa;",
+            "**0**, katikati, ni **usawa**: umetoa kadiri ulivyopokea;",
+            "upande wa kushoto kabisa ni **kikomo chako**: kiwango cha chini kabisa ambacho salio lako linaweza kufika;",
+            "**+200** ni mahali **ada ya mwezi inaanza**: ukishikilia zaidi ya maharagwe 200, ada ndogo ya kila mwezi huanza kwenye sehemu iliyo juu yake (tazama \"Ada ya mzunguko\");",
+            "mstari mwembamba chini ya nusu ya kushoto unaonyesha kikomo chako cha mkopo kimeundwa na nini: kizuizi kilichojazwa ni mkopo uliojipatia kwa biashara, kizuizi chenye mstari wa nje ni mkopo ambao mtu anakudhamini kwa ajili yake;",
+            "sehemu yenye mistari imefungwa kwa sasa: Ofa zako zinazotumika huifungua."
           ]
         },
         {
           "type": "p",
-          "text": "Kwenye simu, gusa upau huo kwa ajili ya **Maelezo ya Kitelezi cha Mkopo**, ambayo yanaeleza kila sehemu."
+          "text": "Mstari mmoja chini ya upau hutaja sehemu, na daima kikomo chote, kwa mfano \"Kikomo cha mkopo 500: ■ Kilichopatikana kwa biashara hadi sasa 0 · □ @Jane alidhamini 500\". Kabla ya kuwa na kikomo cha mkopo, nusu ya kushoto ina mistari na inasema **bado hakuna kikomo cha mkopo**."
+        },
+        {
+          "type": "p",
+          "text": "Gusa kadi, kwenye simu au wavuti, kwa ajili ya **Maharagwe yako na kikomo chako cha mkopo**, inayoeleza kila sehemu."
         },
         {
           "type": "h2",
@@ -6068,7 +7142,7 @@
         },
         {
           "type": "p",
-          "text": "Huanzia sifuri. Hufunguka unapokamilisha biashara yako ya kwanza sokoni (biashara ya maharagwe 1 au 2 tu ni ndogo mno kuhesabiwa), au wakati mtu aliyechaguliwa kukaribisha wageni anapokudhamini. Hadi wakati huo Leja husema **Bado huna mstari wa mkopo**. Bado unaweza kufanya biashara kwa maharagwe unayoshikilia."
+          "text": "Huanzia sifuri. Hufunguka unapokamilisha biashara yako ya kwanza sokoni, hata iwe ndogo kiasi gani, au mdhamini anapokudhamini kwenye mwaliko uliokuleta au kwenye wasifu wako. Hadi wakati huo kadi husema **bado hakuna kikomo cha mkopo**. Bado unaweza kufanya biashara kwa maharagwe unayoshikilia."
         },
         {
           "type": "h2",
@@ -6088,22 +7162,18 @@
         },
         {
           "type": "p",
-          "text": "Unaweza tu kutumia kiasi cha kikomo chako cha mkopo ambacho Ofa zako zinazotumika zinaruhusu:"
+          "text": "Unaweza kutumia tu kiasi cha kikomo chako cha mkopo ambacho Ofa zako zinazotumika zinafungua. Bila Ofa inayotumika, hakuna kinachofunguka."
         },
         {
           "type": "ul",
           "items": [
-            "hakuna Ofa: huwezi kutumia chochote;",
-            "Ofa 1: hadi −200;",
-            "2: −500;",
-            "3: −1,000;",
-            "4: −1,500;",
-            "5: −2,000."
+            "Ofa moja inayotumika hufungua kila kitu ambacho watu wanakudhamini (dhamana, zawadi ya kikomo cha mkopo, kima cha chini kinachojulikana) na 200 za kwanza ulizojipatia.",
+            "Ulichojipatia kwa biashara hufunguka kwa hatua: Ofa 2 hufungua 500 yake, 3 hufungua 1,000, 4 hufungua 1,500 na 5 hufungua 2,000."
           ]
         },
         {
           "type": "p",
-          "text": "Mstari ulio chini ya upau hukuambia, kwa mfano \"Weka ofa ili kufungua mstari wako wa mkopo\"."
+          "text": "Kadi hukueleza kilichofunguka. Kwa mfano: \"Unaweza kutumia 380 zaidi: Ofa yako inayotumika inafungua 500 ya kikomo chako cha mkopo cha 900.\", na chini yake \"400 imefungwa kwa sasa. Ofa moja zaidi inayotumika itafungua 800 kati ya 900 yako, na Ofa 3 zinazotumika zitafungua yote.\" Bila Ofa inayotumika inasema, kwa mfano, \"Kikomo chako cha mkopo cha 500 kimelala. Weka Ofa moja na kitafunguka chote.\""
         },
         {
           "type": "h2",
@@ -6180,7 +7250,7 @@
         {
           "type": "ul",
           "items": [
-            "Unahitaji kuwa umekamilisha biashara sokoni. Biashara ya maharagwe 1 au 2 tu ni ndogo mno kuhesabiwa.",
+            "Unahitaji kuwa umekamilisha biashara sokoni, hata iwe ndogo kiasi gani.",
             "Unaweza tu kutoa maharagwe unayoshikilia. Zawadi haiwezi kamwe kukupeleka chini ya sifuri."
           ]
         },
@@ -6415,6 +7485,10 @@
         },
         {
           "type": "p",
+          "text": "Kwenye **Leja**, kadi iliyo juu inaweka alama ya **+200** kwenye upau wake: **ada ya mwezi inaanza**. Ukishikilia zaidi ya 200, kadi inasema hivyo, kwa mfano \"Maharagwe 400 yako yako juu ya 200. Ada ndogo ya kila mwezi kwayo huenda kwa Mali za Pamoja: takriban 4.50 mwezi huu.\" Gusa kadi kwa ajili ya **Maharagwe yako na kikomo chako cha mkopo**: sehemu yake **Ada mbili** inatoa kila kiwango."
+        },
+        {
+          "type": "p",
           "text": "Kwenye **Leja**, **Mkoba**, kisanduku cha **Mzunguko wa Jumuiya** huonyesha takriban kiasi gani utakacholipa mwezi huu. Huonekana pale tu unaposhikilia maharagwe. Zaidi ya maharagwe 1,000 hugeuka rangi ya kahawia/kaharabu. Kwenye simu inapendekeza pia kutumia baadhi, na unaweza kuigusa kwa ajili ya **Mzunguko wa Mfumo**, ambayo inaeleza ada hiyo."
         },
         {
@@ -6436,7 +7510,8 @@
         "your-area",
         "pin-locations",
         "blocking",
-        "messages"
+        "messages",
+        "other-communities"
       ],
       "blocks": [
         {
@@ -6504,7 +7579,8 @@
             "**Mahali (simu):** katika Mipangilio, chini ya **Mipangilio ya Programu**, washa **Mahali** ili kutumia nafasi yako kwa ajili ya ramani na machapisho ya karibu. Ili kuizima, ibadilishe katika mipangilio ya simu yako mwenyewe; programu inakuonyesha jinsi ya kufanya. Kwenye kivinjari cha wavuti hakuna swichi kama hiyo: kivinjari hukuuliza, na kukumbuka jibu lako.",
             "**Eneo lako** (kwenye jumuiya ya kimataifa): katika Mipangilio, chini ya **Eneo lako**, tazama eneo ulilotoa, takriban kilomita 10 kuzunguka mji au nambari mbili, au **Halijawekwa**. **Futa** huondoa hilo. Chini yake, **Uko takriban wapi?** huweka jipya kwa **Tumia mahali nilipo** au **Andika mji au mtaa**, na **Ghairi** (kwenye kivinjari, **← Rudi kwenye Mipangilio**) huliacha kama lilivyo. Ni eneo lililokadiriwa pekee linalotumwa. Wanachama wengine huona uko umbali gani, na kura ya maoni unayotengeneza huonyeshwa katika eneo lako. Bila moja, unaona orodha mpya zaidi duniani kote, na wanachama wa karibu hawataona kura ya maoni unayotengeneza kwenye orodha yao, ingawa bado wanaweza kuipata kwa kutafuta. Tazama \"Eneo lako\".",
             "**Kifuli cha Programu:** huomba kufuli ya skrini ya simu yako (PIN yake, mchoro, nenosiri, alama ya kidole au uso) wakati programu inapofunguka, na unaporudi kwake baada ya sekunde 15 au zaidi ukiwa mbali. Kufuli hiyo hufunika skrini za programu na madirisha ibukizi. Kwenye iPhone pia hufunga ukurasa wa wavuti ambao programu iliufungua, kama vile Mipangilio ya jumuiya yako kutoka **Dhibiti**. Haiwezi kufunika ukurasa wa wavuti ambao programu iliufungua kwenye simu ya Android, ambao hufunguka nje ya programu, au paneli ya kushiriki kitu kwenye simu zote mbili: zifunge kabla ya kuweka simu yako chini. Mipangilio ya jumuiya yako, iliyofunguliwa kutoka **Dhibiti**, inakuondoa baada ya dakika 15 bila kutumika. Wakati Kifuli cha Programu kimewashwa, programu huwa tupu unapoondoka, na inarudi unaporudi. Inahitaji kufuli ya skrini kwenye simu: bila moja hakuna chochote cha kuuliza.",
-            "**Chaneli:** chochote unachoshiriki kwenye Mwenendo huonyeshwa pamoja na jina lako, kwa kila mtu katika jumuiya yako. Tazama \"Kushiriki chaneli zako\"."
+            "**Chaneli:** chochote unachoshiriki kwenye Mwenendo huonyeshwa pamoja na jina lako, kwa kila mtu katika jumuiya yako. Tazama \"Kushiriki chaneli zako\".",
+            "**Watu wa jumuiya nyingine:** hakuna mtu wa jumuiya nyingine anayeweza kukupata kwa jina lako isipokuwa uwashe **Watu wa jumuiya nyingine wanaweza kunipata kwa jina**, chini ya kadi yako ya anwani. Imezimwa hadi utakapoiwasha. Hata hivyo, lazima waandike jina lako kamili: hakuna anayeona orodha. Kadi na swichi zipo tu pale ambapo jumuiya yako inapokea ujumbe kutoka jumuiya nyingine. Tazama \"Watu wa jumuiya nyingine\"."
           ]
         },
         {

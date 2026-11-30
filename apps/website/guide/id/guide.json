@@ -1,8 +1,8 @@
 {
   "schema": 2,
-  "version": 8,
+  "version": 9,
   "language": "id",
-  "hash": "4d292b7040b62e87cc820be75aa98f69c92a76d430872db27fcaeee96bc544be",
+  "hash": "484d9db04438a00389699932433cc02f00b87a22c245a897defce7007b40e9bd",
   "sections": [
     {
       "id": "about",
@@ -44,6 +44,7 @@
         "your-shop",
         "my-deals",
         "a-deal-step-by-step",
+        "bills",
         "when-a-deal-goes-wrong"
       ]
     },
@@ -60,11 +61,15 @@
     {
       "id": "talk",
       "title": "Obrolan",
-      "summary": "Pesan, grup dan obrolannya, orang dan teman, obrolan acara, membisukan, sebutan, dan kunci yang berubah.",
+      "summary": "Pesan, pesan suara, forum, grup dan obrolannya, orang dan teman, kontak pribadimu, orang dari komunitas lain, obrolan acara, membisukan, sebutan, dan kunci yang berubah.",
       "slugs": [
         "messages",
+        "voice-messages",
+        "forum",
         "groups",
         "people",
+        "contacts",
+        "other-communities",
         "event-chat",
         "mute",
         "mentions",
@@ -74,7 +79,7 @@
     {
       "id": "pulse",
       "title": "Kabar",
-      "summary": "Apa yang dibagikan tetangga, video Belajar, dan menambahkan saluranmu sendiri.",
+      "summary": "Apa yang dibagikan tetangga, video Cara kerja, dan menambahkan saluranmu sendiri.",
       "slugs": [
         "the-pulse",
         "learn",
@@ -84,12 +89,13 @@
     {
       "id": "commons",
       "title": "Sarana Bersama",
-      "summary": "Keputusan dan pemungutan suara, kacang bersama, grupmu, usaha dan pengurus. Jajak pendapat dan acara juga ada di sini; kamu menemukannya di Pasar.",
+      "summary": "Keputusan dan pemungutan suara, kacang bersama, grupmu, usaha dan pengurus, dan Pengetahuan lokal di Belajar. Jajak pendapat dan acara juga ada di sini; kamu menemukannya di Pasar.",
       "slugs": [
         "decisions",
         "proposing-a-decision",
         "polls",
         "events",
+        "local-knowledge",
         "enterprises",
         "keepers",
         "commons-fund"
@@ -206,7 +212,7 @@
           "type": "ul",
           "items": [
             "Hadiah hanya dapat berasal dari kacang yang kamu miliki. Hadiah tidak pernah bisa membuat saldomu berada di bawah nol.",
-            "Kamu dapat mengirim hadiah setelah kamu menyelesaikan suatu transaksi di pasar. Transaksi yang hanya bernilai 1 atau 2 kacang terlalu kecil untuk dihitung.",
+            "Kamu dapat mengirim hadiah setelah kamu menyelesaikan suatu transaksi di pasar, sekecil apa pun.",
             "Hadiah tidak dikenakan biaya."
           ]
         },
@@ -220,7 +226,7 @@
         },
         {
           "type": "p",
-          "text": "Batas kreditmu dimulai dari nol. Batas ini terbuka saat kamu menyelesaikan transaksi pertamamu di pasar (transaksi yang hanya bernilai 1 atau 2 kacang terlalu kecil untuk dihitung). Seseorang yang dipilih komunitasmu untuk menyambut pendatang baru juga dapat memberimu permulaan kecil dengan menjaminmu: 25, 50, atau 100 kacang."
+          "text": "Batas kreditmu dimulai dari nol. Batas ini terbuka saat kamu menyelesaikan transaksi pertamamu di pasar, sekecil apa pun. Seseorang yang dipilih komunitasmu untuk menyambut pendatang baru juga dapat memberimu permulaan kecil dengan menjaminmu: 25, 50, atau 100 kacang."
         },
         {
           "type": "p",
@@ -242,17 +248,13 @@
         },
         {
           "type": "p",
-          "text": "Kepercayaan menentukan seberapa dalam kamu **bisa** mencapai saldo negatif. Penawaran aktifmu menentukan seberapa dalam kamu **boleh** menggunakannya saat ini. Kamu mendapatkan nilai yang lebih kecil di antara keduanya."
+          "text": "Kamu hanya dapat menggunakan batas kreditmu sebanyak yang dibuka oleh Penawaran aktifmu. Tanpa Penawaran aktif, tidak ada yang terbuka."
         },
         {
           "type": "ul",
           "items": [
-            "Tanpa Penawaran aktif: kamu tidak dapat berada di bawah nol.",
-            "1 Penawaran: hingga 200 di bawah nol.",
-            "2 Penawaran: hingga 500.",
-            "3 Penawaran: hingga 1.000.",
-            "4 Penawaran: hingga 1.500.",
-            "5 Penawaran: hingga 2.000."
+            "Satu Penawaran aktif membuka semua yang dijamin orang lain untukmu (jaminan, hadiah batas kredit, batas dasar yang diketahui) dan 200 pertama yang kamu peroleh.",
+            "Yang kamu peroleh lewat transaksi terbuka bertahap: 2 Penawaran membuka 500 darinya, 3 membuka 1.000, 4 membuka 1.500 dan 5 membuka 2.000."
           ]
         },
         {
@@ -652,7 +654,7 @@
         },
         {
           "type": "p",
-          "text": "Sebuah hadiah memerlukan dua hal. Kamu harus telah menyelesaikan suatu transaksi di pasar (transaksi 1 atau 2 kacang terlalu kecil untuk dihitung), dan kamu hanya bisa memberikan kacang yang kamu miliki. Hadiah tidak pernah bisa membuat saldomu berada di bawah nol."
+          "text": "Sebuah hadiah memerlukan dua hal. Kamu harus telah menyelesaikan suatu transaksi di pasar, sekecil apa pun, dan kamu hanya bisa memberikan kacang yang kamu miliki. Hadiah tidak pernah bisa membuat saldomu berada di bawah nol."
         },
         {
           "type": "h2",
@@ -1004,21 +1006,21 @@
         },
         {
           "type": "h2",
-          "text": "Getting started"
+          "text": "Selamat datang dan tur"
         },
         {
           "type": "p",
-          "text": "Beranda anggota baru dimulai dengan kondisi hampir kosong: satu kartu, **Memulai**, di antara **Membutuhkanmu** dan **Komunitas Anda** (di komunitas global, **Temukan komunitas Anda** tetap berada di atasnya). Kartu itu berbunyi \"Ini adalah Beranda Anda. Anda yang menentukan apa yang muncul di sini. Sebelum mulai, lihat tab lain sekilas.\""
+          "text": "Beranda anggota baru sudah berisi kartu sejak detik pertama (lihat di bawah). Yang pertama adalah **Selamat datang**, di antara **Perlu tindakan Anda** dan kartu lainnya (di komunitas global, **Temukan komunitas Anda** tetap di atasnya). Kartu ini menyebut komunitas tempatmu berada dan siapa yang mengundangmu, dengan **Sapa ›** untuk membuka obrolan dengannya. Pemilik yang sendirian di komunitas baru dan tidak diundang siapa pun melihat \"Kamu orang pertama di sini.\" sebagai gantinya, dengan **Undang seseorang ›** di tempat ia bisa mengundang. **Selamat datang** hilang saat tur selesai atau dilewati, saat kamu mengetuk **Nanti saja**, atau tujuh hari setelah kamu bergabung, mana yang lebih dulu."
         },
         {
           "type": "ul",
           "items": [
-            "**Look around** memulai tur singkat. Sebuah bilah di bagian bawah layar memindahkan aplikasi ke setiap tab secara bergiliran dan menjelaskan fungsinya, satu atau dua kalimat per langkah, dengan keterangan seperti **Step 2 of 8** di atasnya (jumlahnya tergantung pada aplikasi dan tab komunitasmu). Ketuk **Lanjut** untuk melanjutkan, atau **Lewati** untuk berhenti. Tab di balik bilah berfungsi seperti biasa: ketuk apa saja, atau ketuk tab lain dan tur akan mengikutimu ke sana.",
-            "Langkah terakhir kembali ke Beranda: **Add your first cards**. Ketuk sebuah kartu untuk memasangnya di Beranda, atau **More cards** untuk melihat seluruh daftar. Ketuk **Selesai**. Jika kamu tidak memilih apa pun, Beranda dimulai dengan lima kartu biasa (di bawah).",
-            "**Lewati**, pada kartu atau bilah, akan mengakhiri tur. Jika kamu belum memasang kartu sendiri di Beranda, kamu akan diberikan lima kartu biasa. Jika sudah (dari **Tambah kartu**, atau pilihan pada langkah terakhir tur), Beranda akan mempertahankan kartu-kartu yang kamu pilih.",
+            "**Ikuti tur ›** memulai tur singkat. Sebuah bilah di bagian bawah layar memindahkan aplikasi ke setiap tab secara bergiliran dan menjelaskan fungsinya, satu atau dua kalimat per langkah, dengan keterangan seperti **Step 2 of 8** di atasnya (jumlahnya tergantung pada aplikasi dan tab komunitasmu). Ketuk **Lanjut** untuk melanjutkan, atau **Lewati** untuk berhenti. Tab di balik bilah berfungsi seperti biasa: ketuk apa saja, atau ketuk tab lain dan tur akan mengikutimu ke sana.",
+            "Langkah terakhir kembali ke Beranda dan berkata \"Itulah turnya. Beranda dimulai dengan beberapa kartu. Tambah kartu dan Atur ada di bagian paling bawah.\" Ketuk **Selesai**.",
+            "**Lewati** di bilah, atau **Nanti saja** di **Selamat datang**, mengakhiri tur. Dengan cara apa pun, **Selamat datang** hilang dari Beranda dan tidak ada yang ditambahkan: kartumu sudah ada di sana.",
             "Tur tidak pernah dimulai dengan sendirinya. Jika kamu menutup aplikasi di tengah jalan, kartu akan bertuliskan \"Pick up the tour at step 3\".",
             "Selesai atau Lewati disimpan di akunmu, sehingga kartu tersebut tidak muncul kembali di ponsel atau browser kamu yang lain. Untuk melihat tur lagi, ketuk **?** di bagian atas dan **Ikuti tur lagi**.",
-            "Jika kamu sudah mengatur Berandamu sebelum tur ada, tidak ada yang berubah untukmu. **Memulai** ada di **Tambah kartu**, di bawah **Memulai**, jika kamu menginginkannya."
+            "Jika kamu sudah mengatur Berandamu sebelum tur ada, tidak ada yang berubah untukmu."
           ]
         },
         {
@@ -1038,7 +1040,7 @@
         },
         {
           "type": "p",
-          "text": "Di ponsel dan di web app, Berandamu adalah daftar kartu yang kamu pilih. Setelah tur, lima kartu biasa adalah: **Langkah pertama**, **Tips**, **Baru di Pasar** (**Di dekat Anda** di komunitas global), **Mendatang**, dan **Dari komunitas Anda**. **Apa minat Anda?** dan **Cara masuk kembali** juga ikut disertakan, dan hanya muncul jika ada hal yang perlu disampaikan. **Membutuhkanmu** selalu berada di paling atas dan **Komunitas Anda** selalu di paling bawah."
+          "text": "Di ponsel dan di web app, Berandamu adalah daftar kartu yang kamu pilih. Beranda anggota baru dimulai dengan daftar ini, dengan urutan ini: **Selamat datang**, **Cara masuk kembali**, **Baru di Pasar** (**Di dekat Anda** di komunitas global), **Langkah pertama**, **Apa minat Anda?**, **Mendatang**, **Kabar**, **Kacang Anda**, **Diminta di dekat Anda**, **Kesepakatan Anda**, **Grup Anda**, **Keputusan**, **Dari komunitas Anda**, **Baru bergabung**, **Tips** dan **Matahari dan bulan**. Setiap kartu hanya tampil selama ada yang perlu disampaikan, jadi di hari pertama kamu melihat beberapa saja, dan yang lain muncul di tempatnya saat ada isinya. Di komunitas global tidak ada **Kacang Anda**, **Kesepakatan Anda**, atau **Keputusan**. **Perlu tindakan Anda** selalu di atas dan **Komunitas Anda** selalu di bawah. Aplikasi web menyusun urutan yang sama di kolom-kolomnya."
         },
         {
           "type": "ul",
@@ -1049,7 +1051,7 @@
             "**Matahari dan bulan** menanyakan lokasi mana yang akan digunakan sebelum ditambahkan: **Komunitas Anda** (pilihan umum) atau **Wilayahmu**.",
             "Beranda menampung paling banyak 24 kartu. Saat sudah penuh, daftar akan memberi tahu demikian, dan kamu perlu menghapus satu kartu untuk menambahkan kartu lainnya.",
             "Kartu-kartumu disimpan di akunmu, sehingga kartu tersebut mengikutimu ke ponsel dan browser kamu yang lain. Jika server komunitasmu belum diperbarui, kartu akan tetap berada di ponsel ini atau di browser ini, dan **Edit beranda** berbunyi \"Server komunitas Anda memerlukan pembaruan sebelum kartu Anda disinkronkan ke perangkat lain.\" Kartu-kartu tersebut dikirimkan kembali setiap kali kamu membuka Beranda.",
-            "Jika kamu sudah pernah memindahkan atau menyembunyikan kartu sebelum perubahan ini, Berandamu tetap mempertahankan urutanmu, tanpa kartu yang telah kamu sembunyikan. Jika belum, kamu akan melihat **Memulai** sendirian, dan **Lewati** atau **Selesai** pada tur akan memberimu lima kartu tersebut, atau kartu yang kamu pilih (di atas). Jika kamu bergabung lebih dari seminggu yang lalu, Beranda juga memberi tahu sekali, di bawah **Memulai** saat pertama kali dibuka: \"Beranda kini dimulai dengan lebih sedikit kartu. Tambah kartu memunculkan kembali sisanya.\""
+            "Jika kamu sudah pernah memindahkan atau menyembunyikan kartu sebelum perubahan ini, Berandamu tetap mempertahankan urutanmu, tanpa kartu yang telah kamu sembunyikan. Jika belum, kamu melihat daftar di atas."
           ]
         },
         {
@@ -1086,9 +1088,9 @@
             "**Pencarian tersimpan:** iklan yang cocok dengan kata-kata pilihanmu. Kamu bisa memiliki hingga lima pencarian. Baris pertamanya adalah kata-katamu dan jaraknya, seperti \"eggs · within 5 km\". Kemudian muncul hingga empat iklan, masing-masing membuka iklan tersebut; **Lihat lainnya** membuka Pasar dengan kata-katamu yang sudah terpasang di pencariannya. Kartu ini menemukan apa yang ditemukan oleh pencarian Pasar, sehingga \"telur\" juga menemukan iklan dengan kata-kata yang maknanya kurang lebih sama. Ketika tidak ada yang cocok, kartu akan memberi tahu demikian, seperti \"No eggs within 5 km right now\". Pencarian yang baru saja kamu tambahkan atau ubah tanpa koneksi internet akan bertuliskan \"Muncul saat komunitas Anda merespons\" sampai server komunitasmu merespons. Untuk mengubah kata-katanya, ketuk **…** lalu **Pengaturan…**: kartu akan tetap berada di posisinya.",
             "**Grupmu:** grup dan obrolanmu, dengan jumlah pesan yang belum dibaca.",
             "**Baru bergabung:** orang-orang yang bergabung minggu ini. Di komunitas lokal kartu ini menampilkan nama dan foto. Di komunitas global kartu ini hanya menampilkan jumlah, berdasarkan wilayah, dan tanpa nama.",
-            "**Kabar:** postingan yang dibagikan oleh tetangga dari saluran eksternal seperti YouTube dan blog, dengan kategori berbintang terlebih dahulu. Ketuk **Lihat semua** untuk membuka Kabar.",
+            "**Kabar:** postingan yang dibagikan oleh tetangga dari saluran eksternal seperti YouTube dan blog, dengan kategori berbintang terlebih dahulu. Menampilkan hingga tiga postingan dari seminggu terakhir, dan tidak ada jika tidak ada yang dibagikan. Di web app, tiap postingan punya gambar mini, judul, siapa yang membagikan, dan kapan; pada kartu lebar (480 px ke atas), berupa ubin dua per baris. Ketuk **Lihat semua** untuk membuka Kabar. Beranda anggota baru memilikinya, setelah **Mendatang**.",
             "**Matahari dan bulan:** bulan malam ini serta matahari terbit dan terbenam hari ini, dalam satu baris, seperti \"🌔 Waxing gibbous, 72% · Sunrise 6:12 · Sunset 17:48\". Ponsel atau browsermu menghitungnya sendiri: kartu ini tidak meminta apa pun dari server komunitasmu. Kartu ini menggunakan lokasi komunitasmu, dibulatkan ke sekitar satu kilometer, atau wilayahmu jika komunitasmu tidak memiliki lokasi (di komunitas global selalu wilayahmu). Di komunitas global, ponsel juga dapat menggunakan lokasi terakhirnya, tetapi hanya jika kamu sudah mengizinkan aplikasi menggunakan lokasimu: aplikasi tidak pernah memintanya secara paksa. Jika kamu mengetik kotamu di **Temukan komunitas Anda**, ponsel menggunakan kota tersebut sebagai gantinya. Untuk menggunakan wilayahmu meskipun komunitasmu memiliki lokasi, ketuk **…** lalu **Pengaturan…** dan pilih **Wilayahmu**. Waktu ditampilkan berdasarkan jam di ponsel atau komputermu sendiri, jadi saat kamu bepergian kamu melihatnya dalam waktumu sendiri. Bulan digambarkan sebagaimana terlihat dari sisi khatulistiwa tersebut. Jika matahari tidak terbit atau terbenam hari ini, kartu akan memberi tahu demikian, seperti \"Matahari bersinar sepanjang hari\" atau \"Tidak ada matahari terbenam hari ini\". Jika tidak ada lokasi yang diketahui, kartu tidak akan muncul, dan **Edit beranda** berbunyi \"Belum ada yang dapat ditampilkan: lokasi belum diketahui.\" Pembaca layar membacanya dalam kata-kata, seperti \"Moon waxing gibbous, 72 percent lit. Sunrise 6:12 am. Sunset 5:48 pm.\"",
-            "**Kacang Anda:** saldo dan batas kreditmu (ruang untuk berbelanja). Tidak ada di komunitas global. Di sana ponsel menampilkan contoh kartu sebagai gantinya: kegunaan Kacang di komunitas lokal, dan **Lihat contoh buku kas**. Kartu ini muncul setelah tur selesai atau dilewati (selama **Memulai** muncul, langkah Buku kas pada tur menampilkan contoh), dan tetap ada sampai kamu mengetuk **Sembunyikan kartu ini**, bahkan setelah **Langkah pertama** hilang.",
+            "**Kacang Anda:** saldo dan batas kreditmu (ruang untuk berbelanja). Tidak ada di komunitas global. Di sana ponsel menampilkan contoh kartu sebagai gantinya: kegunaan Kacang di komunitas lokal, dan **Lihat contoh buku kas**. Kartu ini muncul setelah tur selesai atau dilewati (selama **Selamat datang** muncul, langkah Buku kas pada tur menampilkan contoh), dan tetap ada sampai kamu mengetuk **Sembunyikan kartu ini**, bahkan setelah **Langkah pertama** hilang.",
             "**Dari komunitas Anda:** pengumuman dan pemberitahuan dari admin komunitasmu.",
             "**Kembangkan komunitas Anda:** memungkinkanmu mengundang anggota baru setelah Penawaran pertamamu, jika undangan diaktifkan. Tidak ada di komunitas global. Di ponsel, jika hanya admin yang mengundang, kartu ini hanya ditampilkan untuk pemilik atau admin. Di web app, kartu ini tidak ditampilkan sama sekali.",
             "**Komunitas Anda:** kartu terakhir, diberi judul sesuai nama komunitasmu (**Komunitas global** di komunitas global). Kartu ini menampilkan jumlah anggota dan transaksi bulan ini; di komunitas global, anggotanya dan berapa banyak komunitas yang terdaftar. Kartu ini memiliki **Tambah kartu** dan **Edit beranda**. Kartu ini selalu berada di bagian bawah dan tidak dapat dipindahkan atau dihapus."
@@ -1096,7 +1098,7 @@
         },
         {
           "type": "p",
-          "text": "Di ponsel, ketika komunitasmu telah berpindah ke alamat baru, sebuah kartu di atas semua kartu ini akan menanyakan apakah ingin menggunakannya: lihat \"When your community moves to a new address\" di \"More than one community\"."
+          "text": "Di ponsel, ketika ponselmu sudah pindah sendiri ke alamat lain komunitasmu, satu baris di atas semua kartu ini memberitahukannya, sekali saja (tetapi tidak saat ponsel kembali ke alamat utama): lihat \"Jika komunitasmu mengganti alamatnya\" di \"Lebih dari satu komunitas\"."
         },
         {
           "type": "h2",
@@ -1109,7 +1111,7 @@
         {
           "type": "ul",
           "items": [
-            "**Membutuhkanmu**, **Memulai**, dan **Komunitas Anda**. **Memulai** memiliki tombol **Lewati** sebagai gantinya.",
+            "**Membutuhkanmu**, **Selamat datang**, dan **Komunitas Anda**. **Selamat datang** memiliki tombol **Nanti saja** sebagai gantinya.",
             "**Cara masuk kembali**, di ponsel. Kartu ini memiliki tanda **✕** sendiri.",
             "**Temukan komunitas Anda**, selama 30 hari pertamamu di komunitas global."
           ]
@@ -1149,7 +1151,7 @@
             "**＋ Tambah kartu** muncul pertama. Ini membuka daftar yang sama dengan **Tambah kartu** di Beranda.",
             "Kemudian menyusul kartu-kartu di Berandamu, sesuai urutanmu. Masing-masing memiliki panah atas dan bawah serta tombol **…** tersendiri (Pengaturan…, Pindah ke atas, Pindah ke bawah, Hapus). Pencarian tersimpan dicantumkan berdasarkan kata-katanya, dan berdasarkan **Penawaran** atau **Permintaan** jika hanya mencari salah satunya, seperti \"telur\" atau \"Needs · eggs\", sehingga dua pencarian menjadi dua baris berbeda.",
             "Kartu yang belum memiliki informasi saat ini bertuliskan **Belum ada yang dapat ditampilkan**. **Tips** bertuliskan **Semua tips sudah dilihat** setelah kamu melihat semua tips, dan **Matahari dan bulan** bertuliskan **Belum ada yang dapat ditampilkan: lokasi belum diketahui.** jika tidak ada lokasi rujukan.",
-            "Ketuk **Atur ulang ke awal** untuk kembali ke lima kartu biasa.",
+            "**Atur ulang ke awal**, di bawah kartu terakhir, mengembalikan daftar yang dimiliki anggota baru saat mulai (tanpa **Selamat datang**), lalu kartu yang kamu buat sendiri, seperti pencarian tersimpan, obrolan, atau **Alatmu**, sesuai urutanmu. Beranda menampilkan \"Beranda kembali seperti semula.\" dengan **Urungkan**, yang mengembalikan Beranda yang kamu miliki sebelumnya.",
             "Tidak ada sakelar tombol dan tidak ada daftar tersembunyi: kartu yang kamu hapus ada di **Tambah kartu**.",
             "Hanya kartu yang dapat ditampilkan komunitasmu yang dicantumkan, di ponsel dan di web app. Misalnya, daftar komunitas global tidak memiliki **Kacang Anda** atau **Kesepakatan Anda**: di sana, Buku kas dan **Kesepakatan Saya** menampilkan contoh dari komunitas lokal sebagai gantinya.",
             "**Membutuhkanmu** selalu berada di bagian paling atas, dan **Komunitas Anda** selalu berada di bagian paling bawah.",
@@ -1235,7 +1237,7 @@
         },
         {
           "type": "p",
-          "text": "Tidak punya undangan, tapi ada komunitas di dekatmu? Bergabunglah dengan komunitas global, lalu minta komunitas itu untuk mengizinkanmu masuk: setiap anggotanya bisa mengizinkanmu, atau, di komunitas yang hanya adminnya yang mengundang, adminnya yang bisa mengizinkanmu. Lihat \"Finding a community near you\"."
+          "text": "Tidak punya undangan, tapi ada komunitas di dekatmu? Bergabunglah dengan komunitas global, lalu minta komunitas itu untuk mengizinkanmu masuk: setiap anggotanya bisa mengizinkanmu, atau, di komunitas yang hanya adminnya yang mengundang, adminnya yang bisa mengizinkanmu. Sudah menjadi anggota di suatu tempat, dan meminta dari **Beranda** web app? Kartu menunggunya juga punya **Beri tahu saya saat mereka menjawab**, dan jawaban ya muncul di lonceng. Lihat \"Finding a community near you\"."
         },
         {
           "type": "p",
@@ -1538,6 +1540,24 @@
         {
           "type": "p",
           "text": "Kamu tetap menjadi anggota komunitas global, dan dapat berpindah di antara keduanya: lihat \"More than one community\"."
+        },
+        {
+          "type": "h2",
+          "text": "Di web app"
+        },
+        {
+          "type": "p",
+          "text": "Kamu juga bisa meminta dari kartu **Temukan komunitasmu** di **Beranda** web app, lalu menunggu di sana."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Selama menunggu, kartu menunggu punya **Beri tahu saya saat mereka menjawab**. Ketuk **Beri tahu saya**, dan browser-mu bertanya dulu; lalu **Kami akan memberitahumu di sini saat {name} menjawab.** Komunitas yang kamu tanya memberi tahu browser ini sendiri, bahkan saat halaman ditutup, dan tidak ada yang lain. Komunitas yang kamu ikuti tidak menyimpan apa pun dari permintaanmu.",
+            "Di iPhone, ini hanya berfungsi dari Layar Utama, dan kartunya menjelaskan caranya. Jika sebuah browser tidak bisa diberi tahu, kartunya mengatakannya, dengan **Dapatkan aplikasinya** lebih dulu di ponsel; Beranda tetap memeriksa jawabannya setiap beberapa menit selama terbuka.",
+            "Mengetuk notifikasi membuka **Beranda** di komunitas itu pada kartunya, dengan **Gabung** dan namanya. Notifikasi yang bukan berasal dari komunitas itu tidak membuka apa pun dan mengatakannya.",
+            "Lonceng di atas juga menampilkan **🎉 {name} menjawab ya.** sampai kamu mengetuknya atau **Gabung**. Mengetuknya membuka tempat yang sama.",
+            "**Gabung** membuka halaman komunitas di browser ini dan membawa akunmu: 12 kata yang sama. Saat permintaanmu dijawab dan dipakai, dibatalkan, atau tidak lagi terbuka, browser ini berhenti diberi tahu."
+          ]
         },
         {
           "type": "h2",
@@ -2630,19 +2650,17 @@
         },
         {
           "type": "h2",
-          "text": "Ketika komunitasmu berpindah ke alamat baru"
+          "text": "Jika komunitasmu mengganti alamatnya"
         },
         {
           "type": "p",
-          "text": "Suatu komunitas dapat berpindah ke alamat baru: misalnya, dari nomor servernya (seperti 203.0.113.5) ke sebuah nama. Di ponsel, Beranda kemudian menampilkan kartu di bagian atas: **Komunitas ini juga berada di beans.example.org. Gunakan alamat itu mulai sekarang?** Kartu ini hanya muncul setelah ponselmu memeriksa dengan server komunitas bahwa alamat baru tersebut adalah komunitas yang sama."
+          "text": "Sebuah komunitas bisa menjawab di lebih dari satu alamat, dan pemiliknya memilih mana yang menjadi alamat utamanya."
         },
         {
           "type": "ul",
           "items": [
-            "Ketuk **Gunakan alamat baru**. Ponselmu berpindah ke sana bersama apa yang disimpannya untuk komunitas tersebut, termasuk pesan-pesanmu, dan membuka komunitas itu kembali, seperti saat kamu beralih komunitas.",
-            "Ketuk **Jangan sekarang**, dan kartu akan menanyakannya lagi dalam 7 hari. Ponselmu tidak pernah berpindah sendiri tanpa izin.",
-            "Jika alamat baru merespons sebagai komunitas yang berbeda, aplikasi bertuliskan **Ponsel ini tetap di posisinya**, dan mempertahankan alamat yang dimilikinya. Jika pemeriksaan tidak dapat dilakukan, aplikasi bertuliskan **Tidak ada yang berubah. Coba lagi sebentar lagi.**",
-            "Jika alamat lama berhenti merespons sebelum ponselmu mengetahui alamat yang baru, tidak ada yang dapat memberi tahu ponselmu ke mana komunitas itu berpindah. Tanyakan kepada pemiliknya untuk mendapatkan alamat baru, lalu ketuk ikon kacang, lalu **Tambah komunitas**, dan ketikkan alamatnya di sana."
+            "**Di ponsel, kamu tidak perlu melakukan apa pun.** Ponselmu memeriksa alamat-alamat komunitasmu sendiri dan pindah ke alamat utama begitu alamat itu menjawab dengan kunci milik komunitasmu sendiri. Jika alamat yang dipakai ponselmu berhenti menjawab, atau tidak lagi menjawab sebagai komunitasmu, ponselmu memakai alamat lain yang sudah menjawab dengan kunci itu dan kembali begitu alamat utama menjawab. Beranda memberitahukannya dalam satu baris, sekali saja. Jika tidak ada yang menjawab seperti itu, ponselmu tetap di tempatnya. Tidak ada yang lain berubah, termasuk pesan-pesanmu.",
+            "**Di aplikasi web,** akun masukmu milik alamat yang kamu buka, jadi aplikasi web tetap di sana dan terus berfungsi. Sebuah baris tenang di bagian atas menyebutkan alamat utama. Ketuk **Buka di sana** untuk menuju ke sana, lalu masuk di sana dengan **Tautkan peramban ini dari ponsel Anda**, atau dengan akun masukmu atau 12 katamu."
           ]
         },
         {
@@ -2916,6 +2934,18 @@
             "Ponsel kemudian menampilkan **empat digit angka**. Ketikkan angka tersebut di komputer dan tekan **Konfirmasi**. Akunmu berpindah ke komputer hanya setelah proses itu. Tiga kali percobaan salah dan tidak ada yang dikirim: buat kode baru. Jangan pernah membacakan angka-angka tersebut dengan keras atau mengirimkannya kepada siapa pun.",
             "Jika ponsel menyatakan aplikasinya terlalu usang, perbarui aplikasi BeanPool di ponsel, lalu pindai kode baru."
           ]
+        },
+        {
+          "type": "h2",
+          "text": "Notifikasi"
+        },
+        {
+          "type": "p",
+          "text": "Web app bisa memberi tahumu apa yang terjadi, seperti ponsel: peringatan yang sama, di bawah sakelar yang sama. Aktifkan di **Pengaturan**, lalu **Notifikasi**, di baris pertama, **Di perangkat ini**. Browser-mu bertanya dulu, saat kamu mengetuk itu. Browser di komputer diberi tahu selama berjalan, Safari di Mac dan browser di ponsel bahkan saat ditutup, dan iPhone hanya dari Layar Utama. Jika sebuah browser tidak bisa diberi tahu, lonceng di atas tetap mencantumkan apa yang terjadi, dan di browser ponsel **Dapatkan aplikasinya** muncul lebih dulu. Lihat \"Notifikasi\"."
+        },
+        {
+          "type": "p",
+          "text": "Meminta komunitas lain untuk mengizinkanmu masuk, dari kartu **Temukan komunitasmu** di **Beranda**? Kartu menunggunya punya **Beri tahu saya saat mereka menjawab**, dan komunitas itu memberi tahu browser ini jawabannya sendiri. Mengetuk notifikasi, atau **🎉 {name} menjawab ya.** di lonceng, membuka **Beranda** di komunitas itu, dengan **Gabung**. Lihat \"Menemukan komunitas di dekatmu\"."
         },
         {
           "type": "h2",
@@ -3543,6 +3573,158 @@
       ]
     },
     {
+      "slug": "bills",
+      "title": "Tagihan",
+      "summary": "Meminta seseorang membayarmu dengan kacang untuk sesuatu. Tagihan tidak pernah membayar dirinya sendiri; orang itu yang memilih apakah akan membayar. Untuk saat ini, tagihan bisa disertakan pada undangan.",
+      "sourceHash": "c53eee0e25384e01",
+      "source-hash": "c53eee0e25384e01",
+      "section": "market",
+      "related": [
+        "joining",
+        "standing-deals",
+        "credit-line",
+        "a-deal-step-by-step",
+        "blocking",
+        "reporting"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Apa itu tagihan"
+        },
+        {
+          "type": "p",
+          "text": "Tagihan meminta satu anggota membayarmu sejumlah kacang. Isinya menyebut dari siapa, untuk apa, dan berapa kacang. **Tagihan tidak pernah membayar dirinya sendiri. Tidak ada yang diambil secara otomatis.** Orang yang menerimanya memilih apakah akan membayar, dan boleh menolak."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Untuk apa:** 3 sampai 80 karakter, dengan kata-katamu sendiri.",
+            "**Berapa kacang:** lebih dari 0, dan paling banyak 2.000.",
+            "Ini bukan kesepakatan. Tidak ada yang disimpan dalam jaminan aman, tidak ada ulasan, dan tagihan yang dibayar tidak menambah batas kredit siapa pun. Kepercayaan dan kredit diperoleh di Pasar, lewat kesepakatan."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "BeanPool dan komunitasmu tidak pernah mengirim tagihan. Tagihan selalu menyebut nama anggota yang mengirimnya."
+        },
+        {
+          "type": "h2",
+          "text": "Tagihan di aplikasi saat ini"
+        },
+        {
+          "type": "p",
+          "text": "Untuk saat ini, satu-satunya tempat mengirim tagihan adalah undangan: kamu bisa menambahkan tagihan untuk orang yang kamu undang (di bawah). Orang yang bergabung belum bisa melihat tagihan itu di aplikasi, jadi belum bisa membayarnya juga. Tagihan itu menunggunya. Lihat \"Segera hadir\" di akhir halaman ini."
+        },
+        {
+          "type": "h2",
+          "text": "Menambahkan tagihan ke undangan"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Buka **Undangan**: di ponsel, ikon orang dengan tanda plus di kanan atas; di aplikasi web, **Orang**, lalu **Undangan**. Lihat \"Bergabung ke BeanPool\".",
+            "Di bawah catatan (dan di bawah **Jamin mereka**, jika kamu penjamin), ketuk **Tambahkan tagihan untuk mereka (opsional)**. Dua kotak terbuka: **Untuk apa?** dan **Berapa kacang?**",
+            "Di bawahnya tertulis apa yang akan kamu terima, seperti **Kamu menerima 59,10 dari 60 kacang: 1,5% masuk ke komunitas.**, dan **Mereka memilih apakah akan membayar, setelah bergabung. Tidak ada yang diambil secara otomatis.**",
+            "Ketuk **Buat Tiket** (di aplikasi web, **Buat Undangan Baru**). Tagihan ikut bersama undangan hanya selama bagiannya terbuka: tutup, dan undangan pergi tanpa tagihan. Yang sudah kamu ketik tetap ada, kalau-kalau kamu membukanya lagi.",
+            "Satu tagihan per undangan. Tagihan tidak bisa dipasang pada tiket yang dibuat tanpa koneksi. Jika tidak ada balasan, aplikasi menulis tidak diketahui apakah undangan sudah dibuat, dan **Coba lagi tagihan yang sama saat kamu online: jika sudah dibuat, kamu akan mendapat undangan itu, bukan yang kedua.**",
+            "Di ponsel, undangan untuk nama di daftar nama tidak punya bagian tagihan."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Yang mereka lihat.** Saat kamu membagikan undangan, pesannya berbunyi **Rob juga mengirimimu tagihan untuk dibayar dengan kacang setelah kamu bergabung.** Pesan itu tidak pernah menyebut jumlahnya. Bergabung tidak pernah menampilkan tagihan dan tidak menunggunya: tidak ada langkah dalam bergabung yang menanyakannya."
+        },
+        {
+          "type": "p",
+          "text": "**Selama belum ada yang memakai undangan.** Di bawah **Menunggu** undangan itu berbunyi **tagihan 60 kacang**. Jika kamu mencabutnya, aplikasi menulis **Siapa pun yang punya tautan tidak bisa memakainya, dan tagihan yang menyertainya ditarik.** Undangan yang tidak dipakai siapa pun dalam 30 harinya berakhir, dan tagihannya berakhir bersamanya."
+        },
+        {
+          "type": "p",
+          "text": "**Setelah mereka bergabung.** Tagihan itu menjadi milik mereka sejak mereka bergabung dengan undangan tersebut, dan menunggu 30 hari dari hari itu. Jaminan pada undangan yang sama memberi mereka kredit, tetapi tidak bisa membayar tagihanmu: tagihan pertama darimu hanya bisa dibayar dengan kacang yang mereka pegang, sampai kalian berdua menyelesaikan satu kesepakatan (lihat di bawah)."
+        },
+        {
+          "type": "h2",
+          "text": "Membayar tagihan"
+        },
+        {
+          "type": "p",
+          "text": "Ini aturan yang dijalankan server komunitasmu untuk setiap tagihan."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Membayar memindahkan kacang seketika dan untuk selamanya. Tidak bisa dibatalkan.",
+            "Biaya komunitas 1,5% dipotong dari yang diterima pengirim, seperti dalam kesepakatan apa pun. Tagihan 60 kacang memberi pengirim 59,10, dan 0,90 masuk ke Sarana Bersama komunitasmu.",
+            "**Tagihan pertama memakai kacang yang kamu pegang.** Jika kamu dan pengirim sudah menyelesaikan kesepakatan pada sebuah daftar (siapa pun yang membayar), atau sedang menjalankan kesepakatan tetap, kamu bisa membayar tagihannya dari batas kreditmu, sejauh Penawaran aktifmu membukanya (lihat \"Batas kreditmu\"). Jika tidak, tagihan darinya hanya bisa dibayar dengan kacang yang kamu pegang: tidak pernah membuatmu di bawah nol.",
+            "Menolak itu tenang. Pengirim tidak diberi tahu: tagihannya tertulis \"belum dibayar\" sampai kedaluwarsa.",
+            "Tagihan menunggu 30 hari sejak sampai kepadamu, lalu kedaluwarsa. Selama belum dibayar, pengirim bisa menariknya.",
+            "Aplikasi tidak pernah mengingatkanmu tentang tagihan. Tagihan dari seseorang yang belum pernah kamu tambahkan, kamu kirimi pesan, atau ajak bertransaksi tidak membuat pemberitahuan dan tidak menambah hitungan apa pun.",
+            "Tagihan dari orang yang kamu blokir tidak pernah ditampilkan kepadamu, dan tidak bisa dibayar.",
+            "Jika salah satu dari kalian menghapus akun, atau dikeluarkan dari komunitas, tagihan di antara kalian berakhir, dan tidak ada yang dibayar."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Batas"
+        },
+        {
+          "type": "p",
+          "text": "Agar tidak ada yang membanjiri orang dengan tagihan, dalam 24 jam mana pun satu anggota bisa mengirim:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "10 tagihan;",
+            "dari itu, 3 kepada orang yang belum pernah menyelesaikan kesepakatan dengannya. Tagihan pada undangan termasuk dalam 3 itu."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Dan setiap saat:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "3 tagihan kepada satu orang dalam 30 hari yang belum dibayar. Yang ditolak ikut dihitung, begitu juga yang ditarik, sehingga batas ini tidak pernah memberi tahu bahwa tagihan ditolak.",
+            "20 tagihan keluar yang belum dibayar."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Jika melewati batas, server memberi tahu kapan kamu bisa mengirim lagi, seperti **Kamu sudah mengirim 10 tagihan hari ini. Bisa lagi mulai 16 Nov, 14:30 UTC.** Batas usaha sepuluh kali lipat batas anggota."
+        },
+        {
+          "type": "p",
+          "text": "Jika tiga anggota berbeda melaporkan tagihan satu orang dalam 7 hari, tagihan orang itu ditahan: dia tidak bisa mengirimnya, dan tidak ada tagihannya yang bisa dibayar, sampai pemilik atau admin memeriksa laporan. Pemilik diberi tahu."
+        },
+        {
+          "type": "h2",
+          "text": "Baik untuk diketahui"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Usaha.** Usaha belum bisa membayar tagihan, jadi tidak ada yang bisa mengirimkan tagihan kepadanya.",
+            "**Di mana ada tagihan.** Tagihan membutuhkan kacang. Komunitas global dan komunitas tanpa kacang tidak punya tagihan, dan **Tambahkan tagihan untuk mereka** tidak ada."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Segera hadir"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Mengirim tagihan kepada anggota mana pun, dari profilnya atau dari sisimu dalam kesepakatan tetap.",
+            "Melihat tagihan yang dikirim kepadamu dan yang kamu kirim, di **Kesepakatan Anda**.",
+            "Membayar tagihan, menolaknya, memblokir pengirimnya, atau melaporkannya, dengan baris yang menyebut di mana saldomu setelah membayar.",
+            "Satu baris di bawah **Membutuhkanmu** untuk tagihan yang menunggumu."
+          ]
+        }
+      ]
+    },
+    {
       "slug": "when-a-deal-goes-wrong",
       "title": "Jika kesepakatan bermasalah",
       "summary": "Membatalkan kesepakatan, dan apa yang terjadi jika tidak ada kata sepakat.",
@@ -3935,7 +4117,7 @@
           "type": "ul",
           "items": [
             "Dari profil: buka profil mereka dan ketuk **Kirim Pesan**. Di sana kamu juga bisa menambahkan mereka sebagai teman.",
-            "Dari **Obrolan**: ketuk tombol pensil, lalu temukan orang tersebut berdasarkan nama. Pada komunitas seluruh dunia, Pesan Baru mencantumkan orang-orang yang pernah bertransaksi denganmu dan teman-temanmu. Untuk menemukan orang lain, ketik setidaknya 2 huruf dari nama mereka.",
+            "Dari **Obrolan**: ketuk tombol pensil, lalu temukan orang tersebut berdasarkan nama. Pada komunitas seluruh dunia, Pesan Baru mencantumkan orang-orang yang pernah bertransaksi denganmu dan teman-temanmu. Untuk menemukan orang lain, ketik setidaknya 2 huruf dari nama mereka. Untuk menulis kepada seseorang yang menjadi anggota komunitas lain, lihat \"Orang dari komunitas lain\".",
             "Dari daftar anggota: **Obrolan**, lalu **Orang**, dan ketuk 💬 di samping nama anggota di **Komunitas** atau **Teman**.",
             "Dari sebuah postingan: ketuk **Pesan** dan nama orang tersebut."
           ]
@@ -4051,12 +4233,336 @@
       ]
     },
     {
+      "slug": "voice-messages",
+      "title": "Pesan suara",
+      "summary": "Rekam pesan alih-alih mengetiknya, di obrolan dengan satu orang atau obrolan grup yang terkunci. Di mana kamu bisa mengirimnya, mendengarkan, berapa lama server menyimpannya, dan apa yang tetap pribadi.",
+      "help": "Tahan mikrofon untuk merekam dan lepas untuk mengirim. Geser ke kiri untuk membatalkan, ke atas untuk mengunci. Hingga 3 menit. Server menyimpannya 30 hari.",
+      "sourceHash": "2d16565dd0af8fbe",
+      "source-hash": "2d16565dd0af8fbe",
+      "section": "talk",
+      "related": [
+        "messages",
+        "groups",
+        "reporting",
+        "notifications",
+        "privacy",
+        "forum"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Di mana kamu bisa mengirimnya"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Di obrolan dengan satu orang**, setelah menjadi obrolan biasa: bukan selagi pesan pertamamu masih berupa permintaan pesan.",
+            "**Di obrolan grup**, yang terkunci dari ujung ke ujung.",
+            "Di ponsel, dan di aplikasi web pada Chrome, Edge, dan Safari."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Pesan suara tidak bisa dikirim di obrolan acara atau obrolan usaha (server komunitas bisa membacanya), dalam permintaan pesan, di forum, atau di obrolan dengan seseorang dari komunitas lain. Mikrofon hanya tampil di tempat server komunitasmu menerima pesan suara: server yang lebih lama tidak menerimanya, dan di sana tidak ada mikrofon. Jika itu berubah saat kamu sedang merekam, rekamannya disimpan dan kotaknya berbunyi \"Komunitas ini belum menerima pesan suara. Tidak ada yang terkirim.\""
+        },
+        {
+          "type": "p",
+          "text": "Pesan suara yang dikirim seseorang kepadamu dalam permintaan pesan tampil sebagai \"🎤 Pesan suara: tampil setelah kamu menerima\". Pesan itu tidak diunduh sampai kamu menerimanya."
+        },
+        {
+          "type": "h2",
+          "text": "Merekam di ponsel"
+        },
+        {
+          "type": "p",
+          "text": "Saat kotak kosong, tombol kirim berupa mikrofon."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Tahan untuk merekam, dan lepas untuk mengirim.** Mikrofon menjadi merah dan sebuah jam berjalan selama kamu merekam.",
+            "**Geser ke kiri untuk membatalkan** (\"Geser untuk membatalkan\"). Tidak ada yang terkirim.",
+            "**Geser ke atas untuk mengunci**, lalu kamu bisa melepas. Ketuk berhenti, lalu putar ulang, hapus dengan ikon tempat sampah, atau kirim.",
+            "Yang lebih pendek dari satu detik tidak mengirim apa pun, dan \"Tahan untuk merekam\" tampil di atas kotak.",
+            "Rekaman bisa hingga 3 menit. Pada 3:00 rekaman berhenti sendiri dan menunggu kamu mengirimnya.",
+            "Dengan pembaca layar aktif, atau dengan teks 1,5 kali lebih besar atau lebih, tidak ada yang perlu ditahan: ketuk untuk mulai (**Rekam pesan suara**), lalu ketuk berhenti."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Pertama kali, menahan mikrofon hanya meminta ponsel mengizinkan BeanPool memakainya. Aplikasi tidak pernah meminta sebelum itu. Jika mikrofon mati untuk BeanPool, aplikasi berbunyi \"Mikrofon mati untuk BeanPool\" dengan **Buka Pengaturan**."
+        },
+        {
+          "type": "p",
+          "text": "Beralih ke aplikasi lain menghentikan rekaman dan menyimpannya agar kamu kirim atau hapus: rekaman tidak pernah terkirim sendiri. Meninggalkan obrolan membuang rekaman yang belum kamu kirim. Jika pesan suara tidak bisa dikirim, aplikasi berbunyi \"Pesan suara tidak terkirim\" dan menyimpan rekamannya, sehingga kamu bisa mencoba lagi."
+        },
+        {
+          "type": "h2",
+          "text": "Merekam di aplikasi web"
+        },
+        {
+          "type": "p",
+          "text": "Klik mikrofon untuk mulai, dan berhenti saat selesai. Lalu putar ulang, hapus, atau kirim. Klik pertama meminta browsermu mengizinkan situs memakai mikrofon. Jika browser menolak, aplikasi web berbunyi \"Mikrofon mati untuk situs ini. Izinkan di pengaturan situs browser, lalu coba lagi.\" Yang lebih pendek dari satu detik tidak mengirim apa pun: \"Terlalu pendek untuk dikirim. Rekam minimal satu detik.\""
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Firefox** bisa memutar pesan suara tetapi tidak bisa merekamnya. Sebagai gantinya aplikasi web berbunyi \"Browser ini tidak bisa merekam pesan suara. Chrome, Edge, Safari, dan aplikasi ponsel bisa.\"",
+            "**Halaman komunitas yang dibuka lewat http biasa**, seperti di jaringan rumah, juga tidak bisa merekam: \"Pesan suara tidak bisa direkam di alamat ini. Aplikasi ponsel bisa.\""
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Mendengarkan"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Ketuk putar. Seret di sepanjang gelombang untuk berpindah.",
+            "Tombol kecepatan bergantian 1×, 1,5×, 2×, dan mengingat pilihanmu.",
+            "Saat satu selesai, pesan suara tepat berikutnya di obrolan itu diputar sendiri, jika bukan milikmu dan belum kamu putar. Hanya satu yang diputar pada satu waktu.",
+            "Di ponsel suara diputar lewat speaker, bahkan saat ponsel disetel senyap. Pemutaran berhenti saat kamu meninggalkan obrolan, atau beralih ke aplikasi lain. Di aplikasi web pemutaran berhenti saat kamu meninggalkan obrolan.",
+            "Tidak ada yang diberi tahu bahwa kamu sudah mendengarkan. Dua centang biru tetap menandakan pesan sudah dibaca."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Di ponsel, daftar obrolanmu menampilkan \"🎤 Pesan suara\"; begitu juga kartu obrolan di Beranda dan balasan yang mengutip, di kedua aplikasi. Sebuah peringatan hanya berbunyi \"Kamu punya pesan baru.\" (di grup, \"Pesan baru di salah satu grupmu.\")."
+        },
+        {
+          "type": "p",
+          "text": "Pesan suara tidak bisa diedit. Kamu bisa menghapus milikmu, seperti pesan lain: lihat \"Pesan\"."
+        },
+        {
+          "type": "p",
+          "text": "Jika pesan suara tidak bisa diputar, pesan itu menyebutkan alasannya: \"Pesan suara ini tidak bisa diputar.\" (di aplikasi web, \"Pesan suara ini tidak bisa diputar di browser ini.\" jika browser tidak bisa memutar suaranya), atau \"Pesan suara tidak tersedia. Ketuk untuk mencoba lagi.\""
+        },
+        {
+          "type": "h2",
+          "text": "Berapa lama disimpan"
+        },
+        {
+          "type": "p",
+          "text": "Server komunitasmu menyimpan pesan suara selama 30 hari, lalu menghapus suaranya. Pesannya tetap ada di obrolan."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Di ponsel**, suara yang kamu kirim atau putar disimpan di ponsel, hingga 200 MB, yang terlama keluar lebih dulu. Pesan suara yang pernah kamu putar di sana tetap bisa diputar setelah 30 hari.",
+            "**Di aplikasi web**, tidak ada yang disimpan di browser. Setelah 30 hari, dan di ponsel yang tidak pernah memutarnya, pesan berbunyi \"Pesan suara ini sudah tidak ada di server.\"",
+            "Pesan suara yang dilaporkan di obrolan grup disimpan untuk para moderator selagi laporannya menunggu."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Pesan suara dihitung dalam foto yang bisa kamu kirim sehari (100 MB sehari kecuali komunitasmu menetapkan jumlah lain). Lewat dari itu, aplikasi berbunyi \"Kamu sudah membagikan banyak foto hari ini. Coba lagi besok.\""
+        },
+        {
+          "type": "h2",
+          "text": "Apa yang tetap pribadi"
+        },
+        {
+          "type": "p",
+          "text": "Pesan suara dikunci di ponselmu atau di browsermu sebelum dikirim, dengan kunci yang sama seperti foto di obrolan itu, dan ditandatangani olehmu. Server komunitasmu tidak bisa mendengarkannya. Server tahu ukurannya, yang menunjukkan kira-kira berapa lama pesannya, serta siapa yang mengirimnya kepada siapa, dan kapan. Panjang dan gelombangnya ada di dalam kunci."
+        },
+        {
+          "type": "p",
+          "text": "Kamu bisa melaporkan pesan suara seperti melaporkan pesan lain (lihat \"Melaporkan masalah\"). Moderator komunitasmu belum bisa memutar pesan suara yang dilaporkan di Pengaturan: mereka melihat bahwa pesan itu dilaporkan, siapa yang mengirimnya, dan alasanmu."
+        },
+        {
+          "type": "p",
+          "text": "Menghapus akunmu menghapus setiap pesan suara yang kamu kirim dari server komunitasmu. Lihat \"Keluar atau menghapus akun\"."
+        }
+      ]
+    },
+    {
+      "slug": "forum",
+      "title": "Forum",
+      "summary": "Topik dengan judul dan balasan di bawahnya, dalam bagian-bagian, untuk anggota komunitasmu. Di mana letaknya, cara memposting, topik pertama orang baru di komunitas global, mengikuti topik, dan siapa yang bisa membacanya.",
+      "help": "Topik dan balasan untuk komunitasmu. Ketuk Forum di bagian atas Obrolan. Server-nya menyimpan tulisannya: forum tidak terkunci seperti obrolan pribadi.",
+      "sourceHash": "eabd0557b9c4d296",
+      "source-hash": "eabd0557b9c4d296",
+      "section": "talk",
+      "related": [
+        "messages",
+        "notifications",
+        "reporting",
+        "blocking",
+        "global-community-limits",
+        "what-the-admins-can-see",
+        "voice-messages"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Di mana letaknya"
+        },
+        {
+          "type": "p",
+          "text": "Ketuk **Obrolan** pada deretan tab. Jika komunitasmu punya forum, bagian atas **Obrolan** adalah sebuah tombol pilihan: **Obrolan** dan **Forum**. **Obrolan** berisi pesan dan grupmu, seperti biasa. **Forum** adalah forumnya. Jika pemilik komunitasmu mematikan forum, atau servernya lebih lama, tombol pilihan itu tidak ada dan **Obrolan** tampil seperti biasa. Di ponsel dan di aplikasi web sama saja."
+        },
+        {
+          "type": "p",
+          "text": "Setiap komunitas punya forum kecuali pemiliknya mematikannya, di Pengaturan pada **Pengaturan inti**. Saat dimatikan, topiknya tetap disimpan sampai forum dinyalakan lagi, dan anggota diberi tahu di Beranda: \"Pemilik komunitasmu mengubah cara kerjanya: forum dimatikan. Topiknya disimpan sampai forum dinyalakan lagi.\""
+        },
+        {
+          "type": "p",
+          "text": "Di ponsel kamu juga bisa menambahkan kartu **Forum** ke Beranda dengan **Tambah kartu**: kartu itu menampilkan topik terbaru, dengan **Buka forum ›**. Aplikasi web belum punya kartu Forum."
+        },
+        {
+          "type": "p",
+          "text": "Jika ponsel ini juga sudah bergabung dengan komunitas global, forum setiap komunitas lainmu menampilkan **Forum dunia ›**. Ketuk untuk beralih ke forum komunitas global. Aplikasi web tidak punya baris ini."
+        },
+        {
+          "type": "h2",
+          "text": "Bagian dan topik"
+        },
+        {
+          "type": "p",
+          "text": "Sebuah forum punya bagian-bagian, dan setiap topik berada di salah satunya. **Semua bagian** di bagian atas memilih bagian yang ditampilkan, atau semuanya. Topik yang disematkan tampil lebih dulu, lalu topik dengan balasan terbaru. Setiap topik menampilkan jumlah balasannya, dan **Balasan baru** menandai topik yang kamu ikuti yang punya balasan yang belum kamu baca."
+        },
+        {
+          "type": "p",
+          "text": "Forum komunitas global dimulai dengan bagian-bagian ini: **Kabar dari BeanPool**, **Perkenalkan dirimu**, **Mulai komunitas di dekatmu**, **Keahlian & panduan** dan **Ide untuk BeanPool**. Di **Kabar dari BeanPool** hanya pemilik dan admin yang memulai topik; siapa pun boleh membalasnya. Forum komunitas lokal dimulai dengan **Umum** dan **Ide untuk komunitas kita**."
+        },
+        {
+          "type": "h2",
+          "text": "Memulai topik"
+        },
+        {
+          "type": "p",
+          "text": "Ketuk **＋ Topik baru**. Pilih **Bagian**, tulis **Judul** (hingga 100 karakter) dan **Apa yang ingin kamu sampaikan?** (hingga 5.000), dan, jika mau, **Tempat, dengan kata-kata (opsional)** seperti \"dekat balai kota\" (hingga 80 karakter). Tempat hanya berupa kata-kata: tidak pernah menjadi pin di peta. Kamu bisa menambahkan hingga 3 foto, paling besar 800 px pada sisi terpanjangnya. Lalu ketuk **Kirim topik**."
+        },
+        {
+          "type": "h2",
+          "text": "Membalas"
+        },
+        {
+          "type": "p",
+          "text": "Buka sebuah topik dan tulis di **Tulis balasan…** di bagian bawah, hingga 3.000 karakter, lalu ketuk **Kirim**. Tombol foto menambahkan hingga 3 foto (**📎** di aplikasi web). Balasan tercantum di bawah topik sesuai urutan penulisannya, 30 sekaligus: **Tampilkan balasan lainnya** memunculkan berikutnya."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Menjawab satu balasan:** ketuk **⋯** padanya, lalu **Balas**. Balasanmu mengutipnya, seperti di obrolan. **Jangan kutip** menghapus kutipan itu.",
+            "**Menyebut seseorang:** ketik **@** dan namanya, hingga 5 orang per kiriman.",
+            "**Tautan:** alamat web dalam kiriman bisa diketuk, hingga 5 per kiriman.",
+            "**Di ponsel**, balasan yang belum kamu kirim tetap ada di kotaknya, beserta kutipan dan fotonya, saat kamu membuka topik itu lagi."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Setiap anggota bisa memulai hingga 10 topik dan menulis hingga 100 balasan dalam 24 jam. Pemilik dan admin memakai batas dari komunitas mereka sendiri. Kiriman yang kamu hapus tetap dihitung."
+        },
+        {
+          "type": "p",
+          "text": "Forum tidak punya pesan suara."
+        },
+        {
+          "type": "h2",
+          "text": "Menu sebuah kiriman"
+        },
+        {
+          "type": "p",
+          "text": "Ketuk **⋯** pada sebuah kiriman untuk **Balas**, **Salin**, **Laporkan**, **Blokir** dan nama orangnya, dan pada kirimanmu sendiri **Hapus**."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Hapus** bertanya dulu: \"Hapus kiriman ini? Tulisan dan fotonya hilang untuk semua orang.\" Kiriman itu kemudian bertuliskan **Dihapus oleh penulisnya**.",
+            "Menghapus kiriman pembuka topikmu sendiri: jika belum ada yang membalas, seluruh topik hilang. Jika sudah ada, judul dan kata pembukanya hilang, bertuliskan **Topik yang dihapus**, ditutup, dan balasan mereka tetap ada.",
+            "Aplikasi belum punya **Edit**. Untuk mengubah tulisanmu, hapus lalu tulis ulang."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**⋯** di bagian atas sebuah topik punya **Bisukan topik ini** dan **Tutup topik ini**. Topik bisa ditutup oleh penulisnya, pemilik, atau admin. Topik yang ditutup masih bisa dibaca, dan bertuliskan \"Topik ini ditutup, jadi tidak menerima balasan baru.\""
+        },
+        {
+          "type": "h2",
+          "text": "Mengikuti topik"
+        },
+        {
+          "type": "p",
+          "text": "Kamu mengikuti topik saat memulainya atau membalas di dalamnya. Lonceng di bagian atas topik mengikuti topik yang baru kamu baca (**Ikuti topik ini**), dan mengetuknya lagi menghentikannya (**Diikuti: ketuk untuk berhenti**). **Bisukan topik ini** menjaga topik yang kamu ikuti tetap tenang."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Satu balasan di topik yang kamu ikuti membuat satu baris di loncengmu dan satu peringatan: \"Ada balasan baru di topik yang kamu ikuti.\" Balasan berikutnya menambah baris yang sama sampai kamu membuka topik itu, sehingga topik yang ramai tidak memenuhi peringatanmu. Satu balasan memberi peringatan kepada paling banyak 200 pengikut sebuah topik, mulai dari yang paling baru aktif di dalamnya.",
+            "Saat seseorang menyebutmu, peringatannya berbunyi \"Kamu disebut di forum.\", paling banyak sekali sejam dari orang yang sama.",
+            "Peringatan ini punya tombolnya sendiri: **Forum** (\"Balasan di topik yang kamu ikuti, sebutan, dan topik pertama\") di pengaturan notifikasimu, di ponsel dan di aplikasi web. Lihat \"Notifikasi\"."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Mencari"
+        },
+        {
+          "type": "p",
+          "text": "**Cari di forum** menemukan topik dan balasan yang memuat semua kata yang kamu ketik, yang terbaru lebih dulu. Kamu bisa mencari hingga 100 kali dalam 24 jam. Pencarian tidak pernah menampilkan kiriman yang dihapus atau disembunyikan, topik yang menunggu tinjauan pertama, atau kiriman orang yang kamu blokir."
+        },
+        {
+          "type": "h2",
+          "text": "Baru di komunitas global: topik pertamamu"
+        },
+        {
+          "type": "p",
+          "text": "Di komunitas global, akun baru dimulai dengan perlahan:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Kamu bisa membalas langsung.",
+            "Topik pertamamu menunggu moderator memeriksanya sebelum orang lain melihatnya. Formulirnya menyebutkan itu: \"Topik pertamamu diperiksa moderator sebelum tayang.\", dengan perkiraan berapa jam biasanya, dihitung dari 20 tinjauan pertama terakhir. Selagi menunggu, forum menampilkan \"Topik pertamamu “…” menunggu tinjauan pertama.\", dengan **Tarik kembali** untuk menariknya. Satu topik bisa menunggu pada satu waktu.",
+            "Saat moderator menayangkannya, lonceng kamu berbunyi: \"Topik pertamamu “…” sudah tayang di forum. Mulai sekarang topikmu langsung tayang.\" Jika tidak, kamu diberi tahu alasannya, tidak pernah siapa yang memeriksa. Jika tidak ada yang memeriksa dalam 30 hari, topik itu kembali kepadamu, dan kamu bisa memulainya lagi.",
+            "Selama akunmu masih baru, foto hanya boleh ada di topik pertama itu, tempat moderator melihatnya lebih dulu. Tautan di kirimanmu tampil sebagai kata biasa, dan menyebut seseorang tidak memberi tahu mereka.",
+            "Kamu bisa memulai 2 topik dan menulis 10 balasan dalam 24 jam (1 dan 5 jika kamu bergabung dengan 12 kata)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Akunmu tidak lagi baru saat hari-hari pertamanya lewat (72 jam dan 3 kiriman yang masih tayang; 7 hari jika kamu bergabung dengan 12 kata), saat moderator telah menayangkan salah satu topikmu, atau saat kamu diberi peran. Kiriman forum yang masih tayang termasuk dalam hitungan kiriman itu. Di komunitas lokal tidak ada tinjauan pertama: setiap topik langsung tayang."
+        },
+        {
+          "type": "p",
+          "text": "Jika kamu pemilik, admin, atau moderator di komunitas global, **Menunggu tinjauan pertama** dengan sebuah angka tampil di bagian atas forum. Bukalah dan ketuk **Oke, tayangkan**, atau **Tidak** lalu alasannya (**Kenapa tidak?**): **Spam atau penipuan**, **Konten menyinggung**, **Menyesatkan**, **Tidak aman atau ilegal** atau **Melanggar aturan komunitas ini**, lalu **Tolak**."
+        },
+        {
+          "type": "h2",
+          "text": "Siapa yang bisa membacanya"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Forum komunitas lokal** untuk anggotanya. Tidak ada orang lain yang bisa membacanya.",
+            "**Forum komunitas global** hari ini bisa dibaca oleh anggota komunitas global. Sebelum postingan pertamamu di sana, sebuah pesan berbunyi \"Siapa pun di web bisa membaca forum ini, beserta namamu. Bukan fotomu, daerahmu, atau profilmu.\", dengan **Kirim** dan **Nanti saja**. Halaman forum sendiri di web belum dibuat: kamu diberi tahu sekarang, supaya tidak ada tulisanmu yang tiba-tiba menjadi publik saat halaman itu ada. Server tidak menerima kiriman pertama sebelum kamu melihatnya.",
+            "**Forum tidak terkunci seperti obrolan dengan satu orang.** Seperti Pasar, server komunitasmu menyimpan tulisan dan fotonya, dan orang yang menjalankannya bisa membacanya. Pemilik, admin, dan moderator komunitasmu bisa membaca setiap bagian.",
+            "Kamu tidak pernah melihat kiriman orang yang kamu blokir. Topik mereka yang sedang kamu buka bertuliskan \"Kamu memblokir {name}, jadi topiknya tidak lagi tampil untukmu.\" dengan nama mereka. Lihat \"Memblokir seseorang\".",
+            "Menghapus akunmu menghilangkan tulisan dan foto dari setiap kiriman yang kamu tulis; masing-masing lalu bertuliskan **Dihapus oleh penulisnya**. Lihat \"Keluar atau menghapus akun\"."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Melaporkan kiriman"
+        },
+        {
+          "type": "p",
+          "text": "Ketuk **⋯** pada kiriman, lalu **Laporkan**. \"Moderator komunitas melihat kiriman ini dan alasanmu.\" Alasannya sama seperti di tempat lain. Lihat \"Melaporkan masalah\"."
+        },
+        {
+          "type": "p",
+          "text": "Di komunitas global, kiriman yang dilaporkan cukup banyak orang disembunyikan sampai moderator memeriksanya; orang lain membaca **Disembunyikan selagi moderator memeriksa**. Moderator lalu menghapusnya, dan bertuliskan **Dihapus oleh moderator**, atau menampilkannya lagi. Jika itu kirimanmu, kamu diberi tahu setiap langkahnya, dan alasannya jika dihapus. Akun yang tiga kirimannya dihapus moderator dalam 30 hari dibisukan, di komunitas yang memakai pembisuan otomatis: selagi dibisukan, akun itu tidak bisa memulai topik atau membalas, tetapi masih bisa menghapus atau menutup miliknya sendiri."
+        }
+      ]
+    },
+    {
       "slug": "groups",
       "title": "Grup",
       "summary": "Grupmu dan obrolannya, berbicara di dalamnya, membuat grup, mengundang orang, bergabung dengan undangan, dan pemungutan suara internal grup.",
       "help": "Grup dan obrolanmu. Buat grup, undang orang, atau buka untuk berbincang dan memilih bersama.",
-      "sourceHash": "5093ecbc7c68e8dc",
-      "source-hash": "5093ecbc7c68e8dc",
+      "sourceHash": "7669768827172c66",
+      "source-hash": "7669768827172c66",
       "section": "talk",
       "related": [
         "messages",
@@ -4087,7 +4593,7 @@
         },
         {
           "type": "p",
-          "text": "Ketuk **Obrolan**, lalu **Grup**. Setiap grup tempat kamu bergabung tercantum di sana, pesan terbaru di urutan pertama, bersama proyek yang kamu pimpin atau kerjakan (🎯), usaha yang kamu kelola (🥖), dan acara yang kamu adakan atau akan kamu hadiri (📅). Obrolan usaha adalah diskusi publiknya: setiap anggota komunitasmu dapat membacanya. Lihat \"Pesan\". Masing-masing menampilkan pesan terbarunya dan berapa banyak yang belum kamu baca. Dalam obrolan yang terenkripsi, baris tersebut menampilkan siapa yang terakhir menulis dan **🔒 Pesan**, bukan kata-katanya."
+          "text": "Ketuk **Obrolan**, lalu **Grup**. Setiap grup tempat kamu bergabung tercantum di sana, pesan terbaru di urutan pertama, bersama proyek yang kamu pimpin atau kerjakan (🎯), usaha yang kamu kelola (🥖), dan acara yang kamu adakan atau akan kamu hadiri (📅), setelah ada yang menulis di obrolan acara tersebut. Obrolan usaha adalah diskusi publiknya: setiap anggota komunitasmu dapat membacanya. Lihat \"Pesan\". Masing-masing menampilkan pesan terbarunya dan berapa banyak yang belum kamu baca. Dalam obrolan yang terenkripsi, baris tersebut menampilkan siapa yang terakhir menulis dan **🔒 Pesan**, bukan kata-katanya."
         },
         {
           "type": "ul",
@@ -4099,7 +4605,15 @@
         },
         {
           "type": "p",
-          "text": "Di ponsel, daftar yang sama ada di **Sarana Bersama**, di bawah **Grup**, sebagai **Grup Anda**, tanpa angka belum dibaca. Opsi ini membuka obrolan yang sama."
+          "text": "Di ponsel, **Sarana Bersama** menampilkan **Milikmu** di bagian atas **Grup**: usaha dan proyek yang kamu kelola lebih dulu (dengan tombol **Kelola** untuk menjalankannya), lalu grup tempat kamu bergabung, yang membuka obrolan yang sama."
+        },
+        {
+          "type": "h2",
+          "text": "Lingkaran setempat"
+        },
+        {
+          "type": "p",
+          "text": "Di komunitas global, aplikasi membuat satu jenis grup dengan sendirinya: **place circle** (lingkaran setempat), untuk orang-orang yang menunggu di dekat tempat yang sama dan mengatakan akan membantu memulai komunitas. Hanya anggotanya yang dapat melihatnya, dan nama, tujuan, serta siapa yang dapat bergabung tetap seperti semula. Lihat \"Menemukan komunitas di dekatmu\"."
         },
         {
           "type": "h2",
@@ -4108,21 +4622,22 @@
         {
           "type": "ul",
           "items": [
-            "Di ponsel, di **Obrolan**, di bawah **Grup**, ketuk **Grup baru**. Atau di **Sarana Bersama**, di bawah **Grup**, ketuk tombol bulat **+**. Keduanya membuka formulir **Buat Grup** yang sama. (Pada tab **Proyek** atau **Usaha**, tanda **+** akan memulai proyek atau usaha sebagai gantinya.)",
-            "Di aplikasi web, buka **Sarana Bersama**, lalu **Grup**, dan ketuk **+ Buat Grup**. Kamu tetap berada di **Sarana Bersama** setelahnya. Untuk mengundang orang, buka grup dan ketuk **Undang orang**. Kamu juga dapat membuka **Obrolan**, ketuk **Grup**, lalu **Grup baru**: itu akan membawamu langsung ke obrolan grup baru.",
+            "Di ponsel, di **Obrolan**, di bawah **Grup**, ketuk **Grup baru**. Atau ketuk **+** di **Sarana Bersama**, lalu **Mulai sesuatu** dan pilih **Grup obrolan**. Keduanya membuka formulir **Buat Grup**.",
+            "Di aplikasi web, buka **Sarana Bersama**, lalu **Grup**, ketuk **Mulai sesuatu** dan pilih **Grup obrolan**. Kamu tetap berada di **Sarana Bersama** setelahnya. Untuk mengundang orang, buka grup dan ketuk **Undang orang**. Kamu juga dapat membuka **Obrolan**, ketuk **Grup**, lalu **Grup baru**: itu akan membawamu langsung ke obrolan grup baru.",
+            "Setiap grup punya gambar: gambar untuk jenisnya sudah dipilih, dan gambar itu mengikuti **Kategori** sampai kamu memilih sendiri. Untuk memilih yang lain, ketuk **Pilih yang lain**. Di ponsel, pilihannya adalah kamera, fotomu, dan gambar siap pakai. Di aplikasi web, yang ditampilkan adalah gambar siap pakai, dan **Pilih foto** memilih salah satu fotomu sendiri.",
             "Beri **Nama Grup**, hingga 60 karakter, dan, jika ingin, **Tujuan / Deskripsi**, hingga 300 karakter: untuk apa grup itu dan untuk siapa.",
-            "Pilih **Kategori**: **Lingkaran Sosial**, **Umum**, **Kelompok Kerja**, atau **Serikat**. Di ponsel **Lingkaran Sosial** sudah dipilihkan untukmu. Di aplikasi web **Kelompok Kerja** yang dipilih.",
+            "Pilih **Kategori**: **Lingkaran Sosial**, **Umum**, **Kelompok Kerja**, atau **Serikat**. **Lingkaran Sosial** sudah dipilihkan untukmu.",
             "Pilih **Kebijakan Bergabung**: **Terbuka**, **Minta Bergabung**, atau **Khusus Undangan**.",
             "Ketuk **Buat Grup**. Kamu menjadi **koordinator utama** grup tersebut. Di ponsel, aplikasi membawamu langsung ke obrolan grup yang baru."
           ]
         },
         {
           "type": "p",
-          "text": "Kamu dapat memulai hingga 5 grup dalam rentang 24 jam mana pun."
+          "text": "Kamu dapat memulai hingga 5 grup dalam rentang 24 jam mana pun. Pemilik atau admin dapat memulai sebanyak yang diizinkan oleh **Owner and admin limit** dari para pemilik (100, kecuali jika pemilik mengubahnya)."
         },
         {
           "type": "p",
-          "text": "Melibatkan Kacang? Mulai proyek atau usaha sebagai gantinya, dari bagian bawah kategori: di ponsel **Mulai proyek atau usaha**, di web **Mulai proyek** atau **Mulai usaha**. Lihat \"Proyek dan usaha\"."
+          "text": "Melibatkan Kacang? Mulai proyek atau usaha sebagai gantinya: ketuk **Mulai sesuatu** (di ponsel, tombol bulat **+**) di **Sarana Bersama**, lalu pilih **Proyek** atau **Usaha** (atau dari tautan di bagian bawah formulir grup, **Mulai proyek atau usaha →**). Lihat \"Proyek dan usaha\"."
         },
         {
           "type": "h2",
@@ -4135,13 +4650,17 @@
         {
           "type": "ul",
           "items": [
-            "Ketuk **Undang orang**, centang orang yang kamu inginkan, dan ketuk tombol di bagian bawah (misalnya **Undang 2 orang**).",
+            "Ketuk **Undang orang**, centang orang yang kamu inginkan, dan ketuk tombol di bagian bawah (misalnya **Undang 2 orang**). Awalan kunci yang pendek muncul di bawah nama setiap orang agar kamu dapat membedakan orang-orang yang bernama sama.",
             "Atau ketuk **Nanti saja** untuk melewatinya."
           ]
         },
         {
           "type": "p",
-          "text": "Nantinya, seorang koordinator dapat mengundang orang dari menu **⋮** obrolan, **Undang orang**. Di aplikasi web, koordinator membuka grup dan mengetuk **Undang orang**, mencentang orang-orangnya, dan mengetuk tombol di bagian bawah dengan cara yang sama. Setiap orang yang kamu undang melihat grup tersebut di **Sarana Bersama**, di bawah **Grup**, bertanda **DIUNDANG** di aplikasi ponsel (di ponsel, pada komunitas tanpa tab **Sarana Bersama**, di bawah **Cari grup** di **Obrolan**). Aplikasi web belum menandai undangan: di sana, mereka membuka grup dan mengetuk **Terima undangan**. Saat mereka bergabung, obrolan akan memberitahukannya."
+          "text": "Nantinya, seorang koordinator dapat mengundang orang dari menu **⋮** obrolan, **Undang orang**. Di aplikasi web, koordinator membuka grup dan mengetuk **Undang orang**, mencentang orang-orangnya, dan mengetuk tombol di bagian bawah dengan cara yang sama. Setiap orang yang kamu undang akan diberi tahu: notifikasi di ponsel mereka, \"Kamu diundang bergabung dengan sebuah grup.\", dan sebuah baris di **Membutuhkanmu** di Beranda mereka (di ponsel dan di aplikasi web, juga sebuah ikon di bagian atas). Tidak ada orang lain yang mendapat notifikasi, bahkan anggota grup lainnya pun tidak. Mereka juga melihat grup tersebut di **Sarana Bersama**, di bawah **Grup**, bertanda **DIUNDANG** (di ponsel, pada komunitas tanpa tab **Sarana Bersama**, di bawah **Cari grup** di **Obrolan**). Saat mereka bergabung, obrolan akan memberitahukannya."
+        },
+        {
+          "type": "p",
+          "text": "Jika kamu menarik kembali undangan lalu mengundang orang yang sama lagi, mereka tidak mendapat notifikasi kedua dalam satu jam itu. Orang yang telah memblokirmu tetap menerima undangan, tanpa notifikasi."
         },
         {
           "type": "h2",
@@ -4159,21 +4678,21 @@
         },
         {
           "type": "p",
-          "text": "Obrolan grup dienkripsi dari ujung ke ujung: hanya anggota grup yang dapat membacanya, bukan orang-orang yang menjalankan server komunitasmu. Di atas kotak pesan tertera **Terenkripsi ujung-ke-ujung**. Server komunitasmu masih melihat siapa yang menulis, kapan, siapa yang disebut, pesan mana yang dijawab oleh setiap baris, dan reaksi emoji."
+          "text": "Obrolan grup dienkripsi dari ujung ke ujung: hanya anggota grup yang dapat membacanya, bukan orang-orang yang menjalankan server komunitasmu. Di atas kotak pesan tertera **Terenkripsi ujung-ke-ujung**. Server komunitasmu masih melihat siapa yang menulis, kapan, siapa yang disebut, pesan mana yang dijawab oleh setiap baris, reaksi emoji, serta baris mana yang berupa foto dan seberapa besar ukuran masing-masing."
         },
         {
           "type": "ul",
           "items": [
-            "Kamu melihat obrolan hanya sejak hari kamu bergabung. Tidak ada yang ditulis sebelumnya yang ditampilkan, dan ponselmu tidak pernah memegang kuncinya. Kamu masih melihat baris abu-abu dari sebelumnya, tetapi bukan kata-kata siapa pun.",
+            "Kamu melihat obrolan hanya sejak hari kamu bergabung. Tidak ada yang ditulis sebelumnya yang ditampilkan, dan ponselmu tidak pernah memegang kuncinya. Kamu masih melihat baris abu-abu dari sebelumnya, tetapi bukan kata-kata atau foto siapa pun.",
             "Ketika seseorang dikeluarkan, atau keluar, grup membuat kunci baru. Dalam grup beranggotakan 10 orang atau lebih, obrolan bertuliskan **Mengamankan obrolan untuk N orang…** saat ponselmu membuatnya.",
-            "Pesan yang tidak dapat dikunci tidak akan dikirim. Pesan menampilkan **! tidak terkirim**, dan sebuah baris di atas kotak pesan dapat menjelaskan alasannya. Ketuk pesan untuk **Kirim ulang** atau **Buang**.",
+            "Pesan yang tidak dapat dikunci tidak akan dikirim. Pesan menampilkan **! tidak terkirim**, dan sebuah baris di atas kotak pesan dapat menjelaskan alasannya. Ketuk pesan untuk **Kirim ulang** atau **Buang**; di aplikasi web, gunakan **Coba lagi** atau **Buang** pada pesan tersebut.",
             "Pesan yang tidak terverifikasi ditulis oleh seorang anggota ditampilkan sebagai **Belum diverifikasi**, bukan milik siapa pun, dengan **Pesan ini tidak dapat diverifikasi.**. Pesan yang kuncinya belum sampai di ponselmu bertuliskan **Menunggu kunci untuk pesan ini.**.",
-            "Jika server komunitasmu lebih lama dan belum dapat mengunci obrolan grup, obrolan menyatakan bahwa server dapat membacanya, dan akan dikunci begitu server diperbarui. Ketika server diperbarui, pesan-pesan sebelumnya dari grup, yang dapat dibaca server, akan dihapus, dan sebuah baris di obrolan menyatakan hal itu. Setiap pesan sebelumnya kemudian bertuliskan **Pesan sebelumnya telah dihapus saat obrolan ini dikunci**, dan beberapa pesan berturut-turut ditampilkan sebagai satu baris, seperti **11 pesan sebelumnya dihapus saat obrolan ini dikunci**."
+            "Jika server komunitasmu lebih lama dan belum dapat mengunci obrolan grup, obrolan menyatakan bahwa server dapat membacanya, dan akan dikunci begitu server diperbarui. Ketika server diperbarui, pesan-pesan sebelumnya dari grup, yang dapat dibaca server, akan dihapus, dan sebuah baris di obrolan menyatakan hal itu. Setiap pesan sebelumnya kemudian bertuliskan **Pesan sebelumnya dihapus saat obrolan ini dikunci**, dan beberapa pesan berturut-turut ditampilkan sebagai satu baris, seperti **11 pesan sebelumnya dihapus saat obrolan ini dikunci**."
           ]
         },
         {
           "type": "p",
-          "text": "Di aplikasi web obrolan grupmu berada di **Obrolan**, bertanda 👥. Kamu dapat membaca dan menulis di sana, terenkripsi dari ujung ke ujung seperti di ponsel: balas, reaksi, edit selama 15 menit, dan cari di obrolan. Membisukan, **Hapus** dan **Hapus oleh pengelola** hanya ada di ponsel. Di aplikasi web, ketuk nama grup di bagian atas obrolannya untuk membuka grup; seorang koordinator dapat mengundang orang dari sana. Obrolan usaha tidak dienkripsi: lihat \"Pesan\"."
+          "text": "Di aplikasi web obrolan grupmu berada di **Obrolan**, bertanda 👥. Kamu dapat membaca dan menulis di sana, terenkripsi dari ujung ke ujung seperti di ponsel: balas, reaksi, edit selama 15 menit, hapus, hapus oleh pengelola, bisukan pemberitahuan, cari di obrolan, dan laporkan pesan seseorang (**Laporkan**, di bawahnya). Ketuk nama grup di bagian atas obrolannya untuk membuka grup; seorang koordinator dapat mengundang orang dari sana. Obrolan usaha tidak dienkripsi: lihat \"Pesan\"."
         },
         {
           "type": "h2",
@@ -4188,9 +4707,10 @@
           "items": [
             "**Balas** mengutipnya di atas pesan yang kamu tulis berikutnya. Ketuk kutipan untuk melompat kembali ke pesan yang dijawabnya.",
             "**Beri reaksi** membuka tujuh emoji. Satu untuk setiap orang; ketuk lagi untuk membatalkannya. Reaksi muncul sebagai lencana di bawah pesan.",
-            "**Edit**, pada pesanmu sendiri, selama 15 menit. Pesan tersebut kemudian menampilkan keterangan disunting.",
+            "**Edit**, pada pesanmu sendiri, selama 15 menit. Pesan tersebut kemudian menampilkan **diedit**. Foto tidak dapat diedit.",
             "**Hapus**, pada pesanmu sendiri, kapan saja. Aplikasi menanyakan **Hapus untuk semua orang?** sekali, dan pesan tersebut kemudian bertuliskan **Pesan ini telah dihapus** bagi semua orang di grup.",
-            "**Hapus**, untuk koordinator, pada pesan orang lain mana pun. Aplikasi menanyakannya sekali, dan pesan tersebut kemudian bertuliskan **Dihapus oleh pengelola**. Pesanmu sendiri adalah **Hapus**, bukan penghapusan oleh koordinator."
+            "**Hapus**, untuk koordinator, pada pesan orang lain mana pun. Aplikasi menanyakannya sekali, dan pesan tersebut kemudian bertuliskan **Dihapus oleh pengelola**. Pesanmu sendiri adalah **Hapus**, bukan penghapusan oleh koordinator.",
+            "**Laporkan** (sebuah bendera), pada pesan orang lain. Pilih alasan, tambahkan beberapa kata jika mau, lalu ketuk **Kirim laporan**. Moderator komunitasmu menerima satu pesan itu saja, beserta fotonya jika ada, dan siapa pengirimnya, tanpa isi obrolan lainnya. Lihat \"Melaporkan masalah\"."
           ]
         },
         {
@@ -4199,15 +4719,23 @@
         },
         {
           "type": "p",
-          "text": "Di bawah pesanmu sendiri: jam saat pesan sedang dikirim, centang begitu server grup menerimanya, atau **! tidak terkirim** jika tidak dapat dikirim — ketuk untuk **Kirim ulang** atau **Buang**. Tidak ada dua centang biru di grup: sebuah grup tidak memiliki satu pembaca tunggal."
+          "text": "Di bawah pesanmu sendiri: jam saat pesan sedang dikirim, centang begitu server grup menerimanya, atau **! tidak terkirim** jika tidak dapat dikirim — ketuk untuk **Kirim ulang** atau **Buang**, atau di aplikasi web gunakan **Coba lagi** atau **Buang** pada pesan tersebut. Tidak ada dua centang biru di grup: sebuah grup tidak memiliki satu pembaca tunggal."
         },
         {
           "type": "p",
-          "text": "Foto tidak dapat dikirim dalam obrolan grup, dan transaksi tidak dapat dimulai di dalamnya. Keduanya harus berada di obrolan antara dua orang. Lihat \"Pesan\"."
+          "text": "Di obrolan grup yang terkunci, kamu dapat mengirim satu foto per pesan, dengan atau tanpa keterangan, di ponsel dan di web. Foto dibuat paling besar 800 px pada sisi terpanjangnya. Ketuk foto untuk membukanya dalam layar penuh, di ponsel dan di web. Foto di obrolan grup dienkripsi seperti kata-katanya: hanya anggota grup yang dapat membukanya, dan hanya untuk masa mereka berada di grup (pendatang baru tidak melihat foto dari sebelum mereka bergabung; anggota yang dikeluarkan tidak melihat foto apa pun dari setelahnya). Foto yang tidak dapat dibuka, misalnya foto yang ditukar orang lain di server, bertuliskan **🔒 Gambar tidak tersedia**. Pesan foto tidak dapat diedit. Pesan foto dapat dihapus seperti pesan lainnya (oleh penulisnya; koordinator dapat menghapusnya), di ponsel dan di web."
         },
         {
           "type": "p",
-          "text": "Seorang **pengamat** dapat membaca obrolan tetapi tidak dapat menulis di dalamnya, bereaksi, atau membalas."
+          "text": "Di obrolan grup yang terkunci kamu juga dapat mengirim pesan suara, di ponsel dan di aplikasi web: di ponsel, tahan mikrofon lalu lepaskan untuk mengirim; di aplikasi web, klik mikrofon untuk mulai. Lihat \"Pesan suara\"."
+        },
+        {
+          "type": "p",
+          "text": "Transaksi tidak dapat dimulai di obrolan grup: transaksi harus berada di obrolan antara dua orang. Lihat \"Pesan\"."
+        },
+        {
+          "type": "p",
+          "text": "Seorang **pengamat** dapat membaca obrolan tetapi tidak dapat menulis di dalamnya, bereaksi, atau membalas. Mereka dapat melaporkan pesan."
         },
         {
           "type": "p",
@@ -4228,7 +4756,7 @@
         {
           "type": "ul",
           "items": [
-            "**Saya memiliki ponsel lama atau 12 kata lama**: ketik 12 kata lamamu di ponsel baru, dan pesan-pesan sebelumnya akan terbuka kuncinya. Ponsel lamamu menampilkan **Akun ini telah dipindahkan ke ponsel baru**, dengan tombol untuk menampilkan kata-kata tersebut di balik kuncinya. Itu adalah kata-katamu sendiri: ketikkan hanya ke dalam ponsel barumu sendiri, jangan pernah ke dalam ponsel yang dipegang orang lain.",
+            "**Saya membawa ponsel lama atau 12 kata lama**: ketik 12 kata lamamu di ponsel baru, dan pesan-pesan sebelumnya akan terbuka kuncinya. Ponsel lamamu menampilkan **Akun ini telah dipindahkan ke ponsel baru**, dengan tombol untuk menampilkan kata-kata tersebut di balik kuncinya. Itu adalah kata-katamu sendiri: ketikkan hanya ke dalam ponsel barumu sendiri, jangan pernah ke dalam ponsel yang dipegang orang lain.",
             "**Minta anggota grup untuk mengonfirmasi ponsel ini**: ponsel barumu menampilkan sebuah kode. Temui seorang anggota grup secara langsung; mereka membuka menu obrolan grup, mengetuk **Konfirmasi ponsel baru**, dan memindainya. Ponsel mereka menyerahkan kunci-kunci sebelumnya yang disimpannya untuk grup yang kalian ikuti bersama ke ponselmu.",
             "**Biarkan tetap terkunci**: tidak ada yang berubah. Pesanmu sendiri dari waktu itu muncul di bawah namamu, tanpa kata-katanya."
           ]
@@ -4247,18 +4775,18 @@
         },
         {
           "type": "p",
-          "text": "Di ponsel, di **Sarana Bersama**, di bawah **Grup**, **Grup yang bisa Anda ikuti** mencantumkan grup yang belum kamu ikuti. Filter grup berdasarkan jenis dengan tombol-tombol di atas daftar. Di aplikasi web, **Grup** mencantumkan setiap grup yang dapat kamu lihat, grupmu ditandai dengan peranmu; **Grup saya** hanya menampilkan grup milikmu. Masing-masing menampilkan awal dari deskripsinya. Buka grup untuk membaca seluruh isinya, lalu:"
+          "text": "Di **Sarana Bersama**, di bawah **Grup**, grup tempat kamu bergabung ada paling atas di bawah **Milikmu**. Di bawahnya, daftar menampilkan apa yang bisa kamu ikuti, dengan judul yang menyebut apa yang ditampilkan (misalnya **Grup, proyek, dan usaha di sini**, yang berubah sesuai chip **Semua**, **Proyek**, **Usaha**, dan **Grup obrolan**). Masing-masing menampilkan awal dari deskripsinya. Buka grup untuk membaca seluruh isinya, lalu:"
         },
         {
           "type": "ul",
           "items": [
-            "**Gabung ke Grup** jika terbuka untuk siapa saja;",
+            "**Gabung Grup** jika terbuka untuk siapa saja;",
             "**Minta Bergabung** jika seorang koordinator menyetujui anggota. Kamu melihat **Permintaan Menunggu Persetujuan** sampai mereka menyetujuinya."
           ]
         },
         {
           "type": "p",
-          "text": "Di ponsel, grup yang kamu minta untuk bergabung tidak ada di kedua daftar sampai seorang koordinator mengizinkanmu masuk. Di web grup tersebut tetap ada di daftar bertanda **Tertunda**."
+          "text": "Di ponsel, grup yang kamu minta untuk bergabung tidak ada di kedua daftar sampai seorang koordinator mengizinkanmu masuk. Di web grup tersebut tetap ada di daftar bertanda **Menunggu**."
         },
         {
           "type": "p",
@@ -4266,7 +4794,7 @@
         },
         {
           "type": "p",
-          "text": "Di ponsel, komunitas lokal tanpa Kacang tidak memiliki tab **Sarana Bersama**. Di sana, ketuk **Obrolan**, lalu **Grup**, kemudian **Cari grup**: itu membuka daftar yang sama. Sebelum kamu bergabung dengan grup mana pun, tautannya adalah **Cari grup untuk bergabung**. Komunitas global memiliki tab **Sarana Bersama**: grupnya ada di sana, di bawah contoh dari komunitas lokal (lihat \"Kacang dan komunitas global\")."
+          "text": "Di ponsel, komunitas lokal tanpa Kacang dan tanpa Keputusan tidak memiliki tab **Sarana Bersama**. Di sana, ketuk **Obrolan**, lalu **Grup**, kemudian **Cari grup**: itu membuka daftar yang sama. Sebelum kamu bergabung dengan grup mana pun, tautannya adalah **Cari grup untuk bergabung**. Jika Keputusan aktif, tab **Sarana Bersama** tetap ada untuk Keputusan dan grup. Komunitas global memiliki tab **Sarana Bersama**: grupnya ada di sana, di bawah contoh dari komunitas lokal (lihat \"Kacang dan komunitas global\")."
         },
         {
           "type": "p",
@@ -4282,20 +4810,25 @@
         },
         {
           "type": "p",
-          "text": "Grup tempat kamu diundang muncul di **Sarana Bersama**, di bawah **Grup**, bertanda **DIUNDANG** di aplikasi ponsel. Di ponsel, pada komunitas tanpa tab **Sarana Bersama**, letaknya di bawah **Cari grup** di **Obrolan**. Ketuk grup tersebut untuk melihat undangannya: siapa yang mengundangmu, grup apa itu, siapa saja di dalamnya (untuk grup khusus undangan, berapa banyak), dan siapa yang dapat membaca obrolannya. Di ponsel:"
+          "text": "Saat seseorang mengundangmu ke grup, ponselmu mendapat notifikasi, \"Kamu diundang bergabung dengan sebuah grup.\", dan **Membutuhkanmu** menampilkan undangan itu, di Beranda dan, di ponsel serta di aplikasi web, sebagai ikon di bagian atas (sebuah amplop). Ketuk notifikasi atau barisnya untuk membuka undangan. Undangan tetap ada di **Membutuhkanmu** sampai kamu bergabung atau menolak, atau koordinator menariknya kembali. Notifikasi ini datang bersama notifikasi **Pesan Langsung** milikmu, jadi tidak akan datang jika kamu mematikannya."
+        },
+        {
+          "type": "p",
+          "text": "Grup tempat kamu diundang juga muncul di **Sarana Bersama**, di bawah **Grup**, bertanda **DIUNDANG**. Di ponsel, pada komunitas tanpa tab **Sarana Bersama**, letaknya di bawah **Cari grup** di **Obrolan**. Ketuk grup tersebut untuk melihat undangannya: siapa yang mengundangmu, grup apa itu, siapa saja di dalamnya (untuk grup khusus undangan, berapa banyak), dan siapa yang dapat membaca obrolannya. Di ponsel:"
         },
         {
           "type": "ul",
           "items": [
             "Ketuk **Gabung ke grup**. Kamu akan masuk ke obrolannya.",
             "Ketuk **Nanti saja** untuk memutuskan nanti. Undangan tetap ada.",
-            "Jika tertulis **Undangan ini sudah tidak dibuka**, undangan tersebut telah ditarik. Minta siapa pun yang mengundangmu untuk mengundangmu lagi.",
-            "Jika tertulis **Tidak dapat membuka obrolan ini**, ponselmu tidak dapat menjangkau server komunitasmu. Ketuk **Coba lagi**."
+            "Ketuk **Tolak undangan** untuk menolak. Aplikasi akan bertanya sekali lagi, lalu undangan itu hilang, juga dari **Membutuhkanmu**. Siapa pun yang mengundangmu dapat mengundangmu lagi.",
+            "Jika tertulis **Undangan ini sudah tidak terbuka**, undangan tersebut telah ditarik. Minta siapa pun yang mengundangmu untuk mengundangmu lagi.",
+            "Jika tertulis **Tidak dapat membuka grup ini**, ponselmu tidak dapat menjangkau server komunitasmu. Ketuk **Coba lagi**."
           ]
         },
         {
           "type": "p",
-          "text": "Aplikasi web belum menandai undangan. Buka grup di **Sarana Bersama**, di bawah **Grup**, dan ketuk **Terima undangan**. Kamu bergabung dan tetap berada di halaman grup."
+          "text": "Di aplikasi web, ketuk baris di **Membutuhkanmu** di Beranda, atau grup bertanda **DIUNDANG** di **Sarana Bersama**, di bawah **Grup**, lalu ketuk **Terima undangan**. Kamu bergabung dan tetap berada di halaman grup. Untuk menolak, ketuk **Tolak undangan** di bawahnya."
         },
         {
           "type": "h2",
@@ -4312,6 +4845,10 @@
         {
           "type": "p",
           "text": "Seorang koordinator mengurus grup. Siapa pun yang membuatnya adalah **koordinator utama**, dan kartu grup menyebutkan nama mereka, sebagai **Koordinator utama: Ali**. Di daftar anggota baris mereka bertanda **PEMIMPIN**."
+        },
+        {
+          "type": "p",
+          "text": "Koordinator mana pun dapat mengganti gambar grup: buka grup (di ponsel, **Info grup** di menu **⋮** obrolannya) dan ketuk **Ganti gambar** (di aplikasi web, juga **Pilih foto**). Grup selalu memiliki gambar; gambar dapat diganti, tetapi tidak pernah dihapus."
         },
         {
           "type": "p",
@@ -4337,7 +4874,7 @@
         },
         {
           "type": "p",
-          "text": "Koordinator menghapus postingan dari postingan itu sendiri, dan di ponsel menghapus pesan di obrolan. Nama dan deskripsi grup belum dapat diubah di dalam aplikasi."
+          "text": "Koordinator menghapus postingan dari postingan itu sendiri, dan pesan di obrolan. Nama dan deskripsi grup belum dapat diubah di dalam aplikasi."
         },
         {
           "type": "p",
@@ -4404,7 +4941,7 @@
           "items": [
             "**Pilih koordinator utama baru**: siapa pun di dalam grup selain pengamat, termasuk dirimu sendiri.",
             "**Jadikan seseorang koordinator**, atau **Jadikan koordinator sebagai anggota**. Pemungutan suara tidak pernah mengubah peran koordinator utama; untuk mengubah koordinator utama, pilihlah koordinator utama baru.",
-            "**Keluarkan seseorang** dari grup. Bukan koordinator utama, dan bukan dirimu sendiri: untuk pergi, keluarlah dari grup.",
+            "**Hapus seseorang** dari grup. Bukan koordinator utama, dan bukan dirimu sendiri: untuk pergi, keluarlah dari grup.",
             "**Ubah siapa yang dapat bergabung**: terbuka untuk siapa saja, orang meminta dan koordinator mengizinkan mereka masuk, atau hanya dengan undangan.",
             "**Tutup grup.** Obrolannya tetap ada untuk dibaca, tetapi tidak menerima pesan baru, postingan, atau anggota baru, dan pemungutan suara terbuka lainnya akan berakhir. Postingannya diturunkan dari Pasar."
           ]
@@ -4427,7 +4964,7 @@
         },
         {
           "type": "p",
-          "text": "**Pemberitahuan.** Setiap orang yang terdaftar dalam pemungutan suara kecuali orang yang mengusulkannya mendapatkan satu notifikasi saat pemungutan suara dibuka, kecuali mereka membisukan obrolan grup atau mematikan notifikasi obrolan. Notifikasi tersebut tidak menyebutkan nama orang dan nama grup: notifikasi bertuliskan **Pemungutan suara dibuka di salah satu grupmu.**. Ketuk notifikasi dan grup akan terbuka pada **Keputusan** miliknya. Di Beranda, pemungutan suara terbuka yang belum kamu ikuti muncul di bawah **Perlu tindakan Anda** dan juga membuka grup tersebut."
+          "text": "**Pemberitahuan.** Setiap orang yang terdaftar dalam pemungutan suara kecuali orang yang mengusulkannya mendapatkan satu notifikasi saat pemungutan suara dibuka, kecuali mereka membisukan obrolan grup atau mematikan notifikasi obrolan. Notifikasi tersebut tidak menyebutkan nama orang dan nama grup: notifikasi bertuliskan **Sebuah pemungutan suara dibuka di salah satu grupmu.**. Ketuk notifikasi dan grup akan terbuka pada **Keputusan** miliknya. Di Beranda, pemungutan suara terbuka yang belum kamu ikuti muncul di bawah **Perlu tindakan Anda** dan juga membuka grup tersebut."
         },
         {
           "type": "p",
@@ -4534,11 +5071,318 @@
       ]
     },
     {
+      "slug": "contacts",
+      "title": "Kontak pribadimu",
+      "summary": "Daftar kontak yang hanya bisa kamu buka, di ponsel atau browser mana pun dan di setiap komunitas yang kamu ikuti. Cara memasukkan orang, mengundang mereka, dan apa yang bisa serta tidak bisa dilihat server komunitasmu.",
+      "help": "Kontak pribadimu. Hanya kamu yang bisa membuka daftarnya. Bawa orang dari ponsel atau file kontak, tambahkan seseorang secara manual, atau undang mereka.",
+      "sourceHash": "feb5f08e450fe4f9",
+      "source-hash": "feb5f08e450fe4f9",
+      "section": "talk",
+      "related": [
+        "messages",
+        "people",
+        "blocking",
+        "privacy",
+        "recovery",
+        "leaving-or-deleting"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Apa itu"
+        },
+        {
+          "type": "p",
+          "text": "Daftar kontakmu milik akunmu, bukan milik satu ponsel dan bukan milik satu komunitas. Masuk di ponsel atau browser mana pun, di komunitas mana pun yang kamu ikuti, dan daftar itu ada di sana. Fitur ini bersifat opsional: tidak ada apa pun, di ponselmu maupun di server mana pun, sampai kamu menambahkan kontak pertama."
+        },
+        {
+          "type": "p",
+          "text": "Ini tidak sama dengan Teman. Seorang teman milik satu komunitas, dan melihat bahwa kamu menambahkannya. Kontakmu bersifat pribadi: tidak ada yang diberi tahu bahwa mereka ada di daftarmu, dan daftar itu bisa berisi orang yang tidak ada di BeanPool. Lihat \"Orang dan teman\"."
+        },
+        {
+          "type": "h2",
+          "text": "Membukanya"
+        },
+        {
+          "type": "p",
+          "text": "Ketuk **Obrolan**."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Di ponsel:** ketuk tombol orang di samping pensil, pada baris dengan kotak pencarian. Sampai kamu menggunakannya atau menutupnya, satu baris di bawah baris itu berbunyi **Bawa kontakmu bersamamu.**, dengan **Impor kontak** dan ⓘ.",
+            "**Di aplikasi web:** ketuk **👥 Impor kontak** di samping **✉️ DM Baru**. Tombolnya berbunyi **👥 Kontak** setelah ada seseorang di daftarmu. ⓘ di sampingnya menjelaskan bagaimana daftar itu disimpan."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Baris pertama di **Pesan Baru**, di kedua aplikasi, juga membukanya."
+        },
+        {
+          "type": "h2",
+          "text": "Memasukkan orang"
+        },
+        {
+          "type": "p",
+          "text": "Layar **Kontak** memiliki **＋ Tambah**, **Impor** dan **⋯**."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Dari kontak ponsel ini** (aplikasi ponsel): ketuk **Impor**, lalu **Dari kontak ponsel ini**. Baru pada saat itu ponselmu menanyakan apakah BeanPool boleh melihat kontakmu. BeanPool hanya membacanya, tidak pernah mengubahnya, dan membacanya satu kali: tidak memantaunya. Untuk memasukkan yang baru nanti, ketuk **Impor** lagi. Jika kamu menolak, kamu bisa memilih file kontak atau menambahkan orang secara manual.",
+            "**WhatsApp** tidak punya ekspor sendiri: ia memakai kontak ponselmu, jadi mengimpornya juga membawa kontak itu. Kontak yang kamu simpan hanya di dalam WhatsApp tidak ada di kontak ponselmu: simpan dulu ke ponselmu lewat WhatsApp.",
+            "**Dari file kontak (.vcf):** tidak perlu izin. Halaman web tidak bisa membaca kontak ponselmu, jadi di aplikasi web inilah caranya: ekspor kontakmu sebagai file, lalu masukkan file itu. **Bagaimana cara mengekspor file kontak?** di ponsel, dan halaman Impor di aplikasi web, menampilkan langkah-langkahnya untuk ponsel Android, iPhone dan Google Contacts. File dibaca di ponselmu atau di browsermu. File itu tidak diunggah.",
+            "**Pilih dari kontak ponsel ini:** di browser ponsel yang menyediakannya, seperti Chrome di Android, aplikasi web menampilkan tombol ini. Browsermu menampilkan kontakmu dan kamu mencentang siapa yang ingin dimasukkan.",
+            "**Secara manual:** **＋ Tambah**, lalu nama, nomor telepon, email, dan catatan."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sebelum apa pun ditambahkan, kamu melihat **Pilih siapa yang dibawa**, dengan semua orang tercentang kecuali orang yang sudah ada di daftarmu dan entri tanpa nomor atau email. Hapus centang siapa pun, lalu ketuk **Impor**. Tidak ada yang ditambahkan, dan tidak ada yang keluar dari ponsel atau browsermu, sebelum kamu mengetuknya."
+        },
+        {
+          "type": "p",
+          "text": "Kamu bisa menyimpan hingga 2.000 kontak. Masing-masing menyimpan nama, hingga 5 nomor, hingga 3 email, dan catatan. Foto, alamat, dan ulang tahun di dalam file tidak disertakan."
+        },
+        {
+          "type": "h2",
+          "text": "Orang di BeanPool"
+        },
+        {
+          "type": "p",
+          "text": "Daftarmu memiliki dua bagian: **Di BeanPool** dan **Belum di BeanPool**. BeanPool tidak pernah mencocokkan nomor telepon, jadi setelah impor semua orang berada di bawah **Belum di BeanPool**. Seorang kontak pindah ke **Di BeanPool** hanya dengan tanganmu sendiri:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Di aplikasi web,** pada profil seorang anggota, ketuk **＋ Tambahkan ke kontakku**. Nama yang kamu berikan hanya untukmu, dan mereka tidak diberi tahu. Jika nama itu sudah ada di daftarmu, kamu ditanya apakah itu orang yang sama. Profil itu lalu menampilkan **Ada di kontakmu sebagai** dan nama tersebut.",
+            "**Saat seseorang bergabung dengan undangan yang kamu kirim ke kontak** (di bawah), dan kamu menyatakan itu memang dia.",
+            "**Di ponsel,** **⋯**, lalu **Tambahkan orang yang pernah kuobrolkan dan temanku** menambahkan semua orang yang pernah kamu ajak mengobrol atau kamu tambahkan sebagai teman di komunitas yang sedang kamu gunakan."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Di bawah **Di BeanPool**, **Kirim pesan** membuka obrolan. Jika orang itu ada di komunitasmu yang lain, tombolnya menyebutkan namanya: ponsel menawarkan untuk memindahkanmu ke sana, dan aplikasi web membuka aplikasi web komunitas itu. Anggota yang kamu blokir menampilkan **Diblokir** dan **Buka blokir**. Memblokir seseorang tidak mengeluarkannya dari kontakmu, dan mengeluarkannya tidak membuka blokirnya. Berada di kontakmu tidak membuat siapa pun lolos dari permintaan pesan."
+        },
+        {
+          "type": "h2",
+          "text": "Mengundang seseorang"
+        },
+        {
+          "type": "p",
+          "text": "Pada seseorang di bawah **Belum di BeanPool**, ketuk **Undang**. Itu satu undangan untuk satu orang, dan hanya berlaku sekali, selama 30 hari. Kirim dari aplikasimu sendiri: **Bagikan…**, **Pesan teks** (di ponsel, bila mereka punya nomor), **Email** (di aplikasi web, bila mereka punya email) atau **Salin**. BeanPool tidak mengirim apa pun sendiri. Undangan tidak membawa catatan: nama, nomor, dan email mereka tidak dikirim ke server komunitasmu. Barisnya lalu menampilkan kapan kamu mengundang mereka."
+        },
+        {
+          "type": "p",
+          "text": "Tidak ada tombol untuk mengundang semua orang: setiap undangan untuk satu orang, dikirim olehmu."
+        },
+        {
+          "type": "p",
+          "text": "Saat seseorang bergabung dengan undangan itu, barisnya bertanya apakah itu dia. Tautan bisa diteruskan, jadi ia bertanya, bukan berasumsi. **Ya** memindahkan mereka ke **Di BeanPool**. **Tidak** membiarkan kontak seperti semula: orang lain yang memakai undangan itu, dan jika itu masalah, beri tahu admin."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Di komunitas yang hanya adminnya yang mengundang orang, tombolnya meminta admin sebagai gantinya, dengan permintaan yang biasa. Admin akan melihat nama depan yang kamu ketik di sana.",
+            "Komunitas global tidak menerima undangan. Di sana kamu bisa membagikan tautannya. Lihat \"Bergabung ke BeanPool\".",
+            "Menghapus kontak yang undangannya masih beredar menawarkan **Sekaligus batalkan undangan yang kukirim**."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Di mana daftar itu disimpan"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Daftarmu dikunci di ponsel atau browsermu dengan kunci akunmu, yang dibuat dari 12 katamu. Hanya kamu yang bisa membukanya.",
+            "Setiap komunitasmu menyimpan satu salinan terkunci untukmu. Orang-orang yang menjalankan server itu tidak bisa membacanya, dan tidak ada orang selain kamu yang bisa membuatnya atas namamu. Komunitas yang hanya kamu lihat-lihat sebagai tamu tidak mendapat salinan.",
+            "Bagian bawah layar **Kontak** menyebutkan di mana daftarmu disimpan, seperti **Disimpan di ponsel ini dan di:** beserta nama komunitasmu. Setelah ada perubahan, daftarmu menunggu hingga 15 menit sebelum dikirim ke komunitasmu, jadi waktu penyimpanan tidak menunjukkan apa yang baru saja kamu lakukan.",
+            "Aplikasi ponsel menjaga setiap komunitasmu tetap terbarui. Aplikasi web hanya menyimpan ke komunitas yang aplikasi webnya sedang kamu buka.",
+            "Pemilik sebuah komunitas bisa memilih untuk tidak menyimpan daftar kontak. Maka bagian bawah layar menyebutkan bahwa komunitas itu tidak menyimpan daftar kontak, dan daftarmu tetap ada di ponselmu dan di komunitasmu yang lain.",
+            "Di ponsel baru atau browser baru, setelah akunmu ada di sana, daftarmu kembali dari salinan di komunitasmu: **Kontakmu sudah kembali** beserta jumlah orangnya.",
+            "**Keluar** di aplikasi web menghapus daftar dari browser itu. Jika perubahan terakhirmu belum sampai ke komunitasmu, Pengaturan memberi tahu hal itu lebih dulu dan menawarkan **Simpan sekarang**. Di ponsel, daftar terkunci tetap berada di bawah akunmu saat kamu keluar, dan tidak ada orang lain di ponsel itu yang bisa membukanya.",
+            "**⋯**, lalu **Simpan salinan sebagai file (.vcf)**, memberimu seluruh daftarmu untuk dibawa ke mana saja. File itu tidak terkunci: siapa pun yang memilikinya bisa membacanya. Simpan di tempat yang aman."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Apa yang bisa dan tidak bisa dilihat server komunitasmu"
+        },
+        {
+          "type": "p",
+          "text": "Server tidak bisa melihat nama, nomor, email, atau catatan di daftarmu, maupun siapa di antara mereka yang anggota BeanPool. Tidak ada orang di daftarmu yang diberi tahu."
+        },
+        {
+          "type": "p",
+          "text": "Yang bisa dilihatnya:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "bahwa kamu menyimpan daftar di sana, dan kira-kira seberapa panjang: dalam kelipatan 16 KB, tidak pernah jumlah orangnya;",
+            "kapan daftar itu disimpan, kurang lebih sesuai waktu tunggu tadi;",
+            "apa yang kamu lakukan secara terbuka, seperti yang selalu bisa dilihatnya: bahwa kamu membuat undangan (tidak pernah untuk siapa), siapa yang bergabung dengannya, dan siapa yang kamu kirimi pesan."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Server bisa menolak salinanmu, menghapusnya, atau memberikan kembali salinan yang lebih lama. Server tidak bisa membacanya, atau membuat salinan atas namamu. Salinan yang lebih lama tidak bisa membatalkan perubahan yang sudah ada di ponsel atau browsermu, dan ponsel baru yang diberi salinan lebih lama oleh salah satu komunitasmu akan mendapat yang lebih baru dari komunitas lain."
+        },
+        {
+          "type": "p",
+          "text": "Di aplikasi web, penguncian dilakukan oleh aplikasi yang dikirim server komunitasmu ke browsermu, jadi server yang tidak jujur bisa mengirim aplikasi yang membocorkan daftarmu yang sudah dibuka. Aplikasi ponsel berasal dari toko aplikasi. Hal yang sama berlaku untuk obrolan di aplikasi web: lihat \"Pesan\"."
+        },
+        {
+          "type": "p",
+          "text": "Obrolan antara dua orang dan obrolan grup selalu dienkripsi ujung ke ujung: tidak ada yang perlu dihidupkan. Obrolan acara dan obrolan usaha tidak: server komunitasmu bisa membacanya."
+        },
+        {
+          "type": "h2",
+          "text": "Menghapus orang"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Ketuk seorang kontak, lalu **Hapus dari kontak**. Tidak ada yang diberi tahu. Obrolanmu, dan pertemananmu jika ada, tetap seperti semula.",
+            "**⋯**, lalu **Hapus semua orang**, mengosongkan daftarmu di setiap perangkat dan di salinan setiap komunitas: salinan setiap komunitas menjadi daftar terkunci yang kosong saat ponsel atau browsermu berikutnya menyimpan ke sana. Ini tidak bisa dibatalkan, jadi simpan dulu salinan sebagai file jika kamu mungkin menginginkan mereka kembali."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Jika kamu kehilangan ponselmu"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "12 katamu, akun masuk yang tertaut, atau admin komunitasmu yang memulihkan akunmu, semuanya memberimu kunci yang sama, jadi daftarmu kembali bersama akunmu.",
+            "Jika kamu kehilangan ponsel dan 12 katamu, dan tidak punya akun masuk maupun admin yang bisa memulihkanmu, daftar kontakmu tidak bisa dibuka lagi. Menyimpan salinan sebagai file melindungi dari hal itu.",
+            "Jika seorang admin lalu mengganti kuncimu, kamu mendapat kunci baru, dan daftarmu dikunci dengan yang lama. Komunitas yang mengganti kuncimu menyimpan daftar terkunci lama itu selama setahun. Di ponsel, **Kontak** berbunyi **Kontakmu terkunci dengan kunci lamamu. Jika suatu hari kamu menemukan 12 kata lamamu, kamu bisa membukanya di sini.** **Buka dengan 12 kata lamaku** memasukkannya ke daftar barumu, dan **Hapus daftar itu** menghapusnya untuk selamanya. Aplikasi web berbunyi sama, dan mengarahkanmu ke aplikasi ponsel untuk membukanya. Setelah setahun, daftar itu dihapus.",
+            "Penggantian kunci memindahkan obrolan dan temanmu ke kunci barumu, jadi di ponsel **Tambahkan orang yang pernah kuobrolkan dan temanku** membawa mereka kembali. Kamu juga bisa mengimpor dari ponselmu lagi."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Jika kamu menghapus akunmu di sebuah komunitas, atau komunitas itu mengeluarkanmu, komunitas itu menghapus salinannya. Ponselmu dan komunitasmu yang lain tetap menyimpan salinan mereka. Lihat \"Keluar atau menghapus akun\"."
+        }
+      ]
+    },
+    {
+      "slug": "other-communities",
+      "title": "Orang dari komunitas lain",
+      "summary": "Kirim pesan ke seseorang yang menjadi anggota komunitas lain. Kartu alamatmu, sakelar yang membuat orang bisa menghubungimu, menemukan seseorang lewat nama persisnya, dan apa yang disimpan tiap komunitas.",
+      "help": "Tunjukkan kartu alamatmu, atau cari orang lewat nama persisnya jika mereka setuju. Pesan pertamanya berupa permintaan: kamu memilih menerimanya atau tidak.",
+      "sourceHash": "10e6343765465d89",
+      "source-hash": "10e6343765465d89",
+      "section": "talk",
+      "related": [
+        "messages",
+        "contacts",
+        "blocking",
+        "privacy",
+        "communities"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Apa itu"
+        },
+        {
+          "type": "p",
+          "text": "Kamu bisa menulis kepada seseorang yang menjadi anggota komunitas BeanPool lain, tanpa bergabung ke sana. Komunitas mereka dan komunitasmu meneruskan pesan di antara kalian. Pesan pertamamu adalah permintaan pesan: mereka yang memilih apakah akan menerimanya, sama seperti dengan anggota komunitasmu sendiri."
+        },
+        {
+          "type": "p",
+          "text": "Ini hanya berfungsi jika kedua komunitas menerima pesan dari komunitas lain. Pemiliknya yang memutuskan. Jika komunitasmu tidak menerimanya, aplikasi tidak menampilkan kartu alamat maupun **Seseorang di komunitas lain**."
+        },
+        {
+          "type": "h2",
+          "text": "Kartu alamatmu"
+        },
+        {
+          "type": "p",
+          "text": "Kartu alamatmu adalah kode QR dan tautan berisi namamu dan komunitasmu. Siapa pun yang kamu tunjukkan kartu itu bisa mengirimimu satu permintaan pesan dari komunitas mereka sendiri."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Di ponsel:** buka **Pengaturan**, lalu **Kartu alamatku**. Ketuk **Tunjukkan kartuku**, lalu tunjukkan kodenya, atau ketuk **Bagikan kartuku** untuk mengirim tautannya.",
+            "**Di aplikasi web:** buka **Obrolan**, lalu **✉️ DM Baru**, lalu **🌐 Seseorang di komunitas lain**. Ketuk **Tunjukkan kartuku**, lalu **Salin tautannya** atau **Bagikan kartuku**."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Di bawah kartu ada sakelar: **Orang dari komunitas lain bisa mengirimiku permintaan pesan di ponsel ini** (di aplikasi web, **di browser ini**). Setiap ponsel atau browser yang kamu pakai punya sakelarnya sendiri. Jika sakelar itu nonaktif, tidak ada orang dari komunitas lain yang bisa menghubungimu di sana."
+        },
+        {
+          "type": "h2",
+          "text": "Ditemukan lewat namamu"
+        },
+        {
+          "type": "p",
+          "text": "Tanpa kartu, tidak ada orang dari komunitas lain yang bisa menemukanmu, kecuali kamu mengaktifkan **Orang dari komunitas lain bisa menemukanku lewat nama**. Sakelar ini ada di bawah kartu alamatmu, dan nonaktif sampai kamu mengaktifkannya. Mengaktifkannya juga mengaktifkan sakelar di atas untuk ponsel atau browser ini."
+        },
+        {
+          "type": "p",
+          "text": "Setelah itu, seseorang di komunitas lain yang mengetik nama persismu, seperti yang kamu pakai di sini, akan mendapatkan kartu alamatmu, dan bisa mengirimimu permintaan pesan. Tidak ada yang bisa melihat daftar nama, dan tidak ada yang bisa mencari dengan sebagian nama."
+        },
+        {
+          "type": "h2",
+          "text": "Menulis kepada seseorang"
+        },
+        {
+          "type": "p",
+          "text": "Di **Obrolan**, buka **Pesan Baru** (tombol pensil; di aplikasi web **✉️ DM Baru**), lalu **Seseorang di komunitas lain**."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Kartu mereka:** ketuk **Pindai kartu** dan arahkan kamera ke kode QR di kartu mereka, atau tempel tautan yang mereka kirim di bawah **Tempel tautan kartu**, lalu ketuk **Baca kartunya**. Di aplikasi web, **Pindai kartu** hanya muncul jika browser bisa membaca kode QR.",
+            "**Nama mereka:** di bawah **Seseorang di komunitas lain**, isi **Alamat komunitasnya**, lalu **Nama persisnya**, dan ketuk **Cari**. Hanya orang yang sudah setuju yang bisa ditemukan.",
+            "Jika tidak ada yang bernama itu, atau orangnya belum setuju, kamu melihat baris yang sama: **Tidak ada orang dengan nama itu yang menerima pesan di sini.** Baris itu tidak pernah menyebutkan yang mana.",
+            "Kamu bisa mencari 10 nama sehari. Sebuah nama paling panjang 60 karakter."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Kartu mereka menampilkan nama dan komunitas mereka. Nama dari komunitas lain adalah pengakuan mereka sendiri dan tidak pernah diperiksa di sini, jadi di samping nama komunitasnya selalu tertulis **nama belum dikonfirmasi di sini**, di kartu dan di obrolanmu dengan mereka. Tulis **Pesan pertamamu**, lalu ketuk **Kirim permintaan pesan**."
+        },
+        {
+          "type": "p",
+          "text": "Obrolan itu muncul di daftar obrolanmu, dengan komunitas mereka di bawah nama mereka. Sampai komunitas mereka menerimanya, pesanmu bertuliskan **Menunggu komunitas mereka**."
+        },
+        {
+          "type": "h2",
+          "text": "Permintaan dari komunitas lain"
+        },
+        {
+          "type": "p",
+          "text": "Permintaan menunjukkan siapa yang menulis dan dari komunitas mana: **‹nama› dari ‹komunitas› ingin mengirim pesan kepadamu.** Mereka tidak akan tahu kamu sudah melihatnya kecuali kamu menerimanya. Ketuk **Terima** untuk menjawab, **Tolak** untuk mengatakan tidak, atau **Blokir**."
+        },
+        {
+          "type": "p",
+          "text": "Kamu bisa melaporkan pesan, seperti di obrolan mana pun. Lihat \"Melaporkan masalah\" dan \"Memblokir seseorang\"."
+        },
+        {
+          "type": "h2",
+          "text": "Apa yang disimpan tiap komunitas"
+        },
+        {
+          "type": "p",
+          "text": "Tidak ada komunitas yang menyimpan salinan obrolan ini. Setiap pesan hanya disimpan di ponsel atau browser yang menerimanya. Di ponsel, obrolan bertuliskan **Hanya disimpan di ponsel ini. Komunitasmu tidak menyimpan salinan.** Jadi ponsel baru, atau ponsel yang dipulihkan dari 12 katamu, tidak memiliki pesan-pesan lamamu di obrolan ini."
+        },
+        {
+          "type": "p",
+          "text": "Setiap pesan dikunci di ponsel atau browser yang mengirimnya, untuk satu orang yang dituju: tidak ada komunitas yang bisa membacanya. Kedua komunitas melihat bahwa ada pesan yang lewat di antara kalian, dan kapan, seperti yang dilihat komunitasmu untuk pesan di dalamnya."
+        }
+      ]
+    },
+    {
       "slug": "event-chat",
       "title": "Obrolan acara",
       "summary": "Mengobrol dengan tuan rumah dan semua orang yang menghadiri acara.",
-      "sourceHash": "5db33c065b67e6b8",
-      "source-hash": "5db33c065b67e6b8",
+      "sourceHash": "6da207cb35f1e3c7",
+      "source-hash": "6da207cb35f1e3c7",
       "section": "talk",
       "related": [
         "events",
@@ -4562,8 +5406,8 @@
         {
           "type": "ul",
           "items": [
-            "Buka acara dan ketuk **Buka obrolan acara**.",
-            "Atau temukan di **Obrolan**, di bawah **Grup**, bertanda 📅 **Acara**. Di aplikasi web, obrolan ini berada di tab **Obrolan**, bersama obrolanmu yang lain."
+            "Buka acara dan ketuk **Mengobrol dengan yang akan hadir**. Jika ada pesan yang belum kamu baca, tombol itu menunjukkan jumlahnya, misalnya **3 baru**.",
+            "Setelah ada yang menulis di dalamnya, obrolan ini juga ada di **Obrolan**, di bawah **Grup**, bertanda 📅 **Acara**. Di aplikasi web, obrolan ini berada di tab **Obrolan**, bersama obrolanmu yang lain. Sebelum itu, obrolan ini tidak ada di daftar tersebut: bukalah dari acaranya."
           ]
         },
         {
@@ -4585,7 +5429,7 @@
         {
           "type": "ul",
           "items": [
-            "Obrolan acara tidak dienkripsi dari ujung ke ujung. Penyelenggara, setiap orang yang hadir (jika penyelenggara menyaring izin masuk, mereka yang telah diizinkan masuk oleh penyelenggara), dan orang-orang yang menjalankan server komunitasmu dapat membacanya. Obrolan menyatakan hal itu di atas kotak pesan.",
+            "Obrolan acara tidak dienkripsi dari ujung ke ujung. Penyelenggara, setiap orang yang hadir (jika penyelenggara menyaring izin masuk, mereka yang telah diizinkan masuk oleh penyelenggara), dan orang-orang yang menjalankan server komunitasmu dapat membacanya. Obrolan menyatakan hal itu di atas kotak pesan. Karena server dapat membaca obrolan, foto tidak dapat dikirim di obrolan acara.",
             "Penyelenggara dapat menghapus pesan apa pun. Ketuk pesan tersebut, lalu **Hapus**. Pesan kemudian bertuliskan \"dihapus oleh penyelenggara\".",
             "Obrolan acara tidak memiliki fitur balas, reaksi, pengeditan, atau penghapusan pesanmu sendiri — tidak seperti obrolan dengan seseorang atau obrolan grup. Mintalah penyelenggara untuk menghapus pesan yang kamu sesali. Jika kamu menghapus akunmu, setiap pesan yang kamu tulis di sini bertuliskan **Pesan ini telah dihapus**.",
             "Ketika acara berakhir atau dibatalkan, obrolan menjadi hanya-baca. Obrolan acara berulang tetap terbuka di antara tanggal-tanggal pelaksanaan: sampai tanggal terakhirnya jika penyelenggara mengatur **Sampai**, dan sampai penyelenggara membatalkan acara jika tidak diatur. Tiga puluh hari setelah selesai, obrolan akan hilang."
@@ -4708,9 +5552,9 @@
     {
       "slug": "key-changed",
       "title": "Saat kunci atau nama berubah",
-      "summary": "Mengapa obrolan berhenti mengirim pesan, cara memeriksa kode kunci dengan orang tersebut, dan kapan harus melanjutkan.",
-      "sourceHash": "c6be30fdc4888113",
-      "source-hash": "c6be30fdc4888113",
+      "summary": "Arti baris abu-abu tentang kunci yang berubah, cara memeriksa kode kunci dengan orang tersebut, dan apa fungsi Tandai terverifikasi.",
+      "sourceHash": "d4dfaf863af532c6",
+      "source-hash": "d4dfaf863af532c6",
       "section": "talk",
       "related": [
         "messages",
@@ -4724,28 +5568,32 @@
         },
         {
           "type": "p",
-          "text": "Setiap pesan antara dua orang dikunci sehingga hanya ponsel orang tersebut yang dapat membukanya. Pesan dikunci ke **kunci** mereka, bukan ke nama mereka. Ponselmu mengingat kunci mana yang digunakannya untuk mengunci obrolanmu."
+          "text": "Setiap pesan antara dua orang dikunci sehingga hanya ponsel orang tersebut yang dapat membukanya. Pesan dikunci ke **kunci** mereka, bukan ke nama mereka. Komunitasmu mencantumkan kunci mana yang menjadi milik orang tersebut, dan ponselmu mengingat kunci mana yang digunakannya untuk mengunci obrolanmu."
         },
         {
           "type": "p",
-          "text": "Jika komunitasmu sekarang mencantumkan kunci yang berbeda untuk orang tersebut, ponselmu berhenti dan memberitahumu, alih-alih mengirim secara diam-diam ke kunci baru. Di bagian atas obrolan kamu melihat **Kunci di balik \"Ben\" telah berubah.**. Kotak pesan berwarna abu-abu dan menyatakan pengiriman dijeda."
-        },
-        {
-          "type": "p",
-          "text": "Pesan-pesanmu sebelumnya dengan mereka biasanya masih dapat dibaca seperti biasa. Pada ponsel yang baru saja kamu pulihkan atau atur ulang, pesan dari kunci baru terbaca **Dikirim dari kunci baru. Ditampilkan setelah kamu melanjutkan.** sampai kamu memutuskan."
-        },
-        {
-          "type": "p",
-          "text": "Ini berlaku di aplikasi ponsel. Aplikasi web belum mengingat kunci."
+          "text": "Saat komunitasmu mencantumkan kunci baru untuk orang tersebut, apa yang dilakukan ponselmu bergantung pada satu hal: apakah kamu sudah menandai mereka sebagai terverifikasi di ponsel ini."
         },
         {
           "type": "h2",
-          "text": "Mengapa hal ini bisa terjadi"
+          "text": "Seseorang yang belum kamu tandai sebagai terverifikasi"
+        },
+        {
+          "type": "p",
+          "text": "Obrolan berlanjut dengan kunci baru. Ponselmu menulis satu baris abu-abu di obrolan, misalnya: **Kunci Ben berubah. Biasanya ini berarti dia masuk kembali ke akunnya di ponsel baru. Ketuk untuk melihat kode kuncinya.**"
+        },
+        {
+          "type": "p",
+          "text": "Tidak ada yang dijeda, obrolan tidak mendapat label di **Obrolan**, dan pesan-pesanmu sebelumnya masih dapat dibaca. Baris itu ada untuk memberitahumu, bukan untuk memperingatkanmu. Ketuk baris itu untuk melihat kode kunci mereka."
+        },
+        {
+          "type": "h2",
+          "text": "Mengapa kunci bisa berubah"
         },
         {
           "type": "ul",
           "items": [
-            "**Mereka mendapatkan ponsel baru dan memperbarui kunci.** Ini adalah alasan yang biasa terjadi. Kunci lama mereka hilang, jadi mereka memiliki kunci baru.",
+            "**Mereka masuk kembali ke akun mereka di ponsel baru.** Ini adalah alasan yang biasa terjadi. Seorang admin memindahkan akun mereka ke ponsel baru, jadi mereka memiliki kunci baru.",
             "**Ada yang salah.** Server komunitas mencantumkan siapa yang ada di setiap obrolan. Server yang ingin membaca pesanmu dapat menempatkan kunci orang lain di balik nama temanmu. Namanya tampak benar, tetapi kuncinya tidak."
           ]
         },
@@ -4755,21 +5603,17 @@
         },
         {
           "type": "h2",
-          "text": "Memeriksa kode kunci dengan orang tersebut"
+          "text": "Memeriksa kode kunci seseorang"
         },
         {
           "type": "ul",
           "items": [
-            "Banner menampilkan sebuah kode: 20 digit dalam lima kelompok yang masing-masing terdiri dari empat angka.",
-            "Minta orang tersebut untuk membuka **Pengaturan**, lalu **Perlindungan Akun**, dan membacakan **Kode kunci saya** milik mereka.",
-            "**Kode kunci saya** hanya ada di aplikasi ponsel. Jika orang tersebut hanya menggunakan aplikasi web, mereka belum dapat membacakannya untukmu: ketuk **Nanti saja** sampai mereka dapat membuka aplikasi ponsel.",
+            "Di obrolan, ketuk **⋯** di bagian atas, lalu **Kode kunci**. Mengetuk baris abu-abu juga membukanya.",
+            "Kamu melihat kode kunci mereka: 20 digit dalam lima kelompok yang masing-masing terdiri dari empat angka.",
+            "Minta orang tersebut membacakan **Kode kunci saya** untukmu. Di aplikasi ponsel, letaknya di **Pengaturan**, di bawah **Perlindungan Akun**. Di aplikasi web, letaknya di **Pengaturan**, di bawah **AKUN & IDENTITAS**.",
             "Periksa **secara langsung, atau melalui panggilan telepon atau video** saat kamu yakin itu memang mereka. Jangan memeriksanya melalui pesan di BeanPool: jika kuncinya salah, siapa pun yang menjawab juga bukan orang yang sebenarnya.",
-            "Jika setiap digit cocok, centang **Saya sudah memeriksa dengan Ben: kode kunci di Pengaturannya cocok dengan ini.**, lalu ketuk **Lanjutkan dengan kunci baru**."
+            "Jika setiap digit cocok, obrolan ini benar-benar dengan mereka. Kamu lalu dapat mengetuk **Tandai terverifikasi**."
           ]
-        },
-        {
-          "type": "p",
-          "text": "Sejak saat itu pesanmu akan dikirim ke kunci yang baru. Banner dan label **kunci berubah** pada obrolan di **Obrolan** akan hilang, dan pesan-pesanmu sebelumnya masih dapat dibaca."
         },
         {
           "type": "p",
@@ -4777,91 +5621,47 @@
         },
         {
           "type": "h2",
-          "text": "Jika kode tidak cocok, atau kamu tidak dapat memeriksanya"
+          "text": "Tandai terverifikasi"
         },
         {
           "type": "p",
-          "text": "Ketuk **Nanti saja**. Tidak ada yang dikirim dan tidak ada yang berubah. Kamu dapat kembali ke obrolan nanti."
+          "text": "**Tandai terverifikasi** membuat ponselmu bertanya dulu kepadamu sebelum mengirim ke kunci baru untuk orang ini. Layar kode kunci lalu menampilkan **Terverifikasi ✓**, begitu juga bagian atas obrolan, di samping **🔒 Terenkripsi ujung-ke-ujung** di bawah nama mereka."
         },
         {
           "type": "p",
-          "text": "Obrolan yang dijeda dapat tetap dijeda sampai kamu melanjutkan. Tidak ada cara lain untuk terus berbicara di dalamnya: komunitasmu menyimpan satu obrolan untuk kalian berdua, jadi memulai obrolan baru dengan orang yang sama akan membuka obrolan yang sama ini."
+          "text": "Tanda ini hanya disimpan di ponsel ini, untuk obrolan ini di komunitas ini. Aplikasi web tidak memilikinya, dan mengatur ulang memori obrolan komunitas (di bawah) menghapusnya."
+        },
+        {
+          "type": "p",
+          "text": "Untuk membatalkannya, buka **Kode kunci** lagi, ketuk **Hapus verifikasi**, dan konfirmasi dengan **Hapus verifikasi**."
+        },
+        {
+          "type": "h2",
+          "text": "Jika kunci seseorang yang kamu tandai sebagai terverifikasi berubah"
+        },
+        {
+          "type": "p",
+          "text": "Ponselmu berhenti dan bertanya kepadamu, alih-alih mengirim ke kunci baru. Di bagian atas obrolan kamu melihat **Kunci di balik \"Ben\" telah berubah.** Banner itu dimulai dengan **Kamu menandai Ben sebagai terverifikasi, jadi ponsel ini bertanya dulu sebelum mengirim ke kunci baru.** dan menampilkan kode kunci yang baru."
+        },
+        {
+          "type": "p",
+          "text": "Kotak pesan berwarna abu-abu, dan di atasnya tertulis **Kunci di balik Ben telah berubah, sehingga pengiriman dijeda.** Pesan dari kunci baru terbaca **Dikirim dari kunci baru. Ditampilkan setelah kamu melanjutkan.** sampai kamu memutuskan. Obrolan menampilkan label **kunci berubah** di **Obrolan**."
+        },
+        {
+          "type": "p",
+          "text": "Periksa kode baru dengan orang tersebut, seperti di atas. Jika setiap digit cocok, centang **Saya sudah memeriksa dengan Ben: kode kunci di Pengaturannya cocok dengan ini.**, lalu ketuk **Lanjutkan dengan kunci baru**. Sejak saat itu pesanmu dikirim ke kunci baru, Ben tetap **Terverifikasi ✓**, banner dan label hilang, dan pesan-pesanmu sebelumnya masih dapat dibaca."
+        },
+        {
+          "type": "p",
+          "text": "Jika kode tidak cocok, atau kamu tidak dapat memeriksanya, ketuk **Nanti saja**. Tidak ada yang dikirim dan tidak ada yang berubah. Obrolan tetap dijeda sampai kamu melanjutkan: komunitasmu menyimpan satu obrolan untuk kalian berdua, jadi memulai obrolan baru dengan orang yang sama akan membuka obrolan yang sama ini."
         },
         {
           "type": "p",
           "text": "Jika kode tidak cocok, jangan lanjutkan. Beri tahu orang tersebut dan admin komunitasmu: seseorang mungkin mencoba membaca pesan-pesanmu."
         },
         {
-          "type": "h2",
-          "text": "Jika banner tidak menawarkan kunci untuk melanjutkan"
-        },
-        {
           "type": "p",
-          "text": "Terkadang komunitas tidak mencantumkan satu kunci tunggal untuk orang tersebut dalam obrolan antara dua orang: komunitas mencantumkan beberapa kunci, atau tidak ada sama sekali. Saat itu tidak ada kunci untuk melanjutkan, sehingga banner menyatakan hal itu dan hanya menawarkan **Nanti saja**. Tidak ada yang dikirim. Bicaralah dengan orang tersebut secara langsung atau melalui panggilan telepon. Ponselmu akan memeriksa obrolan lagi dengan sendirinya saat daftar komunitas berubah, dan obrolan baru dengan orang yang sama adalah obrolan yang sama ini."
-        },
-        {
-          "type": "h2",
-          "text": "Jika banner menyatakan ponselmu sedang memeriksa obrolan dari awal"
-        },
-        {
-          "type": "p",
-          "text": "Setelah kamu memulihkan ponselmu dari 12 katamu, atau memperbarui aplikasi, ponselmu memeriksa setiap obrolan terhadap pesan-pesan awalnya sendiri. Jika pesan-pesan tersebut berasal dari kunci yang berbeda dari yang sekarang diberikan komunitasmu untuk orang tersebut, banner dimulai dengan **Ponsel ini sedang memeriksa obrolan ini dari awal, seperti setelah kamu memulihkan atau memperbarui aplikasi.**. Periksa kodenya dengan orang tersebut seperti di atas. Setelah kamu mengatur ulang memori obrolan komunitas, pesan dimulai dengan **Memori obrolan komunitas ini telah diatur ulang, jadi ponsel ini memeriksa obrolan ini dari awal.** sebagai gantinya."
-        },
-        {
-          "type": "h2",
-          "text": "Memori obrolan"
-        },
-        {
-          "type": "p",
-          "text": "Ponselmu menyimpan memori kecil untuk setiap komunitas: kunci mana yang menjadi lawan bicara di setiap obrolanmu, dan obrolan mana yang bersifat pribadi. Memori ini disimpan di ponsel, dan server komunitas tidak dapat memindahkan obrolan ke kunci lain dengan sendirinya: hanya kamu yang dapat melakukannya, pada banner. Memori ini tetap ada di ponsel saat kamu keluar, jadi keluar dan masuk kembali tidak membersihkannya. Ponsel tidak pernah mengaturnya ulang sendiri."
-        },
-        {
-          "type": "p",
-          "text": "Kamu dapat mengaturnya ulang untuk satu komunitas: buka **Pengaturan**, ketuk **Memori obrolan** di bawah **AKUN & IDENTITAS**, ketuk **Atur ulang** di sebelah komunitas, baca peringatannya, dan ketuk **Atur ulang** lagi. Aplikasi mengarahkanmu ke sini hanya ketika dinyatakan bahwa aplikasi tidak dapat membaca memori tersebut dan mencoba lagi tidak membantu."
-        },
-        {
-          "type": "p",
-          "text": "Setelah pengaturan ulang, ponselmu memeriksa setiap obrolan di komunitas itu lagi dari awal, dari pesan-pesan yang disimpannya. Obrolan yang pesannya berasal dari kunci yang berbeda dari yang sekarang diberikan komunitas akan menampilkan banner lagi, dimulai dengan **Memori obrolan komunitas ini telah diatur ulang, jadi ponsel ini memeriksa obrolan ini dari awal.**. Periksa kodenya dengan orang tersebut seperti di atas."
-        },
-        {
-          "type": "p",
-          "text": "Dua hal dapat berubah setelah pengaturan ulang, dan peringatan menyatakan hal itu sebelum kamu mengonfirmasi: obrolan yang dijeda karena kuncinya berubah dapat terbuka dengan kunci baru, dan obrolan pribadi yang telah menghilang dari Obrolan dapat kembali sebagai obrolan grup yang dapat dibaca oleh komunitas. Periksa kode kunci, atau siapa yang ada di dalam obrolan, sebelum kamu mengirim pesan."
-        },
-        {
-          "type": "p",
-          "text": "Pengaturan ulang tidak membantu obrolan yang tidak dapat dicocokkan ponselmu ke satu kunci: obrolan diperiksa lagi dan berhenti lagi. Periksa kodenya dengan orang tersebut sebagai gantinya (di atas)."
-        },
-        {
-          "type": "p",
-          "text": "Ini berlaku di aplikasi ponsel. Aplikasi web tidak memiliki memori obrolan."
-        },
-        {
-          "type": "h2",
-          "text": "Jika banner menyatakan ponselmu tidak dapat mencocokkan obrolan ke satu kunci"
-        },
-        {
-          "type": "p",
-          "text": "Terkadang pesan-pesan sebelumnya dalam obrolan terkunci pada kunci-kunci yang tidak dapat dicocokkan ponselmu ke satu orang. Di atas kotak pesan tertulis **Ponsel ini tidak dapat mencocokkan obrolan ini ke satu kunci, jadi pengiriman dinonaktifkan.** dan banner menampilkan kode kunci yang sekarang dicantumkan komunitasmu untuk orang tersebut."
-        },
-        {
-          "type": "p",
-          "text": "Beberapa pesan mungkin masih muncul. Pesan-pesan itu mungkin bukan dari orang yang namanya tertera pada obrolan: pesan-pesan awal mereka sendiri dapat menjadi pesan yang bertuliskan **Pesan ini tidak dapat diverifikasi, jadi tidak ditampilkan.**. Pesan-pesan tersebut tetap seperti itu, bahkan setelah kamu melanjutkan."
-        },
-        {
-          "type": "p",
-          "text": "Periksa kodenya dengan orang tersebut seperti di atas, secara langsung atau lewat panggilan telepon. Jika cocok, centang kotaknya dan ketuk **Lanjutkan dengan kunci baru**: sejak saat itu pesanmu akan dikirim ke kunci tersebut. Jika tidak cocok, atau kamu tidak dapat memeriksanya, ketuk **Nanti saja**. Obrolan baru dengan orang yang sama adalah obrolan yang sama ini, jadi tidak ada hal lain untuk dicoba. Jika komunitas tidak mencantumkan satu kunci tunggal untuk mereka, banner hanya menawarkan **Nanti saja**, dan ponselmu memeriksa obrolan lagi dengan sendirinya saat daftar komunitas berubah."
-        },
-        {
-          "type": "h2",
-          "text": "Apa yang dapat diperiksa oleh ponselmu, dan apa yang tidak"
-        },
-        {
-          "type": "p",
-          "text": "Ponselmu memeriksa sebuah obrolan terhadap pesan-pesan yang sudah disimpannya. Ponsel yang dipulihkan, atau ponsel yang sudah ada saat pembaruan, hanya diarahkan oleh server yang menahan atau menyertakan bagian paling awal dari obrolan dalam apa yang dikirimkannya. Ponsel yang sudah menyimpan bagian paling awal tersebut tidak diarahkan oleh apa pun yang dikirimkan server setelah pembaruan."
-        },
-        {
-          "type": "p",
-          "text": "Jadi, ponsel yang baru saja kamu pulihkan, atau baru saja diperbarui, dapat disesatkan mengenai kunci suatu obrolan. Sebuah banner tidak dapat memastikan ketiadaan hal itu. **Konfirmasikan kunci yang berubah secara langsung**, atau melalui panggilan telepon saat kamu tahu pasti bahwa itu mereka."
+          "text": "Di layar kode kunci, **Hapus verifikasi** juga mengakhiri jeda: obrolan berlanjut dengan kunci baru, tanpa pemeriksaan."
         },
         {
           "type": "h2",
@@ -4869,7 +5669,83 @@
         },
         {
           "type": "p",
-          "text": "Ketika komunitasmu dapat menunjukkan bahwa kunci akun telah diperbarui, banner menyatakan hal itu, misalnya: **Komunitas ini menyatakan kunci akun diperbarui pada 3 Okt 2026.**. Itu membantumu memahami apa yang terjadi, tetapi hal itu tidak menggantikan keharusan memeriksa kode: server juga bisa menyatakan hal tersebut."
+          "text": "Ketika komunitasmu dapat menunjukkan bahwa kunci akun telah diperbarui, banner menyatakan hal itu, misalnya: **Komunitas ini menyatakan kunci akun diperbarui pada 3 Okt 2026.** Itu membantumu memahami apa yang terjadi, tetapi hal itu tidak menggantikan keharusan memeriksa kode: server juga bisa menyatakan hal tersebut."
+        },
+        {
+          "type": "h2",
+          "text": "Jika tidak ada kunci untuk melanjutkan"
+        },
+        {
+          "type": "p",
+          "text": "Terkadang komunitas tidak mencantumkan satu kunci tunggal untuk orang tersebut dalam obrolan antara dua orang: komunitas mencantumkan beberapa kunci, atau tidak ada sama sekali. Saat itu tidak ada kunci untuk mengunci pesanmu, baik kamu sudah menandai mereka sebagai terverifikasi maupun belum. Banner menyatakan hal itu dan hanya menawarkan **Nanti saja**, tidak ada yang dikirim, dan obrolan menampilkan label **kunci berubah** di **Obrolan**. Layar kode kunci menyatakan **Komunitas ini tidak mencantumkan satu kunci tunggal untuk Ben dalam obrolan ini, jadi pengiriman menunggu.**"
+        },
+        {
+          "type": "p",
+          "text": "Bicaralah dengan orang tersebut secara langsung atau melalui panggilan telepon. Ponselmu memeriksa obrolan lagi dengan sendirinya saat daftar komunitas berubah, dan obrolan baru dengan orang yang sama adalah obrolan yang sama ini."
+        },
+        {
+          "type": "p",
+          "text": "Jika ponselmu juga tidak dapat mencocokkan pesan-pesan sebelumnya ke satu kunci, di atas kotak pesan tertulis **Ponsel ini tidak dapat mencocokkan obrolan ini ke satu kunci, jadi pengiriman dinonaktifkan. Apa yang kamu baca di sini mungkin bukan dari mereka.**, dan layar kode kunci tidak memiliki kode untuk ditampilkan."
+        },
+        {
+          "type": "h2",
+          "text": "Setelah kamu memulihkan atau menyiapkan ulang ponselmu"
+        },
+        {
+          "type": "p",
+          "text": "Ponselmu memeriksa setiap obrolan terhadap pesan-pesan sebelumnya yang disimpannya. Jika pesan-pesan itu berasal dari kunci yang lebih lama daripada yang sekarang dicantumkan komunitasmu, obrolan berlanjut dengan kunci yang dicantumkan, pesan-pesan sebelumnya masih dapat dibaca, dan baris abu-abu muncul sekali."
+        },
+        {
+          "type": "p",
+          "text": "Jika ponselmu tidak dapat mencocokkan sebagian pesan itu ke kunci mana pun, obrolan tetap berlanjut dengan kunci yang dicantumkan komunitasmu, tanpa baris. Pesan yang tidak dapat dibukanya terbaca **Pesan ini tidak dapat diverifikasi, jadi tidak ditampilkan.** Pesan itu tetap seperti itu."
+        },
+        {
+          "type": "h2",
+          "text": "Memori obrolan"
+        },
+        {
+          "type": "p",
+          "text": "Ponselmu menyimpan memori kecil untuk setiap komunitas: kunci mana yang menjadi lawan bicara di setiap obrolanmu, siapa yang kamu tandai sebagai terverifikasi, dan obrolan mana yang bersifat pribadi. Memori ini disimpan di ponsel. Memori ini tetap ada di ponsel saat kamu keluar, jadi keluar dan masuk kembali tidak membersihkannya. Ponsel tidak pernah mengaturnya ulang sendiri."
+        },
+        {
+          "type": "p",
+          "text": "Kamu dapat mengaturnya ulang untuk satu komunitas: buka **Pengaturan**, ketuk **Memori obrolan** di bawah **AKUN & IDENTITAS**, ketuk **Atur ulang** di sebelah komunitas, baca peringatannya, dan ketuk **Atur ulang** lagi. Aplikasi mengarahkanmu ke sini hanya ketika dinyatakan bahwa aplikasi tidak dapat membaca memori tersebut dan mencoba lagi tidak membantu."
+        },
+        {
+          "type": "p",
+          "text": "Setelah pengaturan ulang, ponselmu memeriksa setiap obrolan di komunitas itu lagi dari awal, dari pesan-pesan yang disimpannya, seperti yang dilakukannya setelah pemulihan."
+        },
+        {
+          "type": "p",
+          "text": "Peringatan menyatakan apa yang dapat berubah sebelum kamu mengonfirmasi. Obrolan yang dijeda karena kuncinya berubah dapat terbuka dengan kunci baru. Obrolan pribadi yang telah menghilang dari Obrolan dapat kembali sebagai obrolan grup yang dapat dibaca oleh komunitas. Orang yang kamu tandai sebagai terverifikasi di komunitas ini kembali menjadi belum terverifikasi. Periksa kode kunci, atau siapa yang ada di dalam obrolan, sebelum kamu mengirim pesan."
+        },
+        {
+          "type": "p",
+          "text": "Ini berlaku di aplikasi ponsel. Aplikasi web tidak memiliki memori obrolan."
+        },
+        {
+          "type": "h2",
+          "text": "Di aplikasi web"
+        },
+        {
+          "type": "p",
+          "text": "Aplikasi web tidak mengingat kunci. Setiap kali kamu mengirim, aplikasi web mengunci pesanmu ke satu kunci yang dicantumkan komunitasmu untuk orang tersebut, dan jika komunitas mencantumkan beberapa kunci atau tidak ada sama sekali, pesanmu tidak dikirim. Jadi aplikasi web tidak menampilkan baris abu-abu maupun banner, dan tidak memiliki **Tandai terverifikasi**: seseorang yang kamu tandai sebagai terverifikasi di ponselmu tidak mendapat jeda di aplikasi web."
+        },
+        {
+          "type": "p",
+          "text": "Kamu tetap dapat membaca kode kunci di sana. **Kode kunci saya** ada di **Pengaturan**, di bawah **AKUN & IDENTITAS**. Dalam obrolan antara dua orang, menu **⋮** memiliki **Kode kunci**: layar itu menampilkan kode orang tersebut, dan menyatakan bahwa peramban tidak mengingat kode kunci."
+        },
+        {
+          "type": "h2",
+          "text": "Apa yang dapat diperiksa oleh ponselmu, dan apa yang tidak"
+        },
+        {
+          "type": "p",
+          "text": "Untuk seseorang yang belum kamu tandai sebagai terverifikasi, daftar komunitasmu menentukan kuncinya setiap kali kunci itu berubah, dan ponselmu memberitahumu dengan baris abu-abu. Di ponsel yang sudah menyimpan obrolan itu, kunci yang berubah selalu meninggalkan baris. Ponsel yang baru saja kamu pulihkan dapat disesatkan: server yang menahan pesan-pesan lama tidak meninggalkan baris."
+        },
+        {
+          "type": "p",
+          "text": "Baris itu tidak dapat membedakan ponsel baru dari kunci yang ditukar. Hanya kode kunci yang bisa, dan hanya **Tandai terverifikasi** yang membuat ponselmu berhenti di lain waktu. Jika sebuah obrolan penting bagimu, periksa kodenya secara langsung, atau melalui panggilan telepon saat kamu yakin itu memang mereka, lalu tandai mereka sebagai terverifikasi."
         }
       ]
     },
@@ -4878,8 +5754,8 @@
       "title": "The Pulse",
       "summary": "Apa yang dibuat dan dibagikan tetangga di platform lain, dalam satu umpan kabar.",
       "help": "Tautan yang dibuat atau dibagikan tetangga di platform lain. Ketuk tautan untuk membukanya.",
-      "sourceHash": "5a5a0ba505806e0a",
-      "source-hash": "5a5a0ba505806e0a",
+      "sourceHash": "48edba7a67cbc8e2",
+      "source-hash": "48edba7a67cbc8e2",
       "section": "pulse",
       "related": [
         "home",
@@ -4895,7 +5771,11 @@
         },
         {
           "type": "p",
-          "text": "Buka Pulse dari kartu **Kabar** di **Beranda**: ketuk postingan, atau ketuk **Lihat semua**. Jika tidak ada di Berandamu, kembalikan dengan **Tambah kartu** di ponsel, atau **Edit beranda** di web app. Di ponsel kamu juga dapat membukanya dari **Pengaturan**, di bawah **Kabar**."
+          "text": "Buka **Pasar** dan ketuk **Kabar** di dekat bagian atas. Tab **Pasar** tetap menyala selama Kabar terbuka. Di web app, Kabar juga ada di menu samping, di bawah **Pasar**."
+        },
+        {
+          "type": "p",
+          "text": "Kabar juga ada di **Beranda**, sebagai kartu **Kabar**, saat ada tetangga yang membagikan sesuatu dalam seminggu terakhir: ketuk sebuah postingan, atau ketuk **Lihat semua**. Jika tidak ada di Berandamu, kembalikan dengan **Tambah kartu**. Di ponsel kamu juga dapat membukanya dari **Pengaturan**, di bawah **Kabar**."
         },
         {
           "type": "p",
@@ -4961,42 +5841,44 @@
         },
         {
           "type": "p",
-          "text": "Ketuk **+ Kanal** di bagian atas. Lihat \"Membagikan saluranmu\"."
+          "text": "Ketuk **Tambahkan ke Pulse** di kanan bawah. Saat Kabar kosong, tombolnya ada di tengah halaman. Untuk membagikan postingan, tambahkan dulu kanal tempat postingan itu berada: ketuk **Kanalmu** di bagian atas. Lihat \"Membagikan saluranmu\"."
+        },
+        {
+          "type": "p",
+          "text": "Di komunitas global, Kabar belum meminta apa pun darimu: tidak ada **Tambahkan ke Pulse**, dan web app tidak menyarankan postingan untuk dibagikan. Itu menunggu sampai penambahan di sana punya aturan untuk anggota baru. **Kanalmu** bekerja di sana seperti di komunitas mana pun: tambahkan kanal dan postingannya tetap masuk, dan kamu dapat membagikan postingan dari sana."
         }
       ]
     },
     {
       "slug": "learn",
-      "title": "Ruang Belajar",
+      "title": "Video cara kerja",
       "summary": "Video pendek tentang BeanPool, dan halaman panduan yang sesuai.",
-      "sourceHash": "166271998bd0833a",
-      "source-hash": "166271998bd0833a",
+      "sourceHash": "82b7f80c056f15e8",
+      "source-hash": "82b7f80c056f15e8",
       "section": "pulse",
       "related": [
         "the-pulse",
         "the-bean",
         "how-it-works",
-        "your-channels"
+        "your-channels",
+        "local-knowledge"
       ],
       "blocks": [
         {
           "type": "h2",
-          "text": "Apa isinya"
+          "text": "Isinya"
         },
         {
           "type": "p",
-          "text": "Di ponsel, buka **Kabar** dan ketuk **Belajar**. Di web app, buka Kabar dan ketuk **Cara kerja** di sepanjang bagian atas. Isinya memuat:"
-        },
-        {
-          "type": "ul",
-          "items": [
-            "video dari BeanPool tentang cara kerjanya;",
-            "**Renungan Harian**, pemikiran singkat yang berganti setiap pagi. Ketuk untuk membuka renungan hari ini."
-          ]
+          "text": "Buka **Kabar** dan ketuk **Cara kerja** di sepanjang bagian atas, di ponsel maupun di web app. Isinya video dari BeanPool tentang cara kerjanya."
         },
         {
           "type": "p",
-          "text": "Anggota juga dapat menambahkan saluran panduan mereka sendiri ke Belajar, dengan memilih topik **Cara kerja** saat mereka menambahkan saluran. Video tersebut adalah milik anggota sendiri, bukan milik BeanPool: periksa siapa yang memposting video sebelum kamu mengikuti sarannya."
+          "text": "Ini bukan **Belajar**, halaman-halaman milik komunitasmu sendiri tentang hal-hal yang layak diketahui di tempatmu tinggal: lihat \"Pengetahuan lokal\"."
+        },
+        {
+          "type": "p",
+          "text": "Anggota juga dapat menambahkan saluran panduan mereka sendiri di sini, dengan memilih topik **Cara kerja** saat menambahkan saluran. Video itu milik anggota sendiri, bukan milik BeanPool: periksa siapa yang memposting video sebelum kamu mengikuti sarannya."
         },
         {
           "type": "h2",
@@ -5008,15 +5890,15 @@
         },
         {
           "type": "p",
-          "text": "Di ponsel, pada jalur Belajar, ketuk gambar video dan video akan diputar langsung di kartunya. Tidak ada data yang dimuat dari YouTube sampai kamu mengetuknya. Di web app, mengetuk video akan membukanya di YouTube pada tab baru. Lihat \"Kabar\"."
+          "text": "Di ponsel, di bawah **Cara kerja**, ketuk gambar video dan video akan diputar langsung di kartunya. Tidak ada data yang dimuat dari YouTube sampai kamu mengetuknya. Di web app, mengetuk video akan membukanya di YouTube pada tab baru. Lihat \"The Pulse\"."
         },
         {
           "type": "p",
-          "text": "Ketika BeanPool telah membuat video untuk suatu halaman panduan, dan video tersebut ada di jalur Belajar komunitasmu, halaman tersebut menampilkan **Tonton:** dan nama video di bagian atas. Ketuk tautan tersebut untuk membuka video di YouTube. Jika tidak ada video untuk halaman tersebut, atau kamu sedang offline, tautan tersebut tidak akan muncul."
+          "text": "Ketika BeanPool telah membuat video untuk suatu halaman panduan, dan video tersebut ada di Kabar komunitasmu di bawah **Cara kerja**, halaman tersebut menampilkan **Tonton:** dan nama video di bagian atas. Ketuk untuk membuka video di YouTube. Jika tidak ada video untuk halaman tersebut, atau kamu sedang offline, tautan tersebut tidak akan muncul."
         },
         {
           "type": "p",
-          "text": "Hanya video resmi dari BeanPool yang pernah muncul di halaman panduan. Video yang ditambahkan anggota ke Belajar tidak pernah muncul di sana, apa pun judulnya."
+          "text": "Hanya video resmi dari BeanPool yang pernah muncul di halaman panduan. Video yang ditambahkan anggota di bawah **Cara kerja** tidak pernah muncul di sana, apa pun judulnya."
         },
         {
           "type": "h2",
@@ -5036,8 +5918,8 @@
       "slug": "your-channels",
       "title": "Membagikan saluranmu",
       "summary": "Tampilkan YouTube, blog, Instagram, dan saluran lainnya di Kabar.",
-      "sourceHash": "bc8099cfeda70bea",
-      "source-hash": "bc8099cfeda70bea",
+      "sourceHash": "40a7c578cf3fdbbd",
+      "source-hash": "40a7c578cf3fdbbd",
       "section": "pulse",
       "related": [
         "the-pulse",
@@ -5053,7 +5935,7 @@
         {
           "type": "ul",
           "items": [
-            "Di **Kabar**, ketuk **+ Kanal**. Di ponsel kamu juga dapat membuka **Pengaturan** dan mengetuk **Kanal & Etalase**.",
+            "Di **Kabar**, ketuk **Kanalmu** di bagian atas. Di ponsel kamu juga dapat membuka **Pengaturan** dan mengetuk **Kanal & Etalase**.",
             "Ketuk **+ Tambah kanal**.",
             "Di bawah **Di mana kamu memposting?**, pilih situsnya.",
             "Ketik atau tempel **Tautan atau nama penggunamu**.",
@@ -5613,6 +6495,188 @@
       ]
     },
     {
+      "slug": "local-knowledge",
+      "title": "Pengetahuan lokal",
+      "summary": "Belajar, rak komunitasmu berisi hal-hal yang layak diketahui: menemukan halaman, mengusulkannya, menjaganya tetap benar, dan cara pemilik atau admin memeriksa tiap halaman.",
+      "sourceHash": "2705787026927df5",
+      "source-hash": "2705787026927df5",
+      "section": "commons",
+      "related": [
+        "home",
+        "the-pulse",
+        "browsing-the-market",
+        "reporting",
+        "admins-ai-assistants",
+        "gifts"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Apa itu"
+        },
+        {
+          "type": "p",
+          "text": "**Belajar** adalah tempat komunitasmu menyimpan **Pengetahuan lokal**: halaman-halaman singkat tentang tempat ini, ditulis oleh anggota. Bagaimana daur ulang di tempat pembuangan sampah, siapa yang dihubungi saat jalan banjir, di mana naik bus. Pemilik atau admin memeriksa setiap halaman sebelum orang lain melihatnya."
+        },
+        {
+          "type": "p",
+          "text": "Belajar ada di komunitas lokal, jika pemiliknya mengaktifkannya. Di komunitas global, Belajar hanya menampilkan beberapa halaman contoh dari Example Valley, karena siapa pun bisa bergabung di sana dengan 12 kata dan tidak ada yang bisa memeriksa siapa yang benar-benar mengenal suatu tempat. Bergabunglah dengan komunitas lokal untuk memakainya."
+        },
+        {
+          "type": "h2",
+          "text": "Membuka Belajar"
+        },
+        {
+          "type": "p",
+          "text": "Belajar tidak punya tab sendiri. Kamu membukanya dari:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Beranda:** kartu **Pelajari hal lokal**. Ketuk sebuah halaman, atau **Lihat semua**. Kartu **Komunitasmu** juga punya baris seperti \"6 hal yang layak diketahui\" yang membuka Belajar. Lihat \"Beranda\".",
+            "**Pasar:** ketik kata di kotak pencarian. Jika Belajar punya halaman yang cocok, satu baris muncul di atas hasil, seperti **📖 Di Belajar: 2 untuk \"tempat sampah\" ›**. Ketuk untuk membuka Belajar dengan kata-katamu sudah dicari. Halaman Pengetahuan lokal tidak pernah dicampur dengan daftar di Pasar.",
+            "**Kabar:** saat halaman baru masuk ke Belajar, Kabar menampilkan kartu kecil, **Pengetahuan lokal baru**, paling banyak sekali sehari. Ketuk untuk membuka halamannya. Lihat \"The Pulse\".",
+            "**Tambah postingan:** pilih **📖 Pengetahuan lokal** untuk menulis sebuah halaman (lihat di bawah). Di web app, ini adalah tombol di panel Postingan Baru."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ketuk **Kembali** untuk kembali ke tempat sebelumnya."
+        },
+        {
+          "type": "h2",
+          "text": "Menemukan halaman"
+        },
+        {
+          "type": "p",
+          "text": "Belajar diurutkan menurut topik, tidak pernah menurut tanggal: 🚨 Darurat, 🚰 Layanan lokal, 🚌 Bepergian, 🌿 Bercocok tanam dan hewan, ⛑️ Kesehatan dan bantuan, 🏞️ Tempat dan sejarah, dan 💡 Baik untuk diketahui. Setiap topik menampilkan hingga tiga halaman, yang paling membantu anggota lebih dulu; ketuk **Lihat semua** untuk sisanya. Chip di bagian atas menampilkan satu topik sekali waktu."
+        },
+        {
+          "type": "p",
+          "text": "Ketik di **Cari di Belajar** untuk mencari judul, kata-kata, tempat, dan tag. Jika tidak ada yang cocok, ketuk **Cari \"…\" di Pasar ›** untuk mencarinya di sana. Di sebuah halaman, ketuk tag untuk mencarinya di Belajar."
+        },
+        {
+          "type": "p",
+          "text": "Di ponsel, Belajar juga bisa dipakai tanpa koneksi: Belajar menampilkan halaman yang sudah ada di ponselmu, dengan \"Tidak dapat menjangkau komunitasmu; menampilkan yang kami punya.\" Web app butuh koneksi."
+        },
+        {
+          "type": "h2",
+          "text": "Membaca halaman"
+        },
+        {
+          "type": "p",
+          "text": "Halaman menaruh jawabannya lebih dulu: topiknya, judul, dan apa yang perlu diketahui, lalu **Di mana:** jika tentang suatu tempat, tag, dan fotonya. Di bawah **Sumber** ada halaman web tempat kamu bisa memeriksanya. Masing-masing menunjukkan situs mana asalnya, dan terbuka di browsermu."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Diperiksa** dan sebuah bulan: kapan terakhir pemilik atau admin mengonfirmasi halaman itu. **Diperiksa lebih dari setahun lalu**, berwarna kuning, berarti tidak ada yang mengonfirmasinya selama lebih dari setahun.",
+            "**Ditulis oleh**: anggota yang menulisnya. Ketuk namanya untuk melihat profilnya. Halaman yang disusun pemilik atau admin bersama asisten AI mereka tertulis **Dikumpulkan bersama asisten dari sumber di atas. Diperiksa oleh** dan nama mereka.",
+            "**Ditulis dalam** dan sebuah bahasa: halaman itu dalam bahasa yang berbeda dari bahasa yang kamu pakai di BeanPool.",
+            "**Ini mungkin sudah usang.**, dalam kotak kuning: penulisnya, pemilik, atau admin berpikir sebagian isinya mungkin sudah berubah. Baca catatan di bawahnya, dan periksa sumbernya."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Setiap halaman diakhiri dengan baris yang sama: \"Pengetahuan lokal ditulis oleh anggota. Periksa sumbernya sebelum kamu mengandalkannya.\""
+        },
+        {
+          "type": "h2",
+          "text": "Ini membantu"
+        },
+        {
+          "type": "p",
+          "text": "Jika sebuah halaman membantumu, ketuk **👍 Ini membantu**. Ketuk lagi untuk membatalkannya. Halaman menampilkan berapa banyak anggota yang terbantu, seperti **Membantu 12**, dan tidak pernah siapa. Kamu tidak bisa mengetuknya di halamanmu sendiri."
+        },
+        {
+          "type": "h2",
+          "text": "Pemandu lokal"
+        },
+        {
+          "type": "p",
+          "text": "Anggota yang menulis 3 halaman yang kini ada di Belajar, masing-masing sudah membantu setidaknya 3 anggota, menampilkan **🗺️ Pemandu lokal**: di baris **Ditulis oleh** pada halaman-halamannya, dan di profilnya. Halaman yang disusun bersama asisten AI tidak dihitung. Tanda ini hilang lagi jika halaman-halamannya hilang, atau jika Belajar dimatikan. Ini hanya ucapan terima kasih: tidak memberi Kacang dan tidak membuat siapa pun bisa melakukan lebih banyak."
+        },
+        {
+          "type": "h2",
+          "text": "Berterima kasih kepada penulis"
+        },
+        {
+          "type": "p",
+          "text": "Di bawah halaman yang ditulis orang lain, ketuk tombol dengan namanya, seperti **🫘 Berterima kasih ke Ada**. Tombol itu membuka formulir biasa di Buku kas untuk mengirim Kacang, dengan penulis sudah dipilih dan catatan seperti **Terima kasih untuk “Bus ke kota”** sudah terisi. Ubah jumlah atau catatannya, lalu kirim seperti hadiah lain dari Kacangmu sendiri. Tidak ada orang lain yang membayar apa pun. Tombol ini hanya muncul jika komunitasmu menggunakan Kacang, dan tidak muncul di halaman yang disusun bersama asisten AI. Lihat \"Mengirim hadiah\"."
+        },
+        {
+          "type": "h2",
+          "text": "Mengusulkan halaman"
+        },
+        {
+          "type": "p",
+          "text": "Ketuk **＋ Usulkan pengetahuan** di bagian bawah Belajar, atau pilih **📖 Pengetahuan lokal** di **Tambah postingan**. Tulis tentang cara kerja sesuatu, ke mana harus pergi, atau siapa yang dihubungi: jangan pernah tentang orang pribadi, dan selalu dengan kata-katamu sendiri."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Judul** dan **Yang perlu diketahui** wajib diisi: taruh jawabannya lebih dulu, lalu rinciannya. Pilih sebuah **Topik**.",
+            "**Di mana**, tautan di bawah **Di mana orang bisa memeriksa ini?** (hingga 5), tag, dan foto bersifat opsional. Tambahkan hanya fotomu sendiri: tanpa foto, halaman menampilkan gambar untuk topiknya.",
+            "Ketuk **Kirim ke admin**. Tidak ada orang lain yang melihatnya sampai pemilik atau admin memeriksanya."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Kamu bisa punya 3 usulan yang menunggu sekaligus, dan mengirim 5 dalam sehari. Untuk mengusulkan, profilmu harus punya nama dan foto, seperti untuk memposting di Pasar."
+        },
+        {
+          "type": "p",
+          "text": "Jawabannya datang kepadamu sebagai pemberitahuan: **Pengetahuan lokalmu sudah masuk**, atau **Pengetahuan lokalmu tidak ditambahkan**, dengan alasannya dan kata-kata yang ditambahkan pemilik atau admin. Pemberitahuan tidak pernah menyebut siapa yang menjawab."
+        },
+        {
+          "type": "h2",
+          "text": "Usulanku"
+        },
+        {
+          "type": "p",
+          "text": "Saat ada yang menunggu, Belajar menampilkan baris seperti **1 usulanmu menunggu admin ›**. Ketuk untuk melihat **Usulanku**: tiap usulan bertuliskan **Baru** atau **Perbaikan** dan sejak kapan ia menunggu. Ketuk **Tarik kembali** untuk menariknya sebelum dijawab. Usulan yang sudah dijawab tetap ada di daftar selama 30 hari, bertanda **Ditambahkan** atau **Tidak ditambahkan** beserta alasannya."
+        },
+        {
+          "type": "h2",
+          "text": "Ada yang berubah?"
+        },
+        {
+          "type": "p",
+          "text": "Di halaman mana pun, ketuk **Ada yang berubah? Usulkan perbaikan**. Tulis di bawah **Apa yang berubah?** apa yang berbeda sekarang, seperti \"Tempat sampah tutup pada hari Senin sejak Maret\", dan ubah kata-katanya jika mau, atau kirim catatannya saja. Pemilik atau admin memeriksanya lebih dulu: halaman tetap seperti semula sampai saat itu. Kamu bisa punya satu perbaikan yang menunggu untuk setiap halaman. Kamu mendapat kabar sebagai **Koreksimu sudah masuk** atau **Koreksimu tidak dipakai**."
+        },
+        {
+          "type": "p",
+          "text": "Penulis halaman juga bisa mengetuk **Tandai sudah usang** dan menyebutkan alasannya. Itu memasang kotak kuning di halaman sampai pemilik atau admin menghapus tandanya."
+        },
+        {
+          "type": "h2",
+          "text": "Untuk pemilik dan admin"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Yang kamu tulis sendiri langsung masuk ke Belajar: tombolnya bertuliskan **＋ Tambah pengetahuan lokal**, lalu **Terbitkan**. Kabar mengumumkannya.",
+            "**Untuk diperiksa** ada di web app: Belajar menampilkan baris seperti **3 untuk diperiksa ›**, dan lonceng memberi tahu saat anggota mengusulkan sesuatu. Buka sebuah usulan untuk melihatnya seperti yang dilihat anggota. Untuk perbaikan, kamu melihat apa yang berubah di samping halaman seperti sekarang. Lalu **Setujui**, **Edit dulu**, atau **Bukan yang ini** dengan alasan. Menyetujui halaman baru menambahkannya ke Belajar dan mengumumkannya di Kabar. Draf dari asisten AI menunggu sampai kamu mencentang **Saya sudah membuka sumbernya dan isinya sesuai.**",
+            "Di halaman mana pun: **Edit** mengubahnya langsung, **Masih benar** mengonfirmasinya apa adanya dan mengatur **Diperiksa** ke bulan ini, dan **Tandai sudah usang** atau **Hapus tanda** memasang atau melepas kotak kuning.",
+            "**Untuk diperiksa** juga mendaftar halaman yang tidak dikonfirmasi siapa pun selama setahun, di bawah **Tidak diperiksa selama setahun**.",
+            "Untuk menurunkan halaman, buka Pengaturan: di bawah **People & Safety → Triage & Moderation**, pilih **Local knowledge** di **Type Filter** pada daftar postingan lalu hapus."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Di ponsel, Untuk diperiksa hadir di pembaruan berikutnya: gunakan web app untuk itu."
+        },
+        {
+          "type": "h2",
+          "text": "Ada yang salah dengan halaman"
+        },
+        {
+          "type": "p",
+          "text": "Ketuk **🚩 Laporkan** di bagian bawah halaman dan pilih alasannya, seperti untuk postingan mana pun. Lihat \"Melaporkan masalah\". Orang-orang yang menjalankan komunitasmu melihatnya, dan pemilik atau admin dapat menurunkan halaman itu."
+        }
+      ]
+    },
+    {
       "slug": "enterprises",
       "title": "Proyek dan usaha",
       "summary": "Inisiatif bersama dengan kacang mandiri: cari, dukung, atau mulai sendiri.",
@@ -5980,9 +7044,9 @@
         {
           "type": "ul",
           "items": [
-            "**Saldo Anda**, dan perkiraan berapa jam bantuan yang setara dengannya, dengan patokan 40 kacang per jam.",
+            "**Saldo Anda**, dan perkiraan berapa jam bantuan yang setara dengannya, dengan patokan 40 kacang per jam, dan batas kreditmu.",
             "**Sarana Bersama:** penampungan bersama milik komunitasmu.",
-            "**Batas Kredit:** seberapa jauh kamu bisa berada di bawah nol.",
+            "**Batas kredit:** seberapa jauh kamu bisa berada di bawah nol, sebagai angka: 500 berarti kamu bisa turun sampai −500. Lihat \"Batas kreditmu\".",
             "Berapa banyak kacangmu yang ditahan dalam kesepakatan yang sedang berjalan, jika ada.",
             "**Peredaran Komunitas:** muncul saat kamu memiliki kacang. Lihat \"Biaya peredaran\".",
             "**Komitmen proyek:** kacang yang telah kamu komitmenkan ke proyek, jika ada.",
@@ -5991,7 +7055,7 @@
         },
         {
           "type": "p",
-          "text": "Di web app tab Dompet lebih ringkas: **Batas Bawah Cerukan**, **Pool Bersama**, **Kirim Kacang**, dan **Peredaran Komunitas**. Saldomu berada di bagian atas Buku kas."
+          "text": "Di web app tab Dompet lebih ringkas: **Batas kredit**, **Pool Bersama**, **Kirim Kacang**, dan **Peredaran Komunitas**. Saldomu berada di bagian atas Buku kas."
         },
         {
           "type": "h2",
@@ -6015,7 +7079,7 @@
         },
         {
           "type": "p",
-          "text": "Di ponsel, ketuk tombol **ⓘ** di samping Saldo Anda untuk penjelasan singkat tentang saldomu dan batas kreditmu."
+          "text": "Di ponsel, ketuk tombol **ⓘ** di samping Saldo Anda untuk penjelasan singkat tentang saldomu dan batas kreditmu. Kartu di bagian atas Buku kas menjelaskan dirinya sendiri: ketuk kartu itu, di ponsel maupun di web, untuk membuka **Kacang dan batas kredit Anda**."
         }
       ]
     },
@@ -6047,20 +7111,30 @@
         },
         {
           "type": "p",
-          "text": "Di **Buku kas**, di bawah saldomu, sebuah bilah menunjukkan posisimu:"
+          "text": "Di **Buku kas**, di bagian atas, sebuah kartu menunjukkan posisimu. Dua kalimat memberi totalnya, misalnya \"Anda berutang 50 kacang\" dan \"Anda bisa membelanjakan 450 lagi dari batas kredit Anda sebesar 500.\""
+        },
+        {
+          "type": "p",
+          "text": "Di bawahnya ada sebuah bilah, berwarna seperti pelangi:"
         },
         {
           "type": "ul",
           "items": [
-            "nol berada di tengah;",
-            "ujung kiri adalah **batasmu**, posisi terendah yang bisa kamu capai;",
-            "tanda di sebelah kiri menunjukkan seberapa jauh Penawaranmu memungkinkanmu untuk berbelanja di bawah nol;",
-            "melewati **+200** di sebelah kanan adalah tempat biaya peredaran dimulai."
+            "titiknya adalah posisi saldomu sekarang;",
+            "**0**, di tengah, berarti **seimbang**: kamu sudah memberi sebanyak yang kamu terima;",
+            "ujung kiri adalah **batasmu**: posisi terendah yang bisa dicapai saldomu;",
+            "**+200** adalah tempat **biaya bulanan dimulai**: jika kamu memegang lebih dari 200 kacang, biaya bulanan kecil mulai berlaku pada bagian di atasnya (lihat \"Biaya peredaran\");",
+            "strip tipis di bawah separuh kiri adalah isi batas kreditmu: blok penuh adalah kredit yang kamu peroleh lewat transaksi, blok berbingkai adalah kredit yang dijamin orang lain untukmu;",
+            "bagian bergaris-garis tertutup untuk sekarang: Penawaran aktifmu yang membukanya."
           ]
         },
         {
           "type": "p",
-          "text": "Di ponsel, ketuk bilah tersebut untuk membuka **Info Penggeser Kredit**, yang menjelaskan setiap bagiannya."
+          "text": "Satu baris di bawah bilah menyebutkan bagian-bagiannya, dan selalu seluruh batasnya, misalnya \"Batas kredit 500: ■ Diperoleh dari transaksi 0 sejauh ini · □ @Jane menjamin 500\". Sebelum kamu punya batas kredit, separuh kiri bergaris-garis dan bertuliskan **belum ada batas kredit**."
+        },
+        {
+          "type": "p",
+          "text": "Ketuk kartu itu, di ponsel maupun di web, untuk membuka **Kacang dan batas kredit Anda**, yang menjelaskan setiap bagiannya."
         },
         {
           "type": "h2",
@@ -6068,7 +7142,7 @@
         },
         {
           "type": "p",
-          "text": "Batas kredit dimulai dari nol. Batas ini terbuka ketika kamu menyelesaikan transaksi pertamamu di pasar (transaksi yang hanya bernilai 1 atau 2 kacang terlalu kecil untuk dihitung), atau ketika seseorang yang dipilih untuk menyambut pendatang baru memberikan jaminan untukmu. Sampai saat itu Buku kas menyatakan **Belum ada jalur kredit**. Kamu tetap dapat bertransaksi dengan kacang yang kamu miliki."
+          "text": "Batas kredit dimulai dari nol. Batas ini terbuka ketika kamu menyelesaikan transaksi pertamamu di pasar, sekecil apa pun, atau ketika seseorang yang dipilih untuk menyambut pendatang baru memberikan jaminan untukmu. Sampai saat itu kartu menyatakan **belum ada batas kredit**. Kamu tetap dapat bertransaksi dengan kacang yang kamu miliki."
         },
         {
           "type": "h2",
@@ -6088,22 +7162,18 @@
         },
         {
           "type": "p",
-          "text": "Kamu hanya dapat menggunakan batas kreditmu sebanyak yang diizinkan oleh Penawaran aktifmu:"
+          "text": "Kamu hanya dapat menggunakan batas kreditmu sebanyak yang dibuka oleh Penawaran aktifmu. Tanpa Penawaran aktif, tidak ada yang terbuka."
         },
         {
           "type": "ul",
           "items": [
-            "tanpa Penawaran: tidak ada;",
-            "1 Penawaran: hingga −200;",
-            "2: −500;",
-            "3: −1.000;",
-            "4: −1.500;",
-            "5: −2.000."
+            "Satu Penawaran aktif membuka semua yang dijamin orang lain untukmu (jaminan, hadiah batas kredit, batas dasar yang diketahui) dan 200 pertama yang kamu peroleh.",
+            "Yang kamu peroleh lewat transaksi terbuka bertahap: 2 Penawaran membuka 500 darinya, 3 membuka 1.000, 4 membuka 1.500 dan 5 membuka 2.000."
           ]
         },
         {
           "type": "p",
-          "text": "Baris di bawah bilah memberi tahumu, misalnya \"Pasang penawaran untuk membuka jalur kreditmu\"."
+          "text": "Kartu menyebutkan apa yang terbuka. Misalnya: \"Anda bisa membelanjakan 380 lagi: 1 Penawaran aktif Anda membuka 500 dari batas kredit Anda sebesar 900.\", dan di bawahnya \"400 tertutup untuk sekarang. Satu Penawaran aktif lagi membuka 800 dari 900 Anda, dan 3 Penawaran aktif membuka semuanya.\" Tanpa Penawaran aktif tertulis, misalnya, \"Batas kredit Anda sebesar 500 sedang tidur. Pasang satu Penawaran dan semuanya terbuka.\""
         },
         {
           "type": "h2",
@@ -6180,7 +7250,7 @@
         {
           "type": "ul",
           "items": [
-            "Kamu harus telah menyelesaikan satu transaksi di pasar. Transaksi yang hanya bernilai 1 atau 2 kacang terlalu kecil untuk dihitung.",
+            "Kamu harus telah menyelesaikan satu transaksi di pasar, sekecil apa pun.",
             "Kamu hanya dapat memberikan kacang yang kamu miliki. Hadiah tidak pernah bisa membuat saldomu berada di bawah nol."
           ]
         },
@@ -6415,6 +7485,10 @@
         },
         {
           "type": "p",
+          "text": "Di **Buku kas**, kartu di bagian atas menandai **+200** pada bilahnya: **biaya bulanan dimulai**. Saat kamu memegang lebih dari 200, kartu menyebutkannya, misalnya \"400 kacang Anda berada di atas 200. Biaya bulanan kecil atasnya masuk ke Sarana Bersama: sekitar 4,50 bulan ini.\" Ketuk kartu untuk membuka **Kacang dan batas kredit Anda**: bagian **Dua biaya** memberikan setiap tarifnya."
+        },
+        {
+          "type": "p",
           "text": "Di **Buku kas**, **Dompet**, kotak **Peredaran Komunitas** menampilkan perkiraan berapa banyak yang akan kamu bayar bulan ini. Kotak ini hanya muncul saat kamu memiliki kacang. Di atas 1.000 kacang warnanya berubah menjadi kuning jingga. Di ponsel aplikasi juga menyarankan untuk membelanjakan sebagian, dan kamu dapat mengetuknya untuk membuka **Sirkulasi Sistem**, yang menjelaskan tentang biaya tersebut."
         },
         {
@@ -6436,7 +7510,8 @@
         "your-area",
         "pin-locations",
         "blocking",
-        "messages"
+        "messages",
+        "other-communities"
       ],
       "blocks": [
         {
@@ -6504,7 +7579,8 @@
             "**Lokasi (ponsel):** di Pengaturan, di bawah **PENGATURAN APLIKASI**, aktifkan **Lokasi** untuk menggunakan posisimu bagi peta dan postingan di sekitar. Untuk mematikannya, ubah di pengaturan ponselmu sendiri; aplikasi akan menunjukkan caranya. Di browser web tidak ada sakelar semacam itu: browser akan menanyakan kepadamu, dan mengingat jawabanmu.",
             "**Wilayahmu** (di komunitas global): di Pengaturan, di bawah **Wilayahmu**, lihat wilayah yang kamu berikan, sekitar 10 km di sekitar kota atau dua angka koordinat, atau **Belum diatur**. **Hapus** akan menghapusnya. Di bawahnya, **Kira-kira kamu di mana?** mengatur wilayah baru dengan **Pakai lokasiku** atau **Ketik nama kota atau daerah**, dan **Batal** (di browser, **← Kembali ke Pengaturan**) membiarkannya seperti semula. Hanya perkiraan wilayah yang dibulatkan yang pernah dikirim. Anggota lain melihat seberapa jauh jarakmu, dan jajak pendapat yang kamu buat ditampilkan di wilayahmu. Tanpa wilayah, kamu melihat postingan terbaru di seluruh dunia, dan anggota di sekitar tidak akan melihat jajak pendapat yang kamu buat di daftar mereka, meskipun mereka masih dapat menemukannya lewat pencarian. Lihat \"Wilayahmu\".",
             "**Kunci Aplikasi:** meminta kunci layar ponselmu (PIN, pola, kata sandi, sidik jari, atau wajah) saat aplikasi dibuka, dan saat kamu kembali ke aplikasi setelah 15 detik atau lebih meninggalkannya. Kunci ini mencakup layar aplikasi dan jendela pop-up. Pada iPhone, kunci ini juga menutup halaman web yang dibuka aplikasi, seperti Pengaturan komunitasmu dari **Kelola**. Kunci ini tidak dapat mencakup halaman web yang dibuka aplikasi di ponsel Android, yang terbuka di luar aplikasi, atau panel untuk membagikan sesuatu di kedua ponsel: tutup panel tersebut sebelum kamu meletakkan ponselmu. Pengaturan komunitasmu, yang dibuka dari **Kelola**, mengeluarkanmu setelah 15 menit tidak digunakan. Saat Kunci Aplikasi aktif, layar aplikasi menjadi kosong saat kamu meninggalkannya, dan kembali normal saat kamu kembali. Fitur ini memerlukan kunci layar pada ponsel: tanpa kunci layar tidak ada yang dapat dimintanya.",
-            "**Kanal:** apa pun yang kamu bagikan ke Kabar ditampilkan dengan namamu, kepada semua orang di komunitasmu. Lihat \"Membagikan kanalmu\"."
+            "**Kanal:** apa pun yang kamu bagikan ke Kabar ditampilkan dengan namamu, kepada semua orang di komunitasmu. Lihat \"Membagikan kanalmu\".",
+            "**Orang dari komunitas lain:** tidak ada orang dari komunitas lain yang bisa menemukanmu lewat namamu kecuali kamu mengaktifkan **Orang dari komunitas lain bisa menemukanku lewat nama**, di bawah kartu alamatmu. Sakelar ini nonaktif sampai kamu mengaktifkannya. Bahkan setelah itu, mereka harus mengetik nama persismu: tidak ada yang melihat daftar. Kartu dan sakelar itu hanya ada jika komunitasmu menerima pesan dari komunitas lain. Lihat \"Orang dari komunitas lain\"."
           ]
         },
         {

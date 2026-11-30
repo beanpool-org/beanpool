@@ -5,12 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sohbette anahtarın değiştiği uyarısı çıkarsa — BeanPool members' guide</title>
-    <meta name="description" content="Sohbetin neden mesaj göndermeyi durdurduğu, anahtar kodunun kişiyle nasıl doğrulanacağı ve ne zaman devam edileceği.">
+    <meta name="description" content="Değişen bir anahtarla ilgili gri satırın ne anlama geldiği, anahtar kodunun kişiyle nasıl kontrol edileceği ve Doğrulanmış olarak işaretle seçeneğinin ne yaptığı.">
     <link rel="canonical" href="https://beanpool.org/guide/tr/key-changed">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="BeanPool">
     <meta property="og:title" content="Sohbette anahtarın değiştiği uyarısı çıkarsa — BeanPool members' guide">
-    <meta property="og:description" content="Sohbetin neden mesaj göndermeyi durdurduğu, anahtar kodunun kişiyle nasıl doğrulanacağı ve ne zaman devam edileceği.">
+    <meta property="og:description" content="Değişen bir anahtarla ilgili gri satırın ne anlama geldiği, anahtar kodunun kişiyle nasıl kontrol edileceği ve Doğrulanmış olarak işaretle seçeneğinin ne yaptığı.">
     <meta property="og:url" content="https://beanpool.org/guide/tr/key-changed">
     <meta property="og:image" content="https://beanpool.org/og-image.jpg">
     <meta property="og:image:width" content="1200">
@@ -66,60 +66,68 @@
     <main class="legal-content glass-panel guide">
         <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#talk">Sohbet</a></p>
         <h1>Sohbette anahtarın değiştiği uyarısı çıkarsa</h1>
-        <p class="lede">Sohbetin neden mesaj göndermeyi durdurduğu, anahtar kodunun kişiyle nasıl doğrulanacağı ve ne zaman devam edileceği.</p>
+        <p class="lede">Değişen bir anahtarla ilgili gri satırın ne anlama geldiği, anahtar kodunun kişiyle nasıl kontrol edileceği ve Doğrulanmış olarak işaretle seçeneğinin ne yaptığı.</p>
         <p class="guide-stale-note">This page is newer in English.</p>
         <h2>Ne anlama gelir</h2>
-        <p>İki kişi arasındaki her mesaj, yalnızca diğer kişinin telefonunun açabilmesi için kilitlenir. Adlarına değil, <strong>anahtar</strong>larına kilitlenir. Telefonunuz, sohbetinizi hangi anahtara kilitlediğini hatırlar.</p>
-        <p>Topluluğunuz artık o kişi için farklı bir anahtar belirtiyorsa telefonunuz sessizce yeni anahtara göndermek yerine durur ve size haber verir. Sohbetin üst kısmında <strong>&quot;Ben&quot; arkasındaki anahtar değişti.</strong> uyarısını görürsünüz. Mesaj kutusu soluklaşır ve göndermenin duraklatıldığını belirtir.</p>
-        <p>Onlarla önceki mesajlarınız genellikle daha önceki gibi okunmaya devam eder. Yeni geri yüklediğiniz veya yeniden kurduğunuz bir telefonda, yeni anahtardan gelen mesajlar siz karar verene kadar <strong>Yeni anahtardan gönderildi. Siz devam ettikten sonra gösterilir.</strong> şeklinde görünür.</p>
-        <p>Bu durum telefon uygulamasındadır. Web uygulaması henüz anahtarları hatırlamaz.</p>
-        <h2>Neden olabilir</h2>
+        <p>İki kişi arasındaki her mesaj, yalnızca diğer kişinin telefonunun açabilmesi için kilitlenir. Adlarına değil, <strong>anahtar</strong>larına kilitlenir. Topluluğunuz hangi anahtarın o kişiye ait olduğunu listeler, telefonunuz da sohbetinizi hangi anahtara kilitlediğini hatırlar.</p>
+        <p>Topluluğunuz o kişi için yeni bir anahtar listelediğinde telefonunuzun ne yapacağı tek bir şeye bağlıdır: onu bu telefonda doğrulanmış olarak işaretleyip işaretlemediğiniz.</p>
+        <h2>Doğrulanmış olarak işaretlemediğiniz biri</h2>
+        <p>Sohbet yeni anahtarla devam eder. Telefonunuz sohbete tek bir gri satır yazar, örneğin: <strong>Ben adlı kişinin anahtarı değişti. Bu genellikle hesabına yeni bir telefonda yeniden girdiği anlamına gelir. Anahtar kodunu görmek için dokunun.</strong></p>
+        <p>Hiçbir şey duraklatılmaz, sohbet <strong>Sohbet</strong> içinde hiçbir etiket almaz ve önceki mesajlarınız okunmaya devam eder. Satır sizi uyarmak için değil, bilgilendirmek için oradadır. Anahtar kodunu görmek için ona dokunun.</p>
+        <h2>Bir anahtar neden değişebilir</h2>
         <ul>
-            <li><strong>Yeni bir telefon aldılar ve anahtarlarını yenilediler.</strong> Bu olağan nedendir. Eski anahtarları gitti, bu yüzden yeni bir anahtara sahipler.</li>
-            <li><strong>Bir şeyler ters gidiyor.</strong> Bir topluluğun sunucusu her sohbette kimlerin olduğunu listeler. Mesajlarınızı okumak isteyen bir sunucu, arkadaşınızın adının arkasına başka birinin anahtarını koyabilir. Ad doğru görünür ancak anahtar doğru görünmez.</li>
+            <li><strong>Hesabına yeni bir telefonda yeniden girdi.</strong> Bu olağan nedendir. Bir yönetici hesabını yeni telefona taşıdı, bu yüzden yeni bir anahtarı var.</li>
+            <li><strong>Bir şeyler ters gidiyor.</strong> Bir topluluğun sunucusu her sohbette kimlerin olduğunu listeler. Mesajlarınızı okumak isteyen bir sunucu, arkadaşınızın adının arkasına başka birinin anahtarını koyabilir. Ad doğru görünür ancak anahtar doğru değildir.</li>
         </ul>
         <p>Telefonunuz bunları kendi başına ayırt edemez. Siz anahtar koduyla ayırt edebilirsiniz.</p>
-        <h2>Kişiyle anahtar kodunu kontrol edin</h2>
+        <h2>Birinin anahtar kodunu kontrol edin</h2>
         <ul>
-            <li>Başlık bir kod gösterir: dörderli beş grup halinde 20 basamak.</li>
-            <li>Kişiden <strong>Ayarlar</strong>'ı, ardından <strong>Hesap Koruması</strong>'nı açmasını ve size <strong>Anahtar kodum</strong> bilgisini okumasını isteyin.</li>
-            <li><strong>Anahtar kodum</strong> yalnızca telefon uygulamasındadır. Kişi yalnızca web uygulamasını kullanıyorsa bunu henüz size okuyamaz: telefon uygulamasını açana kadar <strong>Şimdi değil</strong> seçeneğine dokunun.</li>
+            <li>Sohbette üstteki <strong>⋯</strong> simgesine, ardından <strong>Anahtar kodu</strong> seçeneğine dokunun. Gri satıra dokunmak da onu açar.</li>
+            <li>Anahtar kodunu görürsünüz: dörderli beş grup halinde 20 basamak.</li>
+            <li>Kişiden size <strong>Anahtar kodum</strong> bilgisini okumasını isteyin. Telefon uygulamasında bu, <strong>Ayarlar</strong> içinde, <strong>Hesap Koruması</strong> altındadır. Web uygulamasında ise <strong>Ayarlar</strong> içinde, <strong>Hesap ve Kimlik</strong> altındadır.</li>
             <li>Bunu <strong>şahsen veya kendileri olduğunu bildiğiniz bir telefon ya da görüntülü görüşmede</strong> kontrol edin. BeanPool'daki bir mesajla kontrol etmeyin: anahtar yanlışsa yanıt veren kişi de yanlıştır.</li>
-            <li>Her basamak eşleşiyorsa <strong>Ben ile kontrol ettim: Ayarlar'ındaki anahtar kodu bununla eşleşiyor</strong> kutusunu işaretleyin, ardından <strong>Yeni anahtarla devam et</strong> seçeneğine dokunun.</li>
+            <li>Her basamak eşleşiyorsa bu sohbet gerçekten onunladır. Ardından <strong>Doğrulanmış olarak işaretle</strong> seçeneğine dokunabilirsiniz.</li>
         </ul>
-        <p>O andan itibaren mesajlarınız yeni anahtara gider. Başlık ve <strong>Sohbet</strong> içindeki sohbette bulunan <strong>anahtar değişti</strong> etiketi kaybolur ve önceki mesajlarınız okunmaya devam eder.</p>
         <p>Kod gizli değildir. Sesli okumak güvenlidir.</p>
-        <h2>Kod eşleşmezse veya kontrol edemiyorsanız</h2>
-        <p><strong>Şimdi değil</strong> seçeneğine dokunun. Hiçbir şey gönderilmez ve hiçbir şey değişmez. Sohbete daha sonra geri dönebilirsiniz.</p>
-        <p>Duraklatılmış bir sohbet, siz devam edene kadar duraklatılmış kalabilir. İçinde konuşmaya devam etmenin başka yolu yoktur: topluluğunuz ikiniz için tek bir sohbet tutar, bu nedenle aynı kişiyle yeni bir sohbet başlatmak bu aynı sohbeti açar.</p>
+        <h2>Doğrulanmış olarak işaretle</h2>
+        <p><strong>Doğrulanmış olarak işaretle</strong>, telefonunuzun bu kişi için yeni bir anahtara göndermeden önce size sormasını sağlar. Ardından anahtar kodu ekranında <strong>Doğrulandı ✓</strong> görünür; sohbetin üst kısmında da, adının altındaki <strong>🔒 Uçtan uca şifreli</strong> yazısının yanında aynısı görünür.</p>
+        <p>İşaret yalnızca bu telefonda, bu topluluktaki bu sohbet için tutulur. Web uygulamasında yoktur ve topluluğun sohbet belleğini sıfırlamak (aşağıda) onu kaldırır.</p>
+        <p>Geri almak için <strong>Anahtar kodu</strong> ekranını tekrar açın, <strong>Doğrulamayı kaldır</strong> seçeneğine dokunun ve yine <strong>Doğrulamayı kaldır</strong> ile onaylayın.</p>
+        <h2>Doğrulanmış olarak işaretlediğiniz birinin anahtarı değişirse</h2>
+        <p>Telefonunuz yeni anahtara göndermek yerine durur ve size sorar. Sohbetin üst kısmında <strong>&quot;Ben&quot; arkasındaki anahtar değişti.</strong> uyarısını görürsünüz. Başlık <strong>Ben adlı kişiyi doğrulanmış olarak işaretlediniz, bu yüzden bu telefon yeni bir anahtara göndermeden önce soruyor.</strong> ile başlar ve yeni anahtar kodunu gösterir.</p>
+        <p>Mesaj kutusu soluklaşır ve üzerinde <strong>Ben arkasındaki anahtar değişti, bu yüzden gönderme duraklatıldı.</strong> yazar. Yeni anahtardan gelen bir mesaj, siz karar verene kadar <strong>Yeni anahtardan gönderildi. Siz devam ettikten sonra gösterilir.</strong> şeklinde görünür. Sohbet, <strong>Sohbet</strong> içinde <strong>anahtar değişti</strong> etiketini gösterir.</p>
+        <p>Yeni kodu kişiyle yukarıdaki gibi kontrol edin. Her basamak eşleşiyorsa <strong>Ben ile kontrol ettim: Ayarlar'ındaki anahtar kodu bununla eşleşiyor.</strong> kutusunu işaretleyin, ardından <strong>Yeni anahtarla devam et</strong> seçeneğine dokunun. O andan itibaren mesajlarınız yeni anahtara gider, Ben <strong>Doğrulandı ✓</strong> olarak kalır, başlık ve etiket kaybolur ve önceki mesajlarınız okunmaya devam eder.</p>
+        <p>Kod eşleşmezse veya kontrol edemiyorsanız <strong>Şimdi değil</strong> seçeneğine dokunun. Hiçbir şey gönderilmez ve hiçbir şey değişmez. Sohbet, siz devam edene kadar duraklatılmış kalır: topluluğunuz ikiniz için tek bir sohbet tutar, bu nedenle aynı kişiyle yeni bir sohbet başlatmak bu aynı sohbeti açar.</p>
         <p>Kod eşleşmezse devam etmeyin. Kişiye ve topluluğunuzun yöneticilerine bildirin: biri mesajlarınızı okumaya çalışıyor olabilir.</p>
-        <h2>Başlık devam edilecek bir anahtar sunmuyorsa</h2>
-        <p>Bazen topluluk iki kişi arasındaki bir sohbette o kişi için tek bir anahtar listelemez: birkaç tane listeler veya hiç listelemez. Bu durumda devam edilecek bir anahtar yoktur, bu yüzden başlık bunu belirtir ve yalnızca <strong>Şimdi değil</strong> seçeneğini sunar. Hiçbir şey gönderilmez. Kişiyle şahsen veya bir aramada konuşun. Topluluğun listesi değiştiğinde telefonunuz sohbeti kendiliğinden tekrar denetler ve aynı kişiyle yeni bir sohbet bu aynı sohbettir.</p>
-        <h2>Başlık telefonunuzun sohbeti baştan kontrol ettiğini söylüyorsa</h2>
-        <p>Telefonunuzu 12 kelimenizden geri yükledikten veya uygulamayı güncelledikten sonra, telefonunuz her sohbeti kendi önceki mesajlarına göre kontrol eder. Bunlar topluluğunuzun şu anda kişi için verdiğinden farklı bir anahtardan geldiyse başlık <strong>Bu telefon, geri yükledikten veya uygulamayı güncelledikten sonra yaptığı gibi bu sohbeti baştan kontrol ediyor.</strong> ile başlar. Kişiyle kodu yukarıdaki gibi kontrol edin. Topluluğun sohbet belleğini sıfırladıktan sonra ise bunun yerine <strong>Bu topluluğun sohbet belleği sıfırlandı, bu nedenle bu telefon bu sohbeti baştan kontrol ediyor.</strong> ile başlar.</p>
-        <h2>Sohbet belleği</h2>
-        <p>Telefonunuz her topluluk için küçük bir bellek tutar: sohbetlerinizin her birinin hangi anahtarla olduğu ve hangi sohbetlerin özel olduğu. Telefonda tutulur ve topluluğun sunucusu bir sohbeti kendi başına başka bir anahtara taşıyamaz: bunu başlıkta yalnızca siz yapabilirsiniz. Çıkış yaptığınızda telefonda kalır; bu nedenle çıkış yapıp tekrar girmek bunu temizlemez. Telefon bunu kendi başına asla sıfırlamaz.</p>
-        <p>Bunu tek bir topluluk için sıfırlayabilirsiniz: <strong>Ayarlar</strong>'ı açın, <strong>Hesap ve kimlik</strong> altında <strong>Sohbet belleği</strong>'ne dokunun, topluluğun yanındaki <strong>Sıfırla</strong>'ya dokunun, uyarıyı okuyun ve tekrar <strong>Sıfırla</strong>'ya dokunun. Uygulama sizi buraya yalnızca bu belleği okuyamadığını ve tekrar denemenin işe yaramadığını söylediğinde yönlendirir.</p>
-        <p>Sıfırlamadan sonra telefonunuz o topluluktaki her sohbeti, tuttuğu mesajlardan baştan tekrar kontrol eder. Mesajları topluluğun şu anda verdiğinden farklı bir anahtardan gelen bir sohbet başlığı, <strong>Bu topluluğun sohbet belleği sıfırlandı, bu nedenle bu telefon bu sohbeti baştan kontrol ediyor.</strong> ile başlayarak tekrar gösterir. Kişiyle kodu yukarıdaki gibi kontrol edin.</p>
-        <p>Sıfırlamadan sonra iki şey değişebilir ve uyarı onaylamadan önce bunu belirtir: anahtarı değiştiği için duraklatılan bir sohbet yeni anahtarla açılabilir ve Sohbet'ten kaybolan özel bir sohbet topluluğun okuyabileceği bir grup sohbeti olarak geri gelebilir. Göndermeden önce anahtar kodunu veya sohbette kimlerin olduğunu kontrol edin.</p>
-        <p>Sıfırlama, telefonunuzun tek bir anahtarla eşleştiremediği bir sohbete yardımcı olmaz: tekrar kontrol edilir ve tekrar durur. Bunun yerine kodu kişiyle kontrol edin (yukarıda).</p>
-        <p>Bu durum telefon uygulamasındadır. Web uygulamasında sohbet belleği yoktur.</p>
-        <h2>Başlık telefonunuzun sohbeti tek bir anahtarla eşleştiremediğini söylüyorsa</h2>
-        <p>Bazen bir sohbetteki önceki mesajlar telefonunuzun tek bir kişiyle eşleştiremediği anahtarlara kilitlenmiştir. Mesaj kutusunun üzerinde <strong>Bu telefon bu sohbeti tek bir anahtarla eşleştiremiyor, bu yüzden gönderme kapatıldı.</strong> yazar ve başlık topluluğunuzun şu anda o kişi için listelediği anahtarın kodunu gösterir.</p>
-        <p>Bazı mesajlar hâlâ gösterilebilir. Sohbette adı yazan kişiden olmayabilirler: kendi önceki mesajları <strong>Bu mesaj doğrulanamadı, bu nedenle gösterilmiyor.</strong> yazan mesajlar olabilir. Siz devam ettikten sonra bile bunlar öyle kalır.</p>
-        <p>Kodu kişiyle yukarıdaki gibi, şahsen veya bir aramada kontrol edin. Eşleşirse kutuyu işaretleyin ve <strong>Yeni anahtarla devam et</strong> seçeneğine dokunun: o andan itibaren mesajlarınız o anahtara gider. Eşleşmezse veya kontrol edemiyorsanız <strong>Şimdi değil</strong> seçeneğine dokunun. Aynı kişiyle yeni bir sohbet bu aynı sohbettir, bu yüzden denenecek başka bir şey yoktur. Topluluk onlar için tek bir anahtar listelemiyorsa başlık yalnızca <strong>Şimdi değil</strong> seçeneğini sunar ve topluluğun listesi değiştiğinde telefonunuz sohbeti kendiliğinden tekrar denetler.</p>
-        <h2>Telefonunuz neleri kontrol edebilir, neleri edemez</h2>
-        <p>Telefonunuz bir sohbeti önceden tuttuğu mesajlara göre kontrol eder. Geri yüklenen bir telefon veya güncelleme sırasındaki mevcut bir telefon, yalnızca gönderdiklerinde sohbetin en eski kısmını geride tutan veya çevreleyen bir sunucu tarafından yönlendirilir. O en eski kısmı önceden tutan bir telefon ise sunucunun güncellemeden sonra gönderdiği hiçbir şey tarafından yönlendirilmez.</p>
-        <p>Bu nedenle yeni geri yüklediğiniz veya yeni güncellediğiniz bir telefon, bir sohbetin anahtarı konusunda yanıltılabilir. Bir başlık bunu tamamen dışlayamaz. <strong>Değişen bir anahtarı şahsen doğrulayın</strong> ya da kendileri olduğunu bildiğiniz bir aramada doğrulayın.</p>
+        <p>Anahtar kodu ekranında <strong>Doğrulamayı kaldır</strong> da duraklatmayı sona erdirir: sohbet kontrol olmadan yeni anahtarla devam eder.</p>
         <h2>Topluluk bir tarih veriyorsa</h2>
-        <p>Topluluğunuz hesabın anahtarının yenilendiğini gösterebildiğinde, başlık bunu belirtir, örneğin: <strong>Bu topluluk hesaba 3 Eki 2026 tarihinde yeni bir anahtar verildiğini bildiriyor.</strong> Bu ne olduğunu anlamanıza yardımcı olur ancak kodu kontrol etmenin yerini almaz: bir sunucu da bunu söyleyebilir.</p>
+        <p>Topluluğunuz hesabın anahtarının yenilendiğini gösterebildiğinde, başlık bunu belirtir, örneğin: <strong>Bu topluluk hesaba 3 Ekim 2026 tarihinde yeni bir anahtar verildiğini bildiriyor.</strong> Bu ne olduğunu anlamanıza yardımcı olur ancak kodu kontrol etmenin yerini almaz: bir sunucu da bunu söyleyebilir.</p>
+        <h2>Devam edilecek bir anahtar yoksa</h2>
+        <p>Bazen topluluk iki kişi arasındaki bir sohbette o kişi için tek bir anahtar listelemez: birkaç tane listeler veya hiç listelemez. Bu durumda, onu doğrulanmış olarak işaretlemiş olsanız da olmasanız da mesajlarınızın kilitleneceği bir kişi yoktur. Başlık bunu belirtir ve yalnızca <strong>Şimdi değil</strong> seçeneğini sunar, hiçbir şey gönderilmez ve sohbet <strong>Sohbet</strong> içinde <strong>anahtar değişti</strong> etiketini gösterir. Anahtar kodu ekranında <strong>Bu topluluk bu sohbette Ben için tek bir anahtar listelemiyor, bu nedenle gönderme bekletiliyor.</strong> yazar.</p>
+        <p>Kişiyle şahsen veya bir aramada konuşun. Topluluğun listesi değiştiğinde telefonunuz sohbeti kendiliğinden tekrar denetler ve aynı kişiyle yeni bir sohbet bu aynı sohbettir.</p>
+        <p>Telefonunuz önceki mesajları da tek bir anahtarla eşleştiremediyse mesaj kutusunun üzerinde <strong>Bu telefon bu sohbeti tek bir anahtarla eşleştiremiyor, bu yüzden gönderme kapatıldı. Burada okuyabildikleriniz o kişiden olmayabilir.</strong> yazar ve anahtar kodu ekranında gösterilecek bir kod olmaz.</p>
+        <h2>Telefonunuzu geri yükledikten veya yeniden kurduktan sonra</h2>
+        <p>Telefonunuz her sohbeti tuttuğu önceki mesajlara göre kontrol eder. Bu mesajlar topluluğunuzun şu anda listelediğinden daha eski bir anahtardan geldiyse sohbet listelenen anahtarla devam eder, önceki mesajlar okunmaya devam eder ve gri satır bir kez görünür.</p>
+        <p>Telefonunuz bunların bazılarını hiçbir anahtarla eşleştiremezse sohbet yine de topluluğunuzun listelediği anahtarla, satır olmadan devam eder. Açamadığı bir mesajda <strong>Bu mesaj doğrulanamadı, bu nedenle gösterilmiyor.</strong> yazar. Bu öyle kalır.</p>
+        <h2>Sohbet belleği</h2>
+        <p>Telefonunuz her topluluk için küçük bir bellek tutar: sohbetlerinizin her birinin hangi anahtarla olduğu, kimi doğrulanmış olarak işaretlediğiniz ve hangi sohbetlerin özel olduğu. Telefonda tutulur. Çıkış yaptığınızda telefonda kalır; bu nedenle çıkış yapıp tekrar girmek bunu temizlemez. Telefon bunu kendi başına asla sıfırlamaz.</p>
+        <p>Bunu tek bir topluluk için sıfırlayabilirsiniz: <strong>Ayarlar</strong>'ı açın, <strong>Hesap ve kimlik</strong> altında <strong>Sohbet belleği</strong>'ne dokunun, topluluğun yanındaki <strong>Sıfırla</strong>'ya dokunun, uyarıyı okuyun ve tekrar <strong>Sıfırla</strong>'ya dokunun. Uygulama sizi buraya yalnızca bu belleği okuyamadığını ve tekrar denemenin işe yaramadığını söylediğinde yönlendirir.</p>
+        <p>Sıfırlamadan sonra telefonunuz o topluluktaki her sohbeti, tuttuğu mesajlardan baştan tekrar kontrol eder; tıpkı geri yüklemeden sonra yaptığı gibi.</p>
+        <p>Uyarı, onaylamadan önce nelerin değişebileceğini söyler. Anahtarı değiştiği için duraklatılan bir sohbet yeni anahtarla açılabilir. Sohbet'ten kaybolan özel bir sohbet, topluluğun okuyabileceği bir grup sohbeti olarak geri gelebilir. Bu toplulukta doğrulanmış olarak işaretlediğiniz kişiler yeniden doğrulanmamış olur. Göndermeden önce anahtar kodunu veya sohbette kimlerin olduğunu kontrol edin.</p>
+        <p>Bu durum telefon uygulamasındadır. Web uygulamasında sohbet belleği yoktur.</p>
+        <h2>Web uygulamasında</h2>
+        <p>Web uygulaması anahtarları hatırlamaz. Her gönderdiğinizde mesajınızı topluluğunuzun o kişi için listelediği tek anahtara kilitler; birkaç tane listeliyorsa veya hiç listelemiyorsa mesajınız gönderilmez. Bu yüzden gri satır ya da başlık göstermez ve <strong>Doğrulanmış olarak işaretle</strong> seçeneği yoktur: telefonunuzda doğrulanmış olarak işaretlediğiniz biri için web uygulamasında duraklatma olmaz.</p>
+        <p>Anahtar kodlarını yine de orada okuyabilirsiniz. <strong>Anahtar kodum</strong>, <strong>Ayarlar</strong> içinde, <strong>Hesap ve Kimlik</strong> altındadır. İki kişi arasındaki bir sohbette <strong>⋮</strong> menüsünde <strong>Anahtar kodu</strong> bulunur: kişinin kodunu gösterir ve tarayıcının anahtar kodlarını hatırlamadığını belirtir.</p>
+        <h2>Telefonunuz neleri kontrol edebilir, neleri edemez</h2>
+        <p>Doğrulanmış olarak işaretlemediğiniz biri için, anahtar her değiştiğinde hangisinin geçerli olacağına topluluğunuzun listesi karar verir ve telefonunuz bunu gri satırla size bildirir. Sohbeti zaten tutan bir telefonda değişen bir anahtar her zaman satırı bırakır. Yeni geri yüklediğiniz bir telefon yanıltılabilir: eski mesajları geride tutan bir sunucu hiçbir satır bırakmaz.</p>
+        <p>Satır yeni bir telefonu değiştirilmiş bir anahtardan ayırt edemez. Bunu yalnızca anahtar kodu yapabilir ve telefonunuzun bir dahaki sefere durmasını yalnızca <strong>Doğrulanmış olarak işaretle</strong> sağlar. Bir sohbet sizin için önemliyse kodu şahsen veya kendisi olduğunu bildiğiniz bir aramada kontrol edin ve onu doğrulanmış olarak işaretleyin.</p>
         <h2 class="guide-related">Related</h2>
         <ul class="guide-list">
             <li><a href="messages.html"><strong>Mesajlar</strong><span>Sohbet başlatma, fotoğraf gönderme, yanıtlama, tepki verme, düzenleme, silme, sessize alma ve gizlilik.</span></a></li>
             <li><a href="your-12-words.html"><strong>12 kelimeniz</strong><span>12 kelime hesabınızın anahtarıdır. Neden önemli oldukları, nerede bulunacakları, nasıl güvende tutulacakları ve ikinci bir kurtarma yolu olarak giriş hesabı ekleme.</span></a></li>
             <li><a href="people.html"><strong>Kişiler ve arkadaşlar</strong><span>Topluluk üyelerini bulma, arkadaş ekleme ve birine kefil olma.</span></a></li>
         </ul>
-        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 8.</p>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
     </main>
 </body>
 </html>

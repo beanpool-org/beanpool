@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/ru by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Местные знания — BeanPool members' guide</title>
+    <meta name="description" content="Знания, полка вашего сообщества с полезным: как найти страницу, предложить свою, поддерживать её точной и как владелец или администратор проверяет каждую.">
+    <link rel="canonical" href="https://beanpool.org/guide/ru/local-knowledge">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Местные знания — BeanPool members' guide">
+    <meta property="og:description" content="Знания, полка вашего сообщества с полезным: как найти страницу, предложить свою, поддерживать её точной и как владелец или администратор проверяет каждую.">
+    <meta property="og:url" content="https://beanpool.org/guide/ru/local-knowledge">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="ru_RU">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#commons">Общие проекты</a></p>
+        <h1>Местные знания</h1>
+        <p class="lede">Знания, полка вашего сообщества с полезным: как найти страницу, предложить свою, поддерживать её точной и как владелец или администратор проверяет каждую.</p>
+        <h2>Что это</h2>
+        <p><strong>Знания</strong> — место, где ваше сообщество хранит свои <strong>Местные знания</strong>: короткие страницы об этих местах, написанные участниками. Как устроена сдача вторсырья на пункте приёма, кому звонить, когда дорогу заливает, где сесть на автобус. Владелец или администратор проверяет каждую страницу, прежде чем её увидит кто-то ещё.</p>
+        <p>Раздел Знания есть в местном сообществе, где его включили владельцы. В глобальном сообществе он показывает несколько страниц-примеров из Example Valley: туда может вступить кто угодно с 12 словами, и никто не может проверить, кто знает то или иное место. Вступите в местное сообщество, чтобы пользоваться им.</p>
+        <h2>Как открыть раздел</h2>
+        <p>У раздела Знания нет своей вкладки. Попасть в него можно отсюда:</p>
+        <ul>
+            <li><strong>Главная:</strong> карточка <strong>Узнайте что-то местное</strong>. Нажмите на страницу или <strong>Смотреть все</strong>. В карточке <strong>Ваше сообщество</strong> тоже есть строка вроде «6 вещей, которые стоит знать», она открывает раздел Знания. См. «Главная».</li>
+            <li><strong>Рынок:</strong> введите слова в поле поиска. Если в разделе Знания есть подходящие страницы, над результатами будет одна строка, например <strong>📖 В разделе «Знания»: 2 по запросу «пункт приёма» ›</strong>. Нажмите на неё, чтобы открыть раздел Знания с уже введённым поиском. Страницы Местных знаний никогда не смешиваются с объявлениями Рынка.</li>
+            <li><strong>Пульс:</strong> когда в раздел Знания попадает новая страница, Пульс показывает небольшую карточку <strong>Новое местное знание</strong>, не чаще одной в день. Нажмите на неё, чтобы открыть страницу. См. «Пульс».</li>
+            <li><strong>Добавить публикацию:</strong> выберите <strong>📖 Местные знания</strong>, чтобы написать страницу (см. ниже). В веб-приложении это кнопка на панели новой публикации.</li>
+        </ul>
+        <p>Нажмите <strong>Назад</strong>, чтобы вернуться туда, где вы были.</p>
+        <h2>Как найти страницу</h2>
+        <p>Раздел Знания упорядочен по темам, никогда по дате: 🚨 Экстренные случаи, 🚰 Местные услуги, 🚌 Как добраться, 🌿 Огород и животные, ⛑️ Здоровье и помощь, 🏞️ Места и история и 💡 Полезно знать. Каждая тема показывает до трёх страниц, сначала те, что помогли большему числу участников; нажмите <strong>Смотреть все</strong>, чтобы увидеть остальные. Чипы сверху показывают по одной теме.</p>
+        <p>Введите запрос в <strong>Поиск по разделу «Знания»</strong>, чтобы искать по названиям, словам, местам и тегам. Если ничего не нашлось, нажмите <strong>Искать «…» на Рынке ›</strong>, чтобы поискать там. На странице нажмите на тег, чтобы найти его в разделе Знания.</p>
+        <p>На телефоне раздел Знания работает и без связи: он показывает страницы, которые уже есть в телефоне, с надписью «Не удалось связаться с вашим сообществом; показано то, что было.» Веб-приложению нужна связь.</p>
+        <h2>Как читать страницу</h2>
+        <p>Страница начинается с ответа: её тема, название и что нужно знать, затем <strong>Где:</strong>, если речь о месте, теги и фотографии. Под <strong>Источниками</strong> — веб-страницы, где это можно проверить. Для каждой указан сайт, и она открывается в вашем браузере.</p>
+        <ul>
+            <li><strong>Проверено</strong> и месяц: когда владелец или администратор в последний раз подтвердил страницу. <strong>Проверено больше года назад</strong>, жёлто-оранжевым, значит, что страницу не подтверждали больше года.</li>
+            <li><strong>Автор</strong>: участник, который её написал. Нажмите на него, чтобы увидеть профиль. На странице, которую владелец или администратор собрал вместе со своим ИИ-помощником, написано <strong>Собрано с помощником по источникам выше. Проверка:</strong> и имя.</li>
+            <li><strong>Написано на</strong> и язык: страница на другом языке, не на том, на котором вы пользуетесь BeanPool.</li>
+            <li><strong>Возможно, устарело.</strong>, в жёлто-оранжевой рамке: автор, владелец или администратор думает, что часть могла измениться. Прочитайте заметку под ней и проверьте источники.</li>
+        </ul>
+        <p>Каждая страница заканчивается одной и той же строкой: «Местные знания пишут участники. Проверяйте источник, прежде чем полагаться на них.»</p>
+        <h2>Это помогло</h2>
+        <p>Если страница вам помогла, нажмите <strong>👍 Это помогло</strong>. Нажмите ещё раз, чтобы отменить. Страница показывает, скольким участникам она помогла, например <strong>Помогло 12</strong>, и никогда не показывает, кому. На своей странице нажать нельзя.</p>
+        <h2>Местный гид</h2>
+        <p>У участника, который написал 3 страницы, которые сейчас есть в разделе Знания, и каждая из которых помогла как минимум 3 участникам, появляется отметка <strong>🗺️ Местный гид</strong>: в строке <strong>Автор</strong> на его страницах и в его профиле. Страницы, собранные с ИИ-помощником, не считаются. Отметка исчезает, если исчезают его страницы или если раздел Знания отключён. Это только благодарность: она не даёт бобов и никому не позволяет делать больше.</p>
+        <h2>Как поблагодарить автора</h2>
+        <p>Под страницей, которую написал кто-то другой, нажмите кнопку с его именем, например <strong>🫘 Поблагодарить Ada</strong>. Она открывает обычную форму Реестра для отправки бобов, где автор уже выбран, а заметка вроде <strong>Спасибо за «Автобус в город»</strong> уже заполнена. Измените сумму или заметку, затем отправьте, как любой подарок из своих бобов. Больше никто ничего не платит. Кнопка показывается, только если ваше сообщество использует бобы, и не показывается на странице, собранной с ИИ-помощником. См. «Отправка подарка».</p>
+        <h2>Как предложить страницу</h2>
+        <p>Нажмите <strong>＋ Предложить знание</strong> внизу раздела Знания или выберите <strong>📖 Местные знания</strong> в <strong>Добавить публикацию</strong>. Пишите о том, как что-то устроено, куда идти или кому звонить: никогда о частном лице и всегда своими словами.</p>
+        <ul>
+            <li><strong>Название</strong> и <strong>Что нужно знать</strong> обязательны: сначала ответ, потом подробности. Выберите <strong>Тему</strong>.</li>
+            <li><strong>Где</strong>, ссылки в поле <strong>Где это можно проверить?</strong> (до 5), теги и фото необязательны. Добавляйте только своё фото: без него страница показывает картинку по теме.</li>
+            <li>Нажмите <strong>Отправить администраторам</strong>. Никто другой не увидит её, пока владелец или администратор не проверит.</li>
+        </ul>
+        <p>Одновременно может ждать 3 предложения, отправлять можно по 5 в день. Чтобы предложить страницу, в вашем профиле должны быть имя и фото, как и для публикаций на Рынке.</p>
+        <p>Ответ приходит уведомлением: <strong>Ваше местное знание добавлено</strong> или <strong>Ваше местное знание не добавлено</strong>, с причиной и словами, которые добавил владелец или администратор. В уведомлении никогда не сказано, кто ответил.</p>
+        <h2>Мои предложения</h2>
+        <p>Когда что-то ждёт ответа, в разделе Знания появляется строка вроде <strong>1 ваше ждёт администратора ›</strong>. Нажмите на неё, чтобы увидеть <strong>Мои предложения</strong>: у каждого указано <strong>Новое</strong> или <strong>Правка</strong> и с какого времени оно ждёт. Нажмите <strong>Забрать обратно</strong>, чтобы отозвать предложение до ответа. Получившие ответ остаются в списке 30 дней с пометкой <strong>Добавлено</strong> или <strong>Не добавлено</strong> и причиной.</p>
+        <h2>Что-то изменилось?</h2>
+        <p>На любой странице нажмите <strong>Что-то изменилось? Предложить правку</strong>. В поле <strong>Что изменилось?</strong> напишите, что теперь иначе, например «Пункт приёма закрыт по понедельникам с марта», и при желании измените текст или отправьте одну заметку. Сначала её проверяет владелец или администратор: до тех пор страница остаётся как есть. На каждую страницу может ждать одна правка. Ответ придёт так: <strong>Ваша правка принята</strong> или <strong>Ваша правка не использована</strong>.</p>
+        <p>Автор страницы тоже может нажать <strong>Пометить как устаревшее</strong> и написать почему. Тогда на странице появится жёлто-оранжевая рамка, пока владелец или администратор не снимет пометку.</p>
+        <h2>Для владельцев и администраторов</h2>
+        <ul>
+            <li>То, что вы пишете сами, сразу попадает в раздел Знания: кнопка называется <strong>＋ Добавить местное знание</strong>, затем <strong>Опубликовать</strong>. Пульс объявляет об этом.</li>
+            <li><strong>На проверку</strong> есть в веб-приложении: в разделе Знания появляется строка вроде <strong>3 на проверку ›</strong>, а колокольчик сообщает, когда участник что-то предлагает. Откройте предложение, чтобы увидеть его так, как увидят участники. Для правки вы видите, что изменилось, рядом со страницей в её нынешнем виде. Затем <strong>Одобрить</strong>, <strong>Сначала изменить</strong> или <strong>Не это</strong> с причиной. Одобрение новой страницы добавляет её в раздел Знания и объявляется в Пульсе. Черновик от ИИ-помощника ждёт, пока вы не отметите <strong>Источники открыты, и в них сказано именно это.</strong></li>
+            <li>На любой странице: <strong>Изменить</strong> меняет её сразу, <strong>Всё верно</strong> подтверждает её как есть и ставит в <strong>Проверено</strong> этот месяц, а <strong>Пометить как устаревшее</strong> или <strong>Снять пометку</strong> ставит жёлто-оранжевую рамку или убирает её.</li>
+            <li><strong>На проверку</strong> также показывает страницы, которые никто не подтверждал год, под <strong>Не проверялись год</strong>.</li>
+            <li>Чтобы убрать страницу, откройте Настройки: в <strong>People &amp; Safety → Triage &amp; Moderation</strong> выберите <strong>Local knowledge</strong> в <strong>Type Filter</strong> списка публикаций и удалите её.</li>
+        </ul>
+        <p>На телефоне «На проверку» появится в одном из следующих обновлений: пользуйтесь веб-приложением.</p>
+        <h2>Что-то не так со страницей</h2>
+        <p>Нажмите <strong>🚩 Пожаловаться</strong> внизу страницы и выберите причину, как для любой публикации. См. «Жалоба на нарушение». Те, кто ведёт ваше сообщество, посмотрят её, а владелец или администратор может убрать страницу.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="home.html"><strong>Главная</strong><span>Что такое Главная, какие карточки есть на телефоне и в вебе, как их менять или удалять, выбор интересов и приватность при выходе.</span></a></li>
+            <li><a href="the-pulse.html"><strong>Пульс</strong><span>Публикации и ссылки соседей из внешних сетей в одной ленте.</span></a></li>
+            <li><a href="browsing-the-market.html"><strong>Обзор Рынка</strong><span>Поиск Предложений и Спроса с фильтрами по категориям и расстоянию.</span></a></li>
+            <li><a href="reporting.html"><strong>Жалоба на нарушение</strong><span>Обращение к модераторам сообщества по поводу объявления, события, записи в Пульсе, проекта или предприятия.</span></a></li>
+            <li><a href="admins-ai-assistants.html"><strong>ИИ-помощник администратора</strong><span>Что может читать о вас ИИ-помощник владельца или администратора, чего он никогда не увидит и кто получает эти данные.</span></a></li>
+            <li><a href="gifts.html"><strong>Отправка подарка</strong><span>Перевод бобов другому участнику без встречного обмена.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

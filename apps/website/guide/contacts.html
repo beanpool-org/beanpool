@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your private contacts — BeanPool members' guide</title>
+    <meta name="description" content="A contacts list only you can open, on any phone or browser and in every community you belong to. Bringing people in, inviting them, and what your community's server can and can't see.">
+    <link rel="canonical" href="https://beanpool.org/guide/contacts">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Your private contacts — BeanPool members' guide">
+    <meta property="og:description" content="A contacts list only you can open, on any phone or browser and in every community you belong to. Bringing people in, inviting them, and what your community's server can and can't see.">
+    <meta property="og:url" content="https://beanpool.org/guide/contacts">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="en_AU">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="stylesheet" href="../fonts/fonts.css">
+    <link rel="stylesheet" href="../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../index.html" class="logo"><img src="../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="index.html">Members' guide</a>
+                <a href="../help.html">Help</a>
+                <a href="../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="index.html">Members' guide</a> · <a href="index.html#talk">Chat</a></p>
+        <h1>Your private contacts</h1>
+        <p class="lede">A contacts list only you can open, on any phone or browser and in every community you belong to. Bringing people in, inviting them, and what your community's server can and can't see.</p>
+        <h2>What it is</h2>
+        <p>Your contacts list belongs to your account, not to a phone and not to one community. Sign in on any phone or browser, in any of your communities, and it is there. It is optional: nothing exists, on your phone or on any server, until you add a first contact.</p>
+        <p>It is not the same as Friends. A friend belongs to one community, and sees that you added them. Your contacts are private: nobody is told they are in your list, and it can hold people who are not on BeanPool. See &quot;People and friends&quot;.</p>
+        <h2>Opening it</h2>
+        <p>Tap <strong>Chat</strong>.</p>
+        <ul>
+            <li><strong>On the phone:</strong> tap the people button beside the pencil, in the row with the search box. Until you use it or close it, a line under that row says <strong>Bring your contacts with you.</strong>, with <strong>Import contacts</strong> and ⓘ.</li>
+            <li><strong>In the web app:</strong> tap <strong>👥 Import contacts</strong> beside <strong>✉️ New DM</strong>. It reads <strong>👥 Contacts</strong> once you have someone in your list. The ⓘ beside it says how the list is kept.</li>
+        </ul>
+        <p>The first row of <strong>New Message</strong>, in both apps, opens it too.</p>
+        <h2>Bringing people in</h2>
+        <p>The <strong>Contacts</strong> screen has <strong>＋ Add</strong>, <strong>Import</strong> and <strong>⋯</strong>.</p>
+        <ul>
+            <li><strong>From this phone's contacts</strong> (the phone app): tap <strong>Import</strong>, then <strong>From this phone's contacts</strong>. Only then does your phone ask whether BeanPool may see your contacts. BeanPool only reads them, never changes them, and reads them once: it doesn't watch them. To bring new ones later, tap <strong>Import</strong> again. If you say no, you can pick a contacts file or add people by hand.</li>
+            <li><strong>WhatsApp</strong> has no export of its own: it uses your phone's contacts, so importing them brings those too. Contacts you saved only inside WhatsApp aren't in your phone's contacts: save them to your phone in WhatsApp first.</li>
+            <li><strong>From a contacts file (.vcf):</strong> no permission is needed. A web page can't read your phone's contacts, so in the web app this is the way: export your contacts as a file, then bring the file in. <strong>How do I export a contacts file?</strong> on the phone, and the web app's Import page, show the steps for an Android phone, an iPhone and Google Contacts. The file is read on your phone or in your browser. It isn't uploaded.</li>
+            <li><strong>Choose from this phone's contacts:</strong> in a phone browser that offers it, such as Chrome on Android, the web app shows this button. Your browser shows your contacts and you tick who to bring.</li>
+            <li><strong>By hand:</strong> <strong>＋ Add</strong>, then a name, a phone number, an email and a note.</li>
+        </ul>
+        <p>Before anything is added you see <strong>Choose who to bring</strong>, with everyone ticked except people already in your list and entries with no number or email. Untick anyone, then tap <strong>Import</strong>. Nothing is added, and nothing leaves your phone or browser, before you tap it.</p>
+        <p>You can keep up to 2,000 contacts. Each keeps a name, up to 5 numbers, up to 3 emails and a note. Photos, addresses and birthdays in a file are left out.</p>
+        <h2>People on BeanPool</h2>
+        <p>Your list has two parts: <strong>On BeanPool</strong> and <strong>Not on BeanPool yet</strong>. BeanPool never matches phone numbers, so after an import everyone is under <strong>Not on BeanPool yet</strong>. A contact moves to <strong>On BeanPool</strong> only by your own hand:</p>
+        <ul>
+            <li><strong>In the web app,</strong> on a member's profile, tap <strong>＋ Add to my contacts</strong>. The name you give is for you only, and they aren't told. If the name is already in your list, you are asked whether it is the same person. The profile then says <strong>In your contacts as</strong> and the name.</li>
+            <li><strong>When someone joins with an invite you sent a contact</strong> (below), and you say it was them.</li>
+            <li><strong>On the phone,</strong> <strong>⋯</strong>, then <strong>Add people I've chatted with and my friends</strong> adds everyone you have chatted with or added as a friend in the community you are on. A chat counts only if you wrote in it or accepted it yourself: someone who only wrote to you, or took up your Offer, isn't added.</li>
+        </ul>
+        <p>Under <strong>On BeanPool</strong>, <strong>Message</strong> opens a chat with them: the one you have already, or a new one. Nothing switches, and no question is asked, but for the last case here.</p>
+        <ul>
+            <li><strong>If you share a community,</strong> the chat is there. On the phone that can be any community you have on it, and you stay in the one you are in. In the web app it is the community you have open.</li>
+            <li><strong>If you don't,</strong> it is a chat across communities, through yours. They see your first message if they take messages from other communities: see &quot;People in other communities&quot;. Where your community takes no messages from other communities, <strong>Message</strong> says so and opens nothing.</li>
+            <li><strong>If BeanPool can't be sure whose address they are saved at,</strong> because a community moved or gave an address up, it opens nothing, so you never write where nobody would read it. On the phone it asks whether to switch to that address. In the web app a button to open that address shows beside <strong>Message</strong>.</li>
+        </ul>
+        <p>A member you blocked shows <strong>Blocked</strong> and <strong>Unblock</strong>. Blocking someone doesn't take them out of your contacts, and taking them out doesn't unblock them. In the web app, being in your contacts doesn't let anyone past message requests. On your phone, someone you added to your contacts is let in: see &quot;Message requests&quot; in &quot;Messages&quot;.</p>
+        <h2>Inviting someone</h2>
+        <p>On someone under <strong>Not on BeanPool yet</strong>, tap <strong>Invite</strong>. It is one invite for one person, and it works once, for 30 days. Send it from your own apps: <strong>Share…</strong>, <strong>Text message</strong> (when they have a number: it opens your texting app with the invite filled in), <strong>Email</strong> (in the web app, when they have an email) or <strong>Copy</strong>. BeanPool sends nothing itself. The invite carries no note: their name, number and email are not sent to your community's server. The row then says when you invited them.</p>
+        <p>There is no button to invite everyone: each invite is one person, sent by you.</p>
+        <p>When someone joins with that invite, the row asks whether it was them. Links get passed on, so it asks rather than assumes. <strong>Yes</strong> moves them to <strong>On BeanPool</strong>. <strong>No</strong> leaves the contact as it was: someone else used the invite, and if that's a problem, tell an admin.</p>
+        <ul>
+            <li>In a community where only the admins invite people, the button asks an admin instead, with the usual ask. The admins will see the first name you type there.</li>
+            <li>The global community takes no invites. There you can share its link instead. See &quot;Joining BeanPool&quot;.</li>
+            <li>Removing a contact whose invite is still out offers <strong>Also cancel the invite I sent</strong>.</li>
+        </ul>
+        <h2>Where it is kept</h2>
+        <ul>
+            <li>Your list is locked on your phone or in your browser with your account's key, the one your 12 words make. Only you can open it.</li>
+            <li>Each of your communities keeps one locked copy for you. The people who run those servers can't read it, and nobody but you can make one in your name. A community you are only looking around as a guest gets none.</li>
+            <li>The bottom of the <strong>Contacts</strong> screen says where your list is kept, such as <strong>Kept on this phone and at:</strong> and your communities' names. After a change, your list waits up to 15 minutes before it goes to your communities, so the time of a save doesn't say what you just did.</li>
+            <li>The phone app keeps each of your communities up to date. The web app saves only to the community whose web app you have open.</li>
+            <li>A community's owners can choose not to keep contact lists. On the phone, the bottom of the screen then says that community doesn't keep contact lists, and your list stays on your phone and at your other communities. In the web app it says <strong>Kept on this device only</strong>: your list is in that browser alone, so save a copy as a file before you sign out.</li>
+            <li>On a new phone or in a new browser, once your account is there, your list comes back from your communities' copies: <strong>Your contacts are back</strong> and how many people.</li>
+            <li><strong>Sign Out</strong> in the web app deletes the list from that browser. If your latest changes haven't reached your community yet, Settings says so first and offers <strong>Save now</strong>. On the phone, the locked list stays under your account when you sign out, and nobody else on the phone can open it.</li>
+            <li><strong>⋯</strong>, then <strong>Save a copy as a file (.vcf)</strong>, gives you your whole list to take anywhere. That file is not locked: anyone who has it can read it. Keep it somewhere safe.</li>
+        </ul>
+        <h2>What your community's server can and can't see</h2>
+        <p>It can't see the names, numbers, emails or notes in your list, or which of them are BeanPool members. Nobody in your list is told.</p>
+        <p>It can see:</p>
+        <ul>
+            <li>that you keep a list there, and roughly how long it is: in steps of 16 KB, never a count of people;</li>
+            <li>when it was saved, give or take that wait;</li>
+            <li>what you do in the open, as it always could: that you made an invite (never for whom), who joined with it, and who you message.</li>
+        </ul>
+        <p>It can refuse your copy, delete it, or hand back an older one. It can't read it, or make one in your name. An older copy can't undo a change your phone or browser already has, and a new phone given an older copy by one of your communities gets the newer one from another.</p>
+        <p>In the web app, the locking is done by the app your community's server sends to your browser, so a dishonest server could send an app that leaks your opened list. The phone app comes from the app store. The same is true of chats in the web app: see &quot;Messages&quot;.</p>
+        <p>Chats between two people and group chats are end-to-end encrypted, always: there is nothing to turn on. Event chats and enterprise chats are not: your community's server can read those.</p>
+        <h2>Removing people</h2>
+        <ul>
+            <li>Tap a contact, then <strong>Remove from contacts</strong>. Nobody is told. Your chats, and your friendship if you have one, stay as they are.</li>
+            <li><strong>⋯</strong>, then <strong>Remove everyone</strong>, empties your list on every device and in every community's copy: each community's copy becomes an empty locked list when your phone or browser next saves there. You can't undo it, so save a copy as a file first if you might want them.</li>
+        </ul>
+        <h2>If you lose your phone</h2>
+        <ul>
+            <li>Your 12 words, a linked sign-in, or your community's admins bringing your account back all give you the same key, so your list comes back with your account.</li>
+            <li>If you lose your phone and your 12 words, and have no sign-in and no admin who can bring you back, your contacts list can't be opened again. Saving a copy as a file protects against that.</li>
+            <li>If an admin then re-keys you, you get a new key, and your list was locked with the old one. The community that re-keyed you keeps that old locked list for a year. On the phone, <strong>Contacts</strong> says <strong>Your contacts are locked with your old key. If you ever find your old 12 words, you can open them here.</strong> <strong>Open with my old 12 words</strong> brings it into your new list, and <strong>Delete it</strong> deletes it for good. The web app says the same, and sends you to the phone app to open it. After a year it is deleted.</li>
+            <li>A re-key moves your chats and friends to your new key, so on the phone <strong>Add people I've chatted with and my friends</strong> brings those people back. You can also import from your phone again.</li>
+        </ul>
+        <p>If you delete your account in a community, or it removes you, that community deletes its copy. Your phone and your other communities keep theirs. See &quot;Leaving or deleting your account&quot;.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="messages.html"><strong>Messages</strong><span>Start a chat, send photos, reply, react, edit, delete, mute, and what is private.</span></a></li>
+            <li><a href="people.html"><strong>People and friends</strong><span>Find members of your community, add friends, and, if you give credit, see people's credit lines and vouch for someone.</span></a></li>
+            <li><a href="blocking.html"><strong>Blocking someone</strong><span>Hide someone's posts and messages from you, and undo it later.</span></a></li>
+            <li><a href="privacy.html"><strong>Your privacy</strong><span>What others can see about you, and the settings that control it.</span></a></li>
+            <li><a href="recovery.html"><strong>Getting your account back</strong><span>Restore your account on a new phone, and protect it with a sign-in account.</span></a></li>
+            <li><a href="leaving-or-deleting.html"><strong>Leaving or deleting your account</strong><span>Sign out of this phone, or delete your account for good, and what happens to your beans.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../help.html">Help Centre</a>. Guide version 168.</p>
+    </main>
+</body>
+</html>

@@ -1,8 +1,8 @@
 {
   "schema": 2,
-  "version": 8,
+  "version": 9,
   "language": "tr",
-  "hash": "0a851ee25691e8024451e33207a5f72c1f13d3cb325ba3a55b08e5415eff0b00",
+  "hash": "fa5fd2c7f2a0a2c854a751b91c42072f49d621a94f747c22b210e4c8f1c23320",
   "sections": [
     {
       "id": "about",
@@ -44,6 +44,7 @@
         "your-shop",
         "my-deals",
         "a-deal-step-by-step",
+        "bills",
         "when-a-deal-goes-wrong"
       ]
     },
@@ -60,11 +61,15 @@
     {
       "id": "talk",
       "title": "Sohbet",
-      "summary": "Mesajlar, gruplar ve sohbetleri, kişiler ve arkadaşlar, etkinlik sohbetleri, sessize alma, bahsetmeler ve değişen anahtarlar.",
+      "summary": "Mesajlar, sesli mesajlar, forum, gruplar ve sohbetleri, kişiler ve arkadaşlar, özel kişi listeniz, diğer topluluklardaki kişiler, etkinlik sohbetleri, sessize alma, bahsetmeler ve değişen anahtarlar.",
       "slugs": [
         "messages",
+        "voice-messages",
+        "forum",
         "groups",
         "people",
+        "contacts",
+        "other-communities",
         "event-chat",
         "mute",
         "mentions",
@@ -74,7 +79,7 @@
     {
       "id": "pulse",
       "title": "Nabız",
-      "summary": "Komşularınızın paylaştıkları, Öğren videoları ve kendi kanallarınızı ekleme.",
+      "summary": "Komşularınızın paylaştıkları, Nasıl çalışır videoları ve kendi kanallarınızı ekleme.",
       "slugs": [
         "the-pulse",
         "learn",
@@ -84,12 +89,13 @@
     {
       "id": "commons",
       "title": "Ortak Alan",
-      "summary": "Kararlar ve oylama, ortak fasulyeler, gruplarınız, girişimler ve sorumlular. Anketler ve etkinlikler de buradadır; onları Pazar'da bulabilirsiniz.",
+      "summary": "Kararlar ve oylama, ortak fasulyeler, gruplarınız, girişimler ve sorumlular, ve Öğren'deki Yerel bilgi. Anketler ve etkinlikler de buradadır; onları Pazar'da bulabilirsiniz.",
       "slugs": [
         "decisions",
         "proposing-a-decision",
         "polls",
         "events",
+        "local-knowledge",
         "enterprises",
         "keepers",
         "commons-fund"
@@ -206,7 +212,7 @@
           "type": "ul",
           "items": [
             "Bir hediye yalnızca sahip olduğunuz fasulyelerden verilebilir. Sizi asla sıfırın altına düşüremez.",
-            "Pazarda bir takası tamamladıktan sonra hediye gönderebilirsiniz. Yalnızca 1 veya 2 fasulyelik bir takas sayılmak için çok küçüktür.",
+            "Pazarda bir takası, ne kadar küçük olursa olsun, tamamladıktan sonra hediye gönderebilirsiniz.",
             "Hediyelerin ücreti yoktur."
           ]
         },
@@ -220,7 +226,7 @@
         },
         {
           "type": "p",
-          "text": "Kredi limitiniz sıfırdan başlar. Pazardaki ilk takasınızı tamamladığınızda açılır (yalnızca 1 veya 2 fasulyelik bir takas sayılmak için çok küçüktür). Topluluğunuzun yeni gelenleri karşılamak için seçtiği biri de size kefil olarak küçük bir başlangıç sağlayabilir: 25, 50 veya 100 fasulye."
+          "text": "Kredi limitiniz sıfırdan başlar. Pazardaki ilk takasınızı tamamladığınızda, ne kadar küçük olursa olsun, açılır. Topluluğunuzun yeni gelenleri karşılamak için seçtiği biri de size kefil olarak küçük bir başlangıç sağlayabilir: 25, 50 veya 100 fasulye."
         },
         {
           "type": "p",
@@ -242,17 +248,13 @@
         },
         {
           "type": "p",
-          "text": "Güven ne kadar derine **inebileceğinizi** belirler. Yayındaki Teklifleriniz ise şu anda ne kadar derine **inmenize izin verildiğini** belirler. İkisinden küçük olanını alırsınız."
+          "text": "Kredi limitinizin yalnızca yayındaki Tekliflerinizin açtığı kadarını kullanabilirsiniz. Yayında Teklifiniz yoksa hiçbiri açık değildir."
         },
         {
           "type": "ul",
           "items": [
-            "Yayında Teklif yok: sıfırın altına inemezsiniz.",
-            "1 Teklif: sıfırın altında 200'e kadar.",
-            "2 Teklif: 500'e kadar.",
-            "3 Teklif: 1.000'e kadar.",
-            "4 Teklif: 1.500'e kadar.",
-            "5 Teklif: 2.000'e kadar."
+            "Yayındaki bir Teklif, insanların sizin için arkanızda durduğu her şeyi (bir kefalet, bir kredi limiti hediyesi, bilinen taban) ve kazandığınızın ilk 200 kısmını açar.",
+            "Takasla kazandığınız kısım adım adım açılır: 2 Teklif bunun 500 kısmını açar, 3 Teklif 1.000, 4 Teklif 1.500 ve 5 Teklif 2.000 kısmını."
           ]
         },
         {
@@ -652,7 +654,7 @@
         },
         {
           "type": "p",
-          "text": "Bir hediye için iki şey gerekir. Pazar'da tamamlanmış bir takasınız olmalıdır (1 veya 2 fasulye sayılmayacak kadar küçüktür) ve yalnızca sahip olduğunuz fasulyeleri verebilirsiniz. Bir hediye sizi asla sıfırın altına düşüremez."
+          "text": "Bir hediye için iki şey gerekir. Pazar'da tamamlanmış bir takasınız olmalıdır, ne kadar küçük olursa olsun, ve yalnızca sahip olduğunuz fasulyeleri verebilirsiniz. Bir hediye sizi asla sıfırın altına düşüremez."
         },
         {
           "type": "h2",
@@ -1004,21 +1006,21 @@
         },
         {
           "type": "h2",
-          "text": "Başlarken"
+          "text": "Hoş geldin kartı ve tur"
         },
         {
           "type": "p",
-          "text": "Yeni bir üyenin Ana Sayfası neredeyse boş başlar: **Sana ihtiyacı var** ile **Topluluğun** arasında tek bir kart, **Başlarken** (küresel toplulukta, **Topluluğunu bul** bunun üstünde durur). Şöyle yazar: \"Burası Ana Sayfanız. Buraya nelerin geleceğini siz seçersiniz. Başlamadan önce diğer sekmelere bir dakika göz atın.\""
+          "text": "Yeni bir üyenin Ana Sayfası ilk saniyeden kartlarıyla gelir (aşağıya bakın). İlki **Hoş geldin** kartıdır; **Sana ihtiyaç var** ile diğerlerinin arasında durur (küresel toplulukta **Topluluğunu bul** onun üstünde kalır). Hangi toplulukta olduğunuzu ve sizi kimin davet ettiğini söyler; **Merhaba de ›** o kişiyle bir sohbet açar. Yeni bir toplulukta tek başına olan ve kimsenin davet etmediği bir sahip bunun yerine \"Buradaki ilk kişi sensin.\" görür, davet edebildiği yerde **Birini davet et ›** ile birlikte. **Hoş geldin**, tur bitince ya da atlanınca, **Şimdi değil** seçeneğine dokununca ya da katılmanızdan yedi gün sonra, hangisi önce olursa, kaybolur."
         },
         {
           "type": "ul",
           "items": [
-            "**Göz at** kısa bir tur başlatır. Ekranın altındaki bir çubuk, uygulamayı sırayla her sekmeye taşır ve üstte **Adım 2 / 8** gibi bir başlıkla her adımda bir veya iki cümleyle sekmenin ne işe yaradığını anlatır (sayı, uygulamaya ve topluluğunuzun sekmelerine bağlıdır). Devam etmek için **İleri**'ye, durdurmak için **Atla**'ya dokunun. Çubuğun arkasındaki sekme normal şekilde çalışır: herhangi bir şeye dokunun veya başka bir sekmeye dokunduğunuzda tur sizi oraya kadar takip eder.",
-            "Son adım Ana Sayfa'ya geri döner: **İlk kartlarını ekle**. Ana Sayfa'ya koymak için bir karta veya tüm liste için **Daha fazla kart**'a dokunun. **Bitti**'ye dokunun. Hiçbir şey seçmediyseniz, Ana Sayfa her zamanki beş kartla başlar (aşağıda).",
-            "Karttaki veya çubuktaki **Atla**, turu sonlandırır. Ana Sayfa'ya kendiniz bir kart koymadıysanız, size her zamanki beş kartı verir. Koyduysanız (**Kart ekle**'den veya turun son adımındaki bir seçimden), Ana Sayfa seçtiğiniz kartları korur.",
+            "**Tura başla ›** kısa bir tur başlatır. Ekranın altındaki bir çubuk, uygulamayı sırayla her sekmeye taşır ve üstte **Adım 2 / 8** gibi bir başlıkla her adımda bir veya iki cümleyle sekmenin ne işe yaradığını anlatır (sayı, uygulamaya ve topluluğunuzun sekmelerine bağlıdır). Devam etmek için **İleri**'ye, durdurmak için **Atla**'ya dokunun. Çubuğun arkasındaki sekme normal şekilde çalışır: herhangi bir şeye dokunun veya başka bir sekmeye dokunduğunuzda tur sizi oraya kadar takip eder.",
+            "Son adım Ana Sayfaya döner ve şunu söyler: \"Tur bu kadar. Ana Sayfa birkaç kartla başlar. Kart ekle ve Sırala en alttadır.\" **Bitti** seçeneğine dokunun.",
+            "Çubuktaki **Atla** ya da **Hoş geldin** kartındaki **Şimdi değil** turu bitirir. Her iki durumda da **Hoş geldin** Ana Sayfadan kalkar ve hiçbir şey eklenmez: kartlarınız zaten orada.",
             "Tur asla kendiliğinden başlamaz. Uygulamayı turun ortasında kapatırsanız, kart \"Tura 3. adımdan devam et\" der.",
             "Bitti veya Atla hesabınızda tutulur, bu nedenle kart diğer telefonlarınızda veya tarayıcılarınızda tekrar görünmez. Turu tekrar görmek için üstteki **?** işaretine ve **Turu tekrar yap**'a dokunun.",
-            "Ana Sayfanızı tur çıkmadan önce ayarladıysanız, sizin için hiçbir şey değişmez. İsterseniz **Başlarken**, **Kart ekle** içinde, **Başlarken** altındadır."
+            "Ana Sayfanızı tur çıkmadan önce ayarladıysanız, sizin için hiçbir şey değişmez."
           ]
         },
         {
@@ -1038,7 +1040,7 @@
         },
         {
           "type": "p",
-          "text": "Telefonda ve web uygulamasında Ana Sayfanız, seçtiğiniz kartların bir listesidir. Turdan sonra her zamanki beş kart şunlardır: **İlk adımlar**, **İpuçları**, **Pazar'da Yeni** (küresel toplulukta **Yakınında**), **Yaklaşanlar** ve **Topluluğundan**. **Nelerle ilgileniyorsun?** ve **Geri dönüş yolun** da eklenir ve yalnızca söyleyecek bir şeyleri olduğunda gösterilir. **Sana ihtiyacı var** her zaman en üstte, **Topluluğun** ise her zaman en alttadır."
+          "text": "Telefonda ve web uygulamasında Ana Sayfanız, seçtiğiniz kartların bir listesidir. Yeni bir üyenin Ana Sayfası bu listeyle, bu sırayla başlar: **Hoş geldin**, **Hesabına geri dönüş yolu**, **Pazarda yeni** (küresel toplulukta **Yakınında**), **İlk adımlar**, **Nelere ilgi duyuyorsun?**, **Yaklaşanlar**, **Nabız**, **Fasulyelerin**, **Yakınında istenenler**, **Anlaşmaların**, **Grupların**, **Karar ver**, **Topluluğundan**, **Kimler katıldı**, **İpuçları** ve **Güneş ve ay**. Her kart yalnızca söyleyecek bir şeyi olduğunda görünür; bu yüzden ilk gün bunların birkaçını görürsünüz, diğerleri de bir şeyleri olduğunda kendi yerlerinde belirir. Küresel toplulukta **Fasulyelerin**, **Anlaşmaların** ve **Karar ver** yoktur. **Sana ihtiyaç var** her zaman en üstte, **Topluluğun** her zaman en alttadır. Web uygulaması aynı sırayı sütunlarına yerleştirir."
         },
         {
           "type": "ul",
@@ -1049,7 +1051,7 @@
             "**Güneş ve ay**, eklenmeden önce kimin konumunun kullanılacağını sorar: **Topluluğun** (olağan seçim) veya **Bölgen**.",
             "Bir Ana Sayfa en fazla 24 kart tutabilir. Dolduğunda liste bunu belirtir ve başka bir kart eklemek için bir kartı kaldırırsınız.",
             "Kartlarınız hesabınızda tutulur, bu nedenle sizi diğer telefonlarınıza ve tarayıcılarınıza kadar takip eder. Topluluğunuzun sunucusu henüz güncellenmediyse, bu telefonda veya bu tarayıcıda kalırlar ve **Ana Sayfayı düzenle** \"Kartlarınızın diğer cihazlara aktarılabilmesi için topluluğunuzun sunucusunun güncellenmesi gerekiyor.\" der. Ana Sayfa'yı her açtığınızda tekrar gönderilirler.",
-            "Bu değişiklikten önce kartları zaten taşıdıysanız veya gizlediyseniz, Ana Sayfanız gizlediğiniz kartlar olmadan sıranızı korur. Taşımadıysanız, **Başlarken**'i tek başına görürsünüz ve turun **Atla** veya **Bitti** seçeneği size beş kartı veya seçtiğiniz kartları verir (yukarıda). Bir haftadan daha uzun bir süre önce katıldıysanız, Ana Sayfa ilk açıldığında **Başlarken** altında size bir kez şunu da söyler: \"Ana Sayfa artık daha az kartla başlıyor. Kart ekle geri kalanları geri getirir.\""
+            "Bu değişiklikten önce kartları zaten taşıdıysanız veya gizlediyseniz, Ana Sayfanız gizlediğiniz kartlar olmadan sıranızı korur. Taşımadıysanız, yukarıdaki listeyi görürsünüz."
           ]
         },
         {
@@ -1086,9 +1088,9 @@
             "**Kayıtlı bir arama:** seçtiğiniz kelimelerle eşleşen ilanlar. En fazla beş taneye sahip olabilirsiniz. İlk satırı kelimeleriniz ve mesafedir, örneğin \"yumurta · 5 km içinde\". Ardından her biri ilanı açan en fazla dört ilan gelir; **Daha fazlasını gör**, kelimeleriniz aramasında hazır olacak şekilde Pazar'ı açar. Pazar aramasının bulduğu şeyleri bulur, böylece \"yumurta\" aynı anlama gelen kelimelere sahip ilanları da bulur. Hiçbir şey eşleşmediğinde \"Şu anda 5 km içinde yumurta yok\" gibi bunu belirtir. Bağlantı olmadan yeni eklediğiniz veya değiştirdiğiniz bir arama, topluluğunuzun sunucusu yanıt verene kadar \"Topluluğunuz yanıt verdiğinde gösterilir\" der. Kelimeleri değiştirmek için **…** simgesine, ardından **Ayarlar…** seçeneğine dokunun: kart olduğu yerde kalır.",
             "**Grupların:** okunmamış mesaj sayılarıyla birlikte gruplarınız ve sohbetleriniz.",
             "**Kimler katıldı:** bu hafta katılan kişiler. Yerel bir toplulukta isimleri ve yüzleri gösterir. Küresel toplulukta ise isimleri değil, yalnızca bölgeye göre sayıyı gösterir.",
-            "**Nabız:** yıldızlı kategoriler başta olmak üzere komşular tarafından YouTube ve bloglar gibi harici kanallardan paylaşılan gönderiler. Pulse'ı açmak için **Tümünü gör**'e dokunun.",
+            "**Nabız:** komşuların YouTube ve bloglar gibi harici kanallardan paylaştığı gönderiler, yıldızlı kategoriler başta olmak üzere. Son bir haftadan en fazla üç gönderi gösterir, hiçbir şey paylaşılmadıysa hiç göstermez. Web uygulamasında her birinin küçük resmi, başlığı, kimin ve ne zaman paylaştığı görünür; geniş kartlarda (480 px ve üzeri) iki şer iki şer kutucuklar halindedir. Nabız'ı açmak için **Tümünü gör** seçeneğine dokunun. Yeni bir üyenin Ana Sayfası'nda **Yaklaşanlar**'dan sonra yer alır.",
             "**Güneş ve ay:** bu gecenin ayı ile bugünün gün doğumu ve gün batımı tek bir satırda, örneğin \"🌔 Şişkin ay, %72 · Gün doğumu 6:12 · Gün batımı 17:48\". Telefonunuz veya tarayıcınız bunu kendisi hesaplar: kart, topluluğunuzun sunucusundan hiçbir şey istemez. Topluluğunuzun yaklaşık bir kilometreye yuvarlanmış yerini veya topluluğunuzun bir yeri olmadığında bölgenizi kullanır (küresel toplulukta bu her zaman bölgenizdir). Küresel toplulukta telefon en son bulunduğu yeri de kullanabilir, ancak yalnızca uygulamanın konumunuzu kullanmasına zaten izin verdiyseniz: asla sormaz. **Topluluğunu bul** bölümünde kasabanızı yazdıysanız, telefon bunun yerine onu kullanır. Topluluğunuzun bir yeri olduğu durumlarda bile bölgenizi kullanmak için **…** simgesine, ardından **Ayarlar…** seçeneğine dokunun ve **Bölgen**'i seçin. Saatler kendi telefonunuzun veya bilgisayarınızın saatine göredir, bu nedenle seyahat ettiğinizde onları kendi saatinizde görürsünüz. Ay, ekvatorun o tarafından göründüğü şekilde çizilir. Güneşin bugün doğmadığı veya batmadığı yerlerde \"Güneş bütün gün tepede\" veya \"Bugün gün batımı yok\" gibi bunu belirtir. Bilinen bir yer yoksa kart gösterilmez ve **Ana Sayfayı düzenle** \"Şimdi gösterilecek bir şey yok: bilinen bir yer yok.\" der. Ekran okuyucu bunu kelimelerle okur, örneğin \"Ay şişkin ay, yüzde 72 aydınlık. Gün doğumu 06:12. Gün batımı 17:48.\"",
-            "**Fasulyelerin:** bakiyeniz ve kredi limitiniz (harcama alanı). Küresel toplulukta yoktur. Orada telefon bunun yerine örnek bir kart gösterir: Fasulyelerin yerel bir toplulukta ne işe yaradığı ve **Örnek bir defter gör**. Tur bittiğinde veya atlandığında gelir (**Başlarken** açıkken, turun Defter adımı örneği gösterir) ve **İlk adımlar** gitmiş olsa bile siz **Bu kartı gizle**'ye dokunana kadar kalır.",
+            "**Fasulyelerin:** bakiyeniz ve kredi limitiniz (harcama alanı). Küresel toplulukta yoktur. Orada telefon bunun yerine örnek bir kart gösterir: Fasulyelerin yerel bir toplulukta ne işe yaradığı ve **Örnek bir defter gör**. Tur bittiğinde veya atlandığında gelir (**Hoş geldin** açıkken, turun Defter adımı örneği gösterir) ve **İlk adımlar** gitmiş olsa bile siz **Bu kartı gizle**'ye dokunana kadar kalır.",
             "**Topluluğundan:** topluluğunuzun yöneticilerinden duyurular ve bildirimler.",
             "**Topluluğunu büyüt:** davetlerin açık olduğu yerlerde ilk Teklifinizden sonra yeni üyeler davet etmenizi sağlar. Küresel toplulukta yoktur. Telefonda, yalnızca yöneticilerin davet ettiği yerlerde, yalnızca bir sahip veya yönetici için gösterilir. Web uygulamasında orada hiç gösterilmez.",
             "**Topluluğun:** topluluğunuzun adıyla başlıklandırılmış son kart (küresel toplulukta **Dünya çapındaki topluluk**). Bu ayki üye sayısını ve takasları gösterir; küresel toplulukta ise üyeleri ve kaç topluluğun listelendiğini gösterir. **Kart ekle** ve **Ana Sayfayı düzenle** seçeneklerine sahiptir. Bu kart en altta kalır ve taşınamaz veya kaldırılamaz."
@@ -1096,7 +1098,7 @@
         },
         {
           "type": "p",
-          "text": "Telefonda, topluluğunuz yeni bir adrese taşındığında, tüm bunların üzerindeki bir kart onun kullanılıp kullanılmayacağını sorar: \"Birden fazla topluluk\" içindeki \"Topluluğunuz yeni bir adrese taşındığında\" bölümüne bakın."
+          "text": "Telefonda, telefonunuz kendiliğinden topluluğunuzun başka bir adresine geçtiğinde, tüm bunların üzerindeki bir satır bunu bir kez söyler (ama ana adrese geri döndüğünde söylemez): \"Birden fazla topluluk\" içindeki \"Topluluğunuz adresini değiştirirse\" bölümüne bakın."
         },
         {
           "type": "h2",
@@ -1109,7 +1111,7 @@
         {
           "type": "ul",
           "items": [
-            "**Sana ihtiyacı var**, **Başlarken** ve **Topluluğun**. **Başlarken** kartında bunun yerine **Atla** vardır.",
+            "**Sana ihtiyacı var**, **Hoş geldin** ve **Topluluğun**. **Hoş geldin** kartında bunun yerine **Şimdi değil** vardır.",
             "Telefonda **Geri dönüş yolun**. Kendi **✕** simgesine sahiptir.",
             "Küresel topluluktaki ilk 30 gününüz boyunca **Topluluğunu bul**."
           ]
@@ -1149,7 +1151,7 @@
             "İlk olarak **＋ Bir kart ekle** gelir. Ana Sayfa'daki **Kart ekle** ile aynı listeyi açar.",
             "Ardından kendi sıranızla Ana Sayfanızdaki kartlar gelir. Her birinin yukarı ve aşağı okları ve kendi **…** menüsü vardır (Ayarlar…, Yukarı taşı, Aşağı taşı, Kaldır). Kayıtlı bir arama, kelimelerine göre ve yalnızca birini aradığında **Teklifler** veya **İhtiyaçlar**'a göre listelenir, örneğin \"yumurta\" veya \"İhtiyaçlar · yumurta\", böylece iki arama iki farklı satır olur.",
             "Şu anda gösterecek bir şeyi olmayan kart **Şu anda gösterilecek bir şey yok** der. Her ipucunu gördüğünüzde **İpuçları** kartı **Tüm ipuçları görüldü** der ve üzerinde çalışılacak bir yer yokken **Güneş ve ay** kartı **Şimdi gösterilecek bir şey yok: bilinen bir yer yok.** der.",
-            "Her zamanki beş karta geri dönmek için **Varsayılanlara sıfırla**'ya dokunun.",
+            "Son kartın altındaki **Varsayılanlara sıfırla**, yeni bir üyenin başladığı listeyi (**Hoş geldin** hariç), ardından kayıtlı bir arama, bir sohbet ya da **Araçların** gibi kendi oluşturduğunuz kartları sizin sıranızla geri getirir. Ana Sayfa **Geri al** ile birlikte \"Ana Sayfa başladığı hâline döndü.\" der; **Geri al** önceki Ana Sayfanızı geri getirir.",
             "Anahtar ve gizli liste yoktur: kaldırdığınız bir kart **Kart ekle** içindedir.",
             "Telefonda ve web uygulamasında yalnızca topluluğunuzun gösterebileceği kartlar listelenir. Örneğin küresel topluluğun listesinde **Fasulyelerin** veya **Anlaşmaların** yoktur: orada Defter ve **Takaslarım** bunun yerine yerel bir topluluktan örnekler gösterir.",
             "**Sana ihtiyacı var** her zaman en üstte kalır ve **Topluluğun** her zaman en altta kalır.",
@@ -1235,7 +1237,7 @@
         },
         {
           "type": "p",
-          "text": "Davetiniz yok ama yakınınızda bir topluluk mu var? Küresel topluluğa katılın, ardından o topluluktan sizi içeri almasını isteyin: üyelerinden herhangi biri veya yalnızca yöneticilerin davet ettiği bir toplulukta yöneticileri alabilir. \"Yakınınızda bir topluluk bulma\" bölümüne bakın."
+          "text": "Davetiniz yok ama yakınınızda bir topluluk mu var? Küresel topluluğa katılın, ardından o topluluktan sizi içeri almasını isteyin: üyelerinden herhangi biri veya yalnızca yöneticilerin davet ettiği bir toplulukta yöneticileri alabilir. Zaten bir yerde üyesiniz ve web uygulamasının **Ana Sayfa**'sından mı sordunuz? Bekleme kartında **Yanıtladıklarında bana söyle** de vardır ve bir evet zilde görünür. \"Yakınınızda bir topluluk bulma\" bölümüne bakın."
         },
         {
           "type": "p",
@@ -1538,6 +1540,24 @@
         {
           "type": "p",
           "text": "Küresel topluluğun bir üyesi olarak kalırsınız ve aralarında geçiş yapabilirsiniz: \"Birden fazla topluluk\" bölümüne bakın."
+        },
+        {
+          "type": "h2",
+          "text": "Web uygulamasında"
+        },
+        {
+          "type": "p",
+          "text": "Web uygulamasının **Ana Sayfa**'sındaki **Topluluğunu bul** kartından da isteyebilir ve orada bekleyebilirsiniz."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Beklerken bekleme kartında **Yanıtladıklarında bana söyle** vardır. **Bana söyle**'ye dokunun, önce tarayıcınız size sorar; sonra **{name} yanıtladığında sana burada haber veririz.** görünür. Sorduğunuz topluluk bu tarayıcıya kendisi haber verir, sayfa kapalıyken bile, ve başka hiçbir şey yapmaz. İçinde bulunduğunuz topluluk isteğinizden hiçbir şey saklamaz.",
+            "iPhone'da bu yalnızca Ana Ekran'dan çalışır ve kart nasıl yapılacağını söyler. Bir tarayıcıya haber verilemiyorsa kart bunu söyler, telefonda önce **Uygulamayı edin** gelir; Ana Sayfa açıkken yanıtı yine de birkaç dakikada bir kontrol eder.",
+            "Bildirime dokunmak, **Ana Sayfa**'yı o topluluğun kartında, **Katıl** ve adıyla birlikte açar. O topluluktan gelmeyen bir bildirim hiçbir şey açmaz ve bunu söyler.",
+            "Üstteki zil de siz ona veya **Katıl**'a dokunana kadar **🎉 {name}: üyeler evet dedi.** gösterir. Ona dokunmak aynı yeri açar.",
+            "**Katıl**, topluluğun sayfasını bu tarayıcıda açar ve hesabınızı da getirir: aynı 12 kelime. İsteğiniz yanıtlandığında ve kullanıldığında, iptal edildiğinde veya artık açık olmadığında bu tarayıcıya haber verilmez."
+          ]
         },
         {
           "type": "h2",
@@ -2630,19 +2650,17 @@
         },
         {
           "type": "h2",
-          "text": "Topluluğunuz yeni bir adrese taşındığında"
+          "text": "Topluluğunuz adresini değiştirirse"
         },
         {
           "type": "p",
-          "text": "Bir topluluk yeni bir adrese taşınabilir: örneğin sunucusunun numarasından (203.0.113.5 gibi) bir ada. Telefonda Ana Sayfa en üstte bir kart gösterir: **Bu topluluk artık beans.example.org adresinde de bulunuyor. Bundan sonra bu adres kullanılsın mı?** Yalnızca telefonunuz topluluğun sunucusuyla yeni adresin aynı topluluk olduğunu kontrol ettikten sonra gösterilir."
+          "text": "Bir topluluk birden fazla adreste yanıt verebilir ve hangisinin ana adresi olacağını sahipleri seçer."
         },
         {
           "type": "ul",
           "items": [
-            "**Yeni adresi kullan**'a dokunun. Telefonunuz mesajlarınız dahil o topluluk için tuttuklarıyla birlikte oraya taşınır ve geçiş yaptığınızdaki gibi topluluğu tekrar açar.",
-            "**Şimdi değil**'e dokunun, kart 7 gün sonra tekrar sorar. Telefonunuz asla kendiliğinden taşınmaz.",
-            "Yeni adres farklı bir topluluk olarak yanıt verirse uygulama **Bu telefon olduğu yerde kalır** der ve sahip olduğu adresi korur. Kontrol yapılamıyorsa **Hiçbir şey değişmedi. Kısa bir süre sonra tekrar deneyin.** der.",
-            "Eski adres telefonunuz yenisini duymadan önce yanıt vermeyi durdurduysa hiçbir şey telefonunuza topluluğun nereye gittiğini söyleyemez. Sahiplerinden yeni adresi isteyin, ardından fasulyeye dokunun, sonra **Topluluk ekle**'ye dokunun ve oraya yazın."
+            "**Telefonda yapmanız gereken bir şey yok.** Telefonunuz topluluğunuzun adreslerini kendiliğinden denetler ve ana adres topluluğunuzun kendi anahtarıyla yanıt verdiği anda ona geçer. Telefonunuzun kullandığı adres yanıt vermeyi bırakırsa ya da artık topluluğunuz olarak yanıt vermezse, o anahtarla yanıt vermiş başka bir adresi kullanır ve ana adres yeniden yanıt verdiğinde geri döner. Ana Sayfa bunu tek satırda, bir kez söyler. Hiçbiri böyle yanıt vermediyse, olduğu yerde kalır. Mesajlarınız dahil başka hiçbir şey değişmez.",
+            "**Web uygulamasında,** girişiniz açtığınız adrese aittir; bu yüzden web uygulaması orada kalır ve çalışmaya devam eder. Üstteki sade bir satır ana adresi söyler. Oraya gitmek için **Orada aç** seçeneğine dokunun, sonra orada **Bu tarayıcıyı telefonunuzdan bağlayın** ile ya da giriş yönteminizle veya 12 kelimenizle oturum açın."
           ]
         },
         {
@@ -2916,6 +2934,18 @@
             "Telefon ardından **dört basamak** gösterir. Bunları bilgisayara yazın ve **Onayla**'ya basın. Hesabınız ancak bundan sonra bilgisayara aktarılır. Üç yanlış denemede hiçbir şey gönderilmez: yeni bir kod oluşturun. Basamakları asla sesli okumayın veya kimseye göndermeyin.",
             "Telefon uygulamasının çok eski olduğunu söylerse üzerindeki BeanPool uygulamasını güncelleyin, ardından yeni bir kod tarayın."
           ]
+        },
+        {
+          "type": "h2",
+          "text": "Bildirimler"
+        },
+        {
+          "type": "p",
+          "text": "Web uygulaması size olanları telefon gibi söyleyebilir: aynı uyarılar, aynı anahtarlar altında. Bunları **Ayarlar**'da, sonra **Bildirimler**'de, ilk satırda, **Bu cihazda** açın. Tarayıcınız önce size sorar, o dokunuşta. Bilgisayardaki tarayıcıya çalışırken haber verilir, Mac'te Safari'ye ve telefondaki tarayıcıya ise kapalıyken bile; iPhone'a yalnızca Ana Ekran'dan. Bir tarayıcıya haber verilemiyorsa üstteki zil olanları yine de listeler ve telefondaki tarayıcıda önce **Uygulamayı edin** gelir. \"Bildirimler\" bölümüne bakın."
+        },
+        {
+          "type": "p",
+          "text": "Başka bir topluluktan sizi içeri almasını, **Ana Sayfa**'daki **Topluluğunu bul** kartından mı istediniz? Bekleme kartında **Yanıtladıklarında bana söyle** vardır ve o topluluk yanıtını bu tarayıcıya kendisi söyler. Bildirime veya zildeki **🎉 {name}: üyeler evet dedi.** satırına dokunmak, **Ana Sayfa**'yı o toplulukta, **Katıl** ile birlikte açar. \"Yakınınızda bir topluluk bulma\" bölümüne bakın."
         },
         {
           "type": "h2",
@@ -3543,6 +3573,158 @@
       ]
     },
     {
+      "slug": "bills",
+      "title": "Ödeme isteği",
+      "summary": "Birinden size bir şey karşılığında fasulye ödemesini istemek. Ödeme isteği kendiliğinden ödenmez; ödeyip ödemeyeceğine karşı taraf karar verir. Şimdilik bir ödeme isteği bir davetle birlikte gidebilir.",
+      "sourceHash": "c53eee0e25384e01",
+      "source-hash": "c53eee0e25384e01",
+      "section": "market",
+      "related": [
+        "joining",
+        "standing-deals",
+        "credit-line",
+        "a-deal-step-by-step",
+        "blocking",
+        "reporting"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Ödeme isteği nedir"
+        },
+        {
+          "type": "p",
+          "text": "Ödeme isteği, bir üyeden size biraz fasulye ödemesini ister. Kimden geldiğini, ne için olduğunu ve kaç fasulye olduğunu söyler. **Ödeme isteği kendiliğinden ödenmez. Hiçbir şey kendiliğinden çekilmez.** Gönderildiği kişi ödeyip ödemeyeceğine kendisi karar verir ve hayır diyebilir."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Ne için:** 3 ila 80 karakter, kendi sözlerinizle.",
+            "**Kaç fasulye:** 0'dan fazla, en çok 2,000.",
+            "Bu bir takas değildir. Hiçbir şey emanette tutulmaz, değerlendirme yoktur ve ödenen bir ödeme isteği kimsenin kredi limitini büyütmez. Güven ve kredi Pazar'da, takaslarla kazanılır."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "BeanPool ve topluluğunuz asla ödeme isteği göndermez. Bir ödeme isteği her zaman onu gönderen üyenin adını taşır."
+        },
+        {
+          "type": "h2",
+          "text": "Ödeme istekleri bugün uygulamada"
+        },
+        {
+          "type": "p",
+          "text": "Şimdilik ödeme isteği göndermenin tek yeri bir davettir: davet ettiğiniz kişi için bir ödeme isteği ekleyebilirsiniz (aşağıda). Katılan kişi ödeme isteğini henüz uygulamada göremez, bu yüzden henüz ödeyemez de. İstek onu bekler. Bu sayfanın sonundaki \"Yakında\" bölümüne bakın."
+        },
+        {
+          "type": "h2",
+          "text": "Davete ödeme isteği ekleme"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Davetler**'i açın: telefonda sağ üstteki artılı kişi simgesi; web uygulamasında **Kişiler**, sonra **Davetler**. \"BeanPool'a katılma\" bölümüne bakın.",
+            "Notun altında (ve kefilseniz **Onlara kefil ol**'un altında) **Onlar için ödeme isteği ekle (isteğe bağlı)** düğmesine dokunun. İki kutu açılır: **Ne için?** ve **Kaç fasulye?**",
+            "Altında alacağınız tutar yazar, örneğin **60 fasulyenin 59,10'unu alırsınız: %1,5'i topluluğa gider.** ve **Katıldıktan sonra ödeyip ödemeyeceklerine kendileri karar verir. Hiçbir şey kendiliğinden çekilmez.**",
+            "**Bilet Oluştur**'a dokunun (web uygulamasında **Yeni Davetiye Oluştur**). Ödeme isteği davetle yalnızca bölüm açıkken gider: kapatırsanız davet ödeme isteği olmadan gider. Yazdıklarınız, yeniden açarsanız diye durur.",
+            "Davet başına bir ödeme isteği. Bağlantısız oluşturulmuş bir bilete ödeme isteği eklenemez. Yanıt gelmezse uygulama davetin oluşturulup oluşturulmadığının bilinmediğini söyler ve **Çevrimiçi olunca aynı ödeme isteğini yeniden deneyin: oluşturulduysa ikinci bir davet değil, o davet size gelir.**",
+            "Telefonda, isimler listesindeki bir isim için hazırlanan davette ödeme isteği bölümü yoktur."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Ne görürler.** Daveti paylaştığınızda mesajda **Rob size ayrıca, içeri girdiğinizde fasulyeyle ödemeniz için bir ödeme isteği gönderdi.** yazar. Tutarı hiçbir zaman söylemez. Katılma ödeme isteğini hiçbir zaman göstermez ve onu beklemez: katılmadaki hiçbir şey ona dair bir şey sormaz."
+        },
+        {
+          "type": "p",
+          "text": "**Kimse daveti kullanmadıysa.** **Bekliyor** altında davette **ödeme isteği 60 fasulye** yazar. Daveti iptal ederseniz uygulama **Bağlantısı olan kişi onu kullanamaz ve onunla giden ödeme isteği geri çekildi.** der. 30 gün içinde kimsenin kullanmadığı bir davet sona erer ve ödeme isteği de onunla birlikte sona erer."
+        },
+        {
+          "type": "p",
+          "text": "**Katıldıklarında.** Ödeme isteği, o davetle katıldıkları andan itibaren onlarındır ve o günden itibaren 30 gün bekler. Aynı davetteki bir kefillik onlara kredi verir ama ödeme isteğinizi ödeyemez: sizden gelen ilk ödeme isteği, ikiniz bir takası bitirene kadar yalnızca ellerindeki fasulyeyle ödenebilir (aşağıya bakın)."
+        },
+        {
+          "type": "h2",
+          "text": "Ödeme isteğini ödeme"
+        },
+        {
+          "type": "p",
+          "text": "Topluluğunuzun sunucusu her ödeme isteği için şu kuralları uygular."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Ödeme fasulyeleri hemen ve kalıcı olarak taşır. Geri alınamaz.",
+            "%1,5 topluluk ücreti, her takasta olduğu gibi göndericinin aldığından düşülür. 60 fasulyelik bir ödeme isteği göndericiye 59,10 verir, 0,90 topluluğunuzun Ortak Alanına gider.",
+            "**İlk ödeme isteği elinizdeki fasulyeyle ödenir.** Gönderenle bir ilan üzerinden bir takası bitirdiyseniz (ödemeyi hanginiz yaptıysa) ya da aranızda süren düzenli bir takas varsa, onun ödeme isteğini, yayındaki Tekliflerinizin açtığı kadarıyla kredi limitinizden ödeyebilirsiniz (\"Kredi limitiniz\" bölümüne bakın). Aksi halde ondan gelen bir ödeme isteği yalnızca elinizdeki fasulyeyle ödenebilir: sizi asla sıfırın altına indiremez.",
+            "Hayır demek sessizdir. Gönderene söylenmez: ödeme isteği süresi dolana kadar \"ödenmedi\" görünür.",
+            "Ödeme isteği size ulaştığı günden itibaren 30 gün bekler, sonra sona erer. Ödenene kadar gönderen onu geri çekebilir.",
+            "Uygulama ödeme isteği için asla hatırlatma yapmaz. Hiç eklemediğiniz, yazmadığınız ya da takas yapmadığınız birinden gelen ödeme isteği uyarı oluşturmaz ve hiçbir sayıya eklenmez.",
+            "Engellediğiniz birinden gelen ödeme isteği size asla gösterilmez ve ödenemez.",
+            "Biriniz hesabını silerse ya da topluluktan çıkarılırsa aranızdaki ödeme istekleri sona erer ve hiçbir şey ödenmez."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Sınırlar"
+        },
+        {
+          "type": "p",
+          "text": "Kimse insanlara ödeme isteği yağdıramasın diye, herhangi bir 24 saatte bir üye şunları gönderebilir:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "10 ödeme isteği;",
+            "bunlardan 3'ü, hiç takas bitirmediği kişilere. Davetteki bir ödeme isteği bu 3'ten biridir."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ve her zaman:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "30 günde bir kişiye ödenmemiş 3 ödeme isteği. Hayır denen de sayılır, geri çekilen de, böylece sınır bir ödeme isteğinin reddedildiğini asla belli etmez.",
+            "Ödenmemiş 20 giden ödeme isteği."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sınır aşılınca sunucu ne zaman daha fazla gönderebileceğinizi söyler, örneğin **Bugün 10 ödeme isteği gönderdiniz. 16 Kas, 14:30 UTC'den itibaren daha fazlası.** Bir girişimin sınırları bir üyeninkinin on katıdır."
+        },
+        {
+          "type": "p",
+          "text": "Üç farklı üye 7 gün içinde bir kişinin ödeme isteklerini şikâyet ederse, o kişinin ödeme istekleri askıya alınır: hiçbirini gönderemez ve onunkilerin hiçbiri ödenemez; sahipler veya yöneticiler şikâyetlere bakana kadar. Sahiplere haber verilir."
+        },
+        {
+          "type": "h2",
+          "text": "Bilmekte fayda var"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Girişimler.** Bir girişim henüz ödeme isteği ödeyemez, bu yüzden kimse ona ödeme isteği gönderemez.",
+            "**Ödeme isteklerinin olduğu yerler.** Ödeme istekleri fasulye gerektirir. Küresel toplulukta ve fasulyesi olmayan bir toplulukta ödeme isteği yoktur ve **Onlar için ödeme isteği ekle** orada görünmez."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Yakında"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Bir üyenin profilinden ya da düzenli bir takasın sizin tarafınızdan, herhangi bir üyeye ödeme isteği gönderme.",
+            "Size gönderilen ve sizin gönderdiğiniz ödeme isteklerini **Anlaşmaların** içinde görme.",
+            "Bir ödeme isteğini ödeme, hayır deme, göndericisini engelleme ya da şikâyet etme; ödemeden sonra bakiyenizin nerede olacağını söyleyen bir satırla.",
+            "**Sana ihtiyacı var** altında sizi bekleyen bir ödeme isteği için bir satır."
+          ]
+        }
+      ]
+    },
+    {
       "slug": "when-a-deal-goes-wrong",
       "title": "Takasta sorun çıktığında",
       "summary": "Bir takası iptal etme ve anlaşmazlık durumunda neler olacağı.",
@@ -3935,7 +4117,7 @@
           "type": "ul",
           "items": [
             "Bir profilden: profilini açın ve **Mesaj**'a dokunun. Orada onu arkadaş olarak da ekleyebilirsiniz.",
-            "**Sohbet** içinden: kalem düğmesine dokunun, ardından kişiyi adına göre bulun. Dünya çapındaki toplulukta Yeni Mesaj, anlaşma yaptığınız kişileri ve arkadaşlarınızı listeler. Başka birini bulmak için adının en az 2 harfini yazın.",
+            "**Sohbet** içinden: kalem düğmesine dokunun, ardından kişiyi adına göre bulun. Dünya çapındaki toplulukta Yeni Mesaj, anlaşma yaptığınız kişileri ve arkadaşlarınızı listeler. Başka birini bulmak için adının en az 2 harfini yazın. Başka bir topluluğa ait birine yazmak için \"Diğer topluluklardaki kişiler\" bölümüne bakın.",
             "Üye listesinden: **Sohbet**, ardından **Kişiler**'e gidin ve **Topluluk** ya da **Arkadaşlar** içinde bir üyenin adının yanındaki 💬 simgesine dokunun.",
             "Bir ilandan: **Mesaj** seçeneğine ve kişinin adına dokunun."
           ]
@@ -4051,12 +4233,336 @@
       ]
     },
     {
+      "slug": "voice-messages",
+      "title": "Sesli mesajlar",
+      "summary": "Bir mesajı yazmak yerine kaydedin, bire bir bir sohbette ya da bir grubun kilitli sohbetinde. Nerede gönderebileceğiniz, dinleme, sunucunun onu ne kadar tuttuğu ve nelerin gizli kaldığı.",
+      "help": "Kaydetmek için mikrofonu basılı tutun, göndermek için bırakın. İptal için sola, kilitlemek için yukarı kaydırın. En fazla 3 dakika. Sunucu 30 gün tutar.",
+      "sourceHash": "2d16565dd0af8fbe",
+      "source-hash": "2d16565dd0af8fbe",
+      "section": "talk",
+      "related": [
+        "messages",
+        "groups",
+        "reporting",
+        "notifications",
+        "privacy",
+        "forum"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Nerede gönderebilirsiniz"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Bire bir bir sohbette**, sıradan bir sohbet olduktan sonra: ilk mesajınız hâlâ bir mesaj isteğiyken değil.",
+            "**Bir grubun sohbetinde**, uçtan uca kilitli olduğu yerde.",
+            "Telefonda ve web uygulamasında Chrome, Edge ve Safari'de."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sesli mesajlar etkinlik veya girişim sohbetlerinde (topluluğun sunucusu bunları okuyabilir), mesaj isteğinde, forumda ya da başka bir topluluktan biriyle olan sohbette gönderilemez. Mikrofon yalnızca topluluğunuzun sunucusunun sesli mesaj aldığı yerde görünür: eski bir sunucu almaz ve o zaman mikrofon yoktur. Siz kaydederken bu değişirse kayıt saklanır ve kutu şunu söyler: \"Bu topluluk henüz sesli mesaj almıyor. Hiçbir şey gönderilmedi.\""
+        },
+        {
+          "type": "p",
+          "text": "Biri size mesaj isteğinde sesli mesaj gönderirse şöyle görünür: \"🎤 Sesli mesaj: kabul ettiğinizde görünür\". Siz kabul edene kadar indirilmez."
+        },
+        {
+          "type": "h2",
+          "text": "Telefonda kaydetme"
+        },
+        {
+          "type": "p",
+          "text": "Kutu boşken gönder düğmesi bir mikrofondur."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Kaydetmek için basılı tutun, göndermek için bırakın.** Kaydederken mikrofon kırmızıya döner ve bir saat işler.",
+            "**İptal için sola kaydırın** (\"İptal için kaydırın\"). Hiçbir şey gönderilmez.",
+            "**Kilitlemek için yukarı kaydırın**, sonra bırakabilirsiniz. Durdur'a dokunun, ardından dinleyin, çöp kutusuyla silin veya gönderin.",
+            "Bir saniyeden kısa olan hiçbir şey göndermez ve kutunun üstünde \"Kaydetmek için basılı tutun\" görünür.",
+            "Bir kayıt en fazla 3 dakika olabilir. 3:00'te kendiliğinden durur ve göndermenizi bekler.",
+            "Ekran okuyucu açıkken ya da metin 1.5 kat veya daha büyükken basılı tutulacak bir şey yoktur: başlatmak için dokunun (**Sesli mesaj kaydet**), sonra durdurmak için dokunun."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "İlk seferde, mikrofonu basılı tutmak yalnızca telefondan BeanPool'un onu kullanmasına izin vermesini ister. Ondan önce asla sormaz. Mikrofon BeanPool için kapalıysa uygulama \"BeanPool için mikrofon kapalı\" der ve **Ayarları Aç** gösterir."
+        },
+        {
+          "type": "p",
+          "text": "Başka bir uygulamaya geçmek kaydı durdurur ve göndermeniz ya da silmeniz için saklar: asla kendiliğinden gönderilmez. Sohbetten ayrılmak göndermediğiniz bir kaydı atar. Bir sesli mesaj gönderilemezse uygulama \"Sesli mesaj gönderilmedi\" der ve kaydı saklar, böylece yeniden deneyebilirsiniz."
+        },
+        {
+          "type": "h2",
+          "text": "Web uygulamasında kaydetme"
+        },
+        {
+          "type": "p",
+          "text": "Başlatmak için mikrofona tıklayın, işiniz bitince durdurun. Sonra dinleyin, silin veya gönderin. İlk tıklama tarayıcınızdan siteye mikrofonu kullanma izni vermesini ister. Tarayıcı reddederse web uygulaması \"Mikrofon bu site için kapalı. Tarayıcının site ayarlarından izin verin, sonra tekrar deneyin.\" der. Bir saniyeden kısa olan hiçbir şey göndermez: \"Göndermek için çok kısa. En az bir saniye kaydedin.\""
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Firefox** sesli mesajları oynatabilir ama kaydedemez. Bunun yerine web uygulaması \"Bu tarayıcı sesli mesaj kaydedemiyor. Chrome, Edge, Safari ve telefon uygulaması kaydedebilir.\" der.",
+            "**Düz http üzerinden açılan bir topluluk sayfası**, ev ağında olduğu gibi, o da kaydedemez: \"Bu adreste sesli mesaj kaydedilemez. Telefon uygulaması kaydedebilir.\""
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Dinleme"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Oynat'a dokunun. İçinde ilerlemek için dalga boyunca sürükleyin.",
+            "Hız düğmesi 1×, 1.5×, 2× arasında döner ve seçiminizi hatırlar.",
+            "Biri bittiğinde sohbette hemen ardından gelen sesli mesaj, sizin değilse ve henüz oynatmadıysanız kendiliğinden oynar. Aynı anda yalnızca biri oynar.",
+            "Telefonda telefon sessizdeyken bile hoparlörden oynar. Sohbetten ayrıldığınızda ya da başka bir uygulamaya geçtiğinizde durur. Web uygulamasında sohbetten ayrıldığınızda durur.",
+            "Dinlediğinizi kimseye söylenmez. İki mavi onay işareti yine de bir mesajın okunduğunu söyler."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Telefonda sohbet listeniz \"🎤 Sesli mesaj\" gösterir; Ana Sayfa'daki bir sohbet kartı ve alıntılanmış bir yanıt da her iki uygulamada bunu gösterir. Bir uyarı yalnızca şunu söyler: \"Yeni bir mesajın var.\" (bir grupta, \"Gruplarından birinde yeni mesaj var.\")."
+        },
+        {
+          "type": "p",
+          "text": "Sesli mesajlar düzenlenemez. Kendi sesli mesajlarınızdan birini, her mesaj gibi, silebilirsiniz: bkz. \"Mesajlar\"."
+        },
+        {
+          "type": "p",
+          "text": "Bir sesli mesaj oynamazsa nedenini söyler: \"Bu sesli mesaj oynatılamıyor.\" (web uygulamasında, tarayıcı sesi oynatamadığı yerde, \"Bu sesli mesaj bu tarayıcıda oynatılamıyor.\"), ya da \"Sesli mesaj kullanılamıyor. Tekrar denemek için dokunun.\""
+        },
+        {
+          "type": "h2",
+          "text": "Ne kadar saklanır"
+        },
+        {
+          "type": "p",
+          "text": "Topluluğunuzun sunucusu bir sesli mesajı 30 gün tutar, sonra sesi siler. Mesaj sohbette kalır."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Telefonda**, gönderdiğiniz veya oynattığınız sesler telefonda saklanır, en fazla 200 MB, en eskiler önce gider. Orada oynattığınız bir sesli mesaj 30 günden sonra da oynar.",
+            "**Web uygulamasında** tarayıcıda hiçbir şey saklanmaz. 30 günden sonra ve onu hiç oynatmamış bir telefonda mesaj şunu söyler: \"Bu sesli mesaj artık sunucuda yok.\"",
+            "Bir grubun sohbetinde bildirilen bir sesli mesaj, bildirim beklerken moderatörler için saklanır."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sesli mesajlar bir günde gönderebileceğiniz fotoğraflara sayılır (topluluğunuz başka bir miktar belirlemedikçe günde 100 MB). Bunun ötesinde uygulama şunu der: \"Bugün çok fazla fotoğraf paylaştınız. Yarın tekrar deneyin.\""
+        },
+        {
+          "type": "h2",
+          "text": "Nelerin gizli olduğu"
+        },
+        {
+          "type": "p",
+          "text": "Bir sesli mesaj gönderilmeden önce telefonunuzda veya tarayıcınızda, o sohbetteki bir fotoğrafla aynı anahtarlarla kilitlenir ve sizin tarafınızdan imzalanır. Topluluğunuzun sunucusu onu dinleyemez. Ne kadar büyük olduğunu bilir, bu da yaklaşık ne kadar uzun olduğunu söyler, ve kimin kime, ne zaman gönderdiğini. Uzunluğu ve dalgası kilidin içindedir."
+        },
+        {
+          "type": "p",
+          "text": "Bir sesli mesajı her mesajı bildirdiğiniz gibi bildirebilirsiniz (bkz. \"Sorun bildirme\"). Topluluğunuzun moderatörleri bildirilen bir sesli mesajı henüz Ayarlar'da oynatamaz: bildirildiğini, kimin gönderdiğini ve nedeninizi görürler."
+        },
+        {
+          "type": "p",
+          "text": "Hesabınızı silmek, gönderdiğiniz her sesli mesajı topluluğunuzun sunucusundan siler. Bkz. \"Ayrılma veya hesabı silme\"."
+        }
+      ]
+    },
+    {
+      "slug": "forum",
+      "title": "Forum",
+      "summary": "Başlığı olan konular ve altındaki yanıtlar, bölümler halinde, topluluğunuzun üyeleri için. Nerede olduğu, paylaşma, global toplulukta yeni birinin ilk konusu, bir konuyu takip etme ve kimlerin okuyabileceği.",
+      "help": "Topluluğunuz için konular ve yanıtlar. Sohbet'in üstündeki Forum'a dokunun. Sunucusu yazıları tutar: bire bir sohbet gibi kilitli değildir.",
+      "sourceHash": "eabd0557b9c4d296",
+      "source-hash": "eabd0557b9c4d296",
+      "section": "talk",
+      "related": [
+        "messages",
+        "notifications",
+        "reporting",
+        "blocking",
+        "global-community-limits",
+        "what-the-admins-can-see",
+        "voice-messages"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Nerede"
+        },
+        {
+          "type": "p",
+          "text": "Sekmeler satırında **Sohbet**'e dokunun. Topluluğunuzun forumu varsa **Sohbet**'in üstünde bir anahtar bulunur: **Sohbetler** ve **Forum**. **Sohbetler** önceden olduğu gibi mesajlarınızı ve gruplarınızı içerir. **Forum** ise forumdur. Topluluğunuzun sahipleri forumu kapattıysa ya da sunucusu daha eskiyse anahtar yoktur ve **Sohbet** her zamanki gibi görünür. Telefonda ve web uygulamasında aynıdır."
+        },
+        {
+          "type": "p",
+          "text": "Sahipleri kapatmadıkça her toplulukta bir forum vardır; kapatma Ayarlar'da **Temel ayarlar** altındadır. Kapattıklarında konuları yeniden açılana kadar saklanır ve üyelere Ana Sayfa'da şöyle denir: \"Topluluğunuzun sahipleri nasıl çalıştığını değiştirdi: forum kapalı. Konuları, yeniden açılana kadar saklanır.\""
+        },
+        {
+          "type": "p",
+          "text": "Telefonda **Kart ekle** ile Ana Sayfa'ya bir **Forum** kartı da ekleyebilirsiniz: en yeni konuları **Forumu aç ›** ile gösterir. Web uygulamasında henüz Forum kartı yoktur."
+        },
+        {
+          "type": "p",
+          "text": "Bu telefon global topluluğa da katıldıysa diğer topluluklarınızın her birinin forumunda **Dünya çapında forum ›** görünür. Global topluluğun forumuna geçmek için ona dokunun. Web uygulamasında bu satır yoktur."
+        },
+        {
+          "type": "h2",
+          "text": "Bölümler ve konular"
+        },
+        {
+          "type": "p",
+          "text": "Bir forumun bölümleri vardır ve her konu bunlardan birinde yer alır. Üstteki **Tüm bölümler** gösterilecek bölümü ya da hepsini seçer. Sabitlenmiş konular önce gelir, ardından en yeni yanıtı olan konu. Her konu kaç yanıtı olduğunu gösterir ve **Yeni yanıtlar**, takip ettiğiniz ve okumadığınız yanıtları olan bir konuyu işaretler."
+        },
+        {
+          "type": "p",
+          "text": "Global topluluğun forumu şu bölümlerle başlar: **BeanPool'dan haberler**, **Kendinizi tanıtın**, **Yakınınızda bir topluluk başlatın**, **Beceriler ve nasıl yapılır** ve **BeanPool için fikirler**. **BeanPool'dan haberler** bölümünde yalnızca sahipler ve yöneticiler konu başlatır; yanıtı herkes verebilir. Yerel bir topluluğun forumu **Genel** ve **Topluluğumuz için fikirler** ile başlar."
+        },
+        {
+          "type": "h2",
+          "text": "Konu başlatma"
+        },
+        {
+          "type": "p",
+          "text": "**＋ Yeni konu**'ya dokunun. Bir **Bölüm** seçin, bir **Başlık** (en fazla 100 karakter) ve **Ne söylemek istiyorsunuz?** (en fazla 5,000) yazın, isterseniz \"belediye binasının yakınında\" gibi bir **Yer, kelimelerle (isteğe bağlı)** ekleyin (en fazla 80 karakter). Yer yalnızca kelimelerdir: asla haritada bir iğne değildir. En uzun kenarı en fazla 800 piksel olacak şekilde 3 fotoğrafa kadar ekleyebilirsiniz. Sonra **Konuyu gönder**'e dokunun."
+        },
+        {
+          "type": "h2",
+          "text": "Yanıtlama"
+        },
+        {
+          "type": "p",
+          "text": "Bir konuyu açın ve en altta **Yanıt yazın…** alanına yazın, en fazla 3,000 karakter, ardından **Gönder**'e dokunun. Fotoğraf düğmesi 3 fotoğrafa kadar ekler (web uygulamasında **📎**). Yanıtlar konunun altında yazıldıkları sırayla, bir seferde 30 listelenir: **Daha fazla yanıt göster** sonrakileri getirir."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Tek bir yanıta cevap vermek:** üzerindeki **⋯** simgesine, ardından **Yanıtla**'ya dokunun. Yanıtınız onu alıntılar, tıpkı bir sohbette olduğu gibi. **Alıntılama** alıntıyı kaldırır.",
+            "**Birinden bahsetmek:** **@** ve adını yazın, bir gönderide en fazla 5 kişi.",
+            "**Bağlantılar:** gönderideki bir web adresine dokunulabilir, bir gönderide en fazla 5.",
+            "**Telefonda**, göndermediğiniz bir yanıt, alıntısı ve fotoğraflarıyla birlikte, konuyu bir sonraki açışınızda kutuda kalır."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Her üye herhangi bir 24 saatte en fazla 10 konu başlatabilir ve en fazla 100 yanıt yazabilir. Sahipler ve yöneticiler bunun yerine topluluklarının kendi sınırına sahiptir. Kaldırdığınız gönderiler de sayılır."
+        },
+        {
+          "type": "p",
+          "text": "Forumda sesli mesaj yoktur."
+        },
+        {
+          "type": "h2",
+          "text": "Bir gönderinin menüsü"
+        },
+        {
+          "type": "p",
+          "text": "Bir gönderideki **⋯** simgesine dokunun: **Yanıtla**, **Kopyala**, **Bildir**, **Engelle** ve kişinin adı çıkar, kendi gönderilerinizde ise **Kaldır**."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Kaldır** önce sorar: \"Bu gönderi kaldırılsın mı? Yazısı ve fotoğrafları herkes için silinir.\" Gönderi bundan sonra **Yazarı tarafından kaldırıldı** olarak görünür.",
+            "Kendi konunuzun açılış gönderisini kaldırmak: başka kimse yanıtlamadıysa konunun tamamı gider. Başkaları yanıtladıysa başlığı ve açılış yazısı gider, **Kaldırılmış bir konu** olarak görünür, kapatılır ve onların yanıtları kalır.",
+            "Uygulamalarda henüz **Düzenle** yok. Yazdığınızı değiştirmek için onu kaldırın ve yeniden yazın."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Bir konunun üstündeki **⋯** simgesinde **Bu konuyu sessize al** ve **Bu konuyu kapat** vardır. Bir konuyu yazarı, bir sahip veya bir yönetici kapatabilir. Kapalı bir konu hâlâ okunabilir ve şunu söyler: \"Bu konu kapalı, bu yüzden yeni yanıt almıyor.\""
+        },
+        {
+          "type": "h2",
+          "text": "Bir konuyu takip etme"
+        },
+        {
+          "type": "p",
+          "text": "Bir konuyu başlattığınızda ya da içinde yanıt verdiğinizde onu takip edersiniz. Bir konunun üstündeki zil, yalnızca okuduğunuz bir konuyu takip eder (**Bu konuyu takip et**) ve ona yeniden dokunmak takibi durdurur (**Takip ediliyor: durdurmak için dokunun**). **Bu konuyu sessize al**, içinde olduğunuz bir konuyu sessiz tutar."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Takip ettiğiniz bir konudaki yanıt, zilinizde bir satır ve bir uyarı oluşturur: \"Takip ettiğiniz bir konuda yeni bir yanıt var.\" Siz konuyu açana kadar daha fazla yanıt aynı satıra eklenir, böylece yoğun bir konu uyarılarınızı doldurmaz. Bir yanıt, bir konunun en fazla 200 takipçisini uyarır; konuda en son etkin olanlar önce gelir.",
+            "Biri sizden bahsettiğinde uyarı şunu söyler: \"Forumda sizden bahsedildi.\", aynı kişiden saatte en fazla bir kez.",
+            "Bu uyarıların kendi anahtarı vardır: bildirim ayarlarınızda **Forum** (\"Takip ettiğiniz konulardaki yanıtlar, bahsetmeler ve ilk konular\"), telefonda ve web uygulamasında. Bkz. \"Bildirimler\"."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Arama"
+        },
+        {
+          "type": "p",
+          "text": "**Forumda ara**, yazdığınız her kelimeyi içeren konuları ve yanıtları bulur, en yeni önce. Herhangi bir 24 saatte en fazla 100 kez arama yapabilirsiniz. Arama; kaldırılmış ya da gizlenmiş bir gönderiyi, ilk bakış bekleyen bir konuyu veya engellediğiniz birinin gönderilerini asla göstermez."
+        },
+        {
+          "type": "h2",
+          "text": "Global toplulukta yeniyseniz: ilk konunuz"
+        },
+        {
+          "type": "p",
+          "text": "Global toplulukta yeni bir hesap yumuşak başlar:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Hemen yanıt verebilirsiniz.",
+            "İlk konunuz, başkası görmeden önce bir moderatörün bakmasını bekler. Form bunu söyler: \"İlk konunuz görünmeden önce bir moderatör ona bakar.\", genellikle kaç saat sürdüğüyle birlikte; bu süre son 20 ilk bakıştan hesaplanır. Beklerken forum \"İlk konunuz “…” ilk bakış bekliyor.\" gösterir, geri almak için **Geri çek** ile. Aynı anda bir konu bekleyebilir.",
+            "Bir moderatör onu yayınladığında zilinizde şu yazar: \"İlk konunuz “…” forumda yayında. Bundan sonra konularınız hemen yayınlanır.\" Yayınlamazlarsa nedeni size söylenir, kimin baktığı değil. 30 gün içinde kimse bakmazsa size geri döner ve yeniden başlatabilirsiniz.",
+            "Hesabınız yeni olduğu sürece fotoğraflar yalnızca o ilk konuya konabilir, orada bir moderatör önce görür. Gönderilerinizdeki bağlantılar düz yazı olarak görünür ve birinden bahsetmek ona haber vermez.",
+            "Herhangi bir 24 saatte 2 konu başlatabilir ve 10 yanıt yazabilirsiniz (12 kelimeyle katıldıysanız 1 ve 5)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Hesabınız, ilk günleri geçtiğinde (72 saat ve hâlâ duran 3 gönderi; 12 kelimeyle katıldıysanız 7 gün), bir moderatör konularınızdan birini yayınladığında ya da size bir rol verildiğinde yeni olmaktan çıkar. Hâlâ duran forum gönderileri de o gönderiler arasında sayılır. Yerel bir toplulukta ilk bakış yoktur: her konu hemen yayınlanır."
+        },
+        {
+          "type": "p",
+          "text": "Global toplulukta sahip, yönetici veya moderatörseniz forumun üstünde bir sayıyla **İlk bakış bekleniyor** görünür. Onu açın ve **Tamam, yayınla**'ya dokunun, ya da **Hayır**'a ve ardından nedene (**Neden olmasın?**): **Spam veya dolandırıcılık**, **Saldırgan içerik**, **Yanıltıcı**, **Güvensiz veya yasa dışı** ya da **Bu topluluğun kurallarına aykırı**, sonra **Hayır de**."
+        },
+        {
+          "type": "h2",
+          "text": "Kimler okuyabilir"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Yerel bir topluluğun forumu** üyeleri içindir. Başka kimse okuyamaz.",
+            "**Global topluluğun forumunu** bugün global topluluğun üyeleri okuyabilir. Orada ilk gönderinizden önce bir mesaj \"Webdeki herkes bu forumu adınızla birlikte okuyabilir. Fotoğrafınızı, bölgenizi veya profilinizi göremez.\" der, **Gönder** ve **Şimdi değil** ile. Forumun webdeki kendi sayfaları henüz yapılmadı: şimdi size söylenir, böylece yapıldıklarında yazdığınız hiçbir şey sürpriz biçimde herkese açık olmaz. Sunucu, siz bunu görene kadar ilk gönderiyi kabul etmez.",
+            "**Bire bir sohbet gibi kilitli değildir.** Pazar'da olduğu gibi, topluluğunuzun sunucusu yazıları ve fotoğrafları tutar ve onu işletenler bunları okuyabilir. Topluluğunuzun sahipleri, yöneticileri ve moderatörleri her bölümü okuyabilir.",
+            "Engellediğiniz birinin gönderilerini asla görmezsiniz. Onun açık tuttuğunuz bir konusu, adıyla birlikte \"{name} kişisini engellediniz, bu yüzden konusu artık size görünmüyor.\" der. Bkz. \"Birini engelleme\".",
+            "Hesabınızı silmek, yazdığınız her gönderinin yazılarını ve fotoğraflarını kaldırır; her biri sonra **Yazarı tarafından kaldırıldı** olarak görünür. Bkz. \"Ayrılma veya hesabı silme\"."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Bir gönderiyi bildirme"
+        },
+        {
+          "type": "p",
+          "text": "Gönderideki **⋯** simgesine, ardından **Bildir**'e dokunun. \"Topluluğun moderatörleri bu gönderiyi ve nedeninizi görür.\" Nedenler her yerdekiyle aynıdır. Bkz. \"Sorun bildirme\"."
+        },
+        {
+          "type": "p",
+          "text": "Global toplulukta, yeterince kişinin bildirdiği bir gönderi bir moderatör bakana kadar gizlenir; diğerleri **Moderatörler bakarken gizli** okur. Sonra bir moderatör onu kaldırır ve **Bir moderatör tarafından kaldırıldı** olarak görünür, ya da yeniden gösterir. Gönderi sizinse her adım size söylenir, kaldırılırsa nedeni de. Üç gönderisi 30 gün içinde moderatörler tarafından kaldırılan bir hesap, topluluğun otomatik sessize almayı kullandığı yerde sessize alınır: sessizdeyken konu başlatamaz veya yanıt veremez, ama kendi gönderilerini yine de kaldırabilir ya da kapatabilir."
+        }
+      ]
+    },
+    {
       "slug": "groups",
       "title": "Gruplar",
       "summary": "Gruplarınız ve sohbetleri, grup içinde konuşma, grup kurma, insanları davet etme, davetle katılma ve grubun kendi oylamaları.",
       "help": "Gruplarınız ve sohbetleri. Bir grup başlatın, insanları davet edin veya birlikte konuşup oylamak için açın.",
-      "sourceHash": "5093ecbc7c68e8dc",
-      "source-hash": "5093ecbc7c68e8dc",
+      "sourceHash": "7669768827172c66",
+      "source-hash": "7669768827172c66",
       "section": "talk",
       "related": [
         "messages",
@@ -4087,7 +4593,7 @@
         },
         {
           "type": "p",
-          "text": "**Sohbet**'e, ardından **Gruplar**'a dokunun. İçinde bulunduğunuz her grup, en yeni mesaj en başta olacak şekilde orada listelenir; liderlik ettiğiniz veya üzerinde çalıştığınız projeler (🎯), yürüttüğünüz girişimler (🥖) ve ev sahipliği yaptığınız veya katılacağınız etkinlikler (📅) ile birlikte. Bir girişimin sohbeti onun herkese açık tartışmasıdır: topluluğunuzun herhangi bir üyesi bunu okuyabilir. Bkz. \"Mesajlar\". Her biri en son mesajını ve kaç tanesini okumadığınızı gösterir. Şifrelenmiş bir sohbette satır, kelimeleri değil, en son kimin yazdığını ve **🔒 Mesaj** ifadesini gösterir."
+          "text": "**Sohbet**'e, ardından **Gruplar**'a dokunun. İçinde bulunduğunuz her grup, en yeni mesaj en başta olacak şekilde orada listelenir; liderlik ettiğiniz veya üzerinde çalıştığınız projeler (🎯), yürüttüğünüz girişimler (🥖) ve etkinliğin sohbetine biri yazdıktan sonra, ev sahipliği yaptığınız veya katılacağınız etkinlikler (📅) ile birlikte. Bir girişimin sohbeti onun herkese açık tartışmasıdır: topluluğunuzun herhangi bir üyesi bunu okuyabilir. Bkz. \"Mesajlar\". Her biri en son mesajını ve kaç tanesini okumadığınızı gösterir. Şifrelenmiş bir sohbette satır, kelimeleri değil, en son kimin yazdığını ve **🔒 Mesaj** ifadesini gösterir."
         },
         {
           "type": "ul",
@@ -4099,7 +4605,15 @@
         },
         {
           "type": "p",
-          "text": "Telefonda aynı liste, okunmamış sayıları olmadan **Ortak** içinde, **Gruplar** altında, **Gruplarınız** olarak yer alır. Aynı sohbetleri açar."
+          "text": "Telefonda **Ortak**, **Gruplar**'ın en üstünde **Senin** bölümünü gösterir: önce yürüttüğünüz girişimler ve projeler (onları yönetmek için bir **Yönet** düğmesiyle), sonra içinde bulunduğunuz gruplar; hepsi aynı sohbetleri açar."
+        },
+        {
+          "type": "h2",
+          "text": "Yer çevreleri"
+        },
+        {
+          "type": "p",
+          "text": "Küresel toplulukta uygulama bir tür grubu kendiliğinden oluşturur: aynı yerin yakınında bekleyen ve bir topluluk başlatmaya yardım edeceğini söyleyen kişiler için bir **place circle** (yer çevresi). Onu yalnızca üyeleri görebilir; adı, amacı ve kimlerin katılabileceği olduğu gibi kalır. Bkz. \"Yakınınızda bir topluluk bulma\"."
         },
         {
           "type": "h2",
@@ -4108,21 +4622,22 @@
         {
           "type": "ul",
           "items": [
-            "Telefonda, **Sohbet** içinde, **Gruplar** altında **Yeni grup**'a dokunun. Veya **Ortak** içinde, **Gruplar** altında yuvarlak **+** düğmesine dokunun. Her ikisi de aynı **Grup Oluştur** formunu açar. (**Projeler** veya **Girişimler** sekmesinde **+**, bunun yerine bir proje veya bir girişim başlatır.)",
-            "Web uygulamasında **Ortak**'ı, ardından **Gruplar**'ı açın ve **+ Grup Oluştur**'a dokunun. Sonrasında **Ortak** üzerinde kalırsınız. Kişileri davet etmek için grubu açın ve **Kişileri davet et** seçeneğine dokunun. Ayrıca **Sohbet**'i açabilir, **Gruplar**'a ve ardından **Yeni grup**'a dokunabilirsiniz: bu sizi doğrudan yeni grubun sohbetine götürür.",
+            "Telefonda, **Sohbet** içinde, **Gruplar** altında **Yeni grup**'a dokunun. Veya **Ortak** üzerinde **+** düğmesine, ardından **Bir şey başlat** seçeneğine dokunun ve **Sohbet grubu**'nu seçin. Her ikisi de **Grup Oluştur** formunu açar.",
+            "Web uygulamasında **Ortak**'ı, ardından **Gruplar**'ı açın, **Bir şey başlat**'a dokunun ve **Sohbet grubu**'nu seçin. Sonrasında **Ortak** üzerinde kalırsınız. Kişileri davet etmek için grubu açın ve **Kişileri davet et** seçeneğine dokunun. Ayrıca **Sohbet**'i açabilir, **Gruplar**'a ve ardından **Yeni grup**'a dokunabilirsiniz: bu sizi doğrudan yeni grubun sohbetine götürür.",
+            "Her grubun bir resmi vardır: türüne ait olan zaten seçilidir ve siz kendiniz bir tane seçene kadar **Kategori**'yi takip eder. Başka bir resim seçmek için **Başka birini seç**'e dokunun. Telefonda kameranızı, fotoğraflarınızı ve hazır resimleri sunar. Web uygulamasında hazır resimleri gösterir ve **Fotoğraf seç** kendi fotoğraflarınızdan birini seçer.",
             "En fazla 60 karakterden oluşan bir **Grup Adı** ve isterseniz 300 karaktere kadar bir **Amaç / Açıklama** verin: grubun ne için ve kimin için olduğu.",
-            "Bir **Kategori** seçin: **Sosyal Çevre**, **Genel**, **Çalışma Grubu** veya **Lonca**. Telefonda sizin için **Sosyal Çevre** seçilidir. Web uygulamasında ise **Çalışma Grubu** seçilidir.",
+            "Bir **Kategori** seçin: **Sosyal Çevre**, **Genel**, **Çalışma Grubu** veya **Lonca**. Sizin için **Sosyal Çevre** seçilidir.",
             "Bir **Katılma İlkesi** seçin: **Açık**, **Katılma İsteği** veya **Yalnızca Davetle**.",
-            "**Grup Oluştur** seçeneğine dokunun. Grubun **baş koordinatörü** olursunuz. Telefonda uygulama sizi doğrudan yeni grubun sohbetine götürür."
+            "**Grup Oluştur** seçeneğine dokunun. Grubun **baş koordinatör**ü olursunuz. Telefonda uygulama sizi doğrudan yeni grubun sohbetine götürür."
           ]
         },
         {
           "type": "p",
-          "text": "Herhangi bir 24 saat içinde en fazla 5 grup başlatabilirsiniz."
+          "text": "Herhangi bir 24 saat içinde en fazla 5 grup başlatabilirsiniz. Bir sahip veya yönetici, sahiplerin belirlediği **Owner and admin limit** ne kadarına izin veriyorsa o kadar grup başlatabilir (bir sahip değiştirmedikçe 100)."
         },
         {
           "type": "p",
-          "text": "Fasulye mi söz konusu? Kategorilerin altından bunun yerine bir proje veya girişim başlatın: telefonda **Bir proje veya girişim başlat**, web'de **Proje başlat** veya **Girişim başlat**. Bkz. \"Projeler ve girişimler\"."
+          "text": "Fasulye mi söz konusu? Bunun yerine bir proje veya girişim başlatın: **Ortak** üzerinde **Bir şey başlat**'a (telefonda yuvarlak **+** düğmesi) dokunun, ardından **Proje** veya **Girişim** seçin (ya da grup formunun altındaki bağlantıdan: **Bir proje ya da girişim başlatın →**). Bkz. \"Projeler ve girişimler\"."
         },
         {
           "type": "h2",
@@ -4135,13 +4650,17 @@
         {
           "type": "ul",
           "items": [
-            "**Kişileri davet et**'e dokunun, istediğiniz kişileri işaretleyin ve alttaki düğmeye dokunun (örneğin **2 kişiyi davet et**).",
+            "**Kişileri davet et**'e dokunun, istediğiniz kişileri işaretleyin ve alttaki düğmeye dokunun (örneğin **2 kişiyi davet et**). Aynı ada sahip kişileri ayırt edebilmeniz için her kişinin adının altında kısa bir anahtar öneki görünür.",
             "Veya geçmek için **Şimdi değil**'e dokunun."
           ]
         },
         {
           "type": "p",
-          "text": "Daha sonra bir koordinatör, sohbetin **⋮** menüsünden **Kişileri davet et** seçeneğini kullanarak insanları davet edebilir. Web uygulamasında bir koordinatör grubu açar ve **Kişileri davet et**'e dokunur, kişileri işaretler ve aynı şekilde alttaki düğmeye dokunur. Davet ettiğiniz her kişi grubu, telefon uygulamasında **Ortak** içinde, **Gruplar** altında **DAVET EDİLDİ** olarak işaretlenmiş olarak görür (telefonda **Ortak** sekmesi olmayan bir toplulukta, **Sohbet** içinde **Grup bul** altında). Web uygulaması henüz davetleri işaretlemez: orada grubu açarlar ve **Daveti kabul et** seçeneğine dokunurlar. Katıldıklarında sohbet bunu belirtir."
+          "text": "Daha sonra bir koordinatör, sohbetin **⋮** menüsünden **Kişileri davet et** seçeneğini kullanarak insanları davet edebilir. Web uygulamasında bir koordinatör grubu açar ve **Kişileri davet et**'e dokunur, kişileri işaretler ve aynı şekilde alttaki düğmeye dokunur. Davet ettiğiniz her kişiye haber verilir: telefonunda \"Bir gruba katılmaya davet edildin.\" bildirimi ve Ana Sayfa'sında **Sana ihtiyacı var** içinde bir satır (telefonda ve web uygulamasında üstte bir simge de). Başka hiç kimse bildirim almaz, grubun diğer üyeleri bile. Ayrıca grubu **Ortak** içinde, **Gruplar** altında **DAVET EDİLDİ** olarak işaretlenmiş şekilde görürler (telefonda **Ortak** sekmesi olmayan bir toplulukta, **Sohbet** içinde **Grup bul** altında). Katıldıklarında sohbet bunu belirtir."
+        },
+        {
+          "type": "p",
+          "text": "Bir daveti geri alıp aynı kişiyi tekrar davet ederseniz, o kişi bir saat içinde ikinci bir bildirim almaz. Sizi engellemiş biri daveti yine alır, ancak bildirim almaz."
         },
         {
           "type": "h2",
@@ -4159,21 +4678,21 @@
         },
         {
           "type": "p",
-          "text": "Bir grubun sohbeti uçtan uca şifrelidir: topluluğunuzun sunucusunu işleten kişiler değil, yalnızca grubun üyeleri okuyabilir. Mesaj kutusunun üzerinde **Uçtan uca şifreli** olduğu belirtilir. Topluluğunuzun sunucusu yine de kimin ne zaman yazdığını, kimden bahsedildiğini, her satırın hangi mesaja yanıt verdiğini ve emoji tepkilerini görür."
+          "text": "Bir grubun sohbeti uçtan uca şifrelidir: topluluğunuzun sunucusunu işleten kişiler değil, yalnızca grubun üyeleri okuyabilir. Mesaj kutusunun üzerinde **Uçtan uca şifreli** olduğu belirtilir. Topluluğunuzun sunucusu yine de kimin ne zaman yazdığını, kimden bahsedildiğini, her satırın hangi mesaja yanıt verdiğini, emoji tepkilerini ve hangi satırların fotoğraf olduğunu ve her birinin ne kadar büyük olduğunu görür."
         },
         {
           "type": "ul",
           "items": [
-            "Sohbeti yalnızca katıldığınız günden itibaren görürsünüz. Daha önce yazılan hiçbir şey gösterilmez ve telefonunuz bunun anahtarını asla tutmaz. Önceki gri çizgileri görmeye devam edersiniz, ancak kimsenin sözlerini göremezsiniz.",
+            "Sohbeti yalnızca katıldığınız günden itibaren görürsünüz. Daha önce yazılan hiçbir şey gösterilmez ve telefonunuz bunun anahtarını asla tutmaz. Önceki gri çizgileri görmeye devam edersiniz, ancak kimsenin sözlerini veya fotoğraflarını göremezsiniz.",
             "Biri çıkarıldığında veya ayrıldığında grup yeni bir anahtar oluşturur. 10 veya daha fazla kişilik bir grupta, telefonunuz anahtarı oluştururken sohbette **Sohbet N kişi için güvenli hale getiriliyor…** yazar.",
-            "Kilitlenemeyen bir mesaj gönderilmez. **! iletilmedi** gösterilir ve mesaj kutusunun üzerindeki bir satır nedenini belirtebilir. **Yeniden Gönder** veya **Sil** için üzerine dokunun.",
+            "Kilitlenemeyen bir mesaj gönderilmez. **! iletilmedi** gösterilir ve mesaj kutusunun üzerindeki bir satır nedenini belirtebilir. **Yeniden gönder** veya **Vazgeç** için üzerine dokunun; web uygulamasında mesajın üzerindeki **Yeniden deneyin** veya **Vazgeç** seçeneğini kullanın.",
             "Bir üye tarafından yazıldığı doğrulanamayan bir mesaj **Doğrulanmamış** olarak, kimseye ait olmadan **Bu mesaj doğrulanamadı.** ifadesiyle görünür. Anahtarı henüz telefonunuza ulaşmamış bir mesajda **Bu mesajın anahtarı bekleniyor.** yazar.",
-            "Topluluğunuzun sunucusu eskiyse ve grup sohbetlerini henüz kilitleyemiyorsa, sohbet sunucunun bunu okuyabileceğini ve sunucu güncellendiğinde kilitleneceğini söyler. Güncellendiğinde, grubun sunucunun okuyabildiği önceki mesajları kaldırılır ve sohbette bir satır bunu belirtir. Önceki her mesajda **Bu sohbet kilitlendiğinde önceki bir mesaj kaldırıldı** yazar ve art arda gelen birkaç mesaj tek bir satır olarak gösterilir, örneğin **Bu sohbet kilitlendiğinde 11 önceki mesaj kaldırıldı**."
+            "Topluluğunuzun sunucusu eskiyse ve grup sohbetlerini henüz kilitleyemiyorsa, sohbet sunucunun bunu okuyabileceğini ve sunucu güncellendiğinde kilitleneceğini söyler. Güncellendiğinde, grubun sunucunun okuyabildiği önceki mesajları kaldırılır ve sohbette bir satır bunu belirtir. Önceki her mesajda **Bu sohbet kilitlendiğinde önceki bir mesaj kaldırıldı** yazar ve art arda gelen birkaç mesaj tek bir satır olarak gösterilir, örneğin **Bu sohbet kilitlendiğinde önceki 11 mesaj kaldırıldı**."
           ]
         },
         {
           "type": "p",
-          "text": "Web uygulamasında grup sohbetleriniz 👥 ile işaretlenmiş olarak **Sohbet** bölümündedir. Telefonda olduğu gibi uçtan uca şifreli olarak orada okuyabilir ve yazabilirsiniz: yanıtlayabilir, tepki verebilir, 15 dakika boyunca düzenleyebilir ve sohbette arama yapabilirsiniz. Sessize alma, **Sil** ve **Kaldır** yalnızca telefondadır. Web uygulamasında, grubu açmak için sohbetinin üst kısmındaki grup adına dokunun; bir koordinatör oradan insanları davet edebilir. Bir girişimin sohbeti şifrelenmez: bkz. \"Mesajlar\"."
+          "text": "Web uygulamasında grup sohbetleriniz 👥 ile işaretlenmiş olarak **Sohbet** bölümündedir. Telefonda olduğu gibi uçtan uca şifreli olarak orada okuyabilir ve yazabilirsiniz: yanıtlayabilir, tepki verebilir, 15 dakika boyunca düzenleyebilir, silebilir, kaldırabilir, bildirimleri sessize alabilir, sohbette arama yapabilir ve başkasının mesajını bildirebilirsiniz (altındaki **Bildir** ile). Grubu açmak için sohbetinin üst kısmındaki grup adına dokunun; bir koordinatör oradan insanları davet edebilir. Bir girişimin sohbeti şifrelenmez: bkz. \"Mesajlar\"."
         },
         {
           "type": "h2",
@@ -4188,30 +4707,39 @@
           "items": [
             "**Yanıtla**, bir sonraki yazacağınız şeyin üzerinde alıntılar. Neye yanıt verdiğine geri dönmek için alıntıya dokunun.",
             "**Tepki Ver** yedi emoji açar. Her biri için bir tane; geri almak için tekrar dokunun. Tepkiler mesajın altında bir rozet olarak görünür.",
-            "Kendi mesajlarınızda 15 dakika boyunca **Düzenle**. Mesaj daha sonra **düzenlendi** olarak gösterilir.",
+            "Kendi mesajlarınızda 15 dakika boyunca **Düzenle**. Mesaj daha sonra **düzenlendi** olarak gösterilir. Fotoğraflar düzenlenemez.",
             "Kendi mesajlarınızda istediğiniz zaman **Sil**. Bir kez **Herkesten silinsin mi?** diye sorar ve mesaj daha sonra gruptaki herkes için **Bu mesaj silindi** olarak görünür.",
-            "Başkasının mesajında koordinatörler için **Kaldır**. Bir kez sorar ve mesaj daha sonra **Bir koordinatör tarafından kaldırıldı** olarak görünür. Kendi mesajınız **Kaldır** değil, **Sil** işlemidir."
+            "Başkasının mesajında koordinatörler için **Kaldır**. Bir kez sorar ve mesaj daha sonra **Bir koordinatör tarafından kaldırıldı** olarak görünür. Kendi mesajınız **Kaldır** değil, **Sil** işlemidir.",
+            "Başka herhangi birinin mesajında **Bildir** (bir bayrak). Bir neden seçin, isterseniz birkaç sözcük ekleyin ve **Bildirimi gönder**'e dokunun. Topluluğunuzun moderatörleri yalnızca o mesajı (varsa fotoğrafıyla birlikte) ve onu kimin gönderdiğini alır; sohbetten başka hiçbir şey almaz. Bkz. \"Sorun bildirme\"."
           ]
         },
         {
           "type": "p",
-          "text": "Yazarlarının sildiği art arda iki veya daha fazla mesaj tek bir satır olarak gösterilir, örneğin **3 mesaj silindi**. Bir koordinatörün kaldırdığı iki veya daha fazlası **Bir koordinatör tarafından kaldırılan 3 mesaj** olarak gösterilir."
+          "text": "Yazarlarının sildiği art arda iki veya daha fazla mesaj tek bir satır olarak gösterilir, örneğin **3 mesaj silindi**. Bir koordinatörün kaldırdığı iki veya daha fazlası **Bir koordinatör tarafından 3 mesaj kaldırıldı** olarak gösterilir."
         },
         {
           "type": "p",
-          "text": "Kendi mesajınızın altında: gönderilirken bir saat, grubun sunucusuna ulaştığında bir onay işareti veya gönderilemediyse **! iletilmedi** — **Yeniden Gönder** veya **Sil** için buna dokunun. Bir grupta mavi çift onay işareti yoktur: bir grubun tek bir okuyucusu yoktur."
+          "text": "Kendi mesajınızın altında: gönderilirken bir saat, grubun sunucusuna ulaştığında bir onay işareti veya gönderilemediyse **! iletilmedi** — **Yeniden gönder** veya **Vazgeç** için buna dokunun ya da web uygulamasında mesajın üzerindeki **Yeniden deneyin** veya **Vazgeç** seçeneğini kullanın. Bir grupta mavi çift onay işareti yoktur: bir grubun tek bir okuyucusu yoktur."
         },
         {
           "type": "p",
-          "text": "Grup sohbetinde fotoğraf gönderilemez ve grupta bir anlaşma başlatılamaz. Her ikisi de iki kişi arasındaki sohbete aittir. Bkz. \"Mesajlar\"."
+          "text": "Kilitli bir grup sohbetinde, telefonda ve web'de, mesaj başına bir fotoğraf gönderebilirsiniz, açıklamalı veya açıklamasız. Fotoğraflar en uzun kenarı en fazla 800 px olacak şekilde küçültülür. Bir fotoğrafı tam ekran açmak için ona dokunun, telefonda ve web'de. Grup sohbetindeki fotoğraflar yazılar gibi şifrelenir: onları yalnızca grubun üyeleri açabilir ve yalnızca grupta bulundukları süre için (yeni gelen biri katılmadan önceki fotoğrafları görmez; çıkarılan bir üye sonrasındakilerin hiçbirini görmez). Açılamayan bir fotoğraf, örneğin başka birinin sunucuda değiştirdiği bir fotoğraf, **🔒 Görsel kullanılamıyor** olarak görünür. Fotoğraflı bir mesaj düzenlenemez. Her mesaj gibi silinebilir (yazarı siler; bir koordinatör kaldırabilir), telefonda ve web'de."
         },
         {
           "type": "p",
-          "text": "Bir **gözlemci** sohbeti okuyabilir ancak içine yazamaz, tepki veremez veya yanıtlayamaz."
+          "text": "Kilitli bir grup sohbetinde, telefonda ve web uygulamasında sesli mesaj da gönderebilirsiniz: telefonda mikrofonu basılı tutun ve göndermek için bırakın; web uygulamasında başlatmak için ona tıklayın. Bkz. \"Sesli mesajlar\"."
         },
         {
           "type": "p",
-          "text": "Yanıt, tepkiler, düzenleme ve silme için topluluğunuzun sunucusunun güncel olması gerekir. Yalnızca sizinki güncel değilse uygulama **Bu toplulukta henüz mevcut değil** der — bu durum sunucuyla ilgilenen kişiye iletilmeye değerdir."
+          "text": "Grup sohbetinde bir anlaşma başlatılamaz: anlaşmalar iki kişi arasındaki sohbete aittir. Bkz. \"Mesajlar\"."
+        },
+        {
+          "type": "p",
+          "text": "Bir **gözlemci** sohbeti okuyabilir ancak içine yazamaz, tepki veremez veya yanıtlayamaz. Bir mesajı bildirebilir."
+        },
+        {
+          "type": "p",
+          "text": "Yanıt, tepkiler, düzenleme ve silme için topluluğunuzun sunucusunun güncel olması gerekir. Yalnızca sizinki güncel değilse uygulama **Bu toplulukta henüz kullanılamıyor** der — bu durum sunucuyla ilgilenen kişiye iletilmeye değerdir."
         },
         {
           "type": "p",
@@ -4247,7 +4775,7 @@
         },
         {
           "type": "p",
-          "text": "Telefonda, **Ortak** içinde, **Gruplar** altında, **Katılabileceğiniz gruplar** içinde olmadığınız grupları listeler. Listenin üzerindeki düğmelerle onları türlerine göre filtreleyin. Web uygulamasında **Gruplar**, görebildiğiniz her grubu rolünüzle işaretlenmiş olarak listeler; **Gruplarım** yalnızca sizinkileri gösterir. Her biri açıklamasının başlangıcını gösterir. Tamamını okumak için bir grubu açın, ardından:"
+          "text": "**Ortak** içinde, **Gruplar** altında, içinde bulunduğunuz gruplar **Senin** altında en başta yer alır. Bunların altında liste, katılabileceklerinizi neyin gösterildiğini adlandıran bir başlıkla gösterir (örneğin **Buradaki gruplar, projeler ve girişimler**; bu başlık **Tümü**, **Projeler**, **Girişimler** ve **Sohbet grupları** filtreleriyle değişir). Her biri açıklamasının başlangıcını gösterir. Tamamını okumak için bir grubu açın, ardından:"
         },
         {
           "type": "ul",
@@ -4266,7 +4794,7 @@
         },
         {
           "type": "p",
-          "text": "Telefonda Fasulyesi olmayan yerel bir topluluğun **Ortak** sekmesi yoktur. Orada **Sohbet**'e, ardından **Gruplar**'a ve ardından **Grup bul**'a dokunun: aynı listeyi açar. Henüz hiçbir grupta değilseniz bağlantı **Katılacak bir grup bul** şeklindedir. Küresel topluluğun **Ortak** sekmesi vardır: grupları orada, yerel bir topluluk örneğinin altında yer alır (bkz. \"Fasulye ve küresel topluluk\")."
+          "text": "Telefonda Fasulyesi ve Kararları olmayan yerel bir topluluğun **Ortak** sekmesi yoktur. Orada **Sohbet**'e, ardından **Gruplar**'a ve ardından **Grup bul**'a dokunun: aynı listeyi açar. Henüz hiçbir grupta değilseniz bağlantı **Katılmak için bir grup bul** şeklindedir. Kararlar açıksa **Ortak** sekmesi Kararlar ve gruplar için kalır. Küresel topluluğun **Ortak** sekmesi vardır: grupları orada, yerel bir topluluk örneğinin altında yer alır (bkz. \"Fasulye ve küresel topluluk\")."
         },
         {
           "type": "p",
@@ -4282,20 +4810,25 @@
         },
         {
           "type": "p",
-          "text": "Davet edildiğiniz bir grup telefon uygulamasında **Ortak** içinde, **Gruplar** altında **DAVET EDİLDİ** olarak işaretlenmiş şekilde gösterilir. Telefonda **Ortak** sekmesi olmayan bir toplulukta, **Sohbet** içinde **Grup bul** altındadır. Daveti görmek için üzerine dokunun: sizi kimin davet ettiği, grubun ne olduğu, kimlerin içinde olduğu (yalnızca davetle girilen bir grup için kaç kişi olduğu) ve sohbetini kimlerin okuyabileceği. Telefonda:"
+          "text": "Biri sizi bir gruba davet ettiğinde telefonunuza \"Bir gruba katılmaya davet edildin.\" bildirimi gelir ve **Sana ihtiyacı var** daveti gösterir: Ana Sayfa'da ve, telefonda ve web uygulamasında, üstte bir simge olarak (bir zarf). Daveti açmak için bildirime veya satıra dokunun. Siz katılana ya da hayır diyene veya koordinatör onu geri alana kadar **Sana ihtiyacı var** içinde kalır. Bu bildirim **Doğrudan Mesajlar** bildirimlerinizle birlikte gelir, bu yüzden onları kapatırsanız gelmez."
+        },
+        {
+          "type": "p",
+          "text": "Davet edildiğiniz bir grup ayrıca **Ortak** içinde, **Gruplar** altında **DAVET EDİLDİ** olarak işaretlenmiş şekilde gösterilir. Telefonda **Ortak** sekmesi olmayan bir toplulukta, **Sohbet** içinde **Grup bul** altındadır. Daveti görmek için üzerine dokunun: sizi kimin davet ettiği, grubun ne olduğu, kimlerin içinde olduğu (yalnızca davetle girilen bir grup için kaç kişi olduğu) ve sohbetini kimlerin okuyabileceği. Telefonda:"
         },
         {
           "type": "ul",
           "items": [
             "**Gruba katıl** seçeneğine dokunun. Sohbetine geçersiniz.",
             "Daha sonra karar vermek için **Şimdi değil** seçeneğine dokunun. Davet kalır.",
-            "**Bu davet artık açık değil** yazıyorsa geri çekilmiştir. Sizi davet eden kişiden tekrar davet etmesini isteyin.",
+            "Hayır demek için **Daveti reddet**'e dokunun. Uygulama bir kez daha sorar, ardından davet **Sana ihtiyacı var** içinden de kaldırılır. Sizi davet eden kişi sizi yeniden davet edebilir.",
+            "**Bu davet artık geçerli değil** yazıyorsa geri çekilmiştir. Sizi davet eden kişiden tekrar davet etmesini isteyin.",
             "**Bu grup açılamadı** yazıyorsa telefonunuz topluluğunuzun sunucusuna ulaşamamıştır. **Tekrar dene** seçeneğine dokunun."
           ]
         },
         {
           "type": "p",
-          "text": "Web uygulaması henüz davetleri işaretlemez. Grubu **Ortak** içinde, **Gruplar** altında açın ve **Daveti kabul et** seçeneğine dokunun. Gruba katılırsınız ve grubun sayfasında kalırsınız."
+          "text": "Web uygulamasında Ana Sayfa'daki **Sana ihtiyacı var** içindeki satıra veya **Ortak** içinde, **Gruplar** altında **DAVET EDİLDİ** olarak işaretlenmiş gruba dokunun ve **Daveti kabul et** seçeneğine dokunun. Gruba katılırsınız ve grubun sayfasında kalırsınız. Hayır demek için onun altındaki **Daveti reddet**'e dokunun."
         },
         {
           "type": "h2",
@@ -4311,7 +4844,11 @@
         },
         {
           "type": "p",
-          "text": "Bir koordinatör grupla ilgilenir. Grubu kim oluşturduysa onun **baş koordinatörü**dür ve grubun kartında adı **Baş koordinatör: Ali** şeklinde belirtilir. Üye listesinde satırları **LİDER** olarak işaretlenir."
+          "text": "Bir koordinatör grupla ilgilenir. Grubu kim oluşturduysa onun **baş koordinatör**üdür ve grubun kartında adı **Baş koordinatör: Ali** şeklinde belirtilir. Üye listesinde satırları **LİDER** olarak işaretlenir."
+        },
+        {
+          "type": "p",
+          "text": "Herhangi bir koordinatör grubun resmini değiştirebilir: grubu açın (telefonda, sohbetinin **⋮** menüsündeki **Grup bilgisi**) ve **Resmi değiştir**'e dokunun (web uygulamasında ayrıca **Fotoğraf seç**). Bir grubun her zaman bir resmi olur; değiştirilebilir, asla kaldırılamaz."
         },
         {
           "type": "p",
@@ -4337,7 +4874,7 @@
         },
         {
           "type": "p",
-          "text": "Bir koordinatör bir ilanı ilanın kendisinden, telefonda ise bir mesajı sohbetin içinden kaldırır. Bir grubun adı ve açıklaması henüz uygulamada değiştirilemez."
+          "text": "Bir koordinatör bir ilanı ilanın kendisinden, bir mesajı da sohbetin içinden kaldırır. Bir grubun adı ve açıklaması henüz uygulamada değiştirilemez."
         },
         {
           "type": "p",
@@ -4411,7 +4948,7 @@
         },
         {
           "type": "p",
-          "text": "Bir başlık verin ve nedenini belirtin, ardından **Oylamayı başlat** seçeneğine dokunun. Bir oylama asla Fasulye taşımaz: bir grup hiç Fasulye tutmaz. Topluluktaki kimsenin konumunu da değiştiremez; bunun için bir topluluk Kararı gerekir."
+          "text": "Bir başlık verin ve nedenini belirtin, ardından **Oylamayı aç** seçeneğine dokunun. Bir oylama asla Fasulye taşımaz: bir grup hiç Fasulye tutmaz. Topluluktaki kimsenin konumunu da değiştiremez; bunun için bir topluluk Kararı gerekir."
         },
         {
           "type": "p",
@@ -4427,7 +4964,7 @@
         },
         {
           "type": "p",
-          "text": "**Haber verilmesi.** Oylamadaki herkes (öneren kişi hariç), grubun sohbetini sessize almadılarsa veya sohbet bildirimlerini kapatmadılarsa açıldığında bir bildirim alır. Hiçbir kişinin ve hiçbir grubun adını vermez: **Gruplarınızdan birinde bir oylama başladı.** yazar. Üzerine dokunun ve grup **Kararlar** bölümünde açılır. Ana Sayfa'da henüz kullanmadığınız açık bir oylama **Sana ihtiyacı var** altında görünür ve o da grubu açar."
+          "text": "**Haber verilmesi.** Oylamadaki herkes (öneren kişi hariç), grubun sohbetini sessize almadılarsa veya sohbet bildirimlerini kapatmadılarsa açıldığında bir bildirim alır. Hiçbir kişinin ve hiçbir grubun adını vermez: **Gruplarından birinde bir oylama açıldı.** yazar. Üzerine dokunun ve grup **Kararlar** bölümünde açılır. Ana Sayfa'da henüz kullanmadığınız açık bir oylama **Sana ihtiyacı var** altında görünür ve o da grubu açar."
         },
         {
           "type": "p",
@@ -4435,7 +4972,7 @@
         },
         {
           "type": "p",
-          "text": "**Kapatılmış bir grup** sayfasında **Kapalı** yazar ve \"Grup üyelerinin oylamasıyla kapatıldı. Sohbeti okunmak üzere duruyor.\" satırı yer alır. Sohbeti, oylamaları ve içinde kimlerin olduğu okunmak üzere orada kalır; yeni hiçbir şey eklenemez."
+          "text": "**Kapatılmış bir grup** sayfasında **Kapandı** yazar ve \"Grup üyelerinin oylamasıyla kapatıldı. Sohbeti okunmak üzere duruyor.\" satırı yer alır. Sohbeti, oylamaları ve içinde kimlerin olduğu okunmak üzere orada kalır; yeni hiçbir şey eklenemez."
         },
         {
           "type": "h2",
@@ -4534,11 +5071,318 @@
       ]
     },
     {
+      "slug": "contacts",
+      "title": "Özel kişi listeniz",
+      "summary": "Yalnızca sizin açabildiğiniz bir kişi listesi; herhangi bir telefonda veya tarayıcıda ve üyesi olduğunuz her toplulukta. İnsanları listeye getirme, onları davet etme ve topluluğunuzun sunucusunun neleri görüp neleri göremediği.",
+      "help": "Özel kişi listeniz. Listeyi yalnızca siz açabilirsiniz. İnsanları telefonunuzdan veya bir kişi dosyasından getirin, birini elle ekleyin ya da davet edin.",
+      "sourceHash": "feb5f08e450fe4f9",
+      "source-hash": "feb5f08e450fe4f9",
+      "section": "talk",
+      "related": [
+        "messages",
+        "people",
+        "blocking",
+        "privacy",
+        "recovery",
+        "leaving-or-deleting"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Nedir"
+        },
+        {
+          "type": "p",
+          "text": "Kişi listeniz hesabınıza aittir; ne bir telefona ne de tek bir topluluğa. Herhangi bir telefonda veya tarayıcıda, topluluklarınızdan herhangi birinde oturum açın, liste orada olur. İsteğe bağlıdır: ilk kişiyi ekleyene kadar ne telefonunuzda ne de herhangi bir sunucuda hiçbir şey yoktur."
+        },
+        {
+          "type": "p",
+          "text": "Arkadaşlarla aynı şey değildir. Bir arkadaş tek bir topluluğa aittir ve onu eklediğinizi görür. Kişileriniz özeldir: listenizde olduğu kimseye söylenmez ve liste BeanPool'da olmayan kişileri de içerebilir. Bkz. \"Kişiler ve arkadaşlar\"."
+        },
+        {
+          "type": "h2",
+          "text": "Açma"
+        },
+        {
+          "type": "p",
+          "text": "**Sohbet**'e dokunun."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Telefonda:** arama kutusunun bulunduğu satırda, kalemin yanındaki kişiler düğmesine dokunun. Siz onu kullanana ya da kapatana kadar, o satırın altında **Kişilerinizi de yanınızda getirin.** yazan bir satır, yanında **Kişileri içe aktar** ve ⓘ ile görünür.",
+            "**Web uygulamasında:** **✉️ Yeni Doğrudan Mesaj** düğmesinin yanındaki **👥 Kişileri içe aktar** düğmesine dokunun. Listenizde biri olduğunda **👥 Kişiler** yazar. Yanındaki ⓘ listenin nasıl saklandığını anlatır."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Her iki uygulamada da **Yeni Mesaj** ekranının ilk satırı da onu açar."
+        },
+        {
+          "type": "h2",
+          "text": "İnsanları getirme"
+        },
+        {
+          "type": "p",
+          "text": "**Kişiler** ekranında **＋ Ekle**, **İçe aktar** ve **⋯** vardır."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Bu telefonun kişilerinden** (telefon uygulaması): **İçe aktar**'a, ardından **Bu telefonun kişilerinden** seçeneğine dokunun. Telefonunuz ancak o zaman BeanPool'un kişilerinizi görüp göremeyeceğini sorar. BeanPool onları yalnızca okur, asla değiştirmez ve bir kez okur: onları izlemez. Daha sonra yeni kişileri getirmek için tekrar **İçe aktar**'a dokunun. Hayır derseniz bir kişi dosyası seçebilir veya insanları elle ekleyebilirsiniz.",
+            "**WhatsApp**'ın kendi dışa aktarması yoktur: telefonunuzun kişilerini kullanır, bu yüzden onları içe aktarmak bunları da getirir. Yalnızca WhatsApp içinde kaydettiğiniz kişiler telefonunuzun kişilerinde değildir: önce onları WhatsApp'ta telefonunuza kaydedin.",
+            "**Bir kişi dosyasından (.vcf):** izin gerekmez. Bir web sayfası telefonunuzun kişilerini okuyamaz, bu yüzden web uygulamasında yol budur: kişilerinizi bir dosya olarak dışa aktarın, sonra dosyayı getirin. Telefondaki **Kişi dosyasını nasıl dışa aktarırım?** ve web uygulamasının İçe aktar sayfası, Android telefon, iPhone ve Google Contacts için adımları gösterir. Dosya telefonunuzda veya tarayıcınızda okunur. Yüklenmez.",
+            "**Bu telefonun kişilerinden seç:** bunu sunan bir telefon tarayıcısında, örneğin Android'de Chrome'da, web uygulaması bu düğmeyi gösterir. Tarayıcınız kişilerinizi gösterir ve kimleri getireceğinizi siz işaretlersiniz.",
+            "**Elle:** **＋ Ekle**, ardından bir ad, bir telefon numarası, bir e-posta ve bir not."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Herhangi bir şey eklenmeden önce **Kimleri getireceğini seç** ekranını görürsünüz; zaten listenizde olan kişiler ile numarası ve e-postası olmayan kayıtlar dışında herkes işaretlidir. İstediğinizin işaretini kaldırın, sonra **İçe aktar**'a dokunun. Ona dokunmadan önce hiçbir şey eklenmez ve telefonunuzdan veya tarayıcınızdan hiçbir şey çıkmaz."
+        },
+        {
+          "type": "p",
+          "text": "En fazla 2,000 kişi tutabilirsiniz. Her biri bir ad, en fazla 5 numara, en fazla 3 e-posta ve bir not tutar. Bir dosyadaki fotoğraflar, adresler ve doğum günleri dışarıda bırakılır."
+        },
+        {
+          "type": "h2",
+          "text": "BeanPool'daki kişiler"
+        },
+        {
+          "type": "p",
+          "text": "Listenizin iki bölümü vardır: **BeanPool'da** ve **Henüz BeanPool'da değil**. BeanPool telefon numaralarını asla eşleştirmez, bu yüzden içe aktarmadan sonra herkes **Henüz BeanPool'da değil** altındadır. Bir kişi yalnızca sizin kendi elinizle **BeanPool'da** bölümüne geçer:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Web uygulamasında,** bir üyenin profilinde **＋ Kişilerime ekle**'ye dokunun. Verdiğiniz ad yalnızca sizin içindir ve ona söylenmez. Ad zaten listenizdeyse, aynı kişi olup olmadığı sorulur. Profil bundan sonra **Kişilerinizde şu adla** ve adı gösterir.",
+            "**Bir kişiye gönderdiğiniz davetle biri katıldığında** (aşağıda) ve siz onun olduğunu söylediğinizde.",
+            "**Telefonda,** **⋯**, ardından **Sohbet ettiklerimi ve arkadaşlarımı ekle**, bulunduğunuz toplulukta sohbet ettiğiniz veya arkadaş olarak eklediğiniz herkesi ekler."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**BeanPool'da** altında **Mesaj** bir sohbet açar. Kişi diğer topluluklarınızdan birindeyse düğme onun adını söyler: telefon sizi oraya geçirmeyi önerir, web uygulaması da o topluluğun web uygulamasını açar. Engellediğiniz bir üyede **Engellendi** ve **Engeli Kaldır** görünür. Birini engellemek onu kişilerinizden çıkarmaz, kişilerinizden çıkarmak da engeli kaldırmaz. Kişilerinizde olmak kimsenin mesaj isteklerini aşmasına izin vermez."
+        },
+        {
+          "type": "h2",
+          "text": "Birini davet etme"
+        },
+        {
+          "type": "p",
+          "text": "**Henüz BeanPool'da değil** altındaki birinde **Davet et**'e dokunun. Bir kişi için tek davettir ve bir kez, 30 gün boyunca işe yarar. Onu kendi uygulamalarınızdan gönderin: **Paylaş**, **Kısa mesaj** (telefonda, numarası olduğunda), **E-posta** (web uygulamasında, e-postası olduğunda) veya **Kopyala**. BeanPool kendisi hiçbir şey göndermez. Davet not taşımaz: adı, numarası ve e-postası topluluğunuzun sunucusuna gönderilmez. Satır daha sonra onu ne zaman davet ettiğinizi söyler."
+        },
+        {
+          "type": "p",
+          "text": "Herkesi davet etmek için bir düğme yoktur: her davet bir kişi içindir ve sizin tarafınızdan gönderilir."
+        },
+        {
+          "type": "p",
+          "text": "Biri o davetle katıldığında satır, onun olup olmadığını sorar. Bağlantılar başkalarına iletilir, bu yüzden varsaymaz, sorar. **Evet** onu **BeanPool'da** bölümüne taşır. **Hayır** kişiyi olduğu gibi bırakır: daveti başkası kullanmıştır ve bu bir sorunsa bir yöneticiye söyleyin."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Yalnızca yöneticilerin insanları davet ettiği bir toplulukta düğme, bunun yerine bir yöneticiye sorar; olağan istekle. Yöneticiler orada yazdığınız ilk adı görecektir.",
+            "Küresel topluluk davet kabul etmez. Orada bunun yerine bağlantısını paylaşabilirsiniz. Bkz. \"BeanPool'a Katılma\".",
+            "Daveti hâlâ açıkta olan bir kişiyi kaldırmak **Gönderdiğim daveti de iptal et** seçeneğini sunar."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Nerede saklanır"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Listeniz telefonunuzda veya tarayıcınızda hesabınızın anahtarıyla kilitlidir; bu, 12 kelimenizin oluşturduğu anahtardır. Onu yalnızca siz açabilirsiniz.",
+            "Topluluklarınızın her biri sizin için kilitli bir kopya tutar. O sunucuları işletenler onu okuyamaz ve sizden başka kimse sizin adınıza bir tane oluşturamaz. Yalnızca misafir olarak göz attığınız bir topluluk hiçbir şey almaz.",
+            "**Kişiler** ekranının altı listenizin nerede saklandığını söyler; örneğin **Bu telefonda ve şurada saklanıyor:** ve topluluklarınızın adları. Bir değişiklikten sonra listeniz topluluklarınıza gitmeden önce 15 dakikaya kadar bekler, bu yüzden bir kaydın zamanı az önce ne yaptığınızı göstermez.",
+            "Telefon uygulaması topluluklarınızın her birini güncel tutar. Web uygulaması yalnızca web uygulamasını açtığınız topluluğa kaydeder.",
+            "Bir topluluğun sahipleri kişi listelerini tutmamayı seçebilir. O zaman ekranın altı o topluluğun kişi listelerini tutmadığını söyler ve listeniz telefonunuzda ve diğer topluluklarınızda kalır.",
+            "Yeni bir telefonda veya yeni bir tarayıcıda, hesabınız oraya gelir gelmez listeniz topluluklarınızın kopyalarından geri gelir: **Kişileriniz geri geldi** ve kaç kişi olduğu.",
+            "Web uygulamasında **Çıkış Yap** listeyi o tarayıcıdan siler. En son değişiklikleriniz topluluğunuza henüz ulaşmadıysa Ayarlar önce bunu söyler ve **Şimdi kaydet** seçeneğini sunar. Telefonda çıkış yaptığınızda kilitli liste hesabınızın altında kalır ve telefondaki başka hiç kimse onu açamaz.",
+            "**⋯**, ardından **Bir kopyayı dosya (.vcf) olarak kaydet**, tüm listenizi istediğiniz yere götürmeniz için size verir. O dosya kilitli değildir: ona sahip olan herkes okuyabilir. Güvenli bir yerde saklayın."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Topluluğunuzun sunucusunun neleri görüp neleri göremediği"
+        },
+        {
+          "type": "p",
+          "text": "Listenizdeki adları, numaraları, e-postaları veya notları ve bunlardan hangilerinin BeanPool üyesi olduğunu göremez. Listenizdeki hiç kimseye söylenmez."
+        },
+        {
+          "type": "p",
+          "text": "Görebildikleri:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "orada bir liste tuttuğunuzu ve yaklaşık ne kadar uzun olduğunu: 16 KB'lık adımlarla, asla kişi sayısı olarak değil;",
+            "ne zaman kaydedildiğini, o bekleme süresi kadar az çok;",
+            "açıkta yaptıklarınızı, her zaman görebildiği gibi: bir davet oluşturduğunuzu (asla kimin için olduğunu değil), onunla kimin katıldığını ve kime mesaj attığınızı."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Kopyanızı reddedebilir, silebilir veya daha eski birini geri verebilir. Onu okuyamaz veya sizin adınıza bir tane oluşturamaz. Daha eski bir kopya, telefonunuzun veya tarayıcınızın zaten sahip olduğu bir değişikliği geri alamaz; topluluklarınızdan biri tarafından daha eski bir kopya verilen yeni bir telefon, daha yenisini başka bir topluluktan alır."
+        },
+        {
+          "type": "p",
+          "text": "Web uygulamasında kilitleme işini, topluluğunuzun sunucusunun tarayıcınıza gönderdiği uygulama yapar; bu yüzden dürüst olmayan bir sunucu, açılmış listenizi sızdıran bir uygulama gönderebilir. Telefon uygulaması uygulama mağazasından gelir. Aynısı web uygulamasındaki sohbetler için de geçerlidir: bkz. \"Mesajlar\"."
+        },
+        {
+          "type": "p",
+          "text": "İki kişi arasındaki sohbetler ve grup sohbetleri her zaman uçtan uca şifrelidir: açılacak bir şey yoktur. Etkinlik sohbetleri ve girişim sohbetleri öyle değildir: topluluğunuzun sunucusu bunları okuyabilir."
+        },
+        {
+          "type": "h2",
+          "text": "İnsanları kaldırma"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Bir kişiye dokunun, ardından **Kişilerden kaldır**. Kimseye söylenmez. Sohbetleriniz ve varsa arkadaşlığınız olduğu gibi kalır.",
+            "**⋯**, ardından **Herkesi kaldır**, listenizi her cihazda ve her topluluğun kopyasında boşaltır: her topluluğun kopyası, telefonunuz veya tarayıcınız oraya bir sonraki kaydedişinde boş bir kilitli liste olur. Bunu geri alamazsınız, bu yüzden onlara ihtiyaç duyabilecekseniz önce bir kopyayı dosya olarak kaydedin."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Telefonunuzu kaybederseniz"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "12 kelimeniz, bağlı bir oturum açma hesabı veya topluluğunuzun yöneticilerinin hesabınızı geri getirmesi, hepsi size aynı anahtarı verir, bu yüzden listeniz hesabınızla birlikte geri gelir.",
+            "Telefonunuzu ve 12 kelimenizi kaybederseniz ve oturum açma hesabınız ya da sizi geri getirebilecek bir yöneticiniz yoksa, kişi listeniz bir daha açılamaz. Bir kopyayı dosya olarak kaydetmek buna karşı korur.",
+            "Bir yönetici sizin anahtarınızı yenilerse yeni bir anahtar alırsınız ve listeniz eskisiyle kilitliydi. Anahtarınızı yenileyen topluluk o eski kilitli listeyi bir yıl saklar. Telefonda **Kişiler** şunu söyler: **Kişileriniz eski anahtarınızla kilitli. Eski 12 kelimenizi bir gün bulursanız onları buradan açabilirsiniz.** **Eski 12 kelimemle aç** onu yeni listenize getirir ve **Sil** onu kalıcı olarak siler. Web uygulaması aynısını söyler ve açmak için sizi telefon uygulamasına yönlendirir. Bir yıl sonra silinir.",
+            "Anahtar yenileme sohbetlerinizi ve arkadaşlarınızı yeni anahtarınıza taşır, bu yüzden telefonda **Sohbet ettiklerimi ve arkadaşlarımı ekle** o kişileri geri getirir. Telefonunuzdan tekrar içe aktarabilirsiniz de."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Bir toplulukta hesabınızı silerseniz veya o topluluk sizi çıkarırsa, o topluluk kopyasını siler. Telefonunuz ve diğer topluluklarınız kendi kopyalarını tutar. Bkz. \"Ayrılma veya hesabı silme\"."
+        }
+      ]
+    },
+    {
+      "slug": "other-communities",
+      "title": "Diğer topluluklardaki kişiler",
+      "summary": "Başka bir topluluğa ait birine mesaj gönderin. Adres kartınız, insanların size ulaşmasını sağlayan anahtarlar, birini tam adıyla bulmak ve her topluluğun neleri sakladığı.",
+      "help": "Adres kartınızı gösterin ya da buna izin verdiyse birini tam adıyla bulun. Size gelen ilk mesaj bir istektir: kabul edip etmeyeceğinizi siz seçersiniz.",
+      "sourceHash": "10e6343765465d89",
+      "source-hash": "10e6343765465d89",
+      "section": "talk",
+      "related": [
+        "messages",
+        "contacts",
+        "blocking",
+        "privacy",
+        "communities"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Nedir"
+        },
+        {
+          "type": "p",
+          "text": "Başka bir BeanPool topluluğuna ait birine, o topluluğa katılmadan yazabilirsiniz. Mesajları onun topluluğu ile sizinki aranızda iletir. İlk mesajınız bir mesaj isteğidir: kendi topluluğunuzdan bir üyede olduğu gibi, kabul edip etmeyeceğini o seçer."
+        },
+        {
+          "type": "p",
+          "text": "Bu yalnızca iki topluluğun da diğer topluluklardan mesaj aldığı yerde çalışır. Buna sahipleri karar verir. Sizinkinin almadığı yerde uygulama ne adres kartı ne de **Başka bir topluluktan biri** seçeneğini gösterir."
+        },
+        {
+          "type": "h2",
+          "text": "Adres kartınız"
+        },
+        {
+          "type": "p",
+          "text": "Adres kartınız, adınızı ve topluluğunuzu taşıyan bir QR kodu ve bir bağlantıdır. Onu gösterdiğiniz herkes, kendi topluluğundan size bir mesaj isteği gönderebilir."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Telefonda:** **Ayarlar**'ı, ardından **Adres kartım**'ı açın. **Kartımı göster**'e dokunup kodu gösterin ya da bağlantıyı göndermek için **Kartımı paylaş**'a dokunun.",
+            "**Web uygulamasında:** **Sohbet**'i, ardından **✉️ Yeni Doğrudan Mesaj**'ı, ardından **🌐 Başka bir topluluktan biri** seçeneğini açın. **Kartımı göster**'e, ardından **Bağlantıyı kopyala** ya da **Kartımı paylaş** düğmesine dokunun."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Kartın altında bir anahtar vardır: **Diğer topluluklardaki kişiler bu telefonda bana mesaj isteği gönderebilir** (web uygulamasında **bu tarayıcıda**). Kullandığınız her telefonun ya da tarayıcının kendi anahtarı vardır. Kapalıyken başka bir topluluktan hiç kimse size orada ulaşamaz."
+        },
+        {
+          "type": "h2",
+          "text": "Adınızla bulunmak"
+        },
+        {
+          "type": "p",
+          "text": "Kart olmadan, **Diğer topluluklardaki kişiler beni adımla bulabilir** anahtarını açmadıkça başka bir topluluktan hiç kimse sizi bulamaz. Adres kartınızın altındadır ve siz açana kadar kapalıdır. Onu açmak, bu telefon ya da tarayıcı için yukarıdaki anahtarı da açar."
+        },
+        {
+          "type": "p",
+          "text": "Bundan sonra başka bir topluluktan biri adınızı burada kullandığınız şekliyle tam olarak yazarsa adres kartınızı alır ve size bir mesaj isteği gönderebilir. Kimse bir ad listesi göremez ve kimse adın bir kısmıyla arama yapamaz."
+        },
+        {
+          "type": "h2",
+          "text": "Birine yazmak"
+        },
+        {
+          "type": "p",
+          "text": "**Sohbet**'te **Yeni Mesaj**'ı (kalem düğmesi; web uygulamasında **✉️ Yeni Doğrudan Mesaj**), ardından **Başka bir topluluktan biri** seçeneğini açın."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Onun kartı:** **Kart tara**'ya dokunup kamerayı kartındaki QR koduna tutun ya da size gönderdiği bağlantıyı **Kart bağlantısını yapıştır** altına yapıştırın, sonra **Kartı oku**'ya dokunun. Web uygulamasında **Kart tara** yalnızca tarayıcının QR kodu okuyabildiği yerde görünür.",
+            "**Onun adı:** **Başka bir topluluktan biri** altında **Topluluğunun adresi** alanına, ardından **Tam adı** alanına yazın ve **Bul**'a dokunun. Yalnızca evet diyen kişiler bulunabilir.",
+            "O adla kimse yoksa ya da kişi evet dememişse aynı satırı görürsünüz: **Burada bu adla mesaj alan kimse yok.** Hangisi olduğunu asla söylemez.",
+            "Günde 10 ad arayabilirsiniz. Bir ad en fazla 60 karakterdir."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Kartında adı ve topluluğu görünür. Başka bir topluluktan gelen ad, kişinin kendi söylediğidir ve burada hiçbir zaman kontrol edilmez. Bu yüzden hem kartta hem de onunla sohbetinizde topluluğun yanında her zaman **ad burada doğrulanmadı** yazar. **İlk mesajınız** alanına yazın, sonra **Mesaj isteği gönder**'e dokunun."
+        },
+        {
+          "type": "p",
+          "text": "Sohbet, sohbet listenizde adının altında topluluğuyla görünür. Onun topluluğu mesajı alana kadar mesajınızda **Topluluğunu bekliyor** yazar."
+        },
+        {
+          "type": "h2",
+          "text": "Başka bir topluluktan gelen istek"
+        },
+        {
+          "type": "p",
+          "text": "Bir istek, kimin ve hangi topluluktan yazdığını gösterir: **‹topluluk› topluluğundan ‹ad› size mesaj göndermek istiyor.** Kabul etmedikçe gördüğünüzü bilmez. Yanıt vermek için **Kabul et**'e, hayır demek için **Reddet**'e dokunun ya da **Engelle**'yi seçin."
+        },
+        {
+          "type": "p",
+          "text": "Her sohbette olduğu gibi bir mesajı bildirebilirsiniz. \"Sorun bildirme\" ve \"Birini engelleme\" bölümlerine bakın."
+        },
+        {
+          "type": "h2",
+          "text": "Her topluluğun sakladıkları"
+        },
+        {
+          "type": "p",
+          "text": "Hiçbir topluluk bu sohbetlerin bir kopyasını saklamaz. Her mesaj yalnızca onu alan telefonda ya da tarayıcıda tutulur. Telefonda, sohbette şu yazar: **Yalnızca bu telefonda tutulur. Topluluğunuz kopya tutmaz.** Bu yüzden yeni bir telefonda ya da 12 kelimenizle kurulmuş bir telefonda bu sohbetlerdeki önceki mesajlarınız olmaz."
+        },
+        {
+          "type": "p",
+          "text": "Her mesaj, onu gönderen telefonda ya da tarayıcıda, yazıldığı tek kişi için kilitlenir: hiçbir topluluk onu okuyamaz. İki topluluk, aranızda bir mesajın geçtiğini ve ne zaman geçtiğini görür; tıpkı topluluğunuzun kendi içindeki bir mesaj için gördüğü gibi."
+        }
+      ]
+    },
+    {
       "slug": "event-chat",
       "title": "Etkinlik odası",
       "summary": "Etkinliğin ev sahibi ve katılan herkesle sohbet edin.",
-      "sourceHash": "5db33c065b67e6b8",
-      "source-hash": "5db33c065b67e6b8",
+      "sourceHash": "6da207cb35f1e3c7",
+      "source-hash": "6da207cb35f1e3c7",
       "section": "talk",
       "related": [
         "events",
@@ -4562,8 +5406,8 @@
         {
           "type": "ul",
           "items": [
-            "Etkinliği açın ve **Etkinlik sohbetini aç** seçeneğine dokunun.",
-            "Veya **Sohbet** içinde, **Gruplar** altında, 📅 **Etkinlik** olarak işaretlenmiş şekilde bulun. Web uygulamasında diğer sohbetlerinizle birlikte **Sohbet** sekmesindedir."
+            "Etkinliği açın ve **Katılanlarla sohbet et** seçeneğine dokunun. Okumadığınız mesajlar olduğunda düğme kaç tane olduğunu gösterir, örneğin **3 yeni**.",
+            "Biri içine yazdıktan sonra, **Sohbet** içinde, **Gruplar** altında, 📅 **Etkinlik** olarak işaretlenmiş şekilde de yer alır. Web uygulamasında diğer sohbetlerinizle birlikte **Sohbet** sekmesindedir. O zamana kadar bu listelerde yer almaz: onu etkinlikten açın."
           ]
         },
         {
@@ -4585,7 +5429,7 @@
         {
           "type": "ul",
           "items": [
-            "Etkinlik sohbetleri uçtan uca şifreli değildir. Düzenleyici, katılan herkes (düzenleyicinin kişileri içeri aldığı durumlarda, düzenleyicinin içeri aldıkları) ve topluluğunuzun sunucusunu işleten kişiler bunları okuyabilir. Sohbet, mesaj kutusunun üzerinde bunu belirtir.",
+            "Etkinlik sohbetleri uçtan uca şifreli değildir. Düzenleyici, katılan herkes (düzenleyicinin kişileri içeri aldığı durumlarda, düzenleyicinin içeri aldıkları) ve topluluğunuzun sunucusunu işleten kişiler bunları okuyabilir. Sohbet, mesaj kutusunun üzerinde bunu belirtir. Sunucu sohbeti okuyabildiği için etkinlik sohbetinde fotoğraf gönderilemez.",
             "Düzenleyici herhangi bir mesajı kaldırabilir. Mesaja dokunun, ardından **Kaldır** seçeneğine dokunun. Daha sonra \"düzenleyici tarafından kaldırıldı\" şeklinde görünür.",
             "Bir etkinliğin sohbetinde, bir kişiyle yapılan sohbetin veya bir grup sohbetinin aksine yanıtlama, tepki verme, düzenleme ve kendi mesajınızı silme özellikleri yoktur. Pişman olduğunuz bir şeyi kaldırmasını düzenleyiciden isteyin. Hesabınızı silerseniz burada yazdığınız her mesajda **Bu mesaj silindi** yazar.",
             "Etkinlik sona erdiğinde veya iptal edildiğinde sohbet salt okunur hale gelir. Tekrarlanan bir etkinliğin sohbeti tarihler arasında açık kalır: düzenleyici bir **Bitiş** ayarladıysa son tarihine kadar, ayarlamadıysa düzenleyici etkinliği iptal edene kadar açık kalır. Bitişten 30 gün sonra kaybolur."
@@ -4708,9 +5552,9 @@
     {
       "slug": "key-changed",
       "title": "Sohbette anahtarın değiştiği uyarısı çıkarsa",
-      "summary": "Sohbetin neden mesaj göndermeyi durdurduğu, anahtar kodunun kişiyle nasıl doğrulanacağı ve ne zaman devam edileceği.",
-      "sourceHash": "c6be30fdc4888113",
-      "source-hash": "c6be30fdc4888113",
+      "summary": "Değişen bir anahtarla ilgili gri satırın ne anlama geldiği, anahtar kodunun kişiyle nasıl kontrol edileceği ve Doğrulanmış olarak işaretle seçeneğinin ne yaptığı.",
+      "sourceHash": "d4dfaf863af532c6",
+      "source-hash": "d4dfaf863af532c6",
       "section": "talk",
       "related": [
         "messages",
@@ -4724,29 +5568,33 @@
         },
         {
           "type": "p",
-          "text": "İki kişi arasındaki her mesaj, yalnızca diğer kişinin telefonunun açabilmesi için kilitlenir. Adlarına değil, **anahtar**larına kilitlenir. Telefonunuz, sohbetinizi hangi anahtara kilitlediğini hatırlar."
+          "text": "İki kişi arasındaki her mesaj, yalnızca diğer kişinin telefonunun açabilmesi için kilitlenir. Adlarına değil, **anahtar**larına kilitlenir. Topluluğunuz hangi anahtarın o kişiye ait olduğunu listeler, telefonunuz da sohbetinizi hangi anahtara kilitlediğini hatırlar."
         },
         {
           "type": "p",
-          "text": "Topluluğunuz artık o kişi için farklı bir anahtar belirtiyorsa telefonunuz sessizce yeni anahtara göndermek yerine durur ve size haber verir. Sohbetin üst kısmında **\"Ben\" arkasındaki anahtar değişti.** uyarısını görürsünüz. Mesaj kutusu soluklaşır ve göndermenin duraklatıldığını belirtir."
-        },
-        {
-          "type": "p",
-          "text": "Onlarla önceki mesajlarınız genellikle daha önceki gibi okunmaya devam eder. Yeni geri yüklediğiniz veya yeniden kurduğunuz bir telefonda, yeni anahtardan gelen mesajlar siz karar verene kadar **Yeni anahtardan gönderildi. Siz devam ettikten sonra gösterilir.** şeklinde görünür."
-        },
-        {
-          "type": "p",
-          "text": "Bu durum telefon uygulamasındadır. Web uygulaması henüz anahtarları hatırlamaz."
+          "text": "Topluluğunuz o kişi için yeni bir anahtar listelediğinde telefonunuzun ne yapacağı tek bir şeye bağlıdır: onu bu telefonda doğrulanmış olarak işaretleyip işaretlemediğiniz."
         },
         {
           "type": "h2",
-          "text": "Neden olabilir"
+          "text": "Doğrulanmış olarak işaretlemediğiniz biri"
+        },
+        {
+          "type": "p",
+          "text": "Sohbet yeni anahtarla devam eder. Telefonunuz sohbete tek bir gri satır yazar, örneğin: **Ben adlı kişinin anahtarı değişti. Bu genellikle hesabına yeni bir telefonda yeniden girdiği anlamına gelir. Anahtar kodunu görmek için dokunun.**"
+        },
+        {
+          "type": "p",
+          "text": "Hiçbir şey duraklatılmaz, sohbet **Sohbet** içinde hiçbir etiket almaz ve önceki mesajlarınız okunmaya devam eder. Satır sizi uyarmak için değil, bilgilendirmek için oradadır. Anahtar kodunu görmek için ona dokunun."
+        },
+        {
+          "type": "h2",
+          "text": "Bir anahtar neden değişebilir"
         },
         {
           "type": "ul",
           "items": [
-            "**Yeni bir telefon aldılar ve anahtarlarını yenilediler.** Bu olağan nedendir. Eski anahtarları gitti, bu yüzden yeni bir anahtara sahipler.",
-            "**Bir şeyler ters gidiyor.** Bir topluluğun sunucusu her sohbette kimlerin olduğunu listeler. Mesajlarınızı okumak isteyen bir sunucu, arkadaşınızın adının arkasına başka birinin anahtarını koyabilir. Ad doğru görünür ancak anahtar doğru görünmez."
+            "**Hesabına yeni bir telefonda yeniden girdi.** Bu olağan nedendir. Bir yönetici hesabını yeni telefona taşıdı, bu yüzden yeni bir anahtarı var.",
+            "**Bir şeyler ters gidiyor.** Bir topluluğun sunucusu her sohbette kimlerin olduğunu listeler. Mesajlarınızı okumak isteyen bir sunucu, arkadaşınızın adının arkasına başka birinin anahtarını koyabilir. Ad doğru görünür ancak anahtar doğru değildir."
           ]
         },
         {
@@ -4755,21 +5603,17 @@
         },
         {
           "type": "h2",
-          "text": "Kişiyle anahtar kodunu kontrol edin"
+          "text": "Birinin anahtar kodunu kontrol edin"
         },
         {
           "type": "ul",
           "items": [
-            "Başlık bir kod gösterir: dörderli beş grup halinde 20 basamak.",
-            "Kişiden **Ayarlar**'ı, ardından **Hesap Koruması**'nı açmasını ve size **Anahtar kodum** bilgisini okumasını isteyin.",
-            "**Anahtar kodum** yalnızca telefon uygulamasındadır. Kişi yalnızca web uygulamasını kullanıyorsa bunu henüz size okuyamaz: telefon uygulamasını açana kadar **Şimdi değil** seçeneğine dokunun.",
+            "Sohbette üstteki **⋯** simgesine, ardından **Anahtar kodu** seçeneğine dokunun. Gri satıra dokunmak da onu açar.",
+            "Anahtar kodunu görürsünüz: dörderli beş grup halinde 20 basamak.",
+            "Kişiden size **Anahtar kodum** bilgisini okumasını isteyin. Telefon uygulamasında bu, **Ayarlar** içinde, **Hesap Koruması** altındadır. Web uygulamasında ise **Ayarlar** içinde, **Hesap ve Kimlik** altındadır.",
             "Bunu **şahsen veya kendileri olduğunu bildiğiniz bir telefon ya da görüntülü görüşmede** kontrol edin. BeanPool'daki bir mesajla kontrol etmeyin: anahtar yanlışsa yanıt veren kişi de yanlıştır.",
-            "Her basamak eşleşiyorsa **Ben ile kontrol ettim: Ayarlar'ındaki anahtar kodu bununla eşleşiyor** kutusunu işaretleyin, ardından **Yeni anahtarla devam et** seçeneğine dokunun."
+            "Her basamak eşleşiyorsa bu sohbet gerçekten onunladır. Ardından **Doğrulanmış olarak işaretle** seçeneğine dokunabilirsiniz."
           ]
-        },
-        {
-          "type": "p",
-          "text": "O andan itibaren mesajlarınız yeni anahtara gider. Başlık ve **Sohbet** içindeki sohbette bulunan **anahtar değişti** etiketi kaybolur ve önceki mesajlarınız okunmaya devam eder."
         },
         {
           "type": "p",
@@ -4777,91 +5621,47 @@
         },
         {
           "type": "h2",
-          "text": "Kod eşleşmezse veya kontrol edemiyorsanız"
+          "text": "Doğrulanmış olarak işaretle"
         },
         {
           "type": "p",
-          "text": "**Şimdi değil** seçeneğine dokunun. Hiçbir şey gönderilmez ve hiçbir şey değişmez. Sohbete daha sonra geri dönebilirsiniz."
+          "text": "**Doğrulanmış olarak işaretle**, telefonunuzun bu kişi için yeni bir anahtara göndermeden önce size sormasını sağlar. Ardından anahtar kodu ekranında **Doğrulandı ✓** görünür; sohbetin üst kısmında da, adının altındaki **🔒 Uçtan uca şifreli** yazısının yanında aynısı görünür."
         },
         {
           "type": "p",
-          "text": "Duraklatılmış bir sohbet, siz devam edene kadar duraklatılmış kalabilir. İçinde konuşmaya devam etmenin başka yolu yoktur: topluluğunuz ikiniz için tek bir sohbet tutar, bu nedenle aynı kişiyle yeni bir sohbet başlatmak bu aynı sohbeti açar."
+          "text": "İşaret yalnızca bu telefonda, bu topluluktaki bu sohbet için tutulur. Web uygulamasında yoktur ve topluluğun sohbet belleğini sıfırlamak (aşağıda) onu kaldırır."
+        },
+        {
+          "type": "p",
+          "text": "Geri almak için **Anahtar kodu** ekranını tekrar açın, **Doğrulamayı kaldır** seçeneğine dokunun ve yine **Doğrulamayı kaldır** ile onaylayın."
+        },
+        {
+          "type": "h2",
+          "text": "Doğrulanmış olarak işaretlediğiniz birinin anahtarı değişirse"
+        },
+        {
+          "type": "p",
+          "text": "Telefonunuz yeni anahtara göndermek yerine durur ve size sorar. Sohbetin üst kısmında **\"Ben\" arkasındaki anahtar değişti.** uyarısını görürsünüz. Başlık **Ben adlı kişiyi doğrulanmış olarak işaretlediniz, bu yüzden bu telefon yeni bir anahtara göndermeden önce soruyor.** ile başlar ve yeni anahtar kodunu gösterir."
+        },
+        {
+          "type": "p",
+          "text": "Mesaj kutusu soluklaşır ve üzerinde **Ben arkasındaki anahtar değişti, bu yüzden gönderme duraklatıldı.** yazar. Yeni anahtardan gelen bir mesaj, siz karar verene kadar **Yeni anahtardan gönderildi. Siz devam ettikten sonra gösterilir.** şeklinde görünür. Sohbet, **Sohbet** içinde **anahtar değişti** etiketini gösterir."
+        },
+        {
+          "type": "p",
+          "text": "Yeni kodu kişiyle yukarıdaki gibi kontrol edin. Her basamak eşleşiyorsa **Ben ile kontrol ettim: Ayarlar'ındaki anahtar kodu bununla eşleşiyor.** kutusunu işaretleyin, ardından **Yeni anahtarla devam et** seçeneğine dokunun. O andan itibaren mesajlarınız yeni anahtara gider, Ben **Doğrulandı ✓** olarak kalır, başlık ve etiket kaybolur ve önceki mesajlarınız okunmaya devam eder."
+        },
+        {
+          "type": "p",
+          "text": "Kod eşleşmezse veya kontrol edemiyorsanız **Şimdi değil** seçeneğine dokunun. Hiçbir şey gönderilmez ve hiçbir şey değişmez. Sohbet, siz devam edene kadar duraklatılmış kalır: topluluğunuz ikiniz için tek bir sohbet tutar, bu nedenle aynı kişiyle yeni bir sohbet başlatmak bu aynı sohbeti açar."
         },
         {
           "type": "p",
           "text": "Kod eşleşmezse devam etmeyin. Kişiye ve topluluğunuzun yöneticilerine bildirin: biri mesajlarınızı okumaya çalışıyor olabilir."
         },
         {
-          "type": "h2",
-          "text": "Başlık devam edilecek bir anahtar sunmuyorsa"
-        },
-        {
           "type": "p",
-          "text": "Bazen topluluk iki kişi arasındaki bir sohbette o kişi için tek bir anahtar listelemez: birkaç tane listeler veya hiç listelemez. Bu durumda devam edilecek bir anahtar yoktur, bu yüzden başlık bunu belirtir ve yalnızca **Şimdi değil** seçeneğini sunar. Hiçbir şey gönderilmez. Kişiyle şahsen veya bir aramada konuşun. Topluluğun listesi değiştiğinde telefonunuz sohbeti kendiliğinden tekrar denetler ve aynı kişiyle yeni bir sohbet bu aynı sohbettir."
-        },
-        {
-          "type": "h2",
-          "text": "Başlık telefonunuzun sohbeti baştan kontrol ettiğini söylüyorsa"
-        },
-        {
-          "type": "p",
-          "text": "Telefonunuzu 12 kelimenizden geri yükledikten veya uygulamayı güncelledikten sonra, telefonunuz her sohbeti kendi önceki mesajlarına göre kontrol eder. Bunlar topluluğunuzun şu anda kişi için verdiğinden farklı bir anahtardan geldiyse başlık **Bu telefon, geri yükledikten veya uygulamayı güncelledikten sonra yaptığı gibi bu sohbeti baştan kontrol ediyor.** ile başlar. Kişiyle kodu yukarıdaki gibi kontrol edin. Topluluğun sohbet belleğini sıfırladıktan sonra ise bunun yerine **Bu topluluğun sohbet belleği sıfırlandı, bu nedenle bu telefon bu sohbeti baştan kontrol ediyor.** ile başlar."
-        },
-        {
-          "type": "h2",
-          "text": "Sohbet belleği"
-        },
-        {
-          "type": "p",
-          "text": "Telefonunuz her topluluk için küçük bir bellek tutar: sohbetlerinizin her birinin hangi anahtarla olduğu ve hangi sohbetlerin özel olduğu. Telefonda tutulur ve topluluğun sunucusu bir sohbeti kendi başına başka bir anahtara taşıyamaz: bunu başlıkta yalnızca siz yapabilirsiniz. Çıkış yaptığınızda telefonda kalır; bu nedenle çıkış yapıp tekrar girmek bunu temizlemez. Telefon bunu kendi başına asla sıfırlamaz."
-        },
-        {
-          "type": "p",
-          "text": "Bunu tek bir topluluk için sıfırlayabilirsiniz: **Ayarlar**'ı açın, **Hesap ve kimlik** altında **Sohbet belleği**'ne dokunun, topluluğun yanındaki **Sıfırla**'ya dokunun, uyarıyı okuyun ve tekrar **Sıfırla**'ya dokunun. Uygulama sizi buraya yalnızca bu belleği okuyamadığını ve tekrar denemenin işe yaramadığını söylediğinde yönlendirir."
-        },
-        {
-          "type": "p",
-          "text": "Sıfırlamadan sonra telefonunuz o topluluktaki her sohbeti, tuttuğu mesajlardan baştan tekrar kontrol eder. Mesajları topluluğun şu anda verdiğinden farklı bir anahtardan gelen bir sohbet başlığı, **Bu topluluğun sohbet belleği sıfırlandı, bu nedenle bu telefon bu sohbeti baştan kontrol ediyor.** ile başlayarak tekrar gösterir. Kişiyle kodu yukarıdaki gibi kontrol edin."
-        },
-        {
-          "type": "p",
-          "text": "Sıfırlamadan sonra iki şey değişebilir ve uyarı onaylamadan önce bunu belirtir: anahtarı değiştiği için duraklatılan bir sohbet yeni anahtarla açılabilir ve Sohbet'ten kaybolan özel bir sohbet topluluğun okuyabileceği bir grup sohbeti olarak geri gelebilir. Göndermeden önce anahtar kodunu veya sohbette kimlerin olduğunu kontrol edin."
-        },
-        {
-          "type": "p",
-          "text": "Sıfırlama, telefonunuzun tek bir anahtarla eşleştiremediği bir sohbete yardımcı olmaz: tekrar kontrol edilir ve tekrar durur. Bunun yerine kodu kişiyle kontrol edin (yukarıda)."
-        },
-        {
-          "type": "p",
-          "text": "Bu durum telefon uygulamasındadır. Web uygulamasında sohbet belleği yoktur."
-        },
-        {
-          "type": "h2",
-          "text": "Başlık telefonunuzun sohbeti tek bir anahtarla eşleştiremediğini söylüyorsa"
-        },
-        {
-          "type": "p",
-          "text": "Bazen bir sohbetteki önceki mesajlar telefonunuzun tek bir kişiyle eşleştiremediği anahtarlara kilitlenmiştir. Mesaj kutusunun üzerinde **Bu telefon bu sohbeti tek bir anahtarla eşleştiremiyor, bu yüzden gönderme kapatıldı.** yazar ve başlık topluluğunuzun şu anda o kişi için listelediği anahtarın kodunu gösterir."
-        },
-        {
-          "type": "p",
-          "text": "Bazı mesajlar hâlâ gösterilebilir. Sohbette adı yazan kişiden olmayabilirler: kendi önceki mesajları **Bu mesaj doğrulanamadı, bu nedenle gösterilmiyor.** yazan mesajlar olabilir. Siz devam ettikten sonra bile bunlar öyle kalır."
-        },
-        {
-          "type": "p",
-          "text": "Kodu kişiyle yukarıdaki gibi, şahsen veya bir aramada kontrol edin. Eşleşirse kutuyu işaretleyin ve **Yeni anahtarla devam et** seçeneğine dokunun: o andan itibaren mesajlarınız o anahtara gider. Eşleşmezse veya kontrol edemiyorsanız **Şimdi değil** seçeneğine dokunun. Aynı kişiyle yeni bir sohbet bu aynı sohbettir, bu yüzden denenecek başka bir şey yoktur. Topluluk onlar için tek bir anahtar listelemiyorsa başlık yalnızca **Şimdi değil** seçeneğini sunar ve topluluğun listesi değiştiğinde telefonunuz sohbeti kendiliğinden tekrar denetler."
-        },
-        {
-          "type": "h2",
-          "text": "Telefonunuz neleri kontrol edebilir, neleri edemez"
-        },
-        {
-          "type": "p",
-          "text": "Telefonunuz bir sohbeti önceden tuttuğu mesajlara göre kontrol eder. Geri yüklenen bir telefon veya güncelleme sırasındaki mevcut bir telefon, yalnızca gönderdiklerinde sohbetin en eski kısmını geride tutan veya çevreleyen bir sunucu tarafından yönlendirilir. O en eski kısmı önceden tutan bir telefon ise sunucunun güncellemeden sonra gönderdiği hiçbir şey tarafından yönlendirilmez."
-        },
-        {
-          "type": "p",
-          "text": "Bu nedenle yeni geri yüklediğiniz veya yeni güncellediğiniz bir telefon, bir sohbetin anahtarı konusunda yanıltılabilir. Bir başlık bunu tamamen dışlayamaz. **Değişen bir anahtarı şahsen doğrulayın** ya da kendileri olduğunu bildiğiniz bir aramada doğrulayın."
+          "text": "Anahtar kodu ekranında **Doğrulamayı kaldır** da duraklatmayı sona erdirir: sohbet kontrol olmadan yeni anahtarla devam eder."
         },
         {
           "type": "h2",
@@ -4869,7 +5669,83 @@
         },
         {
           "type": "p",
-          "text": "Topluluğunuz hesabın anahtarının yenilendiğini gösterebildiğinde, başlık bunu belirtir, örneğin: **Bu topluluk hesaba 3 Eki 2026 tarihinde yeni bir anahtar verildiğini bildiriyor.** Bu ne olduğunu anlamanıza yardımcı olur ancak kodu kontrol etmenin yerini almaz: bir sunucu da bunu söyleyebilir."
+          "text": "Topluluğunuz hesabın anahtarının yenilendiğini gösterebildiğinde, başlık bunu belirtir, örneğin: **Bu topluluk hesaba 3 Ekim 2026 tarihinde yeni bir anahtar verildiğini bildiriyor.** Bu ne olduğunu anlamanıza yardımcı olur ancak kodu kontrol etmenin yerini almaz: bir sunucu da bunu söyleyebilir."
+        },
+        {
+          "type": "h2",
+          "text": "Devam edilecek bir anahtar yoksa"
+        },
+        {
+          "type": "p",
+          "text": "Bazen topluluk iki kişi arasındaki bir sohbette o kişi için tek bir anahtar listelemez: birkaç tane listeler veya hiç listelemez. Bu durumda, onu doğrulanmış olarak işaretlemiş olsanız da olmasanız da mesajlarınızın kilitleneceği bir kişi yoktur. Başlık bunu belirtir ve yalnızca **Şimdi değil** seçeneğini sunar, hiçbir şey gönderilmez ve sohbet **Sohbet** içinde **anahtar değişti** etiketini gösterir. Anahtar kodu ekranında **Bu topluluk bu sohbette Ben için tek bir anahtar listelemiyor, bu nedenle gönderme bekletiliyor.** yazar."
+        },
+        {
+          "type": "p",
+          "text": "Kişiyle şahsen veya bir aramada konuşun. Topluluğun listesi değiştiğinde telefonunuz sohbeti kendiliğinden tekrar denetler ve aynı kişiyle yeni bir sohbet bu aynı sohbettir."
+        },
+        {
+          "type": "p",
+          "text": "Telefonunuz önceki mesajları da tek bir anahtarla eşleştiremediyse mesaj kutusunun üzerinde **Bu telefon bu sohbeti tek bir anahtarla eşleştiremiyor, bu yüzden gönderme kapatıldı. Burada okuyabildikleriniz o kişiden olmayabilir.** yazar ve anahtar kodu ekranında gösterilecek bir kod olmaz."
+        },
+        {
+          "type": "h2",
+          "text": "Telefonunuzu geri yükledikten veya yeniden kurduktan sonra"
+        },
+        {
+          "type": "p",
+          "text": "Telefonunuz her sohbeti tuttuğu önceki mesajlara göre kontrol eder. Bu mesajlar topluluğunuzun şu anda listelediğinden daha eski bir anahtardan geldiyse sohbet listelenen anahtarla devam eder, önceki mesajlar okunmaya devam eder ve gri satır bir kez görünür."
+        },
+        {
+          "type": "p",
+          "text": "Telefonunuz bunların bazılarını hiçbir anahtarla eşleştiremezse sohbet yine de topluluğunuzun listelediği anahtarla, satır olmadan devam eder. Açamadığı bir mesajda **Bu mesaj doğrulanamadı, bu nedenle gösterilmiyor.** yazar. Bu öyle kalır."
+        },
+        {
+          "type": "h2",
+          "text": "Sohbet belleği"
+        },
+        {
+          "type": "p",
+          "text": "Telefonunuz her topluluk için küçük bir bellek tutar: sohbetlerinizin her birinin hangi anahtarla olduğu, kimi doğrulanmış olarak işaretlediğiniz ve hangi sohbetlerin özel olduğu. Telefonda tutulur. Çıkış yaptığınızda telefonda kalır; bu nedenle çıkış yapıp tekrar girmek bunu temizlemez. Telefon bunu kendi başına asla sıfırlamaz."
+        },
+        {
+          "type": "p",
+          "text": "Bunu tek bir topluluk için sıfırlayabilirsiniz: **Ayarlar**'ı açın, **Hesap ve kimlik** altında **Sohbet belleği**'ne dokunun, topluluğun yanındaki **Sıfırla**'ya dokunun, uyarıyı okuyun ve tekrar **Sıfırla**'ya dokunun. Uygulama sizi buraya yalnızca bu belleği okuyamadığını ve tekrar denemenin işe yaramadığını söylediğinde yönlendirir."
+        },
+        {
+          "type": "p",
+          "text": "Sıfırlamadan sonra telefonunuz o topluluktaki her sohbeti, tuttuğu mesajlardan baştan tekrar kontrol eder; tıpkı geri yüklemeden sonra yaptığı gibi."
+        },
+        {
+          "type": "p",
+          "text": "Uyarı, onaylamadan önce nelerin değişebileceğini söyler. Anahtarı değiştiği için duraklatılan bir sohbet yeni anahtarla açılabilir. Sohbet'ten kaybolan özel bir sohbet, topluluğun okuyabileceği bir grup sohbeti olarak geri gelebilir. Bu toplulukta doğrulanmış olarak işaretlediğiniz kişiler yeniden doğrulanmamış olur. Göndermeden önce anahtar kodunu veya sohbette kimlerin olduğunu kontrol edin."
+        },
+        {
+          "type": "p",
+          "text": "Bu durum telefon uygulamasındadır. Web uygulamasında sohbet belleği yoktur."
+        },
+        {
+          "type": "h2",
+          "text": "Web uygulamasında"
+        },
+        {
+          "type": "p",
+          "text": "Web uygulaması anahtarları hatırlamaz. Her gönderdiğinizde mesajınızı topluluğunuzun o kişi için listelediği tek anahtara kilitler; birkaç tane listeliyorsa veya hiç listelemiyorsa mesajınız gönderilmez. Bu yüzden gri satır ya da başlık göstermez ve **Doğrulanmış olarak işaretle** seçeneği yoktur: telefonunuzda doğrulanmış olarak işaretlediğiniz biri için web uygulamasında duraklatma olmaz."
+        },
+        {
+          "type": "p",
+          "text": "Anahtar kodlarını yine de orada okuyabilirsiniz. **Anahtar kodum**, **Ayarlar** içinde, **Hesap ve Kimlik** altındadır. İki kişi arasındaki bir sohbette **⋮** menüsünde **Anahtar kodu** bulunur: kişinin kodunu gösterir ve tarayıcının anahtar kodlarını hatırlamadığını belirtir."
+        },
+        {
+          "type": "h2",
+          "text": "Telefonunuz neleri kontrol edebilir, neleri edemez"
+        },
+        {
+          "type": "p",
+          "text": "Doğrulanmış olarak işaretlemediğiniz biri için, anahtar her değiştiğinde hangisinin geçerli olacağına topluluğunuzun listesi karar verir ve telefonunuz bunu gri satırla size bildirir. Sohbeti zaten tutan bir telefonda değişen bir anahtar her zaman satırı bırakır. Yeni geri yüklediğiniz bir telefon yanıltılabilir: eski mesajları geride tutan bir sunucu hiçbir satır bırakmaz."
+        },
+        {
+          "type": "p",
+          "text": "Satır yeni bir telefonu değiştirilmiş bir anahtardan ayırt edemez. Bunu yalnızca anahtar kodu yapabilir ve telefonunuzun bir dahaki sefere durmasını yalnızca **Doğrulanmış olarak işaretle** sağlar. Bir sohbet sizin için önemliyse kodu şahsen veya kendisi olduğunu bildiğiniz bir aramada kontrol edin ve onu doğrulanmış olarak işaretleyin."
         }
       ]
     },
@@ -4878,8 +5754,8 @@
       "title": "Nabız Akışı",
       "summary": "Komşularınızın başka yerlerde ürettikleri ve paylaştıkları tek bir akışta.",
       "help": "Komşularınızın paylaştığı bağlantılar tek bir akışta. Açmak için birine dokunun.",
-      "sourceHash": "5a5a0ba505806e0a",
-      "source-hash": "5a5a0ba505806e0a",
+      "sourceHash": "48edba7a67cbc8e2",
+      "source-hash": "48edba7a67cbc8e2",
       "section": "pulse",
       "related": [
         "home",
@@ -4895,7 +5771,11 @@
         },
         {
           "type": "p",
-          "text": "**Ana Sayfa**'daki **Nabız** kartından Nabız'ı açın: bir gönderiye veya **Tümünü gör** seçeneğine dokunun. Ana Sayfa'nızda yoksa telefonda **Kart ekle** ile, web uygulamasında **Ana Sayfayı düzenle** ile geri getirin. Telefonda ayrıca **Ayarlar** altındaki **Nabız** bölümünden de açabilirsiniz."
+          "text": "**Pazar**'ı açın ve üstteki **Nabız** seçeneğine dokunun. Nabız açıkken **Pazar** sekmesi yanık kalır. Web uygulamasında yan menüde **Pazar**'ın altında da bulunur."
+        },
+        {
+          "type": "p",
+          "text": "Bir komşunuz son bir hafta içinde bir şey paylaştıysa **Ana Sayfa**'da da **Nabız** kartı olarak görünür: bir gönderiye veya **Tümünü gör** seçeneğine dokunun. Ana Sayfa'nızda yoksa **Kart ekle** ile geri getirin. Telefonda ayrıca **Ayarlar** altındaki **Nabız** bölümünden de açabilirsiniz."
         },
         {
           "type": "p",
@@ -4961,73 +5841,75 @@
         },
         {
           "type": "p",
-          "text": "Üstteki **+ Kanallar** seçeneğine dokunun. \"Kanallarınızı paylaşma\" bölümüne bakın."
+          "text": "Sağ alttaki **Nabız'a Ekle** düğmesine dokunun. Nabız boşken düğme bunun yerine sayfanın ortasında durur. Bir gönderi paylaşmak için önce gönderinin bulunduğu kanalı ekleyin: üstteki **Kanallarınız** seçeneğine dokunun. \"Kanallarınızı paylaşma\" bölümüne bakın."
+        },
+        {
+          "type": "p",
+          "text": "Global toplulukta Nabız henüz sizden bir şey beklemez: **Nabız'a Ekle** yoktur ve web uygulaması paylaşmanız için gönderi önermez. Orada ekleme yapmanın yeni üyeler için kuralları belirlenene kadar bu bekleyecek. **Kanallarınız** orada da her topluluktaki gibi çalışır: bir kanal ekleyin, gönderileri yine gelir ve oradan bir gönderi paylaşabilirsiniz."
         }
       ]
     },
     {
       "slug": "learn",
-      "title": "Öğren bölümü",
+      "title": "Nasıl çalışır videoları",
       "summary": "BeanPool hakkında kısa videolar ve bunlara eşlik eden kılavuz sayfaları.",
-      "sourceHash": "166271998bd0833a",
-      "source-hash": "166271998bd0833a",
+      "sourceHash": "82b7f80c056f15e8",
+      "source-hash": "82b7f80c056f15e8",
       "section": "pulse",
       "related": [
         "the-pulse",
         "the-bean",
         "how-it-works",
-        "your-channels"
+        "your-channels",
+        "local-knowledge"
       ],
       "blocks": [
         {
           "type": "h2",
-          "text": "İçinde neler var"
+          "text": "İçinde ne var"
         },
         {
           "type": "p",
-          "text": "Telefonda **Nabız**'ı açın ve **Öğren**'e dokunun. Web uygulamasında Nabız'ı açın ve üst kısımda **Nasıl çalışır** seçeneğine dokunun. Şunları içerir:"
+          "text": "**Nabız**'ı açın ve üstte **Nasıl çalışır**'a dokunun, telefonda ve web uygulamasında. BeanPool'un nasıl çalıştığını anlatan BeanPool videoları burada."
+        },
+        {
+          "type": "p",
+          "text": "Bu, **Öğren** değildir: topluluğunuzun, yaşadığınız yerde bilmeye değer şeyler hakkındaki kendi sayfalarıdır. \"Yerel bilgi\"ye bakın."
+        },
+        {
+          "type": "p",
+          "text": "Üyeler de kanal eklerken **Nasıl çalışır** konusunu seçerek kendi anlatım kanallarını buraya ekleyebilir. Bu videolar üyelerin kendisine aittir, BeanPool'a değil: bir videonun tavsiyesine uymadan önce onu kimin paylaştığına bakın."
+        },
+        {
+          "type": "h2",
+          "text": "Videolar ek bir şeydir"
+        },
+        {
+          "type": "p",
+          "text": "İhtiyacınız olan her şey bu kılavuzda yazılı. İzlemeyi tercih ederseniz videolar da var."
+        },
+        {
+          "type": "p",
+          "text": "Telefonda, **Nasıl çalışır** altında bir videonun resmine dokunun, orada kartın içinde oynar. Siz dokunana kadar YouTube'dan hiçbir şey yüklenmez. Web uygulamasında bir videoya dokunmak onu yeni bir sekmede YouTube'da açar. \"Nabız Akışı\"na bakın."
+        },
+        {
+          "type": "p",
+          "text": "BeanPool bir kılavuz sayfası için video yaptıysa ve o video topluluğunuzun Nabız'ında **Nasıl çalışır** altındaysa, sayfa en üstte **İzle:** ve videonun adını gösterir. Videoyu YouTube'da açmak için ona dokunun. O sayfa için video yoksa ya da çevrimdışıysanız bağlantı sadece görünmez."
+        },
+        {
+          "type": "p",
+          "text": "Kılavuz sayfasında yalnızca BeanPool'un kendi videoları görünür. Bir üyenin **Nasıl çalışır** altına eklediği video, adı ne olursa olsun, orada asla görünmez."
+        },
+        {
+          "type": "h2",
+          "text": "Bir video neden görünmeyebilir"
         },
         {
           "type": "ul",
           "items": [
-            "BeanPool'dan nasıl çalıştığına dair videolar;",
-            "her sabah değişen kısa bir düşünce olan **Günlük Düşünce**. Günün düşüncesini açmak için üzerine dokunun."
-          ]
-        },
-        {
-          "type": "p",
-          "text": "Üyeler bir kanal eklerken konu olarak **Nasıl çalışır**'ı seçerek Öğren bölümüne kendi nasıl yapılır kanallarını da ekleyebilirler. Bu videolar üyelerin kendilerine aittir, BeanPool'un değildir: tavsiyelerine uymadan önce videoyu kimin paylaştığını kontrol edin."
-        },
-        {
-          "type": "h2",
-          "text": "Videolar ekstradır"
-        },
-        {
-          "type": "p",
-          "text": "İhtiyacınız olan her şey bu kılavuzda yazılmıştır. Videolar izlemeyi tercih ederseniz oradadır."
-        },
-        {
-          "type": "p",
-          "text": "Telefonda Öğren şeridinde bir videonun resmine dokunun, kartın içinde oynatılır. Siz dokunana kadar YouTube'dan hiçbir şey yüklenmez. Web uygulamasında bir videoya dokunmak onu yeni bir sekmede YouTube'da açar. \"Nabız Akışı\" bölümüne bakın."
-        },
-        {
-          "type": "p",
-          "text": "BeanPool bir kılavuz sayfası için bir video hazırladığında ve bu video topluluğunuzun Öğren şeridinde yer aldığında, sayfa en üstte **İzle:** ve videonun adını gösterir. Videoyu YouTube'da açmak için üzerine dokunun. O sayfa için video yoksa veya çevrimdışıysanız bağlantı görünmez."
-        },
-        {
-          "type": "p",
-          "text": "Bir kılavuz sayfasında yalnızca BeanPool'un kendi videoları görünür. Bir üyenin Öğren'e eklediği bir video, adı ne olursa olsun orada asla görünmez."
-        },
-        {
-          "type": "h2",
-          "text": "Bir video neden görünmeyebilir?"
-        },
-        {
-          "type": "ul",
-          "items": [
-            "Telefonunuz çevrimdışıdır veya topluluğunuzun sunucusuna ulaşamıyordur.",
+            "Telefonunuz çevrimdışı ya da topluluğunuzun sunucusuna ulaşamıyor.",
             "Yeni bir BeanPool videosu, kılavuz sayfalarında ancak topluluğunuzun sunucusu güncellendikten sonra görünür.",
-            "O sayfa için henüz bir video yoktur."
+            "O sayfa için henüz video yok."
           ]
         }
       ]
@@ -5036,8 +5918,8 @@
       "slug": "your-channels",
       "title": "Kanallarınızı paylaşma",
       "summary": "YouTube, blog, Instagram ve diğer kanallarınızı Nabız'a ekleyin.",
-      "sourceHash": "bc8099cfeda70bea",
-      "source-hash": "bc8099cfeda70bea",
+      "sourceHash": "40a7c578cf3fdbbd",
+      "source-hash": "40a7c578cf3fdbbd",
       "section": "pulse",
       "related": [
         "the-pulse",
@@ -5053,7 +5935,7 @@
         {
           "type": "ul",
           "items": [
-            "**Nabız**'da **+ Kanallar**'a dokunun. Telefonda ayrıca **Ayarlar**'ı açıp **Kanallar ve Vitrin** seçeneğine de dokunabilirsiniz.",
+            "**Nabız**'da üstteki **Kanallarınız** seçeneğine dokunun. Telefonda ayrıca **Ayarlar**'ı açıp **Kanallar ve Vitrin** seçeneğine de dokunabilirsiniz.",
             "**+ Bir kanal ekle** seçeneğine dokunun.",
             "**Nerede paylaşıyorsun?** altında siteyi seçin.",
             "**Bağlantın veya kullanıcı adın** alanını yazın veya yapıştırın.",
@@ -5613,6 +6495,188 @@
       ]
     },
     {
+      "slug": "local-knowledge",
+      "title": "Yerel bilgi",
+      "summary": "Öğren, topluluğunuzun bilmeye değer şeyler rafı: bir sayfayı bulmak, bir sayfa önermek, doğru tutmak ve bir sahibin ya da yöneticinin her birini nasıl kontrol ettiği.",
+      "sourceHash": "2705787026927df5",
+      "source-hash": "2705787026927df5",
+      "section": "commons",
+      "related": [
+        "home",
+        "the-pulse",
+        "browsing-the-market",
+        "reporting",
+        "admins-ai-assistants",
+        "gifts"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Nedir"
+        },
+        {
+          "type": "p",
+          "text": "**Öğren**, topluluğunuzun **Yerel bilgi**sini tuttuğu yerdir: bu yer hakkında, üyelerin yazdığı kısa sayfalar. Çöp döküm alanında geri dönüşüm nasıl işler, yol su bastığında kimi aramalı, otobüse nereden binilir. Bir sahip ya da yönetici her sayfayı, başkası görmeden önce kontrol eder."
+        },
+        {
+          "type": "p",
+          "text": "Öğren, sahiplerinin açtığı yerel bir toplulukta bulunur. Global toplulukta Example Valley'den birkaç örnek sayfa gösterir, çünkü orada herkes 12 kelimeyle katılabilir ve bir yeri kimin bildiğini kimse denetleyemez. Kullanmak için yerel bir topluluğa katılın."
+        },
+        {
+          "type": "h2",
+          "text": "Öğren'i açmak"
+        },
+        {
+          "type": "p",
+          "text": "Öğren'in kendi sekmesi yoktur. Ona şuralardan ulaşırsınız:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Ana Sayfa:** **Yerel bir şey öğren** kartı. Bir sayfaya ya da **Tümünü gör**'e dokunun. **Topluluğunuz** kartında da Öğren'i açan \"Bilmeye değer 6 şey\" gibi bir satır vardır. \"Ana Sayfa\"ya bakın.",
+            "**Pazar:** Arama kutusuna kelimeler yazın. Öğren'de eşleşen sayfalar olduğunda sonuçların üstünde tek bir satır çıkar, örneğin **📖 Öğren'de: \"döküm alanı\" için 2 ›**. Ona dokunursanız Öğren, kelimeleriniz zaten aranmış hâlde açılır. Yerel bilgi sayfaları Pazar ilanlarına asla karıştırılmaz.",
+            "**Nabız:** Öğren'e yeni bir sayfa girdiğinde Nabız küçük bir kart gösterir, **Yeni yerel bilgi**, günde en fazla bir tane. Sayfayı açmak için ona dokunun. \"Nabız Akışı\"na bakın.",
+            "**Gönderi ekle:** Bir sayfa yazmak için **📖 Yerel bilgi**'yi seçin (aşağıya bakın). Web uygulamasında Yeni Gönderi panelinde bir düğmedir."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Geldiğiniz yere dönmek için **Geri**'ye dokunun."
+        },
+        {
+          "type": "h2",
+          "text": "Bir sayfayı bulmak"
+        },
+        {
+          "type": "p",
+          "text": "Öğren konuya göre sıralıdır, tarihe göre asla değil: 🚨 Acil durumlar, 🚰 Yerel hizmetler, 🚌 Ulaşım, 🌿 Tarım ve hayvanlar, ⛑️ Sağlık ve yardım, 🏞️ Yerler ve tarih ve 💡 Bilmekte fayda var. Her konu üç sayfaya kadar gösterir, en çok üyeye yardımcı olanlar önce; gerisi için **Tümünü gör**'e dokunun. Üstteki çipler her seferinde tek bir konu gösterir."
+        },
+        {
+          "type": "p",
+          "text": "Başlıklarda, kelimelerde, yerlerde ve etiketlerde aramak için **Öğren'de ara**'ya yazın. Hiçbir şey eşleşmezse orada aramak için **Pazar'da \"…\" ara ›**'ya dokunun. Bir sayfada, bir etiketi Öğren'de aramak için ona dokunun."
+        },
+        {
+          "type": "p",
+          "text": "Telefonda Öğren bağlantı olmadan da çalışır: telefonunuzda zaten olan sayfaları gösterir, \"Topluluğunuza ulaşılamadı; elimizde olanı gösteriyoruz.\" notuyla. Web uygulaması bağlantı ister."
+        },
+        {
+          "type": "h2",
+          "text": "Bir sayfayı okumak"
+        },
+        {
+          "type": "p",
+          "text": "Sayfa cevabı öne koyar: konusu, başlık ve bilinmesi gerekenler, sonra bir yerle ilgiliyse **Nerede:**, ardından etiketleri ve fotoğrafları. **Kaynaklar** altında doğruluğunu kontrol edebileceğiniz web sayfaları vardır. Her biri hangi sitede olduğunu gösterir ve tarayıcınızda açılır."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Kontrol edildi** ve bir ay: bir sahibin ya da yöneticinin sayfayı en son ne zaman onayladığı. Kehribar renkli **Bir yıldan uzun süre önce kontrol edildi**, bir yıldan uzun süredir kimsenin onaylamadığı anlamına gelir.",
+            "**Yazan**: sayfayı yazan üye. Profilini görmek için ona dokunun. Bir sahibin ya da yöneticinin yapay zekâ yardımcısıyla derlediği bir sayfada şu yazar: **Yardımcıyla yukarıdaki kaynaklardan derlendi. Kontrol eden** ve adı.",
+            "**Yazıldığı dil** ve bir dil: sayfa, BeanPool'u kullandığınız dilden farklı bir dilde.",
+            "**Güncel olmayabilir.**, kehribar renkli bir kutuda: yazan, bir sahip ya da bir yönetici bir kısmının değişmiş olabileceğini düşünüyor. Altındaki notu okuyun ve kaynakları kontrol edin."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Her sayfa aynı satırla biter: \"Yerel bilgiyi üyeler yazar. Güvenmeden önce kaynağı kontrol edin.\""
+        },
+        {
+          "type": "h2",
+          "text": "Bu işime yaradı"
+        },
+        {
+          "type": "p",
+          "text": "Bir sayfa işinize yaradıysa **👍 Bu işime yaradı**'ya dokunun. Geri almak için tekrar dokunun. Sayfa, kaç üyeye yaradığını gösterir, örneğin **12 kişiye yaradı**, ve kimlere olduğunu asla göstermez. Kendi sayfanızda buna dokunamazsınız."
+        },
+        {
+          "type": "h2",
+          "text": "Yerel rehber"
+        },
+        {
+          "type": "p",
+          "text": "Şu anda Öğren'de bulunan ve her biri en az 3 üyeye yarayan 3 sayfa yazmış bir üyede **🗺️ Yerel rehber** görünür: sayfalarının **Yazan** satırında ve profilinde. Yapay zekâ yardımcısıyla derlenen sayfalar sayılmaz. Sayfaları kaldırılırsa ya da Öğren kapatılırsa bu da kalkar. Yalnızca bir teşekkürdür: Fasulye vermez ve kimseye fazladan bir şey yapma imkânı tanımaz."
+        },
+        {
+          "type": "h2",
+          "text": "Yazara teşekkür etmek"
+        },
+        {
+          "type": "p",
+          "text": "Başka birinin yazdığı bir sayfanın altında, onun adının geçtiği düğmeye dokunun, örneğin **🫘 Ada kişisine teşekkür et**. Bu, Defter'in Fasulye göndermek için kullanılan olağan formunu açar; yazar seçilmiş ve **“Kasabaya otobüs” için teşekkürler** gibi bir not doldurulmuş olarak. Miktarı ya da notu değiştirin, sonra kendi Fasulyenizden yaptığınız herhangi bir hediye gibi gönderin. Başka hiç kimse bir şey ödemez. Düğme yalnızca topluluğunuzun Fasulye kullandığı yerde görünür; yapay zekâ yardımcısıyla derlenen bir sayfada görünmez. \"Hediye gönderme\" bölümüne bakın."
+        },
+        {
+          "type": "h2",
+          "text": "Bir sayfa önermek"
+        },
+        {
+          "type": "p",
+          "text": "Öğren'in altındaki **＋ Bilgi öner**'e dokunun ya da **Gönderi ekle**'de **📖 Yerel bilgi**'yi seçin. Bir şeyin nasıl işlediğini, nereye gidileceğini ya da kimin aranacağını yazın: asla özel bir kişi hakkında değil, ve her zaman kendi sözcüklerinizle."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Başlık** ve **Bilinmesi gerekenler** gereklidir: önce cevabı, sonra ayrıntıları yazın. Bir **Konu** seçin.",
+            "**Nerede**, **İnsanlar bunu nerede kontrol edebilir?** altındaki bağlantılar (en fazla 5), etiketler ve fotoğraf isteğe bağlıdır. Yalnızca kendi fotoğrafınızı ekleyin: fotoğraf yoksa sayfa konusuna uygun bir resim gösterir.",
+            "**Yöneticilere gönder**'e dokunun. Bir sahip ya da yönetici kontrol edene kadar başka kimse görmez."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Aynı anda 3 öneriniz bekleyebilir ve günde 5 gönderebilirsiniz. Öneri yapmak için profilinizde Pazar'da paylaşım yapmak için olduğu gibi bir ad ve bir fotoğraf olmalıdır."
+        },
+        {
+          "type": "p",
+          "text": "Cevap size bildirim olarak gelir: **Yerel bilginiz eklendi** ya da **Yerel bilginiz eklenmedi**, nedeniyle ve sahibin ya da yöneticinin eklediği sözlerle. Bildirim, kimin cevapladığını asla söylemez."
+        },
+        {
+          "type": "h2",
+          "text": "Önerilerim"
+        },
+        {
+          "type": "p",
+          "text": "Bekleyen bir şeyiniz olduğunda Öğren, **1 önerinizi bir yönetici bekliyor ›** gibi bir satır gösterir. **Önerilerim**'i görmek için ona dokunun: her biri **Yeni** ya da **Düzeltme** olduğunu ve ne zamandır beklediğini söyler. Cevaplanmadan önce bir öneriyi geri çekmek için **Geri al**'a dokunun. Cevaplananlar listede 30 gün kalır, **Eklendi** ya da **Eklenmedi** işaretiyle ve nedeniyle."
+        },
+        {
+          "type": "h2",
+          "text": "Bir şey mi değişti?"
+        },
+        {
+          "type": "p",
+          "text": "Herhangi bir sayfada **Bir şey mi değişti? Düzeltme öner**'e dokunun. **Ne değişti?** altında şimdi neyin farklı olduğunu yazın, örneğin \"Döküm alanı Mart'tan beri pazartesileri kapalı\", isterseniz sözcükleri değiştirin, ya da yalnızca notu gönderin. Bir sahip ya da yönetici önce kontrol eder: o zamana kadar sayfa olduğu gibi kalır. Her sayfa için bekleyen bir düzeltmeniz olabilir. Cevabı **Düzeltmen yayında** ya da **Düzeltmen kullanılmadı** olarak alırsınız."
+        },
+        {
+          "type": "p",
+          "text": "Sayfanın yazarı da **Güncel değil olarak işaretle**'ye dokunup nedenini söyleyebilir. Bu, bir sahip ya da yönetici işareti kaldırana kadar sayfaya kehribar kutuyu koyar."
+        },
+        {
+          "type": "h2",
+          "text": "Sahipler ve yöneticiler için"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Kendi yazdığınız hemen Öğren'e girer: düğmede **＋ Yerel bilgi ekle** yazar, sonra **Yayınla**. Nabız bunu duyurur.",
+            "**Kontrol edilecekler** web uygulamasındadır: Öğren **3 kontrol edilecek ›** gibi bir satır gösterir ve bir üye bir şey önerdiğinde zil haber verir. Bir öneriyi üyelerin göreceği gibi görmek için açın. Düzeltmede, neyin değiştiğini sayfanın şimdiki hâlinin yanında görürsünüz. Sonra **Onayla**, **Önce düzenle** ya da bir nedenle **Bu değil**. Yeni bir sayfayı onaylamak onu Öğren'e ekler ve Nabız'da duyurur. Bir yapay zekâ yardımcısının taslağı, **Kaynakları açtım ve bunu söylüyorlar.** kutusunu işaretleyene kadar bekler.",
+            "Herhangi bir sayfada: **Düzenle** hemen değiştirir, **Hâlâ doğru** olduğu gibi onaylar ve **Kontrol edildi**'yi bu aya alır, **Güncel değil olarak işaretle** ya da **İşareti kaldır** sayfaya kehribar kutuyu koyar ya da kaldırır.",
+            "**Kontrol edilecekler**, bir yıldır kimsenin onaylamadığı sayfaları da **Bir yıldır kontrol edilmedi** altında listeler.",
+            "Bir sayfayı kaldırmak için Ayarlar'ı açın: **People & Safety → Triage & Moderation** altında, gönderi listesinin **Type Filter**'ında **Local knowledge**'ı seçin ve silin."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Telefonda Kontrol edilecekler sonraki bir güncellemede gelecek: bunun için web uygulamasını kullanın."
+        },
+        {
+          "type": "h2",
+          "text": "Sayfada bir sorun var"
+        },
+        {
+          "type": "p",
+          "text": "Sayfanın altındaki **🚩 Bildir**'e dokunun ve herhangi bir gönderide olduğu gibi nedenini seçin. \"Sorun bildirme\"ye bakın. Topluluğunuzu yönetenler bakar ve bir sahip ya da yönetici sayfayı kaldırabilir."
+        }
+      ]
+    },
+    {
       "slug": "enterprises",
       "title": "Projeler ve girişimler",
       "summary": "Kendi fasulyeleri olan ortak girişimler: birini bulun, destekleyin veya kendiniz başlatın.",
@@ -5980,9 +7044,9 @@
         {
           "type": "ul",
           "items": [
-            "**Bakiyeniz** ve saat başına 40 fasulyeden yaklaşık kaç saatlik yardıma karşılık geldiği.",
+            "**Bakiyeniz**, saat başına 40 fasulyeden yaklaşık kaç saatlik yardıma karşılık geldiği ve kredi limitiniz.",
             "**Ortak:** topluluğunuzun paylaşılan havuzu.",
-            "**Kredi Tabanı:** sıfırın ne kadar altına inebileceğiniz.",
+            "**Kredi limiti:** sıfırın ne kadar altına inebileceğiniz.",
             "Varsa, devam eden anlaşmalarda tutulan fasulyelerinizin kaç tane olduğu.",
             "**Topluluk Dolaşımı:** fasulye tuttuğunuzda görünür. \"Dolaşım ücreti\" bölümüne bakın.",
             "**Proje taahhütleri:** varsa projelere taahhüt ettiğiniz fasulyeler.",
@@ -5991,7 +7055,7 @@
         },
         {
           "type": "p",
-          "text": "Web uygulamasında Cüzdan sekmesi daha kısadır: **Kredi Tabanı**, **Ortak Havuz**, **Fasulye Gönder** ve **Topluluk Dolaşımı**. Bakiyeniz Defter'in üst kısmındadır."
+          "text": "Web uygulamasında Cüzdan sekmesi daha kısadır: **Kredi limiti**, **Ortak Havuz**, **Fasulye Gönder** ve **Topluluk Dolaşımı**. Bakiyeniz Defter'in üst kısmındadır."
         },
         {
           "type": "h2",
@@ -6015,7 +7079,7 @@
         },
         {
           "type": "p",
-          "text": "Telefonda bakiyeniz ve tabanınız hakkında kısa bir açıklama için Bakiyeniz yanındaki **ⓘ** işaretine dokunun."
+          "text": "Telefonda bakiyeniz ve kredi limitiniz hakkında kısa bir açıklama için Bakiyeniz yanındaki **ⓘ** işaretine dokunun. Defter'in en üstündeki kart kendini açıklar: telefonda da webde de ona dokunun, **Fasulyeleriniz ve kredi limitiniz** açılır."
         }
       ]
     },
@@ -6047,20 +7111,30 @@
         },
         {
           "type": "p",
-          "text": "**Defter** sekmesinde, bakiyenizin altında bir çubuk nerede olduğunuzu gösterir:"
+          "text": "**Defter** sekmesinin en üstünde bir kart nerede olduğunuzu gösterir. İki cümle toplamları verir, örneğin \"50 fasulye borçlusunuz\" ve \"500 kredi limitinizden 450 daha harcayabilirsiniz.\""
+        },
+        {
+          "type": "p",
+          "text": "Altlarında gökkuşağı gibi renklendirilmiş bir çubuk vardır:"
         },
         {
           "type": "ul",
           "items": [
-            "sıfır ortadadır;",
-            "sol uç **limitiniz**dir, inebileceğiniz en düşük seviyedir;",
-            "soldaki işaretler, Tekliflerinizin ne kadar derine inmenize izin verdiğini gösterir;",
-            "sağdaki **+200**'ün ötesi dolaşım ücretinin başladığı yerdir."
+            "nokta, bakiyenizin şu an olduğu yerdir;",
+            "ortadaki **0**, **dengede** demektir: aldığınız kadar verdiniz;",
+            "sol uç **limitiniz**dir: bakiyenizin inebileceği en düşük nokta;",
+            "**+200**, **aylık ücret başlıyor** noktasıdır: 200 fasulyeden fazlasını tutarsanız üzerindeki kısma küçük bir aylık ücret başlar (\"Dolaşım ücreti\" bölümüne bakın);",
+            "sol yarının altındaki ince şerit kredi limitinizin neyden oluştuğunu gösterir: dolu blok takasla kazandığınız kredidir, çerçeveli blok birinin sizin için arkanızda durduğu kredidir;",
+            "çizgili bir kısım şimdilik kapalıdır: yayındaki Teklifleriniz onu açar."
           ]
         },
         {
           "type": "p",
-          "text": "Telefonda her bir bölümü açıklayan **Kredi Kaydırıcısı Bilgisi** için çubuğa dokunun."
+          "text": "Çubuğun altındaki bir satır parçaları adlandırır ve her zaman limitin tamamını verir, örneğin \"Kredi limiti 500: ■ Takasla şimdiye kadar kazanılan 0 · □ @Jane 500 kefil oldu\". Kredi limitiniz olmadan önce sol yarı çizgilidir ve **henüz kredi limiti yok** yazar."
+        },
+        {
+          "type": "p",
+          "text": "Her bölümü açıklayan **Fasulyeleriniz ve kredi limitiniz** için karta dokunun, telefonda da webde de."
         },
         {
           "type": "h2",
@@ -6068,7 +7142,7 @@
         },
         {
           "type": "p",
-          "text": "Sıfırdan başlar. Pazarda ilk takasınızı tamamladığınızda (yalnızca 1 veya 2 fasulyelik bir takas sayılmak için çok küçüktür) ya da yeni gelenleri karşılamak için seçilen biri size kefil olduğunda açılır. O zamana kadar Defter **Henüz kredi limiti yok** der. Elinizde tuttuğunuz fasulyelerle yine de takas yapabilirsiniz."
+          "text": "Sıfırdan başlar. Pazarda ilk takasınızı tamamladığınızda, ne kadar küçük olursa olsun, ya da sizi içeri alan davette veya profilinizde bir kefil size kefil olduğunda açılır. O zamana kadar kart **henüz kredi limiti yok** der. Elinizde tuttuğunuz fasulyelerle yine de takas yapabilirsiniz."
         },
         {
           "type": "h2",
@@ -6088,22 +7162,18 @@
         },
         {
           "type": "p",
-          "text": "Kredi limitinizin yalnızca yayındaki Tekliflerinizin izin verdiği kadarını kullanabilirsiniz:"
+          "text": "Kredi limitinizin yalnızca yayındaki Tekliflerinizin açtığı kadarını kullanabilirsiniz. Yayında Teklifiniz yoksa hiçbiri açık değildir."
         },
         {
           "type": "ul",
           "items": [
-            "Teklif yoksa: hiçbiri;",
-            "1 Teklif: −200'e kadar;",
-            "2: −500;",
-            "3: −1.000;",
-            "4: −1.500;",
-            "5: −2.000."
+            "Yayındaki bir Teklif, insanların sizin için arkanızda durduğu her şeyi (bir kefalet, bir kredi limiti hediyesi, bilinen taban) ve kazandığınızın ilk 200 kısmını açar.",
+            "Takasla kazandığınız kısım adım adım açılır: 2 Teklif bunun 500 kısmını açar, 3 Teklif 1.000, 4 Teklif 1.500 ve 5 Teklif 2.000 kısmını."
           ]
         },
         {
           "type": "p",
-          "text": "Çubuğun altındaki satır size bildirir; örneğin \"Kredi limitinizi açmak için bir teklif paylaşın\"."
+          "text": "Kart neyin açık olduğunu söyler. Örneğin: \"380 daha harcayabilirsiniz: yayındaki 1 Teklifiniz 900 kredi limitinizin 500 kısmını açıyor.\" ve altında \"400 şimdilik kapalı. Yayında bir Teklif daha eklerseniz 900 tutarının 800 kısmı açılır, 3 yayındaki Teklif tamamını açar.\" Yayında Teklifiniz yoksa örneğin şöyle der: \"500 kredi limitiniz uykuda. Bir Teklif paylaşın, tamamı açılır.\""
         },
         {
           "type": "h2",
@@ -6180,7 +7250,7 @@
         {
           "type": "ul",
           "items": [
-            "Pazarda bir takas tamamlamış olmanız gerekir. Yalnızca 1 veya 2 fasulyelik bir takas sayılmak için çok küçüktür.",
+            "Pazarda, ne kadar küçük olursa olsun, bir takas tamamlamış olmanız gerekir.",
             "Yalnızca sahip olduğunuz fasulyeleri verebilirsiniz. Bir hediye sizi asla sıfırın altına düşüremez."
           ]
         },
@@ -6415,6 +7485,10 @@
         },
         {
           "type": "p",
+          "text": "**Defter** sekmesinde, en üstteki kart çubuğunda **+200** işaretler: **aylık ücret başlıyor**. 200'den fazlasını tuttuğunuzda kart bunu söyler, örneğin \"Fasulyelerinizin 400 kısmı 200 üzerinde. Bunlara uygulanan küçük bir aylık ücret Ortak'a gider: bu ay yaklaşık 4,50.\" **Fasulyeleriniz ve kredi limitiniz** için karta dokunun: **İki ücret** bölümü her oranı verir."
+        },
+        {
+          "type": "p",
           "text": "**Defter** sekmesinde, **Cüzdan** altında **Topluluk Dolaşımı** kutusu bu ay yaklaşık ne kadar ödeyeceğinizi gösterir. Yalnızca elinizde fasulye tuttuğunuzda görünür. 1.000 fasulyenin üzerinde kehribar rengine döner. Telefonda ayrıca bir kısmını harcamanızı önerir ve ücreti açıklayan **Sistem Dolaşımı** bölümünü görmek için kutuya dokunabilirsiniz."
         },
         {
@@ -6436,7 +7510,8 @@
         "your-area",
         "pin-locations",
         "blocking",
-        "messages"
+        "messages",
+        "other-communities"
       ],
       "blocks": [
         {
@@ -6504,7 +7579,8 @@
             "**Konum (telefon):** Ayarlar'da, **UYGULAMA AYARLARI** altında, harita ve yakındaki gönderiler için konumunuzu kullanmak üzere **Konum**'u açın. Kapatmak için telefonunuzun kendi ayarlarından değiştirin; uygulama size nasıl yapılacağını gösterir. Bir web tarayıcısında böyle bir anahtar yoktur: tarayıcı size sorar ve yanıtınızı hatırlar.",
             "**Bölgeniz** (küresel toplulukta): Ayarlar'da, **Bölgeniz** altında, verdiğiniz bölgeyi (bir kasabanın çevresinde yaklaşık 10 km veya iki sayı) veya **Ayarlanmadı** ifadesini görün. **Temizle** onu kaldırır. Altındaki **Yaklaşık olarak neredesin?**, **Konumumu kullan** veya **Bir kasaba veya semt yaz** ile yeni bir bölge belirler; **İptal** (bir tarayıcıda **← Ayarlar'a Geri Dön**) ise olduğu gibi bırakır. Yalnızca yuvarlanmış bölge gönderilir. Diğer üyeler ne kadar uzakta olduğunuzu görür ve yaptığınız bir anket bölgenizde gösterilir. Bir bölgeniz olmadan dünya çapındaki en yeni ilanları görürsünüz ve yakındaki üyeler yaptığınız bir anketi listelerinde göremez; ancak yine de arayarak bulabilirler. \"Bölgeniz\" bölümüne bakın.",
             "**Uygulama Kilidi:** uygulama açıldığında ve 15 saniye veya daha uzun süre uzakta kaldıktan sonra geri döndüğünüzde telefonunuzun ekran kilidini (PIN, desen, şifre, parmak izi veya yüz) ister. Kilit, uygulamanın ekranlarını ve açılır pencerelerini kapsar. Bir iPhone'da, uygulamanın açtığı bir web sayfasını da kapatır; örneğin **Yönet** üzerinden açılan topluluğunuzun Ayarlarını. Uygulamanın bir Android telefonda açtığı (uygulamanın dışında açılan) bir web sayfasını veya her iki telefonda da bir şey paylaşma panelini kapsayamaz: telefonunuzu elinizden bırakmadan önce bunları kapatın. **Yönet** üzerinden açılan topluluğunuzun Ayarları, kullanılmadığında 15 dakika sonra oturumunuzu kapatır. Uygulama Kilidi açıkken, uygulamadan ayrıldığınızda ekran kararır ve geri döndüğünüzde tekrar gelir. Telefonda bir ekran kilidine ihtiyaç duyar: kilit olmadan isteyebileceği hiçbir şey yoktur.",
-            "**Kanallar:** Nabız'da paylaştığınız her şey, topluluğunuzdaki herkese adınızla birlikte gösterilir. \"Kanallarınızı paylaşma\" bölümüne bakın."
+            "**Kanallar:** Nabız'da paylaştığınız her şey, topluluğunuzdaki herkese adınızla birlikte gösterilir. \"Kanallarınızı paylaşma\" bölümüne bakın.",
+            "**Diğer topluluklardaki kişiler:** adres kartınızın altındaki **Diğer topluluklardaki kişiler beni adımla bulabilir** anahtarını açmadıkça başka bir topluluktan hiç kimse sizi adınızla bulamaz. Siz açana kadar kapalıdır. O zaman bile adınızı tam olarak yazmaları gerekir: kimse bir liste görmez. Kart ve anahtar yalnızca topluluğunuzun diğer topluluklardan mesaj aldığı yerde bulunur. \"Diğer topluluklardaki kişiler\" bölümüne bakın."
           ]
         },
         {

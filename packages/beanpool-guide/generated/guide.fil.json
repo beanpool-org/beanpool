@@ -1,8 +1,8 @@
 {
   "schema": 2,
-  "version": 8,
+  "version": 9,
   "language": "fil",
-  "hash": "1b9d5b8bb6f97a380ecd2d33bfad6559f0d865e06162f4bec9bb961e9e27642b",
+  "hash": "302718791bb09fcb43cb285d031a21a890e00326f34f32d36b1f362c065f862a",
   "sections": [
     {
       "id": "about",
@@ -44,6 +44,7 @@
         "your-shop",
         "my-deals",
         "a-deal-step-by-step",
+        "bills",
         "when-a-deal-goes-wrong"
       ]
     },
@@ -60,11 +61,15 @@
     {
       "id": "talk",
       "title": "Usapan",
-      "summary": "Mga mensahe, mga grupo at kanilang mga chat, mga tao at kaibigan, mga chat sa event, pag-mute, mga pagbanggit, at susing nabago.",
+      "summary": "Mga mensahe, mga mensaheng boses, ang forum, mga grupo at kanilang mga chat, mga tao at kaibigan, ang iyong mga pribadong contact, mga tao mula sa ibang komunidad, mga chat sa event, pag-mute, mga pagbanggit, at susing nabago.",
       "slugs": [
         "messages",
+        "voice-messages",
+        "forum",
         "groups",
         "people",
+        "contacts",
+        "other-communities",
         "event-chat",
         "mute",
         "mentions",
@@ -74,7 +79,7 @@
     {
       "id": "pulse",
       "title": "Balita",
-      "summary": "Ang ibinabahagi ng kapitbahay, mga video sa Alamin, at pagdaragdag ng sariling mga channel.",
+      "summary": "Ang ibinabahagi ng kapitbahay, ang mga video na Paano ito gumagana, at pagdaragdag ng sariling mga channel.",
       "slugs": [
         "the-pulse",
         "learn",
@@ -84,12 +89,13 @@
     {
       "id": "commons",
       "title": "Komun",
-      "summary": "Mga Desisyon at botohan, pinagsasaluhang munggo, iyong mga grupo, mga negosyo at mga tagapangalaga. Narito rin ang mga poll at event; mahahanap ang mga ito sa Merkado.",
+      "summary": "Mga Desisyon at botohan, pinagsasaluhang munggo, iyong mga grupo, mga negosyo at mga tagapangalaga, at Lokal na kaalaman sa Alamin. Narito rin ang mga poll at event; mahahanap ang mga ito sa Merkado.",
       "slugs": [
         "decisions",
         "proposing-a-decision",
         "polls",
         "events",
+        "local-knowledge",
         "enterprises",
         "keepers",
         "commons-fund"
@@ -206,7 +212,7 @@
           "type": "ul",
           "items": [
             "Ang isang regalo ay maaari lamang magmula sa munggo na mayroon ka. Hindi ka nito kailanman maaaring dalhin sa ilalim ng zero.",
-            "Maaari kang magpadala ng mga regalo kapag nakakumpleto ka na ng isang kalakalan sa merkado. Ang isang kalakalan na 1 o 2 munggo lamang ay masyadong maliit para mabilang.",
+            "Maaari kang magpadala ng mga regalo kapag nakakumpleto ka na ng isang kalakalan sa merkado, gaano man ito kaliit.",
             "Walang bayad ang mga regalo."
           ]
         },
@@ -220,7 +226,7 @@
         },
         {
           "type": "p",
-          "text": "Nagsisimula ang iyong linya ng kredito sa zero. Nagbubukas ito kapag nakumpleto mo ang iyong unang kalakalan sa merkado (ang kalakalan na 1 o 2 munggo lamang ay masyadong maliit para mabilang). Ang isang taong pinili ng iyong komunidad upang tanggapin ang mga baguhan ay maaari ding magbigay sa iyo ng kaunting panimula sa pamamagitan ng pag-vouch para sa iyo: 25, 50 o 100 munggo."
+          "text": "Nagsisimula ang iyong linya ng kredito sa zero. Nagbubukas ito kapag nakumpleto mo ang iyong unang kalakalan sa merkado, gaano man ito kaliit. Ang isang taong pinili ng iyong komunidad upang tanggapin ang mga baguhan ay maaari ding magbigay sa iyo ng kaunting panimula sa pamamagitan ng pag-vouch para sa iyo: 25, 50 o 100 munggo."
         },
         {
           "type": "p",
@@ -242,17 +248,13 @@
         },
         {
           "type": "p",
-          "text": "Itinatakda ng tiwala kung gaano kalalim ang **maaari** mong marating. Itinatakda ng iyong mga aktibong Alok kung gaano kalalim ang **puwede** mong marating sa ngayon. Nakukuha mo ang mas maliit sa dalawa."
+          "text": "Magagamit mo lamang ang bahagi ng iyong credit line na binubuksan ng iyong mga live na Alok. Kapag walang live na Alok, walang bukas."
         },
         {
           "type": "ul",
           "items": [
-            "Walang aktibong Alok: hindi ka maaaring bumaba sa ilalim ng zero.",
-            "1 Alok: hanggang 200 sa ilalim ng zero.",
-            "2 Alok: hanggang 500.",
-            "3 Alok: hanggang 1,000.",
-            "4 na Alok: hanggang 1,500.",
-            "5 Alok: hanggang 2,000."
+            "Ang isang live na Alok ay nagbubukas ng lahat ng sinasagot ng mga tao para sa iyo (isang patunay, regalong credit line, ang kilalang floor) at ng unang 200 na kinita mo.",
+            "Ang kinita mo sa pakikipagkalakalan ay nagbubukas nang paunti-unti: 2 Alok ang nagbubukas ng 500 nito, 3 ang 1,000, 4 ang 1,500 at 5 ang 2,000."
           ]
         },
         {
@@ -652,7 +654,7 @@
         },
         {
           "type": "p",
-          "text": "Ang isang regalo ay nangangailangan ng dalawang bagay. Dapat ay nakakumpleto ka na ng isang kalakalan sa merkado (ang 1 o 2 munggo ay masyadong maliit para mabilang), at maaari ka lamang magbigay ng munggo na mayroon ka. Ang isang regalo ay hindi ka maaaring dalhin kailanman sa ilalim ng zero."
+          "text": "Ang isang regalo ay nangangailangan ng dalawang bagay. Dapat ay nakakumpleto ka na ng isang kalakalan sa merkado, gaano man ito kaliit, at maaari ka lamang magbigay ng munggo na mayroon ka. Ang isang regalo ay hindi ka maaaring dalhin kailanman sa ilalim ng zero."
         },
         {
           "type": "h2",
@@ -1004,21 +1006,21 @@
         },
         {
           "type": "h2",
-          "text": "Pagsisimula"
+          "text": "Maligayang pagdating at ang tour"
         },
         {
           "type": "p",
-          "text": "Nagsisimula ang Home ng isang bagong miyembro na halos walang laman: isang card, **Pagsisimula**, sa pagitan ng **Kailangan ka** at **Iyong komunidad** (sa pandaigdigang komunidad, nananatili ang **Hanapin ang iyong komunidad** sa itaas nito). Sinasabi nito: \"Ito ang iyong Home. Ikaw ang pumipili kung ano ang ilalagay rito. Bago ka magsimula, sumulyap sandali nang isang minuto sa iba pang mga tab.\""
+          "text": "May mga card na ang Home ng bagong miyembro mula sa unang segundo (tingnan sa ibaba). Ang una ay **Maligayang pagdating**, sa pagitan ng **Kailangan ka** at ng iba pa (sa pandaigdigang komunidad, nananatili sa itaas nito ang **Hanapin ang iyong komunidad**). Sinasabi nito kung saang komunidad ka naroon at kung sino ang nag-imbita sa iyo, kasama ang **Bumati ›** para magbukas ng chat sa kanila. Ang may-ari na mag-isa sa isang bagong komunidad at walang nag-imbita ay makakakita ng \"Ikaw ang una rito.\" sa halip, kasama ang **Mag-imbita ng iba ›** kung saan sila makakapag-imbita. Nawawala ang **Maligayang pagdating** kapag tapos na o nilaktawan ang tour, kapag pinindot mo ang **Huwag muna**, o pitong araw matapos kang sumali, alinman ang mauna."
         },
         {
           "type": "ul",
           "items": [
-            "Sinisimulan ng **Look around** ang isang maikling tour. Ang isang bar sa ibaba ng screen ay inililipat ang app sa bawat tab nang sunod-sunod at sinasabi kung para saan ito, isa o dalawang pangungusap bawat hakbang, na may caption tulad ng **Hakbang 2 ng 8** sa itaas (depende ang bilang sa app at sa mga tab ng iyong komunidad). I-tap ang **Susunod** upang magpatuloy, o **Laktawan** upang huminto. Gumagana ang tab sa likod ng bar gaya ng karaniwan: i-tap ang anuman, o i-tap ang isa pang tab at susunod ang tour sa iyo roon.",
-            "Ang huling hakbang ay bumabalik sa Home: **Add your first cards**. I-tap ang isang card upang ilagay ito sa Home, o **More cards** para sa buong listahan. I-tap ang **Tapos na**. Kung wala kang pinili, magsisimula ang Home sa karaniwang lima (sa ibaba).",
-            "Tinatapos ng **Laktawan**, sa card o sa bar, ang tour. Kung hindi ka pa naglalagay ng card sa Home sa sarili mo, ibinibigay nito sa iyo ang karaniwang lima. Kung nakapaglagay ka na (mula sa **Magdagdag ng card**, o isang pinili sa huling hakbang ng tour), pinapanatili ng Home ang mga card na pinili mo.",
+            "Sinisimulan ng **Mag-tour ›** ang isang maikling tour. Ang isang bar sa ibaba ng screen ay inililipat ang app sa bawat tab nang sunod-sunod at sinasabi kung para saan ito, isa o dalawang pangungusap bawat hakbang, na may caption tulad ng **Hakbang 2 ng 8** sa itaas (depende ang bilang sa app at sa mga tab ng iyong komunidad). I-tap ang **Susunod** upang magpatuloy, o **Laktawan** upang huminto. Gumagana ang tab sa likod ng bar gaya ng karaniwan: i-tap ang anuman, o i-tap ang isa pang tab at susunod ang tour sa iyo roon.",
+            "Bumabalik sa Home ang huling hakbang at sinasabi nito: \"Iyan ang tour. Nagsisimula ang Home sa ilang card. Nasa pinakaibaba ang Magdagdag ng card at Ayusin.\" Pindutin ang **Tapos na**.",
+            "Tinatapos ang tour ng **Laktawan** sa bar, o ng **Huwag muna** sa **Maligayang pagdating**. Alinman dito, inaalis ang **Maligayang pagdating** sa Home at walang idinadagdag: nandiyan na ang iyong mga card.",
             "Hindi kailanman kusang nagsisimula ang tour sa sarili nito. Kung isasara mo ang app habang nasa gitna, sinasabi ng card ang \"Ipagpatuloy ang tour sa hakbang 3\".",
             "Naitatabi sa iyong account ang Tapos na o Laktawan, kaya hindi na babalik ang card sa iba mo pang telepono o browser. Upang makita muli ang tour, i-tap ang **?** sa itaas at **Ulitin ang tour**.",
-            "Kung naisaayos mo na ang iyong Home bago pa umiral ang tour, walang magbabago para sa iyo. Nasa **Magdagdag ng card** ang **Pagsisimula**, sa ilalim ng **Pagsisimula**, kung nais mo ito."
+            "Kung naisaayos mo na ang iyong Home bago pa umiral ang tour, walang magbabago para sa iyo."
           ]
         },
         {
@@ -1038,7 +1040,7 @@
         },
         {
           "type": "p",
-          "text": "Sa telepono at sa web app, ang iyong Home ay isang listahan ng mga card na pinipili mo. Pagkatapos ng tour, ang karaniwang lima ay: **Mga unang hakbang**, **Mga Tip**, **Bago sa Merkado** (**Malapit sa iyo** sa pandaigdigang komunidad), **Paparating** at **Mula sa iyong komunidad**. Kasama rin ang **Ano ang hilig mo?** at **Paraan mo pabalik**, at lumalabas lamang ang mga ito kapag may sasabihin sila. Laging nasa itaas ang **Kailangan ka** at laging nasa ibaba ang **Iyong komunidad**."
+          "text": "Sa telepono at sa web app, ang iyong Home ay isang listahan ng mga card na pinipili mo. Nagsisimula ang Home ng bagong miyembro sa listahang ito, sa ganitong ayos: **Maligayang pagdating**, **Paraan mo pabalik**, **Bago sa Merkado** (**Malapit sa iyo** sa pandaigdigang komunidad), **Mga unang hakbang**, **Ano ang hilig mo?**, **Paparating**, **Ang Balita**, **Iyong mga munggo**, **Hinihingi malapit sa iyo**, **Mga kasunduan mo**, **Iyong mga grupo**, **Magpasya**, **Mula sa iyong komunidad**, **Sino ang sumali**, **Mga Tip** at **Araw at buwan**. Lumalabas lang ang bawat card habang may sasabihin ito, kaya sa unang araw ay ilan lang ang makikita mo, at lalabas ang iba sa kanilang lugar kapag may laman na sila. Sa pandaigdigang komunidad, walang **Iyong mga munggo**, **Mga kasunduan mo** o **Magpasya**. Laging nasa itaas ang **Kailangan ka** at laging nasa ibaba ang **Iyong komunidad**. Ganito rin ang ayos sa mga column ng web app."
         },
         {
           "type": "ul",
@@ -1049,7 +1051,7 @@
             "Nagtatanong ang **Araw at buwan** kung kaninong lokasyon ang gagamitin bago ito idagdag: **Iyong komunidad** (ang karaniwang pagpipilian) o **Iyong lugar**.",
             "Ang isang Home ay naglalaman ng hindi hihigit sa 24 na card. Kapag puno na ito, sinasabi ito ng listahan, at mag-aalis ka ng isang card upang magdagdag ng isa pa.",
             "Naitatabi sa iyong account ang iyong mga card, kaya sumusunod ang mga ito sa iyo sa iba mo pang telepono at browser. Kung hindi pa na-update ang server ng iyong komunidad, mananatili ang mga ito sa teleponong ito o sa browser na ito, at sinasabi ng **I-edit ang Home** na \"Kailangan ng update ng server ng iyong komunidad bago sumunod ang iyong mga card sa iba pang device.\" Ipinapadala ang mga ito muli sa bawat pagbubukas mo ng Home.",
-            "Kung nakapaglipat o nakapagtago ka na ng mga card bago ang pagbabagong ito, pinapanatili ng iyong Home ang iyong pagkakasunod-sunod, nang wala ang mga card na itinago mo. Kung hindi pa, makikita mo ang **Pagsisimula** nang mag-isa, at ang **Laktawan** o **Tapos na** ng tour ay magbibigay sa iyo ng lima, o ng mga card na pinili mo (sa itaas). Kung sumali ka nang mahigit isang linggo na ang nakalipas, sinasabi rin sa iyo ng Home nang isang beses, sa ilalim ng **Pagsisimula** sa unang pagkakataon na magbukas ito: \"Nagsisimula na ngayon ang Home nang may mas kaunting card. Ibabalik ng Magdagdag ng card ang iba pa.\""
+            "Kung nakapaglipat o nakapagtago ka na ng mga card bago ang pagbabagong ito, pinapanatili ng iyong Home ang iyong pagkakasunod-sunod, nang wala ang mga card na itinago mo. Kung hindi, makikita mo ang listahan sa itaas."
           ]
         },
         {
@@ -1086,9 +1088,9 @@
             "**Isang naka-save na paghahanap:** mga listing na tumutugma sa mga salitang pipiliin mo. Maaari kang magkaroon ng hanggang lima. Ang unang linya nito ay ang iyong mga salita at ang distansya, tulad ng \"itlog · sa loob ng 5 km\". Pagkatapos ay kasunod ang hanggang apat na listing, na bawat isa ay nagbubukas ng listing; binubuksan ng **Tingnan pa** ang Merkado kung saan nasa paghahanap na nito ang iyong mga salita. Nahahanap nito kung ano ang nahahanap ng paghahanap ng Merkado, kaya nahahanap din ng \"itlog\" ang mga listing na may mga salitang halos pareho ang ibig sabihin. Kapag walang tumutugma ay sinasabi nito ito, tulad ng \"Walang itlog sa loob ng 5 km sa ngayon\". Ang paghahanap na kakadagdag mo lang o binago nang walang koneksyon ay nagsasabing \"Lalabas kapag sumagot ang iyong komunidad\" hanggang sa sumagot ang server ng iyong komunidad. Upang baguhin ang mga salita, i-tap ang **…** pagkatapos ay **Setting…**: nananatili ang card kung nasaan ito.",
             "**Iyong mga grupo:** iyong mga grupo at chat, na may bilang ng mga hindi pa nababasang mensahe.",
             "**Sino ang sumali:** mga taong sumali ngayong linggo. Sa isang lokal na komunidad nagpapakita ito ng mga pangalan at mukha. Sa pandaigdigang komunidad nagpapakita lamang ito ng bilang, ayon sa lugar, at walang mga pangalan.",
-            "**Ang Balita:** mga post na ibinahagi ng mga kapitbahay mula sa mga panlabas na channel tulad ng YouTube at mga blog, kung saan nauuna ang mga kategoryang may star. I-tap ang **Tingnan lahat** upang buksan ang Pulse.",
+            "**Ang Balita:** mga post na ibinahagi ng mga kapitbahay mula sa mga panlabas na channel tulad ng YouTube at mga blog, kung saan nauuna ang mga kategoryang may star. Nagpapakita ito ng hanggang tatlong post mula sa nakaraang linggo, at wala kapag walang naibahagi. Sa web app, may thumbnail, pamagat, kung sino ang nagbahagi at kung kailan ang bawat isa; sa malalapad na card (480 px pataas), bilang mga tile na dalawa sa isang hanay. I-tap ang **Tingnan lahat** upang buksan ang Pulse. May ganito ang Home ng bagong miyembro, pagkatapos ng **Paparating**.",
             "**Araw at buwan:** ang buwan ngayong gabi at ang pagsikat at paglubog ng araw ngayong araw, sa isang linya, tulad ng \"🌔 Waxing gibbous, 72% · Sunrise 6:12 · Sunset 17:48\". Kusa itong kinakalkula ng iyong telepono o browser sa sarili nito: walang hinihingi ang card sa server ng iyong komunidad. Ginagamit nito ang lokasyon ng iyong komunidad, na ni-round sa humigit-kumulang isang kilometro, o ang iyong lugar kung saan walang lokasyon ang iyong komunidad (sa pandaigdigang komunidad ito ay palaging ang iyong lugar). Sa pandaigdigang komunidad, maaari ring gamitin ng telepono kung saan ito huling naroroon, ngunit kung pinahintulutan mo na lamang ang app na gamitin ang iyong lokasyon: hindi ito kailanman nagtatanong. Kung itinipa mo ang iyong bayan sa **Hanapin ang iyong komunidad**, iyon ang ginagamit ng telepono sa halip. Upang gamitin ang iyong lugar kahit saan may lokasyon ang iyong komunidad, i-tap ang **…** pagkatapos ay **Setting…** at piliin ang **Iyong lugar**. Ang mga oras ay nasa sariling orasan ng iyong telepono o computer, kaya kapag naglalakbay ka ay makikita mo ang mga ito sa sarili mong oras. Iginuguhit ang buwan ayon sa itsura nito mula sa panig na iyon ng ekwador. Kung saan hindi sumisikat o lumulubog ang araw ngayong araw, sinasabi nito ito, tulad ng \"Nasa itaas ang araw buong araw\" o \"Walang paglubog ng araw ngayong araw\". Kung walang alam na lokasyon, hindi lumalabas ang card, at sinasabi ng **I-edit ang Home** na \"Walang maipapakita ngayon: walang alam na lugar.\" Binabasa ito ng screen reader sa mga salita, tulad ng \"Moon waxing gibbous, 72 percent lit. Sunrise 6:12 am. Sunset 5:48 pm.\"",
-            "**Iyong mga munggo:** ang iyong balanse at linya ng kredito (puwang para gumastos). Wala sa pandaigdigang komunidad. Doon ay nagpapakita sa halip ang telepono ng isang halimbawang card: kung ano ang ginagawa ng munggo sa isang lokal na komunidad, at **Tingnan ang halimbawa ng talaan**. Dumarating ito kapag tapos na o nilaktawan ang tour (habang nakabukas ang **Pagsisimula**, ipinapakita ng hakbang sa Talaan ng tour ang halimbawa), at nananatili hanggang sa i-tap mo ang **Itago ang card na ito**, kahit na nawala na ang **Mga unang hakbang**.",
+            "**Iyong mga munggo:** ang iyong balanse at linya ng kredito (puwang para gumastos). Wala sa pandaigdigang komunidad. Doon ay nagpapakita sa halip ang telepono ng isang halimbawang card: kung ano ang ginagawa ng munggo sa isang lokal na komunidad, at **Tingnan ang halimbawa ng talaan**. Dumarating ito kapag tapos na o nilaktawan ang tour (habang nakabukas ang **Maligayang pagdating**, ipinapakita ng hakbang sa Talaan ng tour ang halimbawa), at nananatili hanggang sa i-tap mo ang **Itago ang card na ito**, kahit na nawala na ang **Mga unang hakbang**.",
             "**Mula sa iyong komunidad:** mga anunsyo at paunawa mula sa mga admin ng iyong komunidad.",
             "**Palaguin ang iyong komunidad:** nagbibigay-daan sa iyo na mag-imbita ng mga bagong miyembro pagkatapos ng iyong unang Alok, kung saan naka-on ang mga imbitasyon. Wala sa pandaigdigang komunidad. Sa telepono, kung saan ang mga admin lamang ang nag-iimbita, ipinapakita lamang ito para sa may-ari o admin. Sa web app hindi ito lumalabas doon kahit kailan.",
             "**Iyong komunidad:** ang huling card, na may pamagat na pangalan ng iyong komunidad (**Ang pandaigdigang komunidad** sa pandaigdigang komunidad). Ipinapakita nito ang bilang ng miyembro at mga transaksyon sa buwang ito; sa pandaigdigang komunidad, ang mga miyembro at kung gaano karaming komunidad ang nakalista. Mayroon itong **Magdagdag ng card** at **I-edit ang Home**. Nananatili ang card na ito sa ibaba at hindi maaaring ilipat o alisin."
@@ -1096,7 +1098,7 @@
         },
         {
           "type": "p",
-          "text": "Sa telepono, kapag lumipat ang iyong komunidad sa bagong address, may card sa itaas ng lahat ng ito na nagtatanong kung gagamitin ito: tingnan ang \"Kapag lumipat ang iyong komunidad sa bagong address\" sa \"Mahigit sa isang komunidad\"."
+          "text": "Sa telepono, kapag kusang lumipat ang iyong telepono sa ibang address ng iyong komunidad, isang linya sa itaas ng lahat ng ito ang nagsasabi nito, minsan lang (pero hindi kapag bumabalik ito sa pangunahing address): tingnan ang \"Kung babaguhin ng iyong komunidad ang address nito\" sa \"Mahigit sa isang komunidad\"."
         },
         {
           "type": "h2",
@@ -1109,7 +1111,7 @@
         {
           "type": "ul",
           "items": [
-            "**Kailangan ka**, **Pagsisimula** at **Iyong komunidad**. May **Laktawan** ang **Pagsisimula** sa halip.",
+            "**Kailangan ka**, **Maligayang pagdating** at **Iyong komunidad**. May **Maligayang pagdating** ang **Huwag muna** sa halip.",
             "**Paraan mo pabalik**, sa telepono. May sarili itong **✕**.",
             "**Hanapin ang iyong komunidad**, sa iyong unang 30 araw sa pandaigdigang komunidad."
           ]
@@ -1149,7 +1151,7 @@
             "Nauuna ang **＋ Magdagdag ng card**. Binubuksan nito ang parehong listahan tulad ng **Magdagdag ng card** sa Home.",
             "Pagkatapos ay kasunod ang mga card sa iyong Home, sa iyong pagkakasunod-sunod. Bawat isa ay may mga pataas at pababang arrow at sarili nitong **…** (Setting…, Ilipat pataas, Ilipat pababa, Alisin). Ang saved search ay nakalista ayon sa mga salita nito, at ayon sa **Mga Alok** o **Mga Kahilingan** kapag naghahanap lamang ito ng isa, tulad ng \"itlog\" o \"Needs · eggs\", kaya ang dalawang paghahanap ay dalawang magkaibang hanay.",
             "Ang card na walang maipakikita ngayon ay nagsasabing **Walang maipapakita ngayon**. Sinasabi ng **Mga Tip** ang **Nakita na ang lahat ng tip** kapag nakita mo na ang bawat tip, at sinasabi ng **Araw at buwan** ang **Walang maipapakita ngayon: walang alam na lugar.** habang walang lokasyon na mapagbabatayan.",
-            "I-tap ang **I-reset sa mga default** upang bumalik sa karaniwang limang card.",
+            "Ang **I-reset sa mga default**, sa ilalim ng huling card, ay ibinabalik ang listahang sinisimulan ng bagong miyembro (maliban sa **Maligayang pagdating**), at pagkatapos ang mga card na ikaw mismo ang gumawa, tulad ng saved search, isang chat o **Mga kagamitan mo**, sa iyong pagkakasunod-sunod. Sinasabi ng Home ang \"Bumalik na ang Home sa simula nito.\" kasama ang **I-undo**, na nagbabalik sa Home na mayroon ka dati.",
             "Walang mga switch at walang nakatagong listahan: ang card na inalis mo ay nasa **Magdagdag ng card**.",
             "Ang mga card lamang na maipapakita ng iyong komunidad ang nakalista, sa telepono at sa web app. Halimbawa, ang listahan ng pandaigdigang komunidad ay walang **Iyong mga munggo** o **Mga kasunduan mo**: doon, ang Talaan at **Aking mga Deal** ay nagpapakita sa halip ng mga halimbawa mula sa isang lokal na komunidad.",
             "Laging nananatili ang **Kailangan ka** sa itaas, at laging nananatili ang **Iyong komunidad** sa ibaba.",
@@ -1235,7 +1237,7 @@
         },
         {
           "type": "p",
-          "text": "Walang imbitasyon, ngunit may komunidad na malapit sa iyo? Sumali sa pandaigdigang komunidad, pagkatapos ay hilingin sa komunidad na iyon na papasukin ka: kahit sino sa mga miyembro nito ay puwede, o, sa isang komunidad kung saan ang mga admin lamang ang nag-iimbita, ang mga admin nito. Tingnan ang \"Paghahanap ng kalapit na komunidad\"."
+          "text": "Walang imbitasyon, ngunit may komunidad na malapit sa iyo? Sumali sa pandaigdigang komunidad, pagkatapos ay hilingin sa komunidad na iyon na papasukin ka: kahit sino sa mga miyembro nito ay puwede, o, sa isang komunidad kung saan ang mga admin lamang ang nag-iimbita, ang mga admin nito. Miyembro ka na sa ibang lugar, at humiling mula sa **Home** ng web app? May **Sabihin sa akin kapag sumagot sila** din ang card ng paghihintay nito, at lalabas sa kampana ang isang oo. Tingnan ang \"Paghahanap ng kalapit na komunidad\"."
         },
         {
           "type": "p",
@@ -1538,6 +1540,24 @@
         {
           "type": "p",
           "text": "Mananatili kang miyembro ng pandaigdigang komunidad, at maaari kang lumipat sa pagitan ng mga ito: tingnan ang \"Mahigit sa isang komunidad\"."
+        },
+        {
+          "type": "h2",
+          "text": "Sa web app"
+        },
+        {
+          "type": "p",
+          "text": "Maaari ka ring humiling mula sa card na **Hanapin ang komunidad mo** sa **Home** ng web app, at maghintay doon."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Habang naghihintay ka, may **Sabihin sa akin kapag sumagot sila** ang card ng paghihintay. I-tap ang **Sabihin sa akin**, at tatanungin ka muna ng browser mo; pagkatapos ay **Sasabihan ka namin dito kapag may sagot mula sa {name}.** Ang komunidad na tinanong mo mismo ang nagsasabi sa browser na ito, kahit nakasara ang pahina, at wala nang iba. Ang komunidad na kinaroroonan mo ay walang itinatabi sa iyong kahilingan.",
+            "Sa iPhone, gumagana lang ito mula sa Home Screen, at sinasabi ng card kung paano. Kung hindi masasabihan ang isang browser, sinasabi iyon ng card, na nauuna ang **Kunin ang app** sa telepono; sinusuri pa rin ng Home ang sagot kada ilang minuto habang bukas ito.",
+            "Ang pag-tap sa notification ay nagbubukas ng **Home** sa komunidad na iyon sa card, na may **Sumali** at ang pangalan nito. Ang notification na hindi galing sa komunidad na iyon ay walang binubuksan at sinasabi iyon.",
+            "Ipinapakita rin ng kampana sa itaas ang **🎉 Pumayag ang {name}.** hanggang i-tap mo ito o ang **Sumali**. Ang pag-tap dito ay nagbubukas ng parehong lugar.",
+            "Binubuksan ng **Sumali** ang pahina ng komunidad sa browser na ito at dinadala ang iyong account: ang parehong 12 salita. Kapag nasagot at nagamit na ang kahilingan mo, nakansela, o hindi na bukas, hihinto na ang pagsasabi sa browser na ito."
+          ]
         },
         {
           "type": "h2",
@@ -2630,19 +2650,17 @@
         },
         {
           "type": "h2",
-          "text": "Kapag lumipat ang iyong komunidad sa bagong address"
+          "text": "Kung babaguhin ng iyong komunidad ang address nito"
         },
         {
           "type": "p",
-          "text": "Maaaring lumipat ang isang komunidad sa bagong address: halimbawa, mula sa numero ng server nito (tulad ng 203.0.113.5) patungo sa isang pangalan. Sa telepono, magpapakita ang Home ng card sa itaas: **This community is also at beans.example.org. Use that address from now on?** Lumalabas lamang ito pagkatapos suriin ng iyong telepono sa server ng komunidad na ang bagong address ay ang parehong komunidad."
+          "text": "Maaaring sumagot ang isang komunidad sa higit sa isang address, at pinipili ng mga may-ari nito kung alin ang pangunahing address nito."
         },
         {
           "type": "ul",
           "items": [
-            "I-tap ang **Gamitin ang bagong address**. Lilipat ang iyong telepono roon kasama ang itinatago nito para sa komunidad na iyon, kasama ang iyong mga mensahe, at bubuksan muli ang komunidad, tulad ng kapag lumilipat ka.",
-            "I-tap ang **Huwag muna**, at magtatanong muli ang card sa loob ng 7 araw. Hindi kailanman kusang lilipat ang iyong telepono sa sarili nito.",
-            "Kung sumagot ang bagong address bilang ibang komunidad, sinasabi ng app ang **Mananatili ang teleponong ito kung nasaan ito**, at pinapanatili ang address na mayroon ito. Kung hindi magawa ang pagsusuri, sinasabi nito ang **Walang nagbago. Subukan muli mamaya.**",
-            "Kung huminto sa pagsagot ang lumang address bago marinig ng iyong telepono ang tungkol sa bago, walang makakapagsabi sa iyong telepono kung saan pumunta ang komunidad. Tanungin ang mga may-ari nito para sa bagong address, pagkatapos ay i-tap ang bean, pagkatapos ay **Magdagdag ng komunidad**, at itipa ito roon."
+            "**Sa telepono, wala kang kailangang gawin.** Kusang sinusuri ng iyong telepono ang mga address ng iyong komunidad at lumilipat sa pangunahin kapag sumagot na ito gamit ang sariling key ng iyong komunidad. Kung tumigil sa pagsagot ang address na ginagamit ng iyong telepono, o hindi na ito sumasagot bilang iyong komunidad, gagamit ito ng ibang address na sumagot gamit ang key na iyon, at babalik kapag sumagot na ang pangunahin. Sinasabi ito ng Home sa isang linya, minsan lang. Kung walang sumagot nang ganoon, mananatili ito kung nasaan ito. Wala nang ibang nagbabago, pati ang iyong mga mensahe.",
+            "**Sa web app,** ang iyong sign-in ay para sa address na binuksan mo, kaya nananatili roon ang web app at patuloy itong gumagana. Isang tahimik na linya sa itaas ang nagsasabi ng pangunahing address. I-tap ang **Buksan doon** para pumunta roon, saka mag-sign in doon gamit ang **I-link ang browser na ito mula sa iyong telepono**, o ang iyong sign-in o ang iyong 12 salita."
           ]
         },
         {
@@ -2916,6 +2934,18 @@
             "Pagkatapos ay nagpapakita ang telepono ng **apat na digit**. Itipa ang mga ito sa computer at pindutin ang **Kumpirmahin**. Pupunta lamang ang iyong account sa computer pagkatapos niyon. Tatlong maling pagsubok at walang maipapadala: gumawa ng bagong code. Huwag kailanman basahin nang malakas ang mga digit o ipadala ang mga ito kaninuman.",
             "Kung sinasabi ng telepono na masyadong luma ang app nito, i-update ang BeanPool app dito, pagkatapos ay mag-scan ng bagong code."
           ]
+        },
+        {
+          "type": "h2",
+          "text": "Mga Notification"
+        },
+        {
+          "type": "p",
+          "text": "Masasabi sa iyo ng web app kung ano ang nangyari, tulad ng telepono: ang parehong mga alerto, sa ilalim ng parehong mga switch. I-on ang mga ito sa **Mga Setting**, pagkatapos ay **Mga Notification**, sa unang hilera, **Sa device na ito**. Tatanungin ka muna ng browser mo, sa pag-tap na iyon. Nasasabihan ang browser ng computer habang tumatakbo ito, ang Safari sa Mac at ang browser ng telepono kahit nakasara, at ang iPhone ay mula lang sa Home Screen. Kung hindi masasabihan ang isang browser, inililista pa rin ng kampana sa itaas ang nangyari, at sa browser ng telepono ay nauuna ang **Kunin ang app**. Tingnan ang \"Mga Notipikasyon\"."
+        },
+        {
+          "type": "p",
+          "text": "Humiling sa ibang komunidad na papasukin ka, mula sa card na **Hanapin ang komunidad mo** sa **Home**? May **Sabihin sa akin kapag sumagot sila** ang card ng paghihintay nito, at mismong ang komunidad na iyon ang nagsasabi sa browser na ito ng sagot nito. Ang pag-tap sa notification, o sa **🎉 Pumayag ang {name}.** sa kampana, ay nagbubukas ng **Home** sa komunidad na iyon, na may **Sumali**. Tingnan ang \"Paghahanap ng kalapit na komunidad\"."
         },
         {
           "type": "h2",
@@ -3543,6 +3573,158 @@
       ]
     },
     {
+      "slug": "bills",
+      "title": "Mga singil",
+      "summary": "Paghiling sa isang tao na bayaran ka ng munggo para sa isang bagay. Hindi nagbabayad nang kusa ang singil; ang tao ang pipili kung magbabayad. Sa ngayon, puwedeng sumama ang singil sa isang imbitasyon.",
+      "sourceHash": "c53eee0e25384e01",
+      "source-hash": "c53eee0e25384e01",
+      "section": "market",
+      "related": [
+        "joining",
+        "standing-deals",
+        "credit-line",
+        "a-deal-step-by-step",
+        "blocking",
+        "reporting"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Ano ang singil"
+        },
+        {
+          "type": "p",
+          "text": "Ang singil ay humihiling sa isang miyembro na bayaran ka ng ilang munggo. Sinasabi nito kung kanino ito galing, para saan ito at ilang munggo. **Hindi kailanman nagbabayad nang kusa ang singil. Walang kailanman kinukuha nang kusa.** Ang pinadalhan nito ang pipili kung magbabayad, at puwede siyang tumanggi."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Para saan ito:** 3 hanggang 80 character, sa sarili mong mga salita.",
+            "**Ilang munggo:** higit sa 0, at 2,000 ang pinakamarami.",
+            "Hindi ito kasunduan. Walang hawak sa tiwala, walang review, at walang napapalaking credit line ang bayad na singil. Ang tiwala at credit ay kinikita sa Merkado, sa mga kasunduan."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Hindi kailanman nagpapadala ng singil ang BeanPool at ang komunidad mo. Laging pinangangalanan ng singil ang miyembrong nagpadala nito."
+        },
+        {
+          "type": "h2",
+          "text": "Mga singil sa app ngayon"
+        },
+        {
+          "type": "p",
+          "text": "Sa ngayon, ang tanging lugar para magpadala ng singil ay isang imbitasyon: puwede kang magdagdag ng singil para sa taong iniimbitahan mo (sa ibaba). Hindi pa makikita ng sumasali ang singil sa app, kaya hindi pa rin niya ito mababayaran. Naghihintay ito sa kanya. Tingnan ang \"Malapit na\" sa dulo ng pahinang ito."
+        },
+        {
+          "type": "h2",
+          "text": "Pagdaragdag ng singil sa imbitasyon"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Buksan ang **Mga Imbitasyon**: sa telepono, ang icon ng tao na may plus sa itaas na kanan; sa web app, **Mga Tao**, pagkatapos ay **Mga Imbitasyon**. Tingnan ang \"Pagsali sa BeanPool\".",
+            "Sa ilalim ng tala (at sa ilalim ng **Magpatunay para sa kanila**, kung tagapagpatunay ka), i-tap ang **Magdagdag ng singil para sa kanila (opsyonal)**. Dalawang kahon ang bubukas: **Para saan ito?** at **Ilang munggo?**",
+            "Sa ilalim nito, sinasabi kung ano ang matatanggap mo, tulad ng **Natatanggap mo ang 59.10 sa 60 munggo: 1.5% ang napupunta sa komunidad.**, at **Sila ang pipili kung magbabayad, kapag nakasali na sila. Walang kinukuha nang kusa.**",
+            "I-tap ang **Gumawa ng Ticket** (sa web app, **Gumawa ng Bagong Imbitasyon**). Sumasama ang singil sa imbitasyon habang bukas lang ang seksyon: isara ito at aalis ang imbitasyon nang walang singil. Nananatili ang tinype mo, kung sakaling buksan mo ulit.",
+            "Isang singil kada imbitasyon. Hindi puwedeng ilagay ang singil sa ticket na ginawa nang walang koneksyon. Kung walang sagot na bumalik, sinasabi ng app na hindi alam kung nagawa ang imbitasyon, at **Subukan ulit ang parehong singil kapag online ka: kung nagawa ito, makukuha mo ang imbitasyong iyon, hindi pangalawa.**",
+            "Sa telepono, ang imbitasyon para sa pangalan sa listahan ng mga pangalan ay walang seksyon ng singil."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Ang nakikita nila.** Kapag ibinahagi mo ang imbitasyon, sinasabi ng mensahe na **Nagpadala rin si Rob sa iyo ng singil na babayaran sa munggo kapag nakapasok ka na.** Hindi nito kailanman sinasabi kung magkano. Hindi kailanman ipinapakita ng pagsali ang singil at hindi ito hinihintay: walang nasa pagsali na nagtatanong tungkol dito."
+        },
+        {
+          "type": "p",
+          "text": "**Habang wala pang gumagamit ng imbitasyon.** Sa ilalim ng **Nakabinbin**, sinasabi ng imbitasyon na **singil na 60 munggo**. Kung babawiin mo ito, sinasabi ng app na **Hindi na magagamit ng may hawak ng link ito, at binawi ang singil na kasama nito.** Ang imbitasyong walang gumamit sa loob ng 30 araw nito ay nagtatapos, at kasama nitong nagtatapos ang singil."
+        },
+        {
+          "type": "p",
+          "text": "**Kapag nakasali na sila.** Sa kanila na ang singil mula sa sandaling sumali sila gamit ang imbitasyong iyon, at naghihintay ito ng 30 araw mula sa araw na iyon. Ang pagpapatunay sa parehong imbitasyon ay nagbibigay sa kanila ng credit, pero hindi nito mababayaran ang singil mo: ang unang singil mula sa iyo ay mababayaran lang gamit ang munggong hawak nila, hanggang sa matapos ninyong dalawa ang isang kasunduan (tingnan sa ibaba)."
+        },
+        {
+          "type": "h2",
+          "text": "Pagbabayad ng singil"
+        },
+        {
+          "type": "p",
+          "text": "Ito ang mga patakarang sinusunod ng server ng komunidad mo para sa bawat singil."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Inililipat ng pagbabayad ang munggo agad at habambuhay. Hindi ito mababawi.",
+            "Ang 1.5% na bayad ng komunidad ay ibinabawas sa natatanggap ng nagpadala, tulad ng sa anumang kasunduan. Ang singil na 60 munggo ay nagbibigay sa nagpadala ng 59.10, at 0.90 ang napupunta sa Komun ng komunidad mo.",
+            "**Ang unang singil ay gumagamit ng munggong hawak mo.** Kung natapos na ninyo ng nagpadala ang isang kasunduan sa isang listing (sino man sa inyo ang nagbayad), o may tuloy-tuloy na kasunduan kayong tumatakbo, mababayaran mo ang singil niya mula sa iyong credit line, hanggang sa binubuksan ito ng mga live mong Alok (tingnan ang \"Iyong credit line\"). Kung hindi, ang singil mula sa kanya ay mababayaran lang gamit ang munggong hawak mo: hindi ka nito kailanman ibababa sa ilalim ng zero.",
+            "Tahimik ang pagtanggi. Hindi sinasabihan ang nagpadala: \"hindi bayad\" ang mababasa sa singil niya hanggang mag-expire.",
+            "Naghihintay ang singil ng 30 araw mula nang makarating sa iyo, pagkatapos ay mag-e-expire. Hangga't hindi bayad, puwede itong bawiin ng nagpadala.",
+            "Hindi ka kailanman pinaaalalahanan ng app tungkol sa singil. Ang singil mula sa taong hindi mo pa naidagdag, nasulatan o nakipagkalakalan ay hindi gumagawa ng alerto at walang idinadagdag sa anumang bilang.",
+            "Ang singil mula sa taong na-block mo ay hindi kailanman ipinapakita sa iyo, at hindi mababayaran.",
+            "Kung may magtanggal ng account niya, o maalis sa komunidad, magtatapos ang mga singil sa pagitan ninyo, at walang mababayaran."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Mga limitasyon"
+        },
+        {
+          "type": "p",
+          "text": "Para walang bumaha ng singil sa mga tao, sa anumang 24 oras ay puwedeng magpadala ang isang miyembro ng:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "10 singil;",
+            "sa mga iyon, 3 sa mga taong hindi pa niya natatapos ang kasunduan. Ang singil sa imbitasyon ay isa sa 3 na ito."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "At sa anumang oras:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "3 singil sa isang tao sa loob ng 30 araw na hindi pa bayad. Binibilang ang tinanggihan, at ang binawi, kaya hindi kailanman sinasabi ng limitasyon na tinanggihan ang isang singil.",
+            "20 labas na singil na hindi pa bayad."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Kapag lumampas sa limitasyon, sinasabi ng server kung kailan ka makakapagpadala ulit, tulad ng **Nakapagpadala ka na ng 10 singil ngayon. Higit pa mula 16 Nob, 14:30 UTC.** Ang mga limitasyon ng negosyo ay sampung beses ng sa miyembro."
+        },
+        {
+          "type": "p",
+          "text": "Kung tatlong magkaibang miyembro ang mag-ulat sa mga singil ng isang tao sa loob ng 7 araw, ihihinto ang mga singil ng taong iyon: hindi siya makakapagpadala ng anuman, at wala sa kanya ang mababayaran, hanggang matingnan ng mga may-ari o admin ang mga ulat. Sinasabihan ang mga may-ari."
+        },
+        {
+          "type": "h2",
+          "text": "Mabuting malaman"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Mga negosyo.** Hindi pa makakabayad ng singil ang isang negosyo, kaya walang makakapagpadala ng singil dito.",
+            "**Saan may mga singil.** Kailangan ng singil ang munggo. Ang pandaigdigang komunidad at ang komunidad na walang munggo ay walang singil, at wala roon ang **Magdagdag ng singil para sa kanila**."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Malapit na"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Pagpapadala ng singil sa alinmang miyembro, mula sa profile nila o sa panig mo ng tuloy-tuloy na kasunduan.",
+            "Pagtingin sa mga singil na ipinadala sa iyo at sa mga ipinadala mo, sa **Mga kasunduan mo**.",
+            "Pagbabayad ng singil, pagtanggi rito, pag-block sa nagpadala o pag-ulat dito, na may linyang nagsasabi kung nasaan ang balanse mo pagkatapos magbayad.",
+            "Isang linya sa ilalim ng **Kailangan ka** para sa singil na naghihintay sa iyo."
+          ]
+        }
+      ]
+    },
+    {
       "slug": "when-a-deal-goes-wrong",
       "title": "Kapag nagkaproblema sa deal",
       "summary": "Pagkansela ng deal, at kung ano ang mangyayari kapag hindi kayo magkasundo.",
@@ -3935,7 +4117,7 @@
           "type": "ul",
           "items": [
             "Mula sa isang profile: buksan ang kanilang profile at i-tap ang **Mensahe**. Maaari mo rin silang idagdag bilang kaibigan doon.",
-            "Mula sa **Usapan**: i-tap ang button na lapis, pagkatapos ay hanapin ang tao ayon sa pangalan. Sa pandaigdigang komunidad, inililista ng Bagong Mensahe ang mga taong nakatransaksyon mo at ang iyong mga kaibigan. Upang makahanap ng sinumang iba pa, mag-type ng hindi bababa sa 2 titik ng kanilang pangalan.",
+            "Mula sa **Usapan**: i-tap ang button na lapis, pagkatapos ay hanapin ang tao ayon sa pangalan. Sa pandaigdigang komunidad, inililista ng Bagong Mensahe ang mga taong nakatransaksyon mo at ang iyong mga kaibigan. Upang makahanap ng sinumang iba pa, mag-type ng hindi bababa sa 2 titik ng kanilang pangalan. Upang sumulat sa isang taong kabilang sa ibang komunidad, tingnan ang \"Mga tao mula sa ibang komunidad\".",
             "Mula sa listahan ng mga miyembro: **Usapan**, pagkatapos ay **Mga Tao**, at i-tap ang 💬 sa tabi ng pangalan ng miyembro sa **Komunidad** o **Mga kaibigan**.",
             "Mula sa isang post: i-tap ang **Mensahe** at ang pangalan ng tao."
           ]
@@ -4051,12 +4233,336 @@
       ]
     },
     {
+      "slug": "voice-messages",
+      "title": "Mensaheng boses",
+      "summary": "Mag-record ng mensahe sa halip na i-type ito, sa usapan ng dalawang tao o sa naka-lock na usapan ng grupo. Kung saan ka makakapadala, pakikinig, gaano katagal itong itinatago ng server, at ano ang nananatiling pribado.",
+      "help": "Pindutin ang mikropono para mag-record, bitawan para ipadala. Pakaliwa para kanselahin, pataas para i-lock. Hanggang 3 minuto. Itinatago ng server nang 30 araw.",
+      "sourceHash": "2d16565dd0af8fbe",
+      "source-hash": "2d16565dd0af8fbe",
+      "section": "talk",
+      "related": [
+        "messages",
+        "groups",
+        "reporting",
+        "notifications",
+        "privacy",
+        "forum"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Kung saan ka makakapadala"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Sa usapan ng dalawang tao**, kapag karaniwang usapan na ito: hindi habang kahilingan pa ng mensahe ang una mong mensahe.",
+            "**Sa usapan ng grupo**, kung saan naka-lock ito mula dulo hanggang dulo.",
+            "Sa telepono, at sa web app sa Chrome, Edge at Safari."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Hindi makapagpapadala ng mensaheng boses sa mga usapan ng event o ng negosyo (nababasa ng server ng komunidad ang mga iyon), sa kahilingan ng mensahe, sa forum, o sa usapan kasama ang taong mula sa ibang komunidad. Lumalabas lang ang mikropono kung saan tumatanggap ng mensaheng boses ang server ng komunidad mo: hindi tumatanggap ang mas lumang server, at walang mikropono roon. Kung magbago iyon habang nagre-record ka, itatabi ang recording at sasabihin ng kahon na \"Hindi pa tumatanggap ng mensaheng boses ang komunidad na ito. Walang naipadala.\""
+        },
+        {
+          "type": "p",
+          "text": "Ang mensaheng boses na ipinadala sa iyo ng isang tao sa kahilingan ng mensahe ay lumalabas na \"🎤 Mensaheng boses: lalabas kapag tinanggap mo\". Hindi ito kinukuha hangga't hindi mo ito tinatanggap."
+        },
+        {
+          "type": "h2",
+          "text": "Pag-record sa telepono"
+        },
+        {
+          "type": "p",
+          "text": "Kapag walang laman ang kahon, mikropono ang button na ipadala."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Pindutin ito nang matagal para mag-record, at bitawan para ipadala.** Nagiging pula ang mikropono at tumatakbo ang orasan habang nagre-record ka.",
+            "**I-slide pakaliwa para kanselahin** (\"I-slide para kanselahin\"). Walang ipapadala.",
+            "**I-slide pataas para i-lock**, at maaari mo nang bitawan. I-tap ang stop, pagkatapos ay pakinggan ulit, burahin gamit ang basurahan, o ipadala.",
+            "Kung mas maikli sa isang segundo, walang ipapadala, at lalabas ang \"Pindutin nang matagal para mag-record\" sa itaas ng kahon.",
+            "Maaaring umabot ang recording ng hanggang 3 minuto. Sa 3:00, kusa itong titigil at maghihintay na ipadala mo.",
+            "Kapag naka-on ang screen reader, o kapag 1.5 beses o mas malaki ang teksto, walang kailangang pindutin nang matagal: i-tap para magsimula (**Mag-record ng mensaheng boses**), pagkatapos ay i-tap ang stop."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sa unang beses, ang pagpindot nang matagal sa mikropono ay hihingi lang sa telepono ng pahintulot na magamit ito ng BeanPool. Hindi ito humihingi bago noon. Kung naka-off ang mikropono para sa BeanPool, sinasabi ng app na \"Naka-off ang mikropono para sa BeanPool\" kasama ang **Buksan ang Mga Setting**."
+        },
+        {
+          "type": "p",
+          "text": "Ang paglipat sa ibang app ay humihinto sa recording at itinatabi ito para ipadala o burahin mo: hindi ito kailanman kusang naipapadala. Ang pag-alis sa usapan ay nagtatapon ng recording na hindi mo pa naipapadala. Kung hindi maipadala ang mensaheng boses, sinasabi ng app na \"Hindi naipadala ang mensaheng boses\" at itinatago ang recording, para makapag-subok ka ulit."
+        },
+        {
+          "type": "h2",
+          "text": "Pag-record sa web app"
+        },
+        {
+          "type": "p",
+          "text": "I-click ang mikropono para magsimula, at huminto kapag tapos ka na. Pagkatapos, pakinggan ulit, burahin, o ipadala. Ang unang pag-click ay hihingi sa browser mo ng pahintulot na magamit ng site ang mikropono. Kung tumanggi ang browser, sinasabi ng web app na \"Naka-off ang mikropono para sa site na ito. Payagan ito sa mga setting ng site ng browser, saka subukan ulit.\" Kung mas maikli sa isang segundo, walang ipapadala: \"Masyadong maikli para ipadala. Mag-record nang hindi bababa sa isang segundo.\""
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Ang Firefox** ay nakakapag-play ng mensaheng boses pero hindi nakakapag-record. Bilang kapalit, sinasabi ng web app na \"Hindi makapag-record ng mensaheng boses ang browser na ito. Kaya ito ng Chrome, Edge, Safari, at ng app sa telepono.\"",
+            "**Ang pahina ng komunidad na binuksan sa karaniwang http**, tulad ng sa home network, ay hindi rin makakapag-record: \"Hindi makakapag-record ng mensaheng boses sa address na ito. Kaya ito ng app sa telepono.\""
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Pakikinig"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "I-tap ang play. I-drag sa kahabaan ng alon para lumipat sa loob nito.",
+            "Ang button ng bilis ay nagpapalit-palit sa 1×, 1.5×, 2×, at naaalala ang pinili mo.",
+            "Kapag natapos ang isa, kusang magpe-play ang mismong kasunod na mensaheng boses sa usapan, kung hindi ito sa iyo at hindi mo pa ito napapakinggan. Isa lang ang nagpe-play sa isang pagkakataon.",
+            "Sa telepono, nagpe-play ito sa speaker, kahit naka-silent ang telepono. Humihinto ito kapag umalis ka sa usapan, o lumipat sa ibang app. Sa web app, humihinto ito kapag umalis ka sa usapan.",
+            "Walang sinasabihan na nakinig ka. Ang dalawang asul na tsek ay nagsasabi pa rin na nabasa ang isang mensahe."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sa telepono, ang listahan ng mga usapan mo ay nagpapakita ng \"🎤 Mensaheng boses\"; ganoon din ang card ng usapan sa Home at ang sinipi na sagot, sa parehong app. Ang alerto ay nagsasabi lang ng \"May bago kang mensahe.\" (sa grupo, \"May bagong mensahe sa isa sa mga grupo mo.\")."
+        },
+        {
+          "type": "p",
+          "text": "Hindi maaaring i-edit ang mga mensaheng boses. Maaari mong burahin ang sa iyo, tulad ng anumang mensahe: tingnan ang \"Mga Mensahe\"."
+        },
+        {
+          "type": "p",
+          "text": "Kung hindi mapa-play ang mensaheng boses, sinasabi nito kung bakit: \"Hindi ma-play ang mensaheng boses na ito.\" (sa web app, \"Hindi ma-play sa browser na ito ang mensaheng boses na ito.\" kung hindi mapapatugtog ng browser ang tunog), o \"Hindi available ang mensaheng boses. I-tap para subukan ulit.\""
+        },
+        {
+          "type": "h2",
+          "text": "Gaano katagal itong itinatago"
+        },
+        {
+          "type": "p",
+          "text": "Itinatago ng server ng komunidad mo ang mensaheng boses nang 30 araw, pagkatapos ay binubura ang tunog. Nananatili ang mensahe sa usapan."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Sa telepono**, ang mga tunog na ipinadala o pinakinggan mo ay itinatago sa telepono, hanggang 200 MB, at ang pinakaluma ang unang aalis. Ang mensaheng boses na napakinggan mo roon ay napapakinggan pa rin pagkalipas ng 30 araw.",
+            "**Sa web app**, walang itinatago sa browser. Pagkalipas ng 30 araw, at sa teleponong hindi pa ito napakinggan, sinasabi ng mensahe na \"Wala na sa server ang mensaheng boses na ito.\"",
+            "Ang mensaheng boses na na-report sa usapan ng grupo ay itinatago para sa mga moderator habang naghihintay ang report."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Binibilang ang mga mensaheng boses sa mga larawang maipapadala mo sa isang araw (100 MB sa isang araw maliban kung magtakda ng ibang halaga ang komunidad mo). Pagkalampas doon, sinasabi ng app na \"Marami ka nang naibahaging larawan ngayon. Subukan ulit bukas.\""
+        },
+        {
+          "type": "h2",
+          "text": "Ano ang pribado"
+        },
+        {
+          "type": "p",
+          "text": "Ang mensaheng boses ay ni-lock sa telepono mo o sa browser mo bago ipadala, gamit ang parehong mga susi tulad ng larawan sa usapang iyon, at nilagdaan mo. Hindi ito mapapakinggan ng server ng komunidad mo. Alam nito kung gaano ito kalaki, na nagsasabi nang halos kung gaano ito katagal, at kung sino ang nagpadala nito kanino, at kailan. Ang haba at alon nito ay nasa loob ng lock."
+        },
+        {
+          "type": "p",
+          "text": "Maaari mong i-report ang mensaheng boses tulad ng anumang mensahe (tingnan ang \"Pag-ulat ng problema\"). Hindi pa mapapatugtog ng mga moderator ng komunidad mo ang na-report na mensaheng boses sa Mga Setting: nakikita nila na na-report ito, kung sino ang nagpadala, at ang dahilan mo."
+        },
+        {
+          "type": "p",
+          "text": "Ang pagbura ng account mo ay nagbubura ng bawat mensaheng boses na ipinadala mo mula sa server ng komunidad mo. Tingnan ang \"Pag-alis o pagbura ng account\"."
+        }
+      ]
+    },
+    {
+      "slug": "forum",
+      "title": "Ang forum",
+      "summary": "Mga paksang may pamagat at mga sagot sa ilalim nito, nakahati sa mga seksyon, para sa mga miyembro ng komunidad mo. Saan ito makikita, pag-post, ang unang paksa ng bagong tao sa pandaigdigang komunidad, pagsunod sa paksa, at sino ang makakabasa.",
+      "help": "Mga paksa at sagot para sa komunidad mo. I-tap ang Forum sa itaas ng Usapan. Hawak ng server ang mga salita: hindi ito naka-lock tulad ng pribadong usapan.",
+      "sourceHash": "eabd0557b9c4d296",
+      "source-hash": "eabd0557b9c4d296",
+      "section": "talk",
+      "related": [
+        "messages",
+        "notifications",
+        "reporting",
+        "blocking",
+        "global-community-limits",
+        "what-the-admins-can-see",
+        "voice-messages"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Saan ito makikita"
+        },
+        {
+          "type": "p",
+          "text": "I-tap ang **Usapan** sa hanay ng mga tab. Kung may forum ang komunidad mo, ang itaas ng **Usapan** ay isang pampalit: **Usapan** at **Forum**. Nasa **Usapan** ang mga mensahe at grupo mo, tulad ng dati. Ang **Forum** ay ang forum. Kung pinatay ng mga may-ari ng komunidad mo ang forum, o mas luma ang server nito, walang pampalit at ang **Usapan** ay mukhang tulad ng dati. Pareho ito sa telepono at sa web app."
+        },
+        {
+          "type": "p",
+          "text": "May forum ang bawat komunidad maliban kung patayin ito ng mga may-ari nito, sa Mga Setting sa ilalim ng **Mga pangunahing setting**. Kapag pinatay nila ito, itinatabi ang mga paksa nito hanggang sa muling buksan, at sinasabihan ang mga miyembro sa Home: \"Binago ng mga may-ari ng komunidad mo kung paano ito gumagana: naka-off ang forum. Itinatabi ang mga paksa nito hanggang sa muling i-on ito.\""
+        },
+        {
+          "type": "p",
+          "text": "Sa telepono, maaari ka ring magdagdag ng card na **Forum** sa Home gamit ang **Magdagdag ng card**: ipinapakita nito ang mga pinakabagong paksa, kasama ang **Buksan ang forum ›**. Wala pang card na Forum ang web app."
+        },
+        {
+          "type": "p",
+          "text": "Kung sumali na rin ang teleponong ito sa pandaigdigang komunidad, ipinapakita ng forum ng bawat isa mong ibang komunidad ang **Forum sa buong mundo ›**. I-tap ito para lumipat sa forum ng pandaigdigang komunidad. Wala ang hanay na ito sa web app."
+        },
+        {
+          "type": "h2",
+          "text": "Mga seksyon at paksa"
+        },
+        {
+          "type": "p",
+          "text": "May mga seksyon ang forum, at nasa isa sa mga ito ang bawat paksa. Pinipili ng **Lahat ng seksyon** sa itaas ang seksyong ipapakita, o lahat ng mga ito. Mauuna ang mga naka-pin na paksa, kasunod ang paksang may pinakabagong sagot. Ipinapakita ng bawat paksa kung ilan ang sagot nito, at minamarkahan ng **Mga bagong sagot** ang paksang sinusundan mo na may mga sagot na hindi mo pa nababasa."
+        },
+        {
+          "type": "p",
+          "text": "Nagsisimula ang forum ng pandaigdigang komunidad sa mga seksyong ito: **Balita mula sa BeanPool**, **Ipakilala ang sarili mo**, **Magsimula ng komunidad malapit sa iyo**, **Mga kasanayan at paano gawin** at **Mga ideya para sa BeanPool**. Sa **Balita mula sa BeanPool**, mga may-ari at admin lang ang nagsisimula ng paksa; kahit sino ay maaaring sumagot dito. Nagsisimula ang forum ng lokal na komunidad sa **Pangkalahatan** at **Mga ideya para sa ating komunidad**."
+        },
+        {
+          "type": "h2",
+          "text": "Pagsisimula ng paksa"
+        },
+        {
+          "type": "p",
+          "text": "I-tap ang **＋ Bagong paksa**. Pumili ng **Seksyon**, magsulat ng **Pamagat** (hanggang 100 karakter) at **Ano ang gusto mong sabihin?** (hanggang 5,000), at kung gusto mo, **Lugar, sa salita (opsyonal)** tulad ng \"malapit sa munisipyo\" (hanggang 80 karakter). Salita lang ang lugar: hindi ito kailanman nagiging pin sa mapa. Maaari kang magdagdag ng hanggang 3 larawan, na ginagawang hanggang 800 px ang pinakamahabang gilid. Pagkatapos, i-tap ang **I-post ang paksa**."
+        },
+        {
+          "type": "h2",
+          "text": "Pagsagot"
+        },
+        {
+          "type": "p",
+          "text": "Magbukas ng paksa at magsulat sa **Magsulat ng sagot…** sa ibaba, hanggang 3,000 karakter, pagkatapos ay i-tap ang **Ipadala**. Nagdaragdag ng hanggang 3 larawan ang button ng larawan (**📎** sa web app). Nakalista ang mga sagot sa ilalim ng paksa ayon sa pagkakasunod ng pagkakasulat, 30 sa bawat pagkakataon: dinadala ng **Magpakita ng iba pang sagot** ang mga susunod."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Pagsagot sa isang sagot:** i-tap ang **⋯** dito, pagkatapos ay **Sumagot**. Sinisipi ng sagot mo ito, tulad ng sa chat. Inaalis ng **Huwag i-quote** ang sipi.",
+            "**Pagbanggit ng tao:** i-type ang **@** at ang pangalan nila, hanggang 5 tao sa bawat post.",
+            "**Mga link:** maaaring i-tap ang web address sa isang post, hanggang 5 sa bawat post.",
+            "**Sa telepono**, nananatili sa kahon ang sagot na hindi mo pa naipapadala, kasama ang sipi at mga larawan, sa susunod na buksan mo ang paksa."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Bawat miyembro ay maaaring magsimula ng hanggang 10 paksa at magsulat ng hanggang 100 sagot sa anumang 24 na oras. May sariling limitasyon ng komunidad nila ang mga may-ari at admin. Bilang pa rin ang mga post na inalis mo."
+        },
+        {
+          "type": "p",
+          "text": "Walang mensaheng boses sa forum."
+        },
+        {
+          "type": "h2",
+          "text": "Ang menu ng post"
+        },
+        {
+          "type": "p",
+          "text": "I-tap ang **⋯** sa isang post para sa **Sumagot**, **Kopyahin**, **I-report**, **I-block** at ang pangalan ng tao, at sa sarili mong mga post, **Alisin**."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Nagtatanong muna ang **Alisin**: \"Alisin ang post na ito? Mawawala ang mga salita at larawan nito para sa lahat.\" Pagkatapos, mababasa sa post ang **Inalis ng sumulat nito**.",
+            "Pag-aalis ng pambungad na post ng sarili mong paksa: kung wala pang ibang sumagot, mawawala ang buong paksa. Kung may sumagot na, mawawala ang pamagat at pambungad na salita nito, mababasa itong **Isang paksang inalis**, isasara ito, at mananatili ang mga sagot nila.",
+            "Wala pang **I-edit** ang mga app. Para baguhin ang isinulat mo, alisin ito at isulat muli."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ang **⋯** sa itaas ng paksa ay may **I-mute ang paksang ito** at **Isara ang paksang ito**. Maaaring isara ang paksa ng sumulat nito, ng may-ari o ng admin. Mababasa pa rin ang saradong paksa, at sinasabi nitong \"Sarado na ang paksang ito, kaya hindi na ito tumatanggap ng bagong sagot.\""
+        },
+        {
+          "type": "h2",
+          "text": "Pagsunod sa paksa"
+        },
+        {
+          "type": "p",
+          "text": "Sinusundan mo ang paksa kapag sinimulan mo ito o sumagot ka rito. Ang kampana sa itaas ng paksa ay sumusunod sa paksang binasa mo lang (**Sundan ang paksang ito**), at ang pag-tap dito ulit ay humihinto (**Sinusundan: i-tap para ihinto**). Pinatatahimik ng **I-mute ang paksang ito** ang paksang kasali ka."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Ang sagot sa paksang sinusundan mo ay gumagawa ng isang hanay sa kampana mo at isang alerto: \"May bagong sagot sa isang paksang sinusundan mo.\" Dumaragdag sa parehong hanay ang mga susunod na sagot hanggang buksan mo ang paksa, kaya hindi pinupuno ng abalang paksa ang mga alerto mo. Nag-aalerto ang isang sagot sa hanggang 200 sumusunod sa paksa, pinauuna ang pinakahuling aktibo rito.",
+            "Kapag may bumanggit sa iyo, sinasabi ng alerto na \"Na-mention ka sa forum.\", isang beses lang bawat oras mula sa parehong tao.",
+            "May sariling switch ang mga alertong ito: **Forum** (\"Mga sagot sa mga paksang sinusundan mo, mga banggit, at mga unang paksa\") sa mga setting ng notification mo, sa telepono at sa web app. Tingnan ang \"Mga Notipikasyon\"."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Paghahanap"
+        },
+        {
+          "type": "p",
+          "text": "Hinahanap ng **Maghanap sa forum** ang mga paksa at sagot na may bawat salitang tinype mo, pinakabago muna. Maaari kang maghanap ng hanggang 100 beses sa anumang 24 na oras. Hindi kailanman ipinapakita ng paghahanap ang post na inalis o itinago, paksang naghihintay ng unang tingin, o mga post ng taong na-block mo."
+        },
+        {
+          "type": "h2",
+          "text": "Bago sa pandaigdigang komunidad: ang unang paksa mo"
+        },
+        {
+          "type": "p",
+          "text": "Sa pandaigdigang komunidad, dahan-dahan ang simula ng bagong account:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Maaari kang sumagot agad.",
+            "Naghihintay na tingnan ng moderator ang unang paksa mo bago ito makita ng iba. Sinasabi ito ng form: \"Titingnan ng isang moderator ang unang paksa mo bago ito lumabas.\", kasama kung ilang oras ito karaniwang inaabot, kinuwenta mula sa huling 20 unang tingin. Habang naghihintay, ipinapakita ng forum ang \"Naghihintay ng unang tingin ang unang paksa mong “…”.\", kasama ang **Bawiin ito** para bawiin ito. Isang paksa lang ang maaaring maghintay sa isang pagkakataon.",
+            "Kapag in-post ito ng moderator, sinasabi ng kampana mo: \"Nai-post na sa forum ang unang paksa mong “…”. Mula ngayon, agad nang lalabas ang mga paksa mo.\" Kung hindi nila ito in-post, sasabihin sa iyo kung bakit, hindi kailanman kung sino ang tumingin. Kung walang tumingin sa loob ng 30 araw, babalik ito sa iyo, at maaari mo itong simulan muli.",
+            "Habang bago ang account mo, sa unang paksang iyon lang maaaring maglagay ng larawan, kung saan nakikita muna ito ng moderator. Lumalabas bilang karaniwang salita ang mga link sa mga post mo, at hindi nasasabihan ang taong binanggit mo.",
+            "Maaari kang magsimula ng 2 paksa at magsulat ng 10 sagot sa anumang 24 na oras (1 at 5 kung sumali ka gamit ang 12 salita)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tumitigil ang account mo sa pagiging bago kapag lumipas na ang unang mga araw nito (72 oras at 3 post na nakalabas pa; 7 araw kung sumali ka gamit ang 12 salita), kapag in-post ng moderator ang isa sa mga paksa mo, o kapag binigyan ka ng tungkulin. Kabilang sa mga post na iyon ang mga post sa forum na nakalabas pa. Sa lokal na komunidad, walang unang tingin: agad na lumalabas ang bawat paksa."
+        },
+        {
+          "type": "p",
+          "text": "Kung ikaw ay may-ari, admin o moderator sa pandaigdigang komunidad, may lumalabas na **Naghihintay ng unang tingin** na may numero sa itaas ng forum. Buksan ito at i-tap ang **Sige, i-post na**, o **Hindi** at pagkatapos ang dahilan (**Bakit hindi?**): **Spam o panloloko**, **Nakakasakit na nilalaman**, **Nakaliligaw**, **Hindi ligtas o ilegal** o **Labag sa mga patakaran ng komunidad na ito**, pagkatapos ay **Tanggihan**."
+        },
+        {
+          "type": "h2",
+          "text": "Sino ang makakabasa"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Ang forum ng lokal na komunidad** ay para sa mga miyembro nito. Walang ibang makakabasa nito.",
+            "**Ang forum ng pandaigdigang komunidad** ay mababasa ngayon ng mga miyembro ng pandaigdigang komunidad. Bago ang una mong post doon, may mensaheng nagsasabing \"Maaaring basahin ng sinuman sa web ang forum na ito, kasama ang pangalan mo. Hindi ang larawan, lugar, o profile mo.\", kasama ang **I-post** at **Huwag muna**. Hindi pa nagagawa ang sariling mga pahina ng forum sa web: sinasabihan ka na ngayon, para walang isinusulat mo na biglang maging pampubliko kapag nagawa na ang mga ito. Hindi tumatanggap ang server ng unang post hangga't hindi mo ito nakikita.",
+            "**Hindi ito naka-lock tulad ng usapan ng dalawang tao.** Tulad ng Market, hawak ng server ng komunidad mo ang mga salita at larawan, at mababasa ito ng mga nagpapatakbo nito. Mababasa ng mga may-ari, admin at moderator ng komunidad mo ang bawat seksyon.",
+            "Hindi mo kailanman nakikita ang mga post ng taong na-block mo. Ang paksa nilang nakabukas sa iyo ay nagsasabing \"Na-block mo si {name}, kaya hindi na lumalabas sa iyo ang paksa niya.\" kasama ang pangalan nila. Tingnan ang \"Pag-block sa isang tao\".",
+            "Ang pagbura ng account mo ay nag-aalis ng mga salita at larawan sa bawat post na isinulat mo; mababasa na sa bawat isa ang **Inalis ng sumulat nito**. Tingnan ang \"Pag-alis o pagbura ng account\"."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Pag-report ng post"
+        },
+        {
+          "type": "p",
+          "text": "I-tap ang **⋯** sa post, pagkatapos ay **I-report**. \"Makikita ng mga moderator ng komunidad ang post na ito at ang dahilan mo.\" Pareho ang mga dahilan sa lahat ng iba pang lugar. Tingnan ang \"Pag-ulat ng problema\"."
+        },
+        {
+          "type": "p",
+          "text": "Sa pandaigdigang komunidad, ang post na marami nang nag-report ay itinatago hanggang tingnan ito ng moderator; mababasa ng iba ang **Nakatago habang tinitingnan ng mga moderator**. Pagkatapos, aalisin ito ng moderator, at mababasa itong **Inalis ng isang moderator**, o ipapakita ito muli. Kung post mo ito, sasabihan ka sa bawat hakbang, at ang dahilan kung inalis ito. Ang account na may tatlong post na inalis ng mga moderator sa loob ng 30 araw ay minu-mute, sa mga komunidad na gumagamit ng awtomatikong pag-mute: habang naka-mute, hindi ito makakapagsimula ng paksa o makasasagot, pero maaari pa rin nitong alisin o isara ang sarili nitong mga post."
+        }
+      ]
+    },
+    {
       "slug": "groups",
       "title": "Mga Grupo",
       "summary": "Iyong mga grupo at kanilang mga chat, pakikipag-usap sa mga ito, pagsisimula ng grupo, pag-imbita ng tao, pagsali sa pamamagitan ng imbitasyon, at sariling botohan ng grupo.",
       "help": "Iyong mga grupo at kanilang mga chat. Magsimula ng grupo, mag-imbita ng mga tao, o magbukas ng isa upang mag-usap at sama-samang bumoto.",
-      "sourceHash": "5093ecbc7c68e8dc",
-      "source-hash": "5093ecbc7c68e8dc",
+      "sourceHash": "7669768827172c66",
+      "source-hash": "7669768827172c66",
       "section": "talk",
       "related": [
         "messages",
@@ -4087,7 +4593,7 @@
         },
         {
           "type": "p",
-          "text": "I-tap ang **Usapan**, pagkatapos ay **Mga Grupo**. Ang bawat grupong kinabibilangan mo ay nakalista roon, pinakabagong mensahe ang una, kasama ang mga proyektong pinamumunuan mo o pinagtatrabahuan mo (🎯), ang mga negosyong pinapangalagaan mo (🥖) at ang mga kaganapang hino-host mo o pupuntahan mo (📅). Ang chat ng isang negosyo ay ang pampublikong talakayan nito: mababasa ito ng sinumang miyembro ng iyong komunidad. Tingnan ang \"Mga Mensahe\". Ipinapakita ng bawat isa ang pinakabagong mensahe nito at kung ilan ang hindi mo pa nababasa. Sa isang naka-encrypt na chat, ipinapakita ng hilera kung sino ang huling sumulat at **🔒 Mensahe**, hindi ang mga salita."
+          "text": "I-tap ang **Usapan**, pagkatapos ay **Mga Grupo**. Ang bawat grupong kinabibilangan mo ay nakalista roon, pinakabagong mensahe ang una, kasama ang mga proyektong pinamumunuan mo o pinagtatrabahuan mo (🎯), ang mga negosyong pinapangalagaan mo (🥖) at ang mga kaganapang hino-host mo o pupuntahan mo (📅), kapag may sumulat na sa chat ng kaganapan. Ang chat ng isang negosyo ay ang pampublikong talakayan nito: mababasa ito ng sinumang miyembro ng iyong komunidad. Tingnan ang \"Mga Mensahe\". Ipinapakita ng bawat isa ang pinakabagong mensahe nito at kung ilan ang hindi mo pa nababasa. Sa isang naka-encrypt na chat, ipinapakita ng hilera kung sino ang huling sumulat at **🔒 Mensahe**, hindi ang mga salita."
         },
         {
           "type": "ul",
@@ -4099,7 +4605,15 @@
         },
         {
           "type": "p",
-          "text": "Sa telepono, ang parehong listahan ay nasa **Komun**, sa ilalim ng **Mga Grupo**, bilang **Iyong mga grupo**, nang walang mga numero ng hindi pa nababasa. Binubuksan nito ang parehong mga chat."
+          "text": "Sa telepono, ipinapakita ng **Komun** ang **Iyo** sa itaas ng **Mga Grupo**: una ang mga negosyo at proyektong pinapangalagaan mo (may button na **Pamahalaan** para patakbuhin ang mga ito), pagkatapos ang mga grupong kinabibilangan mo, na nagbubukas ng parehong mga chat."
+        },
+        {
+          "type": "h2",
+          "text": "Mga place circle"
+        },
+        {
+          "type": "p",
+          "text": "Sa pandaigdigang komunidad, ang app mismo ang gumagawa ng isang uri ng grupo: isang **place circle**, para sa mga taong naghihintay malapit sa iisang lugar na nagsabing tutulong silang magsimula ng komunidad. Ang mga miyembro lang nito ang nakakakita rito, at hindi nagbabago ang pangalan, layunin at kung sino ang puwedeng sumali rito. Tingnan ang \"Paghahanap ng kalapit na komunidad\"."
         },
         {
           "type": "h2",
@@ -4108,21 +4622,22 @@
         {
           "type": "ul",
           "items": [
-            "Sa telepono, sa **Usapan**, sa ilalim ng **Mga Grupo**, i-tap ang **Bagong grupo**. O sa **Komun**, sa ilalim ng **Mga Grupo**, i-tap ang bilog na **+** na button. Parehong binubuksan ng dalawa ang parehong form na **Gumawa ng Grupo**. (Sa chip na **Mga Proyekto** o **Mga Negosyo**, ang **+** ay nagpapasimula ng proyekto o negosyo sa halip.)",
-            "Sa web app, buksan ang **Komun**, pagkatapos ay **Mga Grupo**, at i-tap ang **+ Gumawa ng Grupo**. Mananatili ka sa **Komun** pagkatapos. Upang mag-imbita ng mga tao, buksan ang grupo at i-tap ang **Mag-imbita ng mga tao**. Maaari mo ring buksan ang **Usapan**, i-tap ang **Mga Grupo**, pagkatapos ay **Bagong grupo**: dadalhin ka niyon nang diretso sa chat ng bagong grupo.",
-            "Bigyan ito ng **Pangalan ng Grupo**, hanggang 60 character, at, kung gusto mo, ng **Layunin / Deskripsyon**, hanggang 300: para saan ang grupo at para kanino ito.",
-            "Pumili ng **Kategorya**: **Social Circle**, **Pangkalahatan**, **Working Group** o **Guild**. Sa telepono, **Social Circle** ang pinili para sa iyo. Sa web app, **Working Group**.",
+            "Sa telepono, sa **Usapan**, sa ilalim ng **Mga Grupo**, i-tap ang **Bagong grupo**. O i-tap ang **+** sa **Komun**, pagkatapos ay **Magsimula ng bago** at piliin ang **Grupo sa usapan**. Parehong binubuksan ng dalawa ang form na **Gumawa ng Grupo**.",
+            "Sa web app, buksan ang **Komun**, pagkatapos ay **Mga Grupo**, at i-tap ang **Magsimula ng isang bagay** at piliin ang **Grupo sa usapan**. Mananatili ka sa **Komun** pagkatapos. Upang mag-imbita ng mga tao, buksan ang grupo at i-tap ang **Mag-imbita ng mga tao**. Maaari mo ring buksan ang **Usapan**, i-tap ang **Mga Grupo**, pagkatapos ay **Bagong grupo**: dadalhin ka niyon nang diretso sa chat ng bagong grupo.",
+            "May larawan ang bawat grupo: napili na ang para sa uri nito, at sumusunod ito sa **Kategorya** hanggang pumili ka mismo ng isa. Para pumili ng iba, i-tap ang **Pumili ng iba**. Sa telepono, iniaalok nito ang iyong camera, ang iyong mga larawan at ang mga handang larawan. Sa web app, ipinapakita nito ang mga handang larawan, at pumipili ang **Pumili ng larawan** ng isa sa sarili mong mga larawan.",
+            "Bigyan ito ng **Pangalan ng Grupo**, hanggang 60 character, at, kung gusto mo, ng **Layunin / Paglalarawan**, hanggang 300: para saan ang grupo at para kanino ito.",
+            "Pumili ng **Kategorya**: **Social Circle**, **Pangkalahatan**, **Working Group** o **Guild**. **Social Circle** ang pinili para sa iyo.",
             "Pumili ng **Patakaran sa Pagsali**: **Bukas**, **Humiling na Sumali** o **Imbitasyon Lamang**.",
             "I-tap ang **Gumawa ng Grupo**. Ikaw ang magiging **punong tagapag-ugnay** nito. Sa telepono, dadalhin ka agad ng app sa chat ng bagong grupo."
           ]
         },
         {
           "type": "p",
-          "text": "Maaari kang magsimula ng hanggang 5 grupo sa anumang 24 oras."
+          "text": "Maaari kang magsimula ng hanggang 5 grupo sa anumang 24 oras. Ang isang may-ari o admin ay maaaring magsimula ng kasindami ng pinapayagan ng **Owner and admin limit** ng mga may-ari (100 maliban kung baguhin ito ng isang may-ari)."
         },
         {
           "type": "p",
-          "text": "May kinalaman ba sa Munggo? Magsimula ng proyekto o negosyo sa halip, mula sa ibaba ng mga kategorya: sa telepono **Magsimula ng proyekto o negosyo**, sa web **Magsimula ng proyekto** o **Magsimula ng negosyo**. Tingnan ang \"Mga proyekto at negosyo\"."
+          "text": "May kinalaman ba sa Munggo? Magsimula ng proyekto o negosyo sa halip: i-tap ang **Magsimula ng isang bagay** (sa telepono, ang bilog na **+** na button) sa **Komun**, pagkatapos ay piliin ang **Proyekto** o **Negosyo** (o mula sa link sa ibaba ng form ng grupo, **Magsimula ng proyekto o negosyo →**). Tingnan ang \"Mga proyekto at negosyo\"."
         },
         {
           "type": "h2",
@@ -4130,18 +4645,22 @@
         },
         {
           "type": "p",
-          "text": "Maaari kang mag-imbita ng mga tao sa telepono at sa web app. Sa telepono, nagtatanong ang chat ng bagong grupo ng **Sino ang nais mong imbitahan?**"
+          "text": "Maaari kang mag-imbita ng mga tao sa telepono at sa web app. Sa telepono, nagtatanong ang chat ng bagong grupo ng **Sino ang gusto mong imbitahan?**"
         },
         {
           "type": "ul",
           "items": [
-            "I-tap ang **Mag-imbita ng mga tao**, lagyan ng tsek ang mga taong gusto mo, at i-tap ang button sa ibaba (halimbawa **Mag-imbita ng 2 tao**).",
+            "I-tap ang **Mag-imbita ng mga tao**, lagyan ng tsek ang mga taong gusto mo, at i-tap ang button sa ibaba (halimbawa **Mag-imbita ng 2 tao**). May lumalabas na maikling simula ng susi sa ilalim ng pangalan ng bawat tao para makilala mo ang mga taong magkapareho ang pangalan.",
             "O i-tap ang **Huwag muna** upang laktawan ito."
           ]
         },
         {
           "type": "p",
-          "text": "Mamaya, maaaring mag-imbita ang isang tagapag-ugnay ng mga tao mula sa menu na **⋮** ng chat, **Mag-imbita ng mga tao**. Sa web app, binubuksan ng isang tagapag-ugnay ang grupo at tina-tap ang **Mag-imbita ng mga tao**, nilalagyan ng tsek ang mga tao, at tina-tap ang button sa ibaba sa parehong paraan. Bawat taong inimbitahan mo ay makikita ang grupo sa **Komun**, sa ilalim ng **Mga Grupo**, na minarkahang **IMBITADO** sa app sa telepono (sa telepono, sa isang komunidad na walang tab na **Komun**, sa ilalim ng **Maghanap ng mga grupo** sa **Usapan**). Hindi pa minamarkahan ng web app ang mga imbitasyon: doon, binubuksan nila ang grupo at tina-tap ang **Tanggapin ang imbitasyon**. Kapag sumali sila, sinasabi ito ng chat."
+          "text": "Mamaya, maaaring mag-imbita ang isang tagapag-ugnay ng mga tao mula sa menu na **⋮** ng chat, **Mag-imbita ng mga tao**. Sa web app, binubuksan ng isang tagapag-ugnay ang grupo at tina-tap ang **Mag-imbita ng mga tao**, nilalagyan ng tsek ang mga tao, at tina-tap ang button sa ibaba sa parehong paraan. Inaabisuhan ang bawat taong inimbitahan mo: isang alerto sa kanilang telepono, \"Inimbitahan kang sumali sa isang grupo.\", at isang linya sa **Kailangan ka** sa kanilang Home (sa telepono at sa web app, may icon din sa itaas). Walang ibang nakakatanggap ng alerto, kahit ang ibang miyembro ng grupo. Nakikita rin nila ang grupo sa **Komun**, sa ilalim ng **Mga Grupo**, na minarkahang **INIMBITAHAN** (sa telepono, sa isang komunidad na walang tab na **Komun**, sa ilalim ng **Maghanap ng mga grupo** sa **Usapan**). Kapag sumali sila, sinasabi ito ng chat."
+        },
+        {
+          "type": "p",
+          "text": "Kung babawiin mo ang isang imbitasyon at iimbitahan muli ang parehong tao, wala silang matatanggap na pangalawang alerto sa loob ng isang oras. Natatanggap pa rin ng taong nag-block sa iyo ang imbitasyon, nang walang alerto."
         },
         {
           "type": "h2",
@@ -4151,7 +4670,7 @@
           "type": "ul",
           "items": [
             "Sa telepono, i-tap ang pangalan ng grupo sa itaas ng chat upang makita ang grupo: ang mga miyembro nito, **Umalis sa Grupo**, at para sa mga tagapag-ugnay, **Mga Tool ng Tagapag-ugnay**. Sa web app, i-tap ang pangalan ng grupo sa itaas ng chat nito, o buksan ang grupo mula sa **Komun**, sa ilalim ng **Mga Grupo**.",
-            "Ang menu na **⋮** ay mayroong **Mag-imbita ng mga tao** (mga tagapag-ugnay), **I-mute ang mga notipikasyon** (o **I-unmute**), **Maghanap sa chat na ito**, **Kumpirmahin ang bagong telepono**, at **Impormasyon ng grupo**. Tumatakbo ang paghahanap sa iyong telepono, hindi sa server ng iyong komunidad.",
+            "Ang menu na **⋮** ay mayroong **Mag-imbita ng mga tao** (mga tagapag-ugnay), **I-mute ang mga abiso** (o **I-unmute**), **Maghanap sa chat na ito**, **Kumpirmahin ang bagong telepono**, at **Impormasyon ng grupo**. Tumatakbo ang paghahanap sa iyong telepono, hindi sa server ng iyong komunidad.",
             "Ang mga pagsali, pag-alis, at pagpapalit ng tungkulin ay ipinapakita sa chat bilang maliliit na kulay-abong linya.",
             "Sumulat ng **@** at ang pangalan ng isang tao upang alertuhan sila. Tingnan ang \"Mga Pagbanggit\".",
             "Ang pinakabagong mensahe ay nasa itaas lamang ng kahon ng mensahe, at nananatili roon kapag bumukas ang keyboard. Mag-scroll pataas upang basahin ang mga nauna; ang isang bagong mensaheng dumarating ay maghihintay sa iyo sa halip na hilahin ka pababa."
@@ -4159,21 +4678,21 @@
         },
         {
           "type": "p",
-          "text": "Naka-encrypt nang end-to-end ang chat ng isang grupo: ang mga miyembro lamang ng grupo ang makakabasa nito, hindi ang mga taong nagpapatakbo ng server ng iyong komunidad. Sa itaas ng kahon ng mensahe sinasabi nitong ito ay **Naka-encrypt nang end-to-end**. Nakikita pa rin ng server ng iyong komunidad kung sino ang sumulat, kailan, sino ang na-mention, aling mensahe ang sinasagot ng bawat linya, at ang mga reaksyon ng emoji."
+          "text": "Naka-encrypt nang end-to-end ang chat ng isang grupo: ang mga miyembro lamang ng grupo ang makakabasa nito, hindi ang mga taong nagpapatakbo ng server ng iyong komunidad. Sa itaas ng kahon ng mensahe sinasabi nitong ito ay **End-to-end encrypted**. Nakikita pa rin ng server ng iyong komunidad kung sino ang sumulat, kailan, sino ang na-mention, aling mensahe ang sinasagot ng bawat linya, ang mga reaksyon ng emoji, at kung aling mga linya ang larawan at gaano kalaki ang bawat isa."
         },
         {
           "type": "ul",
           "items": [
-            "Makikita mo lamang ang chat mula sa araw na sumali ka. Walang nakasulat bago noon ang ipinapakita, at hindi kailanman hawak ng iyong telepono ang susi para rito. Nakikita mo pa rin ang mga kulay-abong linya mula noon, ngunit walang salita ninuman.",
+            "Makikita mo lamang ang chat mula sa araw na sumali ka. Walang nakasulat bago noon ang ipinapakita, at hindi kailanman hawak ng iyong telepono ang susi para rito. Nakikita mo pa rin ang mga kulay-abong linya mula noon, ngunit walang salita o larawan ninuman.",
             "Kapag may inalis, o umalis, ang grupo ay gumagawa ng bagong susi. Sa isang grupong may 10 o higit pa, sinasabi ng chat na **Sine-secure ang chat para sa {n} tao…** habang ginagawa ito ng iyong telepono.",
-            "Ang isang mensaheng hindi mai-lock ay hindi ipinapadala. Ipinapakita nito ang **! hindi naihatid**, at maaaring sabihin ng isang linya sa itaas ng kahon ng mensahe kung bakit. I-tap ito upang **Ipadala Muli** o **I-discard** ito.",
+            "Ang isang mensaheng hindi mai-lock ay hindi ipinapadala. Ipinapakita nito ang **! hindi naihatid**, at maaaring sabihin ng isang linya sa itaas ng kahon ng mensahe kung bakit. I-tap ito upang **Ipadala Muli** o **Ibalewala** ito; sa web app, gamitin ang **Subukan ulit** o **Ibalewala** sa mensahe.",
             "Ang isang mensaheng hindi pumasa bilang isinulat ng isang miyembro ay ipinapakita bilang **Hindi Na-verify**, bilang walang nagmamay-ari, na may **Hindi ma-verify ang mensaheng ito.** Ang isang mensaheng ang susi ay hindi pa nakakarating sa iyong telepono ay mababasang **Naghihintay ng key para sa mensaheng ito.**",
             "Kung mas luma ang server ng iyong komunidad at hindi pa makapag-lock ng mga group chat, sinasabi ng chat na mababasa ito ng server, at mai-lock ito kapag na-update na ang server. Kapag na-update ito, ang mga naunang mensahe ng grupo, na mababasa ng server, ay aalisin, at sinasabi ito ng isang linya sa chat. Bawat naunang mensahe ay mababasang **May naunang mensahe na inalis noong na-lock ang chat na ito**, at ang ilan na magkakasunod ay ipinapakita bilang isang linya, tulad ng **11 naunang mensahe ang inalis noong na-lock ang chat na ito**."
           ]
         },
         {
           "type": "p",
-          "text": "Sa web app ang iyong mga group chat ay nasa **Usapan**, na minarkahang 👥. Maaari kang magbasa at sumulat doon, na naka-encrypt nang end-to-end tulad sa telepono: tumugon, mag-react, mag-edit sa loob ng 15 minuto, at maghanap sa chat. Ang pag-mute, **Burahin**, at **Alisin** ay sa telepono lamang. Sa web app, i-tap ang pangalan ng grupo sa itaas ng chat nito upang buksan ang grupo; maaaring mag-imbita ang isang tagapag-ugnay ng mga tao mula roon. Ang chat ng isang negosyo ay hindi naka-encrypt: tingnan ang \"Mga Mensahe\"."
+          "text": "Sa web app ang iyong mga group chat ay nasa **Usapan**, na minarkahang 👥. Maaari kang magbasa at sumulat doon, na naka-encrypt nang end-to-end tulad sa telepono: tumugon, mag-react, mag-edit sa loob ng 15 minuto, magbura, mag-alis, i-mute ang mga abiso, maghanap sa chat at i-report ang mensahe ng iba (**Iulat**, sa ilalim nito). I-tap ang pangalan ng grupo sa itaas ng chat nito upang buksan ang grupo; maaaring mag-imbita ang isang tagapag-ugnay ng mga tao mula roon. Ang chat ng isang negosyo ay hindi naka-encrypt: tingnan ang \"Mga Mensahe\"."
         },
         {
           "type": "h2",
@@ -4186,28 +4705,37 @@
         {
           "type": "ul",
           "items": [
-            "Ang **Tumugon** ay nagko-quote nito sa itaas ng susunod mong isusulat. I-tap ang quote upang lumukso pabalik sa sinasagot nito.",
+            "Ang **Sumagot** ay nagko-quote nito sa itaas ng susunod mong isusulat. I-tap ang quote upang lumukso pabalik sa sinasagot nito.",
             "Binubuksan ng **Mag-react** ang pitong emoji. Isa para sa bawat isa; i-tap ito muli upang bawiin. Ipinapakita ang mga reaksyon bilang isang badge sa ilalim ng mensahe.",
-            "**I-edit**, sa sarili mong mga mensahe, sa loob ng 15 minuto. Ipinapakita ng mensahe pagkatapos ang **na-edit**.",
+            "**I-edit**, sa sarili mong mga mensahe, sa loob ng 15 minuto. Ipinapakita ng mensahe pagkatapos ang **na-edit**. Hindi maaaring i-edit ang mga larawan.",
             "**Burahin**, sa sarili mong mga mensahe, anumang oras. Nagtatanong ito ng **Burahin para sa lahat?** nang isang beses, at ang mensahe ay mababasang **Binura ang mensaheng ito** sa lahat sa grupo.",
-            "**Alisin**, para sa mga tagapag-ugnay, sa mensahe ng sinumang iba pa. Nagtatanong ito nang isang beses, at ang mensahe ay mababasang **Inalis ng convenor**. Ang sarili mong mensahe ay isang **Burahin**, hindi isang **Alisin**."
+            "**Alisin**, para sa mga tagapag-ugnay, sa mensahe ng sinumang iba pa. Nagtatanong ito nang isang beses, at ang mensahe ay mababasang **Inalis ng convenor**. Ang sarili mong mensahe ay isang **Burahin**, hindi isang **Alisin**.",
+            "**I-report** (isang bandila), sa mensahe ng sinumang iba. Pumili ng dahilan, magdagdag ng ilang salita kung gusto mo, at i-tap ang **Isumite ang ulat**. Matatanggap ng mga moderator ng iyong komunidad ang isang mensaheng iyon, kasama ang larawan nito kung mayroon, at kung sino ang nagpadala, at wala nang iba pa sa chat. Tingnan ang \"Pag-ulat ng problema\"."
           ]
         },
         {
           "type": "p",
-          "text": "Ang dalawa o higit pang mensahe na magkakasunod na binura ng kanilang mga may-akda ay ipinapakita bilang isang linya, tulad ng **3 mensahe ang binura**. Ang dalawa o higit pa na inalis ng isang tagapag-ugnay ay ipinapakita bilang **3 mensahe ang inalis ng tagapag-ugnay**."
+          "text": "Ang dalawa o higit pang mensahe na magkakasunod na binura ng kanilang mga may-akda ay ipinapakita bilang isang linya, tulad ng **3 mensahe ang binura**. Ang dalawa o higit pa na inalis ng isang tagapag-ugnay ay ipinapakita bilang **3 mensahe ang inalis ng convenor**."
         },
         {
           "type": "p",
-          "text": "Sa ilalim ng sarili mong mensahe: isang orasan habang ipinapadala ito, isang tsek kapag nasa server na ng grupo, o **! hindi naihatid** kung hindi ito maipadala — i-tap iyon upang **Ipadala Muli** o **I-discard** ito. Walang asul na dobleng tsek sa isang grupo: ang grupo ay walang iisang mambabasa."
+          "text": "Sa ilalim ng sarili mong mensahe: isang orasan habang ipinapadala ito, isang tsek kapag nasa server na ng grupo, o **! hindi naihatid** kung hindi ito maipadala — i-tap iyon upang **Ipadala Muli** o **Ibalewala** ito, o sa web app gamitin ang **Subukan ulit** o **Ibalewala** sa mensahe. Walang asul na dobleng tsek sa isang grupo: ang grupo ay walang iisang mambabasa."
         },
         {
           "type": "p",
-          "text": "Hindi maaaring magpadala ng mga larawan sa chat ng grupo, at hindi maaaring magsimula ng kasunduan dito. Parehong nabibilang ang dalawa sa chat sa pagitan ng dalawang tao. Tingnan ang \"Mga Mensahe\"."
+          "text": "Sa isang naka-lock na group chat, maaari kang magpadala ng isang larawan bawat mensahe, may caption man o wala, sa telepono at sa web. Ginagawang hindi hihigit sa 800 px sa pinakamahabang gilid ang mga larawan. I-tap ang isang larawan upang buksan ito nang full screen, sa telepono at sa web. Naka-encrypt ang mga larawan sa group chat tulad ng mga salita: ang mga miyembro lang ng grupo ang makakapagbukas ng mga ito, at para lang sa panahong nasa grupo sila (hindi nakikita ng bagong sali ang mga larawan bago siya sumali; walang nakikita ang inalis na miyembro mula nang alisin siya). Ang larawang hindi mabuksan, gaya ng pinalitan ng ibang tao sa server, ay nagsasabing **🔒 Hindi available ang larawan**. Hindi maaaring i-edit ang mensaheng larawan. Maaari itong burahin tulad ng anumang mensahe (ng sumulat; maaari itong alisin ng isang tagapag-ugnay), sa telepono at sa web."
         },
         {
           "type": "p",
-          "text": "Mababasa ng isang **tagamasid** (observer) ang chat ngunit hindi makakasulat dito, makakapag-react o makakatugon."
+          "text": "Sa isang naka-lock na group chat, maaari ka ring magpadala ng mensaheng boses, sa telepono at sa web app: sa telepono, pindutin nang matagal ang mikropono at bitawan para ipadala; sa web app, i-click ito para magsimula. Tingnan ang \"Mensaheng boses\"."
+        },
+        {
+          "type": "p",
+          "text": "Hindi maaaring magsimula ng kasunduan sa chat ng grupo: nabibilang ang mga kasunduan sa chat sa pagitan ng dalawang tao. Tingnan ang \"Mga Mensahe\"."
+        },
+        {
+          "type": "p",
+          "text": "Mababasa ng isang **tagamasid** (observer) ang chat ngunit hindi makakasulat dito, makakapag-react o makakatugon. Maaari silang mag-report ng mensahe."
         },
         {
           "type": "p",
@@ -4247,7 +4775,7 @@
         },
         {
           "type": "p",
-          "text": "Sa telepono, sa **Komun**, sa ilalim ng **Mga Grupo**, inililista ng **Mga grupong maaari mong salihan** ang mga grupong hindi mo kinabibilangan. I-filter ang mga ito ayon sa uri gamit ang mga button sa itaas ng listahan. Sa web app, inililista ng **Mga Grupo** ang bawat grupong makikita mo, minarkahan ang sa iyo kasama ang iyong tungkulin; ang **Aking mga grupo** ay nagpapakita lamang ng sa iyo. Ipinapakita ng bawat isa ang simula ng deskripsyon nito. Buksan ang isang grupo upang basahin ang lahat nito, pagkatapos ay:"
+          "text": "Sa **Komun**, sa ilalim ng **Mga Grupo**, nauuna sa ilalim ng **Iyo** ang mga grupong kinabibilangan mo. Sa ibaba nila, ipinapakita ng listahan ang maaari mong salihan, na may heading na nagsasabi kung ano ang ipinapakita (gaya ng **Mga grupo, proyekto at negosyo rito**, na nagbabago ayon sa mga chip na **Lahat**, **Mga Proyekto**, **Mga Negosyo** at **Mga chat group**). Ipinapakita ng bawat isa ang simula ng deskripsyon nito. Buksan ang isang grupo upang basahin ang lahat nito, pagkatapos ay:"
         },
         {
           "type": "ul",
@@ -4266,7 +4794,7 @@
         },
         {
           "type": "p",
-          "text": "Sa telepono, ang isang lokal na komunidad na walang Munggo ay walang tab na **Komun**. Doon, i-tap ang **Usapan**, pagkatapos ay **Mga Grupo**, pagkatapos ay **Maghanap ng mga grupo**: binubuksan nito ang parehong listahan. Bago ka mapabilang sa anumang grupo, ang link ay **Maghanap ng grupong sasalihan**. Ang pandaigdigang komunidad ay may tab na **Komun**: naroroon ang mga grupo nito, sa ilalim ng isang halimbawa mula sa isang lokal na komunidad (tingnan ang \"Munggo at ang pandaigdigang komunidad\")."
+          "text": "Sa telepono, ang isang lokal na komunidad na walang Munggo at walang Mga Desisyon ay walang tab na **Komun**. Doon, i-tap ang **Usapan**, pagkatapos ay **Mga Grupo**, pagkatapos ay **Maghanap ng mga grupo**: binubuksan nito ang parehong listahan. Bago ka mapabilang sa anumang grupo, ang link ay **Maghanap ng grupong sasalihan**. Kung naka-on ang Mga Desisyon, nananatili ang tab na **Komun** para sa Mga Desisyon at mga grupo. Ang pandaigdigang komunidad ay may tab na **Komun**: naroroon ang mga grupo nito, sa ilalim ng isang halimbawa mula sa isang lokal na komunidad (tingnan ang \"Munggo at pandaigdigang komunidad\")."
         },
         {
           "type": "p",
@@ -4282,20 +4810,25 @@
         },
         {
           "type": "p",
-          "text": "Ang isang grupong inimbita ka ay ipinapakita sa **Komun**, sa ilalim ng **Mga Grupo**, na minarkahang **IMBITADO** sa app sa telepono. Sa telepono, sa isang komunidad na walang tab na **Komun**, ito ay nasa ilalim ng **Maghanap ng mga grupo** sa **Usapan**. I-tap ito upang makita ang imbitasyon: sino ang nag-imbita sa iyo, ano ang grupo, sino ang kasama rito (para sa grupong imbitasyon lamang, ilan), at sino ang makakabasa sa chat nito. Sa telepono:"
+          "text": "Kapag may nag-imbita sa iyo sa isang grupo, makakatanggap ang telepono mo ng alerto, \"Inimbitahan kang sumali sa isang grupo.\", at ipinapakita ng **Kailangan ka** ang imbitasyon, sa Home at, sa telepono at sa web app, bilang icon sa itaas (isang sobre). I-tap ang alerto o ang linya para buksan ang imbitasyon. Mananatili ito sa **Kailangan ka** hanggang sumali ka o tumanggi, o bawiin ito ng tagapag-ugnay. Kasama ng iyong mga alerto sa **Mga Direktang Mensahe** ang alertong ito, kaya hindi ito darating kung papatayin mo ang mga iyon."
+        },
+        {
+          "type": "p",
+          "text": "Ipinapakita rin ang isang grupong inimbita ka sa **Komun**, sa ilalim ng **Mga Grupo**, na minarkahang **INIMBITAHAN**. Sa telepono, sa isang komunidad na walang tab na **Komun**, ito ay nasa ilalim ng **Maghanap ng mga grupo** sa **Usapan**. I-tap ito upang makita ang imbitasyon: sino ang nag-imbita sa iyo, ano ang grupo, sino ang kasama rito (para sa grupong imbitasyon lamang, ilan), at sino ang makakabasa sa chat nito. Sa telepono:"
         },
         {
           "type": "ul",
           "items": [
             "I-tap ang **Sumali sa grupo**. Mapupunta ka sa chat nito.",
             "I-tap ang **Huwag muna** upang magpasya mamaya. Nananatili ang imbitasyon.",
+            "I-tap ang **Tanggihan ang imbitasyon** para tumanggi. Magtatanong pa ang app nang isang beses, pagkatapos ay mawawala ang imbitasyon, pati sa **Kailangan ka**. Maaari kang imbitahan muli ng nag-imbita sa iyo.",
             "Kung sinasabi nitong **Hindi na bukas ang imbitasyong ito**, binawi ito. Hilingin sa nag-imbita sa iyo na imbitahan ka muli.",
             "Kung sinasabi nitong **Hindi mabuksan ang grupong ito**, hindi maabot ng iyong telepono ang server ng iyong komunidad. I-tap ang **Subukan muli**."
           ]
         },
         {
           "type": "p",
-          "text": "Hindi pa minamarkahan ng web app ang mga imbitasyon. Buksan ang grupo sa **Komun**, sa ilalim ng **Mga Grupo**, at i-tap ang **Tanggapin ang imbitasyon**. Sasali ka rito at mananatili sa pahina ng grupo."
+          "text": "Sa web app, i-tap ang linya sa **Kailangan ka** sa Home, o ang grupong minarkahang **INIMBITAHAN** sa **Komun**, sa ilalim ng **Mga Grupo**, at i-tap ang **Tanggapin ang imbitasyon**. Sasali ka rito at mananatili sa pahina ng grupo. Para tumanggi, i-tap ang **Tanggihan ang imbitasyon** sa ilalim nito."
         },
         {
           "type": "h2",
@@ -4311,7 +4844,11 @@
         },
         {
           "type": "p",
-          "text": "Ang isang tagapag-ugnay ang nag-aalaga sa grupo. Sinumang gumawa nito ang **punong tagapag-ugnay** nito, at pinapangalanan sila ng card ng grupo, bilang **Punong tagapag-ugnay: Ali**. Sa listahan ng mga miyembro ang kanilang hilera ay minarkahang **PUNO**."
+          "text": "Ang isang tagapag-ugnay ang nag-aalaga sa grupo. Sinumang gumawa nito ang **punong tagapag-ugnay** nito, at pinapangalanan sila ng card ng grupo, bilang **Punong tagapag-ugnay: Ali**. Sa listahan ng mga miyembro ang kanilang hilera ay minarkahang **PINUNO**."
+        },
+        {
+          "type": "p",
+          "text": "Maaaring palitan ng sinumang tagapag-ugnay ang larawan ng grupo: buksan ang grupo (sa telepono, **Impormasyon ng grupo** sa menu na **⋮** ng chat nito) at i-tap ang **Palitan ang larawan** (sa web app, mayroon ding **Pumili ng larawan**). Laging may larawan ang isang grupo; maaari itong palitan, hindi kailanman alisin."
         },
         {
           "type": "p",
@@ -4337,7 +4874,7 @@
         },
         {
           "type": "p",
-          "text": "Nag-aalis ang isang tagapag-ugnay ng post mula sa mismong post, at sa telepono ng isang mensahe sa chat. Hindi pa maaaring baguhin ang pangalan at deskripsyon ng grupo sa app."
+          "text": "Nag-aalis ang isang tagapag-ugnay ng post mula sa mismong post, at ng isang mensahe sa chat. Hindi pa maaaring baguhin ang pangalan at deskripsyon ng grupo sa app."
         },
         {
           "type": "p",
@@ -4373,11 +4910,11 @@
         },
         {
           "type": "p",
-          "text": "Ang bumoboto ay ang **iba pang mga tagapag-ugnay** ng grupo — o ang mga **miyembro** nito, kapag wala sa iba pang mga tagapag-ugnay ang ginawang tagapag-ugnay sa araw na huling naging aktibo ang pinuno. Sinumang sumali sa grupo, o ginawang tagapag-ugnay, pagkatapos ng araw na iyon ay walang bahagi sa botohan. Sinuman sa mga bumoboto ay maaaring mag-tap ng **Ipanukala** sa tabi ng isang pangalan sa panel na iyon, kabilang ang sarili nila; ang pagpapanukala ay ibinibilang bilang Oo ng taong iyon. Lahat ng makakaboto ay makakakita pagkatapos ng **Oo** at **Hindi**. Hihilingin sa iyo na kumpirmahin, dahil hindi mababago ang isang boto, at ang mga kabuuan lamang ang makikita mo kailanman — hindi kung sino ang bumoto sa alinmang paraan. Tumatakbo ang botohan nang 14 na araw at pumapasa kapag mahigit sa kalahati ng mga sumagot ang nagsabi ng Oo. Kung pumasa ito, ang dating pinuno ay mananatiling tagapag-ugnay kapag ang ibang mga tagapag-ugnay ang bumoto, at magiging miyembro kapag ang mga miyembro ang bumoto. Kung ang tahimik na pinuno ay bumalik at gumawa ng anuman sa app, agad na magsasara ang botohan. Sa telepono, kapag pinapayagan ang mga notipikasyon, ang pagbubukas lamang ng app ay ibinibilang na. Habang suspendido ang account ng pinuno, walang anuman sa ginagawa nila ang ibibilang. Makikita ng mga tagamasid ang panel ngunit wala silang boto, at wala rin ang tahimik na pinuno."
+          "text": "Ang bumoboto ay ang **iba pang mga tagapag-ugnay** ng grupo — o ang mga **miyembro** nito, kapag wala sa iba pang mga tagapag-ugnay ang ginawang tagapag-ugnay sa araw na huling naging aktibo ang pinuno. Sinumang sumali sa grupo, o ginawang tagapag-ugnay, pagkatapos ng araw na iyon ay walang bahagi sa botohan. Sinuman sa mga bumoboto ay maaaring mag-tap ng **Magpanukala** sa tabi ng isang pangalan sa panel na iyon, kabilang ang sarili nila; ang pagpapanukala ay ibinibilang bilang Oo ng taong iyon. Lahat ng makakaboto ay makakakita pagkatapos ng **Oo** at **Hindi**. Hihilingin sa iyo na kumpirmahin, dahil hindi mababago ang isang boto, at ang mga kabuuan lamang ang makikita mo kailanman — hindi kung sino ang bumoto sa alinmang paraan. Tumatakbo ang botohan nang 14 na araw at pumapasa kapag mahigit sa kalahati ng mga sumagot ang nagsabi ng Oo. Kung pumasa ito, ang dating pinuno ay mananatiling tagapag-ugnay kapag ang ibang mga tagapag-ugnay ang bumoto, at magiging miyembro kapag ang mga miyembro ang bumoto. Kung ang tahimik na pinuno ay bumalik at gumawa ng anuman sa app, agad na magsasara ang botohan. Sa telepono, kapag pinapayagan ang mga notipikasyon, ang pagbubukas lamang ng app ay ibinibilang na. Habang suspendido ang account ng pinuno, walang anuman sa ginagawa nila ang ibibilang. Makikita ng mga tagamasid ang panel ngunit wala silang boto, at wala rin ang tahimik na pinuno."
         },
         {
           "type": "p",
-          "text": "Ang buong mga patakaran ay nasa \"Mga patakaran at paano gumagana ang mga desisyon\", sa ilalim ng \"Isang tahimik na punong tagapag-ugnay\"."
+          "text": "Ang buong mga patakaran ay nasa \"Mga tuntunin at mga desisyon\", sa ilalim ng \"Isang tahimik na punong tagapag-ugnay\"."
         },
         {
           "type": "p",
@@ -4404,7 +4941,7 @@
           "items": [
             "**Pumili ng bagong punong tagapag-ugnay**: sinuman sa grupo maliban sa isang tagamasid, kasama ang iyong sarili.",
             "**Gawing tagapag-ugnay ang isang tao**, o **Gawing miyembro ang isang tagapag-ugnay**. Ang isang boto ay hindi kailanman nagpapalit ng tungkulin ng pinuno; upang palitan ang pinuno, bumoto para sa bago.",
-            "**Mag-alis ng tao** mula sa grupo. Hindi ang pinuno, at hindi ang iyong sarili: para umalis, lumabas sa grupo.",
+            "**Mag-alis ng isang tao** mula sa grupo. Hindi ang pinuno, at hindi ang iyong sarili: para umalis, lumabas sa grupo.",
             "**Baguhin kung sino ang maaaring sumali**: bukas sa lahat, humihiling ang mga tao at pinapapasok sila ng tagapag-ugnay, o sa pamamagitan lamang ng imbitasyon.",
             "**Isara ang grupo.** Mananatili ang chat nito upang mabasa, ngunit hindi na ito tatanggap ng mga bagong mensahe, post, o miyembro, at magtatapos ang iba pa nitong bukas na botohan. Bababa ang mga post nito mula sa Merkado."
           ]
@@ -4427,7 +4964,7 @@
         },
         {
           "type": "p",
-          "text": "**Pagsasabi sa iyo.** Bawat isa sa botohan maliban sa taong nagpanukala nito ay nakakatanggap ng isang notipikasyon kapag nagbukas ito, maliban kung ini-mute nila ang chat ng grupo o ini-off ang mga notipikasyon ng chat. Hindi ito nagpapangalan ng tao at walang grupo: sinasabi nito ang **Nagbukas ang isang botohan sa isa sa iyong mga grupo.** I-tap ito at magbubukas ang grupo sa **Mga Desisyon** nito. Sa Home, ang isang bukas na botohan na hindi mo pa naiboboto ay lumalabas sa ilalim ng **Kailangan ka** at nagbubukas din ng grupo."
+          "text": "**Pagsasabi sa iyo.** Bawat isa sa botohan maliban sa taong nagpanukala nito ay nakakatanggap ng isang notipikasyon kapag nagbukas ito, maliban kung ini-mute nila ang chat ng grupo o ini-off ang mga notipikasyon ng chat. Hindi ito nagpapangalan ng tao at walang grupo: sinasabi nito ang **May binuksang botohan sa isa sa mga grupo mo.** I-tap ito at magbubukas ang grupo sa **Mga Desisyon** nito. Sa Home, ang isang bukas na botohan na hindi mo pa naiboboto ay lumalabas sa ilalim ng **Kailangan ka** at nagbubukas din ng grupo."
         },
         {
           "type": "p",
@@ -4534,11 +5071,318 @@
       ]
     },
     {
+      "slug": "contacts",
+      "title": "Mga pribadong contact mo",
+      "summary": "Isang listahan ng mga contact na ikaw lang ang makakabukas, sa anumang telepono o browser at sa bawat komunidad na kinabibilangan mo. Pagdadala ng mga tao, pag-imbita sa kanila, at kung ano ang nakikita at hindi nakikita ng server ng komunidad mo.",
+      "help": "Ang iyong mga pribadong contact. Ikaw lang ang makakabukas ng listahan. Magdala mula sa telepono o contacts file, magdagdag nang mano-mano, o mag-imbita.",
+      "sourceHash": "feb5f08e450fe4f9",
+      "source-hash": "feb5f08e450fe4f9",
+      "section": "talk",
+      "related": [
+        "messages",
+        "people",
+        "blocking",
+        "privacy",
+        "recovery",
+        "leaving-or-deleting"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Ano ito"
+        },
+        {
+          "type": "p",
+          "text": "Ang listahan mo ng mga contact ay pag-aari ng account mo, hindi ng isang telepono at hindi ng isang komunidad. Mag-sign in sa anumang telepono o browser, sa alinman sa mga komunidad mo, at nandoon ito. Opsyonal ito: walang umiiral, sa telepono mo o sa anumang server, hangga't hindi ka nagdaragdag ng unang contact."
+        },
+        {
+          "type": "p",
+          "text": "Hindi ito katulad ng Mga Kaibigan. Ang kaibigan ay nasa isang komunidad, at nakikita niyang idinagdag mo siya. Pribado ang mga contact mo: walang sinasabihan na nasa listahan mo siya, at maaari itong maglaman ng mga taong wala sa BeanPool. Tingnan ang \"Mga tao at kaibigan\"."
+        },
+        {
+          "type": "h2",
+          "text": "Pagbubukas nito"
+        },
+        {
+          "type": "p",
+          "text": "I-tap ang **Usapan**."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Sa telepono:** i-tap ang button ng mga tao sa tabi ng lapis, sa hanay na may search box. Hangga't hindi mo ito ginagamit o isinasara, may linya sa ilalim ng hanay na iyon na nagsasabing **Dalhin ang mga contact mo.**, kasama ang **I-import ang mga contact** at ⓘ.",
+            "**Sa web app:** i-tap ang **👥 I-import ang mga contact** sa tabi ng **✉️ Bagong DM**. Mababasa itong **👥 Mga Contact** kapag may tao ka na sa listahan mo. Sinasabi ng ⓘ sa tabi nito kung paano iniingatan ang listahan."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Binubuksan din ito ng unang hanay ng **Bagong Mensahe**, sa dalawang app."
+        },
+        {
+          "type": "h2",
+          "text": "Pagdadala ng mga tao"
+        },
+        {
+          "type": "p",
+          "text": "Ang screen na **Mga Contact** ay may **＋ Magdagdag**, **I-import** at **⋯**."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Mula sa mga contact ng teleponong ito** (ang phone app): i-tap ang **I-import**, pagkatapos ay **Mula sa mga contact ng teleponong ito**. Doon lang magtatanong ang telepono mo kung maaaring makita ng BeanPool ang mga contact mo. Binabasa lang ito ng BeanPool, hindi kailanman binabago, at isang beses lang binabasa: hindi nito binabantayan ang mga ito. Para magdala ng mga bago mamaya, i-tap muli ang **I-import**. Kung tumanggi ka, maaari kang pumili ng contacts file o magdagdag ng mga tao nang mano-mano.",
+            "Ang **WhatsApp** ay walang sariling export: ginagamit nito ang mga contact ng telepono mo, kaya ang pag-import ng mga iyon ay nagdadala rin ng mga ito. Ang mga contact na sa loob lang ng WhatsApp mo na-save ay wala sa mga contact ng telepono mo: i-save muna ang mga iyon sa telepono mo sa WhatsApp.",
+            "**Mula sa contacts file (.vcf):** walang kailangang pahintulot. Hindi mababasa ng web page ang mga contact ng telepono mo, kaya sa web app ito ang paraan: i-export ang mga contact mo bilang file, pagkatapos ay dalhin ang file. Ang **Paano mag-export ng contacts file?** sa telepono, at ang pahina ng Import ng web app, ay nagpapakita ng mga hakbang para sa Android phone, iPhone at Google Contacts. Binabasa ang file sa telepono mo o sa browser mo. Hindi ito ina-upload.",
+            "**Pumili mula sa mga contact ng teleponong ito:** sa phone browser na may ganito, tulad ng Chrome sa Android, ipinapakita ng web app ang button na ito. Ipinapakita ng browser mo ang mga contact mo at tina-tick mo kung sino ang dadalhin.",
+            "**Mano-mano:** **＋ Magdagdag**, pagkatapos ay pangalan, numero ng telepono, email at tala."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Bago may idagdag, makikita mo ang **Piliin kung sino ang dadalhin**, na may tick ang lahat maliban sa mga taong nasa listahan mo na at sa mga entry na walang numero o email. I-untick ang sinumang gusto mo, pagkatapos ay i-tap ang **I-import**. Walang naidaragdag, at walang lumalabas sa telepono o browser mo, bago mo ito i-tap."
+        },
+        {
+          "type": "p",
+          "text": "Maaari kang magtago ng hanggang 2,000 contact. Bawat isa ay may pangalan, hanggang 5 numero, hanggang 3 email at isang tala. Hindi isinasama ang mga larawan, address at kaarawan sa file."
+        },
+        {
+          "type": "h2",
+          "text": "Mga taong nasa BeanPool"
+        },
+        {
+          "type": "p",
+          "text": "May dalawang bahagi ang listahan mo: **Nasa BeanPool** at **Wala pa sa BeanPool**. Hindi kailanman itinutugma ng BeanPool ang mga numero ng telepono, kaya pagkatapos ng import, nasa ilalim ng **Wala pa sa BeanPool** ang lahat. Lumilipat lang ang contact sa **Nasa BeanPool** sa sarili mong kamay:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Sa web app,** sa profile ng miyembro, i-tap ang **＋ Idagdag sa mga contact ko**. Para sa iyo lang ang pangalang ibibigay mo, at hindi sila sinasabihan. Kung nasa listahan mo na ang pangalan, tatanungin ka kung iisang tao ito. Ipapakita pagkatapos ng profile ang **Nasa mga contact mo bilang** at ang pangalan.",
+            "**Kapag may sumali gamit ang imbitasyong ipinadala mo sa isang contact** (tingnan sa ibaba), at sinabi mong siya iyon.",
+            "**Sa telepono,** **⋯**, pagkatapos ay **Idagdag ang mga nakausap ko at ang mga kaibigan ko** ay idinadagdag ang lahat ng nakausap mo o idinagdag mo bilang kaibigan sa komunidad na kinaroroonan mo."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sa ilalim ng **Nasa BeanPool**, binubuksan ng **Magmensahe** ang isang chat. Kung nasa isa pa sa mga komunidad mo ang tao, pinapangalanan ito ng button: iaalok ng telepono na ilipat ka roon, at bubuksan ng web app ang web app ng komunidad na iyon. Ang miyembrong na-block mo ay may **Naka-block** at **I-unblock**. Ang pag-block sa isang tao ay hindi nag-aalis sa kanya sa mga contact mo, at ang pag-alis sa kanya ay hindi nag-a-unblock. Ang pagiging nasa mga contact mo ay hindi nagpapalusot sa sinuman sa mga kahilingan sa mensahe."
+        },
+        {
+          "type": "h2",
+          "text": "Pag-imbita ng isang tao"
+        },
+        {
+          "type": "p",
+          "text": "Sa isang taong nasa ilalim ng **Wala pa sa BeanPool**, i-tap ang **Imbitahan**. Isang imbitasyon ito para sa isang tao, at isang beses lang gumagana, sa loob ng 30 araw. Ipadala ito mula sa sarili mong mga app: **Ibahagi…**, **Text message** (sa telepono, kapag may numero sila), **Email** (sa web app, kapag may email sila) o **Kopyahin**. Walang ipinapadala ang BeanPool mismo. Walang dalang tala ang imbitasyon: hindi ipinapadala ang pangalan, numero at email nila sa server ng komunidad mo. Pagkatapos, sasabihin ng hanay kung kailan mo sila inimbitahan."
+        },
+        {
+          "type": "p",
+          "text": "Walang button para imbitahan ang lahat: bawat imbitasyon ay para sa isang tao, ipinadala mo."
+        },
+        {
+          "type": "p",
+          "text": "Kapag may sumali gamit ang imbitasyong iyon, itatanong ng hanay kung siya iyon. Naipapasa ang mga link, kaya nagtatanong ito sa halip na mag-akala. Inililipat sila ng **Oo** sa **Nasa BeanPool**. Iniiwan ng **Hindi** ang contact kung ano ito: ibang tao ang gumamit ng imbitasyon, at kung problema iyon, sabihin sa isang admin."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Sa komunidad kung saan mga admin lang ang nag-iimbita ng mga tao, hihilingin ng button sa isang admin ang pag-imbita, sa karaniwang kahilingan. Makikita ng mga admin ang unang pangalang tina-type mo roon.",
+            "Hindi tumatanggap ng imbitasyon ang global na komunidad. Doon, maaari mong ibahagi ang link nito. Tingnan ang \"Pagsali sa BeanPool\".",
+            "Ang pag-alis ng contact na nasa labas pa ang imbitasyon ay nag-aalok ng **Kanselahin din ang imbitasyong ipinadala ko**."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Saan ito iniingatan"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Naka-lock ang listahan mo sa telepono mo o sa browser mo gamit ang susi ng account mo, ang susing nililikha ng 12 salita mo. Ikaw lang ang makakabukas nito.",
+            "Bawat isa sa mga komunidad mo ay nag-iingat ng isang naka-lock na kopya para sa iyo. Hindi ito mababasa ng mga nagpapatakbo ng mga server na iyon, at walang makakagawa ng isa sa pangalan mo maliban sa iyo. Ang komunidad na tinitingnan mo lang bilang bisita ay walang makukuhang kopya.",
+            "Sinasabi ng ibaba ng screen na **Mga Contact** kung saan iniingatan ang listahan mo, tulad ng **Nakatago sa teleponong ito at sa:** at ang mga pangalan ng mga komunidad mo. Pagkatapos ng pagbabago, naghihintay ang listahan mo ng hanggang 15 minuto bago ito mapunta sa mga komunidad mo, kaya hindi sinasabi ng oras ng pag-save kung ano ang katatapos mo lang gawin.",
+            "Pinapanatiling napapanahon ng phone app ang bawat isa sa mga komunidad mo. Sa komunidad lang na bukas ang web app mo nagse-save ang web app.",
+            "Maaaring piliin ng mga may-ari ng komunidad na huwag mag-ingat ng mga listahan ng contact. Kapag ganoon, sasabihin ng ibaba ng screen na hindi nag-iingat ng mga listahan ng contact ang komunidad na iyon, at mananatili ang listahan mo sa telepono mo at sa iba mong mga komunidad.",
+            "Sa bagong telepono o bagong browser, kapag nandoon na ang account mo, babalik ang listahan mo mula sa mga kopya ng mga komunidad mo: **Bumalik na ang mga contact mo** at kung ilang tao.",
+            "Binubura ng **Mag-sign Out** sa web app ang listahan sa browser na iyon. Kung hindi pa nakakarating sa komunidad mo ang pinakabago mong mga pagbabago, sasabihin muna iyon ng Settings at mag-aalok ng **I-save ngayon**. Sa telepono, nananatili ang naka-lock na listahan sa ilalim ng account mo kapag nag-sign out ka, at walang ibang makakabukas nito sa telepono.",
+            "Ang **⋯**, pagkatapos ay **I-save ang kopya bilang file (.vcf)**, ay nagbibigay ng buong listahan mo para madala kahit saan. Hindi naka-lock ang file na iyon: mababasa ito ng sinumang may hawak nito. Itago ito sa ligtas na lugar."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Ano ang nakikita at hindi nakikita ng server ng komunidad mo"
+        },
+        {
+          "type": "p",
+          "text": "Hindi nito nakikita ang mga pangalan, numero, email o tala sa listahan mo, o kung alin sa kanila ang mga miyembro ng BeanPool. Walang sinasabihan sa mga nasa listahan mo."
+        },
+        {
+          "type": "p",
+          "text": "Nakikita nito:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "na nag-iingat ka ng listahan doon, at humigit-kumulang gaano ito kahaba: sa mga hakbang na 16 KB, hindi kailanman bilang ng mga tao;",
+            "kailan ito na-save, mahigit-kulang ng paghihintay na iyon;",
+            "ang ginagawa mo nang hayagan, tulad ng dati nitong nakikita: na gumawa ka ng imbitasyon (hindi kailanman para kanino), sino ang sumali gamit nito, at sino ang minemensahe mo."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Maaari nitong tanggihan ang kopya mo, burahin ito, o ibalik ang mas luma. Hindi nito ito mababasa, o makakagawa ng isa sa pangalan mo. Hindi mababawi ng mas lumang kopya ang pagbabagong nasa telepono o browser mo na, at ang bagong telepono na binigyan ng mas lumang kopya ng isa sa mga komunidad mo ay kukuha ng mas bago mula sa iba."
+        },
+        {
+          "type": "p",
+          "text": "Sa web app, ang pag-lock ay ginagawa ng app na ipinapadala ng server ng komunidad mo sa browser mo, kaya ang hindi tapat na server ay maaaring magpadala ng app na nagtatagas ng nabuksan mong listahan. Galing sa app store ang phone app. Totoo rin ito sa mga chat sa web app: tingnan ang \"Mga Mensahe\"."
+        },
+        {
+          "type": "p",
+          "text": "Ang mga chat sa pagitan ng dalawang tao at mga group chat ay end-to-end encrypted, palagi: walang kailangang i-on. Ang mga chat sa event at mga chat ng enterprise ay hindi: mababasa ng server ng komunidad mo ang mga iyon."
+        },
+        {
+          "type": "h2",
+          "text": "Pag-aalis ng mga tao"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "I-tap ang isang contact, pagkatapos ay **Alisin sa mga contact**. Walang sinasabihan. Nananatili ang mga chat mo, at ang pagkakaibigan mo kung mayroon, kung ano ang mga ito.",
+            "Ang **⋯**, pagkatapos ay **Alisin ang lahat**, ay nag-uubos ng listahan mo sa bawat device at sa kopya ng bawat komunidad: ang kopya ng bawat komunidad ay nagiging walang lamang naka-lock na listahan kapag nag-save doon ang telepono o browser mo sa susunod. Hindi mo ito mababawi, kaya mag-save muna ng kopya bilang file kung maaaring kailanganin mo sila."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Kung mawala ang telepono mo"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Ang 12 salita mo, isang naka-link na sign-in, o ang mga admin ng komunidad mo na ibinabalik ang account mo ay pawang nagbibigay sa iyo ng parehong susi, kaya bumabalik ang listahan mo kasama ng account mo.",
+            "Kung mawala ang telepono mo at ang 12 salita mo, at wala kang sign-in at walang admin na makakapagbalik sa iyo, hindi na muling mabubuksan ang listahan mo ng mga contact. Pinoprotektahan ka rito ng pag-save ng kopya bilang file.",
+            "Kung i-re-key ka ng admin pagkatapos, magkakaroon ka ng bagong susi, at naka-lock sa luma ang listahan mo. Iniingatan ng komunidad na nag-re-key sa iyo ang lumang naka-lock na listahang iyon sa loob ng isang taon. Sa telepono, sinasabi ng **Mga Contact**: **Naka-lock ang mga contact mo gamit ang lumang susi mo. Kung makita mo man ang lumang 12 salita mo, mabubuksan mo ang mga ito rito.** Dinadala ito ng **Buksan gamit ang lumang 12 salita ko** sa bago mong listahan, at binubura ito nang tuluyan ng **Burahin ito**. Ganito rin ang sinasabi ng web app, at ipinapadala ka nito sa phone app para buksan ito. Pagkalipas ng isang taon, binubura ito.",
+            "Inililipat ng re-key ang mga chat at kaibigan mo sa bago mong susi, kaya sa telepono, ibinabalik ng **Idagdag ang mga nakausap ko at ang mga kaibigan ko** ang mga taong iyon. Maaari ka ring mag-import muli mula sa telepono mo."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Kung burahin mo ang account mo sa isang komunidad, o alisin ka nito, binubura ng komunidad na iyon ang kopya nito. Pinananatili ng telepono mo at ng iba mong mga komunidad ang sa kanila. Tingnan ang \"Pag-alis o pagbura ng account\"."
+        }
+      ]
+    },
+    {
+      "slug": "other-communities",
+      "title": "Mga tao mula sa ibang komunidad",
+      "summary": "Magmensahe sa isang taong kabilang sa ibang komunidad. Ang address card mo, ang mga switch na nagbibigay-daan sa mga tao na maabot ka, ang paghahanap sa isang tao sa eksaktong pangalan niya, at kung ano ang iniingatan ng bawat komunidad.",
+      "help": "Ipakita ang address card mo, o hanapin ang tao sa eksaktong pangalan niya kung pumayag siya. Hiling ang una niyang mensahe: ikaw ang pipili kung tatanggapin.",
+      "sourceHash": "10e6343765465d89",
+      "source-hash": "10e6343765465d89",
+      "section": "talk",
+      "related": [
+        "messages",
+        "contacts",
+        "blocking",
+        "privacy",
+        "communities"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Ano ito"
+        },
+        {
+          "type": "p",
+          "text": "Maaari kang sumulat sa isang taong kabilang sa ibang komunidad ng BeanPool, nang hindi sumasali roon. Ang komunidad niya at ang komunidad mo ang nagpapasa ng mga mensahe sa pagitan ninyo. Ang unang mensahe mo ay isang hiling na magmensahe: siya ang pipili kung tatanggapin ito, tulad ng sa isang miyembro ng sarili mong komunidad."
+        },
+        {
+          "type": "p",
+          "text": "Gumagana lamang ito kung parehong tumatanggap ang dalawang komunidad ng mensahe mula sa ibang komunidad. Ang mga may-ari nila ang nagpapasya. Kung hindi tumatanggap ang komunidad mo, walang address card at walang **Isang tao sa ibang komunidad** sa app."
+        },
+        {
+          "type": "h2",
+          "text": "Ang address card mo"
+        },
+        {
+          "type": "p",
+          "text": "Ang address card mo ay isang QR code at isang link na may pangalan mo at komunidad mo. Sinumang pagpakitaan mo nito ay maaaring magpadala sa iyo ng isang hiling na magmensahe mula sa sarili niyang komunidad."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Sa telepono:** buksan ang **Mga Setting**, pagkatapos ay **Ang address card ko**. I-tap ang **Ipakita ang card ko**, pagkatapos ay ipakita ang code, o i-tap ang **Ibahagi ang card ko** para ipadala ang link.",
+            "**Sa web app:** buksan ang **Usapan**, pagkatapos ay **✉️ Bagong DM**, pagkatapos ay **🌐 Isang tao sa ibang komunidad**. I-tap ang **Ipakita ang card ko**, pagkatapos ay **Kopyahin ang link** o **Ibahagi ang card ko**."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sa ilalim ng card ay may switch: **Maaari akong padalhan ng hiling na magmensahe sa teleponong ito ng mga tao mula sa ibang komunidad** (sa web app, **sa browser na ito**). May sariling switch ang bawat telepono o browser na ginagamit mo. Kapag naka-off ito, walang sinuman sa ibang komunidad ang makakaabot sa iyo roon."
+        },
+        {
+          "type": "h2",
+          "text": "Mahanap sa pangalan mo"
+        },
+        {
+          "type": "p",
+          "text": "Kung walang card, walang sinuman sa ibang komunidad ang makakahanap sa iyo, maliban kung i-on mo ang **Maaari akong mahanap sa pangalan ng mga tao mula sa ibang komunidad**. Nasa ilalim ito ng address card mo, at naka-off hangga't hindi mo ito ino-on. Kapag in-on mo ito, ino-on din nito ang switch sa itaas para sa teleponong ito o browser na ito."
+        },
+        {
+          "type": "p",
+          "text": "Pagkatapos, ang taong nasa ibang komunidad na nagta-type ng eksaktong pangalan mo, gaya ng gamit mo rito, ay makakakuha ng address card mo, at makakapagpadala sa iyo ng hiling na magmensahe. Walang makakakita ng listahan ng mga pangalan, at walang makakapaghanap gamit ang bahagi lang ng pangalan."
+        },
+        {
+          "type": "h2",
+          "text": "Pagsulat sa isang tao"
+        },
+        {
+          "type": "p",
+          "text": "Sa **Usapan**, buksan ang **Bagong Mensahe** (ang button na lapis; sa web app, **✉️ Bagong DM**), pagkatapos ay **Isang tao sa ibang komunidad**."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Ang card niya:** i-tap ang **I-scan ang card** at itutok ang camera sa QR code ng card niya, o i-paste ang link na ipinadala niya sa ilalim ng **I-paste ang link ng card**, pagkatapos ay i-tap ang **Basahin ang card**. Sa web app, lumalabas lamang ang **I-scan ang card** kung kaya ng browser na basahin ang QR code.",
+            "**Ang pangalan niya:** sa ilalim ng **Isang tao sa ibang komunidad**, i-type ang **Address ng komunidad nila**, pagkatapos ay **Eksaktong pangalan nila**, at i-tap ang **Hanapin**. Ang mga pumayag lamang ang mahahanap.",
+            "Kung walang may ganoong pangalan, o hindi pa siya pumapayag, iisang linya ang makikita mo: **Walang sinumang may ganoong pangalan ang tumatanggap ng mensahe rito.** Hindi nito kailanman sinasabi kung alin.",
+            "Maaari kang maghanap ng 10 pangalan bawat araw. Hanggang 60 character ang isang pangalan."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ipinapakita ng card niya ang pangalan niya at ang komunidad niya. Ang pangalan mula sa ibang komunidad ay sariling salita niya at hindi kailanman sinusuri rito, kaya sa tabi ng komunidad ay laging nakasulat ang **hindi nakumpirma rito ang pangalan**, sa card at sa usapan ninyo. Isulat ang **Ang unang mensahe mo**, pagkatapos ay i-tap ang **Ipadala ang hiling na magmensahe**."
+        },
+        {
+          "type": "p",
+          "text": "Lumalabas ang usapan sa listahan ng mga chat mo, na may komunidad niya sa ilalim ng pangalan niya. Hangga't hindi pa ito natatanggap ng komunidad niya, sinasabi ng mensahe mo ang **Naghihintay sa komunidad nila**."
+        },
+        {
+          "type": "h2",
+          "text": "Isang hiling mula sa ibang komunidad"
+        },
+        {
+          "type": "p",
+          "text": "Ipinapakita ng hiling kung sino ang sumulat at mula sa aling komunidad: **Gusto kang padalhan ng mensahe ni ‹pangalan› mula sa ‹komunidad›.** Hindi niya malalaman na nakita mo ito maliban kung tanggapin mo. I-tap ang **Tanggapin** para sumagot, **Tanggihan** para tumanggi, o **I-block**."
+        },
+        {
+          "type": "p",
+          "text": "Maaari kang mag-ulat ng mensahe, tulad sa anumang chat. Tingnan ang \"Pag-ulat ng problema\" at \"Pag-block sa isang tao\"."
+        },
+        {
+          "type": "h2",
+          "text": "Kung ano ang iniingatan ng bawat komunidad"
+        },
+        {
+          "type": "p",
+          "text": "Walang komunidad na nag-iingat ng kopya ng mga chat na ito. Ang bawat mensahe ay iniingatan lamang sa telepono o browser na tumanggap nito. Sa telepono, sinasabi ng chat ang **Sa teleponong ito lang iniingatan. Walang kopya ang komunidad mo.** Kaya ang bagong telepono, o teleponong na-set up mula sa 12 salita mo, ay walang mga dati mong mensahe sa mga chat na ito."
+        },
+        {
+          "type": "p",
+          "text": "Ang bawat mensahe ay naka-lock sa telepono o browser na nagpadala nito, para sa iisang taong sinulatan: walang komunidad na makakabasa nito. Nakikita ng dalawang komunidad na may mensaheng dumaan sa pagitan ninyo, at kung kailan, tulad ng nakikita ng komunidad mo sa isang mensahe sa loob nito."
+        }
+      ]
+    },
+    {
       "slug": "event-chat",
       "title": "Chat sa event",
       "summary": "Makipag-usap sa host at sa lahat ng pupunta sa isang event.",
-      "sourceHash": "5db33c065b67e6b8",
-      "source-hash": "5db33c065b67e6b8",
+      "sourceHash": "6da207cb35f1e3c7",
+      "source-hash": "6da207cb35f1e3c7",
       "section": "talk",
       "related": [
         "events",
@@ -4562,8 +5406,8 @@
         {
           "type": "ul",
           "items": [
-            "Buksan ang kaganapan at i-tap ang **Buksan ang event chat**.",
-            "O hanapin ito sa **Usapan**, sa ilalim ng **Mga Grupo**, na minarkahang 📅 **Kaganapan**. Sa web app ito ay nasa tab na **Usapan**, kasama ng iba mo pang mga chat."
+            "Buksan ang kaganapan at i-tap ang **Makipag-chat sa mga pupunta**. Kapag may mga mensaheng hindi mo pa nababasa, sinasabi ng button kung ilan, gaya ng **3 bago**.",
+            "Kapag may sumulat na rito, nasa **Usapan** din ito, sa ilalim ng **Mga Grupo**, na minarkahang 📅 **Event**. Sa web app ito ay nasa tab na **Usapan**, kasama ng iba mo pang mga chat. Hanggang doon, wala ito sa mga listahang iyon: buksan ito mula sa kaganapan."
           ]
         },
         {
@@ -4585,7 +5429,7 @@
         {
           "type": "ul",
           "items": [
-            "Ang mga event chat ay hindi naka-encrypt nang end-to-end. Mababasa ang mga ito ng host, ng bawat pupunta (kung saan nagpapasok ang host ng mga tao, ang mga pinapasok ng host), at ng mga taong nagpapatakbo ng server ng iyong komunidad. Sinasabi ito ng chat sa itaas ng kahon ng mensahe.",
+            "Ang mga event chat ay hindi naka-encrypt nang end-to-end. Mababasa ang mga ito ng host, ng bawat pupunta (kung saan nagpapasok ang host ng mga tao, ang mga pinapasok ng host), at ng mga taong nagpapatakbo ng server ng iyong komunidad. Sinasabi ito ng chat sa itaas ng kahon ng mensahe. Dahil nababasa ng server ang chat, hindi maaaring magpadala ng mga larawan sa isang event chat.",
             "Maaaring alisin ng host ang anumang mensahe. I-tap ito, pagkatapos ay **Alisin**. Sinasabi nito pagkatapos na \"inalis ng host\".",
             "Ang event chat ay walang tugon (reply), walang mga reaksyon, walang pag-edit, at walang pagbura ng iyong sariling mensahe — hindi katulad ng chat sa isang tao o chat ng isang grupo. Hilingin sa host na alisin ang isang bagay na pinagsisisihan mo. Kung buburahin mo ang iyong account, bawat mensaheng isinulat mo rito ay mababasang **Binura ang mensaheng ito**.",
             "Kapag natapos o nakansela ang kaganapan, magiging read-only ang chat. Ang chat ng isang umuulit na kaganapan ay nananatiling bukas sa pagitan ng mga petsa: hanggang sa huling petsa nito kung nagtakda ang host ng **HANGGANG**, at hanggang sa kanselahin ng host ang kaganapan kung hindi. Tatlumpung araw pagkatapos ng pagtatapos, mawawala na ito."
@@ -4708,9 +5552,9 @@
     {
       "slug": "key-changed",
       "title": "Kapag nagbago ang susi o pangalan",
-      "summary": "Bakit humihinto sa pagpapadala ang chat, paano susuriin ang key code sa kausap, at kailan magpapatuloy.",
-      "sourceHash": "c6be30fdc4888113",
-      "source-hash": "c6be30fdc4888113",
+      "summary": "Ano ang ibig sabihin ng kulay-abong linya tungkol sa nagbagong key, paano susuriin ang key code sa kausap, at ano ang ginagawa ng Markahan bilang na-verify.",
+      "sourceHash": "d4dfaf863af532c6",
+      "source-hash": "d4dfaf863af532c6",
       "section": "talk",
       "related": [
         "messages",
@@ -4724,28 +5568,32 @@
         },
         {
           "type": "p",
-          "text": "Bawat mensahe sa pagitan ng dalawang tao ay naka-lock upang ang telepono lamang ng kabilang tao ang makakabukas nito. Naka-lock ito sa kanilang **key**, hindi sa kanilang pangalan. Naaalala ng iyong telepono kung aling key nito ini-lock ang iyong chat."
+          "text": "Bawat mensahe sa pagitan ng dalawang tao ay naka-lock upang ang telepono lamang ng kabilang tao ang makakabukas nito. Naka-lock ito sa kanilang **key**, hindi sa kanilang pangalan. Inililista ng iyong komunidad kung aling key ang sa tao, at naaalala ng iyong telepono kung aling key nito ini-lock ang iyong chat."
         },
         {
           "type": "p",
-          "text": "Kung magpapangalan ngayon ang iyong komunidad ng ibang key para sa tao, hihinto ang iyong telepono at sasabihin sa iyo, sa halip na tahimik na magpadala sa bagong key. Sa itaas ng chat makikita mo ang **Nagbago ang key sa likod ni \"Ben\".** Naka-grey out ang kahon ng mensahe at sinasabing pansamantalang itinigil ang pagpapadala."
-        },
-        {
-          "type": "p",
-          "text": "Ang iyong mga naunang mensahe sa kanila ay karaniwang mababasa pa rin tulad ng dati. Sa isang teleponong kaka-restore mo lang o na-set up muli, ang mga mensahe mula sa bagong key ay mababasang **Ipinadala mula sa bagong key. Ipapakita matapos kang magpatuloy.** hanggang sa magpasya ka."
-        },
-        {
-          "type": "p",
-          "text": "Ito ay sa app sa telepono. Hindi pa naaalala ng web app ang mga key."
+          "text": "Kapag naglista ang iyong komunidad ng bagong key para sa tao, ang gagawin ng iyong telepono ay nakadepende sa isang bagay: kung minarkahan mo sila bilang na-verify sa teleponong ito."
         },
         {
           "type": "h2",
-          "text": "Bakit ito maaaring mangyari"
+          "text": "Isang taong hindi mo pa minarkahan bilang na-verify"
+        },
+        {
+          "type": "p",
+          "text": "Nagpapatuloy ang chat gamit ang bagong key. Nagsusulat ang iyong telepono ng isang kulay-abong linya sa chat, halimbawa: **Nagbago ang key ni Ben. Kadalasan, ibig sabihin nito ay nakabalik siya sa account niya sa bagong telepono. I-tap para makita ang key code niya.**"
+        },
+        {
+          "type": "p",
+          "text": "Walang naka-pause, walang tag ang chat sa **Usapan**, at mababasa pa rin ang iyong mga naunang mensahe. Naroon ang linya para ipaalam sa iyo, hindi para magbabala. I-tap ito para makita ang kanilang key code."
+        },
+        {
+          "type": "h2",
+          "text": "Bakit maaaring magbago ang isang key"
         },
         {
           "type": "ul",
           "items": [
-            "**Nagkaroon sila ng bagong telepono at nag-re-key.** Ito ang karaniwang dahilan. Nawala ang kanilang lumang key, kaya may bago na sila.",
+            "**Nakabalik sila sa kanilang account sa bagong telepono.** Ito ang karaniwang dahilan. Inilipat ng isang admin ang kanilang account sa bagong telepono, kaya may bago silang key.",
             "**May mali.** Inililista ng server ng komunidad kung sino ang nasa bawat chat. Ang isang server na gustong magbasa ng iyong mga mensahe ay maaaring maglagay ng key ng ibang tao sa likod ng pangalan ng iyong kaibigan. Mukhang tama ang pangalan, ngunit hindi ang key."
           ]
         },
@@ -4755,21 +5603,17 @@
         },
         {
           "type": "h2",
-          "text": "Suriin ang key code sa kausap"
+          "text": "Suriin ang key code ng isang tao"
         },
         {
           "type": "ul",
           "items": [
-            "Nagpapakita ang banner ng isang code: 20 digit sa limang pangkat ng apat.",
-            "Hilingin sa tao na buksan ang **Mga Setting**, pagkatapos ay **Proteksyon ng Account**, at basahin sa iyo ang **Aking key code**.",
-            "Ang **Aking key code** ay nasa app lamang sa telepono. Kung ang tao ay gumagamit lamang ng web app, hindi pa nila ito mababasa sa iyo: i-tap ang **Huwag muna** hanggang sa mabuksan nila ang app sa telepono.",
+            "Sa chat, i-tap ang **⋯** sa itaas, pagkatapos ay ang **Key code**. Nabubuksan din ito kapag na-tap ang kulay-abong linya.",
+            "Makikita mo ang kanilang key code: 20 digit sa limang pangkat ng apat.",
+            "Hilingin sa tao na basahin sa iyo ang **Aking key code**. Sa app sa telepono, nasa **Mga Setting** ito, sa ilalim ng **Proteksyon ng Account**. Sa web app, nasa **Mga Setting** ito, sa ilalim ng **ACCOUNT AT PAGKAKAKILANLAN**.",
             "Suriin ito **nang personal, o sa isang tawag sa telepono o video** kung saan alam mong sila ito. Huwag itong suriin sa pamamagitan ng mensahe sa BeanPool: kung mali ang key, mali rin ang sinumang sumasagot.",
-            "Kung tumutugma ang bawat digit, lagyan ng tsek ang **Tiningnan ko kay Ben: tumutugma dito ang key code sa Mga Setting niya**, pagkatapos ay i-tap ang **Magpatuloy gamit ang bagong key**."
+            "Kung tumutugma ang bawat digit, talagang sila ang kausap mo sa chat na ito. Maaari mo nang i-tap ang **Markahan bilang na-verify**."
           ]
-        },
-        {
-          "type": "p",
-          "text": "Mula noon ang iyong mga mensahe ay mapupunta sa bagong key. Ang banner at ang tag na **nagbago ang key** sa chat sa **Usapan** ay mawawala, at mababasa pa rin ang iyong mga naunang mensahe."
         },
         {
           "type": "p",
@@ -4777,91 +5621,47 @@
         },
         {
           "type": "h2",
-          "text": "Kung hindi tumutugma ang code, o hindi mo masuri"
+          "text": "Markahan bilang na-verify"
         },
         {
           "type": "p",
-          "text": "I-tap ang **Huwag muna**. Walang ipinapadala at walang nagbabago. Maaari kang bumalik sa chat mamaya."
+          "text": "Sa **Markahan bilang na-verify**, magtatanong muna sa iyo ang iyong telepono bago ito magpadala sa bagong key para sa taong ito. Ipapakita na ng screen ng key code ang **Na-verify ✓**, at gayundin ang itaas ng chat, katabi ng **🔒 End-to-end encrypted** sa ilalim ng kanilang pangalan."
         },
         {
           "type": "p",
-          "text": "Maaaring manatiling naka-pause ang isang naka-pause na chat hanggang sa magpatuloy ka. Walang ibang paraan upang magpatuloy sa pakikipag-usap dito: nagtatago ang iyong komunidad ng isang chat para sa inyong dalawa, kaya ang pagsisimula ng bagong chat sa parehong tao ay nagbubukas ng parehong chat na ito."
+          "text": "Sa teleponong ito lamang itinatago ang marka, para sa chat na ito sa komunidad na ito. Wala nito ang web app, at inaalis ito ng pag-reset sa memorya ng chat ng komunidad (sa ibaba)."
+        },
+        {
+          "type": "p",
+          "text": "Para bawiin ito, buksan muli ang **Key code**, i-tap ang **Alisin ang pag-verify**, at kumpirmahin gamit ang **Alisin ang pag-verify**."
+        },
+        {
+          "type": "h2",
+          "text": "Kung nagbago ang key ng taong minarkahan mo bilang na-verify"
+        },
+        {
+          "type": "p",
+          "text": "Hihinto ang iyong telepono at magtatanong sa iyo, sa halip na magpadala sa bagong key. Sa itaas ng chat makikita mo ang **Nagbago ang key sa likod ni «Ben».** Nagsisimula ang banner sa **Minarkahan mo si Ben bilang na-verify, kaya nagtatanong muna ang teleponong ito bago magpadala sa bagong key.** at ipinapakita nito ang bagong key code."
+        },
+        {
+          "type": "p",
+          "text": "Naka-grey out ang kahon ng mensahe, at sa itaas nito ay nakasulat ang **Nagbago ang key sa likod ni Ben, kaya pansamantalang itinigil ang pagpapadala.** Ang mensahe mula sa bagong key ay mababasang **Ipinadala mula sa bagong key. Ipapakita matapos kang magpatuloy.** hanggang sa magpasya ka. Nagpapakita ang chat ng tag na **nagbago ang key** sa **Usapan**."
+        },
+        {
+          "type": "p",
+          "text": "Suriin ang bagong code sa tao, tulad ng nasa itaas. Kung tumutugma ang bawat digit, lagyan ng tsek ang **Tiningnan ko kay Ben: tumutugma dito ang key code sa Mga Setting niya.**, pagkatapos ay i-tap ang **Magpatuloy gamit ang bagong key**. Mula noon ang iyong mga mensahe ay mapupunta sa bagong key, mananatiling **Na-verify ✓** si Ben, mawawala ang banner at ang tag, at mababasa pa rin ang iyong mga naunang mensahe."
+        },
+        {
+          "type": "p",
+          "text": "Kung hindi tumutugma ang code, o hindi mo masuri, i-tap ang **Huwag muna**. Walang ipinapadala at walang nagbabago. Mananatiling naka-pause ang chat hanggang sa magpatuloy ka: nagtatago ang iyong komunidad ng isang chat para sa inyong dalawa, kaya ang pagsisimula ng bagong chat sa parehong tao ay nagbubukas ng parehong chat na ito."
         },
         {
           "type": "p",
           "text": "Kung hindi tumutugma ang code, huwag magpatuloy. Sabihin sa tao at sa mga admin ng iyong komunidad: maaaring may sumusubok na basahin ang iyong mga mensahe."
         },
         {
-          "type": "h2",
-          "text": "Kung walang iniaalok na key ang banner para ipagpatuloy"
-        },
-        {
           "type": "p",
-          "text": "Kung minsan ang komunidad ay hindi naglilista ng iisang key para sa tao sa isang chat sa pagitan ng dalawang tao: naglilista ito ng ilan, o wala. Wala kung gayon key na maipagpapatuloy, kaya sinasabi ito ng banner at nag-aalok lamang ng **Huwag muna**. Walang ipinapadala. Makipag-usap sa tao nang personal o sa isang tawag. Sinusuri muli ng iyong telepono ang chat nang kusa kapag nagbago ang listahan ng komunidad, at ang isang bagong chat sa parehong tao ay ang parehong chat na ito."
-        },
-        {
-          "type": "h2",
-          "text": "Kung sinasabi ng banner na sinusuri ng iyong telepono ang chat mula sa simula"
-        },
-        {
-          "type": "p",
-          "text": "Matapos mong i-restore ang iyong telepono mula sa iyong 12 salita, o i-update ang app, sinusuri ng iyong telepono ang bawat chat laban sa sarili nitong mga naunang mensahe. Kung ang mga iyon ay nagmula sa ibang key kaysa sa ibinibigay ngayon ng iyong komunidad para sa tao, ang banner ay nagsisimula sa **Sinusuri ng teleponong ito ang chat na ito mula sa simula, gaya ng ginagawa nito matapos mong mag-restore o mag-update ng app.** Suriin ang code sa tao tulad ng nasa itaas. Matapos mong i-reset ang memorya ng chat ng komunidad, nagsisimula ito sa **Na-reset ang memorya ng chat ng komunidad na ito, kaya sinusuri ng telepono ang chat na ito mula sa simula.** sa halip."
-        },
-        {
-          "type": "h2",
-          "text": "Memorya ng chat"
-        },
-        {
-          "type": "p",
-          "text": "Nagtatago ang iyong telepono ng maliit na memorya para sa bawat komunidad: kung saang key ang bawat isa sa iyong mga chat, at aling mga chat ang pribado. Itinatago ito sa telepono, at hindi maililipat ng server ng komunidad ang isang chat sa ibang key nang mag-isa: ikaw lamang ang makakagawa nito, sa banner. Nananatili ito sa telepono kapag nag-sign out ka, kaya ang pag-sign out at pag-sign in muli ay hindi nagbubura nito. Hindi ito kailanman ini-reset ng telepono nang kusa."
-        },
-        {
-          "type": "p",
-          "text": "Maaari mo itong i-reset para sa isang komunidad: buksan ang **Mga Setting**, i-tap ang **Memorya ng chat** sa ilalim ng **ACCOUNT AT PAGKAKAKILANLAN**, i-tap ang **I-reset** sa tabi ng komunidad, basahin ang babala, at i-tap ang **I-reset** muli. Dinadala ka lamang ng app dito kapag sinabi nitong hindi nito mabasa ang memoryang iyon at hindi nakatulong ang muling pagsubok."
-        },
-        {
-          "type": "p",
-          "text": "Pagkatapos ng pag-reset, sinusuri muli ng iyong telepono ang bawat chat sa komunidad na iyon mula sa simula, mula sa mga mensaheng hawak nito. Ang isang chat na ang mga mensahe ay nagmula sa ibang key kaysa sa ibinibigay ngayon ng komunidad ay nagpapakita muli ng banner, simula sa **Na-reset ang memorya ng chat ng komunidad na ito, kaya sinusuri ng telepono ang chat na ito mula sa simula.** Suriin ang code sa tao tulad ng nasa itaas."
-        },
-        {
-          "type": "p",
-          "text": "Dalawang bagay ang maaaring magbago pagkatapos ng pag-reset, at sinasabi ito ng babala bago ka magkumpirma: ang isang chat na na-pause dahil nagbago ang key nito ay maaaring magbukas gamit ang bagong key, at ang isang pribadong chat na nawala sa Usapan ay maaaring bumalik bilang panggrupong chat na mababasa ng komunidad. Suriin ang key code, o kung sino ang nasa chat, bago ka magpadala."
-        },
-        {
-          "type": "p",
-          "text": "Hindi nakakatulong ang pag-reset sa isang chat na hindi maitugma ng iyong telepono sa isang key: sinusuri itong muli at humihinto muli. Suriin ang code sa tao sa halip (sa itaas)."
-        },
-        {
-          "type": "p",
-          "text": "Ito ay sa app sa telepono. Walang memorya ng chat ang web app."
-        },
-        {
-          "type": "h2",
-          "text": "Kung sinasabi ng banner na hindi maitugma ng iyong telepono ang chat sa isang key"
-        },
-        {
-          "type": "p",
-          "text": "Kung minsan ang mga naunang mensahe sa isang chat ay naka-lock sa mga key na hindi maitugma ng iyong telepono sa isang tao. Sa itaas ng kahon ng mensahe sinasabi nitong **Hindi maitugma ng teleponong ito ang chat sa isang key, kaya naka-off ang pagpapadala.** at ipinapakita ng banner ang code ng key na inililista ngayon ng iyong komunidad para sa tao."
-        },
-        {
-          "type": "p",
-          "text": "Maaaring lumabas pa rin ang ilang mensahe. Maaaring hindi galing ang mga ito sa taong ang pangalan ay nasa chat: ang sarili nilang mga naunang mensahe ay maaaring ang mga mababasang **Hindi ma-verify ang mensaheng ito, kaya hindi ito ipinapakita.** Mananatili ang mga iyon sa ganoong paraan, kahit na magpatuloy ka."
-        },
-        {
-          "type": "p",
-          "text": "Suriin ang code sa tao tulad ng nasa itaas, nang personal o sa isang tawag. Kung tumutugma ito, lagyan ng tsek ang kahon at i-tap ang **Magpatuloy gamit ang bagong key**: mula noon ang iyong mga mensahe ay mapupunta sa key na iyon. Kung hindi ito tumutugma, o hindi mo masuri, i-tap ang **Huwag muna**. Ang isang bagong chat sa parehong tao ay ang parehong chat na ito, kaya wala nang iba pang masusubukan. Kung walang inililistang iisang key ang komunidad para sa kanila, ang banner ay nag-aalok lamang ng **Huwag muna**, at sinusuri muli ng iyong telepono ang chat nang kusa kapag nagbago ang listahan ng komunidad."
-        },
-        {
-          "type": "h2",
-          "text": "Kung ano ang kayang suriin ng iyong telepono, at kung ano ang hindi"
-        },
-        {
-          "type": "p",
-          "text": "Sinusuri ng iyong telepono ang isang chat laban sa mga mensaheng hawak na nito. Ang isang naibalik na telepono, o isang umiiral na telepono sa pag-update, ay pinapatnubayan lamang ng isang server na nagpipigil o pumapalibot sa pinakalumang bahagi ng chat sa ipinapadala nito. Ang isang teleponong may hawak na sa pinakalumang bahaging iyon ay hindi pinapatnubayan ng anuman na ipinapadala ng server pagkatapos ng update."
-        },
-        {
-          "type": "p",
-          "text": "Kaya ang isang teleponong kaka-restore mo lang, o kaka-update lang, ay maaaring mailigaw tungkol sa key ng isang chat. Hindi iyon maiaalis ng banner. **Kumpirmahin ang nabagong key nang personal**, o sa isang tawag kung saan alam mong sila ito."
+          "text": "Sa screen ng key code, tinatapos din ng **Alisin ang pag-verify** ang pag-pause: nagpapatuloy ang chat gamit ang bagong key, nang walang pagsusuri."
         },
         {
           "type": "h2",
@@ -4870,6 +5670,82 @@
         {
           "type": "p",
           "text": "Kapag maipapakita ng iyong komunidad na binigyan ng bagong key ang account, sinasabi ito ng banner, halimbawa: **Sinasabi ng komunidad na ito na binigyan ng bagong key ang account noong 3 Okt 2026.** Nakakatulong iyon upang maunawaan mo kung ano ang nangyari, ngunit hindi nito pinapalitan ang pagsusuri sa code: masasabi rin ito ng isang server."
+        },
+        {
+          "type": "h2",
+          "text": "Kung walang key na maipagpapatuloy"
+        },
+        {
+          "type": "p",
+          "text": "Kung minsan ang komunidad ay hindi naglilista ng iisang key para sa tao sa isang chat sa pagitan ng dalawang tao: naglilista ito ng ilan, o wala. Kung gayon ay walang key na mapagla-lock-an ng iyong mga mensahe, minarkahan mo man sila bilang na-verify o hindi. Sinasabi ito ng banner at nag-aalok lamang ng **Huwag muna**, walang ipinapadala, at nagpapakita ang chat ng tag na **nagbago ang key** sa **Usapan**. Sinasabi ng screen ng key code ang **Walang inililistang iisang key ang komunidad para kay Ben sa chat na ito, kaya naghihintay ang pagpapadala.**"
+        },
+        {
+          "type": "p",
+          "text": "Makipag-usap sa tao nang personal o sa isang tawag. Sinusuri muli ng iyong telepono ang chat nang kusa kapag nagbago ang listahan ng komunidad, at ang isang bagong chat sa parehong tao ay ang parehong chat na ito."
+        },
+        {
+          "type": "p",
+          "text": "Kung hindi rin maitugma ng iyong telepono ang mga naunang mensahe sa isang key, sa itaas ng kahon ng mensahe ay nakasulat ang **Hindi maitugma ng teleponong ito ang chat sa isang key, kaya naka-off ang pagpapadala. Maaaring hindi galing sa kanila ang mababasa mo rito.**, at walang code na maipapakita ang screen ng key code."
+        },
+        {
+          "type": "h2",
+          "text": "Matapos mong i-restore o i-set up muli ang iyong telepono"
+        },
+        {
+          "type": "p",
+          "text": "Sinusuri ng iyong telepono ang bawat chat laban sa mga naunang mensaheng hawak nito. Kung nagmula ang mga mensaheng iyon sa mas lumang key kaysa sa inililista ngayon ng iyong komunidad, nagpapatuloy ang chat gamit ang nakalistang key, mababasa pa rin ang mga naunang mensahe, at isang beses lalabas ang kulay-abong linya."
+        },
+        {
+          "type": "p",
+          "text": "Kung hindi maitugma ng iyong telepono ang ilan sa mga ito sa anumang key, nagpapatuloy pa rin ang chat gamit ang key na inililista ng iyong komunidad, nang walang linya. Ang mensaheng hindi nito mabuksan ay mababasang **Hindi ma-verify ang mensaheng ito, kaya hindi ito ipinapakita.** Mananatili itong ganoon."
+        },
+        {
+          "type": "h2",
+          "text": "Memorya ng chat"
+        },
+        {
+          "type": "p",
+          "text": "Nagtatago ang iyong telepono ng maliit na memorya para sa bawat komunidad: kung saang key ang bawat isa sa iyong mga chat, sino ang minarkahan mo bilang na-verify, at aling mga chat ang pribado. Itinatago ito sa telepono. Nananatili ito sa telepono kapag nag-sign out ka, kaya ang pag-sign out at pag-sign in muli ay hindi nagbubura nito. Hindi ito kailanman ini-reset ng telepono nang kusa."
+        },
+        {
+          "type": "p",
+          "text": "Maaari mo itong i-reset para sa isang komunidad: buksan ang **Mga Setting**, i-tap ang **Memorya ng chat** sa ilalim ng **ACCOUNT AT PAGKAKAKILANLAN**, i-tap ang **I-reset** sa tabi ng komunidad, basahin ang babala, at i-tap ang **I-reset** muli. Dinadala ka lamang ng app dito kapag sinabi nitong hindi nito mabasa ang memoryang iyon at hindi nakatulong ang muling pagsubok."
+        },
+        {
+          "type": "p",
+          "text": "Pagkatapos ng pag-reset, sinusuri muli ng iyong telepono ang bawat chat sa komunidad na iyon mula sa simula, mula sa mga mensaheng hawak nito, gaya ng ginagawa nito pagkatapos ng pag-restore."
+        },
+        {
+          "type": "p",
+          "text": "Sinasabi ng babala kung ano ang maaaring magbago bago ka magkumpirma. Ang isang chat na na-pause dahil nagbago ang key nito ay maaaring magbukas gamit ang bagong key. Ang isang pribadong chat na nawala sa Usapan ay maaaring bumalik bilang panggrupong chat na mababasa ng komunidad. Ang mga taong minarkahan mo bilang na-verify sa komunidad na ito ay babalik sa hindi na-verify. Suriin ang key code, o kung sino ang nasa chat, bago ka magpadala."
+        },
+        {
+          "type": "p",
+          "text": "Ito ay sa app sa telepono. Walang memorya ng chat ang web app."
+        },
+        {
+          "type": "h2",
+          "text": "Sa web app"
+        },
+        {
+          "type": "p",
+          "text": "Hindi naaalala ng web app ang mga key. Sa bawat pagpapadala mo, ini-lock nito ang iyong mensahe sa iisang key na inililista ng iyong komunidad para sa tao, at kung naglilista ito ng ilan o wala, hindi naipapadala ang iyong mensahe. Kaya wala itong ipinapakitang kulay-abong linya o banner, at wala itong **Markahan bilang na-verify**: ang taong minarkahan mo bilang na-verify sa iyong telepono ay hindi napapa-pause sa web app."
+        },
+        {
+          "type": "p",
+          "text": "Mababasa mo pa rin doon ang mga key code. Ang **Aking key code** ay nasa **Mga Setting**, sa ilalim ng **ACCOUNT AT PAGKAKAKILANLAN**. Sa isang chat sa pagitan ng dalawang tao, may **Key code** ang menu na **⋮**: ipinapakita nito ang code ng tao, at sinasabi nitong hindi naaalala ng browser ang mga key code."
+        },
+        {
+          "type": "h2",
+          "text": "Kung ano ang kayang suriin ng iyong telepono, at kung ano ang hindi"
+        },
+        {
+          "type": "p",
+          "text": "Para sa taong hindi mo pa minarkahan bilang na-verify, ang listahan ng iyong komunidad ang nagpapasya ng key tuwing nagbabago ito, at sinasabi ito sa iyo ng iyong telepono sa pamamagitan ng kulay-abong linya. Sa teleponong may hawak na ng chat, palaging nag-iiwan ng linya ang nagbagong key. Ang teleponong kaka-restore mo lang ay maaaring mailigaw: ang isang server na nagpipigil sa mga mas lumang mensahe ay walang iniiwang linya."
+        },
+        {
+          "type": "p",
+          "text": "Hindi kayang pag-ibahin ng linya ang bagong telepono at ang pinalitang key. Ang key code lamang ang makakagawa nito, at ang **Markahan bilang na-verify** lamang ang magpapahinto sa iyong telepono sa susunod. Kung mahalaga sa iyo ang isang chat, suriin ang code nang personal, o sa isang tawag kung saan alam mong sila ito, at markahan sila bilang na-verify."
         }
       ]
     },
@@ -4878,8 +5754,8 @@
       "title": "The Pulse",
       "summary": "Kung ano ang ginagawa at ibinabahagi ng mga kapitbahay sa ibang lugar, sa iisang feed.",
       "help": "Mga link na ginawa o ibinahagi ng mga kapitbahay sa ibang lugar, sa iisang feed. I-tap ang isa para buksan ito.",
-      "sourceHash": "5a5a0ba505806e0a",
-      "source-hash": "5a5a0ba505806e0a",
+      "sourceHash": "48edba7a67cbc8e2",
+      "source-hash": "48edba7a67cbc8e2",
       "section": "pulse",
       "related": [
         "home",
@@ -4895,7 +5771,11 @@
         },
         {
           "type": "p",
-          "text": "Buksan ang Pulse mula sa card ng **Ang Balita** sa **Home**: i-tap ang isang post, o i-tap ang **Tingnan lahat**. Kung wala ito sa iyong Home, ibalik ito gamit ang **Magdagdag ng card** sa telepono, o **I-edit ang Home** sa web app. Sa telepono maaari mo rin itong buksan mula sa **Mga Setting**, sa ilalim ng **Ang Balita**."
+          "text": "Buksan ang **Merkado** at i-tap ang **Balita** malapit sa itaas. Nananatiling naka-highlight ang tab na **Merkado** habang bukas ang Pulse. Sa web app, nasa menu rin ito sa gilid, sa ilalim ng **Merkado**."
+        },
+        {
+          "type": "p",
+          "text": "Nasa **Home** din ito, bilang card na **Ang Balita**, kapag may ibinahagi ang isang kapitbahay sa nakaraang linggo: mag-tap ng post, o i-tap ang **Tingnan lahat**. Kung wala ito sa iyong Home, ibalik ito gamit ang **Magdagdag ng card**. Sa telepono maaari mo rin itong buksan mula sa **Mga Setting**, sa ilalim ng **Ang Balita**."
         },
         {
           "type": "p",
@@ -4961,22 +5841,27 @@
         },
         {
           "type": "p",
-          "text": "I-tap ang **+ Mga Channel** sa itaas. Tingnan ang \"Pagbahagi ng iyong mga channel\"."
+          "text": "I-tap ang **Idagdag sa Pulse** sa kanang ibaba. Kapag walang laman ang Pulse, nasa gitna ng pahina ang button. Para magbahagi ng post, idagdag muna ang channel na kinaroroonan nito: i-tap ang **Mga channel mo** sa itaas. Tingnan ang \"Pagbahagi ng mga channel\"."
+        },
+        {
+          "type": "p",
+          "text": "Sa pandaigdigang komunidad, wala pang hinihingi sa iyo ang Pulse: walang **Idagdag sa Pulse**, at hindi nagmumungkahi ng mga post na ibabahagi ang web app. Hihintayin muna na magkaroon ng mga patakaran ang pagdaragdag doon para sa mga bagong miyembro. Gumagana roon ang **Mga channel mo** tulad sa anumang komunidad: magdagdag ng channel at papasok pa rin ang mga post nito, at makakapagbahagi ka ng post mula roon."
         }
       ]
     },
     {
       "slug": "learn",
-      "title": "Seksyon ng Alamin",
+      "title": "Video: Paano ito gumagana",
       "summary": "Maikling mga video tungkol sa BeanPool, at ang mga pahina ng gabay na kasama ng mga ito.",
-      "sourceHash": "166271998bd0833a",
-      "source-hash": "166271998bd0833a",
+      "sourceHash": "82b7f80c056f15e8",
+      "source-hash": "82b7f80c056f15e8",
       "section": "pulse",
       "related": [
         "the-pulse",
         "the-bean",
         "how-it-works",
-        "your-channels"
+        "your-channels",
+        "local-knowledge"
       ],
       "blocks": [
         {
@@ -4985,18 +5870,15 @@
         },
         {
           "type": "p",
-          "text": "Sa telepono, buksan ang **Balita** at i-tap ang **Alamin**. Sa web app, buksan ang Pulse at i-tap ang **Paano ito gumagana** sa may itaas. Naglalaman ito ng:"
-        },
-        {
-          "type": "ul",
-          "items": [
-            "mga video mula sa BeanPool tungkol sa kung paano ito gumagana;",
-            "ang **Pang-araw-araw na Pagninilay**, isang maikling kaisipan na nagbabago tuwing umaga. I-tap ito para buksan ang pagninilay sa araw na ito."
-          ]
+          "text": "Buksan ang **Pulse** at i-tap ang **Paano ito gumagana** sa may itaas, sa telepono at sa web app. Naglalaman ito ng mga video mula sa BeanPool tungkol sa kung paano ito gumagana."
         },
         {
           "type": "p",
-          "text": "Maaari ding magdagdag ang mga miyembro ng kanilang sariling mga how-to channel sa Alamin, sa pamamagitan ng pagpili sa paksang **Paano ito gumagana** kapag nagdagdag sila ng channel. Ang mga videong iyon ay sa mismong mga miyembro, hindi sa BeanPool: suriin kung sino ang nag-post ng video bago mo sundin ang payo nito."
+          "text": "Hindi ito ang **Alamin**, ang sariling mga pahina ng komunidad mo tungkol sa mga bagay na mahalagang malaman sa tinitirhan mo: tingnan ang \"Lokal na kaalaman\"."
+        },
+        {
+          "type": "p",
+          "text": "Maaari ding magdagdag dito ang mga miyembro ng kanilang sariling mga how-to channel, sa pamamagitan ng pagpili sa paksang **Paano ito gumagana** kapag nagdagdag sila ng channel. Ang mga videong iyon ay sa mismong mga miyembro, hindi sa BeanPool: suriin kung sino ang nag-post ng video bago mo sundin ang payo nito."
         },
         {
           "type": "h2",
@@ -5008,15 +5890,15 @@
         },
         {
           "type": "p",
-          "text": "Sa telepono, sa lane ng Alamin, i-tap ang larawan ng video at magpe-play ito doon sa card. Walang nilo-load mula sa YouTube hanggang sa mag-tap ka. Sa web app, ang pag-tap sa video ay nagbubukas nito sa YouTube sa isang bagong tab. Tingnan ang \"Ang Pulse\"."
+          "text": "Sa telepono, sa ilalim ng **Paano ito gumagana**, i-tap ang larawan ng video at magpe-play ito doon sa card. Walang nilo-load mula sa YouTube hanggang sa mag-tap ka. Sa web app, ang pag-tap sa video ay nagbubukas nito sa YouTube sa isang bagong tab. Tingnan ang \"The Pulse\"."
         },
         {
           "type": "p",
-          "text": "Kapag gumawa ang BeanPool ng video para sa isang pahina ng gabay, at ito ay nasa lane ng Alamin ng iyong komunidad, ang pahina ay nagpapakita ng **Panoorin:** at ang pangalan ng video sa itaas. I-tap ito upang buksan ang video sa YouTube. Kung walang video para sa pahinang iyon, o ikaw ay offline, ang link ay hindi na lamang lalabas."
+          "text": "Kapag gumawa ang BeanPool ng video para sa isang pahina ng gabay, at ito ay nasa Pulse ng iyong komunidad sa ilalim ng **Paano ito gumagana**, ang pahina ay nagpapakita ng **Panoorin:** at ang pangalan ng video sa itaas. I-tap ito upang buksan ang video sa YouTube. Kung walang video para sa pahinang iyon, o ikaw ay offline, ang link ay hindi na lamang lalabas."
         },
         {
           "type": "p",
-          "text": "Ang sariling mga video lamang ng BeanPool ang lumalabas sa isang pahina ng gabay. Ang isang video na idinagdag ng miyembro sa Alamin ay hindi kailanman lalabas doon, anuman ang tawag dito."
+          "text": "Ang sariling mga video lamang ng BeanPool ang lumalabas sa isang pahina ng gabay. Ang isang video na idinagdag ng miyembro sa ilalim ng **Paano ito gumagana** ay hindi kailanman lalabas doon, anuman ang tawag dito."
         },
         {
           "type": "h2",
@@ -5036,8 +5918,8 @@
       "slug": "your-channels",
       "title": "Pagbahagi ng mga channel",
       "summary": "Ilagay ang iyong YouTube, blog, Instagram at iba pang mga channel sa Balita.",
-      "sourceHash": "bc8099cfeda70bea",
-      "source-hash": "bc8099cfeda70bea",
+      "sourceHash": "40a7c578cf3fdbbd",
+      "source-hash": "40a7c578cf3fdbbd",
       "section": "pulse",
       "related": [
         "the-pulse",
@@ -5053,7 +5935,7 @@
         {
           "type": "ul",
           "items": [
-            "Sa **Balita**, i-tap ang **+ Mga Channel**. Sa telepono maaari mo ring buksan ang **Mga Setting** at i-tap ang **Mga Channel at Showcase**.",
+            "Sa **Balita**, i-tap ang **Mga channel mo** sa itaas. Sa telepono maaari mo ring buksan ang **Mga Setting** at i-tap ang **Mga Channel at Showcase**.",
             "I-tap ang **+ Magdagdag ng channel**.",
             "Sa ilalim ng **Saan ka nagpo-post?**, piliin ang site.",
             "I-type o i-paste ang **Ang iyong link o handle**.",
@@ -5613,6 +6495,188 @@
       ]
     },
     {
+      "slug": "local-knowledge",
+      "title": "Lokal na kaalaman",
+      "summary": "Ang Alamin, ang istante ng komunidad mo ng mga bagay na mahalagang malaman: paghahanap ng pahina, pagmumungkahi, pagpapanatiling tama, at kung paano sinusuri ng may-ari o admin ang bawat isa.",
+      "sourceHash": "2705787026927df5",
+      "source-hash": "2705787026927df5",
+      "section": "commons",
+      "related": [
+        "home",
+        "the-pulse",
+        "browsing-the-market",
+        "reporting",
+        "admins-ai-assistants",
+        "gifts"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Ano ito"
+        },
+        {
+          "type": "p",
+          "text": "Ang **Alamin** ay kung saan iniingatan ng komunidad mo ang **Lokal na kaalaman**: maiikling pahina tungkol sa lugar na ito, isinulat ng mga miyembro. Paano ang pag-recycle sa tapunan ng basura, sino ang tatawagan kapag bumaha ang kalsada, saan sasakay ng bus. Sinusuri ng may-ari o admin ang bawat pahina bago ito makita ng iba."
+        },
+        {
+          "type": "p",
+          "text": "Nasa lokal na komunidad ang Alamin, kung ito ay binuksan ng mga may-ari nito. Sa pandaigdigang komunidad, may ilang halimbawang pahina lang mula sa Example Valley, dahil kahit sino ay maaaring sumali roon gamit ang 12 salita at walang makakasuri kung sino ang tunay na nakakakilala sa isang lugar. Sumali sa lokal na komunidad para magamit ito."
+        },
+        {
+          "type": "h2",
+          "text": "Pagbubukas ng Alamin"
+        },
+        {
+          "type": "p",
+          "text": "Walang sariling tab ang Alamin. Mapupuntahan ito mula sa:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Home:** ang card na **Alamin ang lokal**. I-tap ang isang pahina, o **Tingnan lahat**. May linya rin sa card na **Iyong komunidad** tulad ng \"6 na bagay na mahalagang malaman\" na nagbubukas ng Alamin. Tingnan ang \"Home\".",
+            "**Ang Merkado:** mag-type ng mga salita sa kahon ng paghahanap. Kapag may mga pahinang tumutugma sa Alamin, may isang linya sa itaas ng mga resulta, tulad ng **📖 Sa Alamin: 2 para sa \"tapunan\" ›**. I-tap ito para buksan ang Alamin na hinanap na ang mga salita mo. Hindi kailanman hinahalo ang mga pahina ng Lokal na kaalaman sa mga listing ng Merkado.",
+            "**Ang Pulse:** kapag may bagong pahinang pumasok sa Alamin, nagpapakita ang Pulse ng maliit na card, **Bagong lokal na kaalaman**, hanggang isa lang sa isang araw. I-tap ito para buksan ang pahina. Tingnan ang \"The Pulse\".",
+            "**Magdagdag ng post:** piliin ang **📖 Lokal na kaalaman** para magsulat ng pahina (tingnan sa ibaba). Sa web app, isa itong button sa panel ng Bagong Post."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "I-tap ang **Bumalik** para bumalik sa pinanggalingan mo."
+        },
+        {
+          "type": "h2",
+          "text": "Paghahanap ng pahina"
+        },
+        {
+          "type": "p",
+          "text": "Inaayos ang Alamin ayon sa paksa, hindi kailanman ayon sa petsa: 🚨 Emergency, 🚰 Mga lokal na serbisyo, 🚌 Pagbibiyahe, 🌿 Pagtatanim at mga hayop, ⛑️ Kalusugan at tulong, 🏞️ Mga lugar at kasaysayan at 💡 Magandang malaman. Hanggang tatlong pahina ang ipinapakita ng bawat paksa, una ang pinakanakatulong sa mga miyembro; i-tap ang **Tingnan lahat** para sa iba pa. Isang paksa lang ang ipinapakita ng mga chip sa itaas sa bawat pagkakataon."
+        },
+        {
+          "type": "p",
+          "text": "Mag-type sa **Maghanap sa Alamin** para hanapin ang mga pamagat, salita, lugar at tag. Kung walang tumugma, i-tap ang **Hanapin ang \"…\" sa Merkado ›** para doon maghanap. Sa isang pahina, i-tap ang tag para hanapin ito sa Alamin."
+        },
+        {
+          "type": "p",
+          "text": "Sa telepono, gumagana rin ang Alamin kahit walang koneksyon: ipinapakita nito ang mga pahinang nasa telepono mo na, kasama ang \"Hindi maabot ang komunidad mo; ipinapakita ang mayroon kami.\" Kailangan ng koneksyon ng web app."
+        },
+        {
+          "type": "h2",
+          "text": "Pagbabasa ng pahina"
+        },
+        {
+          "type": "p",
+          "text": "Nauuna ang sagot sa isang pahina: ang paksa nito, ang pamagat at kung ano ang dapat malaman, tapos ang **Saan:** kung tungkol ito sa isang lugar, ang mga tag nito at ang mga larawan. Sa ilalim ng **Mga pinagmulan** ang mga web page kung saan mo ito masusuri. Ipinapakita ng bawat isa kung anong site ito, at bumubukas sa browser mo."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Nasuri** at isang buwan: kung kailan huling kinumpirma ng may-ari o admin ang pahina. Ang **Nasuri mahigit isang taon na ang nakalipas**, na kulay amber, ay nangangahulugang walang kumumpirma rito nang mahigit isang taon.",
+            "**Isinulat ni**: ang miyembrong sumulat. I-tap siya para makita ang profile. Ang pahinang binuo ng may-ari o admin kasama ang kanilang AI assistant ay may nakasulat na **Binuo kasama ang assistant mula sa mga pinagmulan sa itaas. Sinuri ni** at ang pangalan nila.",
+            "**Isinulat sa** at isang wika: iba ang wika ng pahina sa wikang gamit mo sa BeanPool.",
+            "**Maaaring luma na ito.**, sa kahong kulay amber: pinaniniwalaan ng sumulat, ng may-ari o ng admin na maaaring nagbago ang bahagi nito. Basahin ang tala sa ilalim nito, at suriin ang mga pinagmulan."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nagtatapos ang bawat pahina sa iisang linya: \"Isinulat ng mga miyembro ang lokal na kaalaman. Suriin ang pinagmulan bago ka umasa rito.\""
+        },
+        {
+          "type": "h2",
+          "text": "Nakatulong ito"
+        },
+        {
+          "type": "p",
+          "text": "Kung nakatulong sa iyo ang isang pahina, i-tap ang **👍 Nakatulong ito**. I-tap ulit para bawiin. Ipinapakita ng pahina kung ilang miyembro ang natulungan nito, tulad ng **Nakatulong sa 12**, at hindi kailanman kung sino. Hindi mo ito maita-tap sa sarili mong pahina."
+        },
+        {
+          "type": "h2",
+          "text": "Lokal na gabay"
+        },
+        {
+          "type": "p",
+          "text": "Ang miyembrong sumulat ng 3 pahinang nasa Alamin ngayon, na bawat isa ay nakatulong sa hindi bababa sa 3 miyembro, ay nagpapakita ng **🗺️ Lokal na gabay**: sa linyang **Isinulat ni** ng mga pahina niya, at sa profile niya. Hindi binibilang ang mga pahinang binuo kasama ang AI assistant. Nawawala itong muli kung mawala ang mga pahina niya, o kung i-off ang Alamin. Pasasalamat lamang ito: hindi ito nagbibigay ng Munggo at walang sinumang pinapayagan nitong gumawa ng higit pa."
+        },
+        {
+          "type": "h2",
+          "text": "Pagpapasalamat sa sumulat"
+        },
+        {
+          "type": "p",
+          "text": "Sa ilalim ng pahinang isinulat ng iba, i-tap ang button na may pangalan niya, tulad ng **🫘 Pasalamatan si Ada**. Binubuksan nito ang karaniwang form ng Talaan para magpadala ng Munggo, na napili na ang sumulat at may nakasulat nang tala tulad ng **Salamat sa “Bus papuntang bayan”**. Baguhin ang halaga o ang tala, pagkatapos ay ipadala ito tulad ng anumang regalo mula sa sarili mong Munggo. Walang ibang nagbabayad ng kahit ano. Lumalabas lamang ang button kung saan gumagamit ng Munggo ang komunidad mo, at hindi sa pahinang binuo kasama ang AI assistant. Tingnan ang \"Magpadala ng regalo\"."
+        },
+        {
+          "type": "h2",
+          "text": "Pagmumungkahi ng pahina"
+        },
+        {
+          "type": "p",
+          "text": "I-tap ang **＋ Magmungkahi ng kaalaman** sa ibaba ng Alamin, o piliin ang **📖 Lokal na kaalaman** sa **Magdagdag ng post**. Isulat kung paano gumagana ang isang bagay, saan pupunta o sino ang tatawagan: hindi kailanman tungkol sa pribadong tao, at palaging sa sarili mong mga salita."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Kailangan ang **Pamagat** at **Ano ang dapat malaman**: ilagay muna ang sagot, saka ang mga detalye. Pumili ng **Paksa**.",
+            "Opsyonal ang **Saan**, ang mga link sa ilalim ng **Saan masusuri ito ng mga tao?** (hanggang 5), mga tag at larawan. Sarili mo lang na larawan ang idagdag: kapag wala, nagpapakita ang pahina ng larawan para sa paksa nito.",
+            "I-tap ang **Ipadala sa mga admin**. Walang ibang makakakita nito hanggang masuri ito ng may-ari o admin."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Maaari kang magkaroon ng 3 mungkahing naghihintay nang sabay, at magpadala ng 5 sa isang araw. Para magmungkahi, kailangan ng profile mo ng pangalan at larawan, tulad ng pag-post sa Merkado."
+        },
+        {
+          "type": "p",
+          "text": "Darating sa iyo ang sagot bilang abiso: **Pumasok na ang lokal na kaalaman mo**, o **Hindi naidagdag ang lokal na kaalaman mo**, kasama ang dahilan at anumang salitang idinagdag ng may-ari o admin. Hindi kailanman sinasabi ng abiso kung sino ang sumagot."
+        },
+        {
+          "type": "h2",
+          "text": "Aking mga mungkahi"
+        },
+        {
+          "type": "p",
+          "text": "Kapag may naghihintay sa iyo, nagpapakita ang Alamin ng linyang tulad ng **1 sa iyo ang naghihintay sa admin ›**. I-tap ito para makita ang **Aking mga mungkahi**: sinasabi ng bawat isa kung **Bago** o **Ayos** at mula kailan ito naghihintay. I-tap ang **Bawiin** para bawiin ang isa bago ito masagot. Nananatili sa listahan nang 30 araw ang mga nasagot na, may marka na **Naidagdag** o **Hindi naidagdag** at ang dahilan."
+        },
+        {
+          "type": "h2",
+          "text": "May nagbago ba?"
+        },
+        {
+          "type": "p",
+          "text": "Sa anumang pahina, i-tap ang **May nagbago ba? Magmungkahi ng ayos**. Sabihin sa ilalim ng **Ano ang nagbago?** kung ano ang iba na ngayon, tulad ng \"Sarado ang tapunan tuwing Lunes mula noong Marso\", at baguhin ang mga salita kung gusto mo, o ipadala lang ang tala. Sinusuri muna ito ng may-ari o admin: mananatiling ganoon ang pahina hanggang noon. Maaari kang magkaroon ng isang ayos na naghihintay sa bawat pahina. Malalaman mo ang sagot bilang **Pasok na ang iyong pagtatama** o **Hindi ginamit ang iyong pagtatama**."
+        },
+        {
+          "type": "p",
+          "text": "Maaari ring i-tap ng sumulat ng pahina ang **Markahang luma na** at sabihin kung bakit. Ilalagay nito ang kahong amber sa pahina hanggang alisin ng may-ari o admin ang marka."
+        },
+        {
+          "type": "h2",
+          "text": "Para sa mga may-ari at admin"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Agad na pumapasok sa Alamin ang isinulat mo mismo: ang button ay **＋ Magdagdag ng lokal na kaalaman**, saka **I-publish**. Ipinapahayag ito ng Pulse.",
+            "Nasa web app ang **Susuriin**: nagpapakita ang Alamin ng linyang tulad ng **3 ang susuriin ›**, at sinasabi ng kampana kapag may miyembrong nagmungkahi ng bagay. Magbukas ng mungkahi para makita ito tulad ng makikita ng mga miyembro. Para sa ayos, makikita mo ang nagbago sa tabi ng pahina kung ano ito ngayon. Pagkatapos, **Aprubahan**, **I-edit muna**, o **Hindi ito** na may dahilan. Ang pag-apruba sa bagong pahina ay idinadagdag ito sa Alamin at ipinapahayag sa Pulse. Maghihintay ang draft mula sa AI assistant hanggang lagyan mo ng tsek ang **Binuksan ko ang mga pinagmulan at ito ang sinasabi nila.**",
+            "Sa anumang pahina: binabago agad ng **I-edit**, kinukumpirma ng **Tama pa rin** ang pahina at ginagawang buwang ito ang **Nasuri**, at inilalagay o inaalis ng **Markahang luma na** o **Alisin ang marka** ang kahong amber.",
+            "Inililista rin ng **Susuriin** ang mga pahinang walang kumumpirma nang isang taon, sa ilalim ng **Hindi nasuri nang isang taon**.",
+            "Para tanggalin ang isang pahina, buksan ang Mga Setting: sa ilalim ng **People & Safety → Triage & Moderation**, piliin ang **Local knowledge** sa **Type Filter** ng listahan ng mga post at burahin ito."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sa telepono, darating ang Susuriin sa susunod na update: gamitin ang web app para rito."
+        },
+        {
+          "type": "h2",
+          "text": "May mali sa pahina"
+        },
+        {
+          "type": "p",
+          "text": "I-tap ang **🚩 I-report** sa ibaba ng pahina at piliin kung bakit, tulad ng sa anumang post. Tingnan ang \"Pag-ulat ng problema\". Titingnan ito ng mga nagpapatakbo ng komunidad mo, at maaaring tanggalin ng may-ari o admin ang pahina."
+        }
+      ]
+    },
+    {
       "slug": "enterprises",
       "title": "Mga proyekto at negosyo",
       "summary": "Pinagsasaluhang negosyo na may sariling munggo: maghanap ng isa, sumuporta sa isa, o magsimula ng isa.",
@@ -5980,9 +7044,9 @@
         {
           "type": "ul",
           "items": [
-            "**Iyong balanse**, at humigit-kumulang kung ilang oras ng tulong ang katumbas nito, sa 40 munggo bawat oras.",
+            "**Iyong balanse**, at humigit-kumulang kung ilang oras ng tulong ang katumbas nito, sa 40 munggo bawat oras, at ang iyong credit line.",
             "**Komun:** ang pinagsasaluhang imbakan ng iyong komunidad.",
-            "**Credit Floor:** kung gaano kababa sa zero ang maaari mong abutin.",
+            "**Credit line:** kung gaano kababa sa zero ang maaari mong abutin, bilang isang numero: ang 500 ay nangangahulugang maaari kang bumaba hanggang −500. Tingnan ang \"Iyong credit line\".",
             "Gaano karami sa iyong mga munggo ang hawak sa mga deal na kasalukuyang isinasagawa, kapag mayroon man.",
             "**Sirkulasyon sa Komunidad:** lumalabas kapag may hawak kang munggo. Tingnan ang \"Ang circulation fee\".",
             "**Mga pledge sa proyekto:** mga munggo na ipinangako mo sa mga proyekto, kung mayroon man.",
@@ -5991,7 +7055,7 @@
         },
         {
           "type": "p",
-          "text": "Sa web app mas maikli ang tab na Wallet: **Hangganan ng Overdraft**, **Commons Pool**, **Magpadala ng Munggo** at **Sirkulasyon sa Komunidad**. Ang iyong balanse ay nasa itaas ng Talaan."
+          "text": "Sa web app mas maikli ang tab na Wallet: **Credit line**, **Commons Pool**, **Magpadala ng Munggo** at **Sirkulasyon sa Komunidad**. Ang iyong balanse ay nasa itaas ng Talaan."
         },
         {
           "type": "h2",
@@ -6015,7 +7079,7 @@
         },
         {
           "type": "p",
-          "text": "Sa telepono, i-tap ang **ⓘ** sa tabi ng Iyong balanse para sa maikling paliwanag ng iyong balanse at ng iyong floor."
+          "text": "Sa telepono, i-tap ang **ⓘ** sa tabi ng Iyong balanse para sa maikling paliwanag ng iyong balanse at ng iyong credit line. Ang card sa itaas ng Talaan ay nagpapaliwanag sa sarili nito: i-tap ito, sa telepono o sa web, para sa **Iyong munggo at iyong credit line**."
         }
       ]
     },
@@ -6047,20 +7111,30 @@
         },
         {
           "type": "p",
-          "text": "Sa **Talaan**, sa ilalim ng iyong balanse, may bar na nagpapakita kung nasaan ka:"
+          "text": "Sa **Talaan**, sa itaas, may card na nagpapakita kung nasaan ka. Dalawang pangungusap ang nagbibigay ng kabuuan, halimbawa \"May utang kang 50 munggo\" at \"Makakagastos ka pa ng 450 sa iyong 500 na credit line.\""
+        },
+        {
+          "type": "p",
+          "text": "Sa ilalim ng mga ito ay may bar na may kulay ng bahaghari:"
         },
         {
           "type": "ul",
           "items": [
-            "ang zero ay nasa gitna;",
-            "ang kaliwang dulo ay **iyong limitasyon**, ang pinakamababang maaari mong puntahan;",
-            "ipinapakita ng mga marka sa kaliwa kung gaano kalalim ang hinahayaan ng iyong Mga Alok na maabot mo;",
-            "lampas sa **+200** sa kanan ang kung saan nagsisimula ang circulation fee."
+            "ang tuldok ay kung nasaan ang iyong balanse ngayon;",
+            "ang **0**, sa gitna, ay **patas**: nagbigay ka ng kasing dami ng natanggap mo;",
+            "ang kaliwang dulo ay **iyong limitasyon**: ang pinakamababang maaabot ng balanse mo;",
+            "ang **+200** ay kung saan **simula ng buwanang bayad**: kapag humawak ka ng higit sa 200 munggo, may maliit na buwanang bayad na magsisimula sa bahaging lampas dito (tingnan ang \"Ang circulation fee\");",
+            "ang manipis na strip sa ilalim ng kaliwang kalahati ay kung saan binubuo ang iyong credit line: ang solid na bloke ay credit na kinita mo sa pakikipagkalakalan, ang bloke na may balangkas lang ay credit na may sumasagot para sa iyo;",
+            "ang may guhit na bahagi ay sarado muna: binubuksan ito ng mga live mong Alok."
           ]
         },
         {
           "type": "p",
-          "text": "Sa telepono, i-tap ang bar para sa **Impormasyon sa Credit Slider**, na nagpapaliwanag sa bawat bahagi."
+          "text": "Isang linya sa ilalim ng bar ang nagpapangalan ng mga bahagi, at laging ang buong line, halimbawa \"Credit line 500: ■ Kinita sa kalakalan 0 sa ngayon · □ Nagpatunay si @Jane ng 500\". Bago ka magkaroon ng credit line, may guhit ang kaliwang kalahati at sinasabi nitong **wala pang credit line**."
+        },
+        {
+          "type": "p",
+          "text": "I-tap ang card, sa telepono o sa web, para sa **Iyong munggo at iyong credit line**, na nagpapaliwanag sa bawat bahagi."
         },
         {
           "type": "h2",
@@ -6068,7 +7142,7 @@
         },
         {
           "type": "p",
-          "text": "Nagsisimula ito sa zero. Nagbubukas ito kapag nakumpleto mo ang iyong unang kalakalan sa merkado (ang isang kalakalan na 1 o 2 munggo lamang ay masyadong maliit para mabilang), o kapag ang isang taong pinili upang sumalubong sa mga baguhan ay nag-vouch para sa iyo. Hanggang sa panahong iyon sinasabi ng Talaan na **Wala pang credit line**. Maaari ka pa ring makipagkalakalan gamit ang mga munggo na hawak mo."
+          "text": "Nagsisimula ito sa zero. Nagbubukas ito kapag nakumpleto mo ang iyong unang kalakalan sa merkado, gaano man ito kaliit, o kapag nagpatunay para sa iyo ang isang tagapagpatunay sa imbitasyong nagdala sa iyo o sa iyong profile. Hanggang sa panahong iyon sinasabi ng card na **wala pang credit line**. Maaari ka pa ring makipagkalakalan gamit ang mga munggo na hawak mo."
         },
         {
           "type": "h2",
@@ -6088,22 +7162,18 @@
         },
         {
           "type": "p",
-          "text": "Magagamit mo lamang ang bahagi ng iyong credit line na pinapayagan ng iyong mga live na Alok:"
+          "text": "Magagamit mo lamang ang bahagi ng iyong credit line na binubuksan ng iyong mga live na Alok. Kapag walang live na Alok, walang bukas."
         },
         {
           "type": "ul",
           "items": [
-            "walang Mga Alok: wala;",
-            "1 Alok: hanggang −200;",
-            "2: −500;",
-            "3: −1,000;",
-            "4: −1,500;",
-            "5: −2,000."
+            "Ang isang live na Alok ay nagbubukas ng lahat ng sinasagot ng mga tao para sa iyo (isang patunay, regalong credit line, ang kilalang floor) at ng unang 200 na kinita mo.",
+            "Ang kinita mo sa pakikipagkalakalan ay nagbubukas nang paunti-unti: 2 Alok ang nagbubukas ng 500 nito, 3 ang 1,000, 4 ang 1,500 at 5 ang 2,000."
           ]
         },
         {
           "type": "p",
-          "text": "Sinasabi sa iyo ng linya sa ilalim ng bar, halimbawa \"Mag-post ng alok para buksan ang iyong credit line\"."
+          "text": "Sinasabi ng card kung ano ang bukas. Halimbawa: \"Makakagastos ka pa ng 380: ang live mong Alok ay nagbubukas ng 500 ng iyong 900 na credit line.\", at sa ilalim nito \"Sarado muna ang 400. Ang isa pang live na Alok ay nagbubukas ng 800 ng iyong 900, at ang 3 live na Alok ay nagbubukas nito nang buo.\" Kapag walang live na Alok, sinasabi nito, halimbawa, \"Tulog ang iyong 500 na credit line. Mag-post ng isang Alok at magbubukas ito nang buo.\""
         },
         {
           "type": "h2",
@@ -6180,7 +7250,7 @@
         {
           "type": "ul",
           "items": [
-            "Kailangan mong makakumpleto ng isang kalakalan sa merkado. Ang isang kalakalan na 1 o 2 munggo lamang ay napakaliit para mabilang.",
+            "Kailangan mong makakumpleto ng isang kalakalan sa merkado, gaano man ito kaliit.",
             "Maaari ka lamang magbigay ng mga munggo na hawak mo. Ang isang regalo ay hindi ka kailanman maaaring dalhin sa ilalim ng zero."
           ]
         },
@@ -6415,6 +7485,10 @@
         },
         {
           "type": "p",
+          "text": "Sa **Talaan**, minamarkahan ng card sa itaas ang **+200** sa bar nito: **simula ng buwanang bayad**. Kapag humawak ka ng higit sa 200, sinasabi ito ng card, halimbawa \"400 ng iyong munggo ay lampas sa 200. Napupunta sa Komun ang maliit na buwanang bayad dito: mga 4.50 ngayong buwan.\" I-tap ang card para sa **Iyong munggo at iyong credit line**: ang bahagi nitong **Ang dalawang bayad** ang nagbibigay ng bawat rate."
+        },
+        {
+          "type": "p",
           "text": "Sa **Talaan**, **Wallet**, ipinapakita ng kahon ng **Sirkulasyon sa Komunidad** ang humigit-kumulang kung magkano ang babayaran mo ngayong buwan. Lumalabas lamang ito kapag may hawak kang munggo. Sa itaas ng 1,000 munggo ay nagiging kulay amber ito. Sa telepono ay nagmumungkahi rin ito na gumastos ng ilan, at maaari mo itong i-tap para sa **Sirkulasyon ng Sistema**, na nagpapaliwanag sa bayad."
         },
         {
@@ -6436,7 +7510,8 @@
         "your-area",
         "pin-locations",
         "blocking",
-        "messages"
+        "messages",
+        "other-communities"
       ],
       "blocks": [
         {
@@ -6504,7 +7579,8 @@
             "**Lokasyon (telepono):** sa Mga Setting, sa ilalim ng **Mga Setting ng App**, i-on ang **Lokasyon** upang magamit ang iyong posisyon para sa mapa at mga kalapit na post. Upang i-off ito, baguhin ito sa sariling mga setting ng iyong telepono; ipinapakita sa iyo ng app kung paano. Sa isang web browser walang ganoong switch: tinatanong ka ng browser, at inaalala ang iyong sagot.",
             "**Iyong lugar** (sa pandaigdigang komunidad): sa Mga Setting, sa ilalim ng **Iyong lugar**, tingnan ang lugar na ibinigay mo, mga 10 km sa paligid ng isang bayan o dalawang numero, o **Hindi pa naitatakda**. Inaalis ito ng **Burahin**. Sa ilalim nito, itinatakda ng **Saan ka humigit-kumulang?** ang bago gamit ang **Gamitin ang aking lokasyon** o **Mag-type ng bayan o lugar**, at iniiwan ito ng **Kanselahin** (sa browser, **← Bumalik sa Mga Setting**) kung ano ito. Ang bilugan (rounded) na lugar lamang ang ipinapadala kailanman. Nakikita ng ibang mga miyembro kung gaano ka kalayo, at ang isang botohan na iyong ginawa ay ipinapakita sa iyong lugar. Kung wala nito, makikita mo ang mga pinakabagong listing sa buong mundo, at hindi makikita ng mga kalapit na miyembro ang botohan na ginawa mo sa kanilang listahan, bagaman mahahanap pa rin nila ito sa pamamagitan ng paghahanap. Tingnan ang \"Iyong lugar\".",
             "**App Lock:** humihingi ng lock screen ng iyong telepono (ang PIN, pattern, password, fingerprint, o mukha nito) kapag bumubukas ang app, at kapag bumalik ka rito pagkatapos ng 15 segundo o higit pa na paglayo. Sinasaklaw ng lock ang mga screen at pop-up ng app. Sa iPhone isinasara rin nito ang isang web page na binuksan ng app, tulad ng Mga Setting ng iyong komunidad mula sa **Pamahalaan**. Hindi nito masasaklaw ang isang web page na binuksan ng app sa isang Android phone, na nagbubukas sa labas ng app, o ang panel para sa pagbabahagi ng isang bagay sa alinmang telepono: isara ang mga ito bago mo ibaba ang iyong telepono. Ang Mga Setting ng iyong komunidad, na binuksan mula sa **Pamahalaan**, ay nagla-log out sa iyo pagkatapos ng 15 minutong hindi ginagamit. Habang naka-on ang App Lock, nagiging blangko ang app sa pag-alis mo rito, at bumabalik kapag nagbalik ka. Kailangan nito ng lock screen sa telepono: kung wala nito ay walang mahihiling para rito.",
-            "**Mga Channel:** anumang ibinabahagi mo sa Pulse ay ipinapakita kasama ang iyong pangalan, sa lahat sa iyong komunidad. Tingnan ang \"Pagbabahagi ng iyong mga channel\"."
+            "**Mga Channel:** anumang ibinabahagi mo sa Pulse ay ipinapakita kasama ang iyong pangalan, sa lahat sa iyong komunidad. Tingnan ang \"Pagbabahagi ng iyong mga channel\".",
+            "**Mga tao mula sa ibang komunidad:** walang sinuman sa ibang komunidad ang makakahanap sa iyo sa pangalan mo maliban kung i-on mo ang **Maaari akong mahanap sa pangalan ng mga tao mula sa ibang komunidad**, sa ilalim ng iyong address card. Naka-off ito hangga't hindi mo ino-on. Kahit noon, kailangan nilang i-type ang eksaktong pangalan mo: walang nakakakita ng listahan. Nandoon lamang ang card at ang switch kung tumatanggap ang komunidad mo ng mensahe mula sa ibang komunidad. Tingnan ang \"Mga tao mula sa ibang komunidad\"."
           ]
         },
         {

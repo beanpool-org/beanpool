@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/zh-Hans by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="zh-Hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>你的私人联系人 — BeanPool members' guide</title>
+    <meta name="description" content="只有你能打开的联系人列表，在任何手机或浏览器上、在你加入的每个社区里都能使用。如何导入联系人、邀请他们，以及你所在社区的服务器能看到什么、看不到什么。">
+    <link rel="canonical" href="https://beanpool.org/guide/zh-Hans/contacts">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="你的私人联系人 — BeanPool members' guide">
+    <meta property="og:description" content="只有你能打开的联系人列表，在任何手机或浏览器上、在你加入的每个社区里都能使用。如何导入联系人、邀请他们，以及你所在社区的服务器能看到什么、看不到什么。">
+    <meta property="og:url" content="https://beanpool.org/guide/zh-Hans/contacts">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="zh_CN">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#talk">聊天</a></p>
+        <h1>你的私人联系人</h1>
+        <p class="lede">只有你能打开的联系人列表，在任何手机或浏览器上、在你加入的每个社区里都能使用。如何导入联系人、邀请他们，以及你所在社区的服务器能看到什么、看不到什么。</p>
+        <p class="guide-stale-note">This page is newer in English.</p>
+        <h2>它是什么</h2>
+        <p>你的联系人列表属于你的账户，不属于某一部手机，也不属于某一个社区。在任何手机或浏览器上、在你的任何社区里登录，它都在那里。它是可选的：在你添加第一位联系人之前，你的手机上和任何服务器上都不会存在任何内容。</p>
+        <p>它与好友不同。好友属于某一个社区，并且对方会看到你添加了他们。你的联系人是私密的：没有人会被告知自己在你的列表里，而且列表里可以有不在 BeanPool 上的人。参见“成员与好友”。</p>
+        <h2>打开方式</h2>
+        <p>点击<strong>聊天</strong>。</p>
+        <ul>
+            <li><strong>在手机上：</strong>点击搜索框所在那一行里、铅笔旁边的人形按钮。在你使用它或关闭它之前，那一行下方会有一行字写着<strong>带上你的联系人。</strong>，旁边有<strong>导入联系人</strong>和 ⓘ。</li>
+            <li><strong>在网页版中：</strong>点击<strong>✉️ 新私信</strong>旁边的<strong>👥 导入联系人</strong>。列表里有人之后，它会显示为<strong>👥 联系人</strong>。旁边的 ⓘ 会说明这份列表是如何保存的。</li>
+        </ul>
+        <p>在这两种应用里，<strong>新消息</strong>的第一行也可以打开它。</p>
+        <h2>导入联系人</h2>
+        <p><strong>联系人</strong>界面有<strong>＋ 添加</strong>、<strong>导入</strong>和<strong>⋯</strong>。</p>
+        <ul>
+            <li><strong>从这部手机的联系人</strong>（手机应用）：点击<strong>导入</strong>，再点击<strong>从这部手机的联系人</strong>。只有到这时，你的手机才会询问是否允许 BeanPool 查看你的联系人。BeanPool 只读取，从不修改，而且只读取一次：不会持续监视。之后想导入新的联系人，再次点击<strong>导入</strong>即可。如果你选择不允许，仍然可以选择联系人文件，或手动添加。</li>
+            <li><strong>WhatsApp</strong> 没有自己的导出功能：它使用你手机里的联系人，所以导入手机联系人时也会带入这些人。只保存在 WhatsApp 内部的联系人不在手机联系人里：请先在 WhatsApp 中把他们保存到手机。</li>
+            <li><strong>从联系人文件（.vcf）：</strong>不需要任何权限。网页无法读取你手机里的联系人，所以在网页版中就用这种方式：先把联系人导出为文件，再导入这个文件。手机上的<strong>如何导出联系人文件？</strong>以及网页版的导入页面，都会显示 Android 手机、iPhone 和 Google Contacts 的操作步骤。文件在你的手机或浏览器上读取，不会被上传。</li>
+            <li><strong>从这部手机的联系人中选择：</strong>在支持此功能的手机浏览器里（例如安卓上的 Chrome），网页版会显示这个按钮。你的浏览器会显示你的联系人，你勾选要导入的人。</li>
+            <li><strong>手动添加：</strong> <strong>＋ 添加</strong>，然后填写姓名、电话号码、电子邮件和备注。</li>
+        </ul>
+        <p>在添加任何内容之前，你会看到<strong>选择要带入的人</strong>，除了已经在你列表里的人和没有号码或邮箱的条目之外，所有人都已勾选。取消勾选任何人，然后点击<strong>导入</strong>。在你点击之前，不会添加任何内容，也不会有任何内容离开你的手机或浏览器。</p>
+        <p>你最多可以保存 2,000 位联系人。每位联系人保存一个姓名、最多 5 个号码、最多 3 个电子邮件和一条备注。文件中的照片、地址和生日会被略去。</p>
+        <h2>BeanPool 上的人</h2>
+        <p>你的列表分为两部分：<strong>已在 BeanPool</strong> 和<strong>尚未加入 BeanPool</strong>。BeanPool 从不匹配电话号码，所以导入之后，所有人都在<strong>尚未加入 BeanPool</strong>下面。联系人只有经由你亲手操作，才会移到<strong>已在 BeanPool</strong>：</p>
+        <ul>
+            <li><strong>在网页版中，</strong>在某位成员的个人资料上，点击<strong>＋ 加入我的联系人</strong>。你给的名称只有你自己看得到，对方不会被告知。如果这个名称已经在你的列表里，系统会问你是不是同一个人。之后个人资料会显示<strong>已在你的联系人中，名称为</strong>以及这个名称。</li>
+            <li><strong>当有人通过你发给某位联系人的邀请加入时</strong>（见下文），而你确认就是他们。</li>
+            <li><strong>在手机上，</strong> <strong>⋯</strong>，然后点击<strong>添加我聊过天的人和我的好友</strong>，会添加你在当前所在社区里聊过天的所有人，以及你添加为好友的所有人。</li>
+        </ul>
+        <p>在<strong>已在 BeanPool</strong>下面，<strong>发消息</strong>会打开聊天。如果这个人在你的另一个社区里，按钮会写出那个社区的名称：手机会提示切换到那里，网页版则会打开那个社区的网页版。你屏蔽的成员会显示<strong>已屏蔽</strong>和<strong>取消屏蔽</strong>。屏蔽某人不会把他们从你的联系人中移除，而把他们从联系人中移除也不会取消屏蔽。在你的联系人里，并不能让任何人绕过消息请求。</p>
+        <h2>邀请某人</h2>
+        <p>在<strong>尚未加入 BeanPool</strong>下面的某个人旁边，点击<strong>邀请</strong>。这是给一个人的一份邀请，只能使用一次，有效期 30 天。用你自己的应用发送：<strong>分享…</strong>、<strong>短信</strong>（在手机上，对方有号码时）、<strong>电子邮件</strong>（在网页版中，对方有邮箱时）或<strong>复制</strong>。BeanPool 自己不会发送任何内容。邀请不附带备注：他们的姓名、号码和邮箱不会发送到你所在社区的服务器。之后这一行会显示你是什么时候邀请他们的。</p>
+        <p>没有一键邀请所有人的按钮：每份邀请对应一个人，由你发出。</p>
+        <p>当有人通过那份邀请加入时，这一行会问你是不是他们。链接是会被转发的，所以系统是询问而不是假定。<strong>是</strong>会把他们移到<strong>已在 BeanPool</strong>。<strong>否</strong>则保持联系人原样：是别人用了这份邀请，如果这是个问题，请告诉管理员。</p>
+        <ul>
+            <li>在只有管理员才能邀请人的社区里，这个按钮改为向管理员提出请求，使用通常的请求方式。管理员会看到你在那里输入的名字。</li>
+            <li>全球社区不接受邀请。在那里你可以改为分享它的链接。参见“加入 BeanPool”。</li>
+            <li>删除一位邀请仍然有效的联系人时，会提供<strong>同时取消我发出的邀请</strong>。</li>
+        </ul>
+        <h2>保存在哪里</h2>
+        <ul>
+            <li>你的列表在你的手机或浏览器上，用你账户的密钥锁定，这个密钥由你的 12 个助记词生成。只有你能打开。</li>
+            <li>你的每个社区为你保存一份锁定的副本。运行这些服务器的人读不到它，除你之外没有人能以你的名义生成一份。你只是以访客身份看看的社区不会保存副本。</li>
+            <li><strong>联系人</strong>界面的底部会说明你的列表保存在哪里，例如<strong>保存在这部手机和：</strong>以及你的社区名称。修改之后，你的列表最多会等待 15 分钟，然后才发送到你的社区，所以保存时间并不能说明你刚刚做了什么。</li>
+            <li>手机应用会让你的每个社区都保持更新。网页版只保存到你当前打开其网页版的那个社区。</li>
+            <li>社区的所有者可以选择不保存联系人列表。这时界面底部会说明该社区不保存联系人列表，而你的列表仍留在你的手机和你的其他社区里。</li>
+            <li>在新手机上或新浏览器里，你的账户到位之后，你的列表会从你的社区的副本恢复：显示<strong>你的联系人已恢复</strong>以及人数。</li>
+            <li>在网页版中<strong>退出登录</strong>会从该浏览器中删除列表。如果你最近的修改还没有到达你的社区，“设置”会先告诉你，并提供<strong>立即保存</strong>。在手机上，退出登录时，锁定的列表会保留在你的账户下，手机上的其他人无法打开。</li>
+            <li><strong>⋯</strong>，然后<strong>将副本保存为文件（.vcf）</strong>，会把你的整份列表交给你，可以带到任何地方。这个文件没有锁定：任何拿到它的人都可以读取。请把它保存在安全的地方。</li>
+        </ul>
+        <h2>你所在社区的服务器能看到什么、看不到什么</h2>
+        <p>它看不到你列表中的姓名、号码、电子邮件或备注，也看不到其中哪些人是 BeanPool 成员。你列表里的人没有一个会被告知。</p>
+        <p>它能看到：</p>
+        <ul>
+            <li>你在那里保存了一份列表，以及大致有多长：以 16 KB 为一档，绝不是人数；</li>
+            <li>保存的时间，与上述等待时间相差不多；</li>
+            <li>你公开做的事，和它一直以来能看到的一样：你创建了一份邀请（绝不会看到是给谁的）、谁通过它加入，以及你给谁发消息。</li>
+        </ul>
+        <p>它可以拒绝你的副本、删除它，或返回一份较旧的。它不能读取它，也不能以你的名义生成一份。较旧的副本无法撤销你的手机或浏览器已有的修改，而被你的某个社区给了较旧副本的新手机，会从另一个社区拿到较新的。</p>
+        <p>在网页版中，锁定是由你所在社区的服务器发送到你浏览器的应用来完成的，所以不诚实的服务器可能发送一个会泄露你已打开列表的应用。手机应用则来自应用商店。网页版中的聊天也是如此：参见“消息”。</p>
+        <p>两个人之间的聊天和群聊始终经过端到端加密：无需开启任何设置。活动聊天和企业聊天则不是：你所在社区的服务器可以读取。</p>
+        <h2>移除联系人</h2>
+        <ul>
+            <li>点击一位联系人，然后点击<strong>从联系人中移除</strong>。不会通知任何人。你们的聊天，以及你们的好友关系（如果有），保持原样。</li>
+            <li><strong>⋯</strong>，然后<strong>移除所有人</strong>，会清空你所有设备上的列表以及每个社区的副本：每个社区的副本会在你的手机或浏览器下次保存到那里时，变成一份空的锁定列表。这无法撤销，所以如果你以后可能还需要他们，请先把副本保存为文件。</li>
+        </ul>
+        <h2>如果你丢了手机</h2>
+        <ul>
+            <li>你的 12 个助记词、已关联的登录方式，或你所在社区的管理员帮你恢复账户，这几种方式都会给你同一个密钥，所以你的列表会随账户一起回来。</li>
+            <li>如果你同时丢了手机和 12 个助记词，又没有登录方式，也没有能帮你恢复的管理员，你的联系人列表就再也无法打开了。把副本保存为文件可以防止这种情况。</li>
+            <li>如果管理员随后为你重设密钥，你会得到新的密钥，而你的列表是用旧密钥锁定的。为你重设密钥的社区会把那份旧的锁定列表保留一年。在手机上，<strong>联系人</strong>会显示<strong>你的联系人是用旧密钥锁定的。如果你找回了旧的 12 个助记词，可以在这里打开。</strong> <strong>用我的旧 12 个助记词打开</strong>会把它并入你的新列表，<strong>删除</strong>则会永久删除它。网页版显示同样的内容，并引导你去手机应用中打开。一年之后它会被删除。</li>
+            <li>重设密钥会把你的聊天和好友迁移到新密钥，所以在手机上，<strong>添加我聊过天的人和我的好友</strong>会把这些人带回来。你也可以再次从手机导入。</li>
+        </ul>
+        <p>如果你在某个社区删除了账户，或被它移除，该社区会删除它的副本。你的手机和你的其他社区仍保留各自的副本。参见“离开或注销账户”。</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="messages.html"><strong>消息</strong><span>发起对话、发送照片、回复、表情回应、编辑、删除、静音以及隐私说明。</span></a></li>
+            <li><a href="people.html"><strong>成员与好友</strong><span>查找社区成员、添加好友以及为他人背书担保。</span></a></li>
+            <li><a href="blocking.html"><strong>屏蔽成员</strong><span>向自己隐藏某人的帖子和消息，并可在日后取消屏蔽。</span></a></li>
+            <li><a href="privacy.html"><strong>个人隐私</strong><span>他人能看到的关于你的信息，以及控制这些信息的设置项。</span></a></li>
+            <li><a href="recovery.html"><strong>找回你的账户</strong><span>在新手机上恢复账户，并通过关联登录方式为账户提供额外保护。</span></a></li>
+            <li><a href="leaving-or-deleting.html"><strong>离开或注销账户</strong><span>从此手机退出登录，或永久注销账户，以及你的豆子将会如何处理。</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

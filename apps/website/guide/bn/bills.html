@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/bn by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>বিল — BeanPool members' guide</title>
+    <meta name="description" content="কাউকে বলা যে সে কোনো কিছুর জন্য আপনাকে শিম দিক। বিল নিজে নিজে পরিশোধ হয় না; পরিশোধ করবেন কি না, সেটি অন্যজন নিজে বেছে নেন। আপাতত, একটি বিল আমন্ত্রণের সঙ্গে যেতে পারে।">
+    <link rel="canonical" href="https://beanpool.org/guide/bn/bills">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="বিল — BeanPool members' guide">
+    <meta property="og:description" content="কাউকে বলা যে সে কোনো কিছুর জন্য আপনাকে শিম দিক। বিল নিজে নিজে পরিশোধ হয় না; পরিশোধ করবেন কি না, সেটি অন্যজন নিজে বেছে নেন। আপাতত, একটি বিল আমন্ত্রণের সঙ্গে যেতে পারে।">
+    <meta property="og:url" content="https://beanpool.org/guide/bn/bills">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="bn_BD">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">বাজার</a></p>
+        <h1>বিল</h1>
+        <p class="lede">কাউকে বলা যে সে কোনো কিছুর জন্য আপনাকে শিম দিক। বিল নিজে নিজে পরিশোধ হয় না; পরিশোধ করবেন কি না, সেটি অন্যজন নিজে বেছে নেন। আপাতত, একটি বিল আমন্ত্রণের সঙ্গে যেতে পারে।</p>
+        <h2>বিল কী</h2>
+        <p>বিল একজন সদস্যকে বলে আপনাকে কিছু শিম দিতে। এতে লেখা থাকে এটি কার কাছ থেকে, কিসের জন্য এবং কত শিম। <strong>বিল নিজে নিজে পরিশোধ হয় না। কখনোই কিছু নিজে নিজে নেওয়া হয় না।</strong> যাঁর কাছে বিল যায়, তিনি নিজে বেছে নেন পরিশোধ করবেন কি না, এবং না-ও বলতে পারেন।</p>
+        <ul>
+            <li><strong>এটি কিসের জন্য:</strong> 3 থেকে 80 অক্ষর, আপনার নিজের কথায়।</li>
+            <li><strong>কত শিম:</strong> 0-এর বেশি, এবং সর্বোচ্চ 2,000।</li>
+            <li>এটি চুক্তি নয়। কিছুই আস্থায় রাখা হয় না, কোনো পর্যালোচনা নেই, এবং পরিশোধ করা বিল কারও ক্রেডিট সীমা তৈরি করে না। আস্থা ও ক্রেডিট বাজারে, চুক্তিতে অর্জিত হয়।</li>
+        </ul>
+        <p>BeanPool এবং আপনার কমিউনিটি কখনো বিল পাঠায় না। বিলে সবসময় যে সদস্য পাঠিয়েছেন তাঁর নাম থাকে।</p>
+        <h2>আজ অ্যাপে বিল</h2>
+        <p>আপাতত বিল পাঠানোর একটিই জায়গা, আমন্ত্রণ: আপনি যাঁকে আমন্ত্রণ জানান তাঁর জন্য বিল যোগ করতে পারেন (নিচে)। যিনি যোগ দেন, তিনি এখনো অ্যাপে বিল দেখতে পান না, তাই এখনো পরিশোধও করতে পারেন না। বিলটি তাঁর জন্য অপেক্ষা করে। এই পাতার শেষে &quot;শীঘ্রই আসছে&quot; দেখুন।</p>
+        <h2>আমন্ত্রণে বিল যোগ করা</h2>
+        <ul>
+            <li><strong>আমন্ত্রণ</strong> খুলুন: ফোনে, উপরে ডানদিকে প্লাস চিহ্নওয়ালা ব্যক্তির বোতাম; ওয়েব অ্যাপে, <strong>মানুষ</strong>, তারপর <strong>আমন্ত্রণ</strong>। &quot;BeanPool-এ যোগ দেওয়া&quot; দেখুন।</li>
+            <li>নোটের নিচে (এবং <strong>তাঁদের জন্য নিশ্চয়তা দিন</strong>-এর নিচে, যদি আপনি নিশ্চয়তাকারী হন), <strong>তাঁদের জন্য একটি বিল যোগ করুন (ঐচ্ছিক)</strong> ট্যাপ করুন। দুটি ঘর খোলে: <strong>এটি কিসের জন্য?</strong> এবং <strong>কত শিম?</strong></li>
+            <li>এর নিচে লেখা থাকে আপনি কী পাবেন, যেমন <strong>আপনি 60 শিমের মধ্যে 59.10 পাবেন: 1.5% কমিউনিটির কাছে যায়।</strong> এবং <strong>যোগ দেওয়ার পর তাঁরা নিজেরা বেছে নেন পরিশোধ করবেন কি না। কিছুই নিজে নিজে নেওয়া হয় না।</strong></li>
+            <li><strong>টিকিট তৈরি করুন</strong> ট্যাপ করুন (ওয়েব অ্যাপে, <strong>নতুন আমন্ত্রণ তৈরি করুন</strong>)। বিল আমন্ত্রণের সঙ্গে কেবল তখনই যায় যখন অংশটি খোলা থাকে: এটি বন্ধ করলে আমন্ত্রণ বিল ছাড়া যায়। আপনি যা লিখেছেন তা থাকে, যদি আবার খোলেন।</li>
+            <li>প্রতি আমন্ত্রণে একটি বিল। সংযোগ ছাড়া তৈরি টিকিটে বিল দেওয়া যায় না। কোনো উত্তর ফিরে না এলে অ্যাপ বলে যে আমন্ত্রণ তৈরি হয়েছে কি না তা জানা নেই, এবং <strong>অনলাইনে থাকলে একই বিল আবার চেষ্টা করুন: তৈরি হয়ে থাকলে আপনি সেই আমন্ত্রণই পাবেন, দ্বিতীয়টি নয়।</strong></li>
+            <li>ফোনে, নামের তালিকার কোনো নামের আমন্ত্রণে বিলের অংশ নেই।</li>
+        </ul>
+        <p><strong>তাঁরা কী দেখেন।</strong> আপনি আমন্ত্রণ শেয়ার করলে বার্তায় লেখা থাকে <strong>Rob আপনাকে একটি বিলও পাঠিয়েছেন, যোগ দেওয়ার পর শিম দিয়ে পরিশোধ করার জন্য।</strong> কত তা কখনো বলে না। যোগ দেওয়ার সময় বিল কখনো দেখানো হয় না এবং তার জন্য অপেক্ষাও করা হয় না: যোগ দেওয়ার কোনো কিছুই এ বিষয়ে জিজ্ঞাসা করে না।</p>
+        <p><strong>যতক্ষণ কেউ আমন্ত্রণ ব্যবহার করেননি।</strong> <strong>অপেক্ষমাণ</strong>-এর নিচে আমন্ত্রণে লেখা থাকে <strong>বিল 60 শিম</strong>। আপনি বাতিল করলে অ্যাপ বলে <strong>যাঁর কাছে লিঙ্ক আছে তিনি এটি ব্যবহার করতে পারবেন না, এবং এর সঙ্গে যাওয়া বিলটি প্রত্যাহার করা হলো।</strong> যে আমন্ত্রণ তার 30 দিনে কেউ ব্যবহার করেন না তা শেষ হয়ে যায়, এবং তার বিলও তার সঙ্গে শেষ হয়।</p>
+        <p><strong>তাঁরা যোগ দিলে।</strong> যে মুহূর্তে তাঁরা সেই আমন্ত্রণে যোগ দেন, বিলটি তাঁদের হয়ে যায়, এবং সেই দিন থেকে 30 দিন অপেক্ষা করে। একই আমন্ত্রণে নিশ্চয়তা তাঁদের ক্রেডিট দেয়, কিন্তু তা আপনার বিল পরিশোধ করতে পারে না: আপনার কাছ থেকে প্রথম বিল শুধু তাঁদের হাতে থাকা শিম দিয়েই পরিশোধ করা যায়, যতক্ষণ না আপনারা দুজনে একটি চুক্তি শেষ করেন (নিচে দেখুন)।</p>
+        <h2>বিল পরিশোধ করা</h2>
+        <p>এগুলো আপনার কমিউনিটির সার্ভার প্রতিটি বিলের জন্য যে নিয়ম মেনে চলে।</p>
+        <ul>
+            <li>পরিশোধ করলে শিম সঙ্গে সঙ্গে এবং চিরতরে সরে যায়। এটি ফেরানো যায় না।</li>
+            <li>কমিউনিটির 1.5% ফি প্রেরকের প্রাপ্য থেকে কাটা হয়, যেকোনো চুক্তির মতোই। 60 শিমের বিল প্রেরককে 59.10 দেয়, এবং 0.90 আপনার কমিউনিটির যৌথ তহবিলে যায়।</li>
+            <li><strong>প্রথম বিল আপনার হাতে থাকা শিম ব্যবহার করে।</strong> আপনি ও প্রেরক যদি কোনো প্রস্তাবে একটি চুক্তি শেষ করে থাকেন (পরিশোধ যে-ই করুন), অথবা আপনাদের মধ্যে একটি স্থায়ী চুক্তি চলছে, তাহলে আপনি তাঁর বিল নিজের ক্রেডিট সীমা থেকে পরিশোধ করতে পারেন, আপনার সক্রিয় প্রস্তাবগুলো যতটা খোলে ততদূর (&quot;আপনার ক্রেডিট সীমা&quot; দেখুন)। না হলে তাঁর বিল শুধু আপনার হাতে থাকা শিম দিয়েই পরিশোধ করা যায়: এটি আপনাকে কখনো শূন্যের নিচে নামাতে পারে না।</li>
+            <li>না বলা নীরবে হয়। প্রেরককে জানানো হয় না: তাঁর বিল মেয়াদ শেষ হওয়া পর্যন্ত &quot;পরিশোধ হয়নি&quot; দেখায়।</li>
+            <li>বিল আপনার কাছে পৌঁছানোর পর 30 দিন অপেক্ষা করে, তারপর মেয়াদ শেষ হয়। পরিশোধ না হওয়া পর্যন্ত প্রেরক তা প্রত্যাহার করতে পারেন।</li>
+            <li>অ্যাপ বিলের কথা কখনো মনে করিয়ে দেয় না। যাঁকে আপনি কখনো যোগ করেননি, যাঁকে লেখেননি, যাঁর সঙ্গে লেনদেন করেননি, তাঁর বিল কোনো সতর্কবার্তা তৈরি করে না এবং কোনো গণনায় কিছু যোগ করে না।</li>
+            <li>যাঁকে আপনি ব্লক করেছেন তাঁর বিল আপনাকে কখনো দেখানো হয় না, এবং তা পরিশোধ করা যায় না।</li>
+            <li>আপনাদের কেউ অ্যাকাউন্ট মুছে ফেললে, বা কমিউনিটি থেকে সরিয়ে দেওয়া হলে, আপনাদের মধ্যকার বিলগুলো শেষ হয়ে যায়, এবং কিছুই পরিশোধ হয় না।</li>
+        </ul>
+        <h2>সীমা</h2>
+        <p>যাতে কেউ মানুষকে বিলে ভাসিয়ে দিতে না পারে, যেকোনো 24 ঘণ্টায় একজন সদস্য পাঠাতে পারেন:</p>
+        <ul>
+            <li>10টি বিল;</li>
+            <li>তার মধ্যে 3টি এমন মানুষকে যাঁদের সঙ্গে কখনো চুক্তি শেষ হয়নি। আমন্ত্রণের বিল এই 3টির একটি।</li>
+        </ul>
+        <p>এবং যেকোনো সময়:</p>
+        <ul>
+            <li>এক জনকে 30 দিনে 3টি বিল যা পরিশোধ হয়নি। যে বিলে না বলা হয়েছে তা গোনা হয়, প্রত্যাহার করা বিলও গোনা হয়, তাই সীমা কখনো বলে না যে কোনো বিল ফিরিয়ে দেওয়া হয়েছে।</li>
+            <li>20টি পাঠানো বিল যা পরিশোধ হয়নি।</li>
+        </ul>
+        <p>সীমা ছাড়ালে সার্ভার বলে আপনি কখন আরও পাঠাতে পারবেন, যেমন <strong>আপনি আজ 10টি বিল পাঠিয়েছেন। আরও পাঠানো যাবে 16 নভেম্বর, 14:30 UTC থেকে।</strong> একটি উদ্যোগের সীমা একজন সদস্যের সীমার দশগুণ।</p>
+        <p>যদি তিনজন ভিন্ন সদস্য 7 দিনের মধ্যে একজনের বিল রিপোর্ট করেন, তাহলে সেই ব্যক্তির বিল স্থগিত করা হয়: তিনি কোনো বিল পাঠাতে পারেন না, এবং তাঁর কোনো বিল পরিশোধ করা যায় না, যতক্ষণ না মালিক বা অ্যাডমিনরা রিপোর্টগুলো দেখেন। মালিকদের জানানো হয়।</p>
+        <h2>জেনে রাখা ভালো</h2>
+        <ul>
+            <li><strong>উদ্যোগসমূহ।</strong> একটি উদ্যোগ এখনো বিল পরিশোধ করতে পারে না, তাই কেউ তাকে বিল পাঠাতে পারে না।</li>
+            <li><strong>কোথায় বিল আছে।</strong> বিলের জন্য শিম লাগে। বৈশ্বিক কমিউনিটি এবং শিম ছাড়া কমিউনিটিতে বিল নেই, এবং <strong>তাঁদের জন্য একটি বিল যোগ করুন</strong> সেখানে থাকে না।</li>
+        </ul>
+        <h2>শীঘ্রই আসছে</h2>
+        <ul>
+            <li>যেকোনো সদস্যকে বিল পাঠানো, তাঁর প্রোফাইল থেকে বা স্থায়ী চুক্তিতে আপনার দিক থেকে।</li>
+            <li>আপনাকে পাঠানো বিল এবং আপনার পাঠানো বিল দেখা, <strong>আপনার চুক্তিগুলো</strong>-তে।</li>
+            <li>বিল পরিশোধ করা, তাতে না বলা, এর প্রেরককে ব্লক করা বা রিপোর্ট করা, একটি লাইনসহ যা বলে পরিশোধের পর আপনার ব্যালেন্স কোথায় থাকবে।</li>
+            <li><strong>আপনাকে প্রয়োজন</strong>-এর নিচে একটি লাইন, আপনার অপেক্ষায় থাকা বিলের জন্য।</li>
+        </ul>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="joining.html"><strong>BeanPool-এ যোগ দেওয়া</strong><span>যুক্ত হওয়ার দুটি উপায়: একজন সদস্যের আমন্ত্রণে একটি কমিউনিটি, অথবা বিশ্বব্যাপী কমিউনিটি খোলা থাকলে 12টি গোপন শব্দ বা একটি সাইন-ইন দিয়ে। কোনো কমিউনিটিতে প্রবেশের অনুরোধ করা এবং অন্যকে আমন্ত্রণ জানানো।</span></a></li>
+            <li><a href="../standing-deals.html"><strong>Standing deals</strong><span>Paying for something by the week or the month. Each week or month is paid when it starts, nothing is held, and either of you can stop it.</span></a></li>
+            <li><a href="credit-line.html"><strong>আপনার ক্রেডিট সীমা</strong><span>আপনি শূন্যের কত নিচে যেতে পারেন এবং কীভাবে এটি বৃদ্ধি পায়।</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>ধাপে ধাপে একটি চুক্তি</strong><span>অনুরোধ থেকে অর্থ প্রদান পর্যন্ত, প্রস্তাব ও প্রয়োজনের জন্য, এবং একটি পর্যালোচনা রেখে যাওয়া।</span></a></li>
+            <li><a href="blocking.html"><strong>কাউকে ব্লক করা</strong><span>কারও পোস্ট ও বার্তা আপনার থেকে লুকিয়ে রাখুন এবং পরে তা পূর্বাবস্থায় ফিরিয়ে আনুন।</span></a></li>
+            <li><a href="reporting.html"><strong>সমস্যার রিপোর্ট করা</strong><span>একটি পোস্ট, ইভেন্ট, পালস পোস্ট, প্রকল্প বা উদ্যোগ সম্পর্কে আপনার কমিউনিটির মডারেটরদের জানান।</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

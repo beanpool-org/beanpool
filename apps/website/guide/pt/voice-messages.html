@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/pt by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mensagens de voz — BeanPool members' guide</title>
+    <meta name="description" content="Grave uma mensagem em vez de digitar, em uma conversa com uma pessoa ou na conversa protegida de um grupo. Onde enviar, como ouvir, por quanto tempo o servidor guarda e o que continua privado.">
+    <link rel="canonical" href="https://beanpool.org/guide/pt/voice-messages">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Mensagens de voz — BeanPool members' guide">
+    <meta property="og:description" content="Grave uma mensagem em vez de digitar, em uma conversa com uma pessoa ou na conversa protegida de um grupo. Onde enviar, como ouvir, por quanto tempo o servidor guarda e o que continua privado.">
+    <meta property="og:url" content="https://beanpool.org/guide/pt/voice-messages">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#talk">Bate-papo</a></p>
+        <h1>Mensagens de voz</h1>
+        <p class="lede">Grave uma mensagem em vez de digitar, em uma conversa com uma pessoa ou na conversa protegida de um grupo. Onde enviar, como ouvir, por quanto tempo o servidor guarda e o que continua privado.</p>
+        <p class="guide-stale-note">This page is newer in English.</p>
+        <h2>Onde enviar</h2>
+        <ul>
+            <li><strong>Em uma conversa com uma pessoa</strong>, depois que ela vira uma conversa comum: não enquanto sua primeira mensagem ainda é uma solicitação de mensagem.</li>
+            <li><strong>Na conversa de um grupo</strong>, onde ela é protegida de ponta a ponta.</li>
+            <li>No celular, e no app web no Chrome, no Edge e no Safari.</li>
+        </ul>
+        <p>Não dá para enviar mensagens de voz em conversas de eventos ou de empreendimentos (o servidor da comunidade pode lê-las), em uma solicitação de mensagem, no fórum, nem em uma conversa com alguém de outra comunidade. O microfone só aparece onde o servidor da sua comunidade aceita mensagens de voz: um servidor mais antigo não aceita, e então não há microfone. Se isso mudar enquanto você grava, a gravação é guardada e a caixa diz &quot;Esta comunidade ainda não aceita mensagens de voz. Nada foi enviado.&quot;</p>
+        <p>Uma mensagem de voz que alguém envia a você em uma solicitação de mensagem aparece como &quot;🎤 Mensagem de voz: aparece quando você aceitar&quot;. Ela não é baixada até você aceitar.</p>
+        <h2>Gravar no celular</h2>
+        <p>Quando a caixa está vazia, o botão de enviar é um microfone.</p>
+        <ul>
+            <li><strong>Segure para gravar e solte para enviar.</strong> O microfone fica vermelho e um relógio corre enquanto você grava.</li>
+            <li><strong>Deslize para a esquerda para cancelar</strong> (&quot;Deslize para cancelar&quot;). Nada é enviado.</li>
+            <li><strong>Deslize para cima para travar</strong>, e você pode soltar. Toque em parar, depois ouça, apague com a lixeira ou envie.</li>
+            <li>Com menos de um segundo, nada é enviado, e &quot;Segure para gravar&quot; aparece acima da caixa.</li>
+            <li>Uma gravação pode ter até 3 minutos. Aos 3:00 ela para sozinha e espera você enviar.</li>
+            <li>Com um leitor de tela ligado, ou com texto em 1.5 vez o tamanho ou maior, não há nada para segurar: toque para começar (<strong>Gravar uma mensagem de voz</strong>) e depois toque em parar.</li>
+        </ul>
+        <p>Na primeira vez, segurar o microfone apenas pede ao celular que deixe o BeanPool usá-lo. Nunca pergunta antes disso. Se o microfone está desativado para o BeanPool, o app diz &quot;O microfone está desativado para o BeanPool&quot; com <strong>Abrir Configurações</strong>.</p>
+        <p>Trocar para outro app interrompe uma gravação e a guarda para você enviar ou apagar: ela nunca é enviada sozinha. Sair da conversa descarta uma gravação que você não enviou. Se uma mensagem de voz não puder ser enviada, o app diz &quot;Mensagem de voz não enviada&quot; e guarda a gravação, para você tentar de novo.</p>
+        <h2>Gravar no app web</h2>
+        <p>Clique no microfone para começar e pare quando terminar. Depois ouça, apague ou envie. O primeiro clique pede ao navegador que deixe o site usar o microfone. Se o navegador recusar, o app web diz &quot;O microfone está desativado para este site. Permita nas configurações do site no navegador e tente novamente.&quot; Com menos de um segundo, nada é enviado: &quot;Curto demais para enviar. Grave por pelo menos um segundo.&quot;</p>
+        <ul>
+            <li><strong>O Firefox</strong> reproduz mensagens de voz, mas não grava. No lugar, o app web diz &quot;Este navegador não grava mensagens de voz. Chrome, Edge, Safari e o app do celular gravam.&quot;</li>
+            <li><strong>A página de uma comunidade aberta por http simples</strong>, como numa rede doméstica, também não grava: &quot;Não é possível gravar mensagens de voz neste endereço. O app do celular grava.&quot;</li>
+        </ul>
+        <h2>Ouvir</h2>
+        <ul>
+            <li>Toque em reproduzir. Arraste ao longo da onda para avançar ou voltar.</li>
+            <li>O botão de velocidade passa por 1×, 1.5×, 2×, e lembra sua escolha.</li>
+            <li>Quando uma termina, a mensagem de voz que vem logo depois na conversa toca sozinha, se não for sua e você ainda não a tiver ouvido. Só uma toca por vez.</li>
+            <li>No celular, ela toca pelo alto-falante, mesmo com o celular no silencioso. Para quando você sai da conversa ou troca para outro app. No app web, para quando você sai da conversa.</li>
+            <li>Ninguém é avisado de que você ouviu. Os dois vistos azuis continuam indicando que uma mensagem foi lida.</li>
+        </ul>
+        <p>No celular, sua lista de conversas mostra &quot;🎤 Mensagem de voz&quot;; um cartão de conversa no Início e uma resposta citada também mostram, nos dois apps. Um alerta diz só &quot;Você tem uma nova mensagem.&quot; (em um grupo, &quot;Nova mensagem em um dos seus grupos.&quot;).</p>
+        <p>Mensagens de voz não podem ser editadas. Você pode excluir uma das suas, como qualquer mensagem: veja &quot;Mensagens&quot;.</p>
+        <p>Se uma mensagem de voz não toca, ela diz por quê: &quot;Não é possível reproduzir esta mensagem de voz.&quot; (no app web, &quot;Esta mensagem de voz não pode ser reproduzida neste navegador.&quot; onde o navegador não consegue tocar o som), ou &quot;Mensagem de voz indisponível. Toque para tentar novamente.&quot;</p>
+        <h2>Por quanto tempo é guardada</h2>
+        <p>O servidor da sua comunidade guarda uma mensagem de voz por 30 dias e depois apaga o som. A mensagem continua na conversa.</p>
+        <ul>
+            <li><strong>No celular</strong>, os sons que você enviou ou ouviu ficam guardados no celular, até 200 MB, e os mais antigos saem primeiro. Uma mensagem de voz que você ouviu lá continua tocando depois dos 30 dias.</li>
+            <li><strong>No app web</strong>, nada é guardado no navegador. Depois de 30 dias, e em um celular que nunca a ouviu, a mensagem diz &quot;Esta mensagem de voz não está mais no servidor.&quot;</li>
+            <li>Uma mensagem de voz denunciada na conversa de um grupo é guardada para os moderadores enquanto a denúncia espera.</li>
+        </ul>
+        <p>Mensagens de voz contam para as fotos que você pode enviar em um dia (100 MB por dia, a menos que sua comunidade defina outro valor). Passado esse limite, o app diz &quot;Você compartilhou muitas fotos hoje. Tente novamente amanhã.&quot;</p>
+        <h2>O que é privado</h2>
+        <p>Uma mensagem de voz é protegida no seu celular ou no seu navegador antes de ser enviada, com as mesmas chaves de uma foto naquela conversa, e assinada por você. O servidor da sua comunidade não consegue ouvi-la. Ele sabe o tamanho dela, o que indica mais ou menos a duração, e quem a enviou a quem, e quando. A duração e a onda ficam dentro da proteção.</p>
+        <p>Você pode denunciar uma mensagem de voz como qualquer mensagem (veja &quot;Denunciar problema&quot;). Os moderadores da sua comunidade ainda não conseguem tocar em Configurações uma mensagem de voz denunciada: veem que ela foi denunciada, quem a enviou e o seu motivo.</p>
+        <p>Excluir sua conta apaga do servidor da sua comunidade todas as mensagens de voz que você enviou. Veja &quot;Sair ou excluir sua conta&quot;.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="messages.html"><strong>Mensagens</strong><span>Iniciar uma conversa, enviar fotos, responder, reagir, editar, apagar, silenciar e o que é privado.</span></a></li>
+            <li><a href="groups.html"><strong>Grupos</strong><span>Seus grupos e chats, conversas, criar um grupo, convidar pessoas, entrar por convite e as votações internas do grupo.</span></a></li>
+            <li><a href="reporting.html"><strong>Denunciar problema</strong><span>Avise os moderadores da sua comunidade sobre uma publicação, evento, post no Pulso, projeto ou empreendimento.</span></a></li>
+            <li><a href="notifications.html"><strong>Notificações</strong><span>Escolha quais alertas chegam ao seu celular e quando os eventos enviam lembretes.</span></a></li>
+            <li><a href="privacy.html"><strong>Sua privacidade</strong><span>O que os outros podem ver sobre você e as configurações que controlam isso.</span></a></li>
+            <li><a href="forum.html"><strong>O fórum</strong><span>Tópicos com título e respostas embaixo, em seções, para os membros da sua comunidade. Onde fica, como publicar, o primeiro tópico de quem é novo na comunidade global, seguir um tópico e quem pode lê-lo.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

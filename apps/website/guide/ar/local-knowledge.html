@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/ar by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرفة محلية — BeanPool members' guide</title>
+    <meta name="description" content="تعلم، رفّ مجتمعك لما يستحق أن يُعرف: العثور على صفحة، واقتراح صفحة، وإبقاؤها صحيحة، وكيف يفحص المالك أو المسؤول كل واحدة.">
+    <link rel="canonical" href="https://beanpool.org/guide/ar/local-knowledge">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="معرفة محلية — BeanPool members' guide">
+    <meta property="og:description" content="تعلم، رفّ مجتمعك لما يستحق أن يُعرف: العثور على صفحة، واقتراح صفحة، وإبقاؤها صحيحة، وكيف يفحص المالك أو المسؤول كل واحدة.">
+    <meta property="og:url" content="https://beanpool.org/guide/ar/local-knowledge">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="ar_AR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#commons">المشاع</a></p>
+        <h1>معرفة محلية</h1>
+        <p class="lede">تعلم، رفّ مجتمعك لما يستحق أن يُعرف: العثور على صفحة، واقتراح صفحة، وإبقاؤها صحيحة، وكيف يفحص المالك أو المسؤول كل واحدة.</p>
+        <h2>ما هي</h2>
+        <p><strong>تعلم</strong> هو المكان الذي يحتفظ فيه مجتمعك بـ<strong>معرفة محلية</strong>: صفحات قصيرة عن هذا المكان، يكتبها الأعضاء. كيف تعمل إعادة التدوير في المكب، ومن تتصل به حين يفيض الطريق، وأين تستقل الحافلة. يفحص المالك أو المسؤول كل صفحة قبل أن يراها أي شخص آخر.</p>
+        <p>تعلم موجود في المجتمع المحلي الذي فعّله مالكوه. وفي المجتمع العالمي يعرض بضع صفحات نموذجية من Example Valley، لأن أي شخص يستطيع الانضمام هناك بـ 12 كلمة، ولا أحد يستطيع التحقق ممن يعرف مكانًا ما. انضم إلى مجتمع محلي لتستخدمه.</p>
+        <h2>فتح تعلم</h2>
+        <p>ليس لتعلم تبويب خاص به. تصل إليه من:</p>
+        <ul>
+            <li><strong>الرئيسية:</strong> بطاقة <strong>تعلم شيئًا محليًا</strong>. اضغط على صفحة، أو <strong>عرض الكل</strong>. وفي بطاقة <strong>مجتمعك</strong> سطر مثل &quot;6 أشياء تستحق أن تُعرف&quot; يفتح تعلم. انظر &quot;الرئيسية&quot;.</li>
+            <li><strong>السوق:</strong> اكتب كلمات في مربع البحث. حين تكون في تعلم صفحات مطابقة، يظهر سطر واحد فوق النتائج، مثل <strong>📖 في تعلم: 2 عن &quot;المكب&quot; ›</strong>. اضغط عليه لفتح تعلم وكلماتك مبحوث عنها مسبقًا. صفحات المعرفة المحلية لا تختلط أبدًا بإعلانات السوق.</li>
+            <li><strong>النبض:</strong> حين تدخل صفحة جديدة في تعلم، يعرض النبض بطاقة صغيرة، <strong>معرفة محلية جديدة</strong>، مرة واحدة في اليوم على الأكثر. اضغط عليها لفتح الصفحة. انظر &quot;النبض&quot;.</li>
+            <li><strong>إضافة منشور:</strong> اختر <strong>📖 معرفة محلية</strong> لكتابة صفحة (انظر أدناه). وفي تطبيق الويب هي زر في لوحة المنشور الجديد.</li>
+        </ul>
+        <p>اضغط <strong>رجوع</strong> للعودة إلى حيث كنت.</p>
+        <h2>العثور على صفحة</h2>
+        <p>تعلم مرتب حسب الموضوع، لا حسب التاريخ أبدًا: 🚨 الطوارئ، 🚰 الخدمات المحلية، 🚌 التنقل، 🌿 الزراعة والحيوانات، ⛑️ الصحة والمساعدة، 🏞️ الأماكن والتاريخ، و💡 من الجيد معرفته. يعرض كل موضوع حتى ثلاث صفحات، تلك التي أفادت أكبر عدد من الأعضاء أولًا؛ اضغط <strong>عرض الكل</strong> لبقيتها. وتعرض الشرائح في الأعلى موضوعًا واحدًا في كل مرة.</p>
+        <p>اكتب في <strong>البحث في تعلم</strong> للبحث في العناوين والكلمات والأماكن والوسوم. وإن لم يطابق شيء، فاضغط <strong>ابحث في السوق عن &quot;…&quot; ›</strong> للبحث هناك. وفي الصفحة، اضغط على وسم للبحث عنه في تعلم.</p>
+        <p>على الهاتف يعمل تعلم أيضًا دون اتصال: يعرض الصفحات الموجودة على هاتفك، مع &quot;تعذّر الوصول إلى مجتمعك؛ نعرض ما كان لدينا.&quot; أما تطبيق الويب فيحتاج إلى اتصال.</p>
+        <h2>قراءة صفحة</h2>
+        <p>تضع الصفحة الجواب أولًا: موضوعها، والعنوان، وما يجب معرفته، ثم <strong>المكان:</strong> إن كانت عن مكان، ثم وسومها وصورها. وتحت <strong>المصادر</strong> صفحات الويب التي يمكنك التحقق منها. وتبيّن كل واحدة الموقع الذي هي عليه، وتُفتح في متصفحك.</p>
+        <ul>
+            <li><strong>تم الفحص</strong> وشهر: متى أكد المالك أو المسؤول الصفحة آخر مرة. أما <strong>تم الفحص منذ أكثر من سنة</strong>، بالكهرماني، فتعني أن أحدًا لم يؤكدها منذ أكثر من سنة.</li>
+            <li><strong>كتبها</strong>: العضو الذي كتبها. اضغط عليه لترى ملفه. والصفحة التي جمعها مالك أو مسؤول مع مساعده الذكي تقول <strong>جُمعت مع المساعد من المصادر أعلاه. فحصها</strong> واسمه.</li>
+            <li><strong>مكتوبة بـ</strong> ولغة: الصفحة بلغة غير التي تستخدم بها BeanPool.</li>
+            <li><strong>قد تكون قديمة.</strong>، في مربع كهرماني: يرى كاتبها أو مالك أو مسؤول أن جزءًا منها ربما تغيّر. اقرأ الملاحظة تحته، وتحقق من المصادر.</li>
+        </ul>
+        <p>تنتهي كل صفحة بالسطر نفسه: &quot;المعرفة المحلية يكتبها الأعضاء. تحقق من المصدر قبل أن تعتمد عليها.&quot;</p>
+        <h2>هذا أفادني</h2>
+        <p>إن أفادتك صفحة، فاضغط <strong>👍 هذا أفادني</strong>. اضغط عليه مرة أخرى للتراجع. تعرض الصفحة عدد الأعضاء الذين أفادتهم، مثل <strong>أفادت 12</strong>، ولا تعرض من هم أبدًا. لا يمكنك الضغط عليه في صفحتك.</p>
+        <h2>دليل محلي</h2>
+        <p>العضو الذي كتب 3 صفحات موجودة الآن في تعلم، أفادت كلٌّ منها 3 أعضاء على الأقل، يظهر معه <strong>🗺️ دليل محلي</strong>: في سطر <strong>كتبها</strong> في صفحاته، وفي ملفه. لا تُحسب الصفحات التي جُمعت مع مساعد ذكي. ويزول إذا زالت صفحاته، أو إذا أُطفئ تعلم. إنه مجرد شكر: لا يعطي أي فاصوليا ولا يتيح لأحد أن يفعل شيئًا إضافيًا.</p>
+        <h2>شكر الكاتب</h2>
+        <p>تحت صفحة كتبها شخص آخر، اضغط على الزر الذي يحمل اسمه، مثل <strong>🫘 اشكر Ada</strong>. يفتح نموذج السجل العادي لإرسال الفاصوليا، والكاتب مختار وفيه ملاحظة جاهزة مثل <strong>شكرًا على «حافلة إلى البلدة»</strong>. غيّر المبلغ أو الملاحظة، ثم أرسلها كأي هدية من فاصولياك. لا يدفع أي شخص آخر شيئًا. لا يظهر الزر إلا حيث يستخدم مجتمعك الفاصوليا، ولا يظهر في صفحة جُمعت مع مساعد ذكي. انظر «إرسال هدية».</p>
+        <h2>اقتراح صفحة</h2>
+        <p>اضغط <strong>＋ اقترح معرفة</strong> أسفل تعلم، أو اختر <strong>📖 معرفة محلية</strong> في <strong>إضافة منشور</strong>. اكتب عن كيف يعمل شيء ما، أو أين تذهب أو من تتصل به: لا تكتب عن شخص خاص أبدًا، وبكلماتك أنت دائمًا.</p>
+        <ul>
+            <li><strong>العنوان</strong> و<strong>ما يجب معرفته</strong> مطلوبان: ضع الجواب أولًا ثم التفاصيل. اختر <strong>الموضوع</strong>.</li>
+            <li><strong>المكان</strong>، والروابط تحت <strong>أين يمكن للناس التحقق من هذا؟</strong> (حتى 5)، والوسوم والصورة اختيارية. أضف صورتك أنت فقط: ودونها تعرض الصفحة صورة لموضوعها.</li>
+            <li>اضغط <strong>أرسل إلى المسؤولين</strong>. لا يراها أحد غيرك حتى يفحصها المالك أو المسؤول.</li>
+        </ul>
+        <p>يمكن أن ينتظر لك 3 اقتراحات في الوقت نفسه، ويمكنك إرسال 5 في اليوم. ولتقترح، يجب أن يكون لملفك اسم وصورة، كما في النشر في السوق.</p>
+        <p>يصلك الرد إشعارًا: <strong>معرفتك المحلية أُضيفت</strong>، أو <strong>معرفتك المحلية لم تُضف</strong>، مع السبب وأي كلمات أضافها المالك أو المسؤول. ولا يقول الإشعار أبدًا من ردّ.</p>
+        <h2>اقتراحاتي</h2>
+        <p>حين يكون لديك شيء ينتظر، يعرض تعلم سطرًا مثل <strong>1 من اقتراحاتك ينتظر مسؤولًا ›</strong>. اضغط عليه لترى <strong>اقتراحاتي</strong>: يقول كل واحد <strong>جديد</strong> أو <strong>تصحيح</strong> ومنذ متى ينتظر. اضغط <strong>تراجع عنه</strong> لسحب اقتراح قبل الرد عليه. وتبقى الاقتراحات المردود عليها في القائمة 30 يومًا، مع علامة <strong>أُضيف</strong> أو <strong>لم يُضف</strong> والسبب.</p>
+        <h2>هل تغيّر شيء؟</h2>
+        <p>في أي صفحة، اضغط <strong>هل تغيّر شيء؟ اقترح تصحيحًا</strong>. قل تحت <strong>ما الذي تغيّر؟</strong> ما الذي اختلف الآن، مثل &quot;المكب مغلق أيام الاثنين منذ مارس&quot;، وغيّر الكلمات إن شئت، أو أرسل الملاحظة وحدها. يفحصها المالك أو المسؤول أولًا: وتبقى الصفحة كما هي إلى ذلك الحين. يمكن أن ينتظر لك تصحيح واحد لكل صفحة. ويصلك الرد: <strong>تصحيحك أُدخل</strong> أو <strong>تصحيحك لم يُستخدم</strong>.</p>
+        <p>ويمكن لكاتب الصفحة أيضًا أن يضغط <strong>وضع علامة قديمة</strong> ويذكر السبب. فيظهر المربع الكهرماني على الصفحة حتى يزيل المالك أو المسؤول العلامة.</p>
+        <h2>للمالكين والمسؤولين</h2>
+        <ul>
+            <li>ما تكتبه بنفسك يدخل تعلم فورًا: يقول الزر <strong>＋ إضافة معرفة محلية</strong>، ثم <strong>نشر</strong>. ويعلن النبض عنه.</li>
+            <li><strong>للفحص</strong> في تطبيق الويب: يعرض تعلم سطرًا مثل <strong>3 للفحص ›</strong>، ويخبر الجرس حين يقترح عضو شيئًا. افتح اقتراحًا لتراه كما سيراه الأعضاء. وفي التصحيح ترى ما تغيّر بجانب الصفحة كما هي الآن. ثم <strong>موافقة</strong>، أو <strong>تعديل أولًا</strong>، أو <strong>ليس هذا</strong> مع سبب. الموافقة على صفحة جديدة تضيفها إلى تعلم وتعلن عنها في النبض. ومسودة من مساعد ذكي تنتظر حتى تحدّد <strong>فتحت المصادر وهي تقول هذا.</strong></li>
+            <li>في أي صفحة: <strong>تعديل</strong> يغيّرها فورًا، و<strong>ما زالت صحيحة</strong> تؤكدها كما هي وتجعل <strong>تم الفحص</strong> هذا الشهر، و<strong>وضع علامة قديمة</strong> أو <strong>إزالة العلامة</strong> يضع المربع الكهرماني على الصفحة أو يزيله.</li>
+            <li>يسرد <strong>للفحص</strong> أيضًا الصفحات التي لم يؤكدها أحد منذ سنة، تحت <strong>لم تُفحص منذ سنة</strong>.</li>
+            <li>لحذف صفحة، افتح الإعدادات: تحت <strong>People &amp; Safety → Triage &amp; Moderation</strong>، اختر <strong>Local knowledge</strong> في <strong>Type Filter</strong> الخاص بقائمة المنشورات واحذفها.</li>
+        </ul>
+        <p>على الهاتف يأتي الفحص في تحديث لاحق: استخدم تطبيق الويب له.</p>
+        <h2>خطأ في صفحة</h2>
+        <p>اضغط <strong>🚩 إبلاغ</strong> أسفل الصفحة واختر السبب، كما في أي منشور. انظر &quot;الإبلاغ عن مشكلة&quot;. يطّلع عليها من يديرون مجتمعك، ويمكن للمالك أو المسؤول إزالة الصفحة.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="home.html"><strong>الرئيسية</strong><span>ما هي الرئيسية، والبطاقات التي تعرضها على الهاتف وفي تطبيق الويب، وكيفية إضافتها أو نقلها أو إزالتها، واختيار ما تهتم به، والخصوصية عند تسجيل الخروج.</span></a></li>
+            <li><a href="the-pulse.html"><strong>النبض</strong><span>ما ينشئه جيرانك ويشاركونه في أماكن أخرى، في موجز واحد.</span></a></li>
+            <li><a href="browsing-the-market.html"><strong>تصفح السوق</strong><span>ابحث عن العروض والطلبات باستخدام البحث، والتصنيفات، والمسافة.</span></a></li>
+            <li><a href="reporting.html"><strong>الإبلاغ عن مشكلة</strong><span>أخبر مشرفي مجتمعك عن منشور، أو فعالية، أو منشور نبض، أو مشروع، أو مؤسسة.</span></a></li>
+            <li><a href="admins-ai-assistants.html"><strong>عندما يستخدم المشرف مساعدًا ذكيًا</strong><span>ما يمكن لمساعد الذكاء الاصطناعي الخاص بالمالك أو المشرف قراءته عنك، وما لا يراه أبدًا، ومن يتلقاه.</span></a></li>
+            <li><a href="gifts.html"><strong>إرسال هدية</strong><span>أرسل فاصوليا إلى شخص ما، دون معاملة تجارية.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

@@ -168,6 +168,10 @@ target_loopback_field() {
 
 # The awk below runs on the servers (mawk on Ubuntu) as well as here, so it keeps to POSIX awk: [ \t] for blanks, no {n}.
 # A port line is a list item under a `ports:` key; its value is what follows the dash, without quotes or a trailing comment.
+# The list may be indented under the key or sit at the key's own indent (YAML's compact form, `ports:` then `- "80:8080"`
+# straight below it), so a line at the key's indent that starts with a dash is still in the list. The list ends only at a
+# line indented less than the key, or at the key's indent with no dash. Both awks use that same rule, word for word, so the
+# rewrite reaches every line the check reads.
 
 # ports_on_loopback <compose file>
 # Every published port pair without an address ("8082:8080", '8082:8080' or 8082:8080, with /tcp or /udp, ranges too) gains
@@ -183,7 +187,7 @@ ports_on_loopback() {
       function indent_of(s) { match(s, /^[ \t]*/); return RLENGTH }
       {
         line = $0; code = code_of(line)
-        if (inports && code !~ /^[ \t]*$/ && indent_of(code) <= portsind) inports = 0
+        if (inports && code !~ /^[ \t]*$/ && (indent_of(code) < portsind || (indent_of(code) == portsind && code !~ /^[ \t]*-/))) inports = 0
         if (inports && code ~ /^[ \t]*-[ \t]+/) {
           val = code; sub(/^[ \t]*-[ \t]+/, "", val); sub(/[ \t]+$/, "", val)
           q = substr(val, 1, 1)
@@ -208,7 +212,8 @@ ports_on_loopback() {
 # Only reads. Returns 0 when every port the file publishes is on 127.0.0.1 (no port at all counts: then nothing reaches the
 # server through Docker's gateway but its own host). Anything it cannot read as that fails closed and is printed, with its
 # line number: a port on another address or none, a port in a form it does not know (long syntax, an inline list, a
-# variable), network_mode (host networking publishes everything), and extends or include (ports from another file).
+# variable, an alias, a tag), network_mode or the host's own network (host networking publishes everything), extends or
+# include (ports from another file), and any escape in a double-quoted name or value (an escape can spell any of those words).
 compose_ports_all_loopback() {
   local file=$1
   [ -f "$file" ] || { echo "   $file is not there."; return 1; }
@@ -219,7 +224,8 @@ compose_ports_all_loopback() {
     {
       code = code_of($0)
       if (code ~ /^[ \t]*$/) next
-      if (inports && indent_of(code) <= portsind) inports = 0
+      if (code ~ /"[^"]*\\/) { bad("an escape in quotes, which can spell a word this check looks for"); next }
+      if (inports && (indent_of(code) < portsind || (indent_of(code) == portsind && code !~ /^[ \t]*-/))) inports = 0
       if (inports) {
         if (code !~ /^[ \t]*-[ \t]+/) { bad("not a port this check can read"); next }
         val = code; sub(/^[ \t]*-[ \t]+/, "", val); sub(/[ \t]+$/, "", val)
@@ -234,7 +240,11 @@ compose_ports_all_loopback() {
         inports = 1; portsind = indent_of(code); next
       }
       if (code ~ /(^|[^A-Za-z0-9_])ports([^A-Za-z0-9_]|$)/) { bad("ports named where this check cannot read them"); next }
-      if (code ~ /^[ \t]*(-[ \t]+)?["'\'']?(network_mode|extends|include)["'\'']?[ \t]*:/) bad("this can publish ports this file does not list")
+      if (code ~ /(^|[^A-Za-z0-9_])(network_mode|extends|include)([^A-Za-z0-9_]|$)/) { bad("this can publish ports this file does not list"); next }
+      # `network: host` is only the network of the build (compose refuses `network` on a service). Any other host is the
+      # network or a namespace of the host itself, which a service can join through networks: as well as network_mode.
+      if (code ~ /^[ \t]*["'\'']?network["'\'']?[ \t]*:[ \t]*["'\'']?host["'\'']?[ \t]*$/) next
+      if (code ~ /(^|[^A-Za-z0-9_.-])host([^A-Za-z0-9_.-]|$)/) bad("the network of the host itself, where no port is held to 127.0.0.1")
     }
     END { exit failed ? 1 : 0 }' "$file"
 }
@@ -244,8 +254,25 @@ compose_ports_all_loopback() {
 # BEANPOOL_PORTS_ON_LOOPBACK=yes for beanpool-node. deploy.sh calls it only after ports_on_loopback passed on the file it is
 # about to start. It never replaces an override that is already there (the repo tracks none; one that came with the code
 # would need this step to add to it instead): it says so and returns 1, and the server is told nothing.
+# The same when docker compose might start from another file than the one that was checked: another compose file in the
+# folder (compose.yaml wins over docker-compose.yml, and the first override found is the one read), or a .env that names
+# COMPOSE_FILE (or that it cannot read), as compose takes COMPOSE_FILE from the folder's .env.
 write_loopback_override() {
-  local f="$1/docker-compose.override.yml" tmp
+  local f="$1/docker-compose.override.yml" tmp other
+  for other in compose.yaml compose.yml docker-compose.yaml compose.override.yml compose.override.yaml docker-compose.override.yaml; do
+    if [ -e "$1/$other" ] || [ -L "$1/$other" ]; then
+      echo "   $1/$other is there too: docker compose could start from it instead of the file that was checked."
+      return 1
+    fi
+  done
+  if [ -e "$1/.env" ] || [ -L "$1/.env" ]; then
+    sudo grep -q COMPOSE_FILE "$1/.env"
+    case $? in
+      1) ;;
+      0) echo "   $1/.env names COMPOSE_FILE: docker compose could start from other files than the one that was checked."; return 1 ;;
+      *) echo "   Could not read $1/.env to see whether it names COMPOSE_FILE."; return 1 ;;
+    esac
+  fi
   if [ -e "$f" ] || [ -L "$f" ]; then
     echo "   $f is already there: deploy.sh neither replaces it nor adds to it."
     return 1

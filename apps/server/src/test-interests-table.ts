@@ -291,12 +291,9 @@ async function main(): Promise<void> {
     assertAll(oldRuleFails, oldRuleCells, 'and a category star is starred exactly as before themes: its category, normalised, and nothing else');
     const everyStar = makeIdentity('Every', { stars: [...INTEREST_IDS] });
     const allFails: string[] = [];
+    // Every star held, the control is starred too (its own category), so only the notice is asked here.
     for (const sample of SAMPLES) {
-        subjectsAre(sample.category, sample.tags);
-        controlsUnstarredFor([]);
-        const got = await threeAnswers(everyStar, sample.category, sample.tags);
-        // Every star held: the control is starred too (its own category), so the subject keeps the read's order below it.
-        if (!got.told) allFails.push(`not told of ${show(sample)}`);
+        if (!asked.askedRecipients(need(sample.category, sample.tags)).includes(everyStar.pubKeyHex)) allFails.push(`not told of ${show(sample)}`);
     }
     assertAll(allFails, SAMPLES.length, 'a member with every star is told of every sample Need');
 

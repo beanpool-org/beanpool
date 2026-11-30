@@ -180,7 +180,7 @@ const CHAT_LINES = 3;
 const MONTH_LINES = 200;
 /** The listings a saved search shows, then "N more" (the card frame's design §4). */
 const SEARCH_ITEMS = 4;
-/** The newest listings the Market card chooses its few from (starred categories first), and counts in `total14d`. */
+/** The newest listings the Market card chooses its few from (the reader's stars first), and counts in `total14d`. */
 const MARKET_POOL = 40;
 /** "Asked near you": the rows it shows, and the open Needs it chooses them from (the reader's stars first, then the newest). */
 const ASKED_ITEMS = 5;
@@ -1230,7 +1230,8 @@ function marketCard(c: Ctx): HomeCards['market'] | undefined {
 
 /**
  * "Asked near you" (DESIGN-cold-start-trades-fable.md §2.4, slice N1): the open Needs of the community the reader did not
- * write, the reader's starred categories first and the newest first within each, five rows, each the Market card's fields.
+ * write, the reader's stars first (core's rule: by category or tag) and the newest first within each, five rows, each the
+ * Market card's fields.
  * The one listing a newcomer can answer with nothing (no Offer, no Beans, no confirmation), so it is the card's whole point.
  *
  * Only real, open, local Needs: `status` active (a Need already answered is `pending`), no copy a member made of a listing

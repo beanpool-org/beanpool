@@ -453,8 +453,8 @@ export interface NodeFeatures {
      *  under Shared outside. Absent (the global community, a community that turned it off, a server from before it): the
      *  apps offer only the members' link, as before. */
     shareOutside?: true;
-    /** Present, and true, only where this community tells a member when a neighbour posts a Need in a category they
-     *  starred (`market.asked`, engine/asked-push.ts; core askedPushSent: a local community with Beans on). The apps say
+    /** Present, and true, only where this community tells a member when a neighbour posts a Need they starred (its
+     *  category, or a theme one of its tags sits under) (`market.asked`, engine/asked-push.ts; core askedPushSent: a local community with Beans on). The apps say
      *  so on the What are you into? card and show its switch (`notify_asked`) in Settings → Notifications only here: a
      *  server from before it sends no such push and refuses the key. */
     askedPush?: true;

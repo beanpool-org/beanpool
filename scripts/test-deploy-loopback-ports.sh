@@ -535,8 +535,86 @@ services:
     network: host
     ports:
       - "{L}80:8080"
+@@ 1 open - | ports in a flow mapping, behind a ' #' inside a quoted value
+services:
+  beanpool-node: { image: "nginx #", ports: ["8082:8080"] }
+@@ 1 open - | host networking in a flow mapping, behind a ' #' inside a quoted value
+services:
+  beanpool-node: { image: 'nginx #', network_mode: host }
+@@ 1 open - | the host's network named through a variable in a flow mapping
+services:
+  beanpool-node:
+    image: nginx
+    ports:
+      - "{L}8082:8080"
+    networks: [h]
+networks: { h: { external: true, name: "${N:-host}" } }
+@@ 1 open - | the host's network named through a variable on the line after name:
+services:
+  beanpool-node:
+    image: nginx
+    ports:
+      - "{L}8082:8080"
+    networks:
+      - h
+networks:
+  h:
+    external: true
+    name:
+      "${N:-host}"
+@@ 1 open - | the host's network named through a variable behind an explicit ? name
+services:
+  beanpool-node:
+    image: nginx
+    ports:
+      - "{L}8082:8080"
+    networks:
+      - h
+networks:
+  h:
+    external: true
+    ? name
+    : "${N:-host}"
+@@ 0 closed - | a variable in image: and in environment items, indented and compact, as the repo's file has them
+services:
+  a:
+    image: ghcr.io/x/y:${TAG:-latest}
+    ports:
+      - "{L}80:8080"
+    environment:
+      - A=${A:-}
+      - B=--x=${B:-512} --y=/data --z
+  b:
+    image: x
+    environment:
+    - C=${C:-}
+@@ 1 closed - | a variable anywhere else (a volume), which the check does not read
+services:
+  a:
+    image: x
+    ports:
+      - "{L}80:8080"
+    volumes:
+      - ${D:-./data}:/data
+@@ 1 closed - | a value on the line after its key, which the check does not read
+services:
+  a:
+    image:
+      x
+    ports:
+      - "{L}80:8080"
+@@ 1 closed - | a block scalar, which the check does not read
+services:
+  a:
+    image: x
+    command: |
+      run
+    ports:
+      - "{L}80:8080"
 @@ 0 invalid - | an empty file
 ROWS
+  # The repo's own docker-compose.yml, as it is: every port gains 127.0.0.1: and it passes, as the deploy cells above say.
+  { echo "@@ 0 closed - | the repo's own docker-compose.yml"; sed -E 's/^( *- ")([0-9]+:[0-9]+")/\1{L}\2/' "$COMPOSE_SRC"; } >> "$ROWS_FILE"
   # Read the rows into arrays.
   R_RC=(); R_CV=(); R_FL=(); R_NAME=(); R_BODY=(); n=-1
   while IFS= read -r l; do

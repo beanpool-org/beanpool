@@ -210,22 +210,41 @@ ports_on_loopback() {
 
 # compose_ports_all_loopback <compose file>
 # Only reads. Returns 0 when every port the file publishes is on 127.0.0.1 (no port at all counts: then nothing reaches the
-# server through Docker's gateway but its own host). Anything it cannot read as that fails closed and is printed, with its
-# line number: a port on another address or none, a port in a form it does not know (long syntax, an inline list, a
-# variable, an alias, a tag), network_mode or the host's own network (host networking publishes everything), extends or
-# include (ports from another file), and any escape in a double-quoted name or value (an escape can spell any of those words).
+# server through Docker's gateway but its own host). It reads only the block-style shapes the repo's docker-compose.yml is
+# made of, so it fails closed on every line it does not positively recognise, and prints it with its line number:
+#   - a comment or a blank line;
+#   - a key (plain, quoted, or the merge key <<), then nothing, an anchor, an alias or one scalar (plain with no blank,
+#     or quoted as a whole);
+#   - a list item holding one scalar, or under environment: a NAME=... item, which runs to the end of its line.
+# Not read, so refused: any flow collection ({ } or [ ], but for `ports: []`), a variable anywhere but in image: and an
+# environment item (elsewhere one can name the host's own network), a value on the line after its key, an explicit ? key,
+# block scalars, tags, a tab, a carriage return or a byte outside plain ASCII, and any escape in a double-quoted name or
+# value (an escape can spell any word this check looks for). Among the shapes it reads it also refuses a port on another
+# address or none, a port in a form it does not know (long syntax, a variable, an alias, a tag), network_mode or the host's
+# own network (host networking publishes everything), and extends or include (ports from another file).
+# The comment cut is sound because flow style is refused: in block style a ' #' ends a plain scalar where YAML ends it, and
+# one inside a quoted value leaves that quote open, which no shape here reads.
 compose_ports_all_loopback() {
   local file=$1
   [ -f "$file" ] || { echo "   $file is not there."; return 1; }
-  awk '
+  LC_ALL=C awk '
     function code_of(s) { sub(/^[ \t]*#.*/, "", s); sub(/[ \t]+#.*$/, "", s); return s }
     function indent_of(s) { match(s, /^[ \t]*/); return RLENGTH }
     function bad(why) { printf "   line %d: %s: %s\n", NR, why, $0; failed = 1 }
+    # One scalar as the repo writes them: plain (no blank, nothing YAML reads as an indicator first, no colon last), or
+    # quoted as a whole.
+    function scalar(v) {
+      return v ~ /^[A-Za-z0-9_.\/]([A-Za-z0-9_.\/@+=:-]*[A-Za-z0-9_.\/@+=-])?$/ || v ~ /^"[^"]*"$/ || v ~ /^'\''([^'\'']|'\'''\'')*'\''$/
+    }
+    # A line with each variable (${...}, $NAME, $$) made a plain letter: what is left is what YAML reads around them.
+    function novars(s) { gsub(/[$][$]/, "v", s); gsub(/[$][A-Za-z_][A-Za-z0-9_]*/, "v", s); while (sub(/[$][{][^${}]*[}]/, "v", s)) ; return s }
     {
       code = code_of($0)
       if (code ~ /^[ \t]*$/) next
+      if (code ~ /[^ -~]/) { bad("a tab, a carriage return or a byte outside plain ASCII, which this check does not read"); next }
       if (code ~ /"[^"]*\\/) { bad("an escape in quotes, which can spell a word this check looks for"); next }
       if (inports && (indent_of(code) < portsind || (indent_of(code) == portsind && code !~ /^[ \t]*-/))) inports = 0
+      if (inenv && (indent_of(code) < envind || (indent_of(code) == envind && code !~ /^[ \t]*-/))) inenv = 0
       if (inports) {
         if (code !~ /^[ \t]*-[ \t]+/) { bad("not a port this check can read"); next }
         val = code; sub(/^[ \t]*-[ \t]+/, "", val); sub(/[ \t]+$/, "", val)
@@ -245,7 +264,39 @@ compose_ports_all_loopback() {
       # network or a namespace of the host itself, which a service can join through networks: as well as network_mode.
       if (code ~ /^[ \t]*["'\'']?network["'\'']?[ \t]*:[ \t]*["'\'']?host["'\'']?[ \t]*$/) next
       if (code ~ /(^|[^A-Za-z0-9_.-])host([^A-Za-z0-9_.-]|$)/) { bad("the network of the host itself, where no port is held to 127.0.0.1"); next }
-      if (code ~ /^[ \t]*(-[ \t]+)?["'\'']?name["'\'']?[ \t]*:.*[$]/) bad("a name from a variable, which can be the network of the host itself")
+      # A variable only where the repo has them: image: and an environment item. Anywhere else one can name anything, the
+      # host'\''s own network included, and YAML hides it however the line is spelled.
+      isimage = (code ~ /^[ \t]*("image"|'\''image'\''|image):[ \t]/)
+      isenv = (inenv && code ~ /^[ \t]*-[ \t]+[A-Za-z_][A-Za-z0-9_]*=/)
+      t = code
+      if (t ~ /[$]/) {
+        if (!isimage && !isenv) { bad("a variable outside image: and environment items, where it can name the host'\''s own network"); next }
+        t = novars(t)
+        if (t ~ /[$]/) { bad("a variable this check does not read"); next }
+      }
+      if (t ~ /[{}]/ || index(t, "[") || index(t, "]")) { bad("a flow collection ({ } or [ ]), which this check does not read"); next }
+      # From here, only the block-style shapes the repo'\''s docker-compose.yml is made of.
+      if (match(t, /^[ \t]*(<<|[A-Za-z0-9_][A-Za-z0-9_.-]*|"[A-Za-z0-9_][A-Za-z0-9_.-]*"|'\''[A-Za-z0-9_][A-Za-z0-9_.-]*'\''):([ \t]|$)/)) {
+        key = t; sub(/^[ \t]*/, "", key); sub(/:.*$/, "", key); gsub(/["'\'']/, "", key)
+        val = substr(t, RSTART + RLENGTH); sub(/^[ \t]+/, "", val); sub(/[ \t]+$/, "", val)
+        # A colon and a blank inside a variable on the image: line: YAML reads its own way there, so it is not read.
+        raw = code; sub(/^[^:]*:/, "", raw)
+        if (t != code && raw ~ /:([ \t]|$)/) { bad("a variable this check does not read"); next }
+        if (val != "" && val !~ /^[&*][A-Za-z0-9_.-]+$/ && !scalar(val)) { bad("a value this check does not read"); next }
+        if (key == "environment" && val == "") { inenv = 1; envind = indent_of(code) }
+        next
+      }
+      if (t ~ /^[ \t]*-[ \t]+/) {
+        val = t; sub(/^[ \t]*-[ \t]+/, "", val); sub(/[ \t]+$/, "", val)
+        if (isenv) {
+          raw = code; sub(/^[ \t]*-[ \t]+/, "", raw)
+          if (raw ~ /:([ \t]|$)/) bad("an environment item YAML reads as a key")
+          next
+        }
+        if (!scalar(val)) bad("a list item this check does not read")
+        next
+      }
+      bad("a line this check does not read")
     }
     END { exit failed ? 1 : 0 }' "$file"
 }

@@ -241,7 +241,7 @@ import { HOME_CARD_PADDING_DP } from '../../components/home/HomeParts';
 import { EDGE_DP } from '../arrange-drag';
 import { KNOCKS_STORE_KEY, NOTIFICATION_PERMISSION_STORE_KEY, homeAnswerStoreKey, homeHintStoreKey, homeLayoutPhoneOnlySentStoreKey, homeLayoutPhoneOnlyStoreKey, homeLayoutStoreKey, homeTipsStoreKey, homeWelcomePartStoreKey } from '../storage-keys';
 import { HOME_TIPS, localDay, skyToday, translateV1 } from '@beanpool/core';
-import { setLanguage, type UiLang } from '@beanpool/core';
+import { INTEREST_IDS, setLanguage, type UiLang } from '@beanpool/core';
 import { LanguageProvider } from '../../components/LanguageProvider';
 import { AccessibilityInfo, Alert, AppState, DeviceEventEmitter } from 'react-native';
 import { HOME_SAFETY_POLL_MS, SKY_NO_PLACE_LINE, decideOnNode, mergeNeeds, type HomeAnswer } from '../home-cards';
@@ -790,6 +790,38 @@ describe('tailoring: the "…" menu, Arrange, interests', () => {
         await settle(3);
         expect(marketOrder()).toEqual(['p2', 'p3', 'p1']);
         expect(JSON.parse(mem.store.get('bp_fav_categories')!)).toEqual(['food', 'labour']);
+    });
+
+    // #3408 slice I4: the chips are what the community keeps (`features.interestIds`, I2), and a theme star orders by tags.
+    it("a community that keeps all 22 draws all 22 in the picker's order; a Music star brings the guitar lesson filed under Education to the top", async () => {
+        const chips = () => Array.from(document.querySelectorAll('[data-testid^="home-interest-"]')).map(e => e.getAttribute('data-testid')!.replace('home-interest-', ''));
+        const base = localMember();
+        const guitar = { id: 'p3', type: 'offer' as const, title: 'Guitar lessons', category: 'education', photoUrl: null, tags: ['arts.music.guitar'] };
+        node.answer = {
+            ...base, features: { ...base.features, interestIds: [...INTEREST_IDS] } as HomeAnswer['features'],
+            cards: { ...base.cards, market: { ...base.cards.market!, items: [base.cards.market!.items[0], base.cards.market!.items[1], guitar] } },
+        };
+        await render();
+        expect(chips()).toEqual([...INTEREST_IDS]);
+        expect(marketOrder()).toEqual(['p1', 'p2', 'p3']);
+        node.hang = true;
+        await act(async () => { (document.querySelector('[data-testid="home-interest-music"]') as HTMLElement).click(); });
+        await settle(3);
+        expect(marketOrder()).toEqual(['p3', 'p1', 'p2']);
+        expect(JSON.parse(mem.store.get('bp_fav_categories')!)).toEqual(['music']);
+        // Sport is no star of the guitar's: the order the node sent (nothing starred on the card).
+        await act(async () => { (document.querySelector('[data-testid="home-interest-music"]') as HTMLElement).click(); });
+        await act(async () => { (document.querySelector('[data-testid="home-interest-sport"]') as HTMLElement).click(); });
+        await settle(3);
+        expect(marketOrder()).toEqual(['p1', 'p2', 'p3']);
+    });
+
+    it("a community from before it (1.4.7, no interestIds) draws the Market's 17, Mindset among them, and no theme a star of which it would drop", async () => {
+        const chips = () => Array.from(document.querySelectorAll('[data-testid^="home-interest-"]')).map(e => e.getAttribute('data-testid')!.replace('home-interest-', ''));
+        await render();
+        expect(chips()).toHaveLength(17);
+        expect(chips()).toContain('mindset');
+        for (const theme of ['music', 'sport', 'fun', 'clothing', 'culture']) expect(chips()).not.toContain(theme);
     });
 
     it("What are you into? says we'll tell you when a neighbour asks only where the community says askedPush (cold start N3) and the phone allows notifications (N2b)", async () => {

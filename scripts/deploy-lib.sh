@@ -143,6 +143,126 @@ first_password_notice() {
   echo "   It sets the community's address, then shows the claim code and a QR code: scan it with your phone, or open BeanPool, then Find a community, type the address and tap Claim ‹name›."
 }
 
+# PORTS ON 127.0.0.1 (Marty, 30 Nov 2026; scratch/fable-design/DESIGN-proxy-trust-safe-default-fable.md section 10). A server
+# reached through a tunnel on its own host (cloudflared dialling 127.0.0.1:<port>) sees that tunnel arrive from Docker's
+# gateway, and so does anyone who reaches a port published on every address (over IPv6, or from another container). A target
+# line in deploy-targets.conf that ends in a 7th field, `loopback`, says that server is reached only through its host's own
+# tunnel: deploy.sh then puts every published port on 127.0.0.1 and, only once the file it is about to start says so for
+# every port, tells the server in docker-compose.override.yml (BEANPOOL_PORTS_ON_LOOPBACK=yes). It never creates or edits a
+# .env for this, so a server with no .env needs none. Without the field, deploy.sh does what it always did, byte for byte.
+# scripts/test-deploy-loopback-ports.sh holds deploy.sh to that, branch by branch.
+
+# target_loopback_field <target line>
+# The line's 7th field: prints `loopback` or nothing. Anything else there, or an 8th field, returns 1, so a typo stops the
+# deploy before any server is contacted instead of leaving the ports open on a server its operator thinks is closed.
+target_loopback_field() {
+  local field rest
+  field=$(printf '%s\n' "$1" | cut -d: -f7 | tr -d '[:space:]')
+  rest=$(printf '%s\n' "$1" | cut -d: -f8-)
+  [ -z "$rest" ] || return 1
+  case "$field" in
+    ''|loopback) printf '%s' "$field" ;;
+    *) return 1 ;;
+  esac
+}
+
+# The awk below runs on the servers (mawk on Ubuntu) as well as here, so it keeps to POSIX awk: [ \t] for blanks, no {n}.
+# A port line is a list item under a `ports:` key; its value is what follows the dash, without quotes or a trailing comment.
+
+# ports_on_loopback <compose file>
+# Every published port pair without an address ("8082:8080", '8082:8080' or 8082:8080, with /tcp or /udp, ranges too) gains
+# 127.0.0.1: in place, under every ports: key in the file; every other byte stays as it was. A port that already names an
+# address keeps it. Then the file is checked (compose_ports_all_loopback): returns 0 only if every port it publishes is on
+# 127.0.0.1, and otherwise prints why and returns 1.
+ports_on_loopback() {
+  local file=$1 tmp
+  [ -f "$file" ] || { echo "   $file is not there."; return 1; }
+  tmp="$file.loopback-tmp"
+  if ! cp -p "$file" "$tmp" || ! awk '
+      function code_of(s) { sub(/^[ \t]*#.*/, "", s); sub(/[ \t]+#.*$/, "", s); return s }
+      function indent_of(s) { match(s, /^[ \t]*/); return RLENGTH }
+      {
+        line = $0; code = code_of(line)
+        if (inports && code !~ /^[ \t]*$/ && indent_of(code) <= portsind) inports = 0
+        if (inports && code ~ /^[ \t]*-[ \t]+/) {
+          val = code; sub(/^[ \t]*-[ \t]+/, "", val); sub(/[ \t]+$/, "", val)
+          q = substr(val, 1, 1)
+          if ((q == "\"" || q == "'\''") && length(val) >= 2 && substr(val, length(val), 1) == q) val = substr(val, 2, length(val) - 2)
+          else q = ""
+          if (val ~ /^[0-9]+(-[0-9]+)?:[0-9]+(-[0-9]+)?(\/(tcp|udp|sctp))?$/) {
+            match(line, /^[ \t]*-[ \t]+/); at = RLENGTH + length(q)
+            line = substr(line, 1, at) "127.0.0.1:" substr(line, at + 1)
+          }
+        }
+        if (code ~ /^[ \t]*["'\'']?ports["'\'']?[ \t]*:/) { inports = 1; portsind = indent_of(code) }
+        print line
+      }' "$file" > "$tmp" || ! mv -f "$tmp" "$file"; then
+    rm -f "$tmp"
+    echo "   Could not rewrite the ports in $file."
+    return 1
+  fi
+  compose_ports_all_loopback "$file"
+}
+
+# compose_ports_all_loopback <compose file>
+# Only reads. Returns 0 when every port the file publishes is on 127.0.0.1 (no port at all counts: then nothing reaches the
+# server through Docker's gateway but its own host). Anything it cannot read as that fails closed and is printed, with its
+# line number: a port on another address or none, a port in a form it does not know (long syntax, an inline list, a
+# variable), network_mode (host networking publishes everything), and extends or include (ports from another file).
+compose_ports_all_loopback() {
+  local file=$1
+  [ -f "$file" ] || { echo "   $file is not there."; return 1; }
+  awk '
+    function code_of(s) { sub(/^[ \t]*#.*/, "", s); sub(/[ \t]+#.*$/, "", s); return s }
+    function indent_of(s) { match(s, /^[ \t]*/); return RLENGTH }
+    function bad(why) { printf "   line %d: %s: %s\n", NR, why, $0; failed = 1 }
+    {
+      code = code_of($0)
+      if (code ~ /^[ \t]*$/) next
+      if (inports && indent_of(code) <= portsind) inports = 0
+      if (inports) {
+        if (code !~ /^[ \t]*-[ \t]+/) { bad("not a port this check can read"); next }
+        val = code; sub(/^[ \t]*-[ \t]+/, "", val); sub(/[ \t]+$/, "", val)
+        q = substr(val, 1, 1)
+        if ((q == "\"" || q == "'\''") && length(val) >= 2 && substr(val, length(val), 1) == q) val = substr(val, 2, length(val) - 2)
+        if (val !~ /^127\.0\.0\.1:[0-9]+(-[0-9]+)?:[0-9]+(-[0-9]+)?(\/(tcp|udp|sctp))?$/) bad("a port not on 127.0.0.1")
+        next
+      }
+      if (code ~ /^[ \t]*["'\'']?ports["'\'']?[ \t]*:/) {
+        rest = code; sub(/^[ \t]*["'\'']?ports["'\'']?[ \t]*:[ \t]*/, "", rest)
+        if (rest != "" && rest != "[]") bad("ports given in a form this check can read only as a list")
+        inports = 1; portsind = indent_of(code); next
+      }
+      if (code ~ /(^|[^A-Za-z0-9_])ports([^A-Za-z0-9_]|$)/) { bad("ports named where this check cannot read them"); next }
+      if (code ~ /^[ \t]*(-[ \t]+)?["'\'']?(network_mode|extends|include)["'\'']?[ \t]*:/) bad("this can publish ports this file does not list")
+    }
+    END { exit failed ? 1 : 0 }' "$file"
+}
+
+# write_loopback_override <project dir>
+# Writes <project dir>/docker-compose.override.yml, which docker compose reads beside docker-compose.yml, holding only
+# BEANPOOL_PORTS_ON_LOOPBACK=yes for beanpool-node. deploy.sh calls it only after ports_on_loopback passed on the file it is
+# about to start. It never replaces an override that is already there (the repo tracks none; one that came with the code
+# would need this step to add to it instead): it says so and returns 1, and the server is told nothing.
+write_loopback_override() {
+  local f="$1/docker-compose.override.yml" tmp
+  if [ -e "$f" ] || [ -L "$f" ]; then
+    echo "   $f is already there: deploy.sh neither replaces it nor adds to it."
+    return 1
+  fi
+  tmp="$1/.docker-compose.override.yml.loopback-tmp"
+  if ! printf '%s\n' \
+      '# Written by deploy.sh at this deploy, after it put every port in docker-compose.yml on 127.0.0.1 and checked it.' \
+      'services:' \
+      '  beanpool-node:' \
+      '    environment:' \
+      '      - BEANPOOL_PORTS_ON_LOOPBACK=yes' > "$tmp" || ! mv -f "$tmp" "$f"; then
+    rm -f "$tmp"
+    echo "   Could not write $f."
+    return 1
+  fi
+}
+
 # COPIES OF A NODE'S DATA. deploy.sh parks data/ at <home>/beanpool-data-backup-<DIR> and .env at
 # <home>/beanpool-env-backup-<DIR> while it replaces the project dir, and moves both back before the node starts. On
 # 2026-09-28 two deploys of test ran at once: the first parked data/; the second took the parked copy for a leftover, set it

@@ -80,14 +80,18 @@ function sample(key: string, type: string): unknown {
     if (type === 'number') return 3;
     if (type === 'Door') return 'admins';
     if (type.replace(/\s+/g, ' ') === '{ radiusKm: number; max: number }') return { radiusKm: 25, max: 100 };
+    if (type === 'readonly string[]' || type === 'string[]') return ['food', 'music'];
     throw new Error(`the server's \`${key}\` is a ${type}: a shape the phone's readNodeProfile and this guard don't know yet`);
 }
 
 /**
- * Switches the server sends that the phone deliberately does not keep, each with its reason. Empty: the phone keeps
- * every one. A new entry needs a reason a reviewer can check.
+ * Switches the server sends that the phone deliberately does not keep, each with its reason. A new entry needs a
+ * reason a reviewer can check.
  */
-const DELIBERATELY_NOT_KEPT: Record<string, string> = {};
+const DELIBERATELY_NOT_KEPT: Record<string, string> = {
+    // #3408 slice I2 sends it; slice I4 makes the phone read it and takes this entry out.
+    interestIds: 'the phone draws its interest chips from core interestsShown in I4; until then it shows the 17 categories and ignores the list',
+};
 
 /** Keys the phone keeps among its features that the server says beside `features`, with where the server says each. */
 const SAID_BESIDE: Record<string, { file: string; says: RegExp }> = {

@@ -208,7 +208,7 @@ async function main() {
     assert(head.status === 200 && encoding(head) === undefined, `HEAD: ${head.status}, no encoding (${encoding(head)})`);
     const ranged = await ask(SYNC, alice, { 'Accept-Encoding': 'gzip', Range: 'bytes=0-99' });
     assert(encoding(ranged) === undefined, `a range request is not encoded (${ranged.status}, ${encoding(ranged)})`);
-    const small = await ask('/api/community/info', null, { 'Accept-Encoding': 'gzip' });
+    const small = await ask('/api/community/health', null, { 'Accept-Encoding': 'gzip' });
     assert(small.status === 200 && small.bytes.length < 1024 && encoding(small) === undefined,
         `a small answer stays plain (${small.status}, ${small.bytes.length} bytes, ${encoding(small)})`);
 
@@ -216,8 +216,8 @@ async function main() {
     for (const [what, path, id, enc] of [
         ['the activity feed, read with gzip', '/api/activity/feed', alice, { 'Accept-Encoding': 'gzip' }],
         ['the activity feed, read without', '/api/activity/feed', alice, {}],
-        ['a small answer, read with gzip', '/api/community/info', null, { 'Accept-Encoding': 'gzip' }],
-        ['a small answer, read without', '/api/community/info', null, {}],
+        ['a small answer, read with gzip', '/api/community/health', null, { 'Accept-Encoding': 'gzip' }],
+        ['a small answer, read without', '/api/community/health', null, {}],
         ['a member\'s conversation list, read with gzip', `/api/messages/conversations/${alice.pubKeyHex}`, alice, { 'Accept-Encoding': 'gzip' }],
         ['a member\'s conversation list, read without', `/api/messages/conversations/${alice.pubKeyHex}`, alice, {}],
         ['a heavy read (an object), read with gzip', '/api/groups?limit=100', alice, { 'Accept-Encoding': 'gzip' }],

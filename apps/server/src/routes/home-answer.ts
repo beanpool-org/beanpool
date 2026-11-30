@@ -70,7 +70,7 @@
  * under 8 KB gzipped and 24 KB raw (DESIGN-home-wide-and-content-fable.md §2 "Budget").
  */
 import {
-    NEAR_COMMUNITY_KM, PRICING_CATEGORIES, avatarUrlOf, cardSettings, compareForAsk, homeChatPicked, normalizeCategory, readChatSettings, readDecideSettings,
+    NEAR_COMMUNITY_KM, avatarUrlOf, cardSettings, compareForAsk, copiedPostTags, homeChatPicked, readChatSettings, readDecideSettings, starredFirst,
     readHomeLayout as readFrameLayout, readSearchSettings, searchTermsFor, HOME_DECIDE_ROWS, HOME_FRAME_LIMITS, dealsNeedingMe, standingNeedsLines,
     openDeals as coreOpenDeals, pinLive, PINS_MAX, type HomeCardInstance, type HomeChatCard, type HomeChatLine, type HomeLayoutV2, type HomeSearchSettings,
     type ShopCounts, type TourRecord, HUNDREDTHS_PER_BEAN, knowledgeToCheckLine, wordsFor, decidePollOrder, firstStepsOver, homeCardType, type HomeNodeFacts,
@@ -105,7 +105,7 @@ import { checksKnowledge, learnHomeRows, showingTo } from '../engine/knowledge.j
 import { listKeptNotices } from '../engine/kept-notices.js';
 import { probationRuleSet, probationSummary, type ProbationSummary } from '../engine/probation.js';
 import { readMemberArea } from '../engine/member-area.js';
-import { getInterestsUpdatedAt, getTourRecord, hasKeptWords, hasSawLedger } from '../engine/home-preferences.js';
+import { getInterests, getInterestsUpdatedAt, getTourRecord, hasKeptWords, hasSawLedger } from '../engine/home-preferences.js';
 import { invitedByOf, wayBackOf, type InvitedBy, type WayBack } from '../engine/way-back.js';
 import { standbyWritesNothing } from '../config/node-role.js';
 import { canReadEventThread, chatHiddenFrom, getEventThreadMessages, isEventThreadExpired, loadEventForThread } from '../engine/event-thread.js';
@@ -180,7 +180,7 @@ const CHAT_LINES = 3;
 const MONTH_LINES = 200;
 /** The listings a saved search shows, then "N more" (the card frame's design §4). */
 const SEARCH_ITEMS = 4;
-/** The newest listings the Market card chooses its few from (starred categories first), and counts in `total14d`. */
+/** The newest listings the Market card chooses its few from (the reader's stars first), and counts in `total14d`. */
 const MARKET_POOL = 40;
 /** "Asked near you": the rows it shows, and the open Needs it chooses them from (the reader's stars first, then the newest). */
 const ASKED_ITEMS = 5;
@@ -198,9 +198,8 @@ const EXAMPLES_BELOW = 6;
 const JOINED_RADIUS_KM = 50;
 /** "Coming up · within 50 km" on a node whose listings come nearest first (global). */
 const EVENTS_RADIUS_KM = 50;
-/** A layout names at most this many ids, an interests list at most every category (§4.2, §4.3). */
+/** A layout names at most this many ids (§4.2). The interests are engine/home-preferences.ts's one list (core's). */
 const LAYOUT_MAX_IDS = 32;
-const CATEGORY_IDS: ReadonlySet<string> = new Set(PRICING_CATEGORIES.map(c => c.id));
 
 export const HOME_LAYOUT_PREF_KEY = 'home.layout';
 export const HOME_INTERESTS_PREF_KEY = 'interests';
@@ -303,12 +302,31 @@ export interface MarketItem {
     priceType?: 'each'; unitsLeft?: number; lot?: { units: number; price_c: number };
     /** An owner's or admin's live pin (DESIGN-pinning-fable.md §2.2): only on a pinned row, so an unpinned row and an older node's read as they did. */
     pinned?: true;
+    /** Its tag ids as stored (core tags/post-tags.ts), the ones a theme star is matched by (core interests.ts): only on a tagged row. */
+    tags?: string[];
 }
 /**
  * One row of "Asked near you": a neighbour's open Need, with the Market card's own fields for the row (the category tile, the
  * title, the price line and how long ago). `credits` only where Beans are on; `priceType` only when the post has one.
  */
-export interface NeedItem { id: string; title: string; category: string; price_c?: number; priceType?: string; createdAt: string; photoUrl: string | null; photoFocus?: PhotoFocus }
+export interface NeedItem {
+    id: string; title: string; category: string; price_c?: number; priceType?: string; createdAt: string; photoUrl: string | null; photoFocus?: PhotoFocus;
+    /** Its tag ids as stored, as on a Market row: only on a tagged row. */
+    tags?: string[];
+}
+
+/**
+ * A Home row's tags (#3408, slice I2): the listing's stored ids, each well formed, at most five in 200 characters (core
+ * copiedPostTags, the rule a copy is kept by), so a peer's row can't grow the answer. Left out when there are none, so an
+ * untagged row and an older app read as before.
+ */
+function tagsField(p: { tags?: readonly string[] }): { tags?: string[] } {
+    const tags = copiedPostTags(p.tags);
+    return tags.length ? { tags } : {};
+}
+
+/** What core's one rule (@beanpool/core interests.ts) reads of a listing: its category and its tags. */
+const listingInterestFields = (p: MarketplacePost) => ({ category: p.category, tags: p.tags });
 
 /** A Home row's photo focus (@beanpool/core photo-focus.ts): only where its first photo has one, so every other row reads as before. */
 function photoFocusField(p: { photos?: string[]; photoFocus?: Array<PhotoFocus | null> }): { photoFocus?: PhotoFocus } {
@@ -576,11 +594,9 @@ export function readHomeLayout(me: string): HomeLayout | null {
     };
 }
 
-/** The member's starred categories (§4.3): known category ids only, each once. */
+/** The member's stars (§4.3), through engine/home-preferences.ts's checks: the ids core names only, each once. */
 export function readInterests(me: string): string[] {
-    const raw = readPref(me, HOME_INTERESTS_PREF_KEY);
-    if (!Array.isArray(raw)) return [];
-    return [...new Set(raw.filter((c): c is string => typeof c === 'string' && CATEGORY_IDS.has(c)))];
+    return getInterests(me) ?? [];
 }
 
 // ── shared helpers ───────────────────────────────────────────────────────────────────────────────────────────────────
@@ -614,13 +630,8 @@ function bounded(s: string | null | undefined, max: number): string | null {
 }
 const iso = (ms: number) => new Date(ms).toISOString();
 
-/** Starred categories first, the rest after, each part in the order it came: interests reorder, they never filter (§4.3). */
-function starredFirst<T>(items: T[], categoryOf: (t: T) => string, interests: string[]): T[] {
-    if (!interests.length) return items;
-    const starred = new Set(interests);
-    const isStarred = (t: T) => starred.has(normalizeCategory(categoryOf(t)));
-    return [...items.filter(isStarred), ...items.filter(t => !isStarred(t))];
-}
+// Starred first, the rest after, each part in the order it came: interests reorder, they never filter (§4.3). The rule is
+// core's starredFirst (interests.ts, #3408): a row is starred by its category, or by a tag at or under a starred theme's root.
 
 /** A vote's closing in words, from hours and days only: the server can't know the member's time of day ("tonight"). */
 function closesInWords(closesAt: string, now: number): string {
@@ -1194,7 +1205,7 @@ function marketCard(c: Ctx): HomeCards['market'] | undefined {
     const limit = c.member ? MARKET_ITEMS : VISITOR_MARKET_ITEMS;
     const pins = pinnedPosts(c).filter(p => p.type === 'offer' || p.type === 'need').slice(0, Math.min(PINS_MAX, limit));
     const pinnedIds = new Set(pins.map(p => p.id));
-    const rest = starredFirst(recent.filter(p => !pinnedIds.has(p.id) && !!bounded(p.id, ID_CHARS)), p => p.category, c.member ? c.interests : []);
+    const rest = starredFirst(recent.filter(p => !pinnedIds.has(p.id) && !!bounded(p.id, ID_CHARS)), listingInterestFields, c.member ? c.interests : []);
     const shown = [...pins, ...rest]
         .slice(0, limit)
         .map((p): MarketItem => ({
@@ -1209,6 +1220,7 @@ function marketCard(c: Ctx): HomeCards['market'] | undefined {
             ...copyFieldsOf(p),
             ...eachFieldsOf(c, p),
             ...(pinnedIds.has(p.id) ? { pinned: true as const } : {}),
+            ...tagsField(p),
         }));
     // The empty state (§6.1): on a node that asks for example cards, fewer than a handful of real listings in view.
     const examples = c.features.exampleListings && pool.length < EXAMPLES_BELOW;
@@ -1218,7 +1230,8 @@ function marketCard(c: Ctx): HomeCards['market'] | undefined {
 
 /**
  * "Asked near you" (DESIGN-cold-start-trades-fable.md §2.4, slice N1): the open Needs of the community the reader did not
- * write, the reader's starred categories first and the newest first within each, five rows, each the Market card's fields.
+ * write, the reader's stars first (core's rule: by category or tag) and the newest first within each, five rows, each the
+ * Market card's fields.
  * The one listing a newcomer can answer with nothing (no Offer, no Beans, no confirmation), so it is the card's whole point.
  *
  * Only real, open, local Needs: `status` active (a Need already answered is `pending`), no copy a member made of a listing
@@ -1241,13 +1254,14 @@ function askedCard(c: Ctx): HomeCards['asked'] | undefined {
     // The read gives the most recently changed first; the card is the newest ASKED, so an old Need that was edited today
     // does not push a new one down. Array.sort is stable, so equal stamps keep the read's order.
     const newest = [...pool].sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
-    const items = starredFirst(newest, p => p.category, c.interests).slice(0, ASKED_ITEMS).map((p): NeedItem => ({
+    const items = starredFirst(newest, listingInterestFields, c.interests).slice(0, ASKED_ITEMS).map((p): NeedItem => ({
         id: p.id, title: clip(p.title, TITLE_CHARS), category: clip(String(p.category ?? ''), CATEGORY_CHARS),
         ...(c.switches.beans ? { price_c: p.price_c } : {}),
         ...(typeof p.priceType === 'string' && bounded(p.priceType, ID_CHARS) ? { priceType: p.priceType } : {}),
         createdAt: p.createdAt,
         photoUrl: p.photos?.[0] ?? null,
         ...photoFocusField(p),
+        ...tagsField(p),
     }));
     return items.length ? { items } : undefined;
 }
@@ -1504,7 +1518,8 @@ function pulseCard(c: Ctx): HomeCards['pulse'] | undefined {
     // An item whose id or platform a feed or a peer made long is left out; its link, past URL_CHARS, is no link (the
     // harvester stores a feed's links uncut: pulse-submit's MAX_ITEM_URL_LENGTH is for submissions).
     const usable = recent.filter(i => !!bounded(i.id, ID_CHARS) && !!bounded(i.platform, ID_CHARS));
-    const items = starredFirst(usable, i => i.category, c.interests).slice(0, PULSE_ITEMS).map(i => ({
+    // By its channel's category alone: a Pulse item carries no tags, so a theme star never moves it.
+    const items = starredFirst(usable, i => ({ category: i.category }), c.interests).slice(0, PULSE_ITEMS).map(i => ({
         id: i.id, title: i.title === null ? null : clip(i.title, TITLE_CHARS), platform: i.platform, callsign: clipName(i.callsign),
         category: clip(String(i.category ?? ''), CATEGORY_CHARS), url: bounded(i.url, URL_CHARS),
         // Through the node's own proxy (an <img> can't sign; no member's address reaches a CDN), as the Pulse screen.

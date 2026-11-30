@@ -5946,11 +5946,12 @@ export function createPost(
     if (postFields.cashAlsoNeeded !== undefined) cashAlsoNeeded = postFields.cashAlsoNeeded as boolean;
     credits = beansOffPrice(credits);
     const post = createPostEngine(broadcast, type, category, title, description, credits, priceType, authorPublicKey, lat, lng, photos, repeatable, id, cashAlsoNeeded, options);
-    // A Need for the whole community tells the members who starred its category, at most once a day each, on a community
-    // that sends these (engine/asked-push.ts; cold start N3). Not one an owner's assistant made, nor a copy.
+    // A Need for the whole community tells the members who starred its category or a theme one of its tags sits under, at
+    // most once a day each, on a community that sends these (engine/asked-push.ts; cold start N3, #3408 I2). Not one an
+    // owner's assistant made, nor a copy. Its tags as stored: the read-back's `tags` (engine posts.ts rowToPost).
     if (post && type === 'need') {
         noticeNeedAsked({
-            id: post.id, type, status: post.status, category: post.category, author: authorPublicKey, actor: options?.createdBy ?? null,
+            id: post.id, type, status: post.status, category: post.category, tags: post.tags ?? null, author: authorPublicKey, actor: options?.createdBy ?? null,
             audienceScope: options?.audienceScope ?? 'public', copied: !!options?.shownCopy || !!post.originNode, createdVia: options?.createdVia ?? null,
         }, dispatchPushNotification);
     }

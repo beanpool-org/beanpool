@@ -28,6 +28,10 @@ vi.mock('../lib/api', () => ({
     registerMember: vi.fn(),
     nodeAddress: vi.fn(() => 'https://second.example.test'),
 }));
+// The page's shared read of /api/community/info. Beans on (a photo is asked before a post, so the photo step waits for a pick:
+// ProfileSetup.photoRule.test.tsx has that table) unless a test says the community asks for none.
+const info = vi.hoisted(() => ({ beans: true as boolean }));
+vi.mock('../lib/visitor-lobby-gate', () => ({ communityInfoOnce: vi.fn(async () => ({ features: { beans: info.beans } })) }));
 
 const LAST_PHOTO = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==';
 let saved: BeanPoolIdentity;
@@ -38,6 +42,7 @@ beforeEach(async () => {
     vi.mocked(api.getMemberProfile).mockReset().mockResolvedValue({ avatar: null, bio: '', contact: null } as any);
     vi.mocked(api.updateMemberProfile).mockReset().mockResolvedValue({ success: true, profile: {} } as any);
     vi.mocked(api.nodeAddress).mockReset().mockReturnValue(HERE);
+    info.beans = true;
     localStorage.clear();
     vi.stubGlobal('indexedDB', memoryIndexedDB());
     saved = await generateIdentity('Rowan');
@@ -65,6 +70,8 @@ async function finish() {
 
 describe('the web wizard offers the last photo as a tickbox that starts off', () => {
     it('shows the offer on the photo step, off, naming the community the photo came from, and previews nothing of it', async () => {
+        // A community that asks for no photo, where choosing one stays optional.
+        info.beans = false;
         const { container } = await openPhotoStep();
         const box = offer()!;
         expect(box).not.toBeNull();
@@ -85,6 +92,8 @@ describe('the web wizard offers the last photo as a tickbox that starts off', ()
     });
 
     it('with the box OFF, Done sends no photo, and nothing of the last one', async () => {
+        // Where no photo is asked: elsewhere Done waits for a pick and nothing is sent at all.
+        info.beans = false;
         await openPhotoStep();
         const sent = await finish();
         expect(sent.avatar ?? null).toBeNull();
@@ -102,6 +111,7 @@ describe('the web wizard offers the last photo as a tickbox that starts off', ()
     });
 
     it('ticked and then un-ticked, nothing of it is left to send', async () => {
+        info.beans = false;
         const { container } = await openPhotoStep();
         fireEvent.click(offer()!);
         fireEvent.click(offer()!);

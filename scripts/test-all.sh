@@ -387,6 +387,12 @@ run_check "deploy_preserve" bash scripts/test-deploy-preserve.sh
 # reach a server. Pure shell against a temp dir; no server is contacted.
 run_check "deploy_no_fleet_secrets" bash scripts/test-deploy-no-fleet-secrets.sh
 
+# A target line ending in `loopback` puts that node's ports on 127.0.0.1 and tells it so in docker-compose.override.yml, only
+# once every port it publishes is there (Marty, 30 Nov 2026; a stranger reaching a port open on every address arrives from
+# the same place as the host's own tunnel). Every port branch x the field x the node's .env, deploy.sh run with ssh and scp
+# stubbed; ports read by `docker compose config` where there is one. Pure shell against a temp dir; no server is contacted.
+run_check "deploy_loopback_ports" bash scripts/test-deploy-loopback-ports.sh
+
 # deploy.sh called a crash-looping node "✅ deployed" and let tagged images fill qld's disk (2026-09-19).
 # Its health wait and disk preflight live in scripts/deploy-lib.sh; this runs them against a URL nothing
 # answers and stubbed container/disk state. Local only, a few seconds.

@@ -151,7 +151,8 @@ export function interestsOf(
     category: string | null | undefined,
     tags?: readonly string[] | string | null,
 ): string[] {
-    const cat = normalizeCategory(typeof category === 'string' ? category : undefined);
+    const rawCat = normalizeCategory(typeof category === 'string' ? category : undefined);
+    const cat: PricingCategory = ALL_BY_ID.get(rawCat)?.category ?? 'general';
     const tagList = postTagsOf(tags);
     const out: string[] = [];
     for (const interest of INTERESTS) {

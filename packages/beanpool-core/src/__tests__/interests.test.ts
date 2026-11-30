@@ -285,4 +285,40 @@ describe('interests: list invariants and exhaustive matching table', () => {
         ]);
         expect(interestsShown([]).map((i) => i.id)).toEqual([]);
     });
+
+    it('falls back to general for prototype-chain category strings', () => {
+        const protoRows: readonly SampleRow[] = [
+            { name: 'proto: constructor', category: 'constructor', expected: ['general'] },
+            { name: 'proto: trimmed uppercase CONSTRUCTOR', category: '  CONSTRUCTOR  ', expected: ['general'] },
+            { name: 'proto: __proto__', category: '__proto__', expected: ['general'] },
+            { name: 'proto: toString', category: 'toString', expected: ['general'] },
+            { name: 'proto: constructor with matching tag', category: 'constructor', tags: ['arts.music.guitar'], expected: ['music', 'general'] },
+        ];
+
+        for (const row of protoRows) {
+            const cat = row.category as string;
+            const tags = row.tags as readonly string[] | undefined;
+            expect(interestsOf(cat, tags), `interestsOf for "${row.name}"`).toEqual([...row.expected]);
+
+            const expectedSet = new Set(row.expected);
+            for (const interestId of INTEREST_IDS) {
+                expect(
+                    isStarred(new Set([interestId]), cat, tags),
+                    `cell (${row.name} × ${interestId})`,
+                ).toBe(expectedSet.has(interestId));
+            }
+            expect(isStarred(new Set(), cat, tags), `empty stars for "${row.name}"`).toBe(false);
+        }
+
+        const items = [
+            { id: 'food', category: 'food' },
+            { id: 'ctor', category: 'constructor' },
+            { id: 'proto', category: '__proto__' },
+        ];
+        expect(starredFirst(items, (i) => i, new Set(['general'])).map((i) => i.id)).toEqual([
+            'ctor',
+            'proto',
+            'food',
+        ]);
+    });
 });

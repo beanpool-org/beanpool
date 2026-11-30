@@ -80,7 +80,7 @@ const tlsMod = await import('./services/tls.js');
 const se = await import('./state-engine.js');
 const { startHttpServer, _setPlainConnectionHookForTests } = await import('./http-server.js');
 const { startHttpsServer } = await import('./https-server.js');
-const { updateGatewayConfig, DEFAULT_GATEWAY_CONFIG } = await import('./config/local-config.js');
+const { updateGatewayConfig, DEFAULT_GATEWAY_CONFIG, updateLocalConfig } = await import('./config/local-config.js');
 const { resetGatewayRateLimit } = await import('./gateway-rate-limit.js');
 const { resolveClientIp, isTrustedProxy, standsForMany, setTrustConfigForTests } = await import('./client-ip.js');
 const { _setDefaultGatewaysForTests } = await import('./default-gateways.js');
@@ -256,14 +256,17 @@ for (const mode of ['TRUSTED_PROXIES empty (every node as it starts)', 'TRUSTED_
         updateGatewayConfig(unlimited);
     }
 
-    // the assistant door's metadata (agent/mcp-route.ts): X-Forwarded-Host only from a trusted proxy
+    // the assistant door's metadata (agent/mcp-route.ts): X-Forwarded-Host only from a trusted proxy. The door is off until
+    // an owner turns it on (#3294: off, it answers 404 to everyone), so the switch is on for this row.
     trusting(host ? 'docker-host' : null);
+    updateLocalConfig({ aiAssistantsAllowed: true });
     {
         const meta = await get(GATEWAY, '/.well-known/oauth-authorization-server', { ...forged(0), 'x-forwarded-host': 'elsewhere.example' });
         const issuer = String(meta.body?.issuer ?? '');
         check(host ? 'assistant metadata: the trusted host\'s X-Forwarded-Host names the host reached' : 'assistant metadata: X-Forwarded-Host from the gateway moves nothing',
             meta.status === 200 && (host ? issuer === 'https://elsewhere.example' : !issuer.includes('elsewhere.example')), `${meta.status} ${issuer}`);
     }
+    updateLocalConfig({ aiAssistantsAllowed: false });
 }
 
 // the plain port (plain-http-gate.ts), on a server that holds a certificate of its own

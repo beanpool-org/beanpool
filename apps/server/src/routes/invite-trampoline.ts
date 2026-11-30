@@ -318,7 +318,7 @@ export function renderInviteTrampoline(opts: { webJoin: boolean; lang?: Lang | n
   // Copy the FULL invite link (not just the bare code): it carries the node
   // origin, which the app needs to know WHICH node to join. The app's
   // clipboard/paste parser extracts both the code and the server from it.
-  var inviteLink = origin + '/?invite=' + code + (post ? '&post=' + post : '');
+  var inviteLink = origin + '/?invite=' + encodeURIComponent(code) + (post ? '&post=' + post : '');
 
   // The link, copied INSIDE the tap that calls this, in a way the page can check (DESIGN-ios-invite-paste-fable.md §4.3),
   // as plain text and as a link (text/uri-list, which Safari keeps). First the old synchronous way: a copy event the page

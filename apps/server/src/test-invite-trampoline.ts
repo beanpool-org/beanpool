@@ -309,6 +309,23 @@ async function main() {
             assert(!r.el('installBtn').href.includes('post') && !referrerOf(r.el('androidStore').href).includes('post=') && !rIos.el('openAppBtn').href.includes('post=') && !r.copied[0].includes('post=') && !r.loc.href.includes('post='),
                 `trampoline: a post that is not an id (${bad.slice(0, 20)}) is left out everywhere`);
         }
+
+        // Security (#3314 review): code in inviteLink is percent-encoded so crafted invite params cannot inject CRLF URIs
+        // into text/uri-list or smuggle an unvalidated &post= query parameter.
+        const crafted = 'INV-0000-0000\r\nhttps://attacker.example/&post=injected';
+        const craftedQ = `?invite=${encodeURIComponent(crafted)}`;
+        const expectedCraftedLink = `https://mullum.beanpool.org/?invite=${encodeURIComponent(crafted)}`;
+        const craftedEv = runTrampoline(craftedQ, IPHONE, 'https://mullum.beanpool.org', { exec: 'yes' });
+        craftedEv.click('iosStore');
+        const craftedClip = runTrampoline(craftedQ, IPHONE, 'https://mullum.beanpool.org', { exec: 'no', clipboard: 'item' });
+        craftedClip.click('iosStore');
+        await settle();
+        assert(craftedEv.writes[0]?.types['text/plain'] === expectedCraftedLink
+            && craftedEv.writes[0]?.types['text/uri-list'] === expectedCraftedLink
+            && craftedClip.writes[0]?.types['text/uri-list'] === expectedCraftedLink
+            && !/[\r\n]/.test(craftedEv.writes[0]?.types['text/uri-list'] ?? '')
+            && !craftedEv.writes[0]?.types['text/uri-list']?.includes('&post='),
+            'trampoline: invite code is percent-encoded in copied text/plain and text/uri-list (no URI or &post= injection)');
     }
 
     // 1c. An installed app on Android (Damo, 9 Nov): a camera scan that the phone hands to the browser instead of the app

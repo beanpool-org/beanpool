@@ -27,8 +27,8 @@
  *     name ends) are let through, since the gateway is a private sender (above).
  *   - a web server or proxy of the operator's own in front (the operator manual, "Behind a web server or proxy of your
  *     own"), on a private address (the same machine, another container, the local network) or listed in TRUSTED_PROXIES,
- *     that holds the certificate and passes requests on to this port. Where it says the visitor's request came over https (X-Forwarded-Proto: https, which Caddy
- *     and Traefik send by themselves for a page and nginx when told to, or wss, which Traefik sends instead for a
+ *     that holds the certificate and passes requests on to this port. Where it says the visitor's request came over https
+ *     (X-Forwarded-Proto: https, which Caddy and Traefik send by themselves for a page and nginx when told to, or wss, which Traefik sends instead for a
  *     live-updates socket that reached it over TLS; or, from a proxy that sends no X-Forwarded-Proto at all, RFC 7239's
  *     Forwarded: proto=https or proto=wss), it is let through, else it would be sent round the same loop once this server
  *     got a certificate of its own. X-Forwarded-Proto, when there is one, is the answer: a Forwarded header beside it is

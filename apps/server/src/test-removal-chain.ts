@@ -589,6 +589,14 @@ async function main() {
     const engineNoProof = de.adminEmergencySuspend(tams[1].pubKeyHex, 'owner:password', 'Spam from a new account, no proof');
     assert(!engineNoProof.success && engineNoProof.code === de.OPEN_PAUSES_PROOF_CODE && statusOf(tams[1]) === 'active',
         `in the engine, the password's next asks the proof too (${engineNoProof.code})`);
+    // No sign-in makes that marker now (key sign-in only, 11 Nov): only owners ever held the password, so the owners are told
+    // "by an owner", never of an admin password the node no longer has.
+    const engineWithProof = de.adminEmergencySuspend(tams[1].pubKeyHex, 'owner:password', 'Spam from a new account, with the proof', { freshProof: true });
+    await settle();
+    const legacyLines = pausedLines().map((e) => e.detail);
+    assert(engineWithProof.success && statusOf(tams[1]) === 'disabled' && !legacyLines.some((d) => /admin password/.test(d))
+        && legacyLines.some((d) => /paused in the last day, by an owner\./.test(d)),
+        `with the proof it is made, and the owners read "by an owner", no admin password (${JSON.stringify(legacyLines)})`);
 
     await ntfy.close();
     console.log(`\n${passed}/${run} passed`);

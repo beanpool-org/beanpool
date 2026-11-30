@@ -50,7 +50,7 @@ import { FilterChipRow, FilterChipBar } from '../../components/FilterChipRow';
 import { FilterChipButton, FilterChipPanel } from '../../components/FilterChipPicker';
 import { CATEGORY_FILTER_CHIPS, categoryChipLabel, categoryPanelReducer } from '../../utils/map-filters';
 import {
-    MARKET_TYPE_PILLS, marketFilterFromLink, marketSearchFromLink, marketSecondRow, feedPostVisible, marketFiltersActive, marketFilterSummary, marketFeedQuery, distanceChipLabel, trustChipLabel, beansChipLabel,
+    MARKET_TYPE_PILLS, marketFilterFromLink, marketSearchFromLink, marketSecondRow, feedPostVisible, forYouEmojis, marketFiltersActive, marketFilterSummary, marketFeedQuery, distanceChipLabel, trustChipLabel, beansChipLabel,
     type MarketTypeFilter, type MarketFilterState,
     marketSearchQuery, marketAnswerStands, marketSearchMatches, marketSearchToSave, saveSearchParam,
 } from '../../utils/market-filters';
@@ -61,6 +61,7 @@ import { useReaderFeatures } from '../../utils/use-reader-features';
 import { marketShowsBeans, marketExtras, marketSearchDistanceParams, marketStream, nearbyCircle, newestWithinLine, distancesFrom } from '../../utils/market-global';
 import { formatDistance } from '../../utils/events';
 import { readPhoneInterests, saveInterests } from '../../utils/home-store';
+import { interestChips } from '../../utils/home-cards';
 import { anchorUrl } from '../../utils/node-post';
 import { ExampleListings } from '../../components/ExampleListings';
 import { LookAroundCard } from '../../components/LookAroundCard';
@@ -76,30 +77,6 @@ import { copyPriceLine, eventCopyOf, listingChips, listingChipWords, listingFree
 import { isPriceUnit, perItemCard } from '@beanpool/core';
 import { ELSEWHERE_HEADING, fillWanted as marketFillWanted, readElsewhere, marketServerFilter, normalizeServerPosts } from '../../utils/market-fill';
 import { isPostPinned, anyLivePin, marketPins } from '../../utils/pins';
-
-/** The For You interests' categories. Labels are word() keys (the same as constants/categories.ts), shown through t(). */
-export const MARKETPLACE_CATEGORIES: ReadonlyArray<{ id: string; emoji: string; label: WordKey }> = [
-    { id: 'all', emoji: '🏷️', label: word('All Categories') },
-    { id: 'food', emoji: '🥕', label: word('Food') },
-    { id: 'services', emoji: '🤝', label: word('Services') },
-    { id: 'labour', emoji: '👷', label: word('Labour') },
-    { id: 'tools', emoji: '🛠️', label: word('Tools') },
-    { id: 'goods', emoji: '📦', label: word('Goods') },
-    { id: 'garden', emoji: '🌻', label: word('Garden') },
-    { id: 'housing', emoji: '🏠', label: word('Housing') },
-    { id: 'transport', emoji: '🚗', label: word('Transport') },
-    { id: 'education', emoji: '📚', label: word('Education') },
-    { id: 'arts', emoji: '🎨', label: word('Arts') },
-    { id: 'health', emoji: '🌿', label: word('Health') },
-    { id: 'care', emoji: '❤️', label: word('Care') },
-    { id: 'animals', emoji: '🐾', label: word('Animals') },
-    { id: 'tech', emoji: '💻', label: word('Tech') },
-    { id: 'energy', emoji: '☀️', label: word('Energy') },
-    { id: 'general', emoji: '🌱', label: word('General') },
-];
-
-// ⚡ Bolt: O(1) Map lookup for marketplace categories instead of repeated O(C) .find() scans
-export const MARKETPLACE_CATEGORIES_BY_ID = new Map(MARKETPLACE_CATEGORIES.map(c => [c.id, c]));
 
 const MIN_FEED_UNDER_PANEL = 48;
 
@@ -159,6 +136,8 @@ export default function MarketScreen() {
     // for a member's first 30 days). Local communities are unchanged: a node that says nothing trades in Beans.
     const nodeProfile = useNodeProfile();
     const showsBeans = marketShowsBeans(nodeProfile?.features);
+    // For You's chips: what this community keeps (its `interestIds`, #3408 slice I4), the Market's 17 where it names none.
+    const forYouChips = useMemo(() => interestChips(nodeProfile?.features), [nodeProfile?.features]);
     // Each feature's mode for this reader, `undefined` until the phone's copy of the node's profile is read (a moment, no
     // network): nothing of a feature is read until its mode is known, and a preview reads none of the reader's own.
     const reader = useReaderFeatures();
@@ -1538,7 +1517,7 @@ export default function MarketScreen() {
                         </View>
                         <Text style={styles.favPanelSub}>{t('Select categories to prioritize in your feed:')}</Text>
                         <View style={styles.favTagsContainer}>
-                            {MARKETPLACE_CATEGORIES.filter(c => c.id !== 'all').map(cat => {
+                            {forYouChips.map(cat => {
                                 const isFav = favCategories.includes(cat.id);
                                 return (
                                     <Pressable
@@ -1557,7 +1536,7 @@ export default function MarketScreen() {
                                         accessibilityState={{ selected: isFav }}
                                     >
                                         <Text style={[styles.favTagText, isFav && styles.favTagTextActive]}>
-                                            {isFav ? t('{emoji} {label} ★', { emoji: cat.emoji, label: t(cat.label) }) : t('{emoji} {label}', { emoji: cat.emoji, label: t(cat.label) })}
+                                            {isFav ? t('{emoji} {label} ★', { emoji: cat.emoji, label: t(cat.short) }) : t('{emoji} {label}', { emoji: cat.emoji, label: t(cat.short) })}
                                         </Text>
                                     </Pressable>
                                 );
@@ -1575,7 +1554,7 @@ export default function MarketScreen() {
                                 <Text style={{ fontSize: 13, color: colors.accent.primary, fontWeight: 'bold' }}>★</Text>
                                 <Text style={styles.favSummaryText} numberOfLines={1}>
                                     {favCategories.length > 0
-                                        ? t('Prioritizing: {emojis}', { emojis: favCategories.map(id => MARKETPLACE_CATEGORIES_BY_ID.get(id)?.emoji || '').join(' ') })
+                                        ? t('Prioritizing: {emojis}', { emojis: forYouEmojis(favCategories) })
                                         : t('Prioritizing: None selected yet')}
                                 </Text>
                             </View>

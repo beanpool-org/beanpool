@@ -6,7 +6,7 @@ import {
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import * as Location from 'expo-location';
 import {
-    ARRANGE_WORDS, TIPS_ALL_SEEN, arrangeMovedLine, reorderIds, tipText, dismissTips, emptyTipsRecord, homeCardHue, homeCardType, localDay, nextTip, normalizeCategory, allTipsSeen, restartTips, tipNow, tipOnLanding,
+    ARRANGE_WORDS, TIPS_ALL_SEEN, arrangeMovedLine, reorderIds, tipText, dismissTips, emptyTipsRecord, homeCardHue, homeCardType, localDay, nextTip, allTipsSeen, restartTips, tipNow, tipOnLanding,
     tipsCaption, tipsFor, type CardHue, type TipsRecord,
     endTourLayout, resumeStep, startCardButton, tourRecord, tourSteps, welcomeDrawn, welcomeTileLines, WELCOME_TILE_WORDS, type TourProgress,
     COMMUNITY_WELCOME_DISMISSED_KEY, communityWelcomeAgainLine, communityWelcomeCard, communityWelcomeWords,
@@ -69,7 +69,7 @@ import { ForumVisitorHomeBody } from '../../components/home/ForumVisitorHomeBody
 import {
     HOME_DOORBELL_SETTLE_MS, HOME_HINT_LINE, HOME_SAFETY_POLL_MS, NOT_ON_ACCOUNT_LINE, SKY_NO_PLACE_LINE, addCard, addedLine, arrangeCards, listOf, moveCardTo, searchCardFor, askPinned, canMoveCard, canRemoveCard, cardLabelName, cardOnNode, cardRowName,
     canTailor, cardCaption, cardName, cardOrder, cardsToAsk, cardsToDraw, changeCardSettings, createDoorbellDebounce, dismissCommunityWelcome, dismissSafety, homeCrowdFor, isHomeDoorbellFor,
-    effectiveInterests, shownLayout, firstSteps, homeBeansPreview, invitesForReader, localNeeds, marketForward, marketInOrder, mergeNeeds, moveCard,
+    effectiveInterests, shownLayout, firstSteps, homeBeansPreview, interestChips, invitesForReader, localNeeds, marketForward, marketInOrder, mergeNeeds, moveCard,
     ownMarkedSave, pickLayout, pickerGroups, pinnedCards, rememberMarkSent, removeCard, removedLine, resetLayout, safetyWord, sameList, skyOf, starredFirst,
     welcomeFacts, welcomeShapeFor, welcomeUp, LEARN_OPENS, isArrivingCard, keepCard, homeNotifyLive,
     type HomeAnswer, type HomeCardInstance, type HomeLayout, type HomeRole, type LocalNeeds, type MarkSent, type PickerRow, type StepLine,
@@ -1516,7 +1516,7 @@ export default function HomeScreen() {
                     />
                 );
             }
-            case 'interests': return frame(<InterestsBody interests={interests} colors={colors} onToggle={toggleInterest} askedPush={askedPushOn(answer?.features)} phone={phone} showing={inFront} />);
+            case 'interests': return frame(<InterestsBody interests={interests} chips={interestChips(answer?.features)} colors={colors} onToggle={toggleInterest} askedPush={askedPushOn(answer?.features)} phone={phone} showing={inFront} />);
             case 'tips': return tipsView ? frame(
                 <TipsBody
                     view={tipsView}
@@ -1532,7 +1532,7 @@ export default function HomeScreen() {
             case 'events': return c.events ? frame(<EventsBody card={c.events} colors={colors} />) : null;
             case 'market': return c.market ? frame(
                 <MarketBody
-                    items={marketInOrder(c.market.items, interests, profile, normalizeCategory)}
+                    items={marketInOrder(c.market.items, interests, profile)}
                     examples={!!c.market.examples}
                     nodeUrl={answeredBy}
                     showsBeans={showsBeans}
@@ -1552,7 +1552,7 @@ export default function HomeScreen() {
             // The stars first again here: the phone's can be newer than its answer (marketInOrder's reason); the node ordered the rest.
             case 'asked': return c.asked ? frame(
                 <AskedBody
-                    items={starredFirst(c.asked.items, i => i.category, interests, normalizeCategory)}
+                    items={starredFirst(c.asked.items, i => ({ category: i.category, tags: i.tags }), interests)}
                     nodeUrl={answeredBy}
                     showsBeans={showsBeans}
                     colors={colors}
@@ -1587,7 +1587,7 @@ export default function HomeScreen() {
             case 'decide': return c.decide ? frame(<DecideBody card={c.decide} features={answer.features} colors={colors} now={now} />) : null;
             case 'groups': return c.groups ? frame(<GroupsBody card={c.groups} colors={colors} />) : null;
             case 'joined': return c.joined ? frame(<JoinedBody card={c.joined} profile={profile} colors={colors} />) : null;
-            case 'pulse': return c.pulse ? frame(<PulseBody card={{ items: starredFirst(c.pulse.items, i => i.category, interests, normalizeCategory) }} nodeUrl={answeredBy} colors={colors} />) : null;
+            case 'pulse': return c.pulse ? frame(<PulseBody card={{ items: starredFirst(c.pulse.items, i => i.category, interests) }} nodeUrl={answeredBy} colors={colors} />) : null;
             case 'beans': return c.beans ? frame(<BeansBody card={c.beans} colors={colors} />) : null;
             case 'notices': return c.notices ? frame(<NoticesBody card={c.notices} colors={colors} onOpen={openNotice} />) : null;
             case 'invite': return frame(<InviteBody colors={colors} />);

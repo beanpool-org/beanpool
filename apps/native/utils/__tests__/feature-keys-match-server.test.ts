@@ -88,10 +88,7 @@ function sample(key: string, type: string): unknown {
  * Switches the server sends that the phone deliberately does not keep, each with its reason. A new entry needs a
  * reason a reviewer can check.
  */
-const DELIBERATELY_NOT_KEPT: Record<string, string> = {
-    // #3408 slice I2 sends it; slice I4 makes the phone read it and takes this entry out.
-    interestIds: 'the phone draws its interest chips from core interestsShown in I4; until then it shows the 17 categories and ignores the list',
-};
+const DELIBERATELY_NOT_KEPT: Record<string, string> = {};
 
 /** Keys the phone keeps among its features that the server says beside `features`, with where the server says each. */
 const SAID_BESIDE: Record<string, { file: string; says: RegExp }> = {

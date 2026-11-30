@@ -16,7 +16,7 @@
  * screen: a filter the member cannot see never hides a post.
  */
 
-import { foldApostrophes, HOME_SEARCH_MAX_CHARS, listingFreeTags, readSearchSettings, searchFromMarket, searchTermsFor, postTagsOf, searchTagsFor, t, tierIndexForCredit, word, type HomeSearchSettings, type WordKey } from '@beanpool/core';
+import { foldApostrophes, HOME_SEARCH_MAX_CHARS, INTERESTS, interestsOf, listingFreeTags, readSearchSettings, searchFromMarket, searchTermsFor, postTagsOf, searchTagsFor, t, tierIndexForCredit, word, type HomeSearchSettings, type WordKey } from '@beanpool/core';
 import { CATEGORY_META, normalizeCategory } from '../constants/categories';
 import { EVENT_WINDOWS, eventInWindow, isEventInFeed, type EventWindow } from './events';
 import type { FilterChip } from './filter-chips';
@@ -180,9 +180,26 @@ function onScreen(state: MarketFilterState) {
 
 export interface MarketFilterContext {
     blockedUsers: ReadonlyArray<string>;
-    /** Category ids the member starred under For You. */
+    /** The interest ids the member starred (For You, Home's What are you into?): Market categories and themes (#3408). */
     favCategories: ReadonlyArray<string>;
     nowMs?: number;
+}
+
+/**
+ * For You's line: a listing shows when it belongs to one of the member's stars by core's one rule (@beanpool/core
+ * interests.ts, #3408 slice I4): its category, an older category word counting as its id, or a theme by a tag at or under
+ * one of the theme's roots, wherever the listing is filed. Stars that are category ids only keep exactly what they kept.
+ */
+export function forYouKeeps(p: { category?: string | null; tags?: unknown }, favCategories: ReadonlyArray<string>): boolean {
+    if (favCategories.length === 0) return false;
+    return interestsOf(p.category, postTagsOf(p.tags)).some(id => favCategories.includes(id));
+}
+
+const INTEREST_EMOJI = new Map(INTERESTS.map(i => [i.id, i.emoji]));
+
+/** The collapsed For You panel's "Prioritizing:" emoji, one for each star this build can name, in the order starred. */
+export function forYouEmojis(favCategories: ReadonlyArray<string>): string {
+    return favCategories.map(id => INTEREST_EMOJI.get(id)).filter((e): e is string => !!e).join(' ');
 }
 
 /**
@@ -213,7 +230,7 @@ export function feedPostVisible(p: any, state: MarketFilterState, ctx: MarketFil
     if (state.type === 'needs' && type !== 'need') return false;
     if (state.type === 'polls' && type !== 'poll') return false;
     if (state.type === 'events' && type !== 'event') return false;
-    if (state.type === 'for-you' && (type === 'poll' || !ctx.favCategories.includes(normalizeCategory(p.category)))) return false;
+    if (state.type === 'for-you' && (type === 'poll' || !forYouKeeps(p, ctx.favCategories))) return false;
 
     // Compared normalised, so a post filed under a legacy alias sits under the tile its card's emoji matches.
     if (show.category && state.category !== 'all' && normalizeCategory(p.category) !== state.category) return false;

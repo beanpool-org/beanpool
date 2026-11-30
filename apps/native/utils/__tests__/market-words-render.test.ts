@@ -172,7 +172,7 @@ vi.mock('../blocklist', () => ({ getBlockedUsers: async () => [], BLOCKLIST_UPDA
 const net = vi.hoisted(() => ({ calls: [] as string[], answer: null as null | ((name: string, args: unknown[]) => Promise<unknown> | undefined) }));
 vi.mock('../db', async () => (await import('./net-spy-db')).dbStandIn(net.calls, (name, args) => net.answer?.(name, args)));
 
-import { pseudoLocalise, setLanguage, type UiLang } from '@beanpool/core';
+import { INTEREST_IDS, pseudoLocalise, setLanguage, type UiLang } from '@beanpool/core';
 import { DrawnInLanguage, LanguageProvider } from '../../components/LanguageProvider';
 import { LanguageRow } from '../../components/LanguagePicker';
 import { FilterChipPanel } from '../../components/FilterChipPicker';
@@ -245,7 +245,7 @@ function community(over: Answers = {}): (name: string, args: unknown[]) => Promi
     };
     return (name) => (name in answers ? Promise.resolve(answers[name]) : undefined);
 }
-function rememberProfile(features: Record<string, boolean>) {
+function rememberProfile(features: Record<string, unknown>) {
     store.map.set('beanpool_node_profiles', JSON.stringify({ [NODE]: { profile: 'local', features, checkedAt: new Date().toISOString() } }));
 }
 const LOCAL = { beans: true, escrow: true, showcase: false, exampleListings: true };
@@ -466,6 +466,35 @@ describe('the Market in the pseudo-locale: every word on it came through t() (wo
         root = createRoot(host);
         await renderIn('xx');
         await click(Array.from(host.querySelectorAll('button')).find((b) => b.getAttribute('aria-label') === pseudoLocalise('★ For You')) ?? null, 'the For You pill');
+        expect(bypassing()).toEqual([]);
+    });
+
+    // #3408 slice I4: For You's chips are core's interests the community keeps (`interestIds`), each in its short word, through t().
+    it('For You on a community that keeps all 22: every chip, the five themes and Mindset among them, in the member\'s language', async () => {
+        const chipIds = () => Array.from(host.querySelectorAll('button')).map((b) => b.textContent ?? '');
+        rememberProfile({ ...LOCAL, interestIds: INTEREST_IDS });
+        await renderIn('xx');
+        await click(Array.from(host.querySelectorAll('button')).find((b) => b.getAttribute('aria-label') === pseudoLocalise('★ For You')) ?? null, 'the For You pill');
+        for (const w of ['Music', 'Sport', 'Fun & Games', 'Clothing', 'Culture', 'Mindset', 'Food']) {
+            expect(chipIds().some((text) => text.includes(pseudoLocalise(w))), w).toBe(true);
+        }
+        expect(bypassing()).toEqual([]);
+        // A community from before it (1.4.7) names none: the 17 categories, Mindset among them now, and no theme to star there.
+        root.unmount();
+        root = createRoot(host);
+        rememberProfile(LOCAL);
+        await renderIn('xx');
+        await click(Array.from(host.querySelectorAll('button')).find((b) => b.getAttribute('aria-label') === pseudoLocalise('★ For You')) ?? null, 'the For You pill');
+        expect(chipIds().some((text) => text.includes(pseudoLocalise('Mindset')))).toBe(true);
+        for (const w of ['Music', 'Sport', 'Fun & Games', 'Clothing', 'Culture']) expect(chipIds().some((text) => text.includes(pseudoLocalise(w))), w).toBe(false);
+        // Folded, the "Prioritizing:" line names a theme star by its emoji too.
+        interests.now = ['music', 'food'];
+        root.unmount();
+        root = createRoot(host);
+        rememberProfile({ ...LOCAL, interestIds: INTEREST_IDS });
+        await renderIn('xx');
+        await click(Array.from(host.querySelectorAll('button')).find((b) => b.getAttribute('aria-label') === pseudoLocalise('★ For You')) ?? null, 'the For You pill');
+        expect(host.textContent).toContain(pseudoLocalise('Prioritizing: {emojis}').replace('{emojis}', '🎵 🥕'));
         expect(bypassing()).toEqual([]);
     });
 

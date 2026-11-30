@@ -30,8 +30,8 @@ import { communityWelcomeStyles } from '../../components/home/community-welcome-
 import { sheetStyles } from '../../components/home/sheet-parts';
 import { STRIP_NAME_BASIS_DP, st as arrangeStyles } from '../../components/home/ArrangeParts';
 import { ADD_CARD_DOT_DP, ADD_CARD_DOT_GAP_DP, ADD_CARD_FULL_NOTE, ADD_CARD_NOTE, addCardStyles } from '../../components/home/AddCardSheet';
-import { cardRowName, HOME_HINT_LINE, NOT_ON_ACCOUNT_LINE, SEARCH_KIND_CHIPS, SEARCH_OFFLINE_LINE, SKY_NO_PLACE_LINE, SKY_PLACE_CHIPS, pickerGroups, searchEmptyLine, searchFirstLine } from '../home-cards';
-import { COMMUNITY_WELCOME_CARD_WORDS, COMMUNITY_WELCOME_MAX_CHARS, WELCOME_TILE_WORDS, welcomeTileLines, ARRANGE_WORDS, HOME_CARD_GROUPS, HOME_CARD_TYPES, HOME_DECIDE_CHOICES, HOME_SEARCH_KMS, HOME_TIPS, MOON_PHASE_NAMES, TIPS_ALL_SEEN, TIPS_DONT_SHOW, skyToday, tipsCaption, toolHomeCardTypes, word, type ToolManifest, PRICING_CATEGORIES, STARTER_OFFERS, starterSheet, t } from '@beanpool/core';
+import { cardRowName, HOME_HINT_LINE, NOT_ON_ACCOUNT_LINE, SEARCH_KIND_CHIPS, SEARCH_OFFLINE_LINE, SKY_NO_PLACE_LINE, SKY_PLACE_CHIPS, interestChips, pickerGroups, searchEmptyLine, searchFirstLine } from '../home-cards';
+import { COMMUNITY_WELCOME_CARD_WORDS, COMMUNITY_WELCOME_MAX_CHARS, WELCOME_TILE_WORDS, welcomeTileLines, ARRANGE_WORDS, HOME_CARD_GROUPS, HOME_CARD_TYPES, HOME_DECIDE_CHOICES, HOME_SEARCH_KMS, HOME_TIPS, MOON_PHASE_NAMES, TIPS_ALL_SEEN, TIPS_DONT_SHOW, skyToday, tipsCaption, toolHomeCardTypes, word, type ToolManifest, PRICING_CATEGORIES, STARTER_OFFERS, starterSheet, t, INTEREST_IDS } from '@beanpool/core';
 import { starter } from '../../components/home/StarterOffersSheet';
 import { FAB_BAND_DP } from '../fab-band';
 import { chatCardStyles } from '../../components/home/chat-parts';
@@ -112,13 +112,24 @@ describe('a card at 320dp × 1.3', () => {
 
     it('every interest chip fits a card\'s width whole, so the grid wraps and no chip is cut (§9; Transport and Education too)', () => {
         const pad = 2 * num(s.chip.paddingHorizontal) + 2 * num(s.chip.borderWidth);
-        for (const c of POST_CATEGORIES) {
-            const w = textWidth(`${c.emoji} ${c.label} ★`, num(s.chipText.fontSize)) + pad;
-            expect(w, c.label).toBeLessThanOrEqual(CARD_INNER);
+        // The 22 a server from #3408 I2 keeps, in the words the card draws (core's short word), starred: the widest each gets.
+        const chips = interestChips({ interestIds: INTEREST_IDS });
+        expect(chips).toHaveLength(22);
+        for (const c of chips) {
+            const w = textWidth(`${c.emoji} ${c.short} ★`, num(s.chipText.fontSize)) + pad;
+            expect(w, c.short).toBeLessThanOrEqual(CARD_INNER);
         }
+        // A server from before it: the 17 categories, the same words.
+        expect(interestChips(null).map(c => c.id)).toEqual(chips.filter(c => c.category).map(c => c.id));
         expect(s.chips.flexWrap).toBe('wrap');
         expect(s.chip.flexShrink).toBe(0);
         expect(s.chip.maxWidth).toBe('100%');
+        // The card draws exactly those chips in exactly those words (HomeCardBodies.tsx InterestsBody), never its own list.
+        const body = read('components/home/HomeCardBodies.tsx');
+        const interests = body.slice(body.indexOf('export function InterestsBody'), body.indexOf('export function DealsBody'));
+        expect(interests).toMatch(/\{chips\.map\(c => \{/);
+        expect(interests).toMatch(/const label = t\(c\.short\);/);
+        expect(interests).not.toMatch(/POST_CATEGORIES|CATEGORY_META|categoryLabel/);
     });
 
     it('buttons keep their words and wrap to another row (§9 "flexShrink: 0"), each fitting the card', () => {

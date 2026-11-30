@@ -11,7 +11,8 @@
  *   version 2) with a copy on the phone; the newer wins by `updatedAt`. A member adds (the picker), removes, moves and
  *   resets cards; nothing is dragged. `needs` stays at the top and `community` at the bottom (it carries Add a card and
  *   Arrange): neither is in the list. A card of a type this build doesn't know is kept through every save, never drawn.
- * - **Interests reorder, they never filter** (§4.3): starred categories first, the rest after, each part in its order.
+ * - **Interests reorder, they never filter** (§4.3): what the member starred first (a category, or a theme by the listing's
+ *   tags: core interests.ts, #3408), the rest after, each part in its order.
  * - **Needs you** is the header's own list (utils/needs-you.ts): the phone's own deals and unread messages from its
  *   database (fresher, no request), the node's admin work, votes and group lines from the answer.
  *
@@ -33,6 +34,7 @@ import {
     FIRST_STEPS_WORDS, firstStepsCount, firstStepsLeft, firstStepsOver, welcomeShape, type WelcomeShape, welcomeFacts as coreWelcomeFacts, type WelcomeFacts,
     readerMayInvite, arrivingCards, keepArrivedCard, knowledgeToCheckLine, learnHomeLines, type HomeLearnCard, type LearnHomeOpens,
     COMMUNITY_WELCOME_DISMISSED_KEY, isPriceUnit,
+    interestsShown, starredFirst as coreStarredFirst, type Interest,
 } from '@beanpool/core';
 import { communityOrigin } from './community-origin';
 import { TIER_WORDS } from './trust-tier';
@@ -172,12 +174,15 @@ export interface HomeMarketItem {
     priceType?: string | null; unitsLeft?: number | null; lot?: { units: number; price_c: number } | null;
     /** An owner's or admin's live pin (DESIGN-pinning-fable.md §2.2): the row leads its card with 📌. Absent from an older node. */
     pinned?: boolean | null;
+    /** The listing's tag ids, which a theme star is matched by (core interests.ts, #3408 I2): only where it has some; absent from an older node. */
+    tags?: string[];
 }
 /**
  * One row of "Asked near you" (apps/server routes/home-answer.ts NeedItem): a neighbour's open Need, with the Market card's
- * own fields for the row. `price_c` (whole hundredths of a Bean) only where Beans are on; `priceType` only when the post has one.
+ * own fields for the row. `price_c` (whole hundredths of a Bean) only where Beans are on; `priceType` only when the post has one;
+ * `tags` (its tag ids, for a theme star) only where it has some, and never from a node before #3408 I2.
  */
-export interface HomeNeedItem { id: string; title: string; category: string; price_c?: number; priceType?: string; createdAt: string; photoUrl: string | null }
+export interface HomeNeedItem { id: string; title: string; category: string; price_c?: number; priceType?: string; createdAt: string; photoUrl: string | null; tags?: string[] }
 export interface HomeEventItem {
     id: string; title: string; startsAt: string; endsAt: string | null; place: string | null; rsvp: 'going' | 'interested' | null; distanceKm?: number | null;
     /** The host's clock, its zone and online (DESIGN-event-times §4), when the node's Home answer carries them. */
@@ -933,12 +938,26 @@ export function effectiveInterests(accountInterests: readonly string[] | null | 
     return [...new Set(pick.filter((c): c is string => typeof c === 'string' && c.length > 0))];
 }
 
-/** Starred categories first, the rest after, each part in the order it came (§4.3). `normalise` maps an old word to its id. */
-export function starredFirst<T>(items: readonly T[], categoryOf: (t: T) => string, interests: readonly string[], normalise: (c: string) => string = c => c): T[] {
-    if (!interests.length) return [...items];
-    const starred = new Set(interests);
-    const isStarred = (t: T) => starred.has(normalise(categoryOf(t) ?? ''));
-    return [...items.filter(isStarred), ...items.filter(t => !isStarred(t))];
+/** What an item is starred by: its category alone (the Pulse's items have no tags), or its category and its tag ids. */
+export type StarredBy = string | { category?: string | null; tags?: readonly string[] | string | null };
+
+/**
+ * Starred first, the rest after, each part in the order it came (§4.3), by core's one rule (@beanpool/core interests.ts,
+ * #3408): a category star by the item's category, an older word counting as its id; a theme star (Music, Sport...) by a tag
+ * at or under one of its roots, wherever the listing is filed. Stars that are category ids only order exactly as before.
+ */
+export function starredFirst<T>(items: readonly T[], of: (t: T) => StarredBy, interests: readonly string[]): T[] {
+    return coreStarredFirst(items, t => { const by = of(t); return typeof by === 'object' && by !== null ? by : { category: by }; }, interests);
+}
+
+/**
+ * The chips "What are you into?" and the Market's For You panel draw (#3408 slice I4): the interests this community keeps
+ * (`features.interestIds`, sent by a server from slice I2), in the picker's order, by core interestsShown. A server from
+ * before it names none, and the Market's 17 categories are drawn, as before: a chip is never drawn whose star it would drop.
+ */
+export function interestChips(features: object | null | undefined): readonly Interest[] {
+    const ids = (features as { interestIds?: unknown } | null | undefined)?.interestIds;
+    return interestsShown(Array.isArray(ids) ? ids.filter((id): id is string => typeof id === 'string') : null);
 }
 
 /** What the phone knows beside the answer, for the shown-when rules that are the phone's. */
@@ -1173,14 +1192,14 @@ export function firstSteps(
 
 /**
  * "Near you" (§3.1): on the global node the nearest first, those with no distance after in the order they came; then
- * starred categories first, each part keeping that order (interests reorder, never filter). Elsewhere what's new, starred
+ * what the member starred first, each part keeping that order (interests reorder, never filter). Elsewhere what's new, starred
  * first, as H2 drew it. The node orders it so too, but the phone's stars can be newer than its answer.
  */
-export function marketInOrder<T extends { category: string; distanceKm?: number | null; pinned?: boolean | null }>(
-    items: readonly T[], interests: readonly string[], profile: string, normalise: (c: string) => string = c => c,
+export function marketInOrder<T extends { category: string; tags?: readonly string[] | string | null; distanceKm?: number | null; pinned?: boolean | null }>(
+    items: readonly T[], interests: readonly string[], profile: string,
 ): T[] {
     const near = profile === 'global' ? nearestFirst(items) : [...items];
-    const ordered = starredFirst(near, i => i.category, interests, normalise);
+    const ordered = starredFirst(near, i => ({ category: i.category, tags: i.tags }), interests);
     // A live pin leads whatever the stars and the distance say (the node put it first; the phone's reordering keeps it there).
     return [...ordered.filter(i => i.pinned), ...ordered.filter(i => !i.pinned)];
 }

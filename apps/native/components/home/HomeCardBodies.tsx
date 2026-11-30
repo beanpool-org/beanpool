@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, Pressable } from 'react-native';
 import { router } from 'expo-router';
 import type { AppColors } from '../../constants/colors';
-import { POST_CATEGORIES, categoryEmoji, categoryLabel } from '../../constants/categories';
+import { categoryEmoji, categoryLabel } from '../../constants/categories';
 import { MemberAvatar } from '../MemberAvatar';
 import { ExampleListings } from '../ExampleListings';
 import { CategoryTile, type CategoryTileKind } from '../CategoryTile';
@@ -14,11 +14,11 @@ import {
     SEARCH_OFFLINE_LINE, searchEmptyLine, searchFirstLine,
     RSVP_SAID, RSVP_WORDS, beansAmount, beansLines, communityLines, dealsLine, decideLines, enterpriseLine, eventLine,
     groupLine, joinedLine, joinedNames, needsLineA11y, pulseTitle, sentence, DECIDE_HREF, formatBeans,
-    askedFacts, communitiesListed, decideOnNode, timeAgoInWords, withPin,
+    askedFacts, communitiesListed, decideOnNode, interestChips, timeAgoInWords, withPin,
     type HomeAnswer, type HomeCards, type HomeMarketItem, type HomeNeedItem, type HomeSearchCard, type StepLine,
 } from '../../utils/home-cards';
 import { LEARN_HOME_WORDS, learnFigureCount } from '@beanpool/core';
-import { ARRANGE_WORDS, ASKED_PUSH_WORDS, HOME_DECIDE_ROWS_MAX, TIPS_DONT_SHOW, TIPS_DONT_SHOW_LABEL, copyFromLine, eventCopyOf, formatCount, inviteAskNoticeHere, isHundredths, notifyInterestsPromise, readSearchSettings, t, tipText, tipsNextLabel, tn, communityShapeSummary, type CommunityShapeFeatures, type NotifyPhone, type SkyToday, type TipsView } from '@beanpool/core';
+import { ARRANGE_WORDS, ASKED_PUSH_WORDS, HOME_DECIDE_ROWS_MAX, TIPS_DONT_SHOW, TIPS_DONT_SHOW_LABEL, copyFromLine, eventCopyOf, formatCount, inviteAskNoticeHere, isHundredths, notifyInterestsPromise, readSearchSettings, t, tipText, tipsNextLabel, tn, communityShapeSummary, type CommunityShapeFeatures, type Interest, type NotifyPhone, type SkyToday, type TipsView } from '@beanpool/core';
 import { useNotifyLine } from '../NotifyLine';
 import { TIER_WORDS } from '../../utils/trust-tier';
 import { getBundledGuide } from '../../utils/guide';
@@ -119,16 +119,22 @@ export function StepsBody({ lines, left, count, note, colors, onStep }: {
 /** The phone's answer once a Tell me on this card was allowed (the note's promise is true from that moment). */
 const ALLOWED_HERE: NotifyPhone = { available: true, granted: true, canAskAgain: true };
 
+/** The chips a community that names no list keeps (a server from before #3408 I2): the Market's 17 categories, as before. */
+const OLDER_SERVER_CHIPS = interestChips(null);
+
 /**
- * What are you into? `askedPush`: the community tells a member when a neighbour asks for something they starred (core
+ * What are you into? `chips`: the interests this community keeps, in the picker's order (utils/home-cards.ts interestChips,
+ * from the answer's `features.interestIds`; #3408 slice I4), each drawn in core's short word so it fits the card whole at
+ * 320dp and 1.3x. A star the community doesn't name is kept as it is, never drawn and never dropped by a tap on another.
+ * `askedPush`: the community tells a member when a neighbour asks for something they starred (core
  * askedPushOn, cold start N3). The note says so only there, and only while this phone allows notifications (`phone`, the
  * phone's own answer; core notifyInterestsPromise, slice N2b's true line): off, or not read yet, it promises nothing.
  * Where the community sends that push, a star brings one named line under the chips, "Hear when a neighbour asks for one of
  * these." [Tell me], by core's rule (once on a phone, one soft ask a day, never after the phone's no); `showing` is whether
  * Home is the screen in front, as leaving is the line's no.
  */
-export function InterestsBody({ interests, colors, onToggle, askedPush = false, phone = null, showing = true }: {
-    interests: readonly string[]; colors: AppColors; onToggle: (id: string) => void; askedPush?: boolean; phone?: NotifyPhone | null; showing?: boolean;
+export function InterestsBody({ interests, chips = OLDER_SERVER_CHIPS, colors, onToggle, askedPush = false, phone = null, showing = true }: {
+    interests: readonly string[]; chips?: readonly Interest[]; colors: AppColors; onToggle: (id: string) => void; askedPush?: boolean; phone?: NotifyPhone | null; showing?: boolean;
 }) {
     const s = homeStyles(colors);
     const notify = useNotifyLine(null, showing);
@@ -142,9 +148,9 @@ export function InterestsBody({ interests, colors, onToggle, askedPush = false, 
         <>
             <Text style={s.note} testID="home-interests-note">{promise ? t(ASKED_PUSH_WORDS.interestsNote) : t('Tap a few. What you star comes first here and in the Market.')}</Text>
             <FabAware id="interests:chips" style={s.chips}>
-                {POST_CATEGORIES.map(c => {
+                {chips.map(c => {
                     const on = interests.includes(c.id);
-                    const label = categoryLabel(c.id);
+                    const label = t(c.short);
                     return (
                         <Pressable
                             key={c.id}

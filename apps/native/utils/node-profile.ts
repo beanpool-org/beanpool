@@ -33,6 +33,13 @@ export interface NodeFeatures {
     distanceSearch?: boolean;
     /** Owners and admins can pin a post for 1, 3 or 7 days (DESIGN-pinning-fable.md §2). Hidden when not said. */
     pins?: boolean;
+    /**
+     * The ids a member can star here, in the picker's order (apps/server config/node-profile.ts, #3408 slice I2): the
+     * Market's For You panel draws a chip only for these (core interestsShown, slice I4), so a star never quietly goes out
+     * on a server that would drop it. A capability of the build, the same in the community's info and a member's answer.
+     * A server from before it says none, and the Market's 17 categories are drawn, as before. What can be starred, never who.
+     */
+    interestIds?: readonly string[];
     probation?: boolean;
     autoHideReports?: boolean;
     autoMute?: boolean;
@@ -210,7 +217,10 @@ const DOORS: ReadonlyArray<NodeDoor> = ['open', 'members', 'admins'];
 /** The numbers a member's read says beside the switches: the floor and the rule's two lines, kept and carried together. */
 const NUMBER_KEYS = ['knownFloor', 'debtLinePct', 'quietDays'] as const;
 
-const FEATURE_KEYS: ReadonlyArray<Exclude<keyof NodeFeatures, 'door' | 'nearbyListings' | 'removalDecider' | typeof NUMBER_KEYS[number]>> = [
+/** A list the node sends among its features, of ids, kept as the strings it holds (slice I4: the interests it keeps). */
+const LIST_KEYS = ['interestIds'] as const;
+
+const FEATURE_KEYS: ReadonlyArray<Exclude<keyof NodeFeatures, 'door' | 'nearbyListings' | 'removalDecider' | typeof NUMBER_KEYS[number] | typeof LIST_KEYS[number]>> = [
     'pins',
     'pollOther',
     'beans', 'escrow', 'enterprises', 'openJoin', 'knocks', 'distanceSearch',
@@ -350,7 +360,8 @@ export function readReaderFeatures(body: unknown): NodeFeatures | null {
  * Read the profile out of an info answer, or null when the answer is not one.
  *
  * Only the exact string `global` makes a node global: anything else, including an answer that does
- * not say, is `local`. Only booleans are kept from `features`, beside `door`, `nearbyListings`' two numbers and NUMBER_KEYS.
+ * not say, is `local`. Only booleans are kept from `features`, beside `door`, `nearbyListings`' two numbers, NUMBER_KEYS and
+ * LIST_KEYS' lists of ids.
  * The community's own addresses are kept as bare hosts (ownAddresses).
  */
 export function readNodeProfile(body: unknown, now: Date = new Date()): NodeProfile | null {
@@ -369,6 +380,10 @@ export function readNodeProfile(body: unknown, now: Date = new Date()): NodeProf
         }
         for (const key of NUMBER_KEYS) {
             if (typeof f[key] === 'number') features[key] = f[key] as number;
+        }
+        for (const key of LIST_KEYS) {
+            const list = f[key];
+            if (Array.isArray(list)) features[key] = list.filter((id): id is string => typeof id === 'string' && id.length > 0);
         }
         if (DOORS.includes(f.door as NodeDoor)) features.door = f.door as NodeDoor;
         // Who decides a removal (slice J3): one of the three rules, or nothing. A member's answer says it beside its features,
@@ -613,6 +628,9 @@ export function effectiveFeatures(node: NodeFeatures | null | undefined, reader?
     }
     for (const key of NUMBER_KEYS) {
         if (typeof reader[key] === 'number') out[key] = reader[key];
+    }
+    for (const key of LIST_KEYS) {
+        if (Array.isArray(reader[key])) out[key] = reader[key];
     }
     if (reader.door) out.door = reader.door;
     if (reader.removalDecider) out.removalDecider = reader.removalDecider;

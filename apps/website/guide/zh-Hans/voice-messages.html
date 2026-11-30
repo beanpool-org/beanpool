@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/zh-Hans by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="zh-Hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>语音消息 — BeanPool members' guide</title>
+    <meta name="description" content="不用打字，直接录一条消息，可用于一对一聊天或群组的加密聊天。包括哪里可以发送、收听、服务器保留多久，以及哪些内容保持私密。">
+    <link rel="canonical" href="https://beanpool.org/guide/zh-Hans/voice-messages">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="语音消息 — BeanPool members' guide">
+    <meta property="og:description" content="不用打字，直接录一条消息，可用于一对一聊天或群组的加密聊天。包括哪里可以发送、收听、服务器保留多久，以及哪些内容保持私密。">
+    <meta property="og:url" content="https://beanpool.org/guide/zh-Hans/voice-messages">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="zh_CN">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#talk">聊天</a></p>
+        <h1>语音消息</h1>
+        <p class="lede">不用打字，直接录一条消息，可用于一对一聊天或群组的加密聊天。包括哪里可以发送、收听、服务器保留多久，以及哪些内容保持私密。</p>
+        <p class="guide-stale-note">This page is newer in English.</p>
+        <h2>哪里可以发送</h2>
+        <ul>
+            <li><strong>在一对一聊天中</strong>，前提是它已是普通聊天：你的第一条消息还处于消息请求阶段时不行。</li>
+            <li><strong>在群组的聊天中</strong>，那里是端到端加密的。</li>
+            <li>可在手机上发送，也可在网页版中使用 Chrome、Edge 和 Safari 发送。</li>
+        </ul>
+        <p>在活动聊天或企业聊天（社区的服务器可以读取这些聊天）、消息请求、论坛中，或与其他社区成员的聊天中，都不能发送语音消息。只有你所在社区的服务器支持语音消息时才会显示麦克风：较旧的服务器不支持，此时就没有麦克风。如果你在录音时情况发生变化，录音会保留，输入框会提示“这个社区暂不支持语音消息。没有发送任何内容。”</p>
+        <p>别人在消息请求中发给你的语音消息会显示为“🎤 语音消息：接受后显示”。在你接受之前，它不会被下载。</p>
+        <h2>在手机上录音</h2>
+        <p>输入框为空时，发送按钮是一个麦克风。</p>
+        <ul>
+            <li><strong>按住它录音，松开即发送。</strong>录音时麦克风会变红，并有一个时钟在走动。</li>
+            <li><strong>向左滑动取消</strong>（“滑动取消”）。不会发送任何内容。</li>
+            <li><strong>向上滑动锁定</strong>，然后你就可以松手了。点按停止，再回放、用垃圾桶删除，或发送。</li>
+            <li>短于一秒不会发送任何内容，输入框上方会显示“按住录音”。</li>
+            <li>一段录音最长 3 分钟。到 3:00 会自动停止，等待你发送。</li>
+            <li>开启屏幕朗读，或文字放大到 1.5 倍或更大时，就无需按住：点按开始（<strong>录制语音消息</strong>），再点按停止。</li>
+        </ul>
+        <p>第一次按住麦克风时，只会请求手机允许 BeanPool 使用它，在此之前绝不会请求。如果 BeanPool 的麦克风权限已关闭，应用会显示“BeanPool 的麦克风权限已关闭”，并带有<strong>打开设置</strong>。</p>
+        <p>切换到其他应用会停止录音并保留它，由你决定发送还是删除：它绝不会自动发送。离开聊天会丢弃你尚未发送的录音。如果语音消息无法发送，应用会显示“语音消息未发送”，并保留录音，方便你重试。</p>
+        <h2>在网页版中录音</h2>
+        <p>点击麦克风开始，完成后停止。然后回放、删除或发送。第一次点击时，浏览器会请求允许网站使用麦克风。如果浏览器拒绝，网页版会显示“这个网站的麦克风权限已关闭。请在浏览器的网站设置中允许，然后重试。”短于一秒不会发送任何内容：“太短，无法发送。请至少录制一秒。”</p>
+        <ul>
+            <li><strong>Firefox</strong> 可以播放语音消息，但无法录制。网页版会显示“这个浏览器无法录制语音消息。Chrome、Edge、Safari 和手机应用可以。”</li>
+            <li><strong>通过普通 http 打开的社区页面</strong>（例如在家庭网络中）同样无法录音：“在这个地址上无法录制语音消息。手机应用可以。”</li>
+        </ul>
+        <h2>收听</h2>
+        <ul>
+            <li>点按播放。沿着波形拖动即可前进或后退。</li>
+            <li>速度按钮依次为 1×、1.5×、2×，并会记住你的选择。</li>
+            <li>一条播放结束后，聊天中紧接着的下一条语音消息会自动播放，前提是它不是你发的、你也没有播放过。同一时间只会播放一条。</li>
+            <li>在手机上，它通过扬声器播放，即使手机设为静音也一样。离开聊天或切换到其他应用时会停止。在网页版中，离开聊天时会停止。</li>
+            <li>没有人会收到你已收听的通知。两个蓝色对勾仍然表示消息已读。</li>
+        </ul>
+        <p>在手机上，你的聊天列表会显示“🎤 语音消息”；首页上的聊天卡片和引用的回复在手机和网页版上也都会这样显示。提醒只会说“你有一条新消息。”（在群组中是“你的一个小组里有新消息。”）。</p>
+        <p>语音消息无法编辑。你可以像删除其他消息一样删除自己的语音消息：参见“消息”。</p>
+        <p>如果语音消息无法播放，它会说明原因：“无法播放这条语音消息。”（在网页版中，如果浏览器无法播放这种声音，则是“这个浏览器无法播放这条语音消息。”），或“语音消息不可用。点按重试。”</p>
+        <h2>保留多久</h2>
+        <p>你所在社区的服务器会将语音消息保留 30 天，然后删除声音。消息本身仍留在聊天中。</p>
+        <ul>
+            <li><strong>在手机上</strong>，你发送或播放过的声音会保存在手机上，最多 200 MB，最旧的先被清除。你在手机上播放过的语音消息，30 天后仍然可以播放。</li>
+            <li><strong>在网页版中</strong>，浏览器中不保留任何内容。30 天后，以及在从未播放过它的手机上，消息会显示“这条语音消息已不在服务器上。”</li>
+            <li>在群组聊天中被举报的语音消息，会在举报等待处理期间为版主保留。</li>
+        </ul>
+        <p>语音消息计入你一天可发送的照片额度（每天 100 MB，除非你的社区另有设定）。超出后，应用会显示“你今天分享了很多照片。请明天再试。”</p>
+        <h2>哪些内容是私密的</h2>
+        <p>语音消息在发送之前，会在你的手机或浏览器上加密，使用的密钥与该聊天中照片所用的相同，并由你签名。你所在社区的服务器无法收听它。它知道语音消息有多大（这大致说明了它有多长），以及是谁在何时发给谁的。它的时长和波形都在加密之内。</p>
+        <p>你可以像举报其他消息一样举报语音消息（参见“举报问题”）。你所在社区的版主目前还无法在设置中播放被举报的语音消息：他们能看到它被举报了、是谁发送的，以及你的理由。</p>
+        <p>注销账户会从你所在社区的服务器上删除你发送的每一条语音消息。参见“离开或注销账户”。</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="messages.html"><strong>消息</strong><span>发起对话、发送照片、回复、表情回应、编辑、删除、静音以及隐私说明。</span></a></li>
+            <li><a href="groups.html"><strong>群组</strong><span>你的群组及群聊、在其中交流、创建群组、邀请成员、凭邀请加入以及群组内部投票。</span></a></li>
+            <li><a href="reporting.html"><strong>举报问题</strong><span>向社区协调员反映帖子、活动、动态内容、项目或企业方面的问题。</span></a></li>
+            <li><a href="notifications.html"><strong>通知设置</strong><span>选择哪些提醒会推送到你的手机，以及活动何时向你发出提醒。</span></a></li>
+            <li><a href="privacy.html"><strong>个人隐私</strong><span>他人能看到的关于你的信息，以及控制这些信息的设置项。</span></a></li>
+            <li><a href="forum.html"><strong>论坛</strong><span>按版块分类、带标题并可在下方回复的话题，供你所在社区的成员使用。包括论坛在哪里、发帖、新成员在全球社区的首个话题、关注话题，以及谁能阅读。</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/ja by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>あなただけの連絡先 — BeanPool members' guide</title>
+    <meta name="description" content="あなただけが開ける連絡先リストです。どのスマートフォンやブラウザからでも、参加しているすべてのコミュニティで使えます。人を取り込む方法、招待する方法、コミュニティのサーバーに見えるもの・見えないものを説明します。">
+    <link rel="canonical" href="https://beanpool.org/guide/ja/contacts">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="あなただけの連絡先 — BeanPool members' guide">
+    <meta property="og:description" content="あなただけが開ける連絡先リストです。どのスマートフォンやブラウザからでも、参加しているすべてのコミュニティで使えます。人を取り込む方法、招待する方法、コミュニティのサーバーに見えるもの・見えないものを説明します。">
+    <meta property="og:url" content="https://beanpool.org/guide/ja/contacts">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#talk">チャット</a></p>
+        <h1>あなただけの連絡先</h1>
+        <p class="lede">あなただけが開ける連絡先リストです。どのスマートフォンやブラウザからでも、参加しているすべてのコミュニティで使えます。人を取り込む方法、招待する方法、コミュニティのサーバーに見えるもの・見えないものを説明します。</p>
+        <p class="guide-stale-note">This page is newer in English.</p>
+        <h2>これは何か</h2>
+        <p>連絡先リストはあなたのアカウントのものです。1台のスマートフォンのものでも、1つのコミュニティのものでもありません。どのスマートフォンやブラウザでも、参加しているどのコミュニティでもサインインすれば、そこにあります。使うかどうかは自由です。最初の連絡先を追加するまでは、スマートフォンにもどのサーバーにも、何も作られません。</p>
+        <p>フレンドとは別のものです。フレンドは1つのコミュニティのもので、追加されたことが相手に伝わります。連絡先は非公開です。リストに入っていることは誰にも伝わらず、BeanPoolにいない人も入れられます。「メンバーと友達」をご覧ください。</p>
+        <h2>開き方</h2>
+        <p><strong>チャット</strong>をタップします。</p>
+        <ul>
+            <li><strong>スマートフォンでは：</strong>検索ボックスと同じ行にある、鉛筆の横の人のボタンをタップします。使うか閉じるまでは、その行の下に<strong>連絡先を取り込みましょう。</strong>という一文が、<strong>連絡先を取り込む</strong>と ⓘ とともに表示されます。</li>
+            <li><strong>Webアプリでは：</strong> <strong>✉️ 新しいDM</strong>の横の<strong>👥 連絡先を取り込む</strong>をタップします。リストに誰かが入ると、<strong>👥 連絡先</strong>という表示になります。その横の ⓘ に、リストの保管方法が書かれています。</li>
+        </ul>
+        <p>どちらのアプリでも、<strong>新規メッセージ</strong>の最初の行からも開けます。</p>
+        <h2>人を取り込む</h2>
+        <p><strong>連絡先</strong>画面には、<strong>＋ 追加</strong>、<strong>取り込む</strong>、<strong>⋯</strong>があります。</p>
+        <ul>
+            <li><strong>このスマートフォンの連絡先から</strong>（スマートフォンのアプリ）：<strong>取り込む</strong>をタップし、<strong>このスマートフォンの連絡先から</strong>をタップします。BeanPoolがあなたの連絡先を見てよいかどうかを、スマートフォンが尋ねるのはそのときだけです。BeanPoolは読み取るだけで、変更はしません。また、読み取りは1回だけで、連絡先を監視することはありません。後で新しい連絡先を取り込むには、もう一度<strong>取り込む</strong>をタップしてください。許可しない場合は、連絡先ファイルを選ぶか、手入力で追加できます。</li>
+            <li><strong>WhatsApp</strong>には独自の書き出し機能がありません。WhatsAppはスマートフォンの連絡先を使うので、それを取り込めばWhatsAppの連絡先も入ります。WhatsAppの中にだけ保存した連絡先は、スマートフォンの連絡先には入っていません。先にWhatsAppでスマートフォンに保存してください。</li>
+            <li><strong>連絡先ファイル（.vcf）から：</strong>許可は要りません。Webページはスマートフォンの連絡先を読み取れないので、Webアプリではこの方法を使います。連絡先をファイルとして書き出し、そのファイルを取り込みます。スマートフォンの<strong>連絡先ファイルを書き出すには？</strong>と、Webアプリの取り込みページに、Androidスマートフォン、iPhone、Google Contactsでの手順が表示されます。ファイルはスマートフォンまたはブラウザの中で読み取られます。アップロードはされません。</li>
+            <li><strong>このスマートフォンの連絡先から選ぶ：</strong>Android版Chromeなど、対応しているスマートフォンのブラウザでは、Webアプリにこのボタンが表示されます。ブラウザが連絡先を表示するので、取り込む人にチェックを入れます。</li>
+            <li><strong>手入力：</strong> <strong>＋ 追加</strong>をタップし、名前、電話番号、メールアドレス、メモを入力します。</li>
+        </ul>
+        <p>何かが追加される前に<strong>取り込む人を選択</strong>が表示されます。すでにリストにいる人と、電話番号もメールアドレスもない項目を除いて、全員にチェックが入っています。外したい人のチェックを外し、<strong>取り込む</strong>をタップしてください。タップするまでは、何も追加されず、スマートフォンやブラウザの外には何も出ません。</p>
+        <p>連絡先は最大2,000件まで保存できます。1件につき、名前、電話番号は最大5件、メールアドレスは最大3件、メモが保存されます。ファイルに含まれる写真、住所、誕生日は取り込まれません。</p>
+        <h2>BeanPoolにいる人</h2>
+        <p>リストは2つに分かれています。<strong>BeanPoolにいる人</strong>と<strong>まだBeanPoolにいない人</strong>です。BeanPoolが電話番号を照合することはありません。そのため、取り込んだ直後は全員が<strong>まだBeanPoolにいない人</strong>に入ります。連絡先が<strong>BeanPoolにいる人</strong>に移るのは、あなた自身の操作によるときだけです。</p>
+        <ul>
+            <li><strong>Webアプリでは、</strong>メンバーのプロフィールで<strong>＋ 自分の連絡先に追加</strong>をタップします。付ける名前はあなた専用で、相手には伝わりません。その名前がすでにリストにある場合は、同じ人かどうか尋ねられます。その後、プロフィールに<strong>自分の連絡先にある名前：</strong>と、その名前が表示されます。</li>
+            <li><strong>連絡先に送った招待で誰かが参加したとき</strong>（下記）に、その人だとあなたが答えた場合。</li>
+            <li><strong>スマートフォンでは、</strong> <strong>⋯</strong>をタップし、<strong>チャットした人とフレンドを追加</strong>をタップすると、いま使っているコミュニティでチャットした人と、フレンドに追加した人が全員追加されます。</li>
+        </ul>
+        <p><strong>BeanPoolにいる人</strong>の下で、<strong>メッセージ</strong>をタップするとチャットが開きます。その人があなたの別のコミュニティにいる場合は、ボタンにそのコミュニティの名前が表示されます。スマートフォンではそこへ切り替えるかどうか尋ねられ、WebアプリではそのコミュニティのWebアプリが開きます。ブロックしたメンバーには<strong>ブロック中</strong>と<strong>ブロック解除</strong>が表示されます。ブロックしても連絡先からは外れませんし、連絡先から外してもブロックは解除されません。連絡先に入っていても、メッセージリクエストを通過できるようにはなりません。</p>
+        <h2>誰かを招待する</h2>
+        <p><strong>まだBeanPoolにいない人</strong>の中の誰かについて、<strong>招待</strong>をタップします。招待は1人につき1つで、1回だけ使え、30日間有効です。ご自分のアプリから送ってください。<strong>共有…</strong>、<strong>テキストメッセージ</strong>（スマートフォンで、相手の電話番号がある場合）、<strong>メール</strong>（Webアプリで、相手のメールアドレスがある場合）、または<strong>コピー</strong>です。BeanPool自身は何も送りません。招待にメモは付きません。相手の名前、電話番号、メールアドレスは、あなたのコミュニティのサーバーに送られません。その後、その行に招待した日時が表示されます。</p>
+        <p>全員を一度に招待するボタンはありません。招待は1人ずつで、あなたが送ります。</p>
+        <p>その招待で誰かが参加すると、その行がその人かどうかを尋ねます。リンクは転送されることがあるので、決めつけずに尋ねます。<strong>はい</strong>にすると、その人は<strong>BeanPoolにいる人</strong>に移ります。<strong>いいえ</strong>にすると、連絡先はそのままです。別の人が招待を使ったということなので、問題がある場合は管理者に伝えてください。</p>
+        <ul>
+            <li>管理者だけが人を招待できるコミュニティでは、このボタンが代わりに管理者へ依頼します。通常の依頼と同じです。管理者には、そこで入力した最初の名前が見えます。</li>
+            <li>グローバルコミュニティでは招待は受け付けていません。代わりにそのリンクを共有できます。「BeanPoolへの参加」をご覧ください。</li>
+            <li>招待がまだ有効な連絡先を削除しようとすると、<strong>送った招待も取り消す</strong>が表示されます。</li>
+        </ul>
+        <h2>保管される場所</h2>
+        <ul>
+            <li>リストは、あなたのスマートフォンまたはブラウザの中で、アカウントの鍵でロックされています。鍵は12個の単語から作られます。開けるのはあなただけです。</li>
+            <li>参加しているコミュニティはそれぞれ、あなたのためにロックされたコピーを1つ保管します。そのサーバーを運営する人はそれを読めず、あなた以外の誰もあなたの名前でコピーを作れません。ゲストとして見て回っているだけのコミュニティには、コピーは保管されません。</li>
+            <li><strong>連絡先</strong>画面の下部に、リストの保管場所が表示されます。たとえば<strong>このスマートフォンと次の場所に保存済み：</strong>に続けてコミュニティの名前が並びます。変更した後、リストはコミュニティに送られるまで最大15分待つので、保存された時刻はあなたがいま行ったことを示すわけではありません。</li>
+            <li>スマートフォンのアプリは、参加しているすべてのコミュニティを最新に保ちます。Webアプリは、いま開いているWebアプリのコミュニティにしか保存しません。</li>
+            <li>コミュニティのオーナーは、連絡先リストを保管しないように選べます。その場合、画面の下部にそのコミュニティは連絡先リストを保管しないと表示され、リストはあなたのスマートフォンと、ほかのコミュニティに残ります。</li>
+            <li>新しいスマートフォンや新しいブラウザでは、アカウントがそこに入れば、リストがコミュニティのコピーから戻ります。<strong>連絡先を復元しました</strong>と人数が表示されます。</li>
+            <li>Webアプリで<strong>サインアウト</strong>すると、そのブラウザからリストが削除されます。最新の変更がまだコミュニティに届いていない場合は、設定でそのことが先に表示され、<strong>今すぐ保存</strong>が選べます。スマートフォンでは、サインアウトしてもロックされたリストはアカウントのもとに残り、そのスマートフォンのほかの人は開けません。</li>
+            <li><strong>⋯</strong>をタップし、<strong>コピーをファイル（.vcf）として保存</strong>をタップすると、リスト全体をどこへでも持ち出せます。そのファイルはロックされていません。持っている人は誰でも読めます。安全な場所に保管してください。</li>
+        </ul>
+        <h2>コミュニティのサーバーに見えるもの・見えないもの</h2>
+        <p>サーバーには、リストにある名前、電話番号、メールアドレス、メモも、そのうち誰がBeanPoolのメンバーかも見えません。リストにいる人には誰にも伝わりません。</p>
+        <p>サーバーに見えるのは次のものです。</p>
+        <ul>
+            <li>そこにリストを保管していること、そしておおよその長さ。16 KB単位で、人数は決して分かりません。</li>
+            <li>保存された時刻（先ほどの待ち時間の誤差あり）。</li>
+            <li>あなたが公開の場で行うこと（以前から見えていたものです）。招待を作ったこと（誰宛てかは決して分かりません）、その招待で誰が参加したか、そして誰にメッセージを送るか。</li>
+        </ul>
+        <p>サーバーは、あなたのコピーを拒否したり、削除したり、古いものを返したりできます。読むことも、あなたの名前でコピーを作ることもできません。古いコピーを渡されても、あなたのスマートフォンやブラウザにすでにある変更を取り消すことはできません。また、あなたのコミュニティの1つから古いコピーを渡された新しいスマートフォンは、別のコミュニティから新しいほうを受け取ります。</p>
+        <p>Webアプリでは、ロックの処理はコミュニティのサーバーがブラウザに送るアプリが行います。そのため、不正なサーバーは、開いたリストを漏らすアプリを送ることができます。スマートフォンのアプリはアプリストアから届きます。Webアプリでのチャットも同じです。「メッセージ」をご覧ください。</p>
+        <p>2人のチャットとグループチャットは、常にエンドツーエンドで暗号化されています。オンにする操作は要りません。イベントチャットと事業のチャットは暗号化されません。コミュニティのサーバーはそれらを読めます。</p>
+        <h2>人を削除する</h2>
+        <ul>
+            <li>連絡先をタップし、<strong>連絡先から削除</strong>をタップします。誰にも伝わりません。チャットと、フレンドであればフレンドの関係は、そのまま残ります。</li>
+            <li><strong>⋯</strong>をタップし、<strong>全員を削除</strong>をタップすると、すべての端末と、すべてのコミュニティのコピーでリストが空になります。各コミュニティのコピーは、スマートフォンまたはブラウザが次にそこへ保存するときに、空のロックされたリストになります。元に戻せないので、あとで必要になるかもしれない場合は、先にコピーをファイルとして保存してください。</li>
+        </ul>
+        <h2>スマートフォンをなくしたら</h2>
+        <ul>
+            <li>12個の単語、リンクしたサインイン、またはコミュニティの管理者によるアカウントの復旧のどれでも、同じ鍵が得られるので、リストはアカウントとともに戻ります。</li>
+            <li>スマートフォンと12個の単語の両方をなくし、サインインも、あなたを復旧できる管理者もいない場合、連絡先リストは二度と開けません。コピーをファイルとして保存しておけば、それに備えられます。</li>
+            <li>その後、管理者が鍵を更新すると、あなたは新しい鍵を受け取り、リストは古い鍵でロックされたままになります。あなたの鍵を更新したコミュニティは、その古いロック済みリストを1年間保管します。スマートフォンでは、<strong>連絡先</strong>に<strong>連絡先は古い鍵でロックされています。古い12個の単語が見つかったら、ここで開けます。</strong>と表示されます。<strong>古い12個の単語で開く</strong>をタップすると新しいリストに取り込まれ、<strong>削除</strong>をタップすると完全に削除されます。Webアプリにも同じ表示が出て、開くにはスマートフォンのアプリへ案内されます。1年後に削除されます。</li>
+            <li>鍵の更新で、チャットとフレンドは新しい鍵に移るので、スマートフォンでは<strong>チャットした人とフレンドを追加</strong>でその人たちが戻ります。スマートフォンから改めて取り込むこともできます。</li>
+        </ul>
+        <p>コミュニティでアカウントを削除したり、コミュニティからあなたが削除されたりすると、そのコミュニティはコピーを削除します。スマートフォンとほかのコミュニティのコピーは残ります。「アカウントの退会または削除」をご覧ください。</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="messages.html"><strong>メッセージ</strong><span>チャットの開始、写真の送信、返信、リアクション、編集、削除、ミュート、公開範囲について説明します。</span></a></li>
+            <li><a href="people.html"><strong>メンバーと友達</strong><span>コミュニティメンバーの検索、プロフィールと信頼バッジ、誰かが退会したときに気付ける友達機能について説明します。</span></a></li>
+            <li><a href="blocking.html"><strong>ユーザーのブロック</strong><span>特定の人の投稿やメッセージを非表示にし、後から解除する方法について説明します。</span></a></li>
+            <li><a href="privacy.html"><strong>プライバシー</strong><span>他のメンバーに公開される情報と、それを管理する設定について説明します。</span></a></li>
+            <li><a href="recovery.html"><strong>アカウントの復元</strong><span>新しい端末でアカウントを復元し、連携したサインインアカウントで保護します。</span></a></li>
+            <li><a href="leaving-or-deleting.html"><strong>アカウントの退会または削除</strong><span>この端末からサインアウトするか、アカウントを完全に削除します。その際の豆の扱いについても説明します。</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

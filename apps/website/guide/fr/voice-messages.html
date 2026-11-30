@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/fr by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages vocaux — BeanPool members' guide</title>
+    <meta name="description" content="Enregistrez un message au lieu de l'écrire, dans une discussion avec une personne ou dans la discussion verrouillée d'un groupe. Où l'envoyer, l'écouter, combien de temps le serveur le garde et ce qui reste privé.">
+    <link rel="canonical" href="https://beanpool.org/guide/fr/voice-messages">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Messages vocaux — BeanPool members' guide">
+    <meta property="og:description" content="Enregistrez un message au lieu de l'écrire, dans une discussion avec une personne ou dans la discussion verrouillée d'un groupe. Où l'envoyer, l'écouter, combien de temps le serveur le garde et ce qui reste privé.">
+    <meta property="og:url" content="https://beanpool.org/guide/fr/voice-messages">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="fr_FR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#talk">Chat</a></p>
+        <h1>Messages vocaux</h1>
+        <p class="lede">Enregistrez un message au lieu de l'écrire, dans une discussion avec une personne ou dans la discussion verrouillée d'un groupe. Où l'envoyer, l'écouter, combien de temps le serveur le garde et ce qui reste privé.</p>
+        <p class="guide-stale-note">This page is newer in English.</p>
+        <h2>Où l'envoyer</h2>
+        <ul>
+            <li><strong>Dans une discussion avec une personne</strong>, une fois que c'est une discussion ordinaire : pas tant que votre premier message est encore une demande de message.</li>
+            <li><strong>Dans la discussion d'un groupe</strong>, où elle est verrouillée de bout en bout.</li>
+            <li>Sur le téléphone, et dans l'appli web avec Chrome, Edge et Safari.</li>
+        </ul>
+        <p>On ne peut pas envoyer de messages vocaux dans les discussions d'événements ou d'entreprises (le serveur de la communauté peut les lire), dans une demande de message, dans le forum, ni dans une discussion avec quelqu'un d'une autre communauté. Le micro n'apparaît que là où le serveur de votre communauté accepte les messages vocaux : un serveur plus ancien ne les accepte pas, et il n'y a alors pas de micro. Si cela change pendant que vous enregistrez, l'enregistrement est conservé et la zone de saisie indique « Cette communauté n’accepte pas encore les messages vocaux. Rien n’a été envoyé. »</p>
+        <p>Un message vocal que quelqu'un vous envoie dans une demande de message s'affiche « 🎤 Message vocal : visible quand vous acceptez ». Il n'est pas récupéré tant que vous n'avez pas accepté.</p>
+        <h2>Enregistrer sur le téléphone</h2>
+        <p>Quand la zone de saisie est vide, le bouton d'envoi est un micro.</p>
+        <ul>
+            <li><strong>Maintenez-le pour enregistrer et relâchez pour envoyer.</strong> Le micro devient rouge et un chronomètre tourne pendant l'enregistrement.</li>
+            <li><strong>Glissez à gauche pour annuler</strong> (« Glissez pour annuler »). Rien n'est envoyé.</li>
+            <li><strong>Glissez vers le haut pour verrouiller</strong>, et vous pouvez relâcher. Touchez arrêter, puis réécoutez-le, supprimez-le avec la corbeille ou envoyez-le.</li>
+            <li>Moins d'une seconde n'envoie rien, et « Maintenez pour enregistrer » s'affiche au-dessus de la zone de saisie.</li>
+            <li>Un enregistrement peut durer jusqu'à 3 minutes. À 3:00, il s'arrête tout seul et attend que vous l'envoyiez.</li>
+            <li>Avec un lecteur d'écran activé, ou avec un texte à 1.5 fois la taille ou plus, il n'y a rien à maintenir : touchez pour commencer (<strong>Enregistrer un message vocal</strong>), puis touchez arrêter.</li>
+        </ul>
+        <p>La première fois, maintenir le micro demande seulement au téléphone de laisser BeanPool l'utiliser. Il ne le demande jamais avant. Si le micro est désactivé pour BeanPool, l'appli indique « Le micro est désactivé pour BeanPool » avec <strong>Ouvrir les paramètres</strong>.</p>
+        <p>Passer à une autre appli interrompt un enregistrement et le garde pour que vous l'envoyiez ou le supprimiez : il n'est jamais envoyé tout seul. Quitter la discussion jette un enregistrement que vous n'avez pas envoyé. Si un message vocal ne peut pas être envoyé, l'appli indique « Message vocal non envoyé » et garde l'enregistrement, pour que vous puissiez réessayer.</p>
+        <h2>Enregistrer dans l'appli web</h2>
+        <p>Cliquez sur le micro pour commencer, et arrêtez quand vous avez fini. Puis réécoutez, supprimez ou envoyez. Le premier clic demande à votre navigateur de laisser le site utiliser le micro. Si le navigateur refuse, l'appli web indique « Le micro est désactivé pour ce site. Autorisez-le dans les réglages du site de votre navigateur, puis réessayez. » Moins d'une seconde n'envoie rien : « Trop court pour être envoyé. Enregistrez au moins une seconde. »</p>
+        <ul>
+            <li><strong>Firefox</strong> peut lire les messages vocaux mais pas les enregistrer. À la place, l'appli web indique « Ce navigateur ne peut pas enregistrer de messages vocaux. Chrome, Edge, Safari et l’appli du téléphone le peuvent. »</li>
+            <li><strong>La page d'une communauté ouverte en http simple</strong>, comme sur un réseau domestique, ne peut pas enregistrer non plus : « Les messages vocaux ne peuvent pas être enregistrés à cette adresse. L’appli du téléphone le peut. »</li>
+        </ul>
+        <h2>Écouter</h2>
+        <ul>
+            <li>Touchez lecture. Faites glisser le doigt le long de l'onde pour vous déplacer dedans.</li>
+            <li>Le bouton de vitesse passe par 1×, 1.5×, 2×, et se souvient de votre choix.</li>
+            <li>Quand un message se termine, le message vocal qui le suit juste après dans la discussion se lit tout seul, s'il n'est pas de vous et que vous ne l'avez pas écouté. Un seul est lu à la fois.</li>
+            <li>Sur le téléphone, il passe par le haut-parleur, même quand le téléphone est en mode silencieux. Il s'arrête quand vous quittez la discussion ou passez à une autre appli. Dans l'appli web, il s'arrête quand vous quittez la discussion.</li>
+            <li>Personne n'est prévenu que vous avez écouté. Les deux coches bleues indiquent toujours qu'un message a été lu.</li>
+        </ul>
+        <p>Sur le téléphone, votre liste de discussions affiche « 🎤 Message vocal » ; une carte de discussion sur Accueil et une réponse citée l'affichent aussi, dans les deux applis. Une alerte indique seulement « Vous avez un nouveau message. » (dans un groupe, « Nouveau message dans l'un de vos groupes. »).</p>
+        <p>Les messages vocaux ne peuvent pas être modifiés. Vous pouvez en supprimer un des vôtres, comme n'importe quel message : voir « Messages ».</p>
+        <p>Si un message vocal ne se lit pas, il dit pourquoi : « Ce message vocal ne peut pas être lu. » (dans l'appli web, « Ce message vocal ne peut pas être lu dans ce navigateur. » là où le navigateur ne peut pas lire le son), ou « Message vocal indisponible. Touchez pour réessayer. »</p>
+        <h2>Combien de temps il est gardé</h2>
+        <p>Le serveur de votre communauté garde un message vocal 30 jours, puis supprime le son. Le message reste dans la discussion.</p>
+        <ul>
+            <li><strong>Sur le téléphone</strong>, les sons que vous avez envoyés ou écoutés sont gardés sur le téléphone, jusqu'à 200 Mo, les plus anciens partant en premier. Un message vocal que vous avez écouté là-bas se lit toujours après les 30 jours.</li>
+            <li><strong>Dans l'appli web</strong>, rien n'est gardé dans le navigateur. Après 30 jours, et sur un téléphone qui ne l'a jamais écouté, le message indique « Ce message vocal n’est plus sur le serveur. »</li>
+            <li>Un message vocal signalé dans la discussion d'un groupe est gardé pour les modérateurs tant que le signalement attend.</li>
+        </ul>
+        <p>Les messages vocaux comptent dans les photos que vous pouvez envoyer par jour (100 Mo par jour, sauf si votre communauté fixe une autre quantité). Au-delà, l'appli indique « Vous avez partagé beaucoup de photos aujourd'hui. Réessayez demain. »</p>
+        <h2>Ce qui est privé</h2>
+        <p>Un message vocal est verrouillé sur votre téléphone ou dans votre navigateur avant d'être envoyé, avec les mêmes clés qu'une photo dans cette discussion, et signé par vous. Le serveur de votre communauté ne peut pas l'écouter. Il connaît sa taille, qui donne à peu près sa durée, et qui l'a envoyé à qui, et quand. Sa durée et son onde sont dans le verrou.</p>
+        <p>Vous pouvez signaler un message vocal comme n'importe quel message (voir « Signaler un problème »). Les modérateurs de votre communauté ne peuvent pas encore lire un message vocal signalé dans les paramètres : ils voient qu'il a été signalé, qui l'a envoyé et votre raison.</p>
+        <p>Supprimer votre compte supprime du serveur de votre communauté tous les messages vocaux que vous avez envoyés. Voir « Quitter ou supprimer le compte ».</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="messages.html"><strong>Messages</strong><span>Lancer une discussion, envoyer des photos, répondre, réagir, modifier, supprimer, mettre en sourdine et ce qui reste privé.</span></a></li>
+            <li><a href="groups.html"><strong>Groupes</strong><span>Vos groupes et leurs discussions, y échanger, créer un groupe, inviter des personnes, rejoindre sur invitation et les votes internes au groupe.</span></a></li>
+            <li><a href="reporting.html"><strong>Signaler un problème</strong><span>Alerter les modérateurs de votre communauté à propos d'une annonce, d'un événement, d'une publication du Pouls, d'un projet ou d'une entreprise.</span></a></li>
+            <li><a href="notifications.html"><strong>Notifications</strong><span>Choisir les alertes reçues sur votre téléphone et le moment où les événements vous sont rappelés.</span></a></li>
+            <li><a href="privacy.html"><strong>Confidentialité</strong><span>Ce que les autres voient de vous et les réglages qui le contrôlent.</span></a></li>
+            <li><a href="forum.html"><strong>Le forum</strong><span>Des sujets avec un titre et des réponses en dessous, rangés en rubriques, pour les membres de votre communauté. Où le trouver, publier, le premier sujet d'une personne nouvelle sur la communauté mondiale, suivre un sujet et qui peut le lire.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

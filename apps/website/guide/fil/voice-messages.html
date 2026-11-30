@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/fil by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="fil">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mensaheng boses — BeanPool members' guide</title>
+    <meta name="description" content="Mag-record ng mensahe sa halip na i-type ito, sa usapan ng dalawang tao o sa naka-lock na usapan ng grupo. Kung saan ka makakapadala, pakikinig, gaano katagal itong itinatago ng server, at ano ang nananatiling pribado.">
+    <link rel="canonical" href="https://beanpool.org/guide/fil/voice-messages">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Mensaheng boses — BeanPool members' guide">
+    <meta property="og:description" content="Mag-record ng mensahe sa halip na i-type ito, sa usapan ng dalawang tao o sa naka-lock na usapan ng grupo. Kung saan ka makakapadala, pakikinig, gaano katagal itong itinatago ng server, at ano ang nananatiling pribado.">
+    <meta property="og:url" content="https://beanpool.org/guide/fil/voice-messages">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="fil_PH">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#talk">Usapan</a></p>
+        <h1>Mensaheng boses</h1>
+        <p class="lede">Mag-record ng mensahe sa halip na i-type ito, sa usapan ng dalawang tao o sa naka-lock na usapan ng grupo. Kung saan ka makakapadala, pakikinig, gaano katagal itong itinatago ng server, at ano ang nananatiling pribado.</p>
+        <p class="guide-stale-note">This page is newer in English.</p>
+        <h2>Kung saan ka makakapadala</h2>
+        <ul>
+            <li><strong>Sa usapan ng dalawang tao</strong>, kapag karaniwang usapan na ito: hindi habang kahilingan pa ng mensahe ang una mong mensahe.</li>
+            <li><strong>Sa usapan ng grupo</strong>, kung saan naka-lock ito mula dulo hanggang dulo.</li>
+            <li>Sa telepono, at sa web app sa Chrome, Edge at Safari.</li>
+        </ul>
+        <p>Hindi makapagpapadala ng mensaheng boses sa mga usapan ng event o ng negosyo (nababasa ng server ng komunidad ang mga iyon), sa kahilingan ng mensahe, sa forum, o sa usapan kasama ang taong mula sa ibang komunidad. Lumalabas lang ang mikropono kung saan tumatanggap ng mensaheng boses ang server ng komunidad mo: hindi tumatanggap ang mas lumang server, at walang mikropono roon. Kung magbago iyon habang nagre-record ka, itatabi ang recording at sasabihin ng kahon na &quot;Hindi pa tumatanggap ng mensaheng boses ang komunidad na ito. Walang naipadala.&quot;</p>
+        <p>Ang mensaheng boses na ipinadala sa iyo ng isang tao sa kahilingan ng mensahe ay lumalabas na &quot;🎤 Mensaheng boses: lalabas kapag tinanggap mo&quot;. Hindi ito kinukuha hangga't hindi mo ito tinatanggap.</p>
+        <h2>Pag-record sa telepono</h2>
+        <p>Kapag walang laman ang kahon, mikropono ang button na ipadala.</p>
+        <ul>
+            <li><strong>Pindutin ito nang matagal para mag-record, at bitawan para ipadala.</strong> Nagiging pula ang mikropono at tumatakbo ang orasan habang nagre-record ka.</li>
+            <li><strong>I-slide pakaliwa para kanselahin</strong> (&quot;I-slide para kanselahin&quot;). Walang ipapadala.</li>
+            <li><strong>I-slide pataas para i-lock</strong>, at maaari mo nang bitawan. I-tap ang stop, pagkatapos ay pakinggan ulit, burahin gamit ang basurahan, o ipadala.</li>
+            <li>Kung mas maikli sa isang segundo, walang ipapadala, at lalabas ang &quot;Pindutin nang matagal para mag-record&quot; sa itaas ng kahon.</li>
+            <li>Maaaring umabot ang recording ng hanggang 3 minuto. Sa 3:00, kusa itong titigil at maghihintay na ipadala mo.</li>
+            <li>Kapag naka-on ang screen reader, o kapag 1.5 beses o mas malaki ang teksto, walang kailangang pindutin nang matagal: i-tap para magsimula (<strong>Mag-record ng mensaheng boses</strong>), pagkatapos ay i-tap ang stop.</li>
+        </ul>
+        <p>Sa unang beses, ang pagpindot nang matagal sa mikropono ay hihingi lang sa telepono ng pahintulot na magamit ito ng BeanPool. Hindi ito humihingi bago noon. Kung naka-off ang mikropono para sa BeanPool, sinasabi ng app na &quot;Naka-off ang mikropono para sa BeanPool&quot; kasama ang <strong>Buksan ang Mga Setting</strong>.</p>
+        <p>Ang paglipat sa ibang app ay humihinto sa recording at itinatabi ito para ipadala o burahin mo: hindi ito kailanman kusang naipapadala. Ang pag-alis sa usapan ay nagtatapon ng recording na hindi mo pa naipapadala. Kung hindi maipadala ang mensaheng boses, sinasabi ng app na &quot;Hindi naipadala ang mensaheng boses&quot; at itinatago ang recording, para makapag-subok ka ulit.</p>
+        <h2>Pag-record sa web app</h2>
+        <p>I-click ang mikropono para magsimula, at huminto kapag tapos ka na. Pagkatapos, pakinggan ulit, burahin, o ipadala. Ang unang pag-click ay hihingi sa browser mo ng pahintulot na magamit ng site ang mikropono. Kung tumanggi ang browser, sinasabi ng web app na &quot;Naka-off ang mikropono para sa site na ito. Payagan ito sa mga setting ng site ng browser, saka subukan ulit.&quot; Kung mas maikli sa isang segundo, walang ipapadala: &quot;Masyadong maikli para ipadala. Mag-record nang hindi bababa sa isang segundo.&quot;</p>
+        <ul>
+            <li><strong>Ang Firefox</strong> ay nakakapag-play ng mensaheng boses pero hindi nakakapag-record. Bilang kapalit, sinasabi ng web app na &quot;Hindi makapag-record ng mensaheng boses ang browser na ito. Kaya ito ng Chrome, Edge, Safari, at ng app sa telepono.&quot;</li>
+            <li><strong>Ang pahina ng komunidad na binuksan sa karaniwang http</strong>, tulad ng sa home network, ay hindi rin makakapag-record: &quot;Hindi makakapag-record ng mensaheng boses sa address na ito. Kaya ito ng app sa telepono.&quot;</li>
+        </ul>
+        <h2>Pakikinig</h2>
+        <ul>
+            <li>I-tap ang play. I-drag sa kahabaan ng alon para lumipat sa loob nito.</li>
+            <li>Ang button ng bilis ay nagpapalit-palit sa 1×, 1.5×, 2×, at naaalala ang pinili mo.</li>
+            <li>Kapag natapos ang isa, kusang magpe-play ang mismong kasunod na mensaheng boses sa usapan, kung hindi ito sa iyo at hindi mo pa ito napapakinggan. Isa lang ang nagpe-play sa isang pagkakataon.</li>
+            <li>Sa telepono, nagpe-play ito sa speaker, kahit naka-silent ang telepono. Humihinto ito kapag umalis ka sa usapan, o lumipat sa ibang app. Sa web app, humihinto ito kapag umalis ka sa usapan.</li>
+            <li>Walang sinasabihan na nakinig ka. Ang dalawang asul na tsek ay nagsasabi pa rin na nabasa ang isang mensahe.</li>
+        </ul>
+        <p>Sa telepono, ang listahan ng mga usapan mo ay nagpapakita ng &quot;🎤 Mensaheng boses&quot;; ganoon din ang card ng usapan sa Home at ang sinipi na sagot, sa parehong app. Ang alerto ay nagsasabi lang ng &quot;May bago kang mensahe.&quot; (sa grupo, &quot;May bagong mensahe sa isa sa mga grupo mo.&quot;).</p>
+        <p>Hindi maaaring i-edit ang mga mensaheng boses. Maaari mong burahin ang sa iyo, tulad ng anumang mensahe: tingnan ang &quot;Mga Mensahe&quot;.</p>
+        <p>Kung hindi mapa-play ang mensaheng boses, sinasabi nito kung bakit: &quot;Hindi ma-play ang mensaheng boses na ito.&quot; (sa web app, &quot;Hindi ma-play sa browser na ito ang mensaheng boses na ito.&quot; kung hindi mapapatugtog ng browser ang tunog), o &quot;Hindi available ang mensaheng boses. I-tap para subukan ulit.&quot;</p>
+        <h2>Gaano katagal itong itinatago</h2>
+        <p>Itinatago ng server ng komunidad mo ang mensaheng boses nang 30 araw, pagkatapos ay binubura ang tunog. Nananatili ang mensahe sa usapan.</p>
+        <ul>
+            <li><strong>Sa telepono</strong>, ang mga tunog na ipinadala o pinakinggan mo ay itinatago sa telepono, hanggang 200 MB, at ang pinakaluma ang unang aalis. Ang mensaheng boses na napakinggan mo roon ay napapakinggan pa rin pagkalipas ng 30 araw.</li>
+            <li><strong>Sa web app</strong>, walang itinatago sa browser. Pagkalipas ng 30 araw, at sa teleponong hindi pa ito napakinggan, sinasabi ng mensahe na &quot;Wala na sa server ang mensaheng boses na ito.&quot;</li>
+            <li>Ang mensaheng boses na na-report sa usapan ng grupo ay itinatago para sa mga moderator habang naghihintay ang report.</li>
+        </ul>
+        <p>Binibilang ang mga mensaheng boses sa mga larawang maipapadala mo sa isang araw (100 MB sa isang araw maliban kung magtakda ng ibang halaga ang komunidad mo). Pagkalampas doon, sinasabi ng app na &quot;Marami ka nang naibahaging larawan ngayon. Subukan ulit bukas.&quot;</p>
+        <h2>Ano ang pribado</h2>
+        <p>Ang mensaheng boses ay ni-lock sa telepono mo o sa browser mo bago ipadala, gamit ang parehong mga susi tulad ng larawan sa usapang iyon, at nilagdaan mo. Hindi ito mapapakinggan ng server ng komunidad mo. Alam nito kung gaano ito kalaki, na nagsasabi nang halos kung gaano ito katagal, at kung sino ang nagpadala nito kanino, at kailan. Ang haba at alon nito ay nasa loob ng lock.</p>
+        <p>Maaari mong i-report ang mensaheng boses tulad ng anumang mensahe (tingnan ang &quot;Pag-ulat ng problema&quot;). Hindi pa mapapatugtog ng mga moderator ng komunidad mo ang na-report na mensaheng boses sa Mga Setting: nakikita nila na na-report ito, kung sino ang nagpadala, at ang dahilan mo.</p>
+        <p>Ang pagbura ng account mo ay nagbubura ng bawat mensaheng boses na ipinadala mo mula sa server ng komunidad mo. Tingnan ang &quot;Pag-alis o pagbura ng account&quot;.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="messages.html"><strong>Mga Mensahe</strong><span>Magsimula ng chat, magpadala ng larawan, sumagot, mag-react, mag-edit, magbura, mag-mute, at ano ang pribado.</span></a></li>
+            <li><a href="groups.html"><strong>Mga Grupo</strong><span>Iyong mga grupo at kanilang mga chat, pakikipag-usap sa mga ito, pagsisimula ng grupo, pag-imbita ng tao, pagsali sa pamamagitan ng imbitasyon, at sariling botohan ng grupo.</span></a></li>
+            <li><a href="reporting.html"><strong>Pag-ulat ng problema</strong><span>Sabihin sa mga moderator ng komunidad ang tungkol sa post, event, post sa Balita, proyekto o negosyo.</span></a></li>
+            <li><a href="notifications.html"><strong>Mga Notipikasyon</strong><span>Piliin kung aling mga alerto ang darating sa telepono, at kailan magpapaalala ang mga event.</span></a></li>
+            <li><a href="privacy.html"><strong>Iyong privacy</strong><span>Kung ano ang makikita ng iba tungkol sa iyo, at ang mga setting na kumokontrol dito.</span></a></li>
+            <li><a href="forum.html"><strong>Ang forum</strong><span>Mga paksang may pamagat at mga sagot sa ilalim nito, nakahati sa mga seksyon, para sa mga miyembro ng komunidad mo. Saan ito makikita, pag-post, ang unang paksa ng bagong tao sa pandaigdigang komunidad, pagsunod sa paksa, at sino ang makakabasa.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/de by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Das Forum — BeanPool members' guide</title>
+    <meta name="description" content="Themen mit Titel und Antworten darunter, in Bereichen, für die Mitglieder deiner Community. Wo du es findest, Beiträge schreiben, das erste Thema einer neuen Person in der globalen Community, einem Thema folgen und wer es lesen kann.">
+    <link rel="canonical" href="https://beanpool.org/guide/de/forum">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Das Forum — BeanPool members' guide">
+    <meta property="og:description" content="Themen mit Titel und Antworten darunter, in Bereichen, für die Mitglieder deiner Community. Wo du es findest, Beiträge schreiben, das erste Thema einer neuen Person in der globalen Community, einem Thema folgen und wer es lesen kann.">
+    <meta property="og:url" content="https://beanpool.org/guide/de/forum">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="de_DE">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#talk">Chat</a></p>
+        <h1>Das Forum</h1>
+        <p class="lede">Themen mit Titel und Antworten darunter, in Bereichen, für die Mitglieder deiner Community. Wo du es findest, Beiträge schreiben, das erste Thema einer neuen Person in der globalen Community, einem Thema folgen und wer es lesen kann.</p>
+        <h2>Wo du es findest</h2>
+        <p>Tippe in der Leiste der Reiter auf <strong>Chat</strong>. Wenn deine Community ein Forum hat, steht oben im <strong>Chat</strong> ein Schalter: <strong>Chats</strong> und <strong>Forum</strong>. <strong>Chats</strong> enthält wie bisher deine Nachrichten und Gruppen. <strong>Forum</strong> ist das Forum. Wo die Eigentümer deiner Community das Forum ausgeschaltet haben oder ihr Server älter ist, gibt es keinen Schalter, und der <strong>Chat</strong> sieht aus wie immer. Auf dem Telefon und in der Web-App ist es gleich.</p>
+        <p>Jede Community hat ein Forum, solange ihre Eigentümer es nicht ausschalten, in den Einstellungen unter <strong>Kerneinstellungen</strong>. Wenn sie es tun, bleiben die Themen erhalten, bis es wieder an ist, und die Mitglieder erfahren es auf der Startseite: „Die Eigentümer deiner Community haben geändert, wie sie funktioniert: Das Forum ist aus. Seine Themen bleiben erhalten, bis es wieder an ist.“</p>
+        <p>Auf dem Telefon kannst du mit <strong>Karte hinzufügen</strong> auch eine <strong>Forum</strong>-Karte zur Startseite hinzufügen: Sie zeigt die neuesten Themen, mit <strong>Forum öffnen ›</strong>. Die Web-App hat noch keine Forum-Karte.</p>
+        <p>Wenn dieses Telefon auch der globalen Community beigetreten ist, zeigt das Forum jeder deiner anderen Communities <strong>Weltweites Forum ›</strong>. Tippe darauf, um zum Forum der globalen Community zu wechseln. Die Web-App hat diese Zeile nicht.</p>
+        <h2>Bereiche und Themen</h2>
+        <p>Ein Forum hat Bereiche, und jedes Thema gehört zu einem davon. Mit <strong>Alle Bereiche</strong> oben wählst du den Bereich, der angezeigt wird, oder alle. Angeheftete Themen stehen zuerst, danach das Thema mit der neuesten Antwort. Jedes Thema zeigt, wie viele Antworten es hat, und <strong>Neue Antworten</strong> markiert ein Thema, dem du folgst und das Antworten hat, die du noch nicht gelesen hast.</p>
+        <p>Das Forum der globalen Community beginnt mit diesen Bereichen: <strong>Neuigkeiten von BeanPool</strong>, <strong>Stell dich vor</strong>, <strong>Gründe eine Community in deiner Nähe</strong>, <strong>Können &amp; Anleitungen</strong> und <strong>Ideen für BeanPool</strong>. In <strong>Neuigkeiten von BeanPool</strong> beginnen nur die Eigentümer und Admins Themen; alle können darauf antworten. Das Forum einer lokalen Community beginnt mit <strong>Allgemein</strong> und <strong>Ideen für unsere Community</strong>.</p>
+        <h2>Ein Thema beginnen</h2>
+        <p>Tippe auf <strong>＋ Neues Thema</strong>. Wähle einen <strong>Bereich</strong>, schreibe einen <strong>Titel</strong> (bis zu 100 Zeichen) und <strong>Was möchtest du sagen?</strong> (bis zu 5.000), und, wenn du magst, einen <strong>Ort, in Worten (optional)</strong> wie „in der Nähe des Rathauses“ (bis zu 80 Zeichen). Ein Ort besteht nur aus Worten: Er ist nie eine Markierung auf der Karte. Du kannst bis zu 3 Fotos hinzufügen, die höchstens 800 px an der längsten Seite haben. Tippe dann auf <strong>Thema veröffentlichen</strong>.</p>
+        <h2>Antworten</h2>
+        <p>Öffne ein Thema und schreibe unten in <strong>Antwort schreiben…</strong> bis zu 3.000 Zeichen, dann tippe auf <strong>Senden</strong>. Mit der Foto-Schaltfläche fügst du bis zu 3 Fotos hinzu (<strong>📎</strong> in der Web-App). Die Antworten stehen unter dem Thema in der Reihenfolge, in der sie geschrieben wurden, jeweils 30: <strong>Mehr Antworten anzeigen</strong> holt die nächsten.</p>
+        <ul>
+            <li><strong>Auf eine Antwort antworten:</strong> Tippe darauf auf <strong>⋯</strong>, dann auf <strong>Antworten</strong>. Deine Antwort zitiert sie, wie in einem Chat. <strong>Nicht zitieren</strong> nimmt das Zitat weg.</li>
+            <li><strong>Jemanden erwähnen:</strong> Tippe <strong>@</strong> und den Namen, bis zu 5 Personen pro Beitrag.</li>
+            <li><strong>Links:</strong> Eine Webadresse in einem Beitrag kann angetippt werden, bis zu 5 pro Beitrag.</li>
+            <li><strong>Auf dem Telefon</strong> bleibt eine Antwort, die du nicht gesendet hast, mit Zitat und Fotos im Feld, wenn du das Thema das nächste Mal öffnest.</li>
+        </ul>
+        <p>Jedes Mitglied kann innerhalb von 24 Stunden bis zu 10 Themen beginnen und bis zu 100 Antworten schreiben. Für Eigentümer und Admins gilt stattdessen das Limit ihrer Community. Beiträge, die du entfernt hast, zählen weiter mit.</p>
+        <p>Im Forum gibt es keine Sprachnachrichten.</p>
+        <h2>Das Menü eines Beitrags</h2>
+        <p>Tippe bei einem Beitrag auf <strong>⋯</strong> für <strong>Antworten</strong>, <strong>Kopieren</strong>, <strong>Melden</strong>, <strong>Blockieren</strong> und den Namen der Person, und bei deinen eigenen Beiträgen für <strong>Entfernen</strong>.</p>
+        <ul>
+            <li><strong>Entfernen</strong> fragt zuerst: „Diesen Beitrag entfernen? Text und Fotos verschwinden für alle.“ Der Beitrag lautet dann <strong>Von der Person selbst entfernt</strong>.</li>
+            <li>Wenn du den ersten Beitrag deines eigenen Themas entfernst: Hat sonst niemand geantwortet, ist das ganze Thema weg. Haben andere geantwortet, verschwinden Titel und erste Worte, es lautet <strong>Ein entferntes Thema</strong>, es ist geschlossen, und die Antworten der anderen bleiben.</li>
+            <li>Die Apps haben noch kein <strong>Bearbeiten</strong>. Um zu ändern, was du geschrieben hast, entferne es und schreibe es neu.</li>
+        </ul>
+        <p>Das <strong>⋯</strong> oben in einem Thema hat <strong>Dieses Thema stummschalten</strong> und <strong>Dieses Thema schließen</strong>. Ein Thema kann von der Person, die es geschrieben hat, von einem Eigentümer oder von einem Admin geschlossen werden. Ein geschlossenes Thema kann weiter gelesen werden und sagt: „Dieses Thema ist geschlossen und nimmt keine neuen Antworten an.“</p>
+        <h2>Einem Thema folgen</h2>
+        <p>Du folgst einem Thema, wenn du es beginnst oder darin antwortest. Die Glocke oben in einem Thema folgt einem Thema, das du nur gelesen hast (<strong>Diesem Thema folgen</strong>), und ein erneutes Antippen beendet das (<strong>Du folgst: tippen zum Beenden</strong>). <strong>Dieses Thema stummschalten</strong> hält ein Thema, in dem du bist, ruhig.</p>
+        <ul>
+            <li>Eine Antwort in einem Thema, dem du folgst, ergibt eine Zeile in deiner Glocke und eine Benachrichtigung: „Es gibt eine neue Antwort in einem Thema, dem du folgst.“ Weitere Antworten kommen in dieselbe Zeile, bis du das Thema öffnest, damit ein reges Thema nicht deine Benachrichtigungen füllt. Eine Antwort benachrichtigt höchstens 200 Personen, die dem Thema folgen, zuerst die, die zuletzt darin aktiv waren.</li>
+            <li>Wenn dich jemand erwähnt, lautet die Benachrichtigung „Du wurdest im Forum erwähnt.“, höchstens einmal pro Stunde von derselben Person.</li>
+            <li>Diese Benachrichtigungen haben einen eigenen Schalter: <strong>Forum</strong> („Antworten in Themen, denen du folgst, Erwähnungen und erste Themen“) in deinen Benachrichtigungseinstellungen, auf dem Telefon und in der Web-App. Siehe „Benachrichtigungen“.</li>
+        </ul>
+        <h2>Suchen</h2>
+        <p><strong>Forum durchsuchen</strong> findet Themen und Antworten, die alle eingegebenen Wörter enthalten, die neuesten zuerst. Du kannst innerhalb von 24 Stunden bis zu 100 Mal suchen. Die Suche zeigt nie einen Beitrag, der entfernt oder ausgeblendet wurde, ein Thema, das auf einen ersten Blick wartet, oder Beiträge von jemandem, den du blockiert hast.</p>
+        <h2>Neu in der globalen Community: dein erstes Thema</h2>
+        <p>In der globalen Community beginnt ein neues Konto behutsam:</p>
+        <ul>
+            <li>Du kannst sofort antworten.</li>
+            <li>Dein erstes Thema wartet, bis die Moderation es angesehen hat, bevor es jemand anderes sieht. Das Formular sagt es: „Jemand aus der Moderation sieht sich dein erstes Thema an, bevor es erscheint.“, dazu, wie viele Stunden das üblicherweise dauert, berechnet aus den letzten 20 ersten Blicken. Solange es wartet, zeigt das Forum „Dein erstes Thema ‚…‘ wartet auf den ersten Blick.“, mit <strong>Zurückziehen</strong>, um es zurückzunehmen. Es kann immer nur ein Thema warten.</li>
+            <li>Wenn die Moderation es veröffentlicht, sagt deine Glocke: „Dein erstes Thema ‚…‘ ist im Forum. Ab jetzt erscheinen deine Themen sofort.“ Wenn nicht, erfährst du den Grund, aber nie, wer hingesehen hat. Wenn es innerhalb von 30 Tagen niemand ansieht, kommt es zu dir zurück, und du kannst es noch einmal beginnen.</li>
+            <li>Solange dein Konto neu ist, kommen Fotos nur in dieses erste Thema, wo die Moderation sie zuerst sieht. Links in deinen Beiträgen erscheinen als einfacher Text, und wenn du jemanden erwähnst, erfährt diese Person es nicht.</li>
+            <li>Du kannst innerhalb von 24 Stunden 2 Themen beginnen und 10 Antworten schreiben (1 und 5, wenn du mit 12 Wörtern beigetreten bist).</li>
+        </ul>
+        <p>Dein Konto ist nicht mehr neu, wenn seine ersten Tage vorbei sind (72 Stunden und 3 Beiträge, die noch online sind; 7 Tage, wenn du mit 12 Wörtern beigetreten bist), wenn die Moderation eines deiner Themen veröffentlicht hat oder wenn du eine Rolle bekommst. Forumsbeiträge, die noch online sind, zählen zu diesen Beiträgen. In einer lokalen Community gibt es keine ersten Blicke: Jedes Thema erscheint sofort.</p>
+        <p>Wenn du Eigentümer, Admin oder Moderator in der globalen Community bist, steht oben im Forum <strong>Wartet auf den ersten Blick</strong> mit einer Zahl. Öffne es und tippe auf <strong>OK, veröffentlichen</strong>, oder auf <strong>Nein</strong> und dann auf den Grund (<strong>Warum nicht?</strong>): <strong>Spam oder Betrug</strong>, <strong>Anstößiger Inhalt</strong>, <strong>Irreführend</strong>, <strong>Gefährlich oder illegal</strong> oder <strong>Gegen die Regeln dieser Community</strong>, dann auf <strong>Ablehnen</strong>.</p>
+        <h2>Wer es lesen kann</h2>
+        <ul>
+            <li><strong>Das Forum einer lokalen Community</strong> ist für ihre Mitglieder. Niemand sonst kann es lesen.</li>
+            <li><strong>Das Forum der globalen Community</strong> können heute die Mitglieder der globalen Community lesen. Vor deinem ersten Beitrag dort sagt eine Meldung: „Alle im Web können dieses Forum lesen, mit deinem Namen. Nicht dein Bild, deine Gegend oder dein Profil.“, mit <strong>Veröffentlichen</strong> und <strong>Nicht jetzt</strong>. Die eigenen Seiten des Forums im Web gibt es noch nicht: Du erfährst es jetzt, damit nichts, was du schreibst, überraschend öffentlich wird, wenn sie kommen. Der Server nimmt keinen ersten Beitrag an, bevor du sie gesehen hast.</li>
+            <li><strong>Es ist nicht verschlüsselt wie ein Chat mit einer Person.</strong> Wie beim Markt hält der Server deiner Community die Worte und Fotos, und die Menschen, die ihn betreiben, können sie lesen. Die Eigentümer, Admins und Moderatoren deiner Community können jeden Bereich lesen.</li>
+            <li>Beiträge von jemandem, den du blockiert hast, siehst du nie. Ein Thema von dieser Person, das du offen hattest, sagt „Du hast {name} blockiert, deshalb siehst du das Thema nicht mehr.“, mit dem Namen. Siehe „Jemanden blockieren“.</li>
+            <li>Wenn du dein Konto löschst, verschwinden die Worte und Fotos von jedem Beitrag, den du geschrieben hast; jeder lautet dann <strong>Von der Person selbst entfernt</strong>. Siehe „Konto verlassen oder löschen“.</li>
+        </ul>
+        <h2>Einen Beitrag melden</h2>
+        <p>Tippe beim Beitrag auf <strong>⋯</strong>, dann auf <strong>Melden</strong>. „Die Moderation der Community sieht diesen Beitrag und deinen Grund.“ Die Gründe sind dieselben wie überall sonst. Siehe „Ein Problem melden“.</p>
+        <p>In der globalen Community wird ein Beitrag, den genug Leute melden, ausgeblendet, bis die Moderation hinsieht; andere lesen <strong>Ausgeblendet, solange die Moderation hinschaut</strong>. Die Moderation entfernt ihn dann, und er lautet <strong>Von der Moderation entfernt</strong>, oder zeigt ihn wieder. Ist es dein Beitrag, erfährst du jeden Schritt und, wenn er entfernt wird, den Grund. Ein Konto, bei dem die Moderation innerhalb von 30 Tagen drei Beiträge entfernt hat, wird stummgeschaltet, wo die Community die automatische Stummschaltung nutzt: Solange es stummgeschaltet ist, kann es keine Themen beginnen und nicht antworten, aber eigene Beiträge noch entfernen oder schließen.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="messages.html"><strong>Nachrichten</strong><span>Einen Chat starten, Fotos senden, antworten, reagieren, bearbeiten, löschen, stummschalten und Privatsphäre.</span></a></li>
+            <li><a href="notifications.html"><strong>Benachrichtigungen</strong><span>Wähle aus, welche Hinweise dein Handy erreichen und wann Events dich erinnern.</span></a></li>
+            <li><a href="reporting.html"><strong>Ein Problem melden</strong><span>Den Moderatoren deiner Community einen Beitrag, ein Event, einen Puls-Beitrag, ein Projekt oder einen Betrieb melden.</span></a></li>
+            <li><a href="blocking.html"><strong>Jemanden blockieren</strong><span>Beiträge und Nachrichten einer Person ausblenden und dies später wieder aufheben.</span></a></li>
+            <li><a href="global-community-limits.html"><strong>Grenzen der Community</strong><span>Die globale Community ist kostenlos mit Limits für planbare Kosten: Archivierung nach 90 Tagen, bis zu 5 Fotos, die nächsten 500 Einträge auf dem Handy und 3 beobachtete Orte.</span></a></li>
+            <li><a href="what-the-admins-can-see.html"><strong>Was die Admins sehen</strong><span>In einer Community mit Namensliste: was über dich gespeichert wird, wer es lesen darf, was der Server behält und was bestätigt bedeutet.</span></a></li>
+            <li><a href="voice-messages.html"><strong>Sprachnachrichten</strong><span>Nimm eine Nachricht auf, statt sie zu tippen, in einem Chat mit einer Person oder im verschlüsselten Chat einer Gruppe. Wo du eine senden kannst, Zuhören, wie lange der Server sie aufbewahrt und was privat bleibt.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

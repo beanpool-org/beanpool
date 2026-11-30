@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/el by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Τιμολόγια — BeanPool members' guide</title>
+    <meta name="description" content="Να ζητήσεις από κάποιον να σου πληρώσει φασόλια για κάτι. Ένα τιμολόγιο δεν πληρώνεται ποτέ από μόνο του: το άτομο που το λαμβάνει αποφασίζει αν θα πληρώσει. Προς το παρόν, ένα τιμολόγιο μπορεί να συνοδεύει μια πρόσκληση.">
+    <link rel="canonical" href="https://beanpool.org/guide/el/bills">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Τιμολόγια — BeanPool members' guide">
+    <meta property="og:description" content="Να ζητήσεις από κάποιον να σου πληρώσει φασόλια για κάτι. Ένα τιμολόγιο δεν πληρώνεται ποτέ από μόνο του: το άτομο που το λαμβάνει αποφασίζει αν θα πληρώσει. Προς το παρόν, ένα τιμολόγιο μπορεί να συνοδεύει μια πρόσκληση.">
+    <meta property="og:url" content="https://beanpool.org/guide/el/bills">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="el_GR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">Αγορά</a></p>
+        <h1>Τιμολόγια</h1>
+        <p class="lede">Να ζητήσεις από κάποιον να σου πληρώσει φασόλια για κάτι. Ένα τιμολόγιο δεν πληρώνεται ποτέ από μόνο του: το άτομο που το λαμβάνει αποφασίζει αν θα πληρώσει. Προς το παρόν, ένα τιμολόγιο μπορεί να συνοδεύει μια πρόσκληση.</p>
+        <h2>Τι είναι ένα τιμολόγιο</h2>
+        <p>Ένα τιμολόγιο ζητά από ένα μέλος να σου πληρώσει μερικά φασόλια. Λέει από ποιον προέρχεται, για τι είναι και πόσα φασόλια. <strong>Ένα τιμολόγιο δεν πληρώνεται ποτέ από μόνο του. Τίποτα δεν παίρνεται ποτέ από μόνο του.</strong> Το άτομο στο οποίο πηγαίνει αποφασίζει αν θα το πληρώσει και μπορεί να πει όχι.</p>
+        <ul>
+            <li><strong>Για τι είναι:</strong> από 3 έως 80 χαρακτήρες, με δικά σου λόγια.</li>
+            <li><strong>Πόσα φασόλια:</strong> περισσότερα από 0 και το πολύ 2.000.</li>
+            <li>Δεν είναι συμφωνία. Τίποτα δεν διακρατείται σε καταπίστευμα, δεν υπάρχει κριτική, και ένα πληρωμένο τιμολόγιο δεν χτίζει το πιστωτικό όριο κανενός. Η εμπιστοσύνη και η πίστωση κερδίζονται στην Αγορά, με συμφωνίες.</li>
+        </ul>
+        <p>Το BeanPool και η κοινότητά σου δεν στέλνουν ποτέ τιμολόγια. Ένα τιμολόγιο δηλώνει πάντα το μέλος που το έστειλε.</p>
+        <h2>Τα τιμολόγια στην εφαρμογή σήμερα</h2>
+        <p>Προς το παρόν, το μόνο μέρος για να στείλεις τιμολόγιο είναι μια πρόσκληση: μπορείς να προσθέσεις ένα τιμολόγιο για το άτομο που προσκαλείς (παρακάτω). Το άτομο που γίνεται μέλος δεν μπορεί ακόμα να δει το τιμολόγιο στην εφαρμογή, άρα δεν μπορεί ακόμα ούτε να το πληρώσει. Το τιμολόγιο περιμένει. Δες «Σύντομα» στο τέλος αυτής της σελίδας.</p>
+        <h2>Προσθήκη τιμολογίου σε μια πρόσκληση</h2>
+        <ul>
+            <li>Άνοιξε τις <strong>Προσκλήσεις</strong>: στο τηλέφωνο, το άτομο με ένα συν πάνω δεξιά· στη διαδικτυακή εφαρμογή, <strong>Άτομα</strong> και μετά <strong>Προσκλήσεις</strong>. Δες «Συμμετοχή στο BeanPool».</li>
+            <li>Κάτω από τη σημείωση (και κάτω από το <strong>Εγγυηθείτε για αυτούς</strong>, αν εγγυάσαι για άτομα), πάτησε <strong>Προσθήκη αιτήματος πληρωμής για το άτομο (προαιρετικά)</strong>. Ανοίγουν δύο πλαίσια: <strong>Για τι είναι;</strong> και <strong>Πόσα φασόλια;</strong></li>
+            <li>Από κάτω γράφει τι θα λάβεις, για παράδειγμα <strong>Λαμβάνεις 59,10 από 60 φασόλια: το 1,5% πηγαίνει στην κοινότητα.</strong>, και <strong>Το άτομο αποφασίζει αν θα πληρώσει, αφού γίνει μέλος. Τίποτα δεν παίρνεται από μόνο του.</strong></li>
+            <li>Πάτησε <strong>Δημιουργία εισιτηρίου</strong> (στη διαδικτυακή εφαρμογή, <strong>Δημιουργία νέας πρόσκλησης</strong>). Το τιμολόγιο πηγαίνει με την πρόσκληση μόνο όσο η αναδιπλούμενη ενότητα είναι ανοιχτή: κλείσε την και η πρόσκληση φεύγει χωρίς τιμολόγιο. Ό,τι έγραψες μένει, σε περίπτωση που την ανοίξεις ξανά.</li>
+            <li>Ένα τιμολόγιο ανά πρόσκληση. Ένα τιμολόγιο δεν μπορεί να μπει σε εισιτήριο που δημιουργήθηκε χωρίς σύνδεση. Αν δεν επιστρέψει απάντηση, η εφαρμογή λέει ότι δεν είναι γνωστό αν δημιουργήθηκε η πρόσκληση, και <strong>Δοκίμασε ξανά το ίδιο τιμολόγιο όταν είσαι συνδεδεμένος: αν δημιουργήθηκε, θα πάρεις αυτή την πρόσκληση, όχι δεύτερη.</strong></li>
+            <li>Στο τηλέφωνο, μια πρόσκληση για ένα όνομα της λίστας ονομάτων δεν έχει ενότητα τιμολογίου.</li>
+        </ul>
+        <p><strong>Τι βλέπει το άτομο.</strong> Όταν μοιράζεσαι την πρόσκληση, το μήνυμα λέει <strong>Ο Rob σου έστειλε επίσης ένα τιμολόγιο για να πληρώσεις σε φασόλια μόλις μπεις.</strong> Δεν λέει ποτέ πόσα. Η συμμετοχή δεν δείχνει ποτέ το τιμολόγιο και δεν το περιμένει ποτέ: τίποτα στη συμμετοχή δεν το ζητά.</p>
+        <p><strong>Όσο κανείς δεν έχει χρησιμοποιήσει την πρόσκληση.</strong> Στις <strong>Σε αναμονή</strong>, η πρόσκληση γράφει <strong>αίτημα 60 φασόλια</strong>. Αν την ανακαλέσεις, η εφαρμογή λέει <strong>Όποιος έχει τον σύνδεσμο δεν μπορεί να τον χρησιμοποιήσει, και το αίτημα πληρωμής που τον συνόδευε αποσύρεται.</strong> Μια πρόσκληση που κανείς δεν χρησιμοποιεί στις 30 ημέρες της λήγει, και το τιμολόγιό της λήγει μαζί της.</p>
+        <p><strong>Όταν το άτομο γίνει μέλος.</strong> Το τιμολόγιο γίνεται δικό του από τη στιγμή που γίνεται μέλος με αυτή την πρόσκληση, και περιμένει 30 ημέρες από εκείνη την ημέρα. Μια εγγύηση στην ίδια πρόσκληση του δίνει πίστωση, αλλά δεν μπορεί να πληρώσει το τιμολόγιό σου: ένα πρώτο τιμολόγιο από σένα μπορεί να πληρωθεί μόνο με φασόλια που κατέχει το άτομο, μέχρι να ολοκληρώσετε οι δυο σας μια συμφωνία (δες παρακάτω).</p>
+        <h2>Πληρωμή ενός τιμολογίου</h2>
+        <p>Αυτοί είναι οι κανόνες που τηρεί ο διακομιστής της κοινότητάς σου για κάθε τιμολόγιο.</p>
+        <ul>
+            <li>Η πληρωμή μετακινεί τα φασόλια αμέσως και οριστικά. Δεν μπορεί να αναιρεθεί.</li>
+            <li>Το τέλος κοινότητας 1,5% αφαιρείται από όσα λαμβάνει το άτομο που το έστειλε, όπως σε κάθε συμφωνία. Ένα τιμολόγιο 60 φασολιών δίνει 59,10 σε όποιον το έστειλε, και τα 0,90 πηγαίνουν στα Κοινά της κοινότητάς σου.</li>
+            <li><strong>Ένα πρώτο τιμολόγιο χρησιμοποιεί φασόλια που κατέχεις.</strong> Αν εσύ και το άτομο που το έστειλε έχετε ολοκληρώσει μια συμφωνία σε μια αγγελία (πληρώνοντας ο ένας ή ο άλλος), ή έχετε σε εξέλιξη μια μόνιμη συμφωνία, μπορείς να πληρώσεις το τιμολόγιό του από το πιστωτικό σου όριο, όσο το ανοίγουν οι ενεργές Προσφορές σου (δες «Το πιστωτικό σου όριο»). Αλλιώς, ένα τιμολόγιο από αυτό μπορεί να πληρωθεί μόνο με φασόλια που κατέχεις: δεν μπορεί ποτέ να σε φέρει κάτω από το μηδέν.</li>
+            <li>Το όχι είναι αθόρυβο. Το άτομο που το έστειλε δεν ενημερώνεται: το τιμολόγιό του γράφει «απλήρωτο» μέχρι να λήξει.</li>
+            <li>Ένα τιμολόγιο περιμένει 30 ημέρες από τη στιγμή που φτάνει σε σένα και μετά λήγει. Μέχρι να πληρωθεί, το άτομο που το έστειλε μπορεί να το αποσύρει.</li>
+            <li>Η εφαρμογή δεν σου θυμίζει ποτέ ένα τιμολόγιο. Ένα τιμολόγιο από κάποιον που δεν έχεις προσθέσει ποτέ, δεν του έχεις γράψει ποτέ και δεν έχεις συναλλαγεί ποτέ μαζί του δεν κάνει καμία ειδοποίηση και δεν προσθέτει τίποτα σε κανένα μετρητή.</li>
+            <li>Ένα τιμολόγιο από κάποιον που έχεις αποκλείσει δεν σου εμφανίζεται ποτέ και δεν μπορεί να πληρωθεί.</li>
+            <li>Αν ένας από τους δύο λογαριασμούς διαγραφεί ή αφαιρεθεί από την κοινότητα, τα τιμολόγια μεταξύ σας λήγουν και δεν πληρώνεται τίποτα.</li>
+        </ul>
+        <h2>Όρια</h2>
+        <p>Για να μην πλημμυρίζει κανείς τους άλλους με τιμολόγια, σε κάθε 24ωρο ένα μέλος μπορεί να στείλει:</p>
+        <ul>
+            <li>10 τιμολόγια·</li>
+            <li>από αυτά, 3 σε άτομα με τα οποία δεν έχει ολοκληρώσει ποτέ συμφωνία. Ένα τιμολόγιο σε πρόσκληση είναι ένα από αυτά τα 3.</li>
+        </ul>
+        <p>Και ανά πάσα στιγμή:</p>
+        <ul>
+            <li>3 τιμολόγια προς το ίδιο άτομο σε 30 ημέρες που δεν είναι πληρωμένα. Μετράει και ένα στο οποίο είπε όχι, και ένα που αποσύρθηκε, ώστε το όριο να μη σου λέει ποτέ ότι ένα τιμολόγιο απορρίφθηκε.</li>
+            <li>20 απεσταλμένα τιμολόγια που δεν είναι πληρωμένα.</li>
+        </ul>
+        <p>Όταν ξεπεράσεις ένα όριο, ο διακομιστής λέει πότε μπορείς να στείλεις κι άλλα, για παράδειγμα <strong>Έχεις στείλει 10 τιμολόγια σήμερα. Κι άλλα από 16 Νοε, 14:30 UTC.</strong> Τα όρια ενός έργου είναι δέκα φορές εκείνα ενός μέλους.</p>
+        <p>Αν τρία διαφορετικά μέλη αναφέρουν τα τιμολόγια ενός ατόμου μέσα σε 7 ημέρες, τα τιμολόγιά του τίθενται σε αναμονή: δεν μπορεί να στείλει κανένα, και κανένα δικό του δεν μπορεί να πληρωθεί, μέχρι να εξετάσουν τις αναφορές οι ιδιοκτήτες ή οι διαχειριστές. Οι ιδιοκτήτες ειδοποιούνται.</p>
+        <h2>Καλό να ξέρεις</h2>
+        <ul>
+            <li><strong>Έργα.</strong> Ένα έργο δεν μπορεί ακόμα να πληρώνει τιμολόγια, οπότε κανείς δεν μπορεί να του στείλει.</li>
+            <li><strong>Πού υπάρχουν τιμολόγια.</strong> Τα τιμολόγια χρειάζονται φασόλια. Η παγκόσμια κοινότητα και μια κοινότητα χωρίς φασόλια δεν έχουν τιμολόγια, και το <strong>Προσθήκη αιτήματος πληρωμής για το άτομο</strong> δεν εμφανίζεται.</li>
+        </ul>
+        <h2>Σύντομα</h2>
+        <ul>
+            <li>Αποστολή τιμολογίου σε οποιοδήποτε μέλος, από το προφίλ του ή από τη δική σου πλευρά μιας μόνιμης συμφωνίας.</li>
+            <li>Προβολή των τιμολογίων που σου στάλθηκαν και εκείνων που έστειλες, στο <strong>Οι συμφωνίες σας</strong>.</li>
+            <li>Πληρωμή ενός τιμολογίου, άρνηση, αποκλεισμός ή αναφορά αυτού που το έστειλε, με μια γραμμή που λέει πού θα ήταν το υπόλοιπό σου μετά την πληρωμή.</li>
+            <li>Μια γραμμή κάτω από το <strong>Χρειάζεται εσάς</strong> για ένα τιμολόγιο που σε περιμένει.</li>
+        </ul>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="joining.html"><strong>Συμμετοχή στο BeanPool</strong><span>Δύο τρόποι εισόδου: μια κοινότητα, με πρόσκληση από μέλος, ή η παγκόσμια κοινότητα όταν είναι ανοιχτή, με 12 μυστικές λέξεις ή ένα login. Αίτημα εισόδου σε κοινότητα και πώς να προσκαλέσετε άλλον.</span></a></li>
+            <li><a href="../standing-deals.html"><strong>Standing deals</strong><span>Paying for something by the week or the month. Each week or month is paid when it starts, nothing is held, and either of you can stop it.</span></a></li>
+            <li><a href="credit-line.html"><strong>Το πιστωτικό σου όριο</strong><span>Πόσο κάτω από το μηδέν μπορείτε να φτάσετε και πώς μεγαλώνει αυτό το όριο.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>Μια συμφωνία βήμα προς βήμα</strong><span>Από το αίτημα μέχρι την πληρωμή, για Προσφορά και Ανάγκη, και υποβολή αξιολόγησης.</span></a></li>
+            <li><a href="blocking.html"><strong>Αποκλεισμός χρήστη</strong><span>Απόκρυψη αναρτήσεων και μηνυμάτων κάποιου από εσάς και επαναφορά αργότερα.</span></a></li>
+            <li><a href="reporting.html"><strong>Αναφορά προβλήματος</strong><span>Ενημερώστε τους συντονιστές της κοινότητάς σας για μια ανάρτηση, εκδήλωση, ανάρτηση Παλμού, έργο ή εγχείρημα.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

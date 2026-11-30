@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>&quot;Credit risk: what it reads&quot; — BeanPool members' guide</title>
+    <meta name="description" content="The one word the owners, admins and vouchers see beside a member's credit line, what it is built from, every reason it can give, and how it can be gamed.">
+    <link rel="canonical" href="https://beanpool.org/guide/credit-risk">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="&quot;Credit risk: what it reads&quot; — BeanPool members' guide">
+    <meta property="og:description" content="The one word the owners, admins and vouchers see beside a member's credit line, what it is built from, every reason it can give, and how it can be gamed.">
+    <meta property="og:url" content="https://beanpool.org/guide/credit-risk">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="en_AU">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="stylesheet" href="../fonts/fonts.css">
+    <link rel="stylesheet" href="../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../index.html" class="logo"><img src="../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="index.html">Members' guide</a>
+                <a href="../help.html">Help</a>
+                <a href="../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="index.html">Members' guide</a> · <a href="index.html#ledger">Ledger</a></p>
+        <h1>&quot;Credit risk: what it reads&quot;</h1>
+        <p class="lede">The one word the owners, admins and vouchers see beside a member's credit line, what it is built from, every reason it can give, and how it can be gamed.</p>
+        <h2>What it is</h2>
+        <p><strong>Credit risk</strong> is one word that the people who give credit here (the owners, admins and vouchers) see beside a member's credit line. It helps them decide whether to give someone more. It is advice for a person. It is not a score, it is not a trust badge, and it is not on your profile.</p>
+        <p>The word is one of four, each with a shape so it never rests on colour alone:</p>
+        <ul>
+            <li>○ <strong>Credit risk: not known yet.</strong></li>
+            <li>✓ <strong>Credit risk: low.</strong></li>
+            <li>! <strong>Credit risk: medium.</strong></li>
+            <li>✕ <strong>Credit risk: high.</strong></li>
+        </ul>
+        <p>Under the word are the reasons, each one sentence. The worst rule that holds sets the word, so one reason at high makes it high however many are low.</p>
+        <p><strong>Not known yet is not a bad mark.</strong> It is what a newcomer reads, and it means start small.</p>
+        <p>You can read what the givers see about you: <strong>What people who give credit see</strong>, on your Ledger.</p>
+        <h2>What it is built from</h2>
+        <p>Every fact is on your community's own server. Three kinds:</p>
+        <ul>
+            <li><strong>Facts any member can already read on a profile:</strong> when someone joined and who invited them, and how many of their trades were completed and cancelled.</li>
+            <li><strong>The balance and the credit line:</strong> how much of the line someone is using. Every giver sees this. For 30 days it also counts debt that a gift of Beans paid off (see below).</li>
+            <li><strong>Facts only owners and admins see:</strong> whether they are confirmed, who vouched for them and how much, whether an admin froze their credit line, whether their trades look like a ring, a dispute an admin decided against them, when they last made a sale, and how the people they stood behind are doing.</li>
+        </ul>
+        <p>The figures in the reasons below are examples.</p>
+        <h2>The reasons, by level</h2>
+        <h3>High</h3>
+        <p>Any one of these makes it high.</p>
+        <ul>
+            <li><strong>An admin froze their credit line.</strong> Owners and admins read this.</li>
+            <li><strong>They owe 900, 100 more than their credit line allows.</strong> Every giver reads this. The line was lowered or frozen after they spent.</li>
+            <li><strong>Spending paused: they owe 900, more than the 300 their Offers unlock.</strong> Every giver reads this.</li>
+            <li><strong>Their trades look like a ring: the same Beans going round a small group.</strong> Owners and admins read this.</li>
+            <li><strong>They owe 900 of 1,000, almost all of it, and have made no sale for 60 days.</strong> Owners and admins read this. Almost all means nine tenths or more.</li>
+            <li><strong>An admin decided a dispute against them in the last 12 months.</strong> Owners and admins read this.</li>
+            <li><strong>Fewer than half of their trades were completed.</strong> Every giver reads this. It counts once 4 or more have ended, as a profile does.</li>
+            <li><strong>Credit they stood behind was written off.</strong> Owners and admins read this.</li>
+        </ul>
+        <h3>Medium</h3>
+        <ul>
+            <li><strong>They owe 900 of 1,000: more than half.</strong> Every giver reads this.</li>
+            <li><strong>Below zero (900) with no sale for 60 days.</strong> Owners and admins read this.</li>
+            <li><strong>2 of the 4 people they stood behind are below zero.</strong> Owners and admins read this. It needs at least 2, and at least half.</li>
+            <li><strong>Only trades inside their own circle so far.</strong> Owners and admins read this. Their circle is the person who invited them, the people they invited, who vouched for them and whom they vouched for.</li>
+            <li><strong>3 trades cancelled.</strong> Every giver reads this. It needs 2 or more, and fewer than 8 in 10 completed.</li>
+        </ul>
+        <h3>Low</h3>
+        <p>None of the above, and a reason to trust:</p>
+        <ul>
+            <li><strong>Confirmed as known by an admin.</strong> Owners and admins read this.</li>
+            <li><strong>5 completed trades with 3 different people outside their own circle.</strong> Owners and admins read this. It needs 3 trades with 2 people at least, and 30 days here.</li>
+        </ul>
+        <p>A balance above zero is never a reason to trust. A friend can send Beans for an afternoon, and for 30 days a gift does not clear what someone owed either.</p>
+        <h3>Not known yet</h3>
+        <p>None of the above.</p>
+        <ul>
+            <li><strong>New here: no completed trade yet.</strong> Every giver reads this.</li>
+            <li><strong>2 completed trades so far.</strong> Every giver reads this.</li>
+        </ul>
+        <h2>When a gift of Beans paid the debt</h2>
+        <p>If someone owed Beans and another member sent them Beans as a gift, the balance on their row is the real one, straight away. The word waits. For 30 days it still reads what they would owe by their own trading, until their own sales have earned it back. Then the five reasons built from what someone owes read like this.</p>
+        <p>At high:</p>
+        <ul>
+            <li><strong>By their own trading they would owe 900, 100 more than their credit line allows. A gift of Beans paid 900 of it in the last 30 days.</strong> Every giver reads this.</li>
+            <li><strong>By their own trading they would owe 900, more than the 300 their Offers unlock. A gift of Beans paid 900 of it in the last 30 days.</strong> Every giver reads this.</li>
+            <li><strong>By their own trading they would owe 900 of 1,000, almost all of it, and they have made no sale for 60 days. A gift of Beans paid 900 of it in the last 30 days.</strong> Owners and admins read this.</li>
+        </ul>
+        <p>At medium:</p>
+        <ul>
+            <li><strong>By their own trading they would owe 900 of 1,000: more than half. A gift of Beans paid 900 of it in the last 30 days.</strong> Every giver reads this.</li>
+            <li><strong>By their own trading they would be below zero (900), with no sale for 60 days. A gift of Beans paid 900 of it in the last 30 days.</strong> Owners and admins read this.</li>
+        </ul>
+        <p>A gift to someone who owes nothing is not counted, so nobody's word gets worse because they were sent Beans. A sale, a refund, a paid bill or a grant from the Commons is not a gift. A deal they take that is then cancelled within the 30 days earns nothing back: the Beans that went into it and came back count as if they had never moved. The reason never says who sent the Beans or when.</p>
+        <h2>What a voucher sees</h2>
+        <p>A voucher sees the same word as an owner or admin. They read the reasons any member could read and the reasons built from the balance and the line. Where a fact only owners and admins see moved the word, they read one more line:</p>
+        <ul>
+            <li><strong>An owner or admin can say more.</strong></li>
+        </ul>
+        <p>So a voucher who looks at someone who owes 900 of 1,000 and has not sold for 60 days reads high, then <strong>They owe 900 of 1,000: more than half.</strong>, then <strong>An owner or admin can say more.</strong> They are never told about a freeze, a ring, a dispute or who stands behind someone. If a friend then sends that person 900 Beans, the voucher reads the same word and the same reason in the form above, with how much the gift paid.</p>
+        <h2>Half, 60 days, nine tenths and 30 days</h2>
+        <p>&quot;More than half&quot; and &quot;60 days&quot; are your community's own two lines, the ones the owner sets and the join screen states. If an owner moves them, the reasons move with them. Almost all of the line is nine tenths.</p>
+        <p>A gift of Beans goes on counting for 30 days. Your community's list of members who owe more than half reads what they owe now; for those 30 days the word also counts debt a gift paid.</p>
+        <h2>How it can be gamed</h2>
+        <p>Said plainly, because the people who give credit should know where the word can be wrong:</p>
+        <ul>
+            <li><strong>Friends trading to look established.</strong> Three small trades with two friends can read low. Only trades with people outside someone's own circle count, and the ring check looks for the same Beans going round. A ring spread across unrelated accounts still passes. It is expensive, not impossible.</li>
+            <li><strong>Topping up before asking.</strong> A friend sends Beans, and the row reads Balance 0 or plus 50, as it is. The word does not follow the gift: for 30 days it reads what they would owe by their own trading, and says how much a gift paid. A gift is not a sale, so their last sale does not move, and a balance above zero is never a reason to trust. A gift can't be sent back from a balance of zero: the way back is a purchase, which puts the debt and the word back as they were.</li>
+            <li><strong>A new key wipes a bad record.</strong> Cancellations and disputes stay with the old account. A new account reads not known yet. It reads low only once an admin confirms it, or after real trades with people outside its circle over thirty days. A confirmation is one person on one entry of the names list, refused over an open debt, with the admin's name on it for the owners and admins.</li>
+            <li><strong>A friendly voucher or a forwarded invite.</strong> Confirmed is only as good as the admin who confirmed. A forwarded invite for a named person confirms whoever uses it. The card that owners and admins see names who stands behind someone, so they can judge that too. A voucher is not told who. For someone an admin confirmed, a voucher reads Credit risk: low, the reason any member could read, and &quot;An owner or admin can say more.&quot;</li>
+            <li><strong>Waiting it out.</strong> Thirty days is cheap. It only moves not known yet to low together with real trades.</li>
+            <li><strong>A figure invites false precision.</strong> Minus 40 is small on a line of 2,000 and nearly everything on a line of 50, so a balance always comes with the line beside it.</li>
+            <li><strong>Spending fast to be topped up.</strong> A voucher vouches their whole budget to friends, asks for more and is refilled. The ask carries how their people are doing, a voucher can ask once a week, and the ceiling of 2,000 and the limits on one person hold.</li>
+            <li><strong>Looking, not giving.</strong> Every look is recorded with who looked and at whom, and the credit committee can read how many people a voucher looked at beside how many they vouched for. Stopping a voucher's budget ends their sight at once.</li>
+            <li><strong>A gift dressed as a sale or a bill.</strong> The friend buys an Offer or pays a bill instead of sending a gift, and that counts as the member's own trading. It costs the 1.5% market fee each way, leaves a deal or a bill on record, and the circle and ring checks read the deal. It is expensive, not impossible.</li>
+            <li><strong>Parking the Beans for 30 days.</strong> The friend leaves the Beans there for the whole 30 days, and the word clears. By then it is a month's loan that can't come back as a gift, and the member has owed nothing for a month.</li>
+            <li><strong>Paying your people's debts before asking.</strong> A voucher sends Beans to the people they stood behind, so that &quot;2 of 9 below zero&quot; reads 0 of 9 when they ask for more. That count is a plain count of who is below zero now. It costs the voucher real Beans they can't take back, and each of those people's own word still counts the gift.</li>
+        </ul>
+        <h2>What it does not do</h2>
+        <p>Your community's server enforces nothing from this word. The limits stay the limits: the most a person can owe, a voucher's budget, how much one voucher can stand behind one person, and the rule that a member who is below zero cannot be vouched for.</p>
+        <p>A gift that lifts someone to zero does let them be vouched for again: that rule reads the balance as it is.</p>
+        <p>See &quot;Your credit line&quot; and &quot;What the admins can see&quot;.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="credit-line.html"><strong>Your credit line</strong><span>How far below zero you can go, and how it grows.</span></a></li>
+            <li><a href="what-the-admins-can-see.html"><strong>What the admins can see</strong><span>Who can see your balance and credit line, and that every look is recorded. In a community whose admins keep a names list: what it holds about you, who can read it, and what being confirmed means.</span></a></li>
+            <li><a href="people.html"><strong>People and friends</strong><span>Find members of your community, add friends, and, if you give credit, see people's credit lines and vouch for someone.</span></a></li>
+            <li><a href="trust-badges.html"><strong>Trust badges</strong><span>Newcomer, Resident, Steward and Elder. What they mean, and why they unlock nothing.</span></a></li>
+            <li><a href="trading-partner-limit.html"><strong>The 500-bean partner limit</strong><span>Why trading with many people builds more trust than trading a lot with one.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../help.html">Help Centre</a>. Guide version 168.</p>
+    </main>
+</body>
+</html>

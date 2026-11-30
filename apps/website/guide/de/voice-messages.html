@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/de by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sprachnachrichten — BeanPool members' guide</title>
+    <meta name="description" content="Nimm eine Nachricht auf, statt sie zu tippen, in einem Chat mit einer Person oder im verschlüsselten Chat einer Gruppe. Wo du eine senden kannst, Zuhören, wie lange der Server sie aufbewahrt und was privat bleibt.">
+    <link rel="canonical" href="https://beanpool.org/guide/de/voice-messages">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Sprachnachrichten — BeanPool members' guide">
+    <meta property="og:description" content="Nimm eine Nachricht auf, statt sie zu tippen, in einem Chat mit einer Person oder im verschlüsselten Chat einer Gruppe. Wo du eine senden kannst, Zuhören, wie lange der Server sie aufbewahrt und was privat bleibt.">
+    <meta property="og:url" content="https://beanpool.org/guide/de/voice-messages">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="de_DE">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#talk">Chat</a></p>
+        <h1>Sprachnachrichten</h1>
+        <p class="lede">Nimm eine Nachricht auf, statt sie zu tippen, in einem Chat mit einer Person oder im verschlüsselten Chat einer Gruppe. Wo du eine senden kannst, Zuhören, wie lange der Server sie aufbewahrt und was privat bleibt.</p>
+        <p class="guide-stale-note">This page is newer in English.</p>
+        <h2>Wo du eine senden kannst</h2>
+        <ul>
+            <li><strong>In einem Chat mit einer Person</strong>, sobald es ein gewöhnlicher Chat ist: nicht, solange deine erste Nachricht noch eine Nachrichtenanfrage ist.</li>
+            <li><strong>Im Chat einer Gruppe</strong>, wo er Ende-zu-Ende verschlüsselt ist.</li>
+            <li>Auf dem Telefon und in der Web-App in Chrome, Edge und Safari.</li>
+        </ul>
+        <p>In Event-Chats oder Betriebs-Chats (die der Server der Community lesen kann), in einer Nachrichtenanfrage, im Forum oder in einem Chat mit jemandem aus einer anderen Community können keine Sprachnachrichten gesendet werden. Das Mikrofon erscheint nur dort, wo der Server deiner Community Sprachnachrichten annimmt: Ein älterer Server tut das nicht, und dann gibt es kein Mikrofon. Wenn sich das ändert, während du aufnimmst, bleibt die Aufnahme erhalten, und das Feld sagt „Diese Community nimmt noch keine Sprachnachrichten an. Es wurde nichts gesendet.“</p>
+        <p>Eine Sprachnachricht, die dir jemand in einer Nachrichtenanfrage sendet, erscheint als „🎤 Sprachnachricht: wird angezeigt, wenn du annimmst“. Sie wird erst abgerufen, wenn du annimmst.</p>
+        <h2>Aufnehmen auf dem Telefon</h2>
+        <p>Wenn das Feld leer ist, ist die Senden-Schaltfläche ein Mikrofon.</p>
+        <ul>
+            <li><strong>Halte es zum Aufnehmen und lass zum Senden los.</strong> Das Mikrofon wird rot, und eine Uhr läuft, während du aufnimmst.</li>
+            <li><strong>Nach links wischen bricht ab</strong> („Zum Abbrechen wischen“). Es wird nichts gesendet.</li>
+            <li><strong>Nach oben wischen sperrt</strong>, und du kannst loslassen. Tippe auf Stopp, dann kannst du sie anhören, mit dem Papierkorb löschen oder senden.</li>
+            <li>Kürzer als eine Sekunde sendet nichts, und über dem Feld erscheint „Zum Aufnehmen halten“.</li>
+            <li>Eine Aufnahme kann bis zu 3 Minuten dauern. Bei 3:00 stoppt sie von selbst und wartet darauf, dass du sie sendest.</li>
+            <li>Mit einem Screenreader oder bei Text in 1,5-facher Größe oder mehr gibt es nichts zu halten: Tippe zum Starten (<strong>Sprachnachricht aufnehmen</strong>), dann tippe auf Stopp.</li>
+        </ul>
+        <p>Beim ersten Mal fragt das Halten des Mikrofons nur das Telefon, ob BeanPool es nutzen darf. Vorher fragt es nie. Wenn das Mikrofon für BeanPool aus ist, sagt die App „Das Mikrofon ist für BeanPool aus“ mit <strong>Einstellungen öffnen</strong>.</p>
+        <p>Wenn du zu einer anderen App wechselst, stoppt eine Aufnahme und bleibt für dich zum Senden oder Löschen erhalten: Sie wird nie von selbst gesendet. Wenn du den Chat verlässt, wird eine Aufnahme, die du nicht gesendet hast, verworfen. Wenn eine Sprachnachricht nicht gesendet werden kann, sagt die App „Sprachnachricht nicht gesendet“ und behält die Aufnahme, damit du es noch einmal versuchen kannst.</p>
+        <h2>Aufnehmen in der Web-App</h2>
+        <p>Klicke auf das Mikrofon zum Starten und höre auf, wenn du fertig bist. Dann kannst du sie anhören, löschen oder senden. Beim ersten Klick fragt dein Browser, ob die Seite das Mikrofon nutzen darf. Wenn der Browser es verweigert, sagt die Web-App „Das Mikrofon ist für diese Seite aus. Erlaube es in den Seiteneinstellungen des Browsers und versuche es dann noch einmal.“ Kürzer als eine Sekunde sendet nichts: „Zu kurz zum Senden. Nimm mindestens 1 Sekunde lang auf.“</p>
+        <ul>
+            <li><strong>Firefox</strong> kann Sprachnachrichten abspielen, aber nicht aufnehmen. Stattdessen sagt die Web-App „Dieser Browser kann keine Sprachnachrichten aufnehmen. Chrome, Edge, Safari und die Handy-App können es.“</li>
+            <li><strong>Die Seite einer Community, die über einfaches http geöffnet wird</strong>, wie in einem Heimnetz, kann ebenfalls nicht aufnehmen: „Unter dieser Adresse lassen sich keine Sprachnachrichten aufnehmen. Die Handy-App kann es.“</li>
+        </ul>
+        <h2>Zuhören</h2>
+        <ul>
+            <li>Tippe auf Wiedergabe. Ziehe an der Wellenform entlang, um dich darin zu bewegen.</li>
+            <li>Die Geschwindigkeits-Schaltfläche geht 1×, 1,5×, 2× und merkt sich deine Wahl.</li>
+            <li>Wenn eine endet, wird die direkt folgende Sprachnachricht im Chat von selbst abgespielt, wenn sie nicht von dir ist und du sie noch nicht gehört hast. Es wird immer nur eine abgespielt.</li>
+            <li>Auf dem Telefon wird sie über den Lautsprecher abgespielt, auch wenn das Telefon auf lautlos steht. Sie stoppt, wenn du den Chat verlässt oder zu einer anderen App wechselst. In der Web-App stoppt sie, wenn du den Chat verlässt.</li>
+            <li>Niemand erfährt, dass du zugehört hast. Die zwei blauen Haken sagen weiterhin, dass eine Nachricht gelesen wurde.</li>
+        </ul>
+        <p>Auf dem Telefon zeigt deine Chatliste „🎤 Sprachnachricht“; ebenso eine Chat-Karte auf der Startseite und eine zitierte Antwort, in beiden Apps. Eine Benachrichtigung sagt nur „Du hast eine neue Nachricht.“ (in einer Gruppe „Neue Nachricht in einer deiner Gruppen.“).</p>
+        <p>Sprachnachrichten können nicht bearbeitet werden. Du kannst eine von dir löschen, wie jede Nachricht: siehe „Nachrichten“.</p>
+        <p>Wenn eine Sprachnachricht nicht abgespielt wird, sagt sie, warum: „Diese Sprachnachricht lässt sich nicht abspielen.“ (in der Web-App „Diese Sprachnachricht lässt sich in diesem Browser nicht abspielen.“, wo der Browser den Ton nicht abspielen kann) oder „Sprachnachricht nicht verfügbar. Tippe, um es noch einmal zu versuchen.“</p>
+        <h2>Wie lange sie aufbewahrt wird</h2>
+        <p>Der Server deiner Community bewahrt eine Sprachnachricht 30 Tage auf und löscht dann den Ton. Die Nachricht bleibt im Chat.</p>
+        <ul>
+            <li><strong>Auf dem Telefon</strong> bleiben die Töne, die du gesendet oder abgespielt hast, auf dem Telefon, bis zu 200 MB, die ältesten zuerst weg. Eine Sprachnachricht, die du dort abgespielt hast, lässt sich auch nach den 30 Tagen noch abspielen.</li>
+            <li><strong>In der Web-App</strong> bleibt nichts im Browser. Nach 30 Tagen, und auf einem Telefon, das sie nie abgespielt hat, sagt die Nachricht „Diese Sprachnachricht ist nicht mehr auf dem Server.“</li>
+            <li>Eine Sprachnachricht, die im Chat einer Gruppe gemeldet wurde, wird für die Moderation aufbewahrt, solange die Meldung wartet.</li>
+        </ul>
+        <p>Sprachnachrichten zählen zu den Fotos, die du an einem Tag senden kannst (100 MB am Tag, sofern deine Community keinen anderen Wert festlegt). Darüber sagt die App „Du hast heute viele Fotos geteilt. Versuche es morgen wieder.“</p>
+        <h2>Was privat bleibt</h2>
+        <p>Eine Sprachnachricht wird auf deinem Telefon oder in deinem Browser verschlüsselt, bevor sie gesendet wird, mit denselben Schlüsseln wie ein Foto in diesem Chat, und von dir signiert. Der Server deiner Community kann sie nicht anhören. Er weiß, wie groß sie ist, was ungefähr auf ihre Länge schließen lässt, und wer sie wem wann gesendet hat. Ihre Länge und ihre Wellenform sind im verschlüsselten Teil.</p>
+        <p>Du kannst eine Sprachnachricht melden, wie du jede Nachricht meldest (siehe „Ein Problem melden“). Die Moderation deiner Community kann eine gemeldete Sprachnachricht in den Einstellungen noch nicht abspielen: Sie sieht, dass sie gemeldet wurde, wer sie gesendet hat und deinen Grund.</p>
+        <p>Wenn du dein Konto löschst, werden alle Sprachnachrichten, die du gesendet hast, vom Server deiner Community gelöscht. Siehe „Konto verlassen oder löschen“.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="messages.html"><strong>Nachrichten</strong><span>Einen Chat starten, Fotos senden, antworten, reagieren, bearbeiten, löschen, stummschalten und Privatsphäre.</span></a></li>
+            <li><a href="groups.html"><strong>Gruppen</strong><span>Einer Gruppe beitreten, eine gründen, Gruppenchats, offene und geschlossene Gruppen, Koordinatoren und neue Leitung wählen.</span></a></li>
+            <li><a href="reporting.html"><strong>Ein Problem melden</strong><span>Den Moderatoren deiner Community einen Beitrag, ein Event, einen Puls-Beitrag, ein Projekt oder einen Betrieb melden.</span></a></li>
+            <li><a href="notifications.html"><strong>Benachrichtigungen</strong><span>Wähle aus, welche Hinweise dein Handy erreichen und wann Events dich erinnern.</span></a></li>
+            <li><a href="privacy.html"><strong>Privatsphäre</strong><span>Was andere über dich sehen können und welche Einstellungen dies steuern.</span></a></li>
+            <li><a href="forum.html"><strong>Das Forum</strong><span>Themen mit Titel und Antworten darunter, in Bereichen, für die Mitglieder deiner Community. Wo du es findest, Beiträge schreiben, das erste Thema einer neuen Person in der globalen Community, einem Thema folgen und wer es lesen kann.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

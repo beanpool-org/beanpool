@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/ru by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Запросы оплаты — BeanPool members' guide</title>
+    <meta name="description" content="Просьба к человеку заплатить вам бобы за что-то. Запрос на оплату сам ничего не оплачивает: человек решает, платить ли. Пока запрос на оплату можно отправить вместе с приглашением.">
+    <link rel="canonical" href="https://beanpool.org/guide/ru/bills">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Запросы оплаты — BeanPool members' guide">
+    <meta property="og:description" content="Просьба к человеку заплатить вам бобы за что-то. Запрос на оплату сам ничего не оплачивает: человек решает, платить ли. Пока запрос на оплату можно отправить вместе с приглашением.">
+    <meta property="og:url" content="https://beanpool.org/guide/ru/bills">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="ru_RU">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">Рынок</a></p>
+        <h1>Запросы оплаты</h1>
+        <p class="lede">Просьба к человеку заплатить вам бобы за что-то. Запрос на оплату сам ничего не оплачивает: человек решает, платить ли. Пока запрос на оплату можно отправить вместе с приглашением.</p>
+        <h2>Что такое запрос на оплату</h2>
+        <p>Запрос на оплату просит одного участника заплатить вам несколько бобов. В нём указано, от кого он, за что и сколько бобов. <strong>Запрос на оплату сам ничего не оплачивает. Ничего никогда не списывается само.</strong> Участник, которому он адресован, сам решает, оплачивать ли его, и может отказаться.</p>
+        <ul>
+            <li><strong>За что:</strong> от 3 до 80 символов, своими словами.</li>
+            <li><strong>Сколько бобов:</strong> больше 0, но не больше 2 000.</li>
+            <li>Это не сделка. Ничего не остаётся на удержании, отзыва нет, а оплаченный запрос ничью кредитную линию не увеличивает. Доверие и кредит зарабатываются на Рынке, в сделках.</li>
+        </ul>
+        <p>BeanPool и ваше сообщество никогда не присылают запросы на оплату. В запросе на оплату всегда указан участник, который его отправил.</p>
+        <h2>Запросы на оплату в приложении сегодня</h2>
+        <p>Пока единственное место, откуда можно отправить запрос на оплату, — приглашение: к приглашению для человека можно добавить запрос на оплату (см. ниже). Человек, который вступает, пока не видит запрос на оплату в приложении и поэтому пока не может его оплатить. Запрос ждёт этого человека. См. «Скоро» в конце этой страницы.</p>
+        <h2>Как добавить запрос на оплату к приглашению</h2>
+        <ul>
+            <li>Откройте <strong>Приглашения</strong>: на телефоне — значок человека с плюсом вверху справа; в веб-приложении — <strong>Люди</strong>, затем <strong>Приглашения</strong>. См. «Вступление в BeanPool».</li>
+            <li>Под заметкой (и под <strong>Поручиться</strong>, если вы поручитель) нажмите <strong>Добавить счёт для этого человека (необязательно)</strong>. Откроются два поля: <strong>За что?</strong> и <strong>Сколько бобов?</strong></li>
+            <li>Под ними написано, сколько получите вы, например <strong>Вы получите 59,10 из 60 бобов: 1,5% идёт сообществу.</strong>, а также <strong>Платить ли, человек решит сам, когда вступит. Ничего не списывается само.</strong></li>
+            <li>Нажмите <strong>Создать билет</strong> (в веб-приложении <strong>Создать новое приглашение</strong>). Запрос на оплату уходит с приглашением, только пока раскрывающийся блок открыт: закройте его, и приглашение уйдёт без запроса на оплату. Введённое остаётся на случай, если вы откроете блок снова.</li>
+            <li>Один запрос на оплату на одно приглашение. Запрос на оплату нельзя добавить к билету, созданному без связи. Если ответ не пришёл, приложение пишет что неизвестно, создано ли приглашение, и <strong>Повторите тот же запрос на оплату, когда будете в сети: если приглашение создано, вы получите его, а не второе.</strong></li>
+            <li>На телефоне у приглашения для имени из списка имён нет блока запроса на оплату.</li>
+        </ul>
+        <p><strong>Что видит человек.</strong> Когда вы делитесь приглашением, в сообщении написано <strong>Rob также отправил вам запрос на оплату бобами, как только вы вступите.</strong> Сумма там не указана никогда. Вступление никогда не показывает запрос на оплату и не ждёт его: ничто во вступлении о нём не спрашивает.</p>
+        <p><strong>Пока приглашением никто не воспользовался.</strong> В разделе <strong>В ожидании</strong> у приглашения написано <strong>счёт на 60 бобов</strong>. Если вы отзовёте приглашение, приложение напишет <strong>Тот, у кого есть ссылка, не сможет ею воспользоваться, а счёт, приложенный к ней, отозван.</strong> Приглашение, которым никто не воспользовался за свои 30 дней, заканчивается, и вместе с ним заканчивается его запрос на оплату.</p>
+        <p><strong>Когда человек вступил.</strong> Запрос на оплату становится его с того момента, как он вступил по этому приглашению, и ждёт 30 дней с этого дня. Поручительство в том же приглашении даёт кредит, но оплатить им ваш запрос нельзя: первый запрос от вас можно оплатить только бобами, которые у человека есть, пока вы оба не завершите сделку (см. ниже).</p>
+        <h2>Оплата запроса</h2>
+        <p>Эти правила сервер вашего сообщества соблюдает для каждого запроса на оплату.</p>
+        <ul>
+            <li>Оплата переводит бобы сразу и навсегда. Отменить её нельзя.</li>
+            <li>Комиссия сообществу 1,5% вычитается из того, что получает отправитель, как в любой сделке. Запрос на 60 бобов даёт отправителю 59,10, а 0,90 идёт в Общие проекты вашего сообщества.</li>
+            <li><strong>Первый запрос оплачивается бобами, которые у вас есть.</strong> Если вы с отправителем завершили сделку по объявлению (платил любой из вас) или у вас идёт регулярная сделка, вы можете оплатить его запрос из своей кредитной линии, в той мере, в какой её открывают ваши активные Предложения (см. «Кредитная линия»). Иначе запрос от него можно оплатить только бобами, которые у вас есть: он никогда не уведёт вас ниже нуля.</li>
+            <li>Отказ тихий. Отправителю об этом не сообщают: его запрос на оплату значится «не оплачен» до истечения срока.</li>
+            <li>Запрос на оплату ждёт 30 дней с момента, как дошёл до вас, затем истекает. Пока он не оплачен, отправитель может его отозвать.</li>
+            <li>Приложение никогда не напоминает о запросе на оплату. Запрос от того, кого вы никогда не добавляли, кому не писали и с кем не торговали, не вызывает оповещения и не меняет ни один счётчик.</li>
+            <li>Запрос на оплату от заблокированного вами человека вам не показывается, и оплатить его нельзя.</li>
+            <li>Если кто-то из вас удалит аккаунт или будет исключён из сообщества, запросы на оплату между вами заканчиваются, и ничего не оплачивается.</li>
+        </ul>
+        <h2>Лимиты</h2>
+        <p>Чтобы никто не мог завалить людей запросами, за любые 24 часа один участник может отправить:</p>
+        <ul>
+            <li>10 запросов на оплату;</li>
+            <li>из них 3 людям, с которыми не завершена ни одна сделка. Запрос на оплату в приглашении входит в эти 3.</li>
+        </ul>
+        <p>И в любой момент:</p>
+        <ul>
+            <li>3 неоплаченных запроса одному человеку за 30 дней. Запрос, на который ответили отказом, считается, и отозванный тоже, поэтому лимит никогда не подскажет, что запрос отклонили.</li>
+            <li>20 отправленных запросов без оплаты.</li>
+        </ul>
+        <p>Если лимит превышен, сервер сообщает, когда можно отправить ещё, например <strong>Вы отправили 10 запросов на оплату сегодня. Ещё можно с 16 нояб., 14:30 UTC.</strong> Лимиты предприятия в десять раз больше, чем у участника.</p>
+        <p>Если три разных участника пожалуются на запросы на оплату одного человека в течение 7 дней, его запросы приостанавливаются: он не может отправить ни одного, и ни один из его запросов нельзя оплатить, пока владельцы или администраторы не рассмотрят жалобы. Владельцы получают уведомление.</p>
+        <h2>Хорошо знать</h2>
+        <ul>
+            <li><strong>Предприятия.</strong> Предприятие пока не может оплачивать запросы, поэтому отправить ему запрос на оплату нельзя.</li>
+            <li><strong>Где есть запросы на оплату.</strong> Запросам на оплату нужны бобы. В глобальном сообществе и в сообществе без бобов запросов на оплату нет, и <strong>Добавить счёт для этого человека</strong> там не появляется.</li>
+        </ul>
+        <h2>Скоро</h2>
+        <ul>
+            <li>Отправка запроса на оплату любому участнику, из его профиля или с вашей стороны регулярной сделки.</li>
+            <li>Просмотр запросов на оплату, отправленных вам и отправленных вами, в <strong>Ваши сделки</strong>.</li>
+            <li>Оплата запроса, отказ, блокировка отправителя или жалоба, со строкой о том, каким был бы ваш баланс после оплаты.</li>
+            <li>Строка в <strong>Требует внимания</strong> о запросе на оплату, который ждёт вас.</li>
+        </ul>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="joining.html"><strong>Вступление в BeanPool</strong><span>Два пути: в сообщество по приглашению участника, или в глобальное сообщество по 12 секретным словам или аккаунту. Запрос на вход и приглашение других.</span></a></li>
+            <li><a href="../standing-deals.html"><strong>Standing deals</strong><span>Paying for something by the week or the month. Each week or month is paid when it starts, nothing is held, and either of you can stop it.</span></a></li>
+            <li><a href="credit-line.html"><strong>Кредитная линия</strong><span>До какого предела можно уходить в минус и как этот лимит увеличивается.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>Сделка шаг за шагом</strong><span>От первого вопроса до оплаты, для Предложения и для Спроса, и написание отзыва.</span></a></li>
+            <li><a href="blocking.html"><strong>Блокировка участников</strong><span>Скрытие объявлений и сообщений от определённого человека с возможностью разблокировки в любой момент.</span></a></li>
+            <li><a href="reporting.html"><strong>Жалоба на нарушение</strong><span>Обращение к модераторам сообщества по поводу объявления, события, записи в Пульсе, проекта или предприятия.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/pt by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cobranças — BeanPool members' guide</title>
+    <meta name="description" content="Pedir a alguém que pague feijões a você por alguma coisa. Uma cobrança nunca se paga sozinha: a outra pessoa decide se paga. Por enquanto, uma cobrança pode ir junto com um convite.">
+    <link rel="canonical" href="https://beanpool.org/guide/pt/bills">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Cobranças — BeanPool members' guide">
+    <meta property="og:description" content="Pedir a alguém que pague feijões a você por alguma coisa. Uma cobrança nunca se paga sozinha: a outra pessoa decide se paga. Por enquanto, uma cobrança pode ir junto com um convite.">
+    <meta property="og:url" content="https://beanpool.org/guide/pt/bills">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">Mercado</a></p>
+        <h1>Cobranças</h1>
+        <p class="lede">Pedir a alguém que pague feijões a você por alguma coisa. Uma cobrança nunca se paga sozinha: a outra pessoa decide se paga. Por enquanto, uma cobrança pode ir junto com um convite.</p>
+        <h2>O que é uma cobrança</h2>
+        <p>Uma cobrança pede a um membro que pague alguns feijões a você. Ela diz de quem veio, para que serve e quantos feijões. <strong>Uma cobrança nunca se paga sozinha. Nada é tirado por conta própria.</strong> A pessoa que a recebe decide se paga e pode dizer não.</p>
+        <ul>
+            <li><strong>Para que serve:</strong> de 3 a 80 caracteres, com suas próprias palavras.</li>
+            <li><strong>Quantos feijões:</strong> mais de 0, e no máximo 2.000.</li>
+            <li>Não é um acordo. Nada fica guardado em custódia, não há avaliação, e uma cobrança paga não aumenta a linha de crédito de ninguém. Confiança e crédito se ganham no Mercado, com acordos.</li>
+        </ul>
+        <p>O BeanPool e sua comunidade nunca enviam cobranças. Uma cobrança sempre diz o nome do membro que a enviou.</p>
+        <h2>Cobranças no app hoje</h2>
+        <p>Por enquanto, o único lugar para enviar uma cobrança é um convite: você pode adicionar uma cobrança para a pessoa que convida (abaixo). Quem entra ainda não consegue ver a cobrança no app, então também ainda não consegue pagá-la. Ela fica esperando. Veja &quot;Em breve&quot; no fim desta página.</p>
+        <h2>Adicionando uma cobrança a um convite</h2>
+        <ul>
+            <li>Abra <strong>Convites</strong>: no celular, a pessoa com um sinal de mais no alto à direita; no app web, <strong>Pessoas</strong> e depois <strong>Convites</strong>. Veja &quot;Entrar no BeanPool&quot;.</li>
+            <li>Sob a nota (e sob <strong>Recomendar</strong>, se você recomenda pessoas), toque em <strong>Adicionar uma cobrança para a pessoa (opcional)</strong>. Duas caixas se abrem: <strong>Para que serve?</strong> e <strong>Quantos feijões?</strong></li>
+            <li>Abaixo delas aparece o que você receberia, por exemplo <strong>Você recebe 59,10 de 60 feijões: 1,5% vai para a comunidade.</strong>, e <strong>A pessoa decide se paga, depois de entrar. Nada é tirado por conta própria.</strong></li>
+            <li>Toque em <strong>Gerar bilhete</strong> (no app web, <strong>Gerar novo convite</strong>). A cobrança só vai com o convite enquanto a seção recolhível estiver aberta: feche-a e o convite vai sem cobrança. O que você digitou fica guardado, caso abra de novo.</li>
+            <li>Uma cobrança por convite. Uma cobrança não pode ir num bilhete feito sem conexão. Se nenhuma resposta voltar, o app diz que não se sabe se o convite foi criado, e <strong>Tente a mesma cobrança de novo quando estiver on-line: se ele foi criado, você receberá esse convite, não um segundo.</strong></li>
+            <li>No celular, um convite para um nome da lista de nomes não tem a seção de cobrança.</li>
+        </ul>
+        <p><strong>O que a pessoa vê.</strong> Quando você compartilha o convite, a mensagem diz <strong>Rob também enviou a você uma cobrança para pagar em feijões depois que você entrar.</strong> Ela nunca diz o valor. Entrar nunca mostra a cobrança nem espera por ela: nada na entrada pergunta sobre isso.</p>
+        <p><strong>Enquanto ninguém usou o convite.</strong> Em <strong>Pendente</strong>, o convite diz <strong>cobrança de 60 feijões</strong>. Se você o revogar, o app diz <strong>Quem tiver o link não pode usá-lo, e a cobrança que ia com ele foi retirada.</strong> Um convite que ninguém usa nos seus 30 dias termina, e a cobrança termina com ele.</p>
+        <p><strong>Depois que a pessoa entra.</strong> A cobrança passa a ser dela a partir do momento em que entra com esse convite, e espera 30 dias a contar desse dia. Uma recomendação no mesmo convite dá crédito à pessoa, mas não pode pagar a sua cobrança: uma primeira cobrança sua só pode ser paga com feijões que a pessoa tem, até vocês dois terminarem um acordo (veja abaixo).</p>
+        <h2>Pagando uma cobrança</h2>
+        <p>Estas são as regras que o servidor da sua comunidade aplica a toda cobrança.</p>
+        <ul>
+            <li>Pagar move os feijões na hora e para sempre. Não dá para desfazer.</li>
+            <li>A taxa comunitária de 1,5% sai do que quem enviou recebe, como em qualquer acordo. Uma cobrança de 60 feijões dá 59,10 a quem enviou, e 0,90 vai para os Bens comuns da sua comunidade.</li>
+            <li><strong>Uma primeira cobrança usa feijões que você tem.</strong> Se você e quem enviou terminaram um acordo sobre um anúncio (qualquer um dos dois pagando), ou têm um acordo permanente em andamento, você pode pagar a cobrança com a sua linha de crédito, até onde suas Ofertas ativas a abrirem (veja &quot;Sua linha de crédito&quot;). Caso contrário, uma cobrança dessa pessoa só pode ser paga com feijões que você tem: nunca pode deixar você abaixo de zero.</li>
+            <li>Dizer não é silencioso. Quem enviou não é avisado: a cobrança aparece como &quot;não paga&quot; até expirar.</li>
+            <li>Uma cobrança espera 30 dias a contar de quando chega a você, e então expira. Enquanto não for paga, quem enviou pode retirá-la.</li>
+            <li>O app nunca lembra você de uma cobrança. Uma cobrança de alguém que você nunca adicionou, nunca escreveu e com quem nunca negociou não gera nenhum alerta e não soma em nenhuma contagem.</li>
+            <li>Uma cobrança de alguém que você bloqueou nunca é mostrada a você e não pode ser paga.</li>
+            <li>Se uma das duas contas for excluída, ou removida da comunidade, as cobranças entre vocês terminam e nada é pago.</li>
+        </ul>
+        <h2>Limites</h2>
+        <p>Para que ninguém inunde as pessoas de cobranças, em qualquer período de 24 horas um membro pode enviar:</p>
+        <ul>
+            <li>10 cobranças;</li>
+            <li>delas, 3 a pessoas com quem nunca terminou um acordo. Uma cobrança num convite conta como uma dessas 3.</li>
+        </ul>
+        <p>E a qualquer momento:</p>
+        <ul>
+            <li>3 cobranças para uma mesma pessoa em 30 dias que não estejam pagas. Conta uma a que disseram não, e conta uma retirada, então o limite nunca diz que uma cobrança foi recusada.</li>
+            <li>20 cobranças enviadas que não estejam pagas.</li>
+        </ul>
+        <p>Passando de um limite, o servidor diz quando você poderá enviar mais, por exemplo <strong>Você enviou 10 cobranças hoje. Mais a partir de 16 nov., 14:30 UTC.</strong> Os limites de um empreendimento são dez vezes os de um membro.</p>
+        <p>Se três membros diferentes denunciarem as cobranças de uma pessoa em 7 dias, as cobranças dela ficam em espera: ela não pode enviar nenhuma, e nenhuma das dela pode ser paga, até que os proprietários ou administradores examinem as denúncias. Os proprietários são avisados.</p>
+        <h2>Bom saber</h2>
+        <ul>
+            <li><strong>Empreendimentos.</strong> Um empreendimento ainda não pode pagar cobranças, então ninguém pode enviar uma a ele.</li>
+            <li><strong>Onde há cobranças.</strong> Cobranças precisam de feijões. A comunidade global e uma comunidade sem feijões não têm cobranças, e <strong>Adicionar uma cobrança para a pessoa</strong> não aparece.</li>
+        </ul>
+        <h2>Em breve</h2>
+        <ul>
+            <li>Enviar uma cobrança a qualquer membro, pelo perfil da pessoa ou do seu lado de um acordo permanente.</li>
+            <li>Ver as cobranças enviadas a você e as que você enviou, em <strong>Seus acordos</strong>.</li>
+            <li>Pagar uma cobrança, dizer não a ela, bloquear quem a enviou ou denunciá-la, com uma linha que diz onde ficaria seu saldo depois de pagar.</li>
+            <li>Uma linha sob <strong>Precisa de você</strong> para uma cobrança que espera por você.</li>
+        </ul>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="joining.html"><strong>Entrar no BeanPool</strong><span>Duas formas de entrar: uma comunidade com convite de membro, ou a comunidade global se estiver aberta, com 12 palavras secretas ou login. Pedir entrada e convidar outros.</span></a></li>
+            <li><a href="../standing-deals.html"><strong>Standing deals</strong><span>Paying for something by the week or the month. Each week or month is paid when it starts, nothing is held, and either of you can stop it.</span></a></li>
+            <li><a href="credit-line.html"><strong>Sua linha de crédito</strong><span>Até quanto você pode ficar abaixo de zero e como esse valor aumenta.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>Um acordo passo a passo</strong><span>Do contato inicial ao pagamento, para uma Oferta e um Pedido, e avaliação.</span></a></li>
+            <li><a href="blocking.html"><strong>Bloquear alguém</strong><span>Oculte as publicações e mensagens de alguém e desfaça isso quando quiser.</span></a></li>
+            <li><a href="reporting.html"><strong>Denunciar problema</strong><span>Avise os moderadores da sua comunidade sobre uma publicação, evento, post no Pulso, projeto ou empreendimento.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

@@ -1,8 +1,8 @@
 {
   "schema": 2,
-  "version": 8,
+  "version": 9,
   "language": "fr",
-  "hash": "76a04a65aec99d74f64fcc0057b17cf5333454e36cb8c7e7e12dd5d2176dfa96",
+  "hash": "262aac15badca20b8358e3772e6edd527f5ba9a040e87cb5aa6ec9658e201804",
   "sections": [
     {
       "id": "about",
@@ -44,6 +44,7 @@
         "your-shop",
         "my-deals",
         "a-deal-step-by-step",
+        "bills",
         "when-a-deal-goes-wrong"
       ]
     },
@@ -60,11 +61,15 @@
     {
       "id": "talk",
       "title": "Chat",
-      "summary": "Messages, groupes et leurs discussions, contacts et amis, échanges d'événements, mise en sourdine, mentions et changement de clé.",
+      "summary": "Messages, messages vocaux, le forum, groupes et leurs discussions, contacts et amis, vos contacts privés, personnes d'autres communautés, échanges d'événements, mise en sourdine, mentions et changement de clé.",
       "slugs": [
         "messages",
+        "voice-messages",
+        "forum",
         "groups",
         "people",
+        "contacts",
+        "other-communities",
         "event-chat",
         "mute",
         "mentions",
@@ -74,7 +79,7 @@
     {
       "id": "pulse",
       "title": "Pouls",
-      "summary": "Ce que partagent vos voisins, les vidéos Découvrir et l'ajout de vos propres canaux.",
+      "summary": "Ce que partagent vos voisins, les vidéos Comment ça marche et l'ajout de vos propres canaux.",
       "slugs": [
         "the-pulse",
         "learn",
@@ -84,12 +89,13 @@
     {
       "id": "commons",
       "title": "Communs",
-      "summary": "Décisions et votes, les haricots partagés, vos groupes, entreprises et gestionnaires. Les sondages et événements sont ici aussi ; retrouvez-les sur le Marché.",
+      "summary": "Décisions et votes, les haricots partagés, vos groupes, entreprises et gestionnaires, et les Savoirs locaux dans Découvrir. Les sondages et événements sont ici aussi ; retrouvez-les sur le Marché.",
       "slugs": [
         "decisions",
         "proposing-a-decision",
         "polls",
         "events",
+        "local-knowledge",
         "enterprises",
         "keepers",
         "commons-fund"
@@ -206,7 +212,7 @@
           "type": "ul",
           "items": [
             "Un don ne peut provenir que des haricots que vous possédez. Il ne peut jamais vous faire passer sous zéro.",
-            "Vous pouvez faire des dons une fois que vous avez conclu un échange sur le marché. Un échange de seulement 1 ou 2 haricots est trop petit pour compter.",
+            "Vous pouvez faire des dons une fois que vous avez conclu un échange sur le marché, aussi petit soit-il.",
             "Les dons sont sans frais."
           ]
         },
@@ -220,7 +226,7 @@
         },
         {
           "type": "p",
-          "text": "Votre ligne de crédit commence à zéro. Elle s'ouvre lorsque vous concluez votre premier échange sur le marché (un échange de seulement 1 ou 2 haricots est trop petit pour compter). Une personne choisie par votre communauté pour accueillir les nouveaux arrivants peut également vous donner un coup de pouce en vous parrainant : 25, 50 ou 100 haricots."
+          "text": "Votre ligne de crédit commence à zéro. Elle s'ouvre lorsque vous concluez votre premier échange sur le marché, aussi petit soit-il. Une personne choisie par votre communauté pour accueillir les nouveaux arrivants peut également vous donner un coup de pouce en vous parrainant : 25, 50 ou 100 haricots."
         },
         {
           "type": "p",
@@ -242,17 +248,13 @@
         },
         {
           "type": "p",
-          "text": "La confiance fixe jusqu'où vous **pourriez** descendre. Vos Offres actives fixent jusqu'où vous **pouvez** descendre pour le moment. Vous obtenez la plus petite des deux valeurs."
+          "text": "Vous ne pouvez utiliser de votre ligne de crédit que ce que vos Offres actives ouvrent. Sans Offre active, rien n'est ouvert."
         },
         {
           "type": "ul",
           "items": [
-            "Aucune Offre active : vous ne pouvez pas passer sous zéro.",
-            "1 Offre : jusqu'à 200 sous zéro.",
-            "2 Offres : jusqu'à 500.",
-            "3 Offres : jusqu'à 1 000.",
-            "4 Offres : jusqu'à 1 500.",
-            "5 Offres : jusqu'à 2 000."
+            "Une Offre active ouvre tout ce dont des personnes se portent garantes pour vous (un parrainage, un don de ligne de crédit, le plancher connu) et les 200 premiers haricots que vous avez gagnés.",
+            "Ce que vous avez gagné par vos échanges s'ouvre par paliers : 2 Offres en ouvrent 500, 3 en ouvrent 1 000, 4 en ouvrent 1 500 et 5 en ouvrent 2 000."
           ]
         },
         {
@@ -652,7 +654,7 @@
         },
         {
           "type": "p",
-          "text": "Un don nécessite deux conditions. Vous devez avoir conclu un échange sur le marché (1 ou 2 haricots est trop petit pour compter), et vous ne pouvez donner que les haricots que vous possédez. Un don ne peut jamais vous faire passer sous zéro."
+          "text": "Un don nécessite deux conditions. Vous devez avoir conclu un échange sur le marché, aussi petit soit-il, et vous ne pouvez donner que les haricots que vous possédez. Un don ne peut jamais vous faire passer sous zéro."
         },
         {
           "type": "h2",
@@ -1004,21 +1006,21 @@
         },
         {
           "type": "h2",
-          "text": "Premiers pas"
+          "text": "Bienvenue et la visite"
         },
         {
           "type": "p",
-          "text": "L'Accueil d'un nouveau membre commence presque vide : une seule carte, **Premiers pas**, entre **A besoin de vous** et **Votre communauté** (sur la communauté globale, **Trouvez votre communauté** reste au-dessus). Elle indique : « Voici votre Accueil. Vous choisissez ce qui s'affiche ici. Avant de commencer, jetez un œil d'une minute aux autres onglets. »"
+          "text": "L'Accueil d'un nouveau membre a ses cartes dès la première seconde (voir plus bas). La première est **Bienvenue**, entre **Attend votre action** et les autres (sur la communauté mondiale, **Trouvez votre communauté** reste au-dessus). Elle indique dans quelle communauté vous êtes et qui vous a envoyé l'invitation, avec **Dire bonjour ›** pour ouvrir une discussion avec cette personne. Une personne propriétaire seule dans une nouvelle communauté, que personne n'a invitée, voit à la place « Vous êtes la première personne ici. », avec **Inviter quelqu'un ›** là où elle peut inviter. **Bienvenue** disparaît quand la visite est terminée ou passée, quand vous touchez **Pas maintenant**, ou sept jours après votre arrivée, selon ce qui arrive en premier."
         },
         {
           "type": "ul",
           "items": [
-            "**Explorer** lance une courte visite. Une barre en bas de l'écran déplace l'application vers chaque onglet tour à tour et explique à quoi il sert, une ou deux phrases par étape, avec une légende comme **Étape 2 sur 8** au-dessus (le nombre dépend de l'application et des onglets de votre communauté). Touchez **Suivant** pour continuer, ou **Passer** pour arrêter. L'onglet derrière la barre fonctionne comme d'habitude : touchez ce que vous voulez, ou touchez un autre onglet et la visite vous y suit.",
-            "La dernière étape revient à l'Accueil : **Ajoutez vos premières cartes**. Touchez une carte pour la mettre sur l'Accueil, ou **Plus de cartes** pour toute la liste. Touchez **Terminé**. Si vous n'avez rien choisi, l'Accueil commence avec les cinq habituelles (ci-dessous).",
-            "**Passer**, sur la carte ou sur la barre, met fin à la visite. Si vous n'avez pas mis de carte sur l'Accueil vous-même, elle vous donne les cinq habituelles. Si vous en avez mis (depuis **Ajouter une carte**, ou en choisissant à la dernière étape de la visite), l'Accueil conserve les cartes que vous avez choisies.",
+            "**Faire la visite ›** lance une courte visite. Une barre en bas de l'écran déplace l'application vers chaque onglet tour à tour et explique à quoi il sert, une ou deux phrases par étape, avec une légende comme **Étape 2 sur 8** au-dessus (le nombre dépend de l'application et des onglets de votre communauté). Touchez **Suivant** pour continuer, ou **Passer** pour arrêter. L'onglet derrière la barre fonctionne comme d'habitude : touchez ce que vous voulez, ou touchez un autre onglet et la visite vous y suit.",
+            "La dernière étape revient à l'Accueil et dit : « C'est la fin de la visite. L'Accueil commence avec quelques cartes. Ajouter une carte et Organiser sont tout en bas. » Touchez **Terminé**.",
+            "**Passer** dans la barre, ou **Pas maintenant** sur **Bienvenue**, termine la visite. Dans les deux cas, **Bienvenue** quitte l'Accueil et rien n'est ajouté : vos cartes sont déjà là.",
             "La visite ne démarre jamais d'elle-même. Si vous fermez l'application en cours de route, la carte indique « Reprenez la visite à l'étape 3 ».",
             "Terminé ou Passer est conservé sur votre compte, la carte ne réapparaît donc pas sur vos autres téléphones ou navigateurs. Pour revoir la visite, touchez **?** en haut puis **Refaire la visite**.",
-            "Si vous aviez configuré votre Accueil avant que la visite n'existe, rien ne change pour vous. **Premiers pas** se trouve dans **Ajouter une carte**, sous **Premiers pas**, si vous la souhaitez."
+            "Si vous aviez configuré votre Accueil avant que la visite n'existe, rien ne change pour vous."
           ]
         },
         {
@@ -1038,7 +1040,7 @@
         },
         {
           "type": "p",
-          "text": "Sur le téléphone et dans l'application web, votre Accueil est une liste de cartes que vous choisissez. Après la visite, les cinq habituelles sont : **Premières étapes**, **Conseils**, **Nouveautés du Marché** (**Près de chez vous** sur la communauté globale), **À venir** et **De votre communauté**. **Vos centres d'intérêt** et **Votre moyen de retour** arrivent également, et ne s'affichent que lorsqu'ils ont quelque chose à dire. **A besoin de vous** est toujours en haut et **Votre communauté** toujours en bas."
+          "text": "Sur le téléphone et dans l'application web, votre Accueil est une liste de cartes que vous choisissez. L'Accueil d'un nouveau membre commence avec cette liste, dans cet ordre : **Bienvenue**, **Votre accès de secours**, **Nouveautés du Marché** (**Près de chez vous** sur la communauté mondiale), **Premières étapes**, **Qu'est-ce qui vous intéresse ?**, **À venir**, **Le Pouls**, **Vos haricots**, **Demandé près de chez vous**, **Vos accords**, **Vos groupes**, **Décider**, **De votre communauté**, **Nouveaux arrivants**, **Astuces** et **Soleil et lune**. Chaque carte ne s'affiche que lorsqu'elle a quelque chose à dire : le premier jour, vous en voyez quelques-unes, et les autres apparaissent à leur place quand elles ont quelque chose. Sur la communauté mondiale, il n'y a pas de **Vos haricots**, **Vos accords** ni **Décider**. **Attend votre action** est toujours en haut et **Votre communauté** toujours en bas. L'application web place le même ordre dans ses colonnes."
         },
         {
           "type": "ul",
@@ -1049,7 +1051,7 @@
             "**Soleil et lune** demande quel lieu utiliser avant d'être ajoutée : **Votre communauté** (le choix habituel) ou **Votre zone**.",
             "Un Accueil contient au plus 24 cartes. Lorsqu'il est plein, la liste vous en avertit, et vous retirez une carte pour en ajouter une autre.",
             "Vos cartes sont conservées sur votre compte, elles vous suivent donc sur vos autres téléphones et navigateurs. Si le serveur de votre communauté n'a pas encore été mis à jour, elles restent sur ce téléphone ou dans ce navigateur, et **Modifier l'accueil** indique « Le serveur de votre communauté doit être mis à jour avant que vos cartes ne vous suivent sur d'autres appareils. » Elles sont envoyées à nouveau chaque fois que vous ouvrez l'Accueil.",
-            "Si vous aviez déjà déplacé ou masqué des cartes avant ce changement, votre Accueil conserve votre ordre, sans les cartes que vous aviez masquées. Si vous ne l'aviez pas fait, vous voyez **Premiers pas** seule, et **Passer** ou **Terminé** dans la visite vous donne les cinq cartes, ou celles que vous avez choisies (ci-dessus). Si vous avez rejoint il y a plus d'une semaine, l'Accueil vous indique également une fois, sous **Premiers pas** lors de sa première ouverture : « L'Accueil démarre désormais avec moins de cartes. Ajouter une carte permet de faire revenir les autres. »"
+            "Si vous aviez déjà déplacé ou masqué des cartes avant ce changement, votre Accueil conserve votre ordre, sans les cartes que vous aviez masquées. Sinon, vous voyez la liste ci-dessus."
           ]
         },
         {
@@ -1086,9 +1088,9 @@
             "**Une recherche enregistrée :** les annonces correspondant aux mots de votre choix. Vous pouvez en avoir jusqu'à cinq. Sa première ligne contient vos mots et la distance, comme « œufs · à moins de 5 km ». Viennent ensuite jusqu'à quatre annonces, chacune ouvrant l'annonce en question ; **Voir plus** ouvre le Marché avec vos mots déjà saisis dans sa recherche. Elle trouve ce que la recherche du Marché trouve, ainsi « œufs » trouve aussi des annonces avec des mots qui signifient à peu près la même chose. Quand rien ne correspond, elle le signale, comme « Pas d'œufs à moins de 5 km pour le moment ». Une recherche que vous venez d'ajouter ou de modifier sans connexion indique « S'affiche lorsque votre communauté répond » jusqu'à ce que le serveur de votre communauté réponde. Pour modifier les mots, touchez **…** puis **Réglages…** : la carte reste là où elle se trouve.",
             "**Vos groupes :** vos groupes et discussions, avec le nombre de messages non lus.",
             "**Nouveaux membres :** les personnes qui ont rejoint cette semaine. Dans une communauté locale, elle affiche les noms et les visages. Sur la communauté globale, elle n'affiche qu'un décompte, par zone, et aucun nom.",
-            "**Le Pouls :** publications partagées par des voisins à partir de canaux externes comme YouTube et des blogs, avec les catégories étoilées en premier. Touchez **Tout voir** pour ouvrir le Pouls.",
+            "**Le Pouls :** publications partagées par des voisins à partir de canaux externes comme YouTube et des blogs, avec les catégories étoilées en premier. Il affiche jusqu'à trois publications de la dernière semaine, et aucune quand rien n'a été partagé. Dans l'application web, chacune a sa vignette, son titre, qui l'a partagée et quand ; sur les cartes larges (480 px et plus), sous forme de tuiles, deux par rangée. Touchez **Tout voir** pour ouvrir le Pouls. L'Accueil d'un nouveau membre l'a, après **À venir**.",
             "**Soleil et lune :** la lune de cette nuit et le lever et coucher du soleil d'aujourd'hui, sur une ligne, comme « 🌔 Gibbeuse croissante, 72 % · Lever 6:12 · Coucher 17:48 ». Votre téléphone ou votre navigateur le calcule tout seul : la carte ne demande rien au serveur de votre communauté. Elle utilise le lieu de votre communauté, arrondi à environ un kilomètre, ou votre zone lorsque votre communauté n'a pas de lieu (sur la communauté globale, c'est toujours votre zone). Sur la communauté globale, le téléphone peut aussi utiliser le dernier endroit où il se trouvait, mais seulement si vous avez déjà autorisé l'application à utiliser votre position : il ne le demande jamais. Si vous avez saisi votre ville dans **Trouvez votre communauté**, le téléphone l'utilise à la place. Pour utiliser votre zone même lorsque votre communauté a un lieu, touchez **…** puis **Réglages…** et choisissez **Votre zone**. Les horaires suivent l'horloge de votre propre téléphone ou ordinateur, ainsi lorsque vous voyagez vous les voyez à votre heure locale. La lune est dessinée telle qu'elle apparaît depuis ce côté de l'équateur. Là où le soleil ne se lève pas ou ne se couche pas aujourd'hui, elle le signale, comme « Soleil levé toute la journée » ou « Pas de coucher de soleil aujourd'hui ». Si aucun lieu n'est connu, la carte ne s'affiche pas, et **Modifier l'accueil** indique « Rien à afficher pour le moment : aucun lieu n'est connu. » Un lecteur d'écran la lit avec des mots, comme « Lune gibbeuse croissante, éclairée à 72 pour cent. Lever du soleil 6 h 12. Coucher du soleil 17 h 48. »",
-            "**Vos haricots :** votre solde et votre ligne de crédit (marge de dépense). Pas sur la communauté globale. Là, le téléphone affiche une carte d'exemple à la place : ce que font les haricots dans une communauté locale, et **Voir un exemple de registre**. Elle arrive une fois la visite terminée ou passée (pendant que **Premiers pas** est affichée, l'étape Registre de la visite montre l'exemple), et reste jusqu'à ce que vous touchiez **Masquer cette carte**, même après la disparition de **Premières étapes**.",
+            "**Vos haricots :** votre solde et votre ligne de crédit (marge de dépense). Pas sur la communauté globale. Là, le téléphone affiche une carte d'exemple à la place : ce que font les haricots dans une communauté locale, et **Voir un exemple de registre**. Elle arrive une fois la visite terminée ou passée (pendant que **Bienvenue** est affichée, l'étape Registre de la visite montre l'exemple), et reste jusqu'à ce que vous touchiez **Masquer cette carte**, même après la disparition de **Premières étapes**.",
             "**De votre communauté :** annonces et avis des administrateurs de votre communauté.",
             "**Développez votre communauté :** vous permet d'inviter de nouveaux membres après votre première Offre, là où les invitations sont activées. Pas sur la communauté globale. Sur le téléphone, là où seuls les administrateurs invitent, elle ne s'affiche que pour un propriétaire ou un administrateur. Dans l'application web, elle ne s'y affiche pas du tout.",
             "**Votre communauté :** la dernière carte, intitulée du nom de votre communauté (**La communauté mondiale** sur la communauté globale). Elle indique le nombre de membres et les échanges ce mois-ci ; sur la communauté globale, les membres et le nombre de communautés répertoriées. Elle comprend **Ajouter une carte** et **Modifier l'accueil**. Cette carte reste en bas et ne peut être déplacée ni retirée."
@@ -1096,7 +1098,7 @@
         },
         {
           "type": "p",
-          "text": "Sur le téléphone, lorsque votre communauté a déménagé vers une nouvelle adresse, une carte au-dessus de toutes celles-ci demande s'il faut l'utiliser : voir « Lorsque votre communauté déménage vers une nouvelle adresse » dans « Plusieurs communautés »."
+          "text": "Sur le téléphone, lorsque votre téléphone est passé de lui-même à une autre adresse de votre communauté, une ligne au-dessus de toutes celles-ci le signale, une seule fois (mais pas quand il revient à l'adresse principale) : voir « Si votre communauté change d'adresse » dans « Plusieurs communautés »."
         },
         {
           "type": "h2",
@@ -1109,7 +1111,7 @@
         {
           "type": "ul",
           "items": [
-            "**A besoin de vous**, **Premiers pas** et **Votre communauté**. **Premiers pas** a **Passer** à la place.",
+            "**A besoin de vous**, **Bienvenue** et **Votre communauté**. **Bienvenue** a **Pas maintenant** à la place.",
             "**Votre moyen de retour**, sur le téléphone. Elle a son propre **✕**.",
             "**Trouvez votre communauté**, pendant vos 30 premiers jours sur la communauté globale."
           ]
@@ -1149,7 +1151,7 @@
             "**＋ Ajouter une carte** vient en premier. Cela ouvre la même liste qu'**Ajouter une carte** sur l'Accueil.",
             "Viennent ensuite les cartes sur votre Accueil, dans votre ordre. Chacune a des flèches haut et bas et son propre **…** (Réglages…, Monter, Descendre, Retirer). Une recherche enregistrée est répertoriée par ses mots, et par **Offres** ou **Demandes** lorsqu'elle ne cherche que l'une d'elles, comme « œufs » ou « Demandes · œufs », de sorte que deux recherches forment deux lignes distinctes.",
             "Une carte qui n'a rien à afficher pour le moment indique **Rien à afficher pour le moment**. **Conseils** indique **Tous les conseils ont été vus** une fois que vous avez vu tous les conseils, et **Soleil et lune** indique **Rien à afficher pour le moment : aucun lieu n'est connu.** tant qu'il n'y a pas de lieu à partir duquel calculer.",
-            "Touchez **Rétablir par défaut** pour revenir aux cinq cartes habituelles.",
+            "**Rétablir par défaut**, sous la dernière carte, remet la liste avec laquelle commence un nouveau membre (sans **Bienvenue**), puis les cartes que vous avez créées vous-même, comme une recherche enregistrée, une discussion ou **Vos outils**, dans votre ordre. L'Accueil indique « L'Accueil est revenu à son état de départ. » avec **Annuler**, qui ramène l'Accueil que vous aviez avant.",
             "Il n'y a pas d'interrupteurs ni de liste cachée : une carte que vous avez retirée se trouve dans **Ajouter une carte**.",
             "Seules les cartes que votre communauté peut afficher sont répertoriées, sur le téléphone et dans l'application web. Par exemple, la liste de la communauté globale ne comporte pas **Vos haricots** ni **Vos accords** : là-bas, le Registre et **Mes accords** affichent à la place des exemples provenant d'une communauté locale.",
             "**A besoin de vous** reste toujours en haut, et **Votre communauté** reste toujours en bas.",
@@ -1235,7 +1237,7 @@
         },
         {
           "type": "p",
-          "text": "Pas d'invitation, mais une communauté près de chez vous ? Rejoignez la communauté globale, puis demandez à cette communauté de vous accueillir : n'importe lequel de ses membres le peut, ou, dans une communauté où seuls les administrateurs invitent, ses administrateurs. Voir « Trouver une communauté près de chez vous »."
+          "text": "Pas d'invitation, mais une communauté près de chez vous ? Rejoignez la communauté globale, puis demandez à cette communauté de vous accueillir : n'importe lequel de ses membres le peut, ou, dans une communauté où seuls les administrateurs invitent, ses administrateurs. Déjà membre ailleurs et vous avez demandé depuis l'**Accueil** de l'application web ? Sa carte d'attente propose aussi **M'avertir quand ils répondent**, et un oui apparaît dans la cloche. Voir « Trouver une communauté près de chez vous »."
         },
         {
           "type": "p",
@@ -1538,6 +1540,24 @@
         {
           "type": "p",
           "text": "Vous restez membre de la communauté globale, et pouvez basculer de l'une à l'autre : voir « Plusieurs communautés »."
+        },
+        {
+          "type": "h2",
+          "text": "Sur l'application web"
+        },
+        {
+          "type": "p",
+          "text": "Vous pouvez aussi demander depuis la carte **Trouver votre communauté** de l'**Accueil** de l'application web, et y attendre."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Pendant l'attente, la carte d'attente propose **M'avertir quand ils répondent**. Touchez **M'avertir**, et votre navigateur vous demande d'abord ; puis **Nous vous préviendrons ici quand {name} répondra.** La communauté sollicitée prévient elle-même ce navigateur, même page fermée, et rien d'autre. La communauté où vous êtes ne garde rien de votre demande.",
+            "Sur un iPhone, cela ne marche que depuis l'écran d'accueil, et la carte explique comment. Quand un navigateur ne peut pas être prévenu, la carte le dit, avec **Obtenir l'application** en premier sur un téléphone ; l'Accueil vérifie encore la réponse toutes les quelques minutes tant qu'il est ouvert.",
+            "Toucher la notification ouvre l'**Accueil** sur cette communauté, sur la carte, avec **Rejoindre** et son nom. Une notification qui ne vient pas de cette communauté n'ouvre rien et le dit.",
+            "La cloche en haut montre aussi **🎉 {name} a dit oui.**, jusqu'à ce que vous la touchiez ou touchiez **Rejoindre**. La toucher ouvre le même endroit.",
+            "**Rejoindre** ouvre la page de la communauté dans ce navigateur et y emmène votre compte : les mêmes 12 mots. Quand votre demande a reçu sa réponse et a servi, ou qu'elle est annulée ou n'est plus ouverte, ce navigateur n'est plus prévenu."
+          ]
         },
         {
           "type": "h2",
@@ -2630,19 +2650,17 @@
         },
         {
           "type": "h2",
-          "text": "Lorsque votre communauté déménage vers une nouvelle adresse"
+          "text": "Si votre communauté change d'adresse"
         },
         {
           "type": "p",
-          "text": "Une communauté peut déménager vers une nouvelle adresse : par exemple, depuis le numéro de son serveur (comme 203.0.113.5) vers un nom de domaine. Sur le téléphone, l'Accueil affiche alors une carte en haut : **Cette communauté est aussi accessible à beans.example.org. Utiliser cette adresse à l'avenir ?** Elle ne s'affiche qu'après que votre téléphone a vérifié auprès du serveur de la communauté que la nouvelle adresse correspond bien à la même communauté."
+          "text": "Une communauté peut répondre à plus d'une adresse, et ses propriétaires choisissent laquelle est son adresse principale."
         },
         {
           "type": "ul",
           "items": [
-            "Touchez **Utiliser la nouvelle adresse**. Votre téléphone bascule dessus avec ce qu'il conserve pour cette communauté, vos messages inclus, et ouvre de nouveau la communauté, comme lorsque vous changez de communauté.",
-            "Touchez **Pas maintenant**, et la carte vous le redemandera dans 7 jours. Votre téléphone ne déménage jamais de lui-même.",
-            "Si la nouvelle adresse répond comme étant une communauté différente, l'application indique **Ce téléphone reste où il est**, et conserve l'adresse qu'il a. Si la vérification ne peut pas être faite, elle indique **Rien n'a changé. Réessayez dans un court instant.**",
-            "Si l'ancienne adresse a cessé de répondre avant que votre téléphone n'ait connaissance de la nouvelle, rien ne peut indiquer à votre téléphone où est allée la communauté. Demandez la nouvelle adresse à ses propriétaires, puis touchez le haricot, puis **Ajouter une communauté**, et saisissez-la ici."
+            "**Sur le téléphone, vous n'avez rien à faire.** Votre téléphone vérifie de lui-même les adresses de votre communauté et passe à l'adresse principale dès qu'elle a répondu avec la clé propre à votre communauté. Si l'adresse qu'utilise votre téléphone cesse de répondre, ou ne répond plus en tant que votre communauté, il utilise une autre adresse qui a répondu avec cette clé et revient dès que l'adresse principale répond. L'Accueil le signale en une ligne, une seule fois. Si aucune ne l'a fait, il reste où il est. Rien d'autre ne change, vos messages non plus.",
+            "**Dans l'application web,** votre connexion appartient à l'adresse que vous avez ouverte : l'application web reste donc là et continue de fonctionner. Une ligne discrète en haut indique l'adresse principale. Touchez **L'ouvrir là-bas** pour y aller, puis connectez-vous là-bas avec **Lier ce navigateur depuis votre téléphone**, ou avec votre connexion ou vos 12 mots."
           ]
         },
         {
@@ -2916,6 +2934,18 @@
             "Le téléphone affiche alors **quatre chiffres**. Saisissez-les sur l'ordinateur et appuyez sur **Confirmer**. Votre compte n'est transféré sur l'ordinateur qu'après cela. Après trois tentatives incorrectes, rien n'est envoyé : générez un nouveau code. Ne lisez jamais ces chiffres à voix haute et ne les envoyez à personne.",
             "Si le téléphone indique que son application est trop ancienne, mettez à jour l'application BeanPool sur celui-ci, puis scannez un nouveau code."
           ]
+        },
+        {
+          "type": "h2",
+          "text": "Notifications"
+        },
+        {
+          "type": "p",
+          "text": "L'application web peut vous dire ce qui s'est passé, comme le téléphone : les mêmes alertes, avec les mêmes interrupteurs. Activez-les dans les **Paramètres**, puis **Notifications**, sur la première ligne, **Sur cet appareil**. Votre navigateur vous demande d'abord, à ce toucher. Le navigateur d'un ordinateur est prévenu tant qu'il est ouvert, Safari sur un Mac et le navigateur d'un téléphone même fermé, et un iPhone seulement depuis l'écran d'accueil. Quand un navigateur ne peut pas être prévenu, la cloche en haut liste toujours ce qui s'est passé, et sur le navigateur d'un téléphone **Obtenir l'application** vient en premier. Voir « Notifications »."
+        },
+        {
+          "type": "p",
+          "text": "Vous avez demandé à une autre communauté de vous accueillir, depuis la carte **Trouver votre communauté** de l'**Accueil** ? Sa carte d'attente propose **M'avertir quand ils répondent**, et cette communauté prévient elle-même ce navigateur de sa réponse. Toucher la notification, ou **🎉 {name} a dit oui.** dans la cloche, ouvre l'**Accueil** sur cette communauté, avec **Rejoindre**. Voir « Trouver une communauté près de chez vous »."
         },
         {
           "type": "h2",
@@ -3543,6 +3573,158 @@
       ]
     },
     {
+      "slug": "bills",
+      "title": "Factures",
+      "summary": "Demander à quelqu'un de vous payer des haricots pour quelque chose. Une facture ne se paie jamais d'elle-même : l'autre personne choisit de payer ou non. Pour l'instant, une facture peut accompagner une invitation.",
+      "sourceHash": "c53eee0e25384e01",
+      "source-hash": "c53eee0e25384e01",
+      "section": "market",
+      "related": [
+        "joining",
+        "standing-deals",
+        "credit-line",
+        "a-deal-step-by-step",
+        "blocking",
+        "reporting"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Ce qu'est une facture"
+        },
+        {
+          "type": "p",
+          "text": "Une facture demande à un membre de vous payer quelques haricots. Elle dit de qui elle vient, à quoi elle sert et combien de haricots. **Une facture ne se paie jamais d'elle-même. Rien n'est jamais pris tout seul.** La personne qui la reçoit choisit de la payer ou non, et peut dire non."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**À quoi elle sert :** de 3 à 80 caractères, avec vos propres mots.",
+            "**Combien de haricots :** plus de 0, et 2 000 au maximum.",
+            "Ce n'est pas un accord. Rien n'est retenu en fiducie, il n'y a pas d'avis, et une facture payée n'augmente la ligne de crédit de personne. La confiance et le crédit se gagnent sur le Marché, par des accords."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "BeanPool et votre communauté n'envoient jamais de factures. Une facture indique toujours le nom du membre qui l'a envoyée."
+        },
+        {
+          "type": "h2",
+          "text": "Les factures dans l'application aujourd'hui"
+        },
+        {
+          "type": "p",
+          "text": "Pour l'instant, le seul endroit où envoyer une facture est une invitation : vous pouvez ajouter une facture pour la personne que vous invitez (ci-dessous). La personne qui rejoint ne peut pas encore voir la facture dans l'application, donc elle ne peut pas encore la payer non plus. La facture l'attend. Voir « Bientôt » à la fin de cette page."
+        },
+        {
+          "type": "h2",
+          "text": "Ajouter une facture à une invitation"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Ouvrez **Invitations** : sur le téléphone, la personne avec un plus en haut à droite ; dans l'application web, **Membres**, puis **Invitations**. Voir « Rejoindre BeanPool ».",
+            "Sous la note (et sous **Parrainer**, si vous parrainez des personnes), touchez **Ajouter une facture pour cette personne (facultatif)**. Deux zones s'ouvrent : **À quoi ça sert ?** et **Combien de haricots ?**",
+            "Dessous, il est écrit ce que vous recevriez, par exemple **Vous recevez 59,10 sur 60 haricots : 1,5 % vont à la communauté.**, et **La personne choisit de payer ou non, une fois qu'elle a rejoint. Rien n'est pris tout seul.**",
+            "Touchez **Créer un ticket** (dans l'application web, **Créer une nouvelle invitation**). La facture accompagne l'invitation seulement tant que la section repliable est ouverte : fermez-la et l'invitation part sans facture. Ce que vous avez saisi reste, au cas où vous la rouvririez.",
+            "Une facture par invitation. Une facture ne peut pas aller sur un ticket créé sans connexion. Si aucune réponse ne revient, l'application indique qu'on ne sait pas si l'invitation a été créée, et **Réessayez la même facture quand vous serez en ligne : si elle a été créée, vous obtiendrez cette invitation, pas une seconde.**",
+            "Sur le téléphone, une invitation pour un nom de la liste des noms n'a pas de section facture."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Ce que la personne voit.** Quand vous partagez l'invitation, le message indique **Rob vous a aussi envoyé une facture à payer en haricots une fois que vous serez dedans.** Il n'indique jamais le montant. Rejoindre ne montre jamais la facture et ne l'attend jamais : rien dans l'arrivée n'en parle."
+        },
+        {
+          "type": "p",
+          "text": "**Tant que personne n'a utilisé l'invitation.** Sous **En attente**, l'invitation indique **facture de 60 haricots**. Si vous la révoquez, l'application indique **Quiconque a le lien ne peut pas l'utiliser, et la facture qui l'accompagnait est retirée.** Une invitation que personne n'utilise pendant ses 30 jours prend fin, et sa facture prend fin avec elle."
+        },
+        {
+          "type": "p",
+          "text": "**Une fois que la personne a rejoint.** La facture est la sienne dès qu'elle rejoint avec cette invitation, et elle attend 30 jours à partir de ce jour. Un parrainage sur la même invitation lui donne du crédit, mais ne peut pas payer votre facture : une première facture de votre part ne peut être payée qu'avec des haricots que la personne détient, tant que vous n'avez pas terminé un accord ensemble (voir ci-dessous)."
+        },
+        {
+          "type": "h2",
+          "text": "Payer une facture"
+        },
+        {
+          "type": "p",
+          "text": "Voici les règles que le serveur de votre communauté applique à chaque facture."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Payer déplace les haricots tout de suite et pour de bon. Cela ne peut pas être annulé.",
+            "Les frais communautaires de 1,5 % sont déduits de ce que reçoit la personne qui envoie, comme dans tout accord. Une facture de 60 haricots donne 59,10 à la personne qui l'envoie, et 0,90 va aux Communs de votre communauté.",
+            "**Une première facture utilise des haricots que vous détenez.** Si vous et la personne qui l'envoie avez terminé un accord sur une annonce (l'une ou l'autre payant), ou avez un accord permanent en cours, vous pouvez payer sa facture avec votre ligne de crédit, dans la mesure où vos Offres actives l'ouvrent (voir « Votre ligne de crédit »). Sinon, une facture de sa part ne peut être payée qu'avec des haricots que vous détenez : elle ne peut jamais vous faire passer sous zéro.",
+            "Dire non est discret. La personne qui a envoyé n'en est pas informée : sa facture reste « non payée » jusqu'à son expiration.",
+            "Une facture attend 30 jours à partir du moment où elle vous parvient, puis expire. Tant qu'elle n'est pas payée, la personne qui l'a envoyée peut la retirer.",
+            "L'application ne vous rappelle jamais une facture. Une facture de quelqu'un que vous n'avez jamais ajouté, à qui vous n'avez jamais écrit et avec qui vous n'avez jamais échangé ne déclenche aucune alerte et n'ajoute rien à aucun compteur.",
+            "Une facture de quelqu'un que vous avez bloqué ne vous est jamais montrée et ne peut pas être payée.",
+            "Si l'un des deux comptes est supprimé, ou retiré de la communauté, les factures entre vous prennent fin et rien n'est payé."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Limites"
+        },
+        {
+          "type": "p",
+          "text": "Pour que personne ne submerge les gens de factures, sur 24 heures un membre peut envoyer :"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "10 factures ;",
+            "dont 3 à des personnes avec qui aucun accord n'a encore été terminé. Une facture sur une invitation compte parmi ces 3."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Et à tout moment :"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "3 factures à une même personne en 30 jours qui ne sont pas payées. Une facture refusée compte, et une facture retirée aussi, si bien que la limite ne vous dit jamais qu'une facture a été refusée.",
+            "20 factures envoyées qui ne sont pas payées."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Au-delà d'une limite, le serveur indique quand vous pourrez en envoyer d'autres, par exemple **Vous avez envoyé 10 factures aujourd'hui. D'autres à partir du 16 nov., 14:30 UTC.** Les limites d'une entreprise sont dix fois celles d'un membre."
+        },
+        {
+          "type": "p",
+          "text": "Si trois membres différents signalent les factures d'une personne en 7 jours, ses factures sont mises en attente : elle ne peut plus en envoyer, et aucune des siennes ne peut être payée, tant que les propriétaires ou administrateurs n'ont pas examiné les signalements. Les propriétaires sont prévenus."
+        },
+        {
+          "type": "h2",
+          "text": "Bon à savoir"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Entreprises.** Une entreprise ne peut pas encore payer de factures, donc personne ne peut lui en envoyer.",
+            "**Où il y a des factures.** Les factures ont besoin de haricots. La communauté globale et une communauté sans haricots n'ont pas de factures, et **Ajouter une facture pour cette personne** n'apparaît pas."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Bientôt"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Envoyer une facture à n'importe quel membre, depuis son profil ou depuis votre côté d'un accord permanent.",
+            "Voir les factures qu'on vous a envoyées et celles que vous avez envoyées, dans **Vos accords**.",
+            "Payer une facture, dire non, bloquer la personne qui l'a envoyée ou la signaler, avec une ligne qui indique où serait votre solde après le paiement.",
+            "Une ligne sous **Attend votre action** pour une facture qui vous attend."
+          ]
+        }
+      ]
+    },
+    {
       "slug": "when-a-deal-goes-wrong",
       "title": "Si un accord tourne mal",
       "summary": "Annuler un accord et que faire en cas de désaccord persistant.",
@@ -3935,7 +4117,7 @@
           "type": "ul",
           "items": [
             "Depuis un profil : ouvrez son profil et touchez **Message**. Vous pouvez aussi l'y ajouter comme ami.",
-            "Depuis **Chat** : touchez le bouton du crayon, puis trouvez la personne par son nom. Sur la communauté mondiale, Nouveau message liste les membres avec qui vous avez déjà conclu un accord ainsi que vos amis. Pour trouver n'importe qui d'autre, saisissez au moins 2 lettres de son nom.",
+            "Depuis **Chat** : touchez le bouton du crayon, puis trouvez la personne par son nom. Sur la communauté mondiale, Nouveau message liste les membres avec qui vous avez déjà conclu un accord ainsi que vos amis. Pour trouver n'importe qui d'autre, saisissez au moins 2 lettres de son nom. Pour écrire à quelqu'un qui appartient à une autre communauté, voir « Personnes d'autres communautés ».",
             "Depuis la liste des membres : ouvrez **Chat**, puis **Membres**, et touchez 💬 à côté du nom d'un membre dans **Communauté** ou **Amis**.",
             "Depuis une annonce : touchez **Message** suivi du nom de la personne."
           ]
@@ -4051,12 +4233,336 @@
       ]
     },
     {
+      "slug": "voice-messages",
+      "title": "Messages vocaux",
+      "summary": "Enregistrez un message au lieu de l'écrire, dans une discussion avec une personne ou dans la discussion verrouillée d'un groupe. Où l'envoyer, l'écouter, combien de temps le serveur le garde et ce qui reste privé.",
+      "help": "Maintenez le micro pour enregistrer, relâchez pour envoyer. Glissez à gauche pour annuler, vers le haut pour verrouiller. Jusqu'à 3 minutes. Gardé 30 jours.",
+      "sourceHash": "2d16565dd0af8fbe",
+      "source-hash": "2d16565dd0af8fbe",
+      "section": "talk",
+      "related": [
+        "messages",
+        "groups",
+        "reporting",
+        "notifications",
+        "privacy",
+        "forum"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Où l'envoyer"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Dans une discussion avec une personne**, une fois que c'est une discussion ordinaire : pas tant que votre premier message est encore une demande de message.",
+            "**Dans la discussion d'un groupe**, où elle est verrouillée de bout en bout.",
+            "Sur le téléphone, et dans l'appli web avec Chrome, Edge et Safari."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "On ne peut pas envoyer de messages vocaux dans les discussions d'événements ou d'entreprises (le serveur de la communauté peut les lire), dans une demande de message, dans le forum, ni dans une discussion avec quelqu'un d'une autre communauté. Le micro n'apparaît que là où le serveur de votre communauté accepte les messages vocaux : un serveur plus ancien ne les accepte pas, et il n'y a alors pas de micro. Si cela change pendant que vous enregistrez, l'enregistrement est conservé et la zone de saisie indique « Cette communauté n’accepte pas encore les messages vocaux. Rien n’a été envoyé. »"
+        },
+        {
+          "type": "p",
+          "text": "Un message vocal que quelqu'un vous envoie dans une demande de message s'affiche « 🎤 Message vocal : visible quand vous acceptez ». Il n'est pas récupéré tant que vous n'avez pas accepté."
+        },
+        {
+          "type": "h2",
+          "text": "Enregistrer sur le téléphone"
+        },
+        {
+          "type": "p",
+          "text": "Quand la zone de saisie est vide, le bouton d'envoi est un micro."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Maintenez-le pour enregistrer et relâchez pour envoyer.** Le micro devient rouge et un chronomètre tourne pendant l'enregistrement.",
+            "**Glissez à gauche pour annuler** (« Glissez pour annuler »). Rien n'est envoyé.",
+            "**Glissez vers le haut pour verrouiller**, et vous pouvez relâcher. Touchez arrêter, puis réécoutez-le, supprimez-le avec la corbeille ou envoyez-le.",
+            "Moins d'une seconde n'envoie rien, et « Maintenez pour enregistrer » s'affiche au-dessus de la zone de saisie.",
+            "Un enregistrement peut durer jusqu'à 3 minutes. À 3:00, il s'arrête tout seul et attend que vous l'envoyiez.",
+            "Avec un lecteur d'écran activé, ou avec un texte à 1.5 fois la taille ou plus, il n'y a rien à maintenir : touchez pour commencer (**Enregistrer un message vocal**), puis touchez arrêter."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "La première fois, maintenir le micro demande seulement au téléphone de laisser BeanPool l'utiliser. Il ne le demande jamais avant. Si le micro est désactivé pour BeanPool, l'appli indique « Le micro est désactivé pour BeanPool » avec **Ouvrir les paramètres**."
+        },
+        {
+          "type": "p",
+          "text": "Passer à une autre appli interrompt un enregistrement et le garde pour que vous l'envoyiez ou le supprimiez : il n'est jamais envoyé tout seul. Quitter la discussion jette un enregistrement que vous n'avez pas envoyé. Si un message vocal ne peut pas être envoyé, l'appli indique « Message vocal non envoyé » et garde l'enregistrement, pour que vous puissiez réessayer."
+        },
+        {
+          "type": "h2",
+          "text": "Enregistrer dans l'appli web"
+        },
+        {
+          "type": "p",
+          "text": "Cliquez sur le micro pour commencer, et arrêtez quand vous avez fini. Puis réécoutez, supprimez ou envoyez. Le premier clic demande à votre navigateur de laisser le site utiliser le micro. Si le navigateur refuse, l'appli web indique « Le micro est désactivé pour ce site. Autorisez-le dans les réglages du site de votre navigateur, puis réessayez. » Moins d'une seconde n'envoie rien : « Trop court pour être envoyé. Enregistrez au moins une seconde. »"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Firefox** peut lire les messages vocaux mais pas les enregistrer. À la place, l'appli web indique « Ce navigateur ne peut pas enregistrer de messages vocaux. Chrome, Edge, Safari et l’appli du téléphone le peuvent. »",
+            "**La page d'une communauté ouverte en http simple**, comme sur un réseau domestique, ne peut pas enregistrer non plus : « Les messages vocaux ne peuvent pas être enregistrés à cette adresse. L’appli du téléphone le peut. »"
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Écouter"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Touchez lecture. Faites glisser le doigt le long de l'onde pour vous déplacer dedans.",
+            "Le bouton de vitesse passe par 1×, 1.5×, 2×, et se souvient de votre choix.",
+            "Quand un message se termine, le message vocal qui le suit juste après dans la discussion se lit tout seul, s'il n'est pas de vous et que vous ne l'avez pas écouté. Un seul est lu à la fois.",
+            "Sur le téléphone, il passe par le haut-parleur, même quand le téléphone est en mode silencieux. Il s'arrête quand vous quittez la discussion ou passez à une autre appli. Dans l'appli web, il s'arrête quand vous quittez la discussion.",
+            "Personne n'est prévenu que vous avez écouté. Les deux coches bleues indiquent toujours qu'un message a été lu."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sur le téléphone, votre liste de discussions affiche « 🎤 Message vocal » ; une carte de discussion sur Accueil et une réponse citée l'affichent aussi, dans les deux applis. Une alerte indique seulement « Vous avez un nouveau message. » (dans un groupe, « Nouveau message dans l'un de vos groupes. »)."
+        },
+        {
+          "type": "p",
+          "text": "Les messages vocaux ne peuvent pas être modifiés. Vous pouvez en supprimer un des vôtres, comme n'importe quel message : voir « Messages »."
+        },
+        {
+          "type": "p",
+          "text": "Si un message vocal ne se lit pas, il dit pourquoi : « Ce message vocal ne peut pas être lu. » (dans l'appli web, « Ce message vocal ne peut pas être lu dans ce navigateur. » là où le navigateur ne peut pas lire le son), ou « Message vocal indisponible. Touchez pour réessayer. »"
+        },
+        {
+          "type": "h2",
+          "text": "Combien de temps il est gardé"
+        },
+        {
+          "type": "p",
+          "text": "Le serveur de votre communauté garde un message vocal 30 jours, puis supprime le son. Le message reste dans la discussion."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Sur le téléphone**, les sons que vous avez envoyés ou écoutés sont gardés sur le téléphone, jusqu'à 200 Mo, les plus anciens partant en premier. Un message vocal que vous avez écouté là-bas se lit toujours après les 30 jours.",
+            "**Dans l'appli web**, rien n'est gardé dans le navigateur. Après 30 jours, et sur un téléphone qui ne l'a jamais écouté, le message indique « Ce message vocal n’est plus sur le serveur. »",
+            "Un message vocal signalé dans la discussion d'un groupe est gardé pour les modérateurs tant que le signalement attend."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Les messages vocaux comptent dans les photos que vous pouvez envoyer par jour (100 Mo par jour, sauf si votre communauté fixe une autre quantité). Au-delà, l'appli indique « Vous avez partagé beaucoup de photos aujourd'hui. Réessayez demain. »"
+        },
+        {
+          "type": "h2",
+          "text": "Ce qui est privé"
+        },
+        {
+          "type": "p",
+          "text": "Un message vocal est verrouillé sur votre téléphone ou dans votre navigateur avant d'être envoyé, avec les mêmes clés qu'une photo dans cette discussion, et signé par vous. Le serveur de votre communauté ne peut pas l'écouter. Il connaît sa taille, qui donne à peu près sa durée, et qui l'a envoyé à qui, et quand. Sa durée et son onde sont dans le verrou."
+        },
+        {
+          "type": "p",
+          "text": "Vous pouvez signaler un message vocal comme n'importe quel message (voir « Signaler un problème »). Les modérateurs de votre communauté ne peuvent pas encore lire un message vocal signalé dans les paramètres : ils voient qu'il a été signalé, qui l'a envoyé et votre raison."
+        },
+        {
+          "type": "p",
+          "text": "Supprimer votre compte supprime du serveur de votre communauté tous les messages vocaux que vous avez envoyés. Voir « Quitter ou supprimer le compte »."
+        }
+      ]
+    },
+    {
+      "slug": "forum",
+      "title": "Le forum",
+      "summary": "Des sujets avec un titre et des réponses en dessous, rangés en rubriques, pour les membres de votre communauté. Où le trouver, publier, le premier sujet d'une personne nouvelle sur la communauté mondiale, suivre un sujet et qui peut le lire.",
+      "help": "Sujets et réponses de votre communauté. Touchez Forum en haut de Chat. Son serveur garde les mots : pas de verrou comme dans une discussion à deux.",
+      "sourceHash": "eabd0557b9c4d296",
+      "source-hash": "eabd0557b9c4d296",
+      "section": "talk",
+      "related": [
+        "messages",
+        "notifications",
+        "reporting",
+        "blocking",
+        "global-community-limits",
+        "what-the-admins-can-see",
+        "voice-messages"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Où le trouver"
+        },
+        {
+          "type": "p",
+          "text": "Touchez **Chat** dans la barre d'onglets. Là où votre communauté a un forum, le haut de **Chat** est un sélecteur : **Chats** et **Forum**. **Chats** contient vos messages et vos groupes, comme avant. **Forum** est le forum. Là où les propriétaires de votre communauté ont désactivé le forum, ou si son serveur est plus ancien, il n'y a pas de sélecteur et **Chat** ressemble à ce qu'il a toujours été. C'est pareil sur le téléphone et dans l'appli web."
+        },
+        {
+          "type": "p",
+          "text": "Chaque communauté a un forum, sauf si ses propriétaires le désactivent, dans les paramètres, sous **Réglages centraux**. Dans ce cas, ses sujets sont conservés pour quand il sera de nouveau activé, et les membres sont prévenus sur Accueil : « Les propriétaires de votre communauté ont changé son fonctionnement : le forum est désactivé. Ses sujets sont conservés pour quand il sera de nouveau activé. »"
+        },
+        {
+          "type": "p",
+          "text": "Sur le téléphone, vous pouvez aussi ajouter une carte **Forum** à Accueil avec **Ajouter une carte** : elle montre les sujets les plus récents, avec **Ouvrir le forum ›**. L'appli web n'a pas encore de carte Forum."
+        },
+        {
+          "type": "p",
+          "text": "Si ce téléphone a aussi rejoint la communauté mondiale, le forum de chacune de vos autres communautés affiche **Forum mondial ›**. Touchez-le pour passer au forum de la communauté mondiale. L'appli web n'a pas cette ligne."
+        },
+        {
+          "type": "h2",
+          "text": "Rubriques et sujets"
+        },
+        {
+          "type": "p",
+          "text": "Un forum a des rubriques, et chaque sujet se trouve dans l'une d'elles. **Toutes les rubriques**, en haut, choisit la rubrique à afficher, ou toutes. Les sujets épinglés viennent en premier, puis le sujet dont la réponse est la plus récente. Chaque sujet indique combien de réponses il a, et **Nouvelles réponses** marque un sujet que vous suivez et qui a des réponses que vous n'avez pas lues."
+        },
+        {
+          "type": "p",
+          "text": "Le forum de la communauté mondiale commence avec ces rubriques : **Nouvelles de BeanPool**, **Présentez-vous**, **Lancez une communauté près de chez vous**, **Savoir-faire et astuces** et **Idées pour BeanPool**. Dans **Nouvelles de BeanPool**, seuls les propriétaires et les administrateurs lancent des sujets ; tout le monde peut y répondre. Le forum d'une communauté locale commence avec **Général** et **Idées pour notre communauté**."
+        },
+        {
+          "type": "h2",
+          "text": "Lancer un sujet"
+        },
+        {
+          "type": "p",
+          "text": "Touchez **＋ Nouveau sujet**. Choisissez une **Rubrique**, écrivez un **Titre** (jusqu'à 100 caractères) et **Que voulez-vous dire ?** (jusqu'à 5 000), et, si vous le souhaitez, un **Lieu, en mots (facultatif)** comme « près de la mairie » (jusqu'à 80 caractères). Un lieu n'est que des mots : ce n'est jamais un repère sur la carte. Vous pouvez ajouter jusqu'à 3 photos, réduites à 800 px au plus sur leur plus grand côté. Puis touchez **Publier le sujet**."
+        },
+        {
+          "type": "h2",
+          "text": "Répondre"
+        },
+        {
+          "type": "p",
+          "text": "Ouvrez un sujet et écrivez dans **Écrire une réponse…** en bas, jusqu'à 3 000 caractères, puis touchez **Envoyer**. Le bouton photo ajoute jusqu'à 3 photos (**📎** dans l'appli web). Les réponses sont listées sous le sujet dans l'ordre où elles ont été écrites, 30 à la fois : **Afficher plus de réponses** amène les suivantes."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Répondre à une réponse :** touchez **⋯** sur celle-ci, puis **Répondre**. Votre réponse la cite, comme dans une discussion. **Ne pas citer** retire la citation.",
+            "**Mentionner quelqu'un :** tapez **@** et son nom, jusqu'à 5 personnes par publication.",
+            "**Liens :** une adresse web dans une publication peut être touchée, jusqu'à 5 par publication.",
+            "**Sur le téléphone**, une réponse que vous n'avez pas envoyée reste dans la zone de saisie, avec sa citation et ses photos, la prochaine fois que vous ouvrez le sujet."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Chaque membre peut lancer jusqu'à 10 sujets et écrire jusqu'à 100 réponses sur n'importe quelle période de 24 heures. Les propriétaires et les administrateurs ont à la place la limite propre à leur communauté. Les publications que vous avez retirées comptent toujours."
+        },
+        {
+          "type": "p",
+          "text": "Il n'y a pas de messages vocaux dans le forum."
+        },
+        {
+          "type": "h2",
+          "text": "Le menu d'une publication"
+        },
+        {
+          "type": "p",
+          "text": "Touchez **⋯** sur une publication pour **Répondre**, **Copier**, **Signaler**, **Bloquer** et le nom de la personne, et sur vos propres publications **Retirer**."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Retirer** demande d'abord : « Retirer cette publication ? Ses mots et ses photos disparaissent pour tout le monde. » La publication indique alors **Supprimé par son auteur**.",
+            "Retirer la publication d'ouverture de votre propre sujet : si personne d'autre n'a répondu, tout le sujet disparaît. Si d'autres ont répondu, son titre et ses premiers mots disparaissent, il indique **Un sujet supprimé**, il est fermé et leurs réponses restent.",
+            "Les applis n'ont pas encore **Modifier**. Pour changer ce que vous avez écrit, retirez-le et écrivez-le de nouveau."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Le **⋯** en haut d'un sujet propose **Mettre ce sujet en sourdine** et **Fermer ce sujet**. Un sujet peut être fermé par son auteur, un propriétaire ou un administrateur. Un sujet fermé peut toujours être lu, et indique « Ce sujet est fermé : il n’accepte plus de nouvelles réponses. »"
+        },
+        {
+          "type": "h2",
+          "text": "Suivre un sujet"
+        },
+        {
+          "type": "p",
+          "text": "Vous suivez un sujet quand vous le lancez ou y répondez. La cloche en haut d'un sujet suit un sujet que vous avez seulement lu (**Suivre ce sujet**), et la toucher de nouveau arrête le suivi (**Suivi : touchez pour arrêter**). **Mettre ce sujet en sourdine** garde silencieux un sujet auquel vous participez."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Une réponse dans un sujet que vous suivez crée une ligne dans votre cloche et une alerte : « Il y a une nouvelle réponse dans un sujet que vous suivez. » D'autres réponses s'ajoutent à la même ligne jusqu'à ce que vous ouvriez le sujet, si bien qu'un sujet très animé ne remplit pas vos alertes. Une réponse alerte au plus 200 des personnes qui suivent un sujet, les plus récemment actives en premier.",
+            "Quand quelqu'un vous mentionne, l'alerte indique « On vous a mentionné dans le forum. », au plus une fois par heure de la part de la même personne.",
+            "Ces alertes ont leur propre interrupteur : **Forum** (« Réponses dans les sujets que vous suivez, mentions et premiers sujets ») dans vos réglages de notifications, sur le téléphone et dans l'appli web. Voir « Notifications »."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Rechercher"
+        },
+        {
+          "type": "p",
+          "text": "**Chercher dans le forum** trouve les sujets et les réponses qui contiennent tous les mots que vous avez tapés, les plus récents d'abord. Vous pouvez chercher jusqu'à 100 fois sur n'importe quelle période de 24 heures. La recherche n'affiche jamais une publication retirée ou masquée, un sujet qui attend un premier examen, ni les publications de quelqu'un que vous avez bloqué."
+        },
+        {
+          "type": "h2",
+          "text": "Nouveau sur la communauté mondiale : votre premier sujet"
+        },
+        {
+          "type": "p",
+          "text": "Sur la communauté mondiale, un compte nouveau démarre en douceur :"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Vous pouvez répondre tout de suite.",
+            "Votre premier sujet attend qu'un modérateur le regarde avant que quiconque d'autre le voie. Le formulaire le dit : « Un modérateur fait un premier examen de votre premier sujet avant qu’il s’affiche. », avec le nombre d'heures que cela prend en général, calculé d'après les 20 derniers premiers examens. Pendant l'attente, le forum affiche « Votre premier sujet « … » attend un premier examen. », avec **Le retirer** pour le reprendre. Un seul sujet peut attendre à la fois.",
+            "Quand un modérateur le publie, votre cloche indique : « Votre premier sujet « … » est en ligne dans le forum. Désormais, vos sujets sont publiés tout de suite. » S'il ne le fait pas, on vous dit pourquoi, jamais qui l'a examiné. Si personne ne l'examine en 30 jours, il vous revient, et vous pouvez le lancer de nouveau.",
+            "Tant que votre compte est nouveau, les photos ne vont que dans ce premier sujet, où un modérateur les voit d'abord. Les liens dans vos publications s'affichent comme du simple texte, et mentionner quelqu'un ne le prévient pas.",
+            "Vous pouvez lancer 2 sujets et écrire 10 réponses sur n'importe quelle période de 24 heures (1 et 5 si vous avez rejoint avec 12 mots)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Votre compte cesse d'être nouveau quand ses premiers jours sont passés (72 heures et 3 publications toujours en ligne ; 7 jours si vous avez rejoint avec 12 mots), quand un modérateur a publié l'un de vos sujets, ou quand on vous donne un rôle. Les publications du forum toujours en ligne comptent parmi ces publications. Sur une communauté locale, il n'y a pas de premiers examens : chaque sujet est publié tout de suite."
+        },
+        {
+          "type": "p",
+          "text": "Les personnes qui ont le rôle de propriétaire, d'administrateur ou de modérateur sur la communauté mondiale voient **En attente d’un premier examen** avec un nombre en haut du forum. Ouvrez-le et touchez **D’accord, publier**, ou **Non** puis le motif (**Pourquoi pas ?**) : **Spam ou arnaque**, **Contenu offensant**, **Trompeur**, **Dangereux ou illégal** ou **Contre les règles de cette communauté**, puis **Refuser**."
+        },
+        {
+          "type": "h2",
+          "text": "Qui peut le lire"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Le forum d'une communauté locale** est pour ses membres. Personne d'autre ne peut le lire.",
+            "**Le forum de la communauté mondiale** peut être lu aujourd'hui par les membres de la communauté mondiale. Avant votre première publication là-bas, un message indique « Tout le monde sur le web peut lire ce forum, avec votre nom. Pas votre photo, votre zone ni votre profil. », avec **Publier** et **Pas maintenant**. Les pages propres du forum sur le web ne sont pas encore faites : on vous prévient dès maintenant, pour que rien de ce que vous écrivez ne devienne public par surprise quand elles arriveront. Le serveur n'accepte aucune première publication avant que vous l'ayez vu.",
+            "**Il n'est pas verrouillé comme une discussion avec une seule personne.** Comme le Marché, le serveur de votre communauté garde les mots et les photos, et les personnes qui le gèrent peuvent les lire. Les propriétaires, administrateurs et modérateurs de votre communauté peuvent lire toutes les rubriques.",
+            "Vous ne voyez jamais les publications de quelqu'un que vous avez bloqué. Un sujet de cette personne que vous aviez ouvert indique « Vous avez bloqué {name} : son sujet ne s’affiche plus pour vous. » avec son nom. Voir « Bloquer quelqu'un ».",
+            "Supprimer votre compte retire les mots et les photos de chaque publication que vous avez écrite ; chacune indique alors **Supprimé par son auteur**. Voir « Quitter ou supprimer le compte »."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Signaler une publication"
+        },
+        {
+          "type": "p",
+          "text": "Touchez **⋯** sur la publication, puis **Signaler**. « Les modérateurs de la communauté voient cette publication et votre raison. » Les motifs sont les mêmes que partout ailleurs. Voir « Signaler un problème »."
+        },
+        {
+          "type": "p",
+          "text": "Sur la communauté mondiale, une publication que suffisamment de personnes signalent est masquée jusqu'à ce qu'un modérateur l'examine ; les autres lisent **Masqué le temps que les modérateurs examinent**. Un modérateur la retire alors, et elle indique **Supprimé par un modérateur**, ou la réaffiche. Si c'est votre publication, on vous informe de chaque étape, et du motif si elle est retirée. Un compte dont trois publications sont retirées par les modérateurs en 30 jours est mis en sourdine, là où la communauté utilise la sourdine automatique : tant qu'il est en sourdine, il ne peut ni lancer de sujets ni répondre, mais il peut toujours retirer ou fermer les siens."
+        }
+      ]
+    },
+    {
       "slug": "groups",
       "title": "Groupes",
       "summary": "Vos groupes et leurs discussions, y échanger, créer un groupe, inviter des personnes, rejoindre sur invitation et les votes internes au groupe.",
       "help": "Vos groupes et leurs échanges. Créez un groupe, invitez des personnes ou ouvrez-en un pour échanger et voter ensemble.",
-      "sourceHash": "5093ecbc7c68e8dc",
-      "source-hash": "5093ecbc7c68e8dc",
+      "sourceHash": "7669768827172c66",
+      "source-hash": "7669768827172c66",
       "section": "talk",
       "related": [
         "messages",
@@ -4075,7 +4581,7 @@
         },
         {
           "type": "p",
-          "text": "Un groupe est un espace destiné à quelques personnes plutôt qu'à l'ensemble de la communauté : votre rue, une équipe de jardinage, une chorale, une guilde. Chaque groupe possède sa propre discussion. Certains groupes détiennent des haricots : un projet ou une entreprise (voir « Entreprises »). Les autres (un cercle social, un groupe de travail, une guilde) n'en détiennent aucun. Faire partie d'un groupe ne modifie ni votre confiance ni votre droit de vote général."
+          "text": "Un groupe est un espace destiné à quelques personnes plutôt qu'à l'ensemble de la communauté : votre rue, une équipe de jardinage, une chorale, une guilde. Chaque groupe possède sa propre discussion. Certains groupes détiennent des haricots : un projet ou une entreprise (voir « Projets et entreprises »). Les autres (un cercle social, un groupe de travail, une guilde) n'en détiennent aucun. Faire partie d'un groupe ne modifie ni votre confiance ni votre droit de vote général."
         },
         {
           "type": "p",
@@ -4087,7 +4593,7 @@
         },
         {
           "type": "p",
-          "text": "Touchez **Chat**, puis **Groupes**. Tous les groupes dont vous faites partie y sont listés, le message le plus récent en premier, avec les projets que vous menez ou auxquels vous collaborez (🎯), les entreprises que vous gérez (🥖) et les événements que vous organisez ou auxquels vous participez (📅). La discussion d'une entreprise est son fil public : chaque membre de votre communauté peut le lire. Voir «Messages». Chaque groupe affiche son dernier message et le nombre de messages non lus. Dans une discussion chiffrée, la ligne indique qui a écrit en dernier et **🔒 Message**, et non le contenu textuel."
+          "text": "Touchez **Chat**, puis **Groupes**. Tous les groupes dont vous faites partie y sont listés, le message le plus récent en premier, avec les projets que vous menez ou auxquels vous collaborez (🎯), les entreprises que vous gérez (🥖) et les événements que vous organisez ou auxquels vous participez (📅), dès que quelqu'un a écrit dans la discussion de l'événement. La discussion d'une entreprise est son fil public : chaque membre de votre communauté peut le lire. Voir «Messages». Chaque groupe affiche son dernier message et le nombre de messages non lus. Dans une discussion chiffrée, la ligne indique qui a écrit en dernier et **🔒 Message**, et non le contenu textuel."
         },
         {
           "type": "ul",
@@ -4099,7 +4605,15 @@
         },
         {
           "type": "p",
-          "text": "Sur le téléphone, cette même liste figure dans **Communs**, sous **Groupes**, sous l'intitulé **Vos groupes**, sans le décompte des non-lus. Elle ouvre les mêmes discussions."
+          "text": "Sur le téléphone, **Communs** affiche **Les vôtres** en haut de **Groupes** : d'abord les entreprises et projets que vous gérez (avec un bouton **Gérer** pour les piloter), puis les groupes dont vous faites partie, qui ouvrent les mêmes discussions."
+        },
+        {
+          "type": "h2",
+          "text": "Cercles locaux"
+        },
+        {
+          "type": "p",
+          "text": "Dans la communauté globale, l'application crée elle-même un type de groupe : un **place circle** (cercle local), pour les personnes qui attendent près du même endroit et qui ont dit qu'elles aideraient à lancer une communauté. Seuls ses membres peuvent le voir, et son nom, son objet et qui peut le rejoindre restent tels quels. Voir « Trouver une communauté proche »."
         },
         {
           "type": "h2",
@@ -4108,21 +4622,22 @@
         {
           "type": "ul",
           "items": [
-            "Sur le téléphone, dans **Chat**, sous **Groupes**, touchez **Nouveau groupe**. Ou dans **Communs**, sous **Groupes**, touchez le bouton rond **+**. Les deux ouvrent le même formulaire **Créer un groupe**. (Sur l'onglet **Projets** ou **Entreprises**, le **+** permet plutôt de créer un projet ou une entreprise.)",
-            "Dans l'application web, ouvrez **Communs**, puis **Groupes**, et touchez **+ Créer un groupe**. Vous restez ensuite sur **Communs**. Pour inviter du monde, ouvrez le groupe et touchez **Inviter des personnes**. Vous pouvez également ouvrir **Chat**, toucher **Groupes**, puis **Nouveau groupe** : cela vous conduit directement dans la discussion du nouveau groupe.",
+            "Sur le téléphone, dans **Chat**, sous **Groupes**, touchez **Nouveau groupe**. Ou touchez **+** dans **Communs**, puis **Lancer quelque chose** et choisissez **Groupe de chat**. Les deux ouvrent le formulaire **Créer un groupe**.",
+            "Dans l'application web, ouvrez **Communs**, puis **Groupes**, touchez **Lancer quelque chose** et choisissez **Groupe de chat**. Vous restez ensuite sur **Communs**. Pour inviter du monde, ouvrez le groupe et touchez **Inviter des personnes**. Vous pouvez également ouvrir **Chat**, toucher **Groupes**, puis **Nouveau groupe** : cela vous conduit directement dans la discussion du nouveau groupe.",
+            "Chaque groupe a une image : celle de son type est déjà choisie, et elle suit la **Catégorie** jusqu'à ce que vous en choisissiez une vous-même. Pour en prendre une autre, touchez **Choisir une autre**. Sur le téléphone, cela propose votre appareil photo, vos photos et les images prêtes à l'emploi. Dans l'application web, cela affiche les images prêtes à l'emploi, et **Choisir une photo** permet d'en choisir une parmi les vôtres.",
             "Donnez-lui un **Nom du groupe**, jusqu'à 60 caractères, et si vous le souhaitez, un champ **Objectif / Description**, jusqu'à 300 caractères : l'utilité du groupe et à qui il s'adresse.",
-            "Choisissez une **Catégorie** : **Cercle social**, **Général**, **Groupe de travail** ou **Guilde**. Sur le téléphone, **Cercle social** est sélectionné d'office. Dans l'application web, c'est **Groupe de travail**.",
-            "Choisissez une **Règle d'adhésion** : **Ouvert**, **Demander à rejoindre** ou **Sur invitation seulement**.",
+            "Choisissez une **Catégorie** : **Cercle social**, **Général**, **Groupe de travail** ou **Guilde**. **Cercle social** est sélectionné d'office.",
+            "Choisissez une **Politique d'adhésion** : **Ouvert**, **Demander à rejoindre** ou **Sur invitation seulement**.",
             "Touchez **Créer le groupe**. Vous en devenez le **coordinateur principal**. Sur le téléphone, l'application vous amène directement dans la discussion du nouveau groupe."
           ]
         },
         {
           "type": "p",
-          "text": "Vous pouvez créer jusqu'à 5 groupes par tranche de 24 heures."
+          "text": "Vous pouvez créer jusqu'à 5 groupes par tranche de 24 heures. Un propriétaire ou un administrateur peut en créer autant que le permet le réglage **Owner and admin limit** des propriétaires (100, sauf si un propriétaire le modifie)."
         },
         {
           "type": "p",
-          "text": "Des haricots sont en jeu ? Créez plutôt un projet ou une entreprise, depuis le bas des catégories : sur le téléphone **Créer un projet ou une entreprise**, sur le web **Créer un projet** ou **Créer une entreprise**. Voir « Entreprises »."
+          "text": "Des haricots sont en jeu ? Créez plutôt un projet ou une entreprise : touchez **Lancer quelque chose** (sur le téléphone, le bouton rond **+**) dans **Communs**, puis choisissez **Projet** ou **Entreprise** (ou passez par le lien en bas du formulaire de groupe, **Lancer un projet ou une entreprise →**). Voir « Projets et entreprises »."
         },
         {
           "type": "h2",
@@ -4135,13 +4650,17 @@
         {
           "type": "ul",
           "items": [
-            "Touchez **Inviter des personnes**, cochez les personnes souhaitées, et touchez le bouton en bas (par exemple **Inviter 2 personnes**).",
+            "Touchez **Inviter des personnes**, cochez les personnes souhaitées, et touchez le bouton en bas (par exemple **Inviter 2 personnes**). Un court préfixe de clé apparaît sous le nom de chaque personne, pour distinguer les personnes qui portent le même nom.",
             "Ou touchez **Pas maintenant** pour passer cette étape."
           ]
         },
         {
           "type": "p",
-          "text": "Plus tard, un coordinateur peut inviter des personnes depuis le menu **⋮** de la discussion, via **Inviter des personnes**. Dans l'application web, un coordinateur ouvre le groupe, clique sur **Inviter des personnes**, coche les personnes et clique sur le bouton en bas de la même façon. Chaque personne invitée voit le groupe dans **Communs**, sous **Groupes**, avec la mention **INVITÉ** dans l'application mobile (sur le téléphone, dans une communauté sans onglet **Communs**, sous **Trouver des groupes** dans **Chat**). L'application web n'affiche pas encore de badge d'invitation : la personne ouvre le groupe et clique sur **Accepter l'invitation**. Lorsqu'elle rejoint, la discussion l'indique."
+          "text": "Plus tard, un coordinateur peut inviter des personnes depuis le menu **⋮** de la discussion, via **Inviter des personnes**. Dans l'application web, un coordinateur ouvre le groupe, clique sur **Inviter des personnes**, coche les personnes et clique sur le bouton en bas de la même façon. Chaque personne invitée est prévenue : une alerte sur son téléphone, « Une invitation à rejoindre un groupe vous attend. », et une ligne dans **Attend votre action** sur son Accueil (sur le téléphone et dans l'application web, une icône en haut aussi). Personne d'autre ne reçoit d'alerte, pas même les autres membres du groupe. Elle voit aussi le groupe dans **Communs**, sous **Groupes**, avec la mention **INVITÉ** (sur le téléphone, dans une communauté sans onglet **Communs**, sous **Trouver des groupes** dans **Chat**). Lorsqu'elle rejoint, la discussion l'indique."
+        },
+        {
+          "type": "p",
+          "text": "Si vous retirez une invitation puis invitez de nouveau la même personne, elle ne reçoit pas de deuxième alerte dans l'heure. Une personne qui vous bloque reçoit quand même l'invitation, sans alerte."
         },
         {
           "type": "h2",
@@ -4151,7 +4670,7 @@
           "type": "ul",
           "items": [
             "Sur le téléphone, touchez le nom du groupe en haut de la discussion pour voir la fiche du groupe : ses membres, **Quitter le groupe**, et pour les coordinateurs, **Outils de coordination**. Dans l'application web, touchez le nom du groupe en haut de sa discussion, ou ouvrez le groupe depuis **Communs**, sous **Groupes**.",
-            "Le menu **⋮** propose **Inviter des personnes** (coordinateurs), **Mettre en sourdine les notifications** (ou **Réactiver les notifications**), **Rechercher dans cette discussion**, **Confirmer le nouveau téléphone** et **Infos du groupe**. La recherche s'exécute sur votre téléphone, et non sur le serveur de votre communauté.",
+            "Le menu **⋮** propose **Inviter des personnes** (coordinateurs), **Mettre en sourdine** (ou **Réactiver les notifications**), **Rechercher dans cette discussion**, **Confirmer le nouveau téléphone** et **Infos du groupe**. La recherche s'exécute sur votre téléphone, et non sur le serveur de votre communauté.",
             "Les arrivées, départs et changements de rôles apparaissent dans la discussion sous la forme de petites lignes grises.",
             "Écrivez **@** suivi du nom d'un membre pour l'alerter. Voir « Mentions ».",
             "Le message le plus récent s'affiche juste au-dessus du champ de saisie, et y reste quand le clavier apparaît. Faites défiler vers le haut pour lire l'historique ; un nouveau message entrant patiente sans vous faire descendre brutalement."
@@ -4159,21 +4678,21 @@
         },
         {
           "type": "p",
-          "text": "La discussion d'un groupe est chiffrée de bout en bout : seuls les membres du groupe peuvent la lire, et non les personnes qui administrent le serveur de votre communauté. Au-dessus du champ de saisie, il est mentionné **Chiffrement de bout en bout**. Le serveur de votre communauté voit toujours qui a écrit, à quel moment, qui a été mentionné, à quel message chaque ligne répond, ainsi que les réactions sous forme d'émojis."
+          "text": "La discussion d'un groupe est chiffrée de bout en bout : seuls les membres du groupe peuvent la lire, et non les personnes qui administrent le serveur de votre communauté. Au-dessus du champ de saisie, il est mentionné **Chiffrement de bout en bout**. Le serveur de votre communauté voit toujours qui a écrit, à quel moment, qui a été mentionné, à quel message chaque ligne répond, les réactions sous forme d'émojis, ainsi que les lignes qui sont des photos et la taille de chacune."
         },
         {
           "type": "ul",
           "items": [
-            "Vous ne voyez la discussion qu'à partir du jour où vous avez rejoint. Rien de ce qui a été écrit avant ne vous est montré, et votre téléphone ne détient jamais la clé correspondante. Vous voyez toujours les lignes grises antérieures, mais aucun texte de quiconque.",
+            "Vous ne voyez la discussion qu'à partir du jour où vous avez rejoint. Rien de ce qui a été écrit avant ne vous est montré, et votre téléphone ne détient jamais la clé correspondante. Vous voyez toujours les lignes grises antérieures, mais aucun texte ni aucune photo de quiconque.",
             "Lorsque quelqu'un est retiré ou quitte le groupe, celui-ci génère une nouvelle clé. Dans un groupe de 10 personnes ou plus, la discussion indique **Sécurisation de la discussion pour N personnes…** pendant que votre téléphone la génère.",
-            "Un message qui ne peut pas être verrouillé n'est pas envoyé. Il affiche **! non distribué**, et une ligne au-dessus du champ de message peut en expliquer la raison. Touchez-le pour **Renvoyer** ou **Ignorer**.",
+            "Un message qui ne peut pas être verrouillé n'est pas envoyé. Il affiche **! non distribué**, et une ligne au-dessus du champ de message peut en expliquer la raison. Touchez-le pour **Renvoyer** ou **Ignorer** ; dans l'application web, utilisez **Réessayer** ou **Ignorer** sur le message.",
             "Un message dont l'auteur ne peut pas être vérifié comme membre du groupe s'affiche comme **Non vérifié**, sans auteur identifiable, avec **Ce message n'a pas pu être vérifié.** Un message dont la clé n'est pas encore parvenue à votre téléphone indique **En attente de la clé de ce message.**",
             "Si le serveur de votre communauté est plus ancien et ne gère pas encore le chiffrement des discussions de groupe, la discussion indique que le serveur peut la lire, et qu'elle sera verrouillée dès sa mise à jour. Lors de la mise à jour, les messages antérieurs lisibles par le serveur sont retirés, et une ligne dans la discussion vous en informe. Chaque message antérieur indique alors **Un message antérieur a été supprimé lors du verrouillage de cette discussion**, et plusieurs à la suite sont regroupés en une seule ligne, par exemple **11 messages antérieurs ont été supprimés lors du verrouillage de cette discussion**."
           ]
         },
         {
           "type": "p",
-          "text": "Dans l'application web, vos discussions de groupe se trouvent dans **Chat**, repérées par l'icône 👥. Vous pouvez y lire et y écrire, avec le chiffrement de bout en bout comme sur le téléphone : répondre, réagir, modifier pendant 15 minutes et chercher dans la discussion. La mise en sourdine, **Supprimer** et **Retirer** ne sont disponibles que sur le téléphone. Dans l'application web, cliquez sur le nom du groupe en haut de sa discussion pour ouvrir la fiche du groupe ; un coordinateur peut y inviter des personnes. La discussion d'une entreprise n'est pas chiffrée : voir «Messages»."
+          "text": "Dans l'application web, vos discussions de groupe se trouvent dans **Chat**, repérées par l'icône 👥. Vous pouvez y lire et y écrire, avec le chiffrement de bout en bout comme sur le téléphone : répondre, réagir, modifier pendant 15 minutes, supprimer, retirer, mettre en sourdine les notifications, chercher dans la discussion et signaler le message de quelqu'un (**Signaler**, en dessous). Cliquez sur le nom du groupe en haut de sa discussion pour ouvrir la fiche du groupe ; un coordinateur peut y inviter des personnes. La discussion d'une entreprise n'est pas chiffrée : voir «Messages»."
         },
         {
           "type": "h2",
@@ -4188,26 +4707,35 @@
           "items": [
             "**Répondre** cite le message au-dessus de votre saisie suivante. Touchez la citation pour remonter au message source.",
             "**Réagir** ouvre sept émojis. Un par personne ; touchez-le à nouveau pour le retirer. Les réactions s'affichent sous forme de badge sous le message.",
-            "**Modifier**, sur vos propres messages, pendant 15 minutes. Le message affiche alors **modifié**.",
+            "**Modifier**, sur vos propres messages, pendant 15 minutes. Le message affiche alors **modifié**. Les photos ne peuvent pas être modifiées.",
             "**Supprimer**, sur vos propres messages, à tout moment. L'application demande une fois **Supprimer pour tout le monde ?**, puis le message indique **Ce message a été supprimé** aux yeux de tous les membres du groupe.",
-            "**Retirer**, pour les coordinateurs, sur le message de n'importe qui d'autre. L'application demande confirmation une fois, puis le message affiche **Supprimé par un coordinateur**. Votre propre message relève de **Supprimer**, et non de **Retirer**."
+            "**Retirer**, pour les coordinateurs, sur le message de n'importe qui d'autre. L'application demande confirmation une fois, puis le message affiche **Supprimé par un coordinateur**. Votre propre message relève de **Supprimer**, et non de **Retirer**.",
+            "**Signaler** (un drapeau), sur le message de n'importe qui d'autre. Choisissez un motif, ajoutez quelques mots si vous le souhaitez, et touchez **Envoyer le signalement**. Les modérateurs de votre communauté reçoivent ce seul message, avec sa photo s'il en a une, et qui l'a envoyé, et rien d'autre de la discussion. Voir « Signaler un problème »."
           ]
         },
         {
           "type": "p",
-          "text": "Deux messages consécutifs ou plus supprimés par leurs auteurs apparaissent sur une seule ligne, comme **3 messages ont été supprimés**. Deux ou plusieurs retirés par un coordinateur apparaissent sous la forme **3 messages supprimés par un coordinateur**."
+          "text": "Deux messages consécutifs ou plus supprimés par leurs auteurs apparaissent sur une seule ligne, comme **3 messages ont été supprimés**. Deux ou plusieurs retirés par un coordinateur apparaissent sous la forme **3 messages retirés par un modérateur**."
         },
         {
           "type": "p",
-          "text": "Sous votre propre message : une horloge pendant l'envoi, une coche dès que le serveur du groupe l'a reçu, ou **! non distribué** s'il n'a pas pu partir — touchez-le pour **Renvoyer** ou **Ignorer**. Il n'y a pas de double coche bleue dans un groupe : un groupe n'a pas un lecteur unique."
+          "text": "Sous votre propre message : une horloge pendant l'envoi, une coche dès que le serveur du groupe l'a reçu, ou **! non distribué** s'il n'a pas pu partir — touchez-le pour **Renvoyer** ou **Ignorer**, ou dans l'application web utilisez **Réessayer** ou **Ignorer** sur le message. Il n'y a pas de double coche bleue dans un groupe : un groupe n'a pas un lecteur unique."
         },
         {
           "type": "p",
-          "text": "Les photos ne peuvent pas être envoyées dans la discussion d'un groupe, et un accord ne peut pas y être engagé. Les deux relèvent d'un échange individuel entre deux personnes. Voir «Messages»."
+          "text": "Dans une discussion de groupe verrouillée, vous pouvez envoyer une photo par message, avec ou sans légende, sur le téléphone et sur le web. Les photos font au maximum 800 px sur leur plus grand côté. Touchez une photo pour l'ouvrir en plein écran, sur le téléphone et sur le web. Les photos d'une discussion de groupe sont chiffrées comme le texte : seuls les membres du groupe peuvent les ouvrir, et seulement celles de la période où ils étaient dans le groupe (une personne qui arrive ne voit pas les photos d'avant son arrivée ; un membre retiré ne voit aucune photo d'après). Une photo impossible à ouvrir, par exemple une photo que quelqu'un d'autre a remplacée sur le serveur, affiche **🔒 Image indisponible**. Un message photo ne peut pas être modifié. Il peut être supprimé comme n'importe quel message (par son auteur ; un coordinateur peut le retirer), sur le téléphone et sur le web."
         },
         {
           "type": "p",
-          "text": "Un **observateur** peut lire la discussion mais ne peut pas y écrire, ni réagir, ni répondre."
+          "text": "Dans une discussion de groupe verrouillée, vous pouvez aussi envoyer un message vocal, sur le téléphone et dans l'application web : sur le téléphone, maintenez le micro appuyé et relâchez pour envoyer ; dans l'application web, cliquez dessus pour commencer. Voir « Messages vocaux »."
+        },
+        {
+          "type": "p",
+          "text": "Un accord ne peut pas être engagé dans la discussion d'un groupe : les accords relèvent d'un échange individuel entre deux personnes. Voir «Messages»."
+        },
+        {
+          "type": "p",
+          "text": "Un **observateur** peut lire la discussion mais ne peut pas y écrire, ni réagir, ni répondre. Signaler un message lui reste possible."
         },
         {
           "type": "p",
@@ -4247,7 +4775,7 @@
         },
         {
           "type": "p",
-          "text": "Sur le téléphone, dans **Communs**, sous **Groupes**, la rubrique **Groupes que vous pourriez rejoindre** liste les groupes dont vous ne faites pas partie. Filtrez-les par catégorie avec les boutons situés au-dessus de la liste. Dans l'application web, **Groupes** liste tous les groupes visibles, les vôtres étant marqués par votre rôle ; **Mes groupes** ne montre que les vôtres. Chacun présente le début de sa description. Ouvrez un groupe pour la lire en entier, puis :"
+          "text": "Dans **Communs**, sous **Groupes**, les groupes dont vous faites partie apparaissent en premier, sous **Les vôtres**. En dessous, la liste montre ce que vous pourriez rejoindre, avec un intitulé qui nomme ce qui est affiché (par exemple **Groupes, projets et entreprises ici**, qui change avec les filtres **Tout**, **Projets**, **Entreprises** et **Groupes de discussion**). Chacun présente le début de sa description. Ouvrez un groupe pour la lire en entier, puis :"
         },
         {
           "type": "ul",
@@ -4266,7 +4794,7 @@
         },
         {
           "type": "p",
-          "text": "Sur le téléphone, une communauté locale sans haricots n'a pas d'onglet **Communs**. Touchez alors **Chat**, puis **Groupes**, puis **Trouver des groupes** : cela ouvre la même liste. Avant de faire partie du moindre groupe, le lien s'intitule **Trouver un groupe à rejoindre**. La communauté globale dispose de l'onglet **Communs** : ses groupes s'y trouvent, sous un exemple issu d'une communauté locale (voir « Haricots et communauté globale »)."
+          "text": "Sur le téléphone, une communauté locale sans haricots et sans Décisions n'a pas d'onglet **Communs**. Touchez alors **Chat**, puis **Groupes**, puis **Trouver des groupes** : cela ouvre la même liste. Avant de faire partie du moindre groupe, le lien s'intitule **Trouver un groupe à rejoindre**. Si les Décisions sont activées, l'onglet **Communs** reste pour les Décisions et les groupes. La communauté globale dispose de l'onglet **Communs** : ses groupes s'y trouvent, sous un exemple issu d'une communauté locale (voir « Haricots et communauté globale »)."
         },
         {
           "type": "p",
@@ -4282,20 +4810,25 @@
         },
         {
           "type": "p",
-          "text": "Un groupe où vous êtes invité apparaît dans **Communs**, sous **Groupes**, marqué **INVITÉ** dans l'application mobile. Sur le téléphone, dans une communauté sans onglet **Communs**, il figure sous **Trouver des groupes** dans **Chat**. Touchez-le pour consulter l'invitation : qui vous a invité, quel est l'objet du groupe, qui y participe (pour un groupe sur invitation, combien de membres) et qui peut lire sa discussion. Sur le téléphone :"
+          "text": "Quand quelqu'un vous invite dans un groupe, votre téléphone reçoit une alerte, « Une invitation à rejoindre un groupe vous attend. », et **Attend votre action** affiche l'invitation, sur l'Accueil et, sur le téléphone et dans l'application web, sous forme d'icône en haut (une enveloppe). Touchez l'alerte ou la ligne pour ouvrir l'invitation. Elle reste dans **Attend votre action** jusqu'à ce que vous rejoigniez le groupe ou refusiez, ou que le coordinateur la retire. L'alerte arrive avec vos alertes **Messages directs** : elle n'arrive donc pas si vous les désactivez."
+        },
+        {
+          "type": "p",
+          "text": "Un groupe où vous êtes invité apparaît aussi dans **Communs**, sous **Groupes**, marqué **INVITÉ**. Sur le téléphone, dans une communauté sans onglet **Communs**, il figure sous **Trouver des groupes** dans **Chat**. Touchez-le pour consulter l'invitation : qui vous a invité, quel est l'objet du groupe, qui y participe (pour un groupe sur invitation, combien de membres) et qui peut lire sa discussion. Sur le téléphone :"
         },
         {
           "type": "ul",
           "items": [
             "Touchez **Rejoindre le groupe**. Vous arrivez dans sa discussion.",
             "Touchez **Pas maintenant** pour décider plus tard. L'invitation reste en attente.",
+            "Touchez **Refuser l'invitation** pour dire non. L'application demande une dernière confirmation, puis l'invitation disparaît, y compris dans **Attend votre action**. La personne à l'origine de l'invitation peut vous inviter de nouveau.",
             "S'il indique **Cette invitation n'est plus valable**, elle a été retirée. Demandez à la personne concernée de vous réinviter.",
             "S'il indique **Impossible d'ouvrir ce groupe**, votre téléphone n'a pas pu joindre le serveur de votre communauté. Touchez **Réessayer**."
           ]
         },
         {
           "type": "p",
-          "text": "L'application web n'affiche pas encore les badges d'invitation. Ouvrez le groupe dans **Communs**, sous **Groupes**, et touchez **Accepter l'invitation**. Vous le rejoignez et restez sur la page du groupe."
+          "text": "Dans l'application web, touchez la ligne dans **Attend votre action** sur l'Accueil, ou le groupe marqué **INVITATION** dans **Communs**, sous **Groupes**, puis touchez **Accepter l'invitation**. Vous le rejoignez et restez sur la page du groupe. Pour refuser, touchez **Refuser l'invitation** en dessous."
         },
         {
           "type": "h2",
@@ -4312,6 +4845,10 @@
         {
           "type": "p",
           "text": "Un coordinateur veille sur le groupe. La personne qui l'a créé en est le **coordinateur principal**, et la fiche du groupe la désigne ainsi, par exemple **Coordinateur principal : Ali**. Dans la liste des membres, sa ligne est marquée **RESPONSABLE**."
+        },
+        {
+          "type": "p",
+          "text": "N'importe quel coordinateur peut changer l'image du groupe : ouvrez le groupe (sur le téléphone, **Infos du groupe** dans le menu **⋮** de sa discussion) et touchez **Changer l'image** (dans l'application web, aussi **Choisir une photo**). Un groupe garde toujours une image ; elle peut être changée, jamais retirée."
         },
         {
           "type": "p",
@@ -4337,7 +4874,7 @@
         },
         {
           "type": "p",
-          "text": "Un coordinateur retire une publication depuis la publication elle-même, et sur le téléphone un message directement dans la discussion. Le nom et la description d'un groupe ne peuvent pas encore être modifiés dans l'application."
+          "text": "Un coordinateur retire une publication depuis la publication elle-même, et un message directement dans la discussion. Le nom et la description d'un groupe ne peuvent pas encore être modifiés dans l'application."
         },
         {
           "type": "p",
@@ -4349,7 +4886,7 @@
         },
         {
           "type": "p",
-          "text": "**Transmettre la coordination principale.** Le responsable peut passer la main. Sur le téléphone, touchez **Transmettre** dans les **Outils de coordination**, ou l'icône de bouclier à côté du nom d'un membre. Dans l'application web, touchez **Désigner comme principal** à côté de son nom. Choisissez un autre coordinateur ou un membre — un membre devient coordinateur en même temps. Un observateur ne peut pas devenir responsable ; nommez-le d'abord membre ou coordinateur. Une fois l'opération effectuée, vous ne pouvez plus reprendre la main unilatéralement."
+          "text": "**Transmettre la coordination principale.** Le responsable peut passer la main. Sur le téléphone, touchez **Transmettre** dans les **Outils de coordination**, ou l'icône de bouclier à côté du nom d'un membre. Dans l'application web, touchez **Nommer principal** à côté de son nom. Choisissez un autre coordinateur ou un membre — un membre devient coordinateur en même temps. Un observateur ne peut pas devenir responsable ; nommez-le d'abord membre ou coordinateur. Une fois l'opération effectuée, vous ne pouvez plus reprendre la main unilatéralement."
         },
         {
           "type": "p",
@@ -4377,7 +4914,7 @@
         },
         {
           "type": "p",
-          "text": "Le détail complet des règles figure dans « Décisions », sous « Coordinateur principal inactif »."
+          "text": "Le détail complet des règles figure dans « Règles et décisions », sous « Coordinateur principal inactif »."
         },
         {
           "type": "p",
@@ -4427,7 +4964,7 @@
         },
         {
           "type": "p",
-          "text": "**Notification.** Chaque personne inscrite sur le scrutin, à l'exception de son auteur, reçoit une notification lors de son ouverture, sauf si elle a mis la discussion du groupe en sourdine ou désactivé les notifications de discussion. Elle ne cite aucun nom ni aucun groupe : elle indique **Un vote s'est ouvert dans l'un de vos groupes.** Touchez-la et le groupe s'ouvre sur ses **Décisions**. Sur l'Accueil, un vote ouvert auquel vous n'avez pas encore répondu apparaît sous **Requiert votre attention** et ouvre également le groupe."
+          "text": "**Notification.** Chaque personne inscrite sur le scrutin, à l'exception de son auteur, reçoit une notification lors de son ouverture, sauf si elle a mis la discussion du groupe en sourdine ou désactivé les notifications de discussion. Elle ne cite aucun nom ni aucun groupe : elle indique **Un vote ouvert dans l'un de vos groupes.** Touchez-la et le groupe s'ouvre sur ses **Décisions**. Sur l'Accueil, un vote ouvert auquel vous n'avez pas encore répondu apparaît sous **Attend votre action** et ouvre également le groupe."
         },
         {
           "type": "p",
@@ -4534,11 +5071,318 @@
       ]
     },
     {
+      "slug": "contacts",
+      "title": "Vos contacts privés",
+      "summary": "Une liste de contacts que vous seul·e pouvez ouvrir, sur n'importe quel téléphone ou navigateur et dans toutes les communautés dont vous faites partie. Faire venir des personnes, les inviter, et ce que le serveur de votre communauté peut voir ou non.",
+      "help": "Vos contacts privés. Vous seul·e ouvrez la liste. Importez depuis votre téléphone ou un fichier de contacts, ajoutez quelqu'un à la main ou invitez-le.",
+      "sourceHash": "feb5f08e450fe4f9",
+      "source-hash": "feb5f08e450fe4f9",
+      "section": "talk",
+      "related": [
+        "messages",
+        "people",
+        "blocking",
+        "privacy",
+        "recovery",
+        "leaving-or-deleting"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Ce que c'est"
+        },
+        {
+          "type": "p",
+          "text": "Votre liste de contacts appartient à votre compte, pas à un téléphone ni à une seule communauté. Connectez-vous sur n'importe quel téléphone ou navigateur, dans n'importe laquelle de vos communautés, et elle est là. Elle est facultative : rien n'existe, sur votre téléphone ou sur un serveur, tant que vous n'avez pas ajouté un premier contact."
+        },
+        {
+          "type": "p",
+          "text": "Ce n'est pas la même chose que Amis. Un ami appartient à une communauté et voit que vous l'avez ajouté. Vos contacts sont privés : personne n'est prévenu qu'il figure dans votre liste, et elle peut contenir des personnes qui ne sont pas sur BeanPool. Voir « Membres et amis »."
+        },
+        {
+          "type": "h2",
+          "text": "L'ouvrir"
+        },
+        {
+          "type": "p",
+          "text": "Touchez **Chat**."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Sur le téléphone :** touchez le bouton des personnes à côté du crayon, dans la rangée avec la zone de recherche. Tant que vous ne l'avez pas utilisé ni fermé, une ligne sous cette rangée indique **Faites venir vos contacts avec vous.**, avec **Importer des contacts** et ⓘ.",
+            "**Dans l'application web :** touchez **👥 Importer des contacts** à côté de **✉️ Nouveau message direct**. Il indique **👥 Contacts** dès que vous avez quelqu'un dans votre liste. Le ⓘ à côté explique comment la liste est conservée."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "La première ligne de **Nouveau message**, dans les deux applications, l'ouvre aussi."
+        },
+        {
+          "type": "h2",
+          "text": "Faire venir des personnes"
+        },
+        {
+          "type": "p",
+          "text": "L'écran **Contacts** a **＋ Ajouter**, **Importer** et **⋯**."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Depuis les contacts de ce téléphone** (l'application du téléphone) : touchez **Importer**, puis **Depuis les contacts de ce téléphone**. C'est seulement alors que votre téléphone demande si BeanPool peut voir vos contacts. BeanPool ne fait que les lire, ne les modifie jamais, et les lit une seule fois : il ne les surveille pas. Pour faire venir les nouveaux plus tard, touchez **Importer** de nouveau. Si vous refusez, vous pouvez choisir un fichier de contacts ou ajouter des personnes à la main.",
+            "**WhatsApp** n'a pas d'export propre : il utilise les contacts de votre téléphone, donc les importer fait venir ceux-là aussi. Les contacts que vous avez enregistrés seulement dans WhatsApp ne sont pas dans les contacts de votre téléphone : enregistrez-les d'abord sur votre téléphone, depuis WhatsApp.",
+            "**Depuis un fichier de contacts (.vcf) :** aucune autorisation n'est nécessaire. Une page web ne peut pas lire les contacts de votre téléphone, donc dans l'application web c'est la voie à suivre : exportez vos contacts dans un fichier, puis faites venir le fichier. **Comment exporter un fichier de contacts ?** sur le téléphone, et la page Importer de l'application web, montrent les étapes pour un téléphone Android, un iPhone et Google Contacts. Le fichier est lu sur votre téléphone ou dans votre navigateur. Il n'est pas envoyé.",
+            "**Choisir parmi les contacts de ce téléphone :** dans un navigateur de téléphone qui le propose, comme Chrome sur Android, l'application web affiche ce bouton. Votre navigateur affiche vos contacts et vous cochez ceux à faire venir.",
+            "**À la main :** **＋ Ajouter**, puis un nom, un numéro de téléphone, une adresse e-mail et une note."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Avant que quoi que ce soit soit ajouté, vous voyez **Choisissez qui faire venir**, avec tout le monde coché sauf les personnes déjà dans votre liste et les entrées sans numéro ni e-mail. Décochez qui vous voulez, puis touchez **Importer**. Rien n'est ajouté, et rien ne quitte votre téléphone ou votre navigateur, avant que vous le touchiez."
+        },
+        {
+          "type": "p",
+          "text": "Vous pouvez garder jusqu'à 2 000 contacts. Chacun garde un nom, jusqu'à 5 numéros, jusqu'à 3 adresses e-mail et une note. Les photos, adresses postales et anniversaires d'un fichier sont laissés de côté."
+        },
+        {
+          "type": "h2",
+          "text": "Les personnes sur BeanPool"
+        },
+        {
+          "type": "p",
+          "text": "Votre liste a deux parties : **Sur BeanPool** et **Pas encore sur BeanPool**. BeanPool ne rapproche jamais les numéros de téléphone, donc après une importation tout le monde est sous **Pas encore sur BeanPool**. Un contact passe à **Sur BeanPool** uniquement de votre propre main :"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Dans l'application web,** sur le profil d'un membre, touchez **＋ Ajouter à mes contacts**. Le nom que vous donnez est pour vous seul·e, et la personne n'en est pas prévenue. Si le nom est déjà dans votre liste, on vous demande si c'est la même personne. Le profil indique alors **Dans vos contacts sous le nom** et le nom.",
+            "**Quand quelqu'un rejoint avec une invitation que vous avez envoyée à un contact** (plus bas), et que vous dites que c'était cette personne.",
+            "**Sur le téléphone,** **⋯**, puis **Ajouter les personnes avec qui j'ai discuté et mes amis** ajoute tous ceux avec qui vous avez discuté ou que vous avez ajoutés comme amis dans la communauté où vous êtes."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sous **Sur BeanPool**, **Message** ouvre une discussion. Si la personne est dans une autre de vos communautés, le bouton la nomme : le téléphone propose de vous y faire passer, et l'application web ouvre l'application web de cette communauté. Un membre que vous avez bloqué affiche **Bloqué** et **Débloquer**. Bloquer quelqu'un ne le retire pas de vos contacts, et le retirer de vos contacts ne le débloque pas. Être dans vos contacts ne permet à personne de contourner les demandes de message."
+        },
+        {
+          "type": "h2",
+          "text": "Inviter quelqu'un"
+        },
+        {
+          "type": "p",
+          "text": "Sur une personne sous **Pas encore sur BeanPool**, touchez **Inviter**. C'est une invitation pour une personne, et elle ne sert qu'une fois, pendant 30 jours. Envoyez-la depuis vos propres applications : **Partager**, **SMS** (sur le téléphone, quand la personne a un numéro), **E-mail** (dans l'application web, quand la personne a une adresse e-mail) ou **Copier**. BeanPool n'envoie rien lui-même. L'invitation ne porte aucune note : le nom, le numéro et l'adresse e-mail de la personne ne sont pas envoyés au serveur de votre communauté. La ligne indique ensuite quand vous l'avez invitée."
+        },
+        {
+          "type": "p",
+          "text": "Il n'y a pas de bouton pour inviter tout le monde : chaque invitation est pour une personne, envoyée par vous."
+        },
+        {
+          "type": "p",
+          "text": "Quand quelqu'un rejoint avec cette invitation, la ligne demande si c'était cette personne. Les liens circulent, donc elle demande au lieu de supposer. **Oui** la fait passer à **Sur BeanPool**. **Non** laisse le contact tel quel : quelqu'un d'autre a utilisé l'invitation, et si c'est un problème, prévenez un administrateur."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Dans une communauté où seuls les administrateurs invitent des personnes, le bouton le demande plutôt à un administrateur, avec la demande habituelle. Les administrateurs verront le premier nom que vous tapez là.",
+            "La communauté mondiale n'accepte pas d'invitations. Vous pouvez y partager son lien à la place. Voir « Rejoindre BeanPool ».",
+            "Retirer un contact dont l'invitation est encore en cours propose **Annuler aussi l'invitation que j'ai envoyée**."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Où elle est conservée"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Votre liste est verrouillée sur votre téléphone ou dans votre navigateur avec la clé de votre compte, celle que forment vos 12 mots. Vous seul·e pouvez l'ouvrir.",
+            "Chacune de vos communautés garde une copie verrouillée pour vous. Les personnes qui gèrent ces serveurs ne peuvent pas la lire, et personne d'autre que vous ne peut en créer une en votre nom. Une communauté que vous visitez seulement en invité n'en reçoit aucune.",
+            "Le bas de l'écran **Contacts** indique où votre liste est conservée, par exemple **Conservée sur ce téléphone et chez :** et les noms de vos communautés. Après un changement, votre liste attend jusqu'à 15 minutes avant d'être envoyée à vos communautés, donc l'heure d'un enregistrement n'indique pas ce que vous venez de faire.",
+            "L'application du téléphone tient à jour chacune de vos communautés. L'application web enregistre seulement dans la communauté dont vous avez ouvert l'application web.",
+            "Les propriétaires d'une communauté peuvent choisir de ne pas conserver de listes de contacts. Le bas de l'écran indique alors que cette communauté ne conserve pas de listes de contacts, et votre liste reste sur votre téléphone et dans vos autres communautés.",
+            "Sur un nouveau téléphone ou dans un nouveau navigateur, une fois votre compte là, votre liste revient des copies de vos communautés : **Vos contacts sont de retour** et le nombre de personnes.",
+            "**Se déconnecter** dans l'application web supprime la liste de ce navigateur. Si vos derniers changements n'ont pas encore atteint votre communauté, Paramètres vous le dit d'abord et propose **Enregistrer maintenant**. Sur le téléphone, la liste verrouillée reste sous votre compte quand vous vous déconnectez, et personne d'autre sur le téléphone ne peut l'ouvrir.",
+            "**⋯**, puis **Enregistrer une copie dans un fichier (.vcf)**, vous donne toute votre liste à emporter où vous voulez. Ce fichier n'est pas verrouillé : quiconque l'a peut le lire. Gardez-le en lieu sûr."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Ce que le serveur de votre communauté peut voir ou non"
+        },
+        {
+          "type": "p",
+          "text": "Il ne peut pas voir les noms, numéros, adresses e-mail ni notes de votre liste, ni lesquels sont des membres de BeanPool. Personne dans votre liste n'est prévenu."
+        },
+        {
+          "type": "p",
+          "text": "Il peut voir :"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "que vous y gardez une liste, et à peu près sa longueur : par paliers de 16 Ko, jamais un nombre de personnes ;",
+            "quand elle a été enregistrée, à cette attente près ;",
+            "ce que vous faites au grand jour, comme il a toujours pu le voir : que vous avez créé une invitation (jamais pour qui), qui l'a utilisée pour rejoindre, et à qui vous écrivez."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Il peut refuser votre copie, la supprimer ou en rendre une plus ancienne. Il ne peut pas la lire, ni en créer une en votre nom. Une copie plus ancienne ne peut pas annuler un changement que votre téléphone ou votre navigateur a déjà, et un nouveau téléphone à qui l'une de vos communautés remet une copie plus ancienne obtient la plus récente d'une autre."
+        },
+        {
+          "type": "p",
+          "text": "Dans l'application web, le verrouillage est fait par l'application que le serveur de votre communauté envoie à votre navigateur, donc un serveur malhonnête pourrait envoyer une application qui divulgue votre liste ouverte. L'application du téléphone vient de la boutique d'applications. Il en va de même pour les discussions dans l'application web : voir « Messages »."
+        },
+        {
+          "type": "p",
+          "text": "Les discussions entre deux personnes et les discussions de groupe sont chiffrées de bout en bout, toujours : il n'y a rien à activer. Les discussions d'événements et d'entreprises ne le sont pas : le serveur de votre communauté peut les lire."
+        },
+        {
+          "type": "h2",
+          "text": "Retirer des personnes"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Touchez un contact, puis **Retirer des contacts**. Personne n'est prévenu. Vos discussions, et votre amitié si vous en avez une, restent comme elles sont.",
+            "**⋯**, puis **Retirer tout le monde**, vide votre liste sur tous les appareils et dans la copie de chaque communauté : la copie de chaque communauté devient une liste verrouillée vide quand votre téléphone ou votre navigateur enregistre ensuite chez elle. Vous ne pouvez pas l'annuler, donc enregistrez d'abord une copie dans un fichier si vous pourriez vouloir les retrouver."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Si vous perdez votre téléphone"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Vos 12 mots, une connexion liée, ou les administrateurs de votre communauté qui remettent votre compte en état vous redonnent la même clé, donc votre liste revient avec votre compte.",
+            "Si vous perdez votre téléphone et vos 12 mots, et n'avez ni connexion liée ni administrateur qui puisse vous récupérer, votre liste de contacts ne pourra plus être ouverte. Enregistrer une copie dans un fichier vous en protège.",
+            "Si un administrateur change ensuite votre clé, vous obtenez une nouvelle clé, et votre liste était verrouillée avec l'ancienne. La communauté qui a changé votre clé garde cette ancienne liste verrouillée pendant un an. Sur le téléphone, **Contacts** indique **Vos contacts sont verrouillés avec votre ancienne clé. Si vous retrouvez un jour vos anciens 12 mots, vous pouvez les ouvrir ici.** **Ouvrir avec mes anciens 12 mots** la fait entrer dans votre nouvelle liste, et **La supprimer** la supprime pour de bon. L'application web dit la même chose et vous envoie vers l'application du téléphone pour l'ouvrir. Au bout d'un an elle est supprimée.",
+            "Un changement de clé déplace vos discussions et vos amis vers votre nouvelle clé, donc sur le téléphone **Ajouter les personnes avec qui j'ai discuté et mes amis** fait revenir ces personnes. Vous pouvez aussi importer de nouveau depuis votre téléphone."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Si vous supprimez votre compte dans une communauté, ou si elle vous retire, cette communauté supprime sa copie. Votre téléphone et vos autres communautés gardent les leurs. Voir « Quitter ou supprimer le compte »."
+        }
+      ]
+    },
+    {
+      "slug": "other-communities",
+      "title": "Personnes d'autres communautés",
+      "summary": "Écrire à quelqu'un qui appartient à une autre communauté. Votre carte d'adresse, les interrupteurs qui permettent de vous joindre, trouver quelqu'un par son nom exact, et ce que garde chaque communauté.",
+      "help": "Montrez votre carte d'adresse, ou trouvez quelqu'un par son nom exact s'il a dit oui. Son premier message est une demande : à vous de l'accepter ou non.",
+      "sourceHash": "10e6343765465d89",
+      "source-hash": "10e6343765465d89",
+      "section": "talk",
+      "related": [
+        "messages",
+        "contacts",
+        "blocking",
+        "privacy",
+        "communities"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Ce que c'est"
+        },
+        {
+          "type": "p",
+          "text": "Vous pouvez écrire à quelqu'un qui appartient à une autre communauté BeanPool, sans la rejoindre. Sa communauté et la vôtre se transmettent les messages entre vous. Votre premier message est une demande de message : la personne choisit de l'accepter ou non, comme pour un membre de votre propre communauté."
+        },
+        {
+          "type": "p",
+          "text": "Cela ne fonctionne que là où les deux communautés reçoivent des messages d'autres communautés. Leurs propriétaires en décident. Là où la vôtre ne le fait pas, l'application n'affiche ni carte d'adresse ni **Quelqu’un d’une autre communauté**."
+        },
+        {
+          "type": "h2",
+          "text": "Votre carte d'adresse"
+        },
+        {
+          "type": "p",
+          "text": "Votre carte d'adresse est un code QR et un lien avec votre nom et votre communauté. Toute personne à qui vous la montrez peut vous envoyer une demande de message depuis sa propre communauté."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Sur le téléphone :** ouvrez **Paramètres**, puis **Ma carte d'adresse**. Touchez **Afficher ma carte**, puis montrez le code, ou touchez **Partager ma carte** pour envoyer le lien.",
+            "**Dans l'application web :** ouvrez **Chat**, puis **✉️ Nouveau message direct**, puis **🌐 Quelqu’un d’une autre communauté**. Touchez **Afficher ma carte**, puis **Copier le lien** ou **Partager ma carte**."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sous la carte se trouve un interrupteur : **Les personnes d'autres communautés peuvent m'envoyer une demande de message sur ce téléphone** (dans l'application web, **dans ce navigateur**). Chaque téléphone ou navigateur que vous utilisez a son propre interrupteur. S'il est désactivé, personne d'une autre communauté ne peut vous y joindre."
+        },
+        {
+          "type": "h2",
+          "text": "Être trouvé par votre nom"
+        },
+        {
+          "type": "p",
+          "text": "Sans carte, personne d'une autre communauté ne peut vous trouver, sauf si vous activez **Les personnes d’autres communautés peuvent me trouver par mon nom**. Cet interrupteur se trouve sous votre carte d'adresse, et reste désactivé tant que vous ne l'activez pas. L'activer active aussi l'interrupteur ci-dessus pour ce téléphone ou ce navigateur."
+        },
+        {
+          "type": "p",
+          "text": "Ensuite, quelqu'un d'une autre communauté qui tape votre nom exact, tel que vous l'utilisez ici, reçoit votre carte d'adresse et peut vous envoyer une demande de message. Personne ne peut voir de liste de noms, et personne ne peut chercher avec une partie d'un nom."
+        },
+        {
+          "type": "h2",
+          "text": "Écrire à quelqu'un"
+        },
+        {
+          "type": "p",
+          "text": "Dans **Chat**, ouvrez **Nouveau message** (le bouton du crayon ; dans l'application web, **✉️ Nouveau message direct**), puis **Quelqu’un d’une autre communauté**."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Sa carte :** touchez **Scanner une carte** et pointez l'appareil photo vers le code QR de sa carte, ou collez le lien que la personne vous a envoyé sous **Coller le lien d'une carte**, puis touchez **Lire la carte**. Dans l'application web, **Scanner une carte** n'apparaît que si le navigateur sait lire un code QR.",
+            "**Son nom :** sous **Quelqu’un d’une autre communauté**, tapez **Adresse de sa communauté**, puis **Son nom exact**, et touchez **Rechercher**. Seules les personnes qui ont dit oui peuvent être trouvées.",
+            "Si personne ne porte ce nom, ou si la personne n'a pas dit oui, vous voyez la même ligne : **Personne de ce nom ne reçoit de messages ici.** Elle ne dit jamais lequel des deux.",
+            "Vous pouvez chercher 10 noms par jour. Un nom compte au plus 60 caractères."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sa carte indique son nom et sa communauté. Un nom venu d'une autre communauté est celui que la personne se donne, et il n'est jamais vérifié ici : c'est pourquoi, à côté de la communauté, il est toujours écrit **nom non confirmé ici**, sur la carte et dans votre discussion avec elle. Écrivez **Votre premier message**, puis touchez **Envoyer une demande de message**."
+        },
+        {
+          "type": "p",
+          "text": "La discussion apparaît dans votre liste de discussions, avec sa communauté sous son nom. Tant que sa communauté ne l'a pas reçu, votre message indique **En attente de sa communauté**."
+        },
+        {
+          "type": "h2",
+          "text": "Une demande d'une autre communauté"
+        },
+        {
+          "type": "p",
+          "text": "Une demande indique qui a écrit et depuis quelle communauté : **‹nom› de ‹communauté› veut vous écrire.** La personne ne saura pas que vous l'avez vue, sauf si vous acceptez. Touchez **Accepter** pour répondre, **Refuser** pour dire non, ou **Bloquer**."
+        },
+        {
+          "type": "p",
+          "text": "Vous pouvez signaler un message, comme dans n'importe quelle discussion. Voir « Signaler un problème » et « Bloquer quelqu'un »."
+        },
+        {
+          "type": "h2",
+          "text": "Ce que garde chaque communauté"
+        },
+        {
+          "type": "p",
+          "text": "Aucune des deux communautés ne garde de copie de ces discussions. Chaque message est conservé uniquement sur le téléphone ou le navigateur qui le reçoit. Sur le téléphone, une discussion indique **Conservé sur ce téléphone uniquement. Votre communauté n’en garde aucune copie.** Ainsi, un nouveau téléphone, ou un téléphone configuré avec vos 12 mots, n'a pas vos messages précédents dans ces discussions."
+        },
+        {
+          "type": "p",
+          "text": "Chaque message est verrouillé sur le téléphone ou le navigateur qui l'envoie, pour la seule personne à qui il est destiné : aucune des deux communautés ne peut le lire. Les deux communautés voient qu'un message est passé entre vous, et quand, comme votre communauté le voit pour un message en son sein."
+        }
+      ]
+    },
+    {
       "slug": "event-chat",
       "title": "Chat événement",
       "summary": "Échanger avec l'hôte et tous les participants à un événement.",
-      "sourceHash": "5db33c065b67e6b8",
-      "source-hash": "5db33c065b67e6b8",
+      "sourceHash": "6da207cb35f1e3c7",
+      "source-hash": "6da207cb35f1e3c7",
       "section": "talk",
       "related": [
         "events",
@@ -4562,8 +5406,8 @@
         {
           "type": "ul",
           "items": [
-            "Ouvrez l'événement et touchez **Ouvrir le chat de l'événement**.",
-            "Ou retrouvez-la dans **Chat**, sous **Groupes**, marquée du repère 📅 **Événement**. Dans l'application web, elle se trouve dans l'onglet **Chat**, avec vos autres échanges."
+            "Ouvrez l'événement et touchez **Discuter avec les personnes qui viennent**. Quand il y a des messages que vous n'avez pas lus, le bouton indique combien, par exemple **3 nouveaux**.",
+            "Dès que quelqu'un y a écrit, elle se trouve aussi dans **Chat**, sous **Groupes**, marquée du repère 📅 **Événement**. Dans l'application web, elle se trouve dans l'onglet **Chat**, avec vos autres échanges. D'ici là, elle n'apparaît pas dans ces listes : ouvrez-la depuis l'événement."
           ]
         },
         {
@@ -4585,7 +5429,7 @@
         {
           "type": "ul",
           "items": [
-            "Les discussions d'événements ne sont pas chiffrées de bout en bout. L'hôte, tous les participants (lorsque l'hôte valide les accès, ceux qu'il a acceptés), et les personnes administrant le serveur de votre communauté peuvent les lire. La discussion le précise au-dessus du champ de saisie.",
+            "Les discussions d'événements ne sont pas chiffrées de bout en bout. L'hôte, tous les participants (lorsque l'hôte valide les accès, ceux qu'il a acceptés), et les personnes administrant le serveur de votre communauté peuvent les lire. La discussion le précise au-dessus du champ de saisie. Comme le serveur peut lire la discussion, il est impossible d'envoyer des photos dans une discussion d'événement.",
             "L'hôte peut retirer n'importe quel message. Touchez-le, puis **Retirer**. Il indique alors « supprimé par l'hôte ».",
             "Une discussion d'événement ne permet ni réponse directe, ni réactions, ni modification, ni suppression de son propre message — à la différence d'un échange individuel ou d'une discussion de groupe. Demandez à l'hôte de retirer un message que vous regrettez. Si vous supprimez votre compte, chaque message écrit par vous ici affichera **Ce message a été supprimé**.",
             "Lorsque l'événement prend fin ou est annulé, la discussion passe en lecture seule. La discussion d'un événement récurrent reste ouverte entre les dates : jusqu'à sa dernière date si l'hôte a défini une mention **Jusqu'au**, et jusqu'à ce que l'hôte annule l'événement dans le cas contraire. Trente jours après la fin, elle disparaît."
@@ -4708,9 +5552,9 @@
     {
       "slug": "key-changed",
       "title": "Si la clé d'un contact change",
-      "summary": "Pourquoi les messages cessent d'arriver, comment vérifier le code de clé avec la personne et quand reprendre.",
-      "sourceHash": "c6be30fdc4888113",
-      "source-hash": "c6be30fdc4888113",
+      "summary": "Ce que signifie la ligne grise sur une clé modifiée, comment vérifier un code de clé avec la personne et à quoi sert Marquer comme vérifié.",
+      "sourceHash": "d4dfaf863af532c6",
+      "source-hash": "d4dfaf863af532c6",
       "section": "talk",
       "related": [
         "messages",
@@ -4724,29 +5568,33 @@
         },
         {
           "type": "p",
-          "text": "Chaque message entre deux personnes est verrouillé afin que seul le téléphone de votre correspondant puisse l'ouvrir. Il est verrouillé avec sa **clé**, et non avec son nom. Votre téléphone garde en mémoire la clé avec laquelle il a verrouillé vos échanges jusqu'alors."
+          "text": "Chaque message entre deux personnes est verrouillé afin que seul le téléphone de votre correspondant puisse l'ouvrir. Il est verrouillé avec sa **clé**, et non avec son nom. Votre communauté indique quelle clé appartient à la personne, et votre téléphone garde en mémoire la clé avec laquelle il verrouille votre discussion."
         },
         {
           "type": "p",
-          "text": "Si votre communauté indique désormais une clé différente pour cette personne, votre téléphone s'interrompt et vous en avertit, plutôt que d'envoyer silencieusement vos messages vers la nouvelle clé. En haut de la discussion, vous voyez **La clé de cette discussion a changé.** (ou **La clé de « Ben » a changé.**). Le champ de saisie du message est grisé et indique que l'envoi est suspendu."
-        },
-        {
-          "type": "p",
-          "text": "Vos messages antérieurs avec cette personne restent généralement lisibles comme auparavant. Sur un téléphone que vous venez de restaurer ou de reconfigurer, les messages issus de la nouvelle clé indiquent **Envoyé avec la nouvelle clé. S'affiche une fois que vous continuez.** jusqu'à ce que vous preniez une décision."
-        },
-        {
-          "type": "p",
-          "text": "Cela concerne l'application mobile. L'application web ne mémorise pas encore les clés."
+          "text": "Lorsque votre communauté indique une nouvelle clé pour la personne, ce que fait votre téléphone dépend d'une seule chose : si vous l'avez marquée comme vérifiée sur ce téléphone."
         },
         {
           "type": "h2",
-          "text": "Pourquoi cela arrive"
+          "text": "Une personne que vous n'avez pas marquée comme vérifiée"
+        },
+        {
+          "type": "p",
+          "text": "La discussion continue avec la nouvelle clé. Votre téléphone écrit une ligne grise dans la discussion, par exemple : **La clé de Ben a changé. Cela signifie souvent que cette personne a retrouvé l'accès à son compte sur un nouveau téléphone. Touchez pour voir son code de clé.**"
+        },
+        {
+          "type": "p",
+          "text": "Rien n'est suspendu, la discussion ne reçoit aucune pastille dans **Chat**, et vos messages antérieurs restent lisibles. La ligne est là pour vous informer, pas pour vous alerter. Touchez-la pour voir son code de clé."
+        },
+        {
+          "type": "h2",
+          "text": "Pourquoi une clé peut changer"
         },
         {
           "type": "ul",
           "items": [
-            "**La personne a changé de téléphone et renouvelé sa clé.** C'est la raison la plus courante. Son ancienne clé ayant disparu, elle en a reçu une nouvelle.",
-            "**Une anomalie s'est produite.** Le serveur d'une communauté liste les participants de chaque discussion. Un serveur malveillant cherchant à lire vos messages pourrait associer la clé d'un tiers au nom de votre ami. Le nom semble correct, mais la clé ne l'est pas."
+            "**La personne a retrouvé l'accès à son compte sur un nouveau téléphone.** C'est la raison la plus courante. Un administrateur a transféré son compte sur le nouveau téléphone, elle a donc une nouvelle clé.",
+            "**Une anomalie s'est produite.** Le serveur d'une communauté liste les participants de chaque discussion. Un serveur cherchant à lire vos messages pourrait associer la clé d'un tiers au nom de votre ami. Le nom semble correct, mais la clé ne l'est pas."
           ]
         },
         {
@@ -4755,113 +5603,65 @@
         },
         {
           "type": "h2",
-          "text": "Vérifier le code de clé avec la personne"
+          "text": "Vérifier le code de clé d'une personne"
         },
         {
           "type": "ul",
           "items": [
-            "Le bandeau affiche un code : 20 chiffres répartis en cinq groupes de quatre.",
-            "Demandez à la personne d'ouvrir les **Paramètres**, puis **Protection du compte**, et de vous lire **Mon code de clé**.",
-            "**Mon code de clé** n'existe que dans l'application mobile. Si la personne n'utilise que l'application web, elle ne peut pas encore vous le lire : touchez **Pas maintenant** jusqu'à ce qu'elle puisse ouvrir l'application mobile.",
+            "Dans la discussion, touchez **⋯** en haut, puis **Code de clé**. Toucher la ligne grise l'ouvre aussi.",
+            "Vous voyez son code de clé : 20 chiffres répartis en cinq groupes de quatre.",
+            "Demandez à la personne de vous lire **Mon code de clé**. Dans l'application mobile, il se trouve dans **Paramètres**, sous **Protection du compte**. Dans l'application web, il se trouve dans **Paramètres**, sous **Compte et identité**.",
             "Vérifiez-le **en personne, ou lors d'un appel téléphonique ou vidéo** où vous avez la certitude de vous adresser à elle. Ne le vérifiez pas par message dans BeanPool : si la clé n'est pas la bonne, votre interlocuteur ne l'est pas non plus.",
-            "Si chaque chiffre concorde, cochez **J'ai vérifié avec Ben : le code de clé dans ses Paramètres correspond à celui-ci**, puis touchez **Continuer avec la nouvelle clé**."
+            "Si chaque chiffre concorde, cette discussion se fait bien avec elle. Vous pouvez alors toucher **Marquer comme vérifié**."
           ]
         },
         {
           "type": "p",
-          "text": "Dès lors, vos messages partent vers la nouvelle clé. Le bandeau et la pastille **clé modifiée** sur la discussion dans **Chat** disparaissent, et vos messages antérieurs restent lisibles."
-        },
-        {
-          "type": "p",
-          "text": "Le code n'est pas secret. Il peut être énoncé à voix haute sans danger."
+          "text": "Le code n'est pas secret. Il peut être lu à voix haute sans danger."
         },
         {
           "type": "h2",
-          "text": "Si le code ne concorde pas, ou si vous ne pouvez pas vérifier"
+          "text": "Marquer comme vérifié"
         },
         {
           "type": "p",
-          "text": "Touchez **Pas maintenant**. Rien n'est envoyé et rien ne change. Vous pourrez revenir dans la discussion plus tard."
+          "text": "**Marquer comme vérifié** fait que votre téléphone vous demande avant d'envoyer vers une nouvelle clé pour cette personne. L'écran du code de clé affiche alors **Vérifié ✓**, tout comme le haut de la discussion, à côté de **🔒 Chiffrement de bout en bout** sous son nom."
         },
         {
           "type": "p",
-          "text": "Une discussion en pause peut le rester jusqu'à ce que vous choisissiez de continuer. Il n'existe aucun autre moyen de poursuivre les échanges : votre communauté ne conserve qu'une seule discussion pour vous deux, démarrer une nouvelle discussion avec la même personne rouvre donc exactement cette même discussion."
+          "text": "La marque est conservée sur ce téléphone uniquement, pour cette discussion dans cette communauté. L'application web ne l'a pas, et réinitialiser la mémoire des discussions de la communauté (voir plus bas) la supprime."
         },
         {
           "type": "p",
-          "text": "Si le code ne concorde pas, ne continuez pas. Prévenez la personne et les administrateurs de votre communauté : quelqu'un tente peut-être d'intercepter vos messages."
+          "text": "Pour l'annuler, ouvrez à nouveau **Code de clé**, touchez **Retirer la vérification**, puis confirmez avec **Retirer la vérification**."
         },
         {
           "type": "h2",
-          "text": "Si le bandeau ne propose aucune clé avec laquelle continuer"
+          "text": "Si la clé d'une personne que vous avez marquée comme vérifiée change"
         },
         {
           "type": "p",
-          "text": "Parfois, la communauté n'indique pas une clé unique pour la personne dans une discussion entre deux membres : elle en liste plusieurs, ou aucune. Il n'y a alors aucune clé avec laquelle continuer, le bandeau le signale et ne propose que **Pas maintenant**. Rien n'est envoyé. Échangez avec la personne de vive voix ou par téléphone. Votre téléphone revérifiera la discussion tout seul lorsque la liste de la communauté changera, et une nouvelle discussion avec la même personne correspondra à cette même discussion."
-        },
-        {
-          "type": "h2",
-          "text": "Si le bandeau indique que votre téléphone vérifie la discussion depuis le début"
+          "text": "Votre téléphone s'interrompt et vous demande, plutôt que d'envoyer vers la nouvelle clé. En haut de la discussion, vous voyez **La clé de « Ben » a changé.** Le bandeau commence par **Vous avez marqué Ben comme personne vérifiée, donc ce téléphone demande avant d'envoyer vers une nouvelle clé.** et affiche le nouveau code de clé."
         },
         {
           "type": "p",
-          "text": "Après avoir restauré votre téléphone à partir de vos 12 mots, ou après avoir mis l'application à jour, votre téléphone confronte chaque discussion avec ses propres messages antérieurs. Si ceux-ci proviennent d'une clé distincte de celle que votre communauté indique désormais pour cette personne, le bandeau débute par : **Ce téléphone vérifie cette discussion depuis le début, comme après une restauration ou une mise à jour.** Vérifiez le code avec la personne comme indiqué ci-dessus. Après avoir réinitialisé la mémoire des discussions de la communauté, il commence plutôt par : **La mémoire des discussions de cette communauté a été réinitialisée, le téléphone revérifie cette discussion depuis le début.**"
-        },
-        {
-          "type": "h2",
-          "text": "Mémoire des discussions"
+          "text": "Le champ de saisie du message est grisé, et au-dessus figure **La clé de Ben a changé, les envois sont suspendus.** Un message issu de la nouvelle clé indique **Envoyé avec la nouvelle clé. S'affiche une fois que vous continuez.** jusqu'à ce que vous décidiez. La discussion porte la pastille **clé modifiée** dans **Chat**."
         },
         {
           "type": "p",
-          "text": "Votre téléphone conserve une mémoire légère pour chaque communauté : à quelle clé se rattache chacune de vos discussions, et quelles discussions sont privées. Elle reste stockée sur le téléphone, et le serveur de la communauté ne peut pas déplacer une discussion vers une autre clé de son propre chef : vous seul le pouvez, depuis le bandeau. Elle demeure sur le téléphone lorsque vous vous déconnectez, une déconnexion suivie d'une reconnexion ne l'efface donc pas. Le téléphone ne la réinitialise jamais de lui-même."
+          "text": "Vérifiez le nouveau code avec la personne, comme indiqué ci-dessus. Si chaque chiffre concorde, cochez **J'ai vérifié avec Ben : le code de clé dans ses Paramètres correspond à celui-ci.**, puis touchez **Continuer avec la nouvelle clé**. Dès lors, vos messages partent vers la nouvelle clé, Ben reste **Vérifié ✓**, le bandeau et la pastille disparaissent, et vos messages antérieurs restent lisibles."
         },
         {
           "type": "p",
-          "text": "Vous pouvez la réinitialiser pour une communauté : ouvrez les **Paramètres**, touchez **Mémoire des discussions** sous **Compte et identité**, touchez **Réinitialiser** à côté de la communauté, prenez connaissance de l'avertissement, puis touchez à nouveau **Réinitialiser**. L'application ne vous oriente ici que lorsqu'elle signale n'avoir pas pu lire cette mémoire et que réessayer n'a pas suffi."
+          "text": "Si le code ne concorde pas, ou si vous ne pouvez pas vérifier, touchez **Pas maintenant**. Rien n'est envoyé et rien ne change. La discussion reste en pause jusqu'à ce que vous continuiez : votre communauté ne conserve qu'une seule discussion pour vous deux, démarrer une nouvelle discussion avec la même personne rouvre donc cette même discussion."
         },
         {
           "type": "p",
-          "text": "Après une réinitialisation, votre téléphone revérifie chaque discussion de cette communauté depuis le début, à partir des messages qu'il conserve. Une discussion dont les messages proviennent d'une autre clé que celle désormais fournie par la communauté affiche à nouveau le bandeau, débutant par **La mémoire des discussions de cette communauté a été réinitialisée, le téléphone revérifie cette discussion depuis le début.** Vérifiez le code avec la personne comme vu plus haut."
+          "text": "Si le code ne concorde pas, ne continuez pas. Prévenez la personne et les administrateurs de votre communauté : quelqu'un tente peut-être de lire vos messages."
         },
         {
           "type": "p",
-          "text": "Deux conséquences peuvent survenir après une réinitialisation, et l'avertissement vous en informe avant confirmation : une discussion suspendue en raison d'un changement de clé peut s'ouvrir avec la nouvelle clé, et une discussion privée qui avait disparu de Chat peut réapparaître sous la forme d'une discussion de groupe lisible par la communauté. Vérifiez le code de clé ou les participants d'une discussion avant d'envoyer quoi que ce soit."
-        },
-        {
-          "type": "p",
-          "text": "Une réinitialisation ne résout rien pour une discussion que votre téléphone ne parvient pas à associer à une clé unique : elle sera revérifiée et se bloquera à nouveau. Vérifiez plutôt le code avec la personne (ci-dessus)."
-        },
-        {
-          "type": "p",
-          "text": "Cela concerne l'application mobile. L'application web ne dispose pas d'une mémoire des discussions."
-        },
-        {
-          "type": "h2",
-          "text": "Si le bandeau indique que votre téléphone ne peut associer la discussion à une clé unique"
-        },
-        {
-          "type": "p",
-          "text": "Parfois, les messages antérieurs d'une discussion étaient verrouillés avec des clés que votre téléphone ne peut pas rattacher à une personne précise. Au-dessus du champ de message, il est indiqué : **Ce téléphone ne peut associer cette discussion à une clé unique, les envois sont désactivés.** et le bandeau affiche le code de la clé que votre communauté indique désormais pour cette personne."
-        },
-        {
-          "type": "p",
-          "text": "Certains messages peuvent tout de même s'afficher. Ils peuvent ne pas provenir de la personne dont le nom figure sur la discussion : ses propres messages antérieurs peuvent être ceux qui indiquent **🔒 Ce message n'a pas pu être vérifié, il n'est donc pas affiché.** Ceux-ci restent dans cet état, même après avoir continué."
-        },
-        {
-          "type": "p",
-          "text": "Vérifiez le code avec la personne comme indiqué plus haut, en direct ou lors d'un appel. S'il correspond, cochez la case et touchez **Continuer avec la nouvelle clé** : dès lors, vos messages partiront vers cette clé. S'il ne correspond pas, ou si vous ne pouvez pas vérifier, touchez **Pas maintenant**. Une nouvelle discussion avec la même personne ramenant à cette même discussion, il n'y a rien d'autre à tenter. Si la communauté ne liste aucune clé unique pour elle, le bandeau ne propose que **Pas maintenant**, et votre téléphone revérifiera la discussion tout seul dès que la liste de la communauté sera modifiée."
-        },
-        {
-          "type": "h2",
-          "text": "Ce que votre téléphone peut vérifier, et ce qu'il ne peut pas"
-        },
-        {
-          "type": "p",
-          "text": "Votre téléphone confronte une discussion avec les messages qu'il détient déjà. Un téléphone restauré, ou un téléphone existant au moment de la mise à jour, est uniquement guidé par un serveur qui retient ou tronque la partie la plus ancienne de la discussion dans ses envois. Un téléphone qui détenait déjà cette partie la plus ancienne n'est influencé par aucun envoi ultérieur du serveur après la mise à jour."
-        },
-        {
-          "type": "p",
-          "text": "Par conséquent, un téléphone que vous venez de restaurer ou de mettre à jour peut être trompé sur la clé d'une discussion. Un bandeau ne peut pas l'exclure formellement. **Confirmez une clé modifiée en personne**, ou lors d'un appel téléphonique ou vidéo où vous avez la certitude de reconnaître votre interlocuteur."
+          "text": "Sur l'écran du code de clé, **Retirer la vérification** met aussi fin à la pause : la discussion continue avec la nouvelle clé, sans la vérification."
         },
         {
           "type": "h2",
@@ -4869,7 +5669,83 @@
         },
         {
           "type": "p",
-          "text": "Lorsque votre communauté est en mesure de prouver que la clé du compte a été renouvelée, le bandeau le précise, par exemple : **Cette communauté indique que la clé du compte a été renouvelée le 3 oct. 2026.** Cela vous éclaire sur ce qui s'est produit, sans dispenser de vérifier le code : un serveur pourrait également l'affirmer faussement."
+          "text": "Lorsque votre communauté est en mesure de prouver que la clé du compte a été renouvelée, le bandeau le précise, par exemple : **Cette communauté indique que la clé du compte a été renouvelée le 3 oct. 2026.** Cela vous aide à comprendre ce qui s'est passé, sans dispenser de vérifier le code : un serveur pourrait aussi l'affirmer."
+        },
+        {
+          "type": "h2",
+          "text": "S'il n'y a aucune clé avec laquelle continuer"
+        },
+        {
+          "type": "p",
+          "text": "Parfois, la communauté n'indique pas une clé unique pour la personne dans une discussion entre deux membres : elle en liste plusieurs, ou aucune. Il n'y a alors personne pour qui verrouiller vos messages, que vous l'ayez marquée comme vérifiée ou non. Le bandeau le signale et ne propose que **Pas maintenant**, rien n'est envoyé, et la discussion porte la pastille **clé modifiée** dans **Chat**. L'écran du code de clé indique **Cette communauté n'indique aucune clé unique pour Ben dans cette discussion, les envois sont donc en attente.**"
+        },
+        {
+          "type": "p",
+          "text": "Parlez à la personne de vive voix ou par téléphone. Votre téléphone revérifie la discussion tout seul lorsque la liste de la communauté change, et une nouvelle discussion avec la même personne est cette même discussion."
+        },
+        {
+          "type": "p",
+          "text": "Si votre téléphone n'a pas non plus pu associer les messages antérieurs à une clé unique, au-dessus du champ de message figure **Ce téléphone ne peut associer cette discussion à une clé unique, les envois sont désactivés. Les messages affichés peuvent ne pas venir de cette personne.**, et l'écran du code de clé n'a aucun code à afficher."
+        },
+        {
+          "type": "h2",
+          "text": "Après avoir restauré ou reconfiguré votre téléphone"
+        },
+        {
+          "type": "p",
+          "text": "Votre téléphone confronte chaque discussion avec les messages antérieurs qu'il détient. Si ces messages provenaient d'une clé plus ancienne que celle que votre communauté indique désormais, la discussion continue avec la clé indiquée, les messages antérieurs restent lisibles, et la ligne grise s'affiche une fois."
+        },
+        {
+          "type": "p",
+          "text": "Si votre téléphone ne parvient à associer certains d'entre eux à aucune clé, la discussion continue quand même avec la clé que votre communauté indique, sans ligne. Un message qu'il n'a pas pu ouvrir indique **Ce message n'a pas pu être vérifié, il n'est donc pas affiché.** Il reste ainsi."
+        },
+        {
+          "type": "h2",
+          "text": "Mémoire des discussions"
+        },
+        {
+          "type": "p",
+          "text": "Votre téléphone conserve une mémoire légère pour chaque communauté : à quelle clé se rattache chacune de vos discussions, quelles personnes vous avez marquées comme vérifiées, et quelles discussions sont privées. Elle reste stockée sur le téléphone. Elle demeure sur le téléphone lorsque vous vous déconnectez, une déconnexion suivie d'une reconnexion ne l'efface donc pas. Le téléphone ne la réinitialise jamais de lui-même."
+        },
+        {
+          "type": "p",
+          "text": "Vous pouvez la réinitialiser pour une communauté : ouvrez **Paramètres**, touchez **Mémoire des discussions** sous **Compte et identité**, touchez **Réinitialiser** à côté de la communauté, prenez connaissance de l'avertissement, puis touchez à nouveau **Réinitialiser**. L'application ne vous oriente ici que lorsqu'elle signale n'avoir pas pu lire cette mémoire et que réessayer n'a pas suffi."
+        },
+        {
+          "type": "p",
+          "text": "Après une réinitialisation, votre téléphone revérifie chaque discussion de cette communauté depuis le début, à partir des messages qu'il conserve, comme après une restauration."
+        },
+        {
+          "type": "p",
+          "text": "L'avertissement indique ce qui peut changer avant que vous confirmiez. Une discussion suspendue en raison d'un changement de clé peut s'ouvrir avec la nouvelle clé. Une discussion privée qui avait disparu de Chat peut réapparaître sous la forme d'une discussion de groupe lisible par la communauté. Les personnes que vous avez marquées comme vérifiées dans cette communauté redeviennent non vérifiées. Vérifiez le code de clé, ou les participants d'une discussion, avant d'envoyer quoi que ce soit."
+        },
+        {
+          "type": "p",
+          "text": "Cela concerne l'application mobile. L'application web ne dispose pas d'une mémoire des discussions."
+        },
+        {
+          "type": "h2",
+          "text": "Dans l'application web"
+        },
+        {
+          "type": "p",
+          "text": "L'application web ne mémorise pas les clés. À chaque envoi, elle verrouille votre message avec la seule clé que votre communauté indique pour la personne, et si elle en indique plusieurs ou aucune, votre message n'est pas envoyé. Elle n'affiche donc ni ligne grise ni bandeau, et elle n'a pas **Marquer comme vérifié** : une personne que vous avez marquée comme vérifiée sur votre téléphone n'a aucune pause dans l'application web."
+        },
+        {
+          "type": "p",
+          "text": "Vous pouvez tout de même y lire les codes de clé. **Mon code de clé** se trouve dans **Paramètres**, sous **Compte et identité**. Dans une discussion entre deux personnes, le menu **⋮** contient **Code de clé** : il affiche le code de la personne et précise que le navigateur ne mémorise pas les codes de clé."
+        },
+        {
+          "type": "h2",
+          "text": "Ce que votre téléphone peut vérifier, et ce qu'il ne peut pas"
+        },
+        {
+          "type": "p",
+          "text": "Pour une personne que vous n'avez pas marquée comme vérifiée, la liste de votre communauté décide de la clé à chaque changement, et votre téléphone vous le signale par la ligne grise. Sur un téléphone qui détenait déjà la discussion, une clé modifiée laisse toujours la ligne. Un téléphone que vous venez de restaurer peut être trompé : un serveur qui retient les messages les plus anciens ne laisse aucune ligne."
+        },
+        {
+          "type": "p",
+          "text": "La ligne ne peut pas distinguer un nouveau téléphone d'une clé substituée. Seul le code de clé le peut, et seul **Marquer comme vérifié** fait s'arrêter votre téléphone la prochaine fois. Si une discussion compte pour vous, vérifiez le code en personne, ou lors d'un appel où vous êtes sûr que c'est elle, et marquez-la comme vérifiée."
         }
       ]
     },
@@ -4878,8 +5754,8 @@
       "title": "Le Pouls",
       "summary": "Ce que vos voisins créent et partagent ailleurs, réuni dans un seul flux.",
       "help": "Liens partagés ou créés par vos voisins sur le web, dans un seul flux. Touchez un lien pour l'ouvrir.",
-      "sourceHash": "5a5a0ba505806e0a",
-      "source-hash": "5a5a0ba505806e0a",
+      "sourceHash": "48edba7a67cbc8e2",
+      "source-hash": "48edba7a67cbc8e2",
       "section": "pulse",
       "related": [
         "home",
@@ -4895,7 +5771,11 @@
         },
         {
           "type": "p",
-          "text": "Ouvrez le Pouls depuis la carte **Le Pouls** sur l'**Accueil** : touchez une publication ou touchez **Tout voir**. Si elle n'est pas sur votre Accueil, remettez-la avec **Ajouter une carte** sur le téléphone, ou **Modifier l'accueil** dans l'application web. Sur le téléphone, vous pouvez aussi l'ouvrir depuis les **Paramètres**, sous **Le Pouls**."
+          "text": "Ouvrez le **Marché** et touchez **Pouls** près du haut. L'onglet **Marché** reste allumé tant que le Pouls est ouvert. Dans l'application web, il se trouve aussi dans le menu latéral, sous **Marché**."
+        },
+        {
+          "type": "p",
+          "text": "Il est aussi sur l'**Accueil**, sous forme de carte **Le Pouls**, quand un voisin a partagé quelque chose au cours de la dernière semaine : touchez une publication, ou touchez **Tout voir**. S'il n'est pas sur votre Accueil, remettez-le avec **Ajouter une carte**. Sur le téléphone, vous pouvez aussi l'ouvrir depuis les **Paramètres**, sous **Le Pouls**."
         },
         {
           "type": "p",
@@ -4961,71 +5841,73 @@
         },
         {
           "type": "p",
-          "text": "Touchez **+ Canaux** en haut. Voir « Partager vos canaux »."
+          "text": "Touchez **Ajouter au Pouls** en bas à droite. Quand le Pouls est vide, le bouton se trouve plutôt au milieu de la page. Pour partager une publication, ajoutez d'abord le canal où elle se trouve : touchez **Vos canaux** en haut. Voir « Partager vos canaux »."
+        },
+        {
+          "type": "p",
+          "text": "Sur la communauté mondiale, le Pouls ne vous demande encore rien : il n'y a pas de **Ajouter au Pouls**, et l'application web ne suggère pas de publications à partager. Cela attend que l'ajout y ait des règles pour les nouveaux membres. **Vos canaux** y fonctionne comme sur n'importe quelle communauté : ajoutez un canal et ses publications arrivent toujours, et vous pouvez partager une publication depuis là."
         }
       ]
     },
     {
       "slug": "learn",
-      "title": "L'espace Découvrir",
+      "title": "Vidéos Comment ça marche",
       "summary": "Courtes vidéos sur BeanPool et pages du guide correspondantes.",
-      "sourceHash": "166271998bd0833a",
-      "source-hash": "166271998bd0833a",
+      "sourceHash": "82b7f80c056f15e8",
+      "source-hash": "82b7f80c056f15e8",
       "section": "pulse",
       "related": [
         "the-pulse",
         "the-bean",
         "how-it-works",
-        "your-channels"
+        "your-channels",
+        "local-knowledge"
       ],
       "blocks": [
         {
           "type": "h2",
-          "text": "Ce qu'il contient"
+          "text": "Ce que l'on y trouve"
         },
         {
           "type": "p",
-          "text": "Sur le téléphone, ouvrez le **Pouls** et touchez **Découvrir**. Dans l'application web, ouvrez le Pouls et touchez **Comment ça marche** en haut. Cet espace propose :"
+          "text": "Ouvrez le **Pouls** et touchez **Comment ça marche** en haut, sur le téléphone comme dans l'application web. Vous y trouverez des vidéos de BeanPool sur son fonctionnement."
+        },
+        {
+          "type": "p",
+          "text": "Ce n'est pas **Découvrir**, les pages propres à votre communauté sur ce qui mérite d'être su là où vous vivez : voir « Savoirs locaux »."
+        },
+        {
+          "type": "p",
+          "text": "Les membres peuvent aussi ajouter ici leurs propres chaînes pratiques, en choisissant le sujet **Comment ça marche** quand ils ajoutent une chaîne. Ces vidéos sont celles des membres, pas celles de BeanPool : vérifiez qui a publié une vidéo avant de suivre ses conseils."
+        },
+        {
+          "type": "h2",
+          "text": "Les vidéos sont un plus"
+        },
+        {
+          "type": "p",
+          "text": "Tout ce dont vous avez besoin est écrit dans ce guide. Les vidéos sont là si vous préférez regarder."
+        },
+        {
+          "type": "p",
+          "text": "Sur le téléphone, sous **Comment ça marche**, touchez l'image d'une vidéo et elle se lit là, dans la carte. Rien n'est chargé depuis YouTube avant que vous touchiez. Dans l'application web, toucher une vidéo l'ouvre sur YouTube dans un nouvel onglet. Voir « Le Pouls »."
+        },
+        {
+          "type": "p",
+          "text": "Quand BeanPool a réalisé une vidéo pour une page du guide, et qu'elle figure dans le Pouls de votre communauté sous **Comment ça marche**, la page affiche **Regarder :** et le nom de la vidéo en haut. Touchez-le pour ouvrir la vidéo sur YouTube. S'il n'y a pas de vidéo pour cette page, ou si vous êtes hors connexion, le lien n'apparaît tout simplement pas."
+        },
+        {
+          "type": "p",
+          "text": "Seules les vidéos propres à BeanPool apparaissent jamais sur une page du guide. Une vidéo qu'un membre ajoute sous **Comment ça marche** ne s'y affiche jamais, quel que soit son nom."
+        },
+        {
+          "type": "h2",
+          "text": "Pourquoi une vidéo peut ne pas s'afficher"
         },
         {
           "type": "ul",
           "items": [
-            "des vidéos de BeanPool expliquant son fonctionnement ;",
-            "la **Réflexion quotidienne**, une courte pensée renouvelée chaque matin. Touchez-le pour ouvrir la réflexion du jour."
-          ]
-        },
-        {
-          "type": "p",
-          "text": "Les membres peuvent également ajouter leurs propres canaux de tutoriels à Découvrir, en choisissant le thème **Comment ça marche** lors de l'ajout d'un canal. Ces vidéos appartiennent aux membres et non à BeanPool : vérifiez qui a publié une vidéo avant d'en suivre les conseils."
-        },
-        {
-          "type": "h2",
-          "text": "Les vidéos sont un complément"
-        },
-        {
-          "type": "p",
-          "text": "Tout ce dont vous avez besoin est consigné dans ce guide. Les vidéos sont là si vous préférez regarder."
-        },
-        {
-          "type": "p",
-          "text": "Sur le téléphone, dans le canal Découvrir, touchez l'image d'une vidéo pour la lire directement dans la carte. Rien n'est chargé depuis YouTube tant que vous n'avez pas touché l'image. Dans l'application web, toucher une vidéo l'ouvre sur YouTube dans un nouvel onglet. Voir « Le Pouls »."
-        },
-        {
-          "type": "p",
-          "text": "Lorsque BeanPool a créé une vidéo pour une page du guide et qu'elle figure dans le canal Découvrir de votre communauté, la page affiche **Regarder :** suivi du nom de la vidéo en haut. Touchez-le pour ouvrir la vidéo sur YouTube. S'il n'y a pas de vidéo pour cette page ou si vous êtes hors ligne, le lien ne s'affiche tout simplement pas."
-        },
-        {
-          "type": "p",
-          "text": "Seules les vidéos officielles de BeanPool apparaissent sur les pages du guide. Une vidéo ajoutée par un membre dans Découvrir n'y apparaît jamais, quel que soit son titre."
-        },
-        {
-          "type": "h2",
-          "text": "Pourquoi une vidéo pourrait ne pas s'afficher"
-        },
-        {
-          "type": "ul",
-          "items": [
-            "Votre téléphone est hors ligne ou ne parvient pas à joindre le serveur de votre communauté.",
+            "Votre téléphone est hors connexion ou ne peut pas joindre le serveur de votre communauté.",
             "Une nouvelle vidéo de BeanPool n'apparaît sur les pages du guide qu'après la mise à jour du serveur de votre communauté.",
             "Il n'y a pas encore de vidéo pour cette page."
           ]
@@ -5036,8 +5918,8 @@
       "slug": "your-channels",
       "title": "Partager vos canaux",
       "summary": "Diffusez vos canaux YouTube, blog, Instagram et autres sur le Pouls.",
-      "sourceHash": "bc8099cfeda70bea",
-      "source-hash": "bc8099cfeda70bea",
+      "sourceHash": "40a7c578cf3fdbbd",
+      "source-hash": "40a7c578cf3fdbbd",
       "section": "pulse",
       "related": [
         "the-pulse",
@@ -5053,7 +5935,7 @@
         {
           "type": "ul",
           "items": [
-            "Dans le **Pouls**, touchez **+ Canaux**. Sur le téléphone, vous pouvez aussi ouvrir les **Paramètres** et toucher **Canaux et vitrine**.",
+            "Dans le **Pouls**, touchez **Vos canaux** en haut. Sur le téléphone, vous pouvez aussi ouvrir les **Paramètres** et toucher **Canaux et vitrine**.",
             "Touchez **+ Ajouter un canal**.",
             "Sous **Où publiez-vous ?**, choisissez le site.",
             "Saisissez ou collez **Votre lien ou identifiant**.",
@@ -5613,6 +6495,188 @@
       ]
     },
     {
+      "slug": "local-knowledge",
+      "title": "Savoirs locaux",
+      "summary": "Découvrir, l'étagère de votre communauté pour ce qui mérite d'être su : trouver une page, en suggérer une, la garder juste et comment un propriétaire ou un administrateur vérifie chacune.",
+      "sourceHash": "2705787026927df5",
+      "source-hash": "2705787026927df5",
+      "section": "commons",
+      "related": [
+        "home",
+        "the-pulse",
+        "browsing-the-market",
+        "reporting",
+        "admins-ai-assistants",
+        "gifts"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "De quoi s'agit-il"
+        },
+        {
+          "type": "p",
+          "text": "**Découvrir** est l'endroit où votre communauté garde ses **Savoirs locaux** : de courtes pages sur votre lieu de vie, écrites par des membres. Comment fonctionne le recyclage à la déchetterie, qui appeler quand la route est inondée, où prendre le bus. Un propriétaire ou un administrateur vérifie chaque page avant que quiconque d'autre ne la voie."
+        },
+        {
+          "type": "p",
+          "text": "Découvrir se trouve dans une communauté locale, là où ses propriétaires l'ont activé. Sur la communauté mondiale, il montre quelques pages d'exemple d'Example Valley, parce que n'importe qui peut la rejoindre avec 12 mots et que personne ne peut vérifier qui connaît un lieu. Rejoignez une communauté locale pour l'utiliser."
+        },
+        {
+          "type": "h2",
+          "text": "Ouvrir Découvrir"
+        },
+        {
+          "type": "p",
+          "text": "Découvrir n'a pas d'onglet à lui. On y accède depuis :"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Accueil :** la carte **Découvrez du local**. Touchez une page, ou **Tout voir**. La carte **Votre communauté** a aussi une ligne comme « 6 choses à savoir » qui ouvre Découvrir. Voir « Accueil ».",
+            "**Le Marché :** tapez des mots dans la zone de recherche. Quand Découvrir a des pages qui correspondent, une ligne s'affiche au-dessus des résultats, comme **📖 Dans Découvrir : 2 pour « déchetterie » ›**. Touchez-la pour ouvrir Découvrir avec vos mots déjà recherchés. Les pages de Savoirs locaux ne sont jamais mélangées aux annonces du Marché.",
+            "**Le Pouls :** quand une nouvelle page entre dans Découvrir, le Pouls affiche une petite carte, **Nouveau savoir local**, au plus une par jour. Touchez-la pour ouvrir la page. Voir « Le Pouls ».",
+            "**Publier :** choisissez **📖 Savoirs locaux** pour écrire une page (voir plus bas). Dans l'application web, c'est un bouton du panneau Nouvelle publication."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Touchez **Retour** pour revenir là où vous étiez."
+        },
+        {
+          "type": "h2",
+          "text": "Trouver une page"
+        },
+        {
+          "type": "p",
+          "text": "Découvrir est classé par sujet, jamais par date : 🚨 Urgences, 🚰 Services locaux, 🚌 Se déplacer, 🌿 Cultures et animaux, ⛑️ Santé et aide, 🏞️ Lieux et histoire et 💡 Bon à savoir. Chaque sujet affiche jusqu'à trois pages, celles qui ont le plus aidé les membres en premier ; touchez **Tout voir** pour le reste. Les pastilles en haut montrent un sujet à la fois."
+        },
+        {
+          "type": "p",
+          "text": "Tapez dans **Chercher dans Découvrir** pour chercher dans les titres, les mots, les lieux et les étiquettes. Si rien ne correspond, touchez **Chercher « … » sur le Marché ›** pour chercher là-bas. Sur une page, touchez une étiquette pour la chercher dans Découvrir."
+        },
+        {
+          "type": "p",
+          "text": "Sur le téléphone, Découvrir fonctionne aussi hors connexion : il montre les pages que votre téléphone a déjà, avec « Impossible de joindre votre communauté ; affichage de ce que nous avions. » L'application web a besoin d'une connexion."
+        },
+        {
+          "type": "h2",
+          "text": "Lire une page"
+        },
+        {
+          "type": "p",
+          "text": "Une page met la réponse d'abord : son sujet, le titre et ce qu'il faut savoir, puis **Où :** si elle parle d'un lieu, ses étiquettes et ses photos. Sous **Sources** se trouvent les pages web où vous pouvez la vérifier. Chacune indique sur quel site elle se trouve et s'ouvre dans votre navigateur."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Vérifié** et un mois : quand un propriétaire ou un administrateur a confirmé la page pour la dernière fois. **Vérifié il y a plus d'un an**, en ambre, signifie que personne ne l'a confirmée depuis plus d'un an.",
+            "**Écrit par** : le membre qui l'a écrite. Touchez-le pour voir son profil. Une page qu'un propriétaire ou un administrateur a préparée avec son assistant IA indique **Rassemblé avec l'assistant à partir des sources ci-dessus. Vérifié par** et son nom.",
+            "**Écrit en** et une langue : la page est dans une langue différente de celle dans laquelle vous utilisez BeanPool.",
+            "**Peut être périmé.**, dans un encadré ambre : la personne qui l'a écrite, un propriétaire ou un administrateur pense qu'une partie a pu changer. Lisez la note dessous, et vérifiez les sources."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Chaque page se termine par la même ligne : « Les savoirs locaux sont écrits par des membres. Vérifiez la source avant de vous y fier. »"
+        },
+        {
+          "type": "h2",
+          "text": "Ça m'a aidé"
+        },
+        {
+          "type": "p",
+          "text": "Si une page vous a aidé, touchez **👍 Ça m'a aidé**. Touchez-le à nouveau pour le retirer. La page indique combien de membres elle a aidés, comme **A aidé 12**, et jamais lesquels. Vous ne pouvez pas le toucher sur votre propre page."
+        },
+        {
+          "type": "h2",
+          "text": "Guide local"
+        },
+        {
+          "type": "p",
+          "text": "Un membre qui a écrit 3 pages présentes dans Découvrir, chacune ayant aidé au moins 3 membres, affiche **🗺️ Guide local** : sur la ligne **Écrit par** de ses pages, et sur son profil. Les pages préparées avec un assistant IA ne comptent pas. Il disparaît si ses pages disparaissent, ou si Découvrir est désactivé. Ce n'est qu'un remerciement : il ne donne aucun haricot et ne permet à personne de faire quoi que ce soit de plus."
+        },
+        {
+          "type": "h2",
+          "text": "Remercier l'auteur"
+        },
+        {
+          "type": "p",
+          "text": "Sous une page écrite par quelqu'un d'autre, touchez le bouton à son nom, comme **🫘 Remercier Ada**. Il ouvre le formulaire habituel du Registre pour envoyer des haricots, avec l'auteur déjà choisi et une note comme **Merci pour « Bus pour la ville »** déjà remplie. Modifiez le montant ou la note, puis envoyez-le comme n'importe quel don de vos propres haricots. Personne d'autre ne paie quoi que ce soit. Le bouton n'apparaît que là où votre communauté utilise des haricots, et pas sur une page préparée avec un assistant IA. Voir « Envoyer un don »."
+        },
+        {
+          "type": "h2",
+          "text": "Suggérer une page"
+        },
+        {
+          "type": "p",
+          "text": "Touchez **＋ Suggérer un savoir** en bas de Découvrir, ou choisissez **📖 Savoirs locaux** dans **Publier**. Écrivez sur le fonctionnement de quelque chose, où aller ou qui appeler : jamais sur une personne privée, et toujours avec vos propres mots."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Titre** et **À savoir** sont obligatoires : mettez la réponse d'abord, puis les détails. Choisissez un **Sujet**.",
+            "**Où**, les liens sous **Où peut-on le vérifier ?** (jusqu'à 5), les étiquettes et une photo sont facultatifs. N'ajoutez que votre propre photo : sans elle, la page montre une image de son sujet.",
+            "Touchez **Envoyer aux administrateurs**. Personne d'autre ne la voit tant qu'un propriétaire ou un administrateur ne l'a pas vérifiée."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Vous pouvez avoir 3 suggestions en attente à la fois, et en envoyer 5 par jour. Pour en suggérer une, votre profil doit avoir un nom et une photo, comme pour publier sur le Marché."
+        },
+        {
+          "type": "p",
+          "text": "La réponse vous arrive sous forme d'avis : **Votre savoir local est en ligne**, ou **Votre savoir local n'a pas été ajouté**, avec la raison et les mots éventuellement ajoutés par le propriétaire ou l'administrateur. Un avis ne dit jamais qui a répondu."
+        },
+        {
+          "type": "h2",
+          "text": "Mes suggestions"
+        },
+        {
+          "type": "p",
+          "text": "Quand vous avez quelque chose en attente, Découvrir affiche une ligne comme **1 des vôtres attend un administrateur ›**. Touchez-la pour voir **Mes suggestions** : chacune indique **Nouveau** ou **Correction** et depuis quand elle attend. Touchez **La retirer** pour en retirer une avant qu'elle ait une réponse. Celles qui ont reçu une réponse restent dans la liste 30 jours, marquées **Ajouté** ou **Non ajouté**, avec la raison."
+        },
+        {
+          "type": "h2",
+          "text": "Quelque chose a changé ?"
+        },
+        {
+          "type": "p",
+          "text": "Sur n'importe quelle page, touchez **Quelque chose a changé ? Suggérer une correction**. Dites sous **Qu'est-ce qui a changé ?** ce qui est différent maintenant, comme « La déchetterie est fermée le lundi depuis mars », et changez les mots si vous le souhaitez, ou envoyez la note seule. Un propriétaire ou un administrateur la vérifie d'abord : la page reste telle quelle jusque-là. Vous pouvez avoir une correction en attente par page. Vous recevez la réponse sous la forme **Votre correction est en ligne** ou **Votre correction n'a pas été retenue**."
+        },
+        {
+          "type": "p",
+          "text": "La personne qui a écrit une page peut aussi toucher **Marquer comme périmé** et dire pourquoi. Cela met l'encadré ambre sur la page jusqu'à ce qu'un propriétaire ou un administrateur retire la marque."
+        },
+        {
+          "type": "h2",
+          "text": "Pour les propriétaires et les administrateurs"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Ce que vous écrivez vous-même entre dans Découvrir tout de suite : le bouton indique **＋ Ajouter un savoir local**, puis **Publier**. Le Pouls l'annonce.",
+            "**À vérifier** se trouve dans l'application web : Découvrir affiche une ligne comme **3 à vérifier ›**, et la cloche signale quand un membre suggère quelque chose. Ouvrez une suggestion pour la voir comme les membres la verront. Pour une correction, vous voyez ce qui a changé à côté de la page telle qu'elle est maintenant. Puis **Approuver**, **Modifier d'abord**, ou **Pas celle-ci** avec une raison. Approuver une nouvelle page l'ajoute à Découvrir et l'annonce dans le Pouls. Un brouillon d'un assistant IA attend que vous cochiez **J'ai ouvert les sources et elles disent bien cela.**",
+            "Sur n'importe quelle page : **Modifier** la change tout de suite, **Toujours juste** la confirme telle quelle et met **Vérifié** sur ce mois-ci, et **Marquer comme périmé** ou **Retirer la marque** met ou retire l'encadré ambre.",
+            "**À vérifier** liste aussi les pages que personne n'a confirmées depuis un an, sous **Pas vérifié depuis un an**.",
+            "Pour retirer une page, ouvrez Paramètres : sous **People & Safety → Triage & Moderation**, choisissez **Local knowledge** dans le **Type Filter** de la liste des publications et supprimez-la."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sur le téléphone, À vérifier arrive dans une mise à jour ultérieure : utilisez l'application web pour cela."
+        },
+        {
+          "type": "h2",
+          "text": "Un problème sur une page"
+        },
+        {
+          "type": "p",
+          "text": "Touchez **🚩 Signaler** en bas de la page et choisissez pourquoi, comme pour n'importe quelle publication. Voir « Signaler un problème ». Les personnes qui gèrent votre communauté la regardent, et un propriétaire ou un administrateur peut retirer la page."
+        }
+      ]
+    },
+    {
       "slug": "enterprises",
       "title": "Projets et entreprises",
       "summary": "Initiatives partagées avec leurs propres haricots : en trouver une, en soutenir une ou en lancer une.",
@@ -5980,9 +7044,9 @@
         {
           "type": "ul",
           "items": [
-            "**Votre solde**, et approximativement le nombre d'heures d'aide qu'il représente, sur la base de 40 haricots de l'heure.",
+            "**Votre solde**, et approximativement le nombre d'heures d'aide qu'il représente, sur la base de 40 haricots de l'heure, et votre ligne de crédit.",
             "**Communs :** la réserve partagée de votre communauté.",
-            "**Plancher de crédit :** jusqu'où vous pouvez descendre sous zéro.",
+            "**Ligne de crédit :** jusqu'où vous pouvez descendre sous zéro, sous forme de chiffre : 500 signifie que vous pouvez descendre jusqu'à −500. Voir « Votre ligne de crédit ».",
             "La part de vos haricots retenue dans des accords en cours, lorsqu'il y en a.",
             "**Circulation communautaire :** apparaît dès que vous détenez des haricots. Voir « Frais de circulation ».",
             "**Engagements de projets :** les haricots engagés sur des projets, le cas échéant.",
@@ -5991,7 +7055,7 @@
         },
         {
           "type": "p",
-          "text": "Dans l'application web, l'onglet Portefeuille est plus concis : **Plafond de découvert**, **Fonds des Communs**, **Envoyer des haricots** et **Circulation communautaire**. Votre solde figure en haut du Registre."
+          "text": "Dans l'application web, l'onglet Portefeuille est plus concis : **Ligne de crédit**, **Fonds des Communs**, **Envoyer des haricots** et **Circulation communautaire**. Votre solde figure en haut du Registre."
         },
         {
           "type": "h2",
@@ -6015,7 +7079,7 @@
         },
         {
           "type": "p",
-          "text": "Sur le téléphone, touchez le **ⓘ** à côté de Votre solde pour obtenir une brève explication sur votre solde et votre plancher."
+          "text": "Sur le téléphone, touchez le **ⓘ** à côté de Votre solde pour obtenir une brève explication sur votre solde et votre ligne de crédit. La carte en haut du Registre s'explique d'elle-même : touchez-la, sur le téléphone ou sur le web, pour **Vos haricots et votre ligne de crédit**."
         }
       ]
     },
@@ -6047,20 +7111,30 @@
         },
         {
           "type": "p",
-          "text": "Sur le **Registre**, sous votre solde, une barre indique votre position :"
+          "text": "Sur le **Registre**, en haut, une carte indique où vous en êtes. Deux phrases donnent les totaux, par exemple « Vous devez 50 haricots » et « Vous pouvez dépenser 450 de plus sur votre ligne de crédit de 500. »"
+        },
+        {
+          "type": "p",
+          "text": "Dessous se trouve une barre aux couleurs de l'arc-en-ciel :"
         },
         {
           "type": "ul",
           "items": [
-            "zéro se trouve au milieu ;",
-            "l'extrémité gauche représente **votre limite**, le niveau le plus bas où vous pouvez descendre ;",
-            "les repères à gauche indiquent jusqu'où vos Offres vous permettent d'aller ;",
-            "au-delà de **+200** sur la droite commence l'application des frais de circulation."
+            "le point est l'endroit où se trouve votre solde en ce moment ;",
+            "**0**, au milieu, est **équilibré** : vous avez donné autant que vous avez reçu ;",
+            "l'extrémité gauche est **votre limite** : le plus bas que votre solde puisse aller ;",
+            "**+200** marque le **début des frais mensuels** : détenez plus de 200 haricots et de petits frais mensuels commencent sur la part au-dessus (voir « Frais de circulation ») ;",
+            "la fine bande sous la moitié gauche montre de quoi est faite votre ligne de crédit : un bloc plein est du crédit gagné par vos échanges, un bloc en contour est du crédit dont quelqu'un se porte garant pour vous ;",
+            "une partie rayée est fermée pour l'instant : vos Offres actives l'ouvrent."
           ]
         },
         {
           "type": "p",
-          "text": "Sur le téléphone, touchez la barre pour ouvrir les **Infos sur le curseur de crédit**, qui expliquent chaque partie."
+          "text": "Une ligne sous la barre nomme les parts, toujours pour toute la ligne, par exemple « Ligne de crédit 500 : ■ Gagné par les échanges 0 jusqu'ici · □ @Jane a parrainé 500 ». Tant que vous n'avez pas de ligne de crédit, la moitié gauche est rayée et indique **pas encore de ligne de crédit**."
+        },
+        {
+          "type": "p",
+          "text": "Touchez la carte, sur le téléphone ou sur le web, pour **Vos haricots et votre ligne de crédit**, qui explique chaque partie."
         },
         {
           "type": "h2",
@@ -6068,7 +7142,7 @@
         },
         {
           "type": "p",
-          "text": "Elle commence à zéro. Elle s'ouvre dès que vous concluez votre premier échange sur le marché (un échange de 1 ou 2 haricots seulement est trop petit pour compter), ou lorsque quelqu'un désigné pour accueillir les nouveaux arrivants se porte garant pour vous. Jusque-là, le Registre indique **Pas encore de ligne de crédit**. Vous pouvez toujours échanger avec les haricots que vous détenez."
+          "text": "Elle commence à zéro. Elle s'ouvre dès que vous concluez votre premier échange sur le marché, aussi petit soit-il, ou lorsqu'un parrain se porte garant pour vous, sur l'invitation qui vous a fait entrer ou sur votre profil. Jusque-là, la carte indique **pas encore de ligne de crédit**. Vous pouvez toujours échanger avec les haricots que vous détenez."
         },
         {
           "type": "h2",
@@ -6088,22 +7162,18 @@
         },
         {
           "type": "p",
-          "text": "Vous ne pouvez utiliser de votre ligne de crédit que ce que vos Offres actives permettent :"
+          "text": "Vous ne pouvez utiliser de votre ligne de crédit que ce que vos Offres actives ouvrent. Sans Offre active, rien n'est ouvert."
         },
         {
           "type": "ul",
           "items": [
-            "aucune Offre : rien ;",
-            "1 Offre : jusqu'à −200 ;",
-            "2 : −500 ;",
-            "3 : −1 000 ;",
-            "4 : −1 500 ;",
-            "5 : −2 000."
+            "Une Offre active ouvre tout ce dont des personnes se portent garantes pour vous (un parrainage, un don de ligne de crédit, le plancher connu) et les 200 premiers haricots que vous avez gagnés.",
+            "Ce que vous avez gagné par vos échanges s'ouvre par paliers : 2 Offres en ouvrent 500, 3 en ouvrent 1 000, 4 en ouvrent 1 500 et 5 en ouvrent 2 000."
           ]
         },
         {
           "type": "p",
-          "text": "La ligne sous la barre vous indique la marche à suivre, par exemple « Publiez une offre pour ouvrir votre ligne de crédit »."
+          "text": "La carte dit ce qui est ouvert. Par exemple : « Vous pouvez dépenser 380 de plus : votre Offre active ouvre 500 de votre ligne de crédit de 900. », et dessous « 400 sont fermés pour l'instant. Une Offre active de plus ouvre 800 de votre ligne de 900, et 3 Offres actives l'ouvrent en entier. » Sans Offre active, elle dit, par exemple, « Votre ligne de crédit de 500 est en sommeil. Publiez une Offre et elle s'ouvre en entier. »"
         },
         {
           "type": "h2",
@@ -6180,7 +7250,7 @@
         {
           "type": "ul",
           "items": [
-            "Vous devez avoir conclu un échange sur le marché. Un échange de seulement 1 ou 2 haricots est trop petit pour compter.",
+            "Vous devez avoir conclu un échange sur le marché, aussi petit soit-il.",
             "Vous ne pouvez donner que les haricots que vous possédez. Un don ne peut jamais vous faire passer sous zéro."
           ]
         },
@@ -6415,6 +7485,10 @@
         },
         {
           "type": "p",
+          "text": "Sur le **Registre**, la carte en haut marque **+200** sur sa barre : **début des frais mensuels**. Quand vous détenez plus de 200, la carte le dit, par exemple « 400 de vos haricots sont au-dessus de 200. De petits frais mensuels sur ceux-ci vont aux Communs : environ 4,50 ce mois-ci. » Touchez la carte pour **Vos haricots et votre ligne de crédit** : sa partie **Les deux frais** donne chaque taux."
+        },
+        {
+          "type": "p",
           "text": "Sur le **Registre**, dans **Portefeuille**, l'encadré **Circulation communautaire** indique approximativement ce que vous paierez ce mois-ci. Il ne s'affiche que lorsque vous détenez des haricots. Au-delà de 1 000 haricots, il devient orange. Sur le téléphone, il vous suggère également d'en dépenser une partie, et vous pouvez le toucher pour ouvrir **Circulation du système**, qui explique ces frais."
         },
         {
@@ -6436,7 +7510,8 @@
         "your-area",
         "pin-locations",
         "blocking",
-        "messages"
+        "messages",
+        "other-communities"
       ],
       "blocks": [
         {
@@ -6504,7 +7579,8 @@
             "**Localisation (téléphone) :** dans les Paramètres, sous **Paramètres de l'application**, activez **Localisation** pour utiliser votre position sur la carte et pour les annonces proches. Pour la désactiver, modifiez ce réglage dans les paramètres propres à votre téléphone ; l'application vous explique la marche à suivre. Dans un navigateur web, il n'y a pas un tel interrupteur : le navigateur vous demande l'autorisation et mémorise votre choix.",
             "**Votre zone** (sur la communauté globale) : dans les Paramètres, sous **Votre zone**, consultez la zone que vous avez indiquée, environ 10 km autour d'une ville ou deux coordonnées, ou **Non définie**. **Effacer** la supprime. En dessous, **Où êtes-vous à peu près ?** permet d'en définir une nouvelle avec **Utiliser ma position** ou **Saisissez une ville ou un quartier**, et **Annuler** (dans un navigateur, **← Retour aux Paramètres**) laisse la valeur telle quelle. Seule la zone arrondie est transmise. Les autres membres voient à quelle distance vous vous trouvez, et un sondage que vous créez apparaît dans votre zone. Sans zone définie, vous voyez les annonces les plus récentes du monde entier, et les membres à proximité ne verront pas vos sondages dans leur liste, bien qu'ils puissent toujours les trouver via la recherche. Voir « Votre zone ».",
             "**Verrouillage de l'application :** sollicite le verrouillage d'écran de votre téléphone (son code PIN, schéma, mot de passe, empreinte ou visage) à l'ouverture de l'application, ainsi que lorsque vous y revenez après 15 secondes ou plus d'absence. Le verrouillage couvre les écrans et les fenêtres contextuelles de l'application. Sur un iPhone, il ferme également toute page web ouverte par l'application, comme les Paramètres de votre communauté depuis **Gérer**. Il ne peut pas couvrir une page web ouverte par l'application sur un téléphone Android, qui s'ouvre hors de l'application, ni le volet de partage sur l'un ou l'autre téléphone : fermez-les avant de poser votre téléphone. Les Paramètres de votre communauté, ouverts depuis **Gérer**, vous déconnectent après 15 minutes d'inactivité. Tant que le Verrouillage de l'application est activé, l'écran de l'application s'efface dès que vous la quittez, et réapparaît à votre retour. Il nécessite un verrouillage d'écran configuré sur le téléphone : sans lui, il n'a rien à demander.",
-            "**Canaux :** tout contenu que vous partagez sur le Pouls est affiché avec votre nom, auprès de tous les membres de votre communauté. Voir « Vos canaux »."
+            "**Canaux :** tout contenu que vous partagez sur le Pouls est affiché avec votre nom, auprès de tous les membres de votre communauté. Voir « Vos canaux ».",
+            "**Personnes d'autres communautés :** personne d'une autre communauté ne peut vous trouver par votre nom, sauf si vous activez **Les personnes d’autres communautés peuvent me trouver par mon nom**, sous votre carte d'adresse. C'est désactivé tant que vous ne l'activez pas. Même alors, il faut taper votre nom exact : personne ne voit de liste. La carte et l'interrupteur ne sont là que si votre communauté reçoit des messages d'autres communautés. Voir « Personnes d'autres communautés »."
           ]
         },
         {

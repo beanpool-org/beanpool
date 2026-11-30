@@ -1,8 +1,8 @@
 {
   "schema": 2,
-  "version": 8,
+  "version": 9,
   "language": "it",
-  "hash": "2a172942b05d27eef76ece656b0bb586509455919871d0758491ea761cd3bd94",
+  "hash": "e15fb1c756e2ec5de0ccd1ea4c9762d4c81c8e18a09afa336c380c6b54dd585e",
   "sections": [
     {
       "id": "about",
@@ -44,6 +44,7 @@
         "your-shop",
         "my-deals",
         "a-deal-step-by-step",
+        "bills",
         "when-a-deal-goes-wrong"
       ]
     },
@@ -60,11 +61,15 @@
     {
       "id": "talk",
       "title": "Chat",
-      "summary": "Messaggi, gruppi e relative chat, persone e amici, chat di eventi, silenziare, menzioni e chiavi cambiate.",
+      "summary": "Messaggi, messaggi vocali, il forum, gruppi e relative chat, persone e amici, i tuoi contatti privati, persone di altre comunità, chat di eventi, silenziare, menzioni e chiavi cambiate.",
       "slugs": [
         "messages",
+        "voice-messages",
+        "forum",
         "groups",
         "people",
+        "contacts",
+        "other-communities",
         "event-chat",
         "mute",
         "mentions",
@@ -74,7 +79,7 @@
     {
       "id": "pulse",
       "title": "Polso",
-      "summary": "Cosa condividono i tuoi vicini, i video Impara e come aggiungere i tuoi canali.",
+      "summary": "Cosa condividono i tuoi vicini, i video Come funziona e come aggiungere i tuoi canali.",
       "slugs": [
         "the-pulse",
         "learn",
@@ -84,12 +89,13 @@
     {
       "id": "commons",
       "title": "Beni comuni",
-      "summary": "Decisioni e votazioni, i fagioli condivisi, i tuoi gruppi, imprese e custodi. Qui trovi anche sondaggi ed eventi, visibili nel Mercato.",
+      "summary": "Decisioni e votazioni, i fagioli condivisi, i tuoi gruppi, imprese e custodi, e le Conoscenze locali in Impara. Qui trovi anche sondaggi ed eventi, visibili nel Mercato.",
       "slugs": [
         "decisions",
         "proposing-a-decision",
         "polls",
         "events",
+        "local-knowledge",
         "enterprises",
         "keepers",
         "commons-fund"
@@ -206,7 +212,7 @@
           "type": "ul",
           "items": [
             "Un dono può provenire solo dai fagioli che possiedi. Non può mai portarti sotto lo zero.",
-            "Puoi inviare doni dopo aver completato uno scambio nel mercato. Uno scambio di soli 1 o 2 fagioli è troppo piccolo per essere conteggiato.",
+            "Puoi inviare doni dopo aver completato uno scambio nel mercato, per quanto piccolo.",
             "I doni non hanno commissioni."
           ]
         },
@@ -220,7 +226,7 @@
         },
         {
           "type": "p",
-          "text": "La tua linea di credito inizia a zero. Si apre quando completi il tuo primo scambio nel mercato (uno scambio di soli 1 o 2 fagioli è troppo piccolo per essere conteggiato). Qualcuno scelto dalla tua comunità per dare il benvenuto ai nuovi arrivati può anche offrirti un piccolo inizio facendoti da garante: 25, 50 o 100 fagioli."
+          "text": "La tua linea di credito inizia a zero. Si apre quando completi il tuo primo scambio nel mercato, per quanto piccolo. Qualcuno scelto dalla tua comunità per dare il benvenuto ai nuovi arrivati può anche offrirti un piccolo inizio facendoti da garante: 25, 50 o 100 fagioli."
         },
         {
           "type": "p",
@@ -242,17 +248,13 @@
         },
         {
           "type": "p",
-          "text": "La fiducia stabilisce quanto potresti scendere al massimo. Le tue Offerte attive stabiliscono quanto puoi scendere in questo momento. Ottieni il valore minore tra i due."
+          "text": "Puoi usare della tua linea di credito solo quanto aprono le tue Offerte attive. Senza Offerte attive, non se ne apre nulla."
         },
         {
           "type": "ul",
           "items": [
-            "Nessuna Offerta attiva: non puoi andare sotto zero.",
-            "1 Offerta: fino a 200 sotto zero.",
-            "2 Offerte: fino a 500.",
-            "3 Offerte: fino a 1.000.",
-            "4 Offerte: fino a 1.500.",
-            "5 Offerte: fino a 2.000."
+            "Un'Offerta attiva apre tutto ciò per cui gli altri garantiscono per te (una garanzia, un dono di linea di credito, la soglia nota) e i primi 200 che hai guadagnato.",
+            "Ciò che hai guadagnato scambiando si apre a gradini: 2 Offerte ne aprono 500, 3 ne aprono 1.000, 4 ne aprono 1.500 e 5 ne aprono 2.000."
           ]
         },
         {
@@ -652,7 +654,7 @@
         },
         {
           "type": "p",
-          "text": "Un dono richiede due condizioni. Devi aver completato uno scambio nel mercato (1 o 2 fagioli è troppo poco per contare), e puoi donare solo fagioli che possiedi effettivamente. Un dono non può mai farti andare sotto zero."
+          "text": "Un dono richiede due condizioni. Devi aver completato uno scambio nel mercato, per quanto piccolo, e puoi donare solo fagioli che possiedi effettivamente. Un dono non può mai farti andare sotto zero."
         },
         {
           "type": "h2",
@@ -1004,21 +1006,21 @@
         },
         {
           "type": "h2",
-          "text": "Per iniziare"
+          "text": "Il benvenuto e il tour"
         },
         {
           "type": "p",
-          "text": "La Home di un nuovo membro inizia quasi vuota: una scheda, **Per iniziare**, tra **Richiede il tuo intervento** e **La tua comunità** (sulla comunità globale, **Trova la tua comunità** rimane sopra di essa). Dice \"Questa è la tua Home. Scegli tu cosa inserire qui. Prima di iniziare, dai un'occhiata di un minuto alle altre schede.\""
+          "text": "La Home di un nuovo membro ha le sue schede fin dal primo secondo (vedi sotto). La prima è **Benvenuti**, tra **Richiede il tuo intervento** e le altre (nella comunità globale, **Trova la tua comunità** resta sopra). Dice in quale comunità sei e chi ti ha mandato l'invito, con **Saluta ›** per aprire una chat con quella persona. Una persona proprietaria, sola in una nuova comunità e senza invito di nessuno, vede invece \"Sei la prima persona qui.\", con **Invita qualcuno ›** dove può invitare. **Benvenuti** se ne va quando il tour è finito o saltato, quando tocchi **Non ora**, o sette giorni dopo la tua iscrizione, a seconda di cosa avviene prima."
         },
         {
           "type": "ul",
           "items": [
-            "**Guardati intorno** avvia un breve tour. Una barra in fondo allo schermo sposta l'app su ciascuna scheda a turno e spiega a cosa serve, con una o due frasi per passaggio, con una dicitura come **Passaggio 2 di 8** in alto (il numero dipende dall'app e dalle schede della tua comunità). Tocca **Avanti** per proseguire, o **Salta** per fermarti. La scheda dietro la barra funziona normalmente: tocca qualsiasi cosa, o tocca un'altra scheda e il tour ti seguirà lì.",
-            "L'ultimo passaggio torna alla Home: **Aggiungi le tue prime schede**. Tocca una scheda per inserirla nella Home, o **Altre schede** per l'elenco completo. Tocca **Fine**. Se non hai scelto nulla, la Home si avvia con le solite cinque schede (sotto).",
-            "**Salta**, sulla scheda o sulla barra, conclude il tour. Se non hai inserito personalmente una scheda nella Home, ti assegna le solite cinque. Se lo hai fatto (da **Aggiungi una scheda**, o selezionandone una nell'ultimo passaggio del tour), la Home mantiene le schede che hai scelto.",
+            "**Fai il tour ›** avvia un breve tour. Una barra in fondo allo schermo sposta l'app su ciascuna scheda a turno e spiega a cosa serve, con una o due frasi per passaggio, con una dicitura come **Passaggio 2 di 8** in alto (il numero dipende dall'app e dalle schede della tua comunità). Tocca **Avanti** per proseguire, o **Salta** per fermarti. La scheda dietro la barra funziona normalmente: tocca qualsiasi cosa, o tocca un'altra scheda e il tour ti seguirà lì.",
+            "L'ultimo passo torna alla Home e dice \"Il tour è finito. La Home parte con alcune schede. Aggiungi una scheda e Disponi sono in fondo.\" Tocca **Fatto**.",
+            "**Salta** nella barra, o **Non ora** su **Benvenuti**, termina il tour. In entrambi i casi **Benvenuti** lascia la Home e non viene aggiunto nulla: le tue schede sono già lì.",
             "Il tour non si avvia mai da solo. Se chiudi l'app a metà percorso, la scheda dice \"Riprendi il tour dal passaggio 3\".",
             "Fine o Salta viene memorizzato sul tuo account, così la scheda non ricompare sugli altri tuoi telefoni o browser. Per rivedere il tour, tocca **?** in alto e **Rifai il tour**.",
-            "Se avevi impostato la tua Home prima che il tour esistesse, per te non cambia nulla. **Per iniziare** si trova in **Aggiungi una scheda**, sotto **Per iniziare**, se desideri aggiungerla."
+            "Se avevi impostato la tua Home prima che il tour esistesse, per te non cambia nulla."
           ]
         },
         {
@@ -1038,7 +1040,7 @@
         },
         {
           "type": "p",
-          "text": "Sul telefono e nell'app web, la tua Home è un elenco di schede che scegli tu. Dopo il tour, le solite cinque sono: **Primi passi**, **Consigli**, **Nuovo nel Mercato** (**Vicino a te** sulla comunità globale), **In arrivo** e **Dalla tua comunità**. Anche **Cosa ti interessa?** e **Come rientrare** compaiono, e vengono mostrate solo quando hanno qualcosa da comunicare. **Richiede il tuo intervento** è sempre in alto e **La tua comunità** è sempre in fondo."
+          "text": "Sul telefono e nell'app web, la tua Home è un elenco di schede che scegli tu. La Home di un nuovo membro inizia con questo elenco, in quest'ordine: **Benvenuti**, **Come rientrare**, **Nuovo nel Mercato** (**Vicino a te** nella comunità globale), **Primi passi**, **Cosa ti interessa?**, **In arrivo**, **Il Polso**, **I tuoi fagioli**, **Richiesto vicino a te**, **I tuoi accordi**, **I tuoi gruppi**, **Decisioni**, **Dalla tua comunità**, **Nuovi iscritti**, **Consigli** e **Sole e luna**. Ogni scheda compare solo quando ha qualcosa da dire, quindi il primo giorno ne vedi alcune, e le altre appaiono al loro posto quando hanno qualcosa. Nella comunità globale non ci sono **I tuoi fagioli**, **I tuoi accordi** né **Decisioni**. **Richiede il tuo intervento** è sempre in alto e **La tua comunità** sempre in basso. L'app web dispone lo stesso ordine nelle sue colonne."
         },
         {
           "type": "ul",
@@ -1049,7 +1051,7 @@
             "**Sole e luna** chiede di chi usare la posizione prima di essere aggiunta: **La tua comunità** (la scelta consueta) o **La tua zona**.",
             "Una Home può contenere al massimo 24 schede. Quando è piena, l'elenco lo segnala, e devi rimuovere una scheda per aggiungerne un'altra.",
             "Le tue schede sono conservate sul tuo account, quindi ti seguono sugli altri tuoi telefoni e browser. Se il server della tua comunità non è ancora stato aggiornato, rimangono su questo telefono o in questo browser, e **Modifica home** dice \"Il server della tua comunità richiede un aggiornamento prima che le tue schede possano seguirti su altri dispositivi.\" Vengono inviate di nuovo ogni volta che apri la Home.",
-            "Se avevi già spostato o nascosto schede prima di questa modifica, la tua Home mantiene il tuo ordine, senza le schede che avevi nascosto. In caso contrario, vedi **Per iniziare** da sola, e toccare **Salta** o **Fine** nel tour ti assegna le cinque schede, o quelle che hai scelto (sopra). Se ti sei iscritto più di una settimana fa, la Home ti avvisa anche una volta, sotto **Per iniziare** la prima volta che si apre: \"La Home ora inizia con meno schede. Aggiungi una scheda recupera le altre.\""
+            "Se avevi già spostato o nascosto schede prima di questa modifica, la tua Home mantiene il tuo ordine, senza le schede che avevi nascosto. Altrimenti vedi l'elenco qui sopra."
           ]
         },
         {
@@ -1086,9 +1088,9 @@
             "**Una ricerca salvata:** annunci corrispondenti a parole da te scelte. Puoi averne fino a cinque. La sua prima riga è costituita dalle tue parole e dalla distanza, come \"uova · entro 5 km\". Poi compaiono fino a quattro annunci, ciascuno dei quali apre l'annuncio; **Vedi altro** apre il Mercato con le tue parole già inserite nella ricerca. Trova ciò che trova la ricerca del Mercato, quindi \"uova\" trova anche annunci con parole di significato molto simile. Quando nulla corrisponde lo segnala, ad esempio \"Nessun annuncio per uova entro 5 km al momento\". Una ricerca appena aggiunta o modificata senza connessione indica \"Mostra quando la tua comunità risponde\" finché il server della tua comunità non risponde. Per modificare le parole, tocca **…** poi **Impostazioni…**: la scheda rimane dove si trova.",
             "**I tuoi gruppi:** i tuoi gruppi e le tue chat, con il conteggio dei messaggi non letti.",
             "**Nuovi iscritti:** persone che si sono unite questa settimana. In una comunità locale mostra nomi e volti. Sulla comunità globale mostra solo un conteggio, per zona, e nessun nome.",
-            "**Il Polso:** post condivisi dai vicini da canali esterni come YouTube e blog, con le categorie con stella per prime. Tocca **Vedi tutti** per aprire The Pulse.",
+            "**Il Polso:** post condivisi dai vicini da canali esterni come YouTube e blog, con le categorie con stella per prime. Mostra fino a tre post dell'ultima settimana, e nessuno quando non è stato condiviso nulla. Nell'app web ognuno ha la sua miniatura, il titolo, chi l'ha condiviso e quando; sulle schede larghe (480 px e oltre), come riquadri due per riga. Tocca **Vedi tutti** per aprire il Polso. La Home di un nuovo membro lo ha, dopo **In arrivo**.",
             "**Sole e luna:** la luna di stasera e l'alba e il tramonto di oggi, in una sola riga, ad esempio \"🌔 Gibbosa crescente, 72% · Alba 6:12 · Tramonto 17:48\". Il telefono o il browser la calcola autonomamente: la scheda non chiede nulla al server della tua comunità. Usa la posizione della tua comunità, arrotondata a circa un chilometro, o la tua zona se la tua comunità non ha una posizione (sulla comunità globale è sempre la tua zona). Sulla comunità globale, il telefono può anche usare l'ultima posizione in cui si trovava, ma solo se hai già consentito all'app di usare la tua posizione: non lo chiede mai di sua iniziativa. Se hai inserito la tua città in **Trova la tua comunità**, il telefono usa quella. Per usare la tua zona anche dove la tua comunità ha una posizione, tocca **…** poi **Impostazioni…** e scegli **La tua zona**. Gli orari seguono l'orologio del tuo telefono o del tuo computer, così quando viaggi li vedi nel tuo fuso orario locale. La luna viene disegnata come appare da quel lato dell'equatore. Dove il sole non sorge o non tramonta oggi, lo segnala, come \"Sole presente tutto il giorno\" o \"Nessun tramonto oggi\". Se nessun luogo è noto, la scheda non compare, e **Modifica home** indica \"Nulla da mostrare per ora: nessun luogo noto.\" Un lettore di schermo la legge a parole, come \"Luna gibbosa crescente, illuminata al 72 percento. Alba 6:12. Tramonto 17:48.\"",
-            "**I tuoi fagioli:** il tuo saldo e la linea di credito (margine di spesa). Non presente sulla comunità globale. Lì il telefono mostra invece una scheda di esempio: a cosa servono i fagioli in una comunità locale, e **Vedi un mastro di esempio**. Arriva una volta completato o saltato il tour (mentre è presente **Per iniziare**, il passaggio del tour relativo al Mastro mostra l'esempio), e rimane finché non tocchi **Nascondi questa scheda**, anche dopo che **Primi passi** è scomparsa.",
+            "**I tuoi fagioli:** il tuo saldo e la linea di credito (margine di spesa). Non presente sulla comunità globale. Lì il telefono mostra invece una scheda di esempio: a cosa servono i fagioli in una comunità locale, e **Vedi un mastro di esempio**. Arriva una volta completato o saltato il tour (mentre è presente **Benvenuti**, il passaggio del tour relativo al Mastro mostra l'esempio), e rimane finché non tocchi **Nascondi questa scheda**, anche dopo che **Primi passi** è scomparsa.",
             "**Dalla tua comunità:** comunicazioni e avvisi da parte degli amministratori della tua comunità.",
             "**Fai crescere la tua comunità:** ti consente di invitare nuovi membri dopo la tua prima Offerta, dove gli inviti sono attivi. Non presente sulla comunità globale. Sul telefono, dove solo gli amministratori possono invitare, viene mostrata solo a un proprietario o amministratore. Nell'app web non compare affatto lì.",
             "**La tua comunità:** l'ultima scheda, intitolata con il nome della tua comunità (**La comunità globale** sulla comunità globale). Mostra il numero dei membri e gli scambi di questo mese; sulla comunità globale, i membri e quante comunità sono elencate. Contiene **Aggiungi una scheda** e **Modifica home**. Questa scheda rimane in fondo e non può essere spostata né rimossa."
@@ -1096,7 +1098,7 @@
         },
         {
           "type": "p",
-          "text": "Sul telefono, quando la tua comunità si è trasferita a un nuovo indirizzo, una scheda sopra tutte queste chiede se utilizzarlo: vedi \"Quando la tua comunità si sposta a un nuovo indirizzo\" in \"Più di una comunità\"."
+          "text": "Sul telefono, quando il tuo telefono è passato da solo a un altro indirizzo della tua comunità, una riga sopra tutte queste lo dice, una volta sola (ma non quando torna all'indirizzo principale): vedi \"Se la tua comunità cambia indirizzo\" in \"Più di una comunità\"."
         },
         {
           "type": "h2",
@@ -1109,7 +1111,7 @@
         {
           "type": "ul",
           "items": [
-            "**Richiede il tuo intervento**, **Per iniziare** e **La tua comunità**. **Per iniziare** ha invece **Salta**.",
+            "**Richiede il tuo intervento**, **Benvenuti** e **La tua comunità**. **Benvenuti** ha invece **Non ora**.",
             "**Come rientrare**, sul telefono. Ha la sua **✕**.",
             "**Trova la tua comunità**, durante i tuoi primi 30 giorni sulla comunità globale."
           ]
@@ -1149,7 +1151,7 @@
             "**＋ Aggiungi una scheda** viene per prima. Apre lo stesso elenco di **Aggiungi una scheda** sulla Home.",
             "Poi arrivano le schede sulla tua Home, nel tuo ordine. Ciascuna ha frecce su e giù e il proprio **…** (Impostazioni…, Sposta su, Sposta giù, Rimuovi). Una ricerca salvata è elencata con le sue parole, e da **Offerte** o **Richieste** quando cerca solo una delle due categorie, come \"uova\" o \"Richieste · uova\", quindi due ricerche sono due righe distinte.",
             "Una scheda che al momento non ha nulla da mostrare dice **Nulla da mostrare adesso**. **Consigli** indica **Hai visto tutti i suggerimenti** una volta che hai visto ogni consiglio, e **Sole e luna** indica **Nulla da mostrare per ora: nessun luogo noto.** finché non c'è un luogo da cui partire.",
-            "Tocca **Ripristina ai valori predefiniti** per tornare alle solite cinque schede.",
+            "**Ripristina ai valori predefiniti**, sotto l'ultima scheda, rimette l'elenco con cui inizia un nuovo membro (senza **Benvenuti**), poi le schede che hai creato tu, come una ricerca salvata, una chat o **I tuoi strumenti**, nel tuo ordine. La Home dice \"La Home è tornata com'era all'inizio.\" con **Annulla**, che riporta la Home che avevi prima.",
             "Non ci sono interruttori né elenchi nascosti: una scheda rimossa si trova in **Aggiungi una scheda**.",
             "Vengono elencate solo le schede che la tua comunità può mostrare, sul telefono e nell'app web. Ad esempio, l'elenco della comunità globale non include **I tuoi fagioli** o **I tuoi accordi**: lì, il Mastro e **I miei accordi** mostrano invece esempi da una comunità locale.",
             "**Richiede il tuo intervento** rimane sempre in alto, e **La tua comunità** rimane sempre in fondo.",
@@ -1235,7 +1237,7 @@
         },
         {
           "type": "p",
-          "text": "Nessun invito, ma una comunità vicino a te? Unisciti alla comunità globale, poi chiedi a quella comunità di farti entrare: qualunque dei suoi membri può farlo, oppure, in una comunità in cui invitano solo gli amministratori, i suoi amministratori. Vedi \"Trovare una comunità vicina\"."
+          "text": "Nessun invito, ma una comunità vicino a te? Unisciti alla comunità globale, poi chiedi a quella comunità di farti entrare: qualunque dei suoi membri può farlo, oppure, in una comunità in cui invitano solo gli amministratori, i suoi amministratori. Sei già membro altrove e hai chiesto dalla **Home** dell'app web? Anche la sua scheda di attesa ha **Avvisami quando rispondono**, e un sì compare nella campanella. Vedi \"Trovare una comunità vicina\"."
         },
         {
           "type": "p",
@@ -1538,6 +1540,24 @@
         {
           "type": "p",
           "text": "Rimani membro della comunità globale e puoi passare dall'una all'altra: vedi \"Più di una comunità\"."
+        },
+        {
+          "type": "h2",
+          "text": "Nell'app web"
+        },
+        {
+          "type": "p",
+          "text": "Puoi chiedere anche dalla scheda **Trova la tua comunità** nella **Home** dell'app web, e aspettare lì."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Mentre aspetti, la scheda di attesa ha **Avvisami quando rispondono**. Tocca **Avvisami**, e il tuo browser te lo chiede prima; poi **Ti avviseremo qui quando {name} risponderà.** La comunità a cui hai chiesto avvisa da sola questo browser, anche con la pagina chiusa, e nient'altro. La comunità in cui sei non conserva nulla della tua richiesta.",
+            "Su un iPhone funziona solo dalla schermata Home, e la scheda spiega come. Dove un browser non può essere avvisato, la scheda lo dice, con **Scarica l'app** per prima su un telefono; la Home controlla comunque la risposta ogni pochi minuti finché è aperta.",
+            "Toccare la notifica apre la **Home** su quella comunità nella scheda, con **Partecipa** e il suo nome. Una notifica che non viene da quella comunità non apre nulla e lo dice.",
+            "La campanella in alto mostra anche **🎉 {name} ha accettato.**, finché non la tocchi o non tocchi **Partecipa**. Toccarla apre lo stesso posto.",
+            "**Partecipa** apre la pagina della comunità in questo browser e porta con sé il tuo account: le stesse 12 parole. Quando la tua richiesta ha avuto risposta ed è stata usata, è annullata o non è più aperta, questo browser non viene più avvisato."
+          ]
         },
         {
           "type": "h2",
@@ -2630,19 +2650,17 @@
         },
         {
           "type": "h2",
-          "text": "Quando la tua comunità si sposta a un nuovo indirizzo"
+          "text": "Se la tua comunità cambia indirizzo"
         },
         {
           "type": "p",
-          "text": "Una comunità può trasferirsi a un nuovo indirizzo: ad esempio, dall'indirizzo IP del suo server (come 203.0.113.5) a un nome di dominio. Sul telefono, la Home mostra allora una scheda in alto: **Questa comunità si trova anche su beans.example.org. Vuoi usare questo indirizzo d'ora in poi?** Compare solo dopo che il telefono ha verificato con il server della comunità che il nuovo indirizzo appartiene alla stessa comunità."
+          "text": "Una comunità può rispondere a più di un indirizzo, e i suoi proprietari scelgono quale sia il suo indirizzo principale."
         },
         {
           "type": "ul",
           "items": [
-            "Tocca **Usa il nuovo indirizzo**. Il telefono si sposta lì con tutto ciò che conserva per quella comunità, inclusi i tuoi messaggi, e riapre la comunità, esattamente come quando cambi comunità.",
-            "Tocca **Non ora**, e la scheda lo riproporrà dopo 7 giorni. Il telefono non si sposta mai di propria iniziativa.",
-            "Se il nuovo indirizzo risponde come una comunità diversa, l'app dice **Questo telefono rimane dove si trova**, e mantiene l'indirizzo attuale. Se il controllo non può essere effettuato, dice **Non è cambiato nulla. Riprova tra poco.**",
-            "Se il vecchio indirizzo ha smesso di rispondere prima che il telefono venisse a conoscenza di quello nuovo, nulla può comunicare al telefono dove si è trasferita la comunità. Chiedi ai suoi proprietari il nuovo indirizzo, poi tocca il fagiolo, seleziona **Aggiungi una comunità** e digitalo lì."
+            "**Sul telefono non devi fare nulla.** Il tuo telefono controlla da solo gli indirizzi della tua comunità e passa a quello principale appena ha risposto con la chiave della tua comunità. Se l'indirizzo che usa il tuo telefono smette di rispondere, o non risponde più come la tua comunità, ne usa un altro che ha risposto con quella chiave e torna indietro appena il principale risponde. La Home lo dice in una riga, una volta sola. Se nessuno l'ha fatto, resta dov'è. Nient'altro cambia, nemmeno i tuoi messaggi.",
+            "**Nell'app web,** il tuo accesso appartiene all'indirizzo che hai aperto, quindi l'app web resta lì e continua a funzionare. Una riga discreta in alto indica l'indirizzo principale. Tocca **Aprila lì** per andarci, poi accedi lì con **Collega questo browser dal tuo telefono**, oppure con il tuo accesso o le tue 12 parole."
           ]
         },
         {
@@ -2916,6 +2934,18 @@
             "Il telefono mostra quindi **quattro cifre**. Digitali sul computer e premi **Conferma**. Il tuo account passa al computer solo dopo questo passaggio. Tre tentativi errati e non viene inviato nulla: crea un nuovo codice. Non leggere mai le cifre ad alta voce e non inviarle a nessuno.",
             "Se il telefono segnala che l'app è obsoleta, aggiorna l'app BeanPool su di esso, poi scansiona un nuovo codice."
           ]
+        },
+        {
+          "type": "h2",
+          "text": "Notifiche"
+        },
+        {
+          "type": "p",
+          "text": "L'app web può dirti cosa è successo, come il telefono: gli stessi avvisi, con gli stessi interruttori. Attivali in **Impostazioni**, poi **Notifiche**, nella prima riga, **Su questo dispositivo**. Il tuo browser te lo chiede prima, a quel tocco. Il browser di un computer viene avvisato finché è in esecuzione, Safari su un Mac e il browser di un telefono anche da chiuso, e un iPhone solo dalla schermata Home. Dove un browser non può essere avvisato, la campanella in alto elenca comunque cosa è successo, e nel browser di un telefono **Scarica l'app** viene per prima. Vedi \"Notifiche\"."
+        },
+        {
+          "type": "p",
+          "text": "Hai chiesto a un'altra comunità di farti entrare, dalla scheda **Trova la tua comunità** nella **Home**? La sua scheda di attesa ha **Avvisami quando rispondono**, e quella comunità avvisa da sola questo browser della sua risposta. Toccare la notifica, o **🎉 {name} ha accettato.** nella campanella, apre la **Home** su quella comunità, con **Partecipa**. Vedi \"Trovare una comunità vicina\"."
         },
         {
           "type": "h2",
@@ -3543,6 +3573,158 @@
       ]
     },
     {
+      "slug": "bills",
+      "title": "Fatture",
+      "summary": "Chiedere a qualcuno di pagarti dei fagioli per qualcosa. Una fattura non si paga mai da sola: l'altra persona sceglie se pagare. Per ora, una fattura può accompagnare un invito.",
+      "sourceHash": "c53eee0e25384e01",
+      "source-hash": "c53eee0e25384e01",
+      "section": "market",
+      "related": [
+        "joining",
+        "standing-deals",
+        "credit-line",
+        "a-deal-step-by-step",
+        "blocking",
+        "reporting"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Che cos'è una fattura"
+        },
+        {
+          "type": "p",
+          "text": "Una fattura chiede a un membro di pagarti dei fagioli. Dice da chi arriva, a cosa serve e quanti fagioli. **Una fattura non si paga mai da sola. Non viene mai preso nulla da solo.** La persona a cui arriva sceglie se pagarla e può dire no."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**A cosa serve:** da 3 a 80 caratteri, con parole tue.",
+            "**Quanti fagioli:** più di 0, e al massimo 2.000.",
+            "Non è un accordo. Nulla viene tenuto in custodia, non c'è nessuna recensione, e una fattura pagata non fa crescere la linea di credito di nessuno. Fiducia e credito si guadagnano sul Mercato, con gli accordi."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "BeanPool e la tua comunità non inviano mai fatture. Una fattura riporta sempre il nome del membro che l'ha inviata."
+        },
+        {
+          "type": "h2",
+          "text": "Le fatture nell'app oggi"
+        },
+        {
+          "type": "p",
+          "text": "Per ora, l'unico posto da cui inviare una fattura è un invito: puoi aggiungere una fattura per la persona che inviti (sotto). Chi entra non può ancora vedere la fattura nell'app, quindi non può ancora nemmeno pagarla. La fattura resta in attesa. Vedi \"Prossimamente\" in fondo a questa pagina."
+        },
+        {
+          "type": "h2",
+          "text": "Aggiungere una fattura a un invito"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Apri **Inviti**: sul telefono, la persona con un più in alto a destra; nella web app, **Persone**, poi **Inviti**. Vedi \"Entrare in BeanPool\".",
+            "Sotto la nota (e sotto **Garantisci**, se garantisci per le persone), tocca **Aggiungi una richiesta di pagamento per questa persona (facoltativa)**. Si aprono due caselle: **A cosa serve?** e **Quanti fagioli?**",
+            "Sotto c'è scritto quanto riceveresti, ad esempio **Ricevi 59,10 di 60 fagioli: l'1,5% va alla comunità.**, e **La persona sceglie se pagare, una volta entrata. Non viene preso nulla da solo.**",
+            "Tocca **Genera biglietto** (nella web app, **Genera nuovo invito**). La fattura accompagna l'invito solo finché la sezione a comparsa è aperta: chiudila e l'invito parte senza fattura. Quello che hai scritto resta, nel caso la riaprissi.",
+            "Una fattura per invito. Una fattura non può andare su un biglietto creato senza connessione. Se non torna nessuna risposta, l'app dice che non si sa se l'invito sia stato creato, e **Riprova con la stessa fattura quando sei online: se è stato creato, riceverai quell'invito, non un secondo.**",
+            "Sul telefono, un invito per un nome dell'elenco dei nomi non ha la sezione fattura."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Cosa vede la persona.** Quando condividi l'invito, il messaggio dice **Rob ti ha mandato anche una fattura da pagare in fagioli una volta dentro.** Non dice mai quanto. Entrare non mostra mai la fattura e non la aspetta mai: nulla nell'ingresso la chiede."
+        },
+        {
+          "type": "p",
+          "text": "**Finché nessuno ha usato l'invito.** In **In attesa**, l'invito dice **richiesta di 60 fagioli**. Se lo revochi, l'app dice **Chi ha il link non potrà usarlo, e la richiesta di pagamento che lo accompagnava viene ritirata.** Un invito che nessuno usa nei suoi 30 giorni scade, e la sua fattura scade con lui."
+        },
+        {
+          "type": "p",
+          "text": "**Quando la persona entra.** La fattura diventa sua dal momento in cui entra con quell'invito, e aspetta 30 giorni da quel giorno. Una garanzia sullo stesso invito le dà credito, ma non può pagare la tua fattura: una prima fattura tua può essere pagata solo con fagioli che la persona possiede, finché voi due non avete concluso un accordo (vedi sotto)."
+        },
+        {
+          "type": "h2",
+          "text": "Pagare una fattura"
+        },
+        {
+          "type": "p",
+          "text": "Queste sono le regole che il server della tua comunità applica a ogni fattura."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Pagare sposta i fagioli subito e per sempre. Non si può annullare.",
+            "La commissione comunitaria dell'1,5% viene tolta da ciò che riceve chi ha inviato, come in qualsiasi accordo. Una fattura da 60 fagioli ne dà 59,10 a chi l'ha inviata, e 0,90 vanno ai Beni comuni della tua comunità.",
+            "**Una prima fattura usa fagioli che possiedi.** Se tu e chi l'ha inviata avete concluso un accordo su un annuncio (pagando l'uno o l'altra), oppure avete un accordo permanente in corso, puoi pagare la sua fattura con la tua linea di credito, fin dove la aprono le tue Offerte attive (vedi \"Linea di credito\"). Altrimenti, una fattura di quella persona può essere pagata solo con fagioli che possiedi: non può mai portarti sotto zero.",
+            "Dire no è silenzioso. Chi ha inviato non viene avvisato: la sua fattura risulta \"non pagata\" finché non scade.",
+            "Una fattura aspetta 30 giorni da quando ti arriva, poi scade. Finché non è pagata, chi l'ha inviata può ritirarla.",
+            "L'app non ti ricorda mai una fattura. Una fattura di qualcuno che non hai mai aggiunto, a cui non hai mai scritto e con cui non hai mai scambiato non genera nessun avviso e non aumenta nessun conteggio.",
+            "Una fattura di qualcuno che hai bloccato non ti viene mai mostrata e non può essere pagata.",
+            "Se uno dei due account viene eliminato, o rimosso dalla comunità, le fatture tra voi terminano e nulla viene pagato."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Limiti"
+        },
+        {
+          "type": "p",
+          "text": "Perché nessuno sommerga le persone di fatture, in qualsiasi arco di 24 ore un membro può inviarne:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "10;",
+            "di queste, 3 a persone con cui non ha mai concluso un accordo. Una fattura su un invito è una di queste 3."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "E in qualsiasi momento:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "3 fatture a una stessa persona in 30 giorni che non siano pagate. Conta anche una a cui è stato detto no, e anche una ritirata, così il limite non ti dice mai che una fattura è stata rifiutata.",
+            "20 fatture inviate che non siano pagate."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Oltre un limite, il server dice quando potrai inviarne altre, ad esempio **Hai inviato 10 fatture oggi. Altre dal 16 nov, 14:30 UTC.** I limiti di un'impresa sono dieci volte quelli di un membro."
+        },
+        {
+          "type": "p",
+          "text": "Se tre membri diversi segnalano le fatture di una persona entro 7 giorni, le sue fatture vengono messe in attesa: non può inviarne, e nessuna delle sue può essere pagata, finché i proprietari o gli amministratori non hanno esaminato le segnalazioni. I proprietari vengono avvisati."
+        },
+        {
+          "type": "h2",
+          "text": "Da sapere"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Imprese.** Un'impresa non può ancora pagare fatture, quindi nessuno può inviargliene una.",
+            "**Dove ci sono le fatture.** Le fatture hanno bisogno dei fagioli. La comunità globale e una comunità senza fagioli non hanno fatture, e **Aggiungi una richiesta di pagamento per questa persona** non compare."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Prossimamente"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Inviare una fattura a qualsiasi membro, dal suo profilo o dal tuo lato di un accordo permanente.",
+            "Vedere le fatture che ti sono state inviate e quelle che hai inviato, in **I tuoi accordi**.",
+            "Pagare una fattura, dirle no, bloccare chi l'ha inviata o segnalarla, con una riga che dice dove sarebbe il tuo saldo dopo il pagamento.",
+            "Una riga sotto **Richiede il tuo intervento** per una fattura che ti aspetta."
+          ]
+        }
+      ]
+    },
+    {
       "slug": "when-a-deal-goes-wrong",
       "title": "Se un accordo va storto",
       "summary": "Annullare un accordo e cosa succede quando non si riesce a trovare un'intesa.",
@@ -3935,7 +4117,7 @@
           "type": "ul",
           "items": [
             "Da un profilo: apri il suo profilo e tocca **Invia messaggio**. Lì puoi anche aggiungere la persona come amica.",
-            "Da **Parla**: tocca il pulsante con la matita, poi trova la persona per nome. Nella comunità globale, Nuovo messaggio elenca le persone con cui hai fatto scambi e i tuoi amici. Per trovare chiunque altro, digita almeno 2 lettere del suo nome.",
+            "Da **Parla**: tocca il pulsante con la matita, poi trova la persona per nome. Nella comunità globale, Nuovo messaggio elenca le persone con cui hai fatto scambi e i tuoi amici. Per trovare chiunque altro, digita almeno 2 lettere del suo nome. Per scrivere a qualcuno che appartiene a un'altra comunità, vedi \"Persone di altre comunità\".",
             "Dall'elenco dei membri: **Parla**, poi **Persone**, e tocca 💬 accanto al nome di un membro in **Comunità** o **Amici**.",
             "Da un annuncio: tocca **Messaggio** e il nome della persona."
           ]
@@ -4051,12 +4233,336 @@
       ]
     },
     {
+      "slug": "voice-messages",
+      "title": "Messaggi vocali",
+      "summary": "Registra un messaggio invece di scriverlo, in una chat con una persona o nella chat protetta di un gruppo. Dove puoi inviarlo, come ascoltarlo, per quanto tempo lo conserva il server e che cosa resta privato.",
+      "help": "Tieni premuto il microfono per registrare e rilascia per inviare. Scorri a sinistra per annullare, in alto per bloccare. Fino a 3 minuti. Resta 30 giorni.",
+      "sourceHash": "2d16565dd0af8fbe",
+      "source-hash": "2d16565dd0af8fbe",
+      "section": "talk",
+      "related": [
+        "messages",
+        "groups",
+        "reporting",
+        "notifications",
+        "privacy",
+        "forum"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Dove puoi inviarlo"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**In una chat con una persona**, quando è una chat normale: non finché il tuo primo messaggio è ancora una richiesta di messaggio.",
+            "**Nella chat di un gruppo**, dove è protetta da un capo all'altro.",
+            "Sul telefono, e nell'app web con Chrome, Edge e Safari."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Non si possono inviare messaggi vocali nelle chat degli eventi o delle imprese (il server della comunità può leggerle), in una richiesta di messaggio, nel forum, né in una chat con qualcuno di un'altra comunità. Il microfono compare solo dove il server della tua comunità accetta i messaggi vocali: un server più vecchio non li accetta, e allora non c'è il microfono. Se questo cambia mentre registri, la registrazione viene conservata e la casella dice \"Questa comunità non accetta ancora messaggi vocali. Non è stato inviato nulla.\""
+        },
+        {
+          "type": "p",
+          "text": "Un messaggio vocale che qualcuno ti invia in una richiesta di messaggio appare come \"🎤 Messaggio vocale: visibile quando accetti\". Non viene scaricato finché non accetti."
+        },
+        {
+          "type": "h2",
+          "text": "Registrare sul telefono"
+        },
+        {
+          "type": "p",
+          "text": "Quando la casella è vuota, il pulsante di invio è un microfono."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Tienilo premuto per registrare e rilascia per inviare.** Il microfono diventa rosso e un orologio scorre mentre registri.",
+            "**Scorri a sinistra per annullare** (\"Scorri per annullare\"). Non viene inviato nulla.",
+            "**Scorri in alto per bloccare**, e puoi rilasciare. Tocca stop, poi riascoltalo, eliminalo con il cestino o invialo.",
+            "Meno di un secondo non invia nulla, e \"Tieni premuto per registrare\" compare sopra la casella.",
+            "Una registrazione può durare fino a 3 minuti. A 3:00 si ferma da sola e aspetta che tu la invii.",
+            "Con uno screen reader attivo, o con il testo a 1.5 volte o più grande, non c'è nulla da tenere premuto: tocca per iniziare (**Registra un messaggio vocale**), poi tocca stop."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "La prima volta, tenere premuto il microfono chiede solo al telefono di lasciare usare il microfono a BeanPool. Non lo chiede mai prima. Se il microfono è disattivato per BeanPool, l'app dice \"Il microfono è disattivato per BeanPool\" con **Apri Impostazioni**."
+        },
+        {
+          "type": "p",
+          "text": "Passare a un'altra app interrompe una registrazione e la conserva perché tu la invii o la elimini: non viene mai inviata da sola. Uscire dalla chat scarta una registrazione che non hai inviato. Se un messaggio vocale non può essere inviato, l'app dice \"Messaggio vocale non inviato\" e conserva la registrazione, così puoi riprovare."
+        },
+        {
+          "type": "h2",
+          "text": "Registrare nell'app web"
+        },
+        {
+          "type": "p",
+          "text": "Clicca il microfono per iniziare e ferma quando hai finito. Poi riascolta, elimina o invia. Il primo clic chiede al browser di lasciare usare il microfono al sito. Se il browser rifiuta, l'app web dice \"Il microfono è disattivato per questo sito. Consentilo nelle impostazioni del sito del browser, poi riprova.\" Meno di un secondo non invia nulla: \"Troppo breve per essere inviato. Registra per almeno un secondo.\""
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Firefox** può riprodurre i messaggi vocali ma non registrarli. Al suo posto l'app web dice \"Questo browser non può registrare messaggi vocali. Chrome, Edge, Safari e l’app del telefono sì.\"",
+            "**La pagina di una comunità aperta con http semplice**, come su una rete domestica, non può registrare nemmeno lei: \"A questo indirizzo non si possono registrare messaggi vocali. L’app del telefono sì.\""
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Ascoltare"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Tocca riproduci. Trascina lungo l'onda per spostarti.",
+            "Il pulsante della velocità passa per 1×, 1.5×, 2×, e ricorda la tua scelta.",
+            "Quando uno finisce, parte da solo il messaggio vocale subito successivo nella chat, se non è tuo e non l'hai già ascoltato. Ne parte uno solo alla volta.",
+            "Sul telefono suona dall'altoparlante, anche quando il telefono è in modalità silenziosa. Si ferma quando esci dalla chat o passi a un'altra app. Nell'app web si ferma quando esci dalla chat.",
+            "Nessuno viene avvisato che hai ascoltato. Le due spunte blu dicono ancora che un messaggio è stato letto."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sul telefono, l'elenco delle tue chat mostra \"🎤 Messaggio vocale\"; lo mostrano anche una scheda chat in Home e una risposta citata, in entrambe le app. Un avviso dice solo \"Hai un nuovo messaggio.\" (in un gruppo, \"Nuovo messaggio in uno dei tuoi gruppi.\")."
+        },
+        {
+          "type": "p",
+          "text": "I messaggi vocali non si possono modificare. Puoi eliminarne uno tuo, come qualsiasi messaggio: vedi \"Messaggi\"."
+        },
+        {
+          "type": "p",
+          "text": "Se un messaggio vocale non parte, dice perché: \"Questo messaggio vocale non può essere riprodotto.\" (nell'app web, \"Questo messaggio vocale non può essere riprodotto in questo browser.\" dove il browser non sa riprodurre il suono), oppure \"Messaggio vocale non disponibile. Tocca per riprovare.\""
+        },
+        {
+          "type": "h2",
+          "text": "Per quanto tempo viene conservato"
+        },
+        {
+          "type": "p",
+          "text": "Il server della tua comunità conserva un messaggio vocale per 30 giorni, poi elimina il suono. Il messaggio resta nella chat."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Sul telefono**, i suoni che hai inviato o ascoltato vengono conservati sul telefono, fino a 200 MB, e i più vecchi escono per primi. Un messaggio vocale che hai ascoltato lì si riproduce ancora dopo i 30 giorni.",
+            "**Nell'app web**, nel browser non viene conservato nulla. Dopo 30 giorni, e su un telefono che non l'ha mai ascoltato, il messaggio dice \"Questo messaggio vocale non è più sul server.\"",
+            "Un messaggio vocale segnalato nella chat di un gruppo viene conservato per i moderatori finché la segnalazione è in attesa."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "I messaggi vocali contano nelle foto che puoi inviare in un giorno (100 MB al giorno, a meno che la tua comunità fissi un'altra quantità). Oltre quel limite, l'app dice \"Oggi hai condiviso molte foto. Riprova domani.\""
+        },
+        {
+          "type": "h2",
+          "text": "Che cosa è privato"
+        },
+        {
+          "type": "p",
+          "text": "Un messaggio vocale viene protetto sul tuo telefono o nel tuo browser prima di essere inviato, con le stesse chiavi di una foto in quella chat, e firmato da te. Il server della tua comunità non può ascoltarlo. Sa quanto è grande, il che indica più o meno quanto dura, e chi l'ha inviato a chi, e quando. La sua durata e la sua onda sono dentro la protezione."
+        },
+        {
+          "type": "p",
+          "text": "Puoi segnalare un messaggio vocale come qualsiasi messaggio (vedi \"Segnalare un problema\"). I moderatori della tua comunità non possono ancora riprodurre in Impostazioni un messaggio vocale segnalato: vedono che è stato segnalato, chi l'ha inviato e il tuo motivo."
+        },
+        {
+          "type": "p",
+          "text": "Eliminare il tuo account elimina dal server della tua comunità ogni messaggio vocale che hai inviato. Vedi \"Lasciare o eliminare l'account\"."
+        }
+      ]
+    },
+    {
+      "slug": "forum",
+      "title": "Il forum",
+      "summary": "Argomenti con un titolo e le risposte sotto, divisi in sezioni, per i membri della tua comunità. Dove si trova, come pubblicare, il primo argomento di chi è nuovo nella comunità globale, seguire un argomento e chi può leggerlo.",
+      "help": "Argomenti e risposte della tua comunità. Tocca Forum in alto in Chat. Il suo server conserva le parole: non è protetto come una chat con una sola persona.",
+      "sourceHash": "eabd0557b9c4d296",
+      "source-hash": "eabd0557b9c4d296",
+      "section": "talk",
+      "related": [
+        "messages",
+        "notifications",
+        "reporting",
+        "blocking",
+        "global-community-limits",
+        "what-the-admins-can-see",
+        "voice-messages"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Dove si trova"
+        },
+        {
+          "type": "p",
+          "text": "Tocca **Chat** nella riga delle schede. Dove la tua comunità ha un forum, la parte alta di **Chat** è un selettore: **Chat** e **Forum**. **Chat** contiene i tuoi messaggi e i tuoi gruppi, come prima. **Forum** è il forum. Dove i proprietari della tua comunità hanno disattivato il forum, o il suo server è più vecchio, non c'è il selettore e **Chat** appare come sempre. È uguale sul telefono e nell'app web."
+        },
+        {
+          "type": "p",
+          "text": "Ogni comunità ha un forum, a meno che i suoi proprietari lo disattivino, in Impostazioni sotto **Impostazioni principali**. Quando lo fanno, i suoi argomenti vengono conservati per quando sarà di nuovo attivo, e i membri ricevono un avviso in Home: \"I proprietari della tua comunità hanno cambiato il suo funzionamento: il forum è disattivato. I suoi argomenti vengono conservati per quando sarà di nuovo attivo.\""
+        },
+        {
+          "type": "p",
+          "text": "Sul telefono puoi anche aggiungere una scheda **Forum** alla Home con **Aggiungi una scheda**: mostra gli argomenti più recenti, con **Apri il forum ›**. L'app web non ha ancora la scheda Forum."
+        },
+        {
+          "type": "p",
+          "text": "Se questo telefono è entrato anche nella comunità globale, il forum di ciascuna delle tue altre comunità mostra **Forum mondiale ›**. Toccalo per passare al forum della comunità globale. L'app web non ha questa riga."
+        },
+        {
+          "type": "h2",
+          "text": "Sezioni e argomenti"
+        },
+        {
+          "type": "p",
+          "text": "Un forum ha delle sezioni, e ogni argomento sta in una di esse. **Tutte le sezioni**, in alto, sceglie la sezione da mostrare, o tutte. Gli argomenti fissati vengono per primi, poi l'argomento con la risposta più recente. Ogni argomento mostra quante risposte ha, e **Nuove risposte** segna un argomento che segui e che ha risposte che non hai letto."
+        },
+        {
+          "type": "p",
+          "text": "Il forum della comunità globale inizia con queste sezioni: **Novità da BeanPool**, **Presentati**, **Avvia una comunità vicino a te**, **Competenze e consigli pratici** e **Idee per BeanPool**. In **Novità da BeanPool** solo i proprietari e gli amministratori avviano argomenti; chiunque può rispondere. Il forum di una comunità locale inizia con **Generale** e **Idee per la nostra comunità**."
+        },
+        {
+          "type": "h2",
+          "text": "Avviare un argomento"
+        },
+        {
+          "type": "p",
+          "text": "Tocca **＋ Nuovo argomento**. Scegli una **Sezione**, scrivi un **Titolo** (fino a 100 caratteri) e **Cosa vuoi dire?** (fino a 5000) e, se vuoi, un **Luogo, a parole (facoltativo)** come \"vicino al municipio\" (fino a 80 caratteri). Un luogo è solo parole: non è mai un segnaposto sulla mappa. Puoi aggiungere fino a 3 foto, ridotte a 800 px al massimo sul lato più lungo. Poi tocca **Pubblica argomento**."
+        },
+        {
+          "type": "h2",
+          "text": "Rispondere"
+        },
+        {
+          "type": "p",
+          "text": "Apri un argomento e scrivi in **Scrivi una risposta…** in basso, fino a 3000 caratteri, poi tocca **Invia**. Il pulsante foto aggiunge fino a 3 foto (**📎** nell'app web). Le risposte sono elencate sotto l'argomento nell'ordine in cui sono state scritte, 30 alla volta: **Mostra altre risposte** porta le successive."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Rispondere a una risposta:** tocca **⋯** su di essa, poi **Rispondi**. La tua risposta la cita, come in una chat. **Non citare** toglie la citazione.",
+            "**Menzionare qualcuno:** scrivi **@** e il suo nome, fino a 5 persone per post.",
+            "**Link:** un indirizzo web in un post si può toccare, fino a 5 per post.",
+            "**Sul telefono**, una risposta che non hai inviato resta nella casella, con la sua citazione e le sue foto, la prossima volta che apri l'argomento."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ogni membro può avviare fino a 10 argomenti e scrivere fino a 100 risposte in qualsiasi arco di 24 ore. I proprietari e gli amministratori hanno invece il limite della propria comunità. I post che hai rimosso contano comunque."
+        },
+        {
+          "type": "p",
+          "text": "Nel forum non ci sono messaggi vocali."
+        },
+        {
+          "type": "h2",
+          "text": "Il menu di un post"
+        },
+        {
+          "type": "p",
+          "text": "Tocca **⋯** su un post per **Rispondi**, **Copia**, **Segnala**, **Blocca** e il nome della persona, e sui tuoi post **Rimuovi**."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Rimuovi** chiede prima: \"Rimuovere questo post? Le sue parole e le sue foto spariscono per tutti.\" Il post poi riporta **Rimosso da chi l’ha scritto**.",
+            "Rimuovere il post di apertura del tuo argomento: se nessun altro ha risposto, sparisce l'intero argomento. Se altre persone hanno risposto, spariscono il titolo e le parole iniziali, riporta **Un argomento rimosso**, viene chiuso e le loro risposte restano.",
+            "Le app non hanno ancora **Modifica**. Per cambiare quello che hai scritto, rimuovilo e scrivilo di nuovo."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Il **⋯** in alto in un argomento ha **Silenzia questo argomento** e **Chiudi questo argomento**. Un argomento può essere chiuso da chi l'ha scritto, da un proprietario o da un amministratore. Un argomento chiuso si può ancora leggere, e riporta \"Questo argomento è chiuso, quindi non accetta nuove risposte.\""
+        },
+        {
+          "type": "h2",
+          "text": "Seguire un argomento"
+        },
+        {
+          "type": "p",
+          "text": "Segui un argomento quando lo avvii o rispondi al suo interno. La campanella in alto in un argomento segue un argomento che hai solo letto (**Segui questo argomento**), e toccarla di nuovo smette di seguirlo (**Segui già: tocca per smettere**). **Silenzia questo argomento** tiene tranquillo un argomento in cui sei presente."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Una risposta in un argomento che segui crea una riga nella tua campanella e un avviso: \"C'è una nuova risposta in un argomento che segui.\" Altre risposte si aggiungono alla stessa riga finché non apri l'argomento, così un argomento molto vivace non riempie i tuoi avvisi. Una risposta avvisa al massimo 200 di chi segue un argomento, a partire da chi è stato attivo più di recente.",
+            "Quando qualcuno ti menziona, l'avviso dice \"Qualcuno ti ha menzionato nel forum.\", al massimo una volta all'ora dalla stessa persona.",
+            "Questi avvisi hanno un interruttore proprio: **Forum** (\"Risposte negli argomenti che segui, menzioni e primi argomenti\") nelle impostazioni delle notifiche, sul telefono e nell'app web. Vedi \"Notifiche\"."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Cercare"
+        },
+        {
+          "type": "p",
+          "text": "**Cerca nel forum** trova gli argomenti e le risposte che contengono tutte le parole che hai scritto, dai più recenti. Puoi cercare fino a 100 volte in qualsiasi arco di 24 ore. La ricerca non mostra mai un post rimosso o nascosto, un argomento che aspetta una prima revisione, né post di qualcuno che hai bloccato."
+        },
+        {
+          "type": "h2",
+          "text": "Novità nella comunità globale: il tuo primo argomento"
+        },
+        {
+          "type": "p",
+          "text": "Nella comunità globale un account nuovo parte con calma:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Puoi rispondere subito.",
+            "Il tuo primo argomento aspetta che un moderatore lo guardi prima che qualcun altro lo veda. Il modulo lo dice: \"Un moderatore fa una prima revisione del tuo primo argomento prima che compaia.\", con quante ore ci vogliono di solito, calcolate sulle ultime 20 prime revisioni. Mentre aspetta, il forum mostra \"Il tuo primo argomento “…” è in attesa di una prima revisione.\", con **Ritiralo** per riprenderlo. Può aspettare un solo argomento alla volta.",
+            "Quando un moderatore lo pubblica, la tua campanella dice: \"Il tuo primo argomento “…” è nel forum. Da ora in poi i tuoi argomenti vengono pubblicati subito.\" Se non lo pubblicano, ti viene detto perché, mai chi ha guardato. Se nessuno lo guarda entro 30 giorni, ti torna indietro, e puoi avviarlo di nuovo.",
+            "Finché il tuo account è nuovo, le foto vanno solo in quel primo argomento, dove un moderatore le vede per prime. I link nei tuoi post appaiono come semplice testo, e menzionare qualcuno non glielo segnala.",
+            "Puoi avviare 2 argomenti e scrivere 10 risposte in qualsiasi arco di 24 ore (1 e 5 se hai aderito con le 12 parole)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Il tuo account smette di essere nuovo quando passano i suoi primi giorni (72 ore e 3 post ancora online; 7 giorni se hai aderito con le 12 parole), quando un moderatore ha pubblicato uno dei tuoi argomenti, o quando ti viene dato un ruolo. I post del forum ancora online contano tra quei post. In una comunità locale non ci sono prime revisioni: ogni argomento viene pubblicato subito."
+        },
+        {
+          "type": "p",
+          "text": "Chi ha il ruolo di proprietario, amministratore o moderatore nella comunità globale vede **In attesa di una prima revisione** con un numero in alto nel forum. Aprilo e tocca **OK, pubblicalo**, oppure **No** e poi il motivo (**Perché no?**): **Spam o truffa**, **Contenuto offensivo**, **Fuorviante**, **Pericoloso o illegale** o **Contro le regole di questa comunità**, poi **Rifiuta**."
+        },
+        {
+          "type": "h2",
+          "text": "Chi può leggerlo"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Il forum di una comunità locale** è per i suoi membri. Nessun altro può leggerlo.",
+            "**Il forum della comunità globale** oggi possono leggerlo i membri della comunità globale. Prima del tuo primo post lì, un messaggio dice \"Chiunque sul web può leggere questo forum, con il tuo nome. Non la tua foto, la tua zona o il tuo profilo.\", con **Pubblica** e **Non ora**. Le pagine del forum sul web non sono ancora fatte: te lo diciamo adesso, perché nulla di ciò che scrivi diventi pubblico a sorpresa quando arriveranno. Il server non accetta nessun primo post finché non l'hai visto.",
+            "**Non è protetto come una chat con una sola persona.** Come il Mercato, il server della tua comunità conserva le parole e le foto, e chi lo gestisce può leggerle. I proprietari, gli amministratori e i moderatori della tua comunità possono leggere tutte le sezioni.",
+            "Non vedi mai i post di qualcuno che hai bloccato. Un suo argomento che avevi aperto dice \"Hai bloccato {name}, quindi il suo argomento non compare più per te.\" con il suo nome. Vedi \"Bloccare qualcuno\".",
+            "Eliminare il tuo account toglie le parole e le foto da ogni post che hai scritto; ciascuno poi riporta **Rimosso da chi l’ha scritto**. Vedi \"Lasciare o eliminare l'account\"."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Segnalare un post"
+        },
+        {
+          "type": "p",
+          "text": "Tocca **⋯** sul post, poi **Segnala**. \"I moderatori della comunità vedono questo post e il tuo motivo.\" I motivi sono gli stessi di ogni altro posto. Vedi \"Segnalare un problema\"."
+        },
+        {
+          "type": "p",
+          "text": "Nella comunità globale, un post segnalato da abbastanza persone viene nascosto finché un moderatore non lo guarda; gli altri leggono **Nascosto mentre i moderatori controllano**. Poi un moderatore lo rimuove, e riporta **Rimosso da un moderatore**, oppure lo mostra di nuovo. Se è un tuo post, ti viene detto ogni passaggio, e il motivo se viene rimosso. Un account che ha tre post rimossi dai moderatori entro 30 giorni viene silenziato, dove la comunità usa il silenziamento automatico: mentre è silenziato non può avviare argomenti né rispondere, ma può ancora rimuovere o chiudere i propri."
+        }
+      ]
+    },
+    {
       "slug": "groups",
       "title": "Gruppi",
       "summary": "I tuoi gruppi e le loro chat, conversare, creare un gruppo, invitare persone, entrare su invito e le votazioni interne del gruppo.",
       "help": "I tuoi gruppi e le chat. Crea un gruppo, invita persone o aprine uno per parlare e votare insieme.",
-      "sourceHash": "5093ecbc7c68e8dc",
-      "source-hash": "5093ecbc7c68e8dc",
+      "sourceHash": "7669768827172c66",
+      "source-hash": "7669768827172c66",
       "section": "talk",
       "related": [
         "messages",
@@ -4087,7 +4593,7 @@
         },
         {
           "type": "p",
-          "text": "Tocca **Parla**, poi **Gruppi**. Ogni gruppo di cui fai parte è elencato lì, dal messaggio più recente, insieme ai progetti che guidi o a cui collabori (🎯), alle imprese di cui sei custode (🥖) e agli eventi che organizzi o a cui partecipi (📅). La chat di un'impresa è la sua discussione pubblica: qualsiasi membro della tua comunità può leggerla. Vedi \"Messaggi\". Ciascuna mostra il suo ultimo messaggio e quanti messaggi non hai ancora letto. In una chat crittografata la riga mostra chi ha scritto per ultimo e **🔒 Messaggio**, non il testo."
+          "text": "Tocca **Chat**, poi **Gruppi**. Ogni gruppo di cui fai parte è elencato lì, dal messaggio più recente, insieme ai progetti che guidi o a cui collabori (🎯), alle imprese di cui sei custode (🥖) e agli eventi che organizzi o a cui partecipi (📅), una volta che qualcuno ha scritto nella chat dell'evento. La chat di un'impresa è la sua discussione pubblica: qualsiasi membro della tua comunità può leggerla. Vedi \"Messaggi\". Ciascuna mostra il suo ultimo messaggio e quanti messaggi non hai ancora letto. In una chat crittografata la riga mostra chi ha scritto per ultimo e **🔒 Messaggio**, non il testo."
         },
         {
           "type": "ul",
@@ -4099,7 +4605,15 @@
         },
         {
           "type": "p",
-          "text": "Sul telefono, lo stesso elenco si trova in **Beni Comuni**, sotto **Gruppi**, come **I tuoi gruppi**, senza i numeri dei non letti. Apre le medesime chat."
+          "text": "Sul telefono, **Beni comuni** mostra **I tuoi** in cima a **Gruppi**: prima le imprese e i progetti di cui sei custode (con un pulsante **Gestisci** per mandarli avanti), poi i gruppi di cui fai parte, che aprono le medesime chat."
+        },
+        {
+          "type": "h2",
+          "text": "Cerchie di zona"
+        },
+        {
+          "type": "p",
+          "text": "Nella comunità globale, l'app crea da sola un tipo di gruppo: una **place circle** (cerchia di zona), per le persone in attesa vicino allo stesso luogo che hanno detto che aiuterebbero ad avviare una comunità. Solo i suoi membri possono vederla, e il suo nome, lo scopo e chi può unirsi restano come sono. Vedi \"Trovare una comunità vicina\"."
         },
         {
           "type": "h2",
@@ -4108,21 +4622,22 @@
         {
           "type": "ul",
           "items": [
-            "Sul telefono, in **Parla**, sotto **Gruppi**, tocca **Nuovo gruppo**. Oppure in **Beni Comuni**, sotto **Gruppi**, tocca il pulsante rotondo **+**. Entrambi aprono lo stesso modulo **Crea un gruppo**. (Selezionando la scheda **Progetti** o **Imprese**, il tasto **+** avvia invece un progetto o un'impresa.)",
-            "Nella web app, apri **Beni Comuni**, poi **Gruppi**, e tocca **+ Crea gruppo**. Rimani successivamente in **Beni Comuni**. Per invitare persone, apri il gruppo e tocca **Invita persone**. Puoi anche aprire **Chat**, toccare **Gruppi**, poi **Nuovo gruppo**: questo ti porta direttamente nella chat del nuovo gruppo.",
+            "Sul telefono, in **Chat**, sotto **Gruppi**, tocca **Nuovo gruppo**. Oppure tocca **+** in **Beni comuni**, poi **Avvia qualcosa** e scegli **Gruppo chat**. Entrambi aprono il modulo **Crea un gruppo**.",
+            "Nella web app, apri **Beni comuni**, poi **Gruppi**, tocca **Avvia qualcosa** e scegli **Gruppo chat**. Rimani successivamente in **Beni comuni**. Per invitare persone, apri il gruppo e tocca **Invita persone**. Puoi anche aprire **Chat**, toccare **Gruppi**, poi **Nuovo gruppo**: questo ti porta direttamente nella chat del nuovo gruppo.",
+            "Ogni gruppo ha un'immagine: quella del suo tipo è già scelta, e segue la **Categoria** finché non ne scegli una tu. Per sceglierne un'altra, tocca **Scegline un'altra**. Sul telefono offre la fotocamera, le tue foto e le immagini già pronte. Nella web app mostra le immagini già pronte, e **Scegli una foto** ne sceglie una delle tue.",
             "Assegna un **Nome gruppo**, fino a 60 caratteri e, se vuoi, uno **Scopo / Descrizione**, fino a 300: a cosa serve il gruppo e a chi si rivolge.",
-            "Scegli una **Categoria**: **Circolo sociale**, **Generale**, **Gruppo di lavoro** o **Gilda**. Sul telefono viene preselezionato **Circolo sociale**. Nella web app viene preselezionato **Gruppo di lavoro**.",
-            "Scegli una **Politica di adesione**: **Aperto**, **Richiedi di unirti** o **Solo su invito**.",
+            "Scegli una **Categoria**: **Cerchia sociale**, **Generale**, **Gruppo di lavoro** o **Gilda**. Viene preselezionata **Cerchia sociale**.",
+            "Scegli una **Politica di accesso**: **Aperto**, **Chiedi di unirti** o **Solo su invito**.",
             "Tocca **Crea gruppo**. Ne diventerai il **coordinatore principale**. Sul telefono, l'app ti porta direttamente nella chat del nuovo gruppo."
           ]
         },
         {
           "type": "p",
-          "text": "Puoi creare fino a 5 gruppi in un arco di 24 ore."
+          "text": "Puoi creare fino a 5 gruppi in un arco di 24 ore. Un proprietario o un amministratore può crearne quanti ne consente l'impostazione **Owner and admin limit** dei proprietari (100, a meno che un proprietario non la modifichi)."
         },
         {
           "type": "p",
-          "text": "Ci sono fagioli di mezzo? Avvia invece un progetto o un'impresa, in fondo alle categorie: sul telefono **Avvia un progetto o un'impresa**, sul web **Avvia un progetto** o **Avvia un'impresa**. Vedi \"Progetti e imprese\"."
+          "text": "Ci sono fagioli di mezzo? Avvia invece un progetto o un'impresa: tocca **Avvia qualcosa** (sul telefono, il pulsante rotondo **+**) in **Beni comuni**, poi scegli **Progetto** o **Impresa** (oppure dal link in fondo al modulo del gruppo, **Avvia un progetto o un'impresa →**). Vedi \"Progetti e imprese\"."
         },
         {
           "type": "h2",
@@ -4130,18 +4645,22 @@
         },
         {
           "type": "p",
-          "text": "Puoi invitare persone sia dal telefono sia dalla web app. Sul telefono, la chat di un nuovo gruppo chiede **Chi vuoi invitare?**"
+          "text": "Puoi invitare persone sia dal telefono sia dalla web app. Sul telefono, la chat di un nuovo gruppo chiede **Chi desideri invitare?**"
         },
         {
           "type": "ul",
           "items": [
-            "Tocca **Invita persone**, spunta le persone desiderate e tocca il pulsante in fondo (ad esempio **Invita 2 persone**).",
+            "Tocca **Invita persone**, spunta le persone desiderate e tocca il pulsante in fondo (ad esempio **Invita 2 persone**). Sotto il nome di ogni persona compare un breve prefisso della sua chiave, così puoi distinguere le persone con lo stesso nome.",
             "Oppure tocca **Non ora** per saltare questo passaggio."
           ]
         },
         {
           "type": "p",
-          "text": "In seguito, un coordinatore può invitare persone dal menu **⋮** della chat, **Invita persone**. Nella web app, un coordinatore apre il gruppo e tocca **Invita persone**, seleziona le persone e tocca il pulsante in fondo allo stesso modo. Ciascuna persona invitata vede il gruppo in **Beni Comuni**, sotto **Gruppi**, contrassegnato con **INVITATO** nell'app per telefono (sul telefono, in una comunità senza la scheda **Beni Comuni**, sotto **Trova gruppi** in **Parla**). La web app non contrassegna ancora gli inviti: lì aprono il gruppo e toccano **Accetta invito**. Quando si uniscono, la chat lo segnala."
+          "text": "In seguito, un coordinatore può invitare persone dal menu **⋮** della chat, **Invita persone**. Nella web app, un coordinatore apre il gruppo e tocca **Invita persone**, seleziona le persone e tocca il pulsante in fondo allo stesso modo. Ciascuna persona invitata viene avvisata: una notifica sul telefono, \"Hai ricevuto un invito a unirti a un gruppo.\", e una riga in **Richiede il tuo intervento** nella sua Home (sul telefono e nella web app, anche un'icona in alto). Nessun altro riceve una notifica, nemmeno gli altri membri del gruppo. Vede anche il gruppo in **Beni comuni**, sotto **Gruppi**, contrassegnato con **INVITATO** (sul telefono, in una comunità senza la scheda **Beni comuni**, sotto **Trova gruppi** in **Chat**). Quando si unisce, la chat lo segnala."
+        },
+        {
+          "type": "p",
+          "text": "Se ritiri un invito e inviti di nuovo la stessa persona, entro un'ora non riceve una seconda notifica. Chi ti ha bloccato riceve comunque l'invito, senza notifica."
         },
         {
           "type": "h2",
@@ -4150,8 +4669,8 @@
         {
           "type": "ul",
           "items": [
-            "Sul telefono, tocca il nome del gruppo in cima alla chat per visualizzare il gruppo: i suoi membri, **Lascia il gruppo**, e per i coordinatori, **Strumenti di coordinamento**. Nella web app, tocca il nome del gruppo in cima alla sua chat, oppure apri il gruppo da **Beni Comuni**, sotto **Gruppi**.",
-            "Il menu **⋮** offre **Invita persone** (coordinatori), **Disattiva notifiche** (o **Attiva notifiche**), **Cerca in questa chat**, **Conferma nuovo telefono** e **Informazioni gruppo**. La ricerca viene eseguita sul tuo telefono, non sul server della tua comunità.",
+            "Sul telefono, tocca il nome del gruppo in cima alla chat per visualizzare il gruppo: i suoi membri, **Esci dal gruppo**, e per i coordinatori, **Strumenti di coordinamento**. Nella web app, tocca il nome del gruppo in cima alla sua chat, oppure apri il gruppo da **Beni Comuni**, sotto **Gruppi**.",
+            "Il menu **⋮** offre **Invita persone** (coordinatori), **Silenzia notifiche** (o **Riattiva notifiche**), **Cerca in questa chat**, **Conferma nuovo telefono** e **Info del gruppo**. La ricerca viene eseguita sul tuo telefono, non sul server della tua comunità.",
             "Ingressi, uscite e cambi di ruolo compaiono nella chat come piccole righe grigie.",
             "Scrivi **@** seguito dal nome di qualcuno per inviargli un avviso. Vedi \"Menzioni\".",
             "Il messaggio più recente si trova subito sopra la casella del testo e vi rimane quando si apre la tastiera. Scorri verso l'alto per rileggere i messaggi precedenti; l'arrivo di un nuovo messaggio aspetterà la tua lettura senza trascinarti verso il basso."
@@ -4159,21 +4678,21 @@
         },
         {
           "type": "p",
-          "text": "La chat di un gruppo è crittografata end-to-end: solo i membri del gruppo possono leggerla, non i gestori del server della tua comunità. Sopra la casella di testo viene indicato che è **Crittografato end-to-end**. Il server della tua comunità vede comunque chi ha scritto, quando, chi è stato menzionato, a quale messaggio risponde ciascuna riga e le reazioni emoji."
+          "text": "La chat di un gruppo è crittografata end-to-end: solo i membri del gruppo possono leggerla, non i gestori del server della tua comunità. Sopra la casella di testo compare la scritta **Crittografia end-to-end**. Il server della tua comunità vede comunque chi ha scritto, quando, chi è stato menzionato, a quale messaggio risponde ciascuna riga, le reazioni emoji, e quali righe sono foto e quanto è grande ciascuna."
         },
         {
           "type": "ul",
           "items": [
-            "Vedi la chat solo a partire dal giorno in cui ti sei unito. Nulla di ciò che è stato scritto prima viene mostrato, e il tuo telefono non possiede mai la relativa chiave. Vedi comunque le righe grigie precedenti, ma non il testo di nessuno.",
+            "Vedi la chat solo a partire dal giorno in cui ti sei unito. Nulla di ciò che è stato scritto prima viene mostrato, e il tuo telefono non possiede mai la relativa chiave. Vedi comunque le righe grigie precedenti, ma non il testo né le foto di nessuno.",
             "Quando qualcuno viene rimosso, o esce, il gruppo crea una nuova chiave. In un gruppo di 10 o più persone la chat indica **Protezione della chat per N persone…** mentre il tuo telefono la genera.",
-            "Un messaggio che non può essere protetto non viene inviato. Riporta **! non consegnato**, e una riga sopra la casella di testo può spiegarne il motivo. Toccala per fare **Reinvia** o **Elimina**.",
+            "Un messaggio che non può essere protetto non viene inviato. Riporta **! non recapitato**, e una riga sopra la casella di testo può spiegarne il motivo. Toccala per fare **Invia di nuovo** o **Scarta**; nella web app, usa **Riprova** o **Scarta** sul messaggio.",
             "Un messaggio che non risulta verificato come scritto da un membro viene mostrato come **Non verificato**, senza autore, con **Impossibile verificare questo messaggio.** Un messaggio la cui chiave non ha ancora raggiunto il tuo telefono riporta **In attesa della chiave per questo messaggio.**",
-            "Se il server della tua comunità è meno recente e non può ancora proteggere le chat di gruppo, la chat segnala che il server può leggerla e che verrà protetta una volta aggiornato il server. Quando viene aggiornato, i messaggi precedenti del gruppo, leggibili dal server, vengono rimossi e una riga nella chat lo comunica. Ciascun messaggio precedente indicherà quindi **Un messaggio precedente è stato rimosso quando questa chat è stata protetta**, e più messaggi consecutivi compaiono come un'unica riga, ad esempio **11 messaggi precedenti rimossi quando questa chat è stata protetta**."
+            "Se il server della tua comunità è meno recente e non può ancora proteggere le chat di gruppo, la chat segnala che il server può leggerla e che verrà protetta una volta aggiornato il server. Quando viene aggiornato, i messaggi precedenti del gruppo, leggibili dal server, vengono rimossi e una riga nella chat lo comunica. Ciascun messaggio precedente indicherà quindi **Un messaggio precedente è stato rimosso quando questa chat è stata bloccata**, e più messaggi consecutivi compaiono come un'unica riga, ad esempio **11 messaggi precedenti rimossi quando questa chat è stata bloccata**."
           ]
         },
         {
           "type": "p",
-          "text": "Nella web app le tue chat di gruppo si trovano in **Chat**, contrassegnate con 👥. Lì puoi leggere e scrivere con crittografia end-to-end come sul telefono: rispondere, reagire, modificare per 15 minuti e cercare nella chat. La disattivazione dell'audio, **Elimina** e **Rimuovi** sono disponibili solo sul telefono. Nella web app, tocca il nome del gruppo in cima alla sua chat per aprire il gruppo; un coordinatore può invitare persone da lì. La chat di un'impresa non è crittografata: vedi \"Messaggi\"."
+          "text": "Nella web app le tue chat di gruppo si trovano in **Chat**, contrassegnate con 👥. Lì puoi leggere e scrivere con crittografia end-to-end come sul telefono: rispondere, reagire, modificare per 15 minuti, eliminare, rimuovere, disattivare le notifiche, cercare nella chat e segnalare il messaggio di qualcuno (**Segnala**, sotto il messaggio). Tocca il nome del gruppo in cima alla sua chat per aprire il gruppo; un coordinatore può invitare persone da lì. La chat di un'impresa non è crittografata: vedi \"Messaggi\"."
         },
         {
           "type": "h2",
@@ -4188,9 +4707,10 @@
           "items": [
             "**Rispondi** lo cita sopra ciò che scriverai successivamente. Tocca la citazione per tornare al messaggio a cui risponde.",
             "**Reagisci** apre sette emoji. Una a testa; toccala di nuovo per ritirarla. Le reazioni compaiono come distintivo sotto il messaggio.",
-            "**Modifica**, sui tuoi messaggi, per 15 minuti. Il messaggio mostrerà poi **modificato**.",
+            "**Modifica**, sui tuoi messaggi, per 15 minuti. Il messaggio mostrerà poi **modificato**. Le foto non possono essere modificate.",
             "**Elimina**, sui tuoi messaggi, in qualsiasi momento. Chiede conferma una volta con **Eliminare per tutti?**, e il messaggio mostrerà poi **Questo messaggio è stato eliminato** a tutti i membri del gruppo.",
-            "**Rimuovi**, per i coordinatori, sul messaggio di chiunque altro. Chiede conferma una volta, e il messaggio mostrerà poi **Rimosso da un coordinatore**. Il tuo stesso messaggio è un **Elimina**, non un **Rimuovi**."
+            "**Rimuovi**, per i coordinatori, sul messaggio di chiunque altro. Chiede conferma una volta, e il messaggio mostrerà poi **Rimosso da un coordinatore**. Il tuo stesso messaggio è un **Elimina**, non un **Rimuovi**.",
+            "**Segnala** (una bandierina), sul messaggio di chiunque altro. Scegli un motivo, aggiungi qualche parola se vuoi e tocca **Invia segnalazione**. I moderatori della tua comunità ricevono solo quel messaggio, con la sua foto se ne ha una, e chi l'ha inviato, e nient'altro della chat. Vedi \"Segnalare un problema\"."
           ]
         },
         {
@@ -4199,15 +4719,23 @@
         },
         {
           "type": "p",
-          "text": "Sotto il tuo messaggio compare: un orologio durante l'invio, una spunta non appena il server del gruppo lo riceve, o **! non consegnato** se non è stato possibile inviarlo — toccalo per fare **Reinvia** o **Elimina**. Non ci sono doppie spunte blu in un gruppo: un gruppo non ha un unico lettore."
+          "text": "Sotto il tuo messaggio compare: un orologio durante l'invio, una spunta non appena il server del gruppo lo riceve, o **! non recapitato** se non è stato possibile inviarlo — toccalo per fare **Invia di nuovo** o **Scarta**, oppure nella web app usa **Riprova** o **Scarta** sul messaggio. Non ci sono doppie spunte blu in un gruppo: un gruppo non ha un unico lettore."
         },
         {
           "type": "p",
-          "text": "Non è possibile inviare foto nella chat di un gruppo, né avviare uno scambio al suo interno. Entrambe le azioni appartengono a una chat tra due persone. Vedi \"Messaggi\"."
+          "text": "In una chat di gruppo protetta puoi inviare una foto per messaggio, con o senza didascalia, sul telefono e sul web. Le foto vengono ridotte al massimo a 800 px sul lato più lungo. Tocca una foto per aprirla a schermo intero, sul telefono e sul web. Le foto in una chat di gruppo sono crittografate come il testo: solo i membri del gruppo possono aprirle, e solo per il periodo in cui erano nel gruppo (chi arriva dopo non vede le foto di prima del suo ingresso; un membro rimosso non vede nessuna di quelle successive). Una foto che non si può aprire, come una che qualcun altro ha sostituito sul server, mostra **🔒 Immagine non disponibile**. Un messaggio con foto non può essere modificato. Può essere eliminato come qualsiasi messaggio (da chi l'ha inviato; un coordinatore può rimuoverlo), sul telefono e sul web."
         },
         {
           "type": "p",
-          "text": "Un **osservatore** può leggere la chat ma non può scrivere, reagire o rispondere."
+          "text": "In una chat di gruppo protetta puoi anche inviare un messaggio vocale, sul telefono e nella web app: sul telefono, tieni premuto il microfono e rilascialo per inviare; nella web app, fai clic sul microfono per iniziare. Vedi \"Messaggi vocali\"."
+        },
+        {
+          "type": "p",
+          "text": "Non è possibile avviare uno scambio nella chat di un gruppo: gli scambi appartengono a una chat tra due persone. Vedi \"Messaggi\"."
+        },
+        {
+          "type": "p",
+          "text": "Un **osservatore** può leggere la chat ma non può scrivere, reagire o rispondere. Può segnalare un messaggio."
         },
         {
           "type": "p",
@@ -4247,13 +4775,13 @@
         },
         {
           "type": "p",
-          "text": "Sul telefono, in **Beni Comuni**, sotto **Gruppi**, la sezione **Gruppi a cui potresti unirti** elenca i gruppi di cui non fai parte. Puoi filtrarli per tipologia con i pulsanti sopra l'elenco. Nella web app, **Gruppi** elenca tutti i gruppi visibili, con i tuoi contrassegnati dal tuo ruolo; **I miei gruppi** mostra solo i tuoi. Ciascuno mostra l'inizio della propria descrizione. Apri un gruppo per leggerla interamente, poi:"
+          "text": "In **Beni comuni**, sotto **Gruppi**, i gruppi di cui fai parte vengono per primi, sotto **I tuoi**. Più in basso, l'elenco mostra quelli a cui potresti unirti, con un titolo che indica cosa viene mostrato (ad esempio **Gruppi, progetti e imprese qui**, che cambia con i pulsanti **Tutti**, **Progetti**, **Imprese** e **Gruppi di chat**). Ciascuno mostra l'inizio della propria descrizione. Apri un gruppo per leggerla interamente, poi:"
         },
         {
           "type": "ul",
           "items": [
             "**Unisciti al gruppo** se è aperto a chiunque;",
-            "**Richiedi di unirti** se un coordinatore approva i membri. Vedrai **Richiesta in attesa di approvazione** finché non lo fa."
+            "**Chiedi di unirti** se un coordinatore approva i membri. Vedrai **Richiesta in attesa di approvazione** finché non lo fa."
           ]
         },
         {
@@ -4266,7 +4794,7 @@
         },
         {
           "type": "p",
-          "text": "Sul telefono, una comunità locale priva di fagioli non ha la scheda **Beni Comuni**. In tal caso, tocca **Parla**, poi **Gruppi**, poi **Trova gruppi**: si apre lo stesso elenco. Prima di far parte di qualsiasi gruppo, il link è **Trova un gruppo a cui unirti**. La comunità globale ha la scheda **Beni Comuni**: i suoi gruppi si trovano lì, sotto un esempio di una comunità locale (vedi \"I Bean e la comunità globale\")."
+          "text": "Sul telefono, una comunità locale priva di fagioli e di Decisioni non ha la scheda **Beni comuni**. In tal caso, tocca **Chat**, poi **Gruppi**, poi **Trova gruppi**: si apre lo stesso elenco. Prima di far parte di qualsiasi gruppo, il link è **Trova un gruppo a cui unirti**. Se le Decisioni sono attive, la scheda **Beni comuni** resta per le Decisioni e i gruppi. La comunità globale ha la scheda **Beni comuni**: i suoi gruppi si trovano lì, sotto un esempio di una comunità locale (vedi \"Fagioli e comunità globale\")."
         },
         {
           "type": "p",
@@ -4282,20 +4810,25 @@
         },
         {
           "type": "p",
-          "text": "Un gruppo a cui sei stato invitato compare in **Beni Comuni**, sotto **Gruppi**, contrassegnato con **INVITATO** nell'app per telefono. Sul telefono, in una comunità senza scheda **Beni Comuni**, si trova sotto **Trova gruppi** in **Parla**. Toccalo per vedere l'invito: chi ti ha invitato, cos'è il gruppo, chi vi partecipa (per un gruppo solo su invito, quanti membri) e chi può leggerne la chat. Sul telefono:"
+          "text": "Quando qualcuno ti invita in un gruppo, il tuo telefono riceve una notifica, \"Hai ricevuto un invito a unirti a un gruppo.\", e **Richiede il tuo intervento** mostra l'invito, nella Home e, sul telefono e nella web app, come icona in alto (una busta). Tocca la notifica o la riga per aprire l'invito. Resta in **Richiede il tuo intervento** finché non ti unisci o rifiuti, o finché il coordinatore non lo ritira. La notifica arriva insieme alle notifiche dei **Messaggi diretti**, quindi non arriva se le disattivi."
+        },
+        {
+          "type": "p",
+          "text": "Un gruppo a cui sei stato invitato compare anche in **Beni comuni**, sotto **Gruppi**, contrassegnato con **INVITATO**. Sul telefono, in una comunità senza scheda **Beni comuni**, si trova sotto **Trova gruppi** in **Chat**. Toccalo per vedere l'invito: chi ti ha invitato, cos'è il gruppo, chi vi partecipa (per un gruppo solo su invito, quanti membri) e chi può leggerne la chat. Sul telefono:"
         },
         {
           "type": "ul",
           "items": [
             "Tocca **Unisciti al gruppo**. Entrerai nella sua chat.",
             "Tocca **Non ora** per decidere più tardi. L'invito rimane valido.",
+            "Tocca **Rifiuta l'invito** per dire di no. L'app chiede conferma ancora una volta, poi l'invito sparisce, anche da **Richiede il tuo intervento**. Chi ti ha invitato può invitarti di nuovo.",
             "Se dice **Questo invito non è più valido**, è stato revocato. Chiedi a chi ti ha invitato di inviarti un nuovo invito.",
             "Se dice **Impossibile aprire questo gruppo**, il telefono non è riuscito a raggiungere il server della tua comunità. Tocca **Riprova**."
           ]
         },
         {
           "type": "p",
-          "text": "La web app non contrassegna ancora gli inviti. Apri il gruppo in **Beni Comuni**, sotto **Gruppi**, e tocca **Accetta invito**. Ti unisci al gruppo e rimani sulla sua pagina."
+          "text": "Nella web app, tocca la riga in **Richiede il tuo intervento** nella Home, oppure il gruppo contrassegnato con **INVITO** in **Beni comuni**, sotto **Gruppi**, e tocca **Accetta invito**. Ti unisci al gruppo e rimani sulla sua pagina. Per dire di no, tocca **Rifiuta l'invito** lì sotto."
         },
         {
           "type": "h2",
@@ -4312,6 +4845,10 @@
         {
           "type": "p",
           "text": "Un coordinatore si occupa del gruppo. Chi lo ha creato ne è il **coordinatore principale**, e la scheda del gruppo riporta il suo nome, come **Coordinatore principale: Ali**. Nell'elenco dei membri la sua riga è contrassegnata come **GUIDA**."
+        },
+        {
+          "type": "p",
+          "text": "Qualsiasi coordinatore può cambiare l'immagine del gruppo: apri il gruppo (sul telefono, **Info del gruppo** nel menu **⋮** della sua chat) e tocca **Cambia l'immagine** (nella web app, anche **Scegli una foto**). Un gruppo ha sempre un'immagine; si può cambiare, mai rimuovere."
         },
         {
           "type": "p",
@@ -4337,7 +4874,7 @@
         },
         {
           "type": "p",
-          "text": "Un coordinatore rimuove un annuncio dall'annuncio stesso, e sul telefono un messaggio dalla chat. Il nome e la descrizione di un gruppo non possono ancora essere modificati nell'app."
+          "text": "Un coordinatore rimuove un annuncio dall'annuncio stesso, e un messaggio dalla chat. Il nome e la descrizione di un gruppo non possono ancora essere modificati nell'app."
         },
         {
           "type": "p",
@@ -4349,11 +4886,11 @@
         },
         {
           "type": "p",
-          "text": "**Passare la guida.** Chi guida può trasferirla. Sul telefono, tocca **Cedi** in **Strumenti di coordinamento**, oppure il pulsante con lo scudo accanto al nome di qualcuno. Nella web app, tocca **Rendi coordinatore principale** accanto al suo nome. Scegli un altro coordinatore o un membro — un membro diventa coordinatore contestualmente. Un osservatore non può diventare guida; promuovilo prima a membro o coordinatore. Una volta completata l'operazione, non potrai riprenderti la guida."
+          "text": "**Passare la guida.** Chi guida può trasferirla. Sul telefono, tocca **Cedi** in **Strumenti di coordinamento**, oppure il pulsante con lo scudo accanto al nome di qualcuno. Nella web app, tocca **Rendi principale** accanto al suo nome. Scegli un altro coordinatore o un membro — un membro diventa coordinatore contestualmente. Un osservatore non può diventare guida; promuovilo prima a membro o coordinatore. Una volta completata l'operazione, non potrai riprenderti la guida."
         },
         {
           "type": "p",
-          "text": "**Uscire come guida.** Cedi prima la guida; il telefono te lo propone quando tocchi **Lascia il gruppo**, e la web app te lo richiede. Se non c'è nessun altro nel gruppo, puoi semplicemente uscire."
+          "text": "**Uscire come guida.** Cedi prima la guida; il telefono te lo propone quando tocchi **Esci dal gruppo**, e la web app te lo richiede. Se non c'è nessun altro nel gruppo, puoi semplicemente uscire."
         },
         {
           "type": "p",
@@ -4377,7 +4914,7 @@
         },
         {
           "type": "p",
-          "text": "Le regole complete sono descritte in \"Le regole e come funzionano le decisioni\", sotto \"Un coordinatore principale inattivo\"."
+          "text": "Le regole complete sono descritte in \"Regole e decisioni\", sotto \"Un coordinatore principale inattivo\"."
         },
         {
           "type": "p",
@@ -4405,7 +4942,7 @@
             "**Scegli un nuovo coordinatore principale**: chiunque nel gruppo tranne un osservatore, te stesso incluso.",
             "**Rendi qualcuno un coordinatore**, o **Rendi un coordinatore un membro**. Una votazione non cambia mai il ruolo della guida; per cambiare guida, vota per una nuova guida.",
             "**Rimuovi qualcuno** dal gruppo. Non la guida e non te stesso: per andartene, lascia il gruppo.",
-            "**Modifica chi può partecipare**: aperto a chiunque, le persone chiedono e un coordinatore le accoglie, oppure solo su invito.",
+            "**Modifica chi può unirsi**: aperto a chiunque, le persone chiedono e un coordinatore le accoglie, oppure solo su invito.",
             "**Chiudi il gruppo.** La sua chat rimane leggibile, ma non accetta nuovi messaggi, post o membri, e le sue altre votazioni aperte terminano. I suoi annunci vengono rimossi dal Mercato."
           ]
         },
@@ -4427,7 +4964,7 @@
         },
         {
           "type": "p",
-          "text": "**Ricevere la notifica.** Tutti gli aventi diritto al voto, tranne chi ha proposto la votazione, ricevono una notifica all'apertura, a meno che non abbiano disattivato l'audio della chat del gruppo o disattivato le notifiche delle chat. Non indica alcuna persona né alcun gruppo: recita **Si è aperta una votazione in uno dei tuoi gruppi.** Toccala e il gruppo si aprirà sulle sue **Decisioni**. Nella schermata Home, una votazione aperta in cui non hai ancora espresso il voto compare sotto **Richiede la tua attenzione** e apre anch'essa il gruppo."
+          "text": "**Ricevere la notifica.** Tutti gli aventi diritto al voto, tranne chi ha proposto la votazione, ricevono una notifica all'apertura, a meno che non abbiano disattivato l'audio della chat del gruppo o disattivato le notifiche delle chat. Non indica alcuna persona né alcun gruppo: recita **Un voto aperto in uno dei tuoi gruppi.** Toccala e il gruppo si aprirà sulle sue **Decisioni**. Nella schermata Home, una votazione aperta in cui non hai ancora espresso il voto compare sotto **Richiede il tuo intervento** e apre anch'essa il gruppo."
         },
         {
           "type": "p",
@@ -4534,11 +5071,318 @@
       ]
     },
     {
+      "slug": "contacts",
+      "title": "I tuoi contatti privati",
+      "summary": "Un elenco di contatti che solo tu puoi aprire, su qualsiasi telefono o browser e in ogni comunità di cui fai parte. Portare dentro le persone, invitarle e cosa può e non può vedere il server della tua comunità.",
+      "help": "I tuoi contatti privati. Solo tu puoi aprire l'elenco. Porta dentro le persone dal telefono o da un file di contatti, aggiungi qualcuno a mano o invitalo.",
+      "sourceHash": "feb5f08e450fe4f9",
+      "source-hash": "feb5f08e450fe4f9",
+      "section": "talk",
+      "related": [
+        "messages",
+        "people",
+        "blocking",
+        "privacy",
+        "recovery",
+        "leaving-or-deleting"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Che cos'è"
+        },
+        {
+          "type": "p",
+          "text": "Il tuo elenco di contatti appartiene al tuo account, non a un telefono e non a una sola comunità. Accedi da qualsiasi telefono o browser, in una qualsiasi delle tue comunità, ed è lì. È facoltativo: non esiste nulla, né sul tuo telefono né su un server, finché non aggiungi un primo contatto."
+        },
+        {
+          "type": "p",
+          "text": "Non è la stessa cosa di Amici. Un amico appartiene a una comunità e vede che lo hai aggiunto. I tuoi contatti sono privati: nessuno viene avvisato di essere nel tuo elenco, e può contenere persone che non sono su BeanPool. Vedi \"Persone e amici\"."
+        },
+        {
+          "type": "h2",
+          "text": "Aprirlo"
+        },
+        {
+          "type": "p",
+          "text": "Tocca **Chat**."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Sul telefono:** tocca il pulsante delle persone accanto alla matita, nella riga con la casella di ricerca. Finché non lo usi o non lo chiudi, una riga sotto quella riga dice **Porta con te i tuoi contatti.**, con **Importa contatti** e ⓘ.",
+            "**Nella web app:** tocca **👥 Importa contatti** accanto a **✉️ Nuovo messaggio diretto**. Dice **👥 Contatti** quando hai qualcuno nel tuo elenco. Il ⓘ accanto spiega come viene conservato l'elenco."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Anche la prima riga di **Nuovo messaggio**, in entrambe le app, lo apre."
+        },
+        {
+          "type": "h2",
+          "text": "Portare dentro le persone"
+        },
+        {
+          "type": "p",
+          "text": "La schermata **Contatti** ha **＋ Aggiungi**, **Importa** e **⋯**."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Dai contatti di questo telefono** (l'app del telefono): tocca **Importa**, poi **Dai contatti di questo telefono**. Solo allora il telefono ti chiede se BeanPool può vedere i tuoi contatti. BeanPool li legge soltanto, non li modifica mai, e li legge una volta: non li tiene d'occhio. Per portare dentro quelli nuovi più tardi, tocca di nuovo **Importa**. Se rifiuti, puoi scegliere un file di contatti o aggiungere le persone a mano.",
+            "**WhatsApp** non ha un'esportazione propria: usa i contatti del tuo telefono, quindi importarli porta dentro anche questi. I contatti che hai salvato solo dentro WhatsApp non sono nei contatti del telefono: salvali prima sul telefono, da WhatsApp.",
+            "**Da un file di contatti (.vcf):** non serve alcun permesso. Una pagina web non può leggere i contatti del tuo telefono, quindi nella web app questa è la via: esporta i tuoi contatti come file, poi porta dentro il file. **Come esporto un file di contatti?** sul telefono, e la pagina Importa della web app, mostrano i passaggi per un telefono Android, un iPhone e Google Contacts. Il file viene letto sul tuo telefono o nel tuo browser. Non viene caricato.",
+            "**Scegli dai contatti di questo telefono:** in un browser del telefono che lo offre, come Chrome su Android, la web app mostra questo pulsante. Il tuo browser mostra i tuoi contatti e tu spunti chi portare dentro.",
+            "**A mano:** **＋ Aggiungi**, poi un nome, un numero di telefono, un'email e una nota."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Prima che venga aggiunto qualcosa vedi **Scegli chi portare dentro**, con tutti spuntati tranne le persone già nel tuo elenco e le voci senza numero né email. Togli la spunta a chi vuoi, poi tocca **Importa**. Non viene aggiunto nulla, e nulla lascia il tuo telefono o il tuo browser, prima che tu lo tocchi."
+        },
+        {
+          "type": "p",
+          "text": "Puoi tenere fino a 2.000 contatti. Ognuno conserva un nome, fino a 5 numeri, fino a 3 email e una nota. Foto, indirizzi e compleanni presenti in un file vengono lasciati fuori."
+        },
+        {
+          "type": "h2",
+          "text": "Persone su BeanPool"
+        },
+        {
+          "type": "p",
+          "text": "Il tuo elenco ha due parti: **Su BeanPool** e **Non ancora su BeanPool**. BeanPool non confronta mai i numeri di telefono, quindi dopo un'importazione tutti sono sotto **Non ancora su BeanPool**. Un contatto passa a **Su BeanPool** solo per mano tua:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Nella web app,** sul profilo di un membro, tocca **＋ Aggiungi ai miei contatti**. Il nome che dai è solo per te, e la persona non viene avvisata. Se il nome è già nel tuo elenco, ti viene chiesto se è la stessa persona. Il profilo dice poi **Nei tuoi contatti come** e il nome.",
+            "**Quando qualcuno entra con un invito che hai mandato a un contatto** (sotto), e tu dici che era lui.",
+            "**Sul telefono,** **⋯**, poi **Aggiungi le persone con cui ho chattato e i miei amici** aggiunge tutti quelli con cui hai chattato o che hai aggiunto come amici nella comunità in cui ti trovi."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sotto **Su BeanPool**, **Messaggio** apre una chat. Se la persona è in un'altra delle tue comunità, il pulsante la nomina: il telefono si offre di portarti lì, e la web app apre la web app di quella comunità. Un membro che hai bloccato mostra **Bloccato** e **Sblocca**. Bloccare qualcuno non lo toglie dai tuoi contatti, e toglierlo dai contatti non lo sblocca. Essere nei tuoi contatti non permette a nessuno di saltare le richieste di messaggio."
+        },
+        {
+          "type": "h2",
+          "text": "Invitare qualcuno"
+        },
+        {
+          "type": "p",
+          "text": "Su qualcuno sotto **Non ancora su BeanPool**, tocca **Invita**. È un invito per una persona, e funziona una volta, per 30 giorni. Mandalo dalle tue app: **Condividi**, **SMS** (sul telefono, quando la persona ha un numero), **Email** (nella web app, quando la persona ha un'email) o **Copia**. BeanPool non manda nulla da sé. L'invito non porta nessuna nota: nome, numero ed email della persona non vengono inviati al server della tua comunità. La riga dice poi quando l'hai invitata."
+        },
+        {
+          "type": "p",
+          "text": "Non c'è un pulsante per invitare tutti: ogni invito è per una persona, mandato da te."
+        },
+        {
+          "type": "p",
+          "text": "Quando qualcuno entra con quell'invito, la riga chiede se era lui. I link vengono girati ad altri, quindi chiede invece di dare per scontato. **Sì** lo sposta in **Su BeanPool**. **No** lascia il contatto com'era: qualcun altro ha usato l'invito e, se è un problema, dillo a un amministratore."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "In una comunità dove invitano solo gli amministratori, il pulsante lo chiede invece a un amministratore, con la solita richiesta. Gli amministratori vedranno il primo nome che scrivi lì.",
+            "La comunità globale non accetta inviti. Lì puoi invece condividere il suo link. Vedi \"Entrare in BeanPool\".",
+            "Rimuovere un contatto il cui invito è ancora in giro offre **Annulla anche l'invito che ho mandato**."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Dove viene conservato"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Il tuo elenco è bloccato sul tuo telefono o nel tuo browser con la chiave del tuo account, quella che formano le tue 12 parole. Solo tu puoi aprirlo.",
+            "Ognuna delle tue comunità conserva una copia bloccata per te. Le persone che gestiscono quei server non possono leggerla, e nessuno tranne te può crearne una a tuo nome. Una comunità che stai solo guardando da ospite non ne riceve nessuna.",
+            "In fondo alla schermata **Contatti** c'è scritto dove è conservato il tuo elenco, ad esempio **Conservato su questo telefono e presso:** e i nomi delle tue comunità. Dopo una modifica, il tuo elenco aspetta fino a 15 minuti prima di andare alle tue comunità, quindi l'ora di un salvataggio non dice cosa hai appena fatto.",
+            "L'app del telefono tiene aggiornata ognuna delle tue comunità. La web app salva solo nella comunità di cui hai aperto la web app.",
+            "I proprietari di una comunità possono scegliere di non conservare elenchi di contatti. Allora in fondo alla schermata c'è scritto che quella comunità non conserva elenchi di contatti, e il tuo elenco resta sul tuo telefono e presso le tue altre comunità.",
+            "Su un telefono nuovo o in un browser nuovo, una volta che il tuo account è lì, il tuo elenco torna dalle copie delle tue comunità: **I tuoi contatti sono tornati** e quante persone.",
+            "**Esci** nella web app cancella l'elenco da quel browser. Se le tue ultime modifiche non hanno ancora raggiunto la tua comunità, Impostazioni lo dice prima e offre **Salva ora**. Sul telefono, l'elenco bloccato resta sotto il tuo account quando esci, e nessun altro sul telefono può aprirlo.",
+            "**⋯**, poi **Salva una copia come file (.vcf)**, ti dà tutto il tuo elenco da portare dove vuoi. Quel file non è bloccato: chiunque lo abbia può leggerlo. Tienilo in un posto sicuro."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Cosa può e non può vedere il server della tua comunità"
+        },
+        {
+          "type": "p",
+          "text": "Non può vedere i nomi, i numeri, le email o le note del tuo elenco, né quali di loro sono membri di BeanPool. Nessuno nel tuo elenco viene avvisato."
+        },
+        {
+          "type": "p",
+          "text": "Può vedere:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "che tieni un elenco lì, e più o meno quanto è lungo: a scatti di 16 KB, mai un conteggio di persone;",
+            "quando è stato salvato, con il margine di quell'attesa;",
+            "ciò che fai alla luce del sole, come ha sempre potuto: che hai creato un invito (mai per chi), chi è entrato con esso e a chi scrivi."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Può rifiutare la tua copia, cancellarla o restituirne una più vecchia. Non può leggerla né crearne una a tuo nome. Una copia più vecchia non può annullare una modifica che il tuo telefono o browser ha già, e un telefono nuovo a cui una delle tue comunità dà una copia più vecchia ottiene quella più recente da un'altra."
+        },
+        {
+          "type": "p",
+          "text": "Nella web app, il blocco lo fa l'app che il server della tua comunità manda al tuo browser, quindi un server disonesto potrebbe mandare un'app che fa trapelare il tuo elenco aperto. L'app del telefono viene dallo store delle app. Lo stesso vale per le chat nella web app: vedi \"Messaggi\"."
+        },
+        {
+          "type": "p",
+          "text": "Le chat tra due persone e le chat di gruppo sono cifrate end-to-end, sempre: non c'è nulla da attivare. Le chat di eventi e le chat delle imprese non lo sono: il server della tua comunità può leggerle."
+        },
+        {
+          "type": "h2",
+          "text": "Rimuovere persone"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Tocca un contatto, poi **Rimuovi dai contatti**. Nessuno viene avvisato. Le tue chat, e la tua amicizia se ne hai una, restano come sono.",
+            "**⋯**, poi **Rimuovi tutti**, svuota il tuo elenco su ogni dispositivo e nella copia di ogni comunità: la copia di ogni comunità diventa un elenco bloccato vuoto quando il tuo telefono o browser salva lì la prossima volta. Non si può annullare, quindi salva prima una copia come file se potresti volerli riavere."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Se perdi il telefono"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Le tue 12 parole, un accesso collegato o gli amministratori della tua comunità che ripristinano il tuo account ti danno la stessa chiave, quindi il tuo elenco torna con il tuo account.",
+            "Se perdi il telefono e le tue 12 parole, e non hai né un accesso collegato né un amministratore che possa ripristinarti, il tuo elenco di contatti non potrà più essere aperto. Salvare una copia come file protegge da questo.",
+            "Se poi un amministratore ti cambia la chiave, ricevi una chiave nuova, e il tuo elenco era bloccato con quella vecchia. La comunità che ti ha cambiato la chiave conserva quel vecchio elenco bloccato per un anno. Sul telefono, **Contatti** dice **I tuoi contatti sono bloccati con la tua vecchia chiave. Se mai ritrovi le tue vecchie 12 parole, puoi aprirli qui.** **Apri con le mie vecchie 12 parole** lo porta nel tuo nuovo elenco, e **Eliminalo** lo elimina per sempre. La web app dice lo stesso e ti manda all'app del telefono per aprirlo. Dopo un anno viene eliminato.",
+            "Un cambio di chiave sposta le tue chat e i tuoi amici sulla tua nuova chiave, quindi sul telefono **Aggiungi le persone con cui ho chattato e i miei amici** riporta quelle persone. Puoi anche importare di nuovo dal telefono."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Se elimini il tuo account in una comunità, o questa ti rimuove, quella comunità elimina la sua copia. Il tuo telefono e le tue altre comunità tengono le loro. Vedi \"Lasciare o eliminare l'account\"."
+        }
+      ]
+    },
+    {
+      "slug": "other-communities",
+      "title": "Persone di altre comunità",
+      "summary": "Scrivi a qualcuno che appartiene a un'altra comunità. La tua scheda indirizzo, gli interruttori che permettono di raggiungerti, trovare qualcuno con il suo nome esatto e cosa conserva ogni comunità.",
+      "help": "Mostra la tua scheda indirizzo, oppure trova qualcuno con il suo nome esatto se ha detto sì. Il suo primo messaggio è una richiesta: scegli tu se accettarla.",
+      "sourceHash": "10e6343765465d89",
+      "source-hash": "10e6343765465d89",
+      "section": "talk",
+      "related": [
+        "messages",
+        "contacts",
+        "blocking",
+        "privacy",
+        "communities"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Che cos'è"
+        },
+        {
+          "type": "p",
+          "text": "Puoi scrivere a qualcuno che appartiene a un'altra comunità BeanPool, senza unirti a essa. La sua comunità e la tua si passano i messaggi tra voi. Il tuo primo messaggio è una richiesta di messaggio: l'altra persona sceglie se accettarla, come per un membro della tua comunità."
+        },
+        {
+          "type": "p",
+          "text": "Funziona solo dove entrambe le comunità ricevono messaggi da altre comunità. Lo decidono i loro proprietari. Dove la tua non li riceve, l'app non mostra né la scheda indirizzo né **Qualcuno di un'altra comunità**."
+        },
+        {
+          "type": "h2",
+          "text": "La tua scheda indirizzo"
+        },
+        {
+          "type": "p",
+          "text": "La tua scheda indirizzo è un codice QR e un link con il tuo nome e la tua comunità. Chiunque a cui la mostri può inviarti una richiesta di messaggio dalla propria comunità."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Sul telefono:** apri **Impostazioni**, poi **La mia scheda indirizzo**. Tocca **Mostra la mia scheda**, poi mostra il codice, oppure tocca **Condividi la mia scheda** per inviare il link.",
+            "**Nell'app web:** apri **Chat**, poi **✉️ Nuovo messaggio diretto**, poi **🌐 Qualcuno di un'altra comunità**. Tocca **Mostra la mia scheda**, poi **Copia il link** o **Condividi la mia scheda**."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sotto la scheda c'è un interruttore: **Le persone di altre comunità possono inviarmi una richiesta di messaggio su questo telefono** (nell'app web, **in questo browser**). Ogni telefono o browser che usi ha il suo interruttore. Se è spento, nessuno di un'altra comunità può raggiungerti lì."
+        },
+        {
+          "type": "h2",
+          "text": "Farti trovare per nome"
+        },
+        {
+          "type": "p",
+          "text": "Senza una scheda, nessuno di un'altra comunità può trovarti, a meno che tu non attivi **Le persone di altre comunità possono trovarmi per nome**. Questo interruttore si trova sotto la tua scheda indirizzo, ed è spento finché non lo attivi. Attivarlo accende anche l'interruttore qui sopra per questo telefono o browser."
+        },
+        {
+          "type": "p",
+          "text": "A quel punto, chi in un'altra comunità digita il tuo nome esatto, come lo usi qui, riceve la tua scheda indirizzo e può inviarti una richiesta di messaggio. Nessuno può vedere un elenco di nomi, e nessuno può cercare con una parte di un nome."
+        },
+        {
+          "type": "h2",
+          "text": "Scrivere a qualcuno"
+        },
+        {
+          "type": "p",
+          "text": "In **Chat**, apri **Nuovo messaggio** (il pulsante con la matita; nell'app web **✉️ Nuovo messaggio diretto**), poi **Qualcuno di un'altra comunità**."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**La sua scheda:** tocca **Scansiona una scheda** e inquadra con la fotocamera il codice QR della sua scheda, oppure incolla il link che ti ha inviato sotto **Incolla il link di una scheda**, poi tocca **Leggi la scheda**. Nell'app web, **Scansiona una scheda** compare solo dove il browser sa leggere un codice QR.",
+            "**Il suo nome:** sotto **Qualcuno di un'altra comunità**, digita **Indirizzo della sua comunità**, poi **Il suo nome esatto**, e tocca **Cerca**. Si possono trovare solo le persone che hanno detto sì.",
+            "Se nessuno risponde a quel nome, o se la persona non ha detto sì, vedi la stessa riga: **Nessuno con quel nome riceve messaggi qui.** Non dice mai quale dei due casi.",
+            "Puoi cercare 10 nomi al giorno. Un nome è lungo al massimo 60 caratteri."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "La sua scheda mostra il suo nome e la sua comunità. Un nome che arriva da un'altra comunità è quello che la persona dichiara, e qui non viene mai controllato: per questo accanto alla comunità c'è sempre scritto **nome non confermato qui**, sulla scheda e nella vostra chat. Scrivi **Il tuo primo messaggio**, poi tocca **Invia richiesta di messaggio**."
+        },
+        {
+          "type": "p",
+          "text": "La chat compare nel tuo elenco di chat, con la sua comunità sotto il suo nome. Finché la sua comunità non l'ha ricevuto, il tuo messaggio dice **In attesa della sua comunità**."
+        },
+        {
+          "type": "h2",
+          "text": "Una richiesta da un'altra comunità"
+        },
+        {
+          "type": "p",
+          "text": "Una richiesta mostra chi ha scritto e da quale comunità: **‹nome› di ‹comunità› vuole scriverti.** Non saprà che l'hai vista a meno che tu non accetti. Tocca **Accetta** per rispondere, **Rifiuta** per dire di no, oppure **Blocca**."
+        },
+        {
+          "type": "p",
+          "text": "Puoi segnalare un messaggio, come in qualsiasi chat. Vedi \"Segnalare un problema\" e \"Bloccare qualcuno\"."
+        },
+        {
+          "type": "h2",
+          "text": "Cosa conserva ogni comunità"
+        },
+        {
+          "type": "p",
+          "text": "Nessuna delle due comunità conserva una copia di queste chat. Ogni messaggio è conservato solo sul telefono o sul browser che lo riceve. Sul telefono, una chat dice **Conservato solo su questo telefono. La tua comunità non ne tiene alcuna copia.** Quindi un telefono nuovo, o uno configurato con le tue 12 parole, non ha i tuoi messaggi precedenti in queste chat."
+        },
+        {
+          "type": "p",
+          "text": "Ogni messaggio viene chiuso a chiave sul telefono o sul browser che lo invia, per l'unica persona a cui è destinato: nessuna delle due comunità può leggerlo. Le due comunità vedono che un messaggio è passato tra voi, e quando, come la tua comunità vede per un messaggio al suo interno."
+        }
+      ]
+    },
+    {
       "slug": "event-chat",
       "title": "Chat di eventi",
       "summary": "Parla con gli organizzatori e con tutti i partecipanti all'evento.",
-      "sourceHash": "5db33c065b67e6b8",
-      "source-hash": "5db33c065b67e6b8",
+      "sourceHash": "6da207cb35f1e3c7",
+      "source-hash": "6da207cb35f1e3c7",
       "section": "talk",
       "related": [
         "events",
@@ -4562,8 +5406,8 @@
         {
           "type": "ul",
           "items": [
-            "Apri l'evento e tocca **Apri chat dell'evento**.",
-            "Oppure cercala in **Parla**, sotto **Gruppi**, contrassegnata con 📅 **Evento**. Nella web app si trova nella scheda **Chat**, insieme alle altre tue chat."
+            "Apri l'evento e tocca **Chatta con chi partecipa**. Quando ci sono messaggi che non hai letto, il pulsante indica quanti sono, ad esempio **3 nuovi**.",
+            "Quando qualcuno ci ha scritto, si trova anche in **Chat**, sotto **Gruppi**, contrassegnata con 📅 **Evento**. Nella web app si trova nella scheda **Chat**, insieme alle altre tue chat. Fino ad allora non compare in quegli elenchi: aprila dall'evento."
           ]
         },
         {
@@ -4585,7 +5429,7 @@
         {
           "type": "ul",
           "items": [
-            "Le chat degli eventi non sono crittografate end-to-end. L'organizzatore, tutti i partecipanti (laddove sia richiesta l'approvazione, coloro che sono stati ammessi) e le persone che gestiscono il server della tua comunità possono leggerle. La chat lo segnala sopra la casella del messaggio.",
+            "Le chat degli eventi non sono crittografate end-to-end. L'organizzatore, tutti i partecipanti (laddove sia richiesta l'approvazione, coloro che sono stati ammessi) e le persone che gestiscono il server della tua comunità possono leggerle. La chat lo segnala sopra la casella del messaggio. Poiché il server può leggere la chat, non è possibile inviare foto nella chat di un evento.",
             "L'organizzatore può rimuovere qualsiasi messaggio. Toccalo, poi tocca **Rimuovi**. Mostrerà quindi \"rimosso dall'organizzatore\".",
             "Una chat di evento non prevede risposte ai singoli messaggi, né reazioni, modifiche o eliminazione autonoma del proprio messaggio — a differenza di una chat con una persona o di una chat di gruppo. Chiedi all'organizzatore di rimuovere ciò che preferisci cancellare. Se elimini il tuo account, ogni messaggio scritto da te qui riporterà **Questo messaggio è stato eliminato**.",
             "Quando l'evento si conclude o viene annullato, la chat diventa di sola lettura. La chat di un evento ricorrente rimane aperta tra una data e l'altra: fino all'ultima data se l'organizzatore ha impostato **Fino a**, e finché l'organizzatore non annulla l'evento in caso contrario. Trascorsi 30 giorni dalla conclusione, la chat scompare."
@@ -4708,9 +5552,9 @@
     {
       "slug": "key-changed",
       "title": "Quando cambia una chiave o un nome",
-      "summary": "Perché una chat smette di inviare, come verificare il codice con l'altra persona e quando proseguire.",
-      "sourceHash": "c6be30fdc4888113",
-      "source-hash": "c6be30fdc4888113",
+      "summary": "Cosa significa la riga grigia su una chiave cambiata, come verificare un codice chiave con la persona e a cosa serve Segna come verificato.",
+      "sourceHash": "d4dfaf863af532c6",
+      "source-hash": "d4dfaf863af532c6",
       "section": "talk",
       "related": [
         "messages",
@@ -4724,52 +5568,52 @@
         },
         {
           "type": "p",
-          "text": "Ogni messaggio tra due persone è protetto in modo che solo il telefono dell'altra persona possa aprirlo. È protetto con la sua **chiave**, non con il suo nome. Il tuo telefono ricorda a quale chiave ha associato la protezione della vostra chat."
+          "text": "Ogni messaggio tra due persone è protetto in modo che solo il telefono dell'altra persona possa aprirlo. È protetto con la sua **chiave**, non con il suo nome. La tua comunità indica quale chiave appartiene alla persona, e il tuo telefono ricorda con quale chiave ha protetto la vostra chat."
         },
         {
           "type": "p",
-          "text": "Se ora la tua comunità indica una chiave diversa per quella persona, il telefono si ferma e ti avvisa, anziché inviare silenziosamente alla nuova chiave. In cima alla chat vedi **La chiave di \"Ben\" è cambiata.** La casella del messaggio è disattivata in grigio e indica che l'invio è sospeso."
-        },
-        {
-          "type": "p",
-          "text": "I tuoi messaggi precedenti con quella persona si leggono solitamente come prima. Su un telefono appena ripristinato o riconfigurato, i messaggi provenienti dalla nuova chiave riportano **Inviato con la nuova chiave. Verrà mostrato dopo aver continuato.** finché non decidi cosa fare."
-        },
-        {
-          "type": "p",
-          "text": "Questo avviene nell'app per telefono. La web app non memorizza ancora le chiavi."
+          "text": "Quando la tua comunità indica una nuova chiave per la persona, ciò che fa il tuo telefono dipende da una sola cosa: se l'hai segnata come verificata su questo telefono."
         },
         {
           "type": "h2",
-          "text": "Perché può accadere"
+          "text": "Una persona che non hai segnato come verificata"
+        },
+        {
+          "type": "p",
+          "text": "La chat prosegue con la nuova chiave. Il tuo telefono scrive una riga grigia nella chat, per esempio: **La chiave di Ben è cambiata. Di solito vuol dire che ha recuperato il proprio account su un nuovo telefono. Tocca per vedere il suo codice chiave.**"
+        },
+        {
+          "type": "p",
+          "text": "Niente viene sospeso, la chat non riceve nessuna etichetta in **Chat**, e i tuoi messaggi precedenti restano leggibili. La riga serve a informarti, non a metterti in allarme. Toccala per vedere il suo codice chiave."
+        },
+        {
+          "type": "h2",
+          "text": "Perché una chiave può cambiare"
         },
         {
           "type": "ul",
           "items": [
-            "**Ha cambiato telefono e rinnovato la chiave.** Questo è il motivo consueto. La vecchia chiave non c'è più, quindi ne ha una nuova.",
+            "**Ha recuperato il proprio account su un nuovo telefono.** Questo è il motivo consueto. Un amministratore ha spostato il suo account sul nuovo telefono, quindi ha una nuova chiave.",
             "**C'è un'anomalia.** Il server di una comunità elenca i partecipanti a ciascuna chat. Un server che volesse leggere i tuoi messaggi potrebbe associare la chiave di un terzo al nome del tuo amico. Il nome appare corretto, ma la chiave non lo è."
           ]
         },
         {
           "type": "p",
-          "text": "Il tuo telefono non è in grado di distinguere autonomamente questi due casi. Tu puoi farlo, grazie al codice chiave."
+          "text": "Il tuo telefono non è in grado di distinguere da solo questi due casi. Tu puoi farlo, grazie al codice chiave."
         },
         {
           "type": "h2",
-          "text": "Verificare il codice chiave con la persona"
+          "text": "Verificare il codice chiave di una persona"
         },
         {
           "type": "ul",
           "items": [
-            "Il banner mostra un codice: 20 cifre suddivise in cinque gruppi da quattro.",
-            "Chiedi alla persona di aprire **Impostazioni**, poi **Protezione dell'account**, e di leggerti **Il mio codice chiave**.",
-            "**Il mio codice chiave** si trova solo nell'app per telefono. Se la persona usa solo la web app, non può ancora leggertelo: tocca **Non ora** finché non potrà aprire l'app per telefono.",
+            "Nella chat, tocca **⋯** in alto, poi **Codice chiave**. Si apre anche toccando la riga grigia.",
+            "Vedi il suo codice chiave: 20 cifre suddivise in cinque gruppi da quattro.",
+            "Chiedi alla persona di leggerti **Il mio codice chiave**. Nell'app per telefono si trova in **Impostazioni**, sotto **Protezione dell'account**. Nella web app si trova in **Impostazioni**, sotto **ACCOUNT E IDENTITÀ**.",
             "Effettua la verifica **di persona o tramite telefonata o videochiamata**, dove hai la certezza che si tratti di lei. Non effettuare la verifica tramite un messaggio su BeanPool: se la chiave è errata, lo è anche chiunque risponda.",
-            "Se ogni cifra corrisponde, spunta **Ho verificato con Ben: il codice chiave nelle sue Impostazioni corrisponde a questo**, poi tocca **Continua con la nuova chiave**."
+            "Se ogni cifra corrisponde, questa chat è davvero con lei. Puoi allora toccare **Segna come verificato**."
           ]
-        },
-        {
-          "type": "p",
-          "text": "Da quel momento i tuoi messaggi andranno alla nuova chiave. Il banner e l'etichetta **chiave cambiata** sulla chat in **Parla** scompariranno, e i tuoi messaggi precedenti rimarranno leggibili."
         },
         {
           "type": "p",
@@ -4777,91 +5621,47 @@
         },
         {
           "type": "h2",
-          "text": "Se il codice non corrisponde o non puoi verificare"
+          "text": "Segna come verificato"
         },
         {
           "type": "p",
-          "text": "Tocca **Non ora**. Non viene inviato nulla e nulla cambia. Puoi tornare alla chat più tardi."
+          "text": "**Segna come verificato** fa sì che il tuo telefono ti chieda conferma prima di inviare a una nuova chiave di questa persona. La schermata del codice chiave mostra poi **Verificato ✓**, e così anche la parte alta della chat, accanto a **🔒 Crittografia end-to-end** sotto il suo nome."
         },
         {
           "type": "p",
-          "text": "Una chat sospesa può rimanere tale finché non scegli di continuare. Non esiste altro modo per continuare a comunicare al suo interno: la tua comunità conserva un'unica chat per voi due, quindi avviare una nuova chat con la stessa persona apre questa medesima chat."
+          "text": "Il segno è conservato solo su questo telefono, per questa chat in questa comunità. La web app non lo ha, e reimpostare la memoria chat della comunità (vedi sotto) lo rimuove."
+        },
+        {
+          "type": "p",
+          "text": "Per annullarlo, apri di nuovo **Codice chiave**, tocca **Rimuovi verifica** e conferma con **Rimuovi verifica**."
+        },
+        {
+          "type": "h2",
+          "text": "Se cambia la chiave di una persona che hai segnato come verificata"
+        },
+        {
+          "type": "p",
+          "text": "Il tuo telefono si ferma e ti chiede cosa fare, anziché inviare alla nuova chiave. In cima alla chat vedi **La chiave di \"Ben\" è cambiata.** Il banner inizia con **Hai segnato Ben come persona verificata, quindi questo telefono chiede prima di inviare a una nuova chiave.** e mostra il nuovo codice chiave."
+        },
+        {
+          "type": "p",
+          "text": "La casella del messaggio è disattivata in grigio, e sopra c'è scritto **La chiave di Ben è cambiata, quindi l'invio è sospeso.** Un messaggio dalla nuova chiave riporta **Inviato con la nuova chiave. Verrà mostrato dopo aver continuato.** finché non decidi. La chat mostra l'etichetta **chiave cambiata** in **Chat**."
+        },
+        {
+          "type": "p",
+          "text": "Verifica il nuovo codice con la persona, come sopra. Se ogni cifra corrisponde, spunta **Ho verificato con Ben: il codice chiave nelle sue Impostazioni corrisponde a questo.**, poi tocca **Continua con la nuova chiave**. Da quel momento i tuoi messaggi vanno alla nuova chiave, Ben resta **Verificato ✓**, il banner e l'etichetta scompaiono, e i tuoi messaggi precedenti restano leggibili."
+        },
+        {
+          "type": "p",
+          "text": "Se il codice non corrisponde, o non puoi verificarlo, tocca **Non ora**. Non viene inviato nulla e nulla cambia. La chat resta sospesa finché non continui: la tua comunità conserva un'unica chat per voi due, quindi avviare una nuova chat con la stessa persona apre questa stessa chat."
         },
         {
           "type": "p",
           "text": "Se il codice non corrisponde, non continuare. Avvisa la persona e gli amministratori della tua comunità: qualcuno potrebbe tentare di leggere i tuoi messaggi."
         },
         {
-          "type": "h2",
-          "text": "Se il banner non propone alcuna chiave con cui continuare"
-        },
-        {
           "type": "p",
-          "text": "A volte la comunità non indica una singola chiave per la persona in una chat a due: ne indica diverse, oppure nessuna. In tal caso non c'è una chiave con cui proseguire, quindi il banner lo segnala e offre soltanto **Non ora**. Non viene inviato nulla. Parla con la persona di persona o per telefono. Il tuo telefono ricontrolla la chat da solo quando l'elenco della comunità cambia, e una nuova chat con la stessa persona è questa medesima chat."
-        },
-        {
-          "type": "h2",
-          "text": "Se il banner indica che il telefono sta ricontrollando la chat dall'inizio"
-        },
-        {
-          "type": "p",
-          "text": "Dopo aver ripristinato il telefono dalle 12 parole, o dopo aver aggiornato l'app, il telefono controlla ciascuna chat confrontandola con i suoi messaggi precedenti. Se questi provenivano da una chiave diversa rispetto a quella che la comunità indica ora per la persona, il banner esordisce con: **Questo telefono sta ricontrollando questa chat dall'inizio, come avviene dopo il ripristino o l'aggiornamento dell'app.** Verifica il codice con la persona come sopra indicato. Dopo aver reimpostato la memoria chat della comunità, inizia invece con: **La memoria chat di questa comunità è stata reimpostata, quindi il telefono sta ricontrollando questa chat dall'inizio.**"
-        },
-        {
-          "type": "h2",
-          "text": "Memoria chat"
-        },
-        {
-          "type": "p",
-          "text": "Il tuo telefono conserva una piccola memoria per ciascuna comunità: con quale chiave si svolge ciascuna delle tue chat e quali chat sono private. È conservata sul telefono e il server della comunità non può spostare autonomamente una chat su un'altra chiave: solo tu puoi farlo, tramite il banner. Rimane sul telefono anche se ti disconnetti, quindi uscire e rientrare non la cancella. Il telefono non la reimposta mai di propria iniziativa."
-        },
-        {
-          "type": "p",
-          "text": "Puoi reimpostarla per una singola comunità: apri **Impostazioni**, tocca **Memoria chat** sotto **ACCOUNT E IDENTITÀ**, tocca **Reimposta** accanto alla comunità, leggi l'avviso e tocca nuovamente **Reimposta**. L'app ti indirizza qui solo quando segnala di non essere riuscita a leggere quella memoria e riprovare non ha risolto il problema."
-        },
-        {
-          "type": "p",
-          "text": "Dopo una reimpostazione, il telefono controlla di nuovo ogni chat di quella comunità dall'inizio, a partire dai messaggi conservati. Una chat i cui messaggi provenivano da una chiave diversa rispetto a quella attualmente indicata dalla comunità mostrerà nuovamente il banner, a partire da: **La memoria chat di questa comunità è stata reimpostata, quindi il telefono sta ricontrollando questa chat dall'inizio.** Verifica il codice con la persona come sopra."
-        },
-        {
-          "type": "p",
-          "text": "Due elementi possono cambiare dopo una reimpostazione, e l'avviso te lo ricorda prima di confermare: una chat sospesa per cambio di chiave potrebbe aprirsi con la nuova chiave, e una chat privata scomparsa da Parla potrebbe tornare come chat di gruppo leggibile dalla comunità. Controlla il codice chiave, o chi partecipa alla chat, prima di inviare messaggi."
-        },
-        {
-          "type": "p",
-          "text": "Una reimpostazione non aiuta se il telefono non riesce ad associare la chat a un'unica chiave: viene controllata di nuovo e si ferma di nuovo. Verifica invece il codice con la persona (come descritto sopra)."
-        },
-        {
-          "type": "p",
-          "text": "Questo avviene nell'app per telefono. La web app non ha alcuna memoria chat."
-        },
-        {
-          "type": "h2",
-          "text": "Se il banner indica che il telefono non riesce ad associare la chat a una sola chiave"
-        },
-        {
-          "type": "p",
-          "text": "A volte i messaggi precedenti in una chat erano protetti con chiavi che il tuo telefono non riesce ad associare a una sola persona. Sopra la casella di testo viene indicato: **Questo telefono non riesce ad associare questa chat a una sola chiave, quindi l'invio è disattivato.** e il banner mostra il codice della chiave che la tua comunità indica ora per quella persona."
-        },
-        {
-          "type": "p",
-          "text": "Alcuni messaggi potrebbero comunque essere visibili. Potrebbero non provenire dalla persona il cui nome figura sulla chat: i suoi stessi messaggi precedenti possono essere quelli che indicano **Impossibile verificare questo messaggio, quindi non viene mostrato.** Tali messaggi rimangono in quello stato, anche dopo aver proseguito."
-        },
-        {
-          "type": "p",
-          "text": "Verifica il codice con la persona come descritto sopra, di persona o tramite chiamata. Se corrisponde, spunta la casella e tocca **Continua con la nuova chiave**: da quel momento i tuoi messaggi andranno a quella chiave. Se non corrisponde, o non puoi verificarlo, tocca **Non ora**. Una nuova chat con la stessa persona corrisponde a questa stessa chat, quindi non c'è nient'altro da tentare. Se la comunità non elenca alcuna chiave singola per la persona, il banner propone solo **Non ora**, e il telefono ricontrollerà la chat da solo quando l'elenco della comunità cambierà."
-        },
-        {
-          "type": "h2",
-          "text": "Cosa può verificare il telefono e cosa no"
-        },
-        {
-          "type": "p",
-          "text": "Il telefono controlla una chat rispetto ai messaggi che già conserva. Un telefono ripristinato, o un telefono esistente al momento dell'aggiornamento, viene guidato solo da un server che trattiene o manipola la parte più vecchia della chat in ciò che invia. Un telefono che conteneva già quella parte più vecchia non viene influenzato da nulla che il server invii dopo l'aggiornamento."
-        },
-        {
-          "type": "p",
-          "text": "Di conseguenza, un telefono appena ripristinato o appena aggiornato può essere indotto in errore sulla chiave di una chat. Il banner non può escluderlo del tutto. **Conferma una chiave modificata di persona**, o tramite una chiamata in cui hai la certezza che si tratti di lei."
+          "text": "Nella schermata del codice chiave, anche **Rimuovi verifica** mette fine alla sospensione: la chat prosegue con la nuova chiave, senza la verifica."
         },
         {
           "type": "h2",
@@ -4869,7 +5669,83 @@
         },
         {
           "type": "p",
-          "text": "Quando la tua comunità può dimostrare che l'account ha rinnovato la chiave, il banner lo segnala, ad esempio: **Questa comunità segnala che l'account ha rinnovato la chiave il 3 ott 2026.** Questo ti aiuta a comprendere cosa è accaduto, ma non sostituisce la verifica del codice: anche un server potrebbe affermarlo."
+          "text": "Quando la tua comunità può dimostrare che l'account ha rinnovato la chiave, il banner lo segnala, ad esempio: **Questa comunità segnala che l'account ha rinnovato la chiave il 3 ott 2026.** Questo ti aiuta a capire cosa è accaduto, ma non sostituisce la verifica del codice: anche un server potrebbe affermarlo."
+        },
+        {
+          "type": "h2",
+          "text": "Se non c'è una chiave con cui proseguire"
+        },
+        {
+          "type": "p",
+          "text": "A volte la comunità non indica una singola chiave per la persona in una chat a due: ne indica diverse, oppure nessuna. In tal caso non c'è nessuno per cui proteggere i tuoi messaggi, che tu l'abbia segnata come verificata o no. Il banner lo segnala e offre soltanto **Non ora**, non viene inviato nulla, e la chat mostra l'etichetta **chiave cambiata** in **Chat**. La schermata del codice chiave dice **Questa comunità non elenca una chiave univoca per Ben in questa chat, quindi l'invio resta in attesa.**"
+        },
+        {
+          "type": "p",
+          "text": "Parla con la persona di persona o per telefono. Il tuo telefono ricontrolla la chat da solo quando l'elenco della comunità cambia, e una nuova chat con la stessa persona è questa stessa chat."
+        },
+        {
+          "type": "p",
+          "text": "Se il tuo telefono non è riuscito ad associare nemmeno i messaggi precedenti a una sola chiave, sopra la casella del messaggio c'è scritto **Questo telefono non riesce ad associare questa chat a una sola chiave, quindi l'invio è disattivato. Ciò che leggi qui potrebbe non provenire dall'altra persona.**, e la schermata del codice chiave non ha nessun codice da mostrare."
+        },
+        {
+          "type": "h2",
+          "text": "Dopo aver ripristinato o riconfigurato il telefono"
+        },
+        {
+          "type": "p",
+          "text": "Il tuo telefono controlla ciascuna chat confrontandola con i messaggi precedenti che conserva. Se quei messaggi provenivano da una chiave più vecchia di quella che la tua comunità indica ora, la chat prosegue con la chiave indicata, i messaggi precedenti restano leggibili e la riga grigia compare una volta."
+        },
+        {
+          "type": "p",
+          "text": "Se il tuo telefono non riesce ad associare alcuni di essi a nessuna chiave, la chat prosegue comunque con la chiave indicata dalla tua comunità, senza alcuna riga. Un messaggio che non è riuscito ad aprire riporta **Impossibile verificare questo messaggio, quindi non viene mostrato.** Resta così."
+        },
+        {
+          "type": "h2",
+          "text": "Memoria chat"
+        },
+        {
+          "type": "p",
+          "text": "Il tuo telefono conserva una piccola memoria per ciascuna comunità: con quale chiave si svolge ciascuna delle tue chat, chi hai segnato come verificato e quali chat sono private. È conservata sul telefono. Rimane sul telefono anche se ti disconnetti, quindi uscire e rientrare non la cancella. Il telefono non la reimposta mai di propria iniziativa."
+        },
+        {
+          "type": "p",
+          "text": "Puoi reimpostarla per una singola comunità: apri **Impostazioni**, tocca **Memoria chat** sotto **ACCOUNT E IDENTITÀ**, tocca **Reimposta** accanto alla comunità, leggi l'avviso e tocca nuovamente **Reimposta**. L'app ti indirizza qui solo quando segnala di non essere riuscita a leggere quella memoria e riprovare non ha risolto il problema."
+        },
+        {
+          "type": "p",
+          "text": "Dopo una reimpostazione, il telefono controlla di nuovo ogni chat di quella comunità dall'inizio, a partire dai messaggi conservati, come fa dopo un ripristino."
+        },
+        {
+          "type": "p",
+          "text": "L'avviso dice cosa può cambiare prima che tu confermi. Una chat sospesa per cambio di chiave potrebbe aprirsi con la nuova chiave. Una chat privata scomparsa da Chat potrebbe tornare come chat di gruppo leggibile dalla comunità. Le persone che hai segnato come verificate in questa comunità tornano a non essere verificate. Controlla il codice chiave, o chi partecipa alla chat, prima di inviare messaggi."
+        },
+        {
+          "type": "p",
+          "text": "Questo avviene nell'app per telefono. La web app non ha alcuna memoria chat."
+        },
+        {
+          "type": "h2",
+          "text": "Nella web app"
+        },
+        {
+          "type": "p",
+          "text": "La web app non memorizza le chiavi. Ogni volta che invii, protegge il tuo messaggio con l'unica chiave che la tua comunità indica per la persona, e se ne indica diverse o nessuna, il tuo messaggio non viene inviato. Per questo non mostra nessuna riga grigia né alcun banner, e non ha **Segna come verificato**: una persona che hai segnato come verificata sul telefono non ha nessuna sospensione nella web app."
+        },
+        {
+          "type": "p",
+          "text": "Puoi comunque leggere lì i codici chiave. **Il mio codice chiave** si trova in **Impostazioni**, sotto **ACCOUNT E IDENTITÀ**. In una chat a due, il menu **⋮** contiene **Codice chiave**: mostra il codice della persona e dice che il browser non memorizza i codici chiave."
+        },
+        {
+          "type": "h2",
+          "text": "Cosa può verificare il telefono e cosa no"
+        },
+        {
+          "type": "p",
+          "text": "Per una persona che non hai segnato come verificata, l'elenco della tua comunità decide la chiave ogni volta che cambia, e il tuo telefono te lo dice con la riga grigia. Su un telefono che conteneva già la chat, una chiave cambiata lascia sempre la riga. Un telefono appena ripristinato può essere ingannato: un server che trattiene i messaggi più vecchi non lascia alcuna riga."
+        },
+        {
+          "type": "p",
+          "text": "La riga non sa distinguere un nuovo telefono da una chiave scambiata. Solo il codice chiave può farlo, e solo **Segna come verificato** fa fermare il tuo telefono la volta successiva. Se una chat è importante per te, verifica il codice di persona, o con una chiamata in cui hai la certezza che si tratti di lei, e poi segna la persona come verificata."
         }
       ]
     },
@@ -4878,8 +5754,8 @@
       "title": "The Pulse",
       "summary": "Cosa creano e condividono altrove i tuoi vicini, raccolto in un unico feed.",
       "help": "Link condivisi o creati dai tuoi vicini altrove, in un solo feed. Tocca per aprirli.",
-      "sourceHash": "5a5a0ba505806e0a",
-      "source-hash": "5a5a0ba505806e0a",
+      "sourceHash": "48edba7a67cbc8e2",
+      "source-hash": "48edba7a67cbc8e2",
       "section": "pulse",
       "related": [
         "home",
@@ -4895,7 +5771,11 @@
         },
         {
           "type": "p",
-          "text": "Apri il Polso dalla scheda **Il Polso** su **Inizio**: tocca un post, oppure tocca **Vedi tutti**. Se non è presente sulla tua Home, ripristinalo con **Aggiungi una scheda** sul telefono, o **Modifica home** nell'app web. Sul telefono puoi aprirlo anche da **Impostazioni**, sotto **Il Polso**."
+          "text": "Apri il **Mercato** e tocca **Polso** vicino all'alto. La scheda **Mercato** resta accesa finché il Polso è aperto. Nell'app web si trova anche nel menu laterale, sotto **Mercato**."
+        },
+        {
+          "type": "p",
+          "text": "È anche su **Inizio**, come scheda **Il Polso**, quando un vicino ha condiviso qualcosa nell'ultima settimana: tocca un post, oppure tocca **Vedi tutti**. Se non è presente sulla tua Home, ripristinalo con **Aggiungi una scheda**. Sul telefono puoi aprirlo anche da **Impostazioni**, sotto **Il Polso**."
         },
         {
           "type": "p",
@@ -4961,22 +5841,27 @@
         },
         {
           "type": "p",
-          "text": "Tocca **+ Canali** in alto. Vedi \"Condividere i tuoi canali\"."
+          "text": "Tocca **Aggiungi a Pulse** in basso a destra. Quando il Polso è vuoto, il pulsante è invece al centro della pagina. Per condividere un post, aggiungi prima il canale su cui si trova: tocca **I tuoi canali** in alto. Vedi \"Condividere i tuoi canali\"."
+        },
+        {
+          "type": "p",
+          "text": "Nella comunità globale il Polso non ti chiede ancora nulla: non c'è **Aggiungi a Pulse**, e l'app web non suggerisce post da condividere. Questo aspetta che l'aggiunta lì abbia regole per i nuovi membri. **I tuoi canali** funziona lì come in qualsiasi comunità: aggiungi un canale e i suoi post arrivano comunque, e puoi condividere un post da lì."
         }
       ]
     },
     {
       "slug": "learn",
-      "title": "Spazio Impara",
+      "title": "Video Come funziona",
       "summary": "Brevi video su BeanPool e le relative pagine della guida a cui fanno riferimento.",
-      "sourceHash": "166271998bd0833a",
-      "source-hash": "166271998bd0833a",
+      "sourceHash": "82b7f80c056f15e8",
+      "source-hash": "82b7f80c056f15e8",
       "section": "pulse",
       "related": [
         "the-pulse",
         "the-bean",
         "how-it-works",
-        "your-channels"
+        "your-channels",
+        "local-knowledge"
       ],
       "blocks": [
         {
@@ -4985,38 +5870,35 @@
         },
         {
           "type": "p",
-          "text": "Sul telefono, apri il **Polso** e tocca **Impara**. Nell'app web, apri il Polso e tocca **Come funziona** in alto. Contiene:"
-        },
-        {
-          "type": "ul",
-          "items": [
-            "video di BeanPool su come funziona;",
-            "la **Riflessione del giorno**, un breve pensiero che cambia ogni mattina. Toccalo per aprire la riflessione del giorno."
-          ]
+          "text": "Apri il **Polso** e tocca **Come funziona** in alto, sul telefono e nell'app web. Contiene video di BeanPool su come funziona."
         },
         {
           "type": "p",
-          "text": "I membri possono anche aggiungere i propri canali guida a Impara, scegliendo l'argomento **Come funziona** quando aggiungono un canale. Quei video appartengono ai membri, non a BeanPool: controlla chi ha pubblicato un video prima di seguirne i consigli."
+          "text": "Questo non è **Impara**, le pagine della tua comunità con ciò che vale la pena sapere sul posto in cui vivi: vedi \"Conoscenze locali\"."
+        },
+        {
+          "type": "p",
+          "text": "Anche i membri possono aggiungere qui i propri canali di tutorial, scegliendo l'argomento **Come funziona** quando aggiungono un canale. Quei video sono dei membri, non di BeanPool: controlla chi ha pubblicato un video prima di seguirne i consigli."
         },
         {
           "type": "h2",
-          "text": "I video sono un'aggiunta"
+          "text": "I video sono un extra"
         },
         {
           "type": "p",
-          "text": "Tutto ciò di cui hai bisogno è scritto in questa guida. I video sono disponibili se preferisci guardare."
+          "text": "Tutto ciò che ti serve è scritto in questa guida. I video ci sono se preferisci guardare."
         },
         {
           "type": "p",
-          "text": "Sul telefono, nella sezione Impara, tocca l'immagine di un video e verrà riprodotto direttamente nella scheda. Nulla viene caricato da YouTube finché non tocchi. Nell'app web, toccare un video lo apre su YouTube in una nuova scheda. Vedi \"Il Polso\"."
+          "text": "Sul telefono, sotto **Come funziona**, tocca l'immagine di un video e parte lì, nella carta. Niente viene caricato da YouTube finché non tocchi. Nell'app web, toccare un video lo apre su YouTube in una nuova scheda. Vedi \"The Pulse\"."
         },
         {
           "type": "p",
-          "text": "Quando BeanPool ha creato un video per una pagina della guida, ed è presente nella sezione Impara della tua comunità, la pagina mostra **Guarda:** e il nome del video in alto. Toccalo per aprire il video su YouTube. Se non c'è alcun video per quella pagina, o se sei offline, il link semplicemente non compare."
+          "text": "Quando BeanPool ha realizzato un video per una pagina della guida, ed è nel Polso della tua comunità sotto **Come funziona**, la pagina mostra **Guarda:** e il nome del video in alto. Toccalo per aprire il video su YouTube. Se per quella pagina non c'è un video, o sei offline, il link semplicemente non compare."
         },
         {
           "type": "p",
-          "text": "Solo i video ufficiali di BeanPool compaiono sulle pagine della guida. Un video aggiunto da un membro a Impara non viene mai mostrato lì, qualunque sia il suo titolo."
+          "text": "Sulle pagine della guida compaiono solo i video di BeanPool. Un video che un membro aggiunge sotto **Come funziona** non vi compare mai, qualunque nome abbia."
         },
         {
           "type": "h2",
@@ -5025,9 +5907,9 @@
         {
           "type": "ul",
           "items": [
-            "Il tuo telefono è offline, o non riesce a raggiungere il server della tua comunità.",
-            "Un nuovo video di BeanPool compare sulle pagine della guida solo dopo l'aggiornamento del server della tua comunità.",
-            "Non esiste ancora un video per quella pagina."
+            "Il tuo telefono è offline, oppure non riesce a raggiungere il server della tua comunità.",
+            "Un nuovo video di BeanPool compare nelle pagine della guida solo dopo che il server della tua comunità è stato aggiornato.",
+            "Per quella pagina non c'è ancora un video."
           ]
         }
       ]
@@ -5036,8 +5918,8 @@
       "slug": "your-channels",
       "title": "Condividere i tuoi canali",
       "summary": "Porta i tuoi canali YouTube, blog, Instagram e altro all'interno di Polso.",
-      "sourceHash": "bc8099cfeda70bea",
-      "source-hash": "bc8099cfeda70bea",
+      "sourceHash": "40a7c578cf3fdbbd",
+      "source-hash": "40a7c578cf3fdbbd",
       "section": "pulse",
       "related": [
         "the-pulse",
@@ -5053,7 +5935,7 @@
         {
           "type": "ul",
           "items": [
-            "Nel **Polso**, tocca **+ Canali**. Sul telefono puoi anche aprire **Impostazioni** e toccare **Canali e Vetrina**.",
+            "Nel **Polso**, tocca **I tuoi canali** in alto. Sul telefono puoi anche aprire **Impostazioni** e toccare **Canali e Vetrina**.",
             "Tocca **+ Aggiungi un canale**.",
             "Sotto **Dove pubblichi?**, scegli il sito.",
             "Digita o incolla **Il tuo link o nome utente**.",
@@ -5613,6 +6495,188 @@
       ]
     },
     {
+      "slug": "local-knowledge",
+      "title": "Conoscenze locali",
+      "summary": "Impara, lo scaffale della tua comunità con ciò che vale la pena sapere: trovare una pagina, suggerirne una, tenerla giusta e come un proprietario o un admin controlla ognuna.",
+      "sourceHash": "2705787026927df5",
+      "source-hash": "2705787026927df5",
+      "section": "commons",
+      "related": [
+        "home",
+        "the-pulse",
+        "browsing-the-market",
+        "reporting",
+        "admins-ai-assistants",
+        "gifts"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Che cos'è"
+        },
+        {
+          "type": "p",
+          "text": "**Impara** è il posto dove la tua comunità tiene le sue **Conoscenze locali**: pagine brevi su questo luogo, scritte dai membri. Come funziona il riciclo all'ecocentro, chi chiamare quando la strada si allaga, dove prendere l'autobus. Un proprietario o un admin controlla ogni pagina prima che chiunque altro la veda."
+        },
+        {
+          "type": "p",
+          "text": "Impara è in una comunità locale, dove i suoi proprietari lo hanno attivato. Nella comunità globale mostra alcune pagine di esempio di Example Valley, perché lì chiunque può entrare con 12 parole e nessuno può verificare chi conosce un luogo. Entra in una comunità locale per usarlo."
+        },
+        {
+          "type": "h2",
+          "text": "Aprire Impara"
+        },
+        {
+          "type": "p",
+          "text": "Impara non ha una scheda tutta sua. Ci arrivi da:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Home:** la carta **Impara qualcosa di locale**. Tocca una pagina, oppure **Vedi tutti**. Anche la carta **La tua comunità** ha una riga come \"6 cose da sapere\" che apre Impara. Vedi \"Home\".",
+            "**Il Mercato:** scrivi delle parole nella casella di ricerca. Quando Impara ha pagine che corrispondono, sopra i risultati compare una riga, come **📖 In Impara: 2 per \"ecocentro\" ›**. Toccala per aprire Impara con le tue parole già cercate. Le pagine di Conoscenze locali non si mescolano mai con gli annunci del Mercato.",
+            "**Il Polso:** quando una nuova pagina entra in Impara, il Polso mostra una piccola carta, **Nuova conoscenza locale**, al massimo una al giorno. Toccala per aprire la pagina. Vedi \"The Pulse\".",
+            "**Pubblica:** scegli **📖 Conoscenze locali** per scrivere una pagina (vedi sotto). Nell'app web è un pulsante nel pannello Nuovo post."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tocca **Indietro** per tornare dove eri."
+        },
+        {
+          "type": "h2",
+          "text": "Trovare una pagina"
+        },
+        {
+          "type": "p",
+          "text": "Impara è ordinato per argomento, mai per data: 🚨 Emergenze, 🚰 Servizi locali, 🚌 Spostarsi, 🌿 Coltivare e animali, ⛑️ Salute e aiuto, 🏞️ Luoghi e storia e 💡 Utile sapere. Ogni argomento mostra fino a tre pagine, prima quelle che hanno aiutato di più i membri; tocca **Vedi tutti** per il resto. I chip in alto mostrano un argomento alla volta."
+        },
+        {
+          "type": "p",
+          "text": "Scrivi in **Cerca in Impara** per cercare nei titoli, nelle parole, nei luoghi e nei tag. Se nulla corrisponde, tocca **Cerca \"…\" nel Mercato ›** per cercare lì. In una pagina, tocca un tag per cercarlo in Impara."
+        },
+        {
+          "type": "p",
+          "text": "Sul telefono Impara funziona anche senza connessione: mostra le pagine che il telefono ha già, con \"Impossibile raggiungere la tua comunità; mostro quello che avevamo.\" L'app web ha bisogno di connessione."
+        },
+        {
+          "type": "h2",
+          "text": "Leggere una pagina"
+        },
+        {
+          "type": "p",
+          "text": "Una pagina mette prima la risposta: l'argomento, il titolo e ciò che c'è da sapere, poi **Dove:** se parla di un luogo, i tag e le foto. Sotto **Fonti** ci sono le pagine web dove puoi verificarla. Ognuna indica su quale sito si trova e si apre nel tuo browser."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Controllato** e un mese: quando un proprietario o un admin ha confermato la pagina per l'ultima volta. **Controllato più di un anno fa**, in ambra, significa che nessuno la conferma da più di un anno.",
+            "**Scritto da**: il membro che l'ha scritta. Toccalo per vedere il suo profilo. Una pagina che un proprietario o un admin ha preparato con il suo assistente IA dice **Raccolto con l'assistente dalle fonti qui sopra. Controllato da** e il suo nome.",
+            "**Scritto in** e una lingua: la pagina è in una lingua diversa da quella con cui usi BeanPool.",
+            "**Potrebbe essere superato.**, in un riquadro ambra: chi l'ha scritta, un proprietario o un admin pensa che una parte possa essere cambiata. Leggi la nota sotto e controlla le fonti."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ogni pagina finisce con la stessa riga: \"Le conoscenze locali sono scritte dai membri. Controlla la fonte prima di fidarti.\""
+        },
+        {
+          "type": "h2",
+          "text": "Mi è stato utile"
+        },
+        {
+          "type": "p",
+          "text": "Se una pagina ti è stata utile, tocca **👍 Mi è stato utile**. Toccalo di nuovo per ritirarlo. La pagina mostra a quanti membri è stata utile, come **Utile a 12**, e mai a chi. Non puoi toccarlo sulla tua pagina."
+        },
+        {
+          "type": "h2",
+          "text": "Guida locale"
+        },
+        {
+          "type": "p",
+          "text": "Un membro che ha scritto 3 pagine che ora sono in Impara, ciascuna delle quali è stata utile ad almeno 3 membri, mostra **🗺️ Guida locale**: sulla riga **Scritto da** delle sue pagine e sul suo profilo. Le pagine preparate con un assistente IA non contano. Sparisce se le sue pagine vengono tolte, o se Impara viene disattivato. È solo un ringraziamento: non dà fagioli e non permette a nessuno di fare nulla in più."
+        },
+        {
+          "type": "h2",
+          "text": "Ringraziare chi l'ha scritta"
+        },
+        {
+          "type": "p",
+          "text": "Sotto una pagina scritta da qualcun altro, tocca il pulsante con il suo nome, come **🫘 Ringrazia Ada**. Si apre il normale modulo del Mastro per inviare fagioli, con chi l'ha scritta già scelto e una nota come **Grazie per “Autobus per il paese”** già compilata. Cambia l'importo o la nota, poi invialo come qualsiasi dono dei tuoi fagioli. Nessun altro paga nulla. Il pulsante compare solo dove la tua comunità usa i fagioli, e non su una pagina preparata con un assistente IA. Vedi \"Inviare un dono\"."
+        },
+        {
+          "type": "h2",
+          "text": "Suggerire una pagina"
+        },
+        {
+          "type": "p",
+          "text": "Tocca **＋ Suggerisci una conoscenza** in fondo a Impara, oppure scegli **📖 Conoscenze locali** in **Pubblica**. Scrivi di come funziona qualcosa, dove andare o chi chiamare: mai su una persona privata, e sempre con parole tue."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Titolo** e **Cosa sapere** sono obbligatori: metti prima la risposta, poi i dettagli. Scegli un **Argomento**.",
+            "**Dove**, i link sotto **Dove si può verificare?** (fino a 5), i tag e una foto sono facoltativi. Aggiungi solo una tua foto: senza, la pagina mostra un'immagine del suo argomento.",
+            "Tocca **Invia agli admin**. Nessun altro la vede finché un proprietario o un admin non l'ha controllata."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Puoi avere 3 suggerimenti in attesa alla volta, e inviarne 5 al giorno. Per suggerirne uno, il tuo profilo deve avere un nome e una foto, come per pubblicare nel Mercato."
+        },
+        {
+          "type": "p",
+          "text": "La risposta ti arriva come avviso: **La tua conoscenza locale è dentro**, oppure **La tua conoscenza locale non è stata aggiunta**, con il motivo e le parole che il proprietario o l'admin ha aggiunto. Un avviso non dice mai chi ha risposto."
+        },
+        {
+          "type": "h2",
+          "text": "I miei suggerimenti"
+        },
+        {
+          "type": "p",
+          "text": "Quando hai qualcosa in attesa, Impara mostra una riga come **1 tuo aspetta un admin ›**. Toccala per vedere **I miei suggerimenti**: ognuno dice **Nuovo** o **Correzione** e da quando aspetta. Tocca **Ritira** per ritirarne uno prima che riceva risposta. Quelli con risposta restano nell'elenco per 30 giorni, segnati **Aggiunto** o **Non aggiunto**, con il motivo."
+        },
+        {
+          "type": "h2",
+          "text": "Qualcosa è cambiato?"
+        },
+        {
+          "type": "p",
+          "text": "In qualsiasi pagina, tocca **Qualcosa è cambiato? Suggerisci una correzione**. Dì sotto **Cosa è cambiato?** che cosa è diverso adesso, come \"L'ecocentro è chiuso il lunedì da marzo\", e cambia le parole se vuoi, oppure invia solo la nota. Un proprietario o un admin la controlla prima: la pagina resta com'è fino ad allora. Puoi avere una correzione in attesa per pagina. Ricevi la risposta come **La tua modifica è attiva** oppure **La tua modifica non è stata usata**."
+        },
+        {
+          "type": "p",
+          "text": "Chi ha scritto una pagina può anche toccare **Segna come superata** e dire perché. Questo mette il riquadro ambra sulla pagina finché un proprietario o un admin non toglie il segno."
+        },
+        {
+          "type": "h2",
+          "text": "Per proprietari e admin"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Quello che scrivi tu entra subito in Impara: il pulsante dice **＋ Aggiungi conoscenza locale**, poi **Pubblica**. Il Polso lo annuncia.",
+            "**Da controllare** è nell'app web: Impara mostra una riga come **3 da controllare ›**, e la campanella avvisa quando un membro suggerisce qualcosa. Apri un suggerimento per vederlo come lo vedranno i membri. Per una correzione, vedi cosa è cambiato accanto alla pagina com'è adesso. Poi **Approva**, **Modifica prima**, oppure **Questa no** con un motivo. Approvare una pagina nuova la aggiunge a Impara e la annuncia nel Polso. Una bozza di un assistente IA aspetta finché non spunti **Ho aperto le fonti e dicono questo.**",
+            "In qualsiasi pagina: **Modifica** la cambia subito, **Ancora giusta** la conferma com'è e mette **Controllato** a questo mese, e **Segna come superata** o **Togli il segno** mette o toglie il riquadro ambra.",
+            "**Da controllare** elenca anche le pagine che nessuno conferma da un anno, sotto **Non controllate da un anno**.",
+            "Per togliere una pagina, apri Impostazioni: sotto **People & Safety → Triage & Moderation**, scegli **Local knowledge** nel **Type Filter** dell'elenco dei post ed eliminala."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sul telefono, Da controllare arriva in un aggiornamento successivo: usa l'app web per quello."
+        },
+        {
+          "type": "h2",
+          "text": "Qualcosa non va in una pagina"
+        },
+        {
+          "type": "p",
+          "text": "Tocca **🚩 Segnala** in fondo alla pagina e scegli il motivo, come per qualsiasi post. Vedi \"Segnalare un problema\". Le persone che gestiscono la tua comunità la guardano, e un proprietario o un admin può togliere la pagina."
+        }
+      ]
+    },
+    {
       "slug": "enterprises",
       "title": "Progetti e imprese",
       "summary": "Iniziative condivise con i propri fagioli: cercane una, sostienila o avviane una nuova.",
@@ -5980,9 +7044,9 @@
         {
           "type": "ul",
           "items": [
-            "**Il tuo saldo**, e all'incirca a quante ore di aiuto corrisponde, a 40 fagioli l'ora.",
+            "**Il tuo saldo**, e all'incirca a quante ore di aiuto corrisponde, a 40 fagioli l'ora, e la tua linea di credito.",
             "**Beni comuni:** il fondo condiviso della tua comunità.",
-            "**Limite di credito:** quanto puoi scendere sotto lo zero.",
+            "**Linea di credito:** quanto puoi scendere sotto lo zero, come cifra: 500 significa che puoi scendere fino a −500. Vedi \"Linea di credito\".",
             "Quanti dei tuoi fagioli sono trattenuti in accordi in corso, se presenti.",
             "**Circolazione nella comunità:** compare quando possiedi fagioli. Vedi \"Tassa di circolazione\".",
             "**Promesse di progetto:** fagioli che hai promesso ai progetti, se presenti.",
@@ -5991,7 +7055,7 @@
         },
         {
           "type": "p",
-          "text": "Nell'app web la scheda Portafoglio è più breve: **Soglia di scoperto**, **Fondo Comune**, **Invia fagioli** e **Circolazione nella comunità**. Il tuo saldo si trova in cima al Mastro."
+          "text": "Nell'app web la scheda Portafoglio è più breve: **Linea di credito**, **Fondo Comune**, **Invia fagioli** e **Circolazione nella comunità**. Il tuo saldo si trova in cima al Mastro."
         },
         {
           "type": "h2",
@@ -6015,7 +7079,7 @@
         },
         {
           "type": "p",
-          "text": "Sul telefono, tocca la **ⓘ** accanto al tuo saldo per una breve spiegazione del saldo e del tuo limite."
+          "text": "Sul telefono, tocca la **ⓘ** accanto al tuo saldo per una breve spiegazione del saldo e della tua linea di credito. La scheda in cima al Mastro si spiega da sola: toccala, sul telefono o sul web, per aprire **I tuoi fagioli e la tua linea di credito**."
         }
       ]
     },
@@ -6047,20 +7111,30 @@
         },
         {
           "type": "p",
-          "text": "Nel **Mastro**, sotto il tuo saldo, una barra mostra la tua posizione:"
+          "text": "Nel **Mastro**, in alto, una scheda mostra a che punto sei. Due frasi ne danno i totali, ad esempio \"Devi 50 fagioli\" e \"Puoi spendere ancora 450 della tua linea di credito da 500.\""
+        },
+        {
+          "type": "p",
+          "text": "Sotto c'è una barra, colorata come un arcobaleno:"
         },
         {
           "type": "ul",
           "items": [
-            "lo zero è al centro;",
-            "l'estremità sinistra è **il tuo limite**, il punto più basso a cui puoi arrivare;",
-            "i riferimenti a sinistra indicano fino a quanto ti consentono di scendere le tue Offerte;",
-            "oltre **+200** a destra è dove inizia la tassa di circolazione."
+            "il punto è dove si trova ora il tuo saldo;",
+            "**0**, al centro, è **in pari**: hai dato tanto quanto hai ricevuto;",
+            "l'estremità sinistra è **il tuo limite**: il punto più basso che il tuo saldo può toccare;",
+            "**+200** è dove **inizia la commissione mensile**: se possiedi più di 200 fagioli, sulla parte oltre inizia una piccola commissione mensile (vedi \"Tassa di circolazione\");",
+            "la sottile striscia sotto la metà sinistra mostra di cosa è fatta la tua linea di credito: un blocco pieno è credito che hai guadagnato scambiando, un blocco con il solo contorno è credito per cui qualcuno garantisce per te;",
+            "una parte a strisce è chiusa per ora: si apre con le tue Offerte attive."
           ]
         },
         {
           "type": "p",
-          "text": "Sul telefono, tocca la barra per visualizzare **Informazioni sul cursore del credito**, che spiega ciascuna parte."
+          "text": "Una riga sotto la barra elenca le parti, e sempre l'intera linea, ad esempio \"Linea di credito 500: ■ Guadagnati scambiando finora 0 · □ @Jane ha garantito 500\". Prima di avere una linea di credito, la metà sinistra è a strisce e riporta **ancora nessuna linea di credito**."
+        },
+        {
+          "type": "p",
+          "text": "Tocca la scheda, sul telefono o sul web, per aprire **I tuoi fagioli e la tua linea di credito**, che spiega ogni parte."
         },
         {
           "type": "h2",
@@ -6068,7 +7142,7 @@
         },
         {
           "type": "p",
-          "text": "Inizia da zero. Si apre quando completi il tuo primo scambio nel mercato (uno scambio di soli 1 o 2 fagioli è troppo piccolo per essere conteggiato), o quando qualcuno incaricato di accogliere i nuovi arrivati ti fa da garante. Fino ad allora il Mastro riporta **Nessuna linea di credito al momento**. Puoi comunque scambiare con i fagioli in tuo possesso."
+          "text": "Inizia da zero. Si apre quando completi il tuo primo scambio nel mercato, per quanto piccolo, o quando qualcuno incaricato di accogliere i nuovi arrivati ti fa da garante. Fino ad allora la scheda riporta **ancora nessuna linea di credito**. Puoi comunque scambiare con i fagioli in tuo possesso."
         },
         {
           "type": "h2",
@@ -6088,22 +7162,18 @@
         },
         {
           "type": "p",
-          "text": "Puoi utilizzare della tua linea di credito solo quanto consentito dalle tue Offerte attive:"
+          "text": "Puoi usare della tua linea di credito solo quanto aprono le tue Offerte attive. Senza Offerte attive, non se ne apre nulla."
         },
         {
           "type": "ul",
           "items": [
-            "nessuna Offerta: nulla;",
-            "1 Offerta: fino a −200;",
-            "2: −500;",
-            "3: −1.000;",
-            "4: −1.500;",
-            "5: −2.000."
+            "Un'Offerta attiva apre tutto ciò per cui gli altri garantiscono per te (una garanzia, un dono di linea di credito, la soglia nota) e i primi 200 che hai guadagnato.",
+            "Ciò che hai guadagnato scambiando si apre a gradini: 2 Offerte ne aprono 500, 3 ne aprono 1.000, 4 ne aprono 1.500 e 5 ne aprono 2.000."
           ]
         },
         {
           "type": "p",
-          "text": "La riga sotto la barra lo indica, ad esempio \"Pubblica un'offerta per aprire la tua linea di credito\"."
+          "text": "La scheda dice cosa è aperto. Ad esempio: \"Puoi spendere ancora 380: con 1 Offerta attiva si aprono 500 della tua linea di credito da 900.\", e sotto \"400 della tua linea sono chiusi per ora. Un'altra Offerta attiva apre 800 della tua linea da 900, e 3 Offerte attive aprono tutto.\" Senza Offerte attive dice, ad esempio, \"La tua linea di credito da 500 è inattiva. Pubblica un'Offerta e si apre tutta.\""
         },
         {
           "type": "h2",
@@ -6180,7 +7250,7 @@
         {
           "type": "ul",
           "items": [
-            "Devi aver completato uno scambio nel mercato. Uno scambio di soli 1 o 2 fagioli è troppo piccolo per essere conteggiato.",
+            "Devi aver completato uno scambio nel mercato, per quanto piccolo.",
             "Puoi donare solo fagioli in tuo possesso. Un dono non può mai portarti sotto lo zero."
           ]
         },
@@ -6415,6 +7485,10 @@
         },
         {
           "type": "p",
+          "text": "Nel **Mastro**, la scheda in alto segna **+200** sulla sua barra: **inizia la commissione mensile**. Quando possiedi più di 200 fagioli, la scheda lo dice, ad esempio \"400 dei tuoi fagioli sono oltre 200. Una piccola commissione mensile su di essi va ai Beni comuni: circa 4,50 questo mese.\" Tocca la scheda per aprire **I tuoi fagioli e la tua linea di credito**: la sua parte **Le due commissioni** dà ogni aliquota."
+        },
+        {
+          "type": "p",
           "text": "Nel **Mastro**, su **Portafoglio**, il riquadro **Circolazione nella comunità** mostra approssimativamente quanto pagherai questo mese. Compare solo quando possiedi fagioli. Oltre i 1.000 fagioli diventa ambra. Sul telefono suggerisce anche di spenderne un po', e puoi toccarlo per visualizzare **Circolazione del sistema**, che spiega la commissione."
         },
         {
@@ -6436,7 +7510,8 @@
         "your-area",
         "pin-locations",
         "blocking",
-        "messages"
+        "messages",
+        "other-communities"
       ],
       "blocks": [
         {
@@ -6504,7 +7579,8 @@
             "**Posizione (telefono):** nelle Impostazioni, sotto **IMPOSTAZIONI APP**, attiva **Posizione** per usare la tua posizione per la mappa e i post vicini. Per disattivarla, modificala nelle impostazioni del tuo telefono; l'app ti mostra come fare. In un browser web non c'è tale interruttore: il browser ti chiede il permesso e ricorda la tua risposta.",
             "**La tua zona** (nella comunità globale): nelle Impostazioni, sotto **La tua zona**, visualizzi la zona che hai indicato, circa 10 km attorno a un comune o due coordinate numeriche, oppure **Non impostata**. **Cancella** la rimuove. Sotto, **Più o meno dove sei?** ne imposta una nuova con **Usa la mia posizione** o **Scrivi una città o un quartiere**, e **Annulla** (in un browser, **← Torna alle Impostazioni**) la lascia invariata. Viene inviata sempre e solo la zona arrotondata. Gli altri membri vedono quanto sei distante, e un sondaggio creato da te viene mostrato nella tua zona. Senza averla impostata, vedrai gli annunci più recenti a livello globale, e i membri vicini non vedranno un tuo sondaggio nel loro elenco, anche se potranno comunque trovarlo cercandolo. Vedi \"La tua zona\".",
             "**Blocco app:** richiede il blocco schermo del telefono (PIN, sequenza, password, impronta digitale o volto) all'apertura dell'app e al ritorno dopo 15 secondi o più di assenza. Il blocco protegge le schermate dell'app e i popup. Su un iPhone chiude anche le pagine web aperte dall'app, come le Impostazioni della comunità aperte da **Gestisci**. Non può coprire le pagine web aperte dall'app su un telefono Android, che si aprono all'esterno dell'app, né il pannello di condivisione su entrambi i telefoni: chiudili prima di posare il telefono. Le Impostazioni della tua comunità, aperte da **Gestisci**, ti disconnettono dopo 15 minuti di inattività. Quando Blocco app è attivo, la schermata dell'app diventa vuota non appena la lasci e torna visibile al tuo ritorno. Richiede un blocco schermo sul telefono: senza di esso non c'è nulla da richiedere.",
-            "**Canali:** tutto ciò che condividi nel Pulse viene mostrato con il tuo nome a tutti i membri della tua comunità. Vedi \"Condividere i tuoi canali\"."
+            "**Canali:** tutto ciò che condividi nel Pulse viene mostrato con il tuo nome a tutti i membri della tua comunità. Vedi \"Condividere i tuoi canali\".",
+            "**Persone di altre comunità:** nessuno di un'altra comunità può trovarti per nome, a meno che tu non attivi **Le persone di altre comunità possono trovarmi per nome**, sotto la tua scheda indirizzo. È spento finché non lo attivi. Anche allora, deve digitare il tuo nome esatto: nessuno vede un elenco. La scheda e l'interruttore ci sono solo dove la tua comunità riceve messaggi da altre comunità. Vedi \"Persone di altre comunità\"."
           ]
         },
         {

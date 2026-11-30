@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/bn by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ভয়েস বার্তা — BeanPool members' guide</title>
+    <meta name="description" content="টাইপ করার বদলে বার্তা রেকর্ড করুন, একজনের সাথে চ্যাটে বা গ্রুপের লক করা চ্যাটে। কোথায় পাঠানো যায়, শোনা, সার্ভার কতদিন রাখে, এবং কী গোপন থাকে।">
+    <link rel="canonical" href="https://beanpool.org/guide/bn/voice-messages">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="ভয়েস বার্তা — BeanPool members' guide">
+    <meta property="og:description" content="টাইপ করার বদলে বার্তা রেকর্ড করুন, একজনের সাথে চ্যাটে বা গ্রুপের লক করা চ্যাটে। কোথায় পাঠানো যায়, শোনা, সার্ভার কতদিন রাখে, এবং কী গোপন থাকে।">
+    <meta property="og:url" content="https://beanpool.org/guide/bn/voice-messages">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="bn_BD">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#talk">আলাপ</a></p>
+        <h1>ভয়েস বার্তা</h1>
+        <p class="lede">টাইপ করার বদলে বার্তা রেকর্ড করুন, একজনের সাথে চ্যাটে বা গ্রুপের লক করা চ্যাটে। কোথায় পাঠানো যায়, শোনা, সার্ভার কতদিন রাখে, এবং কী গোপন থাকে।</p>
+        <p class="guide-stale-note">This page is newer in English.</p>
+        <h2>কোথায় পাঠানো যায়</h2>
+        <ul>
+            <li><strong>একজনের সাথে চ্যাটে</strong>, যখন সেটি সাধারণ চ্যাট: আপনার প্রথম বার্তা এখনও বার্তার অনুরোধ থাকলে নয়।</li>
+            <li><strong>গ্রুপের চ্যাটে</strong>, যেখানে এটি এন্ড-টু-এন্ড লক করা।</li>
+            <li>ফোনে, এবং ওয়েব অ্যাপে Chrome, Edge ও Safari-তে।</li>
+        </ul>
+        <p>ইভেন্ট চ্যাট বা উদ্যোগ চ্যাটে ভয়েস বার্তা পাঠানো যায় না (সেগুলো কমিউনিটির সার্ভার পড়তে পারে), বার্তার অনুরোধে নয়, ফোরামে নয়, এবং অন্য কমিউনিটির কারও সাথে চ্যাটে নয়। মাইক্রোফোন শুধু সেখানেই দেখায় যেখানে আপনার কমিউনিটির সার্ভার ভয়েস বার্তা নেয়: পুরোনো সার্ভার নেয় না, তখন কোনো মাইক্রোফোন থাকে না। আপনার রেকর্ড করার সময় এটি বদলে গেলে রেকর্ডিং রাখা হয় এবং বক্স বলে &quot;এই কমিউনিটি এখনও ভয়েস বার্তা নেয় না। কিছু পাঠানো হয়নি।&quot;</p>
+        <p>বার্তার অনুরোধে কেউ আপনাকে যে ভয়েস বার্তা পাঠান তা দেখায় &quot;🎤 ভয়েস বার্তা: আপনি গ্রহণ করলে দেখানো হবে&quot; হিসেবে। আপনি গ্রহণ না করা পর্যন্ত এটি আনা হয় না।</p>
+        <h2>ফোনে রেকর্ড করা</h2>
+        <p>বক্স খালি থাকলে পাঠানোর বোতামটি একটি মাইক্রোফোন।</p>
+        <ul>
+            <li><strong>রেকর্ড করতে এটি চেপে ধরুন, আর পাঠাতে ছেড়ে দিন।</strong> রেকর্ড করার সময় মাইক্রোফোন লাল হয়ে যায় এবং একটি ঘড়ি চলে।</li>
+            <li><strong>বাতিল করতে বামে স্লাইড করুন</strong> (&quot;বাতিল করতে স্লাইড করুন&quot;)। কিছু পাঠানো হয় না।</li>
+            <li><strong>লক করতে উপরে স্লাইড করুন</strong>, তখন আপনি ছেড়ে দিতে পারেন। থামাতে ট্যাপ করুন, তারপর এটি আবার শুনুন, ঝুড়ির আইকন দিয়ে মুছুন, বা পাঠান।</li>
+            <li>এক সেকেন্ডের চেয়ে ছোট হলে কিছু পাঠানো হয় না, এবং বক্সের উপরে &quot;রেকর্ড করতে চেপে ধরুন&quot; দেখায়।</li>
+            <li>একটি রেকর্ডিং 3 মিনিট পর্যন্ত হতে পারে। 3:00-তে এটি নিজে থেমে যায় এবং আপনার পাঠানোর অপেক্ষায় থাকে।</li>
+            <li>স্ক্রিন রিডার চালু থাকলে, বা 1.5 গুণ বা তার বড় লেখায়, চেপে ধরার কিছু নেই: শুরু করতে ট্যাপ করুন (<strong>ভয়েস বার্তা রেকর্ড করুন</strong>), তারপর থামাতে ট্যাপ করুন।</li>
+        </ul>
+        <p>প্রথমবার মাইক্রোফোন চেপে ধরলে শুধু ফোনকে বলা হয় BeanPool-কে এটি ব্যবহার করতে দিতে। তার আগে এটি কখনো জিজ্ঞেস করে না। BeanPool-এর জন্য মাইক্রোফোন বন্ধ থাকলে অ্যাপ বলে &quot;BeanPool-এর জন্য মাইক্রোফোন বন্ধ&quot;, সাথে <strong>সেটিংস খুলুন</strong>।</p>
+        <p>অন্য অ্যাপে চলে গেলে রেকর্ডিং থেমে যায় এবং আপনার পাঠানো বা মুছে ফেলার জন্য রাখা থাকে: এটি কখনো নিজে থেকে পাঠানো হয় না। চ্যাট ছেড়ে গেলে না-পাঠানো রেকর্ডিং ফেলে দেওয়া হয়। কোনো ভয়েস বার্তা পাঠানো না গেলে অ্যাপ বলে &quot;ভয়েস বার্তা পাঠানো হয়নি&quot; এবং রেকর্ডিং রেখে দেয়, যাতে আপনি আবার চেষ্টা করতে পারেন।</p>
+        <h2>ওয়েব অ্যাপে রেকর্ড করা</h2>
+        <p>শুরু করতে মাইক্রোফোনে ক্লিক করুন, এবং শেষ হলে থামান। তারপর এটি আবার শুনুন, মুছুন, বা পাঠান। প্রথম ক্লিকে আপনার ব্রাউজার জিজ্ঞেস করে সাইটটিকে মাইক্রোফোন ব্যবহার করতে দেবে কি না। ব্রাউজার অস্বীকার করলে ওয়েব অ্যাপ বলে &quot;এই সাইটের জন্য মাইক্রোফোন বন্ধ। ব্রাউজারের সাইট সেটিংসে অনুমতি দিন, তারপর আবার চেষ্টা করুন।&quot; এক সেকেন্ডের চেয়ে ছোট হলে কিছু পাঠানো হয় না: &quot;পাঠানোর জন্য খুব ছোট। অন্তত এক সেকেন্ড রেকর্ড করুন।&quot;</p>
+        <ul>
+            <li><strong>Firefox</strong> ভয়েস বার্তা চালাতে পারে কিন্তু রেকর্ড করতে পারে না। তার বদলে ওয়েব অ্যাপ বলে &quot;এই ব্রাউজার ভয়েস বার্তা রেকর্ড করতে পারে না। Chrome, Edge, Safari এবং ফোন অ্যাপ পারে।&quot;</li>
+            <li><strong>সাধারণ http-তে খোলা কমিউনিটির পেজ</strong>, যেমন বাড়ির নেটওয়ার্কে, সেটিও রেকর্ড করতে পারে না: &quot;এই ঠিকানায় ভয়েস বার্তা রেকর্ড করা যায় না। ফোন অ্যাপে যায়।&quot;</li>
+        </ul>
+        <h2>শোনা</h2>
+        <ul>
+            <li>প্লে ট্যাপ করুন। এগিয়ে-পিছিয়ে যেতে তরঙ্গ বরাবর টানুন।</li>
+            <li>গতির বোতামটি 1×, 1.5×, 2× করে যায়, এবং আপনার পছন্দ মনে রাখে।</li>
+            <li>একটি শেষ হলে চ্যাটের ঠিক পরের ভয়েস বার্তাটি নিজে থেকে চলে, যদি সেটি আপনার না হয় এবং আপনি আগে না শুনে থাকেন। একসময়ে শুধু একটি চলে।</li>
+            <li>ফোনে এটি স্পিকার দিয়ে চলে, ফোন নীরব করা থাকলেও। চ্যাট ছেড়ে গেলে বা অন্য অ্যাপে গেলে এটি থেমে যায়। ওয়েব অ্যাপে চ্যাট ছেড়ে গেলে এটি থেমে যায়।</li>
+            <li>আপনি শুনেছেন তা কাউকে জানানো হয় না। দুটি নীল টিক তবুও বলে যে বার্তা পড়া হয়েছে।</li>
+        </ul>
+        <p>ফোনে আপনার চ্যাটের তালিকায় &quot;🎤 ভয়েস বার্তা&quot; দেখায়; দুটি অ্যাপেই হোমের একটি চ্যাট কার্ড এবং একটি উদ্ধৃত উত্তরেও তা দেখায়। একটি অ্যালার্ট শুধু বলে: &quot;আপনার একটি নতুন বার্তা এসেছে।&quot; (গ্রুপে, &quot;আপনার একটি গ্রুপে নতুন বার্তা এসেছে।&quot;)</p>
+        <p>ভয়েস বার্তা সম্পাদনা করা যায় না। আপনি আপনার নিজের যেকোনো ভয়েস বার্তা মুছতে পারেন, যেকোনো বার্তার মতো: &quot;বার্তাসমূহ&quot; দেখুন।</p>
+        <p>কোনো ভয়েস বার্তা না চললে এটি কারণ বলে: &quot;এই ভয়েস বার্তা চালানো যাচ্ছে না।&quot; (ওয়েব অ্যাপে, &quot;এই ব্রাউজারে এই ভয়েস বার্তা চালানো যাচ্ছে না।&quot; যেখানে ব্রাউজার শব্দ চালাতে পারে না), বা &quot;ভয়েস বার্তা পাওয়া যাচ্ছে না। আবার চেষ্টা করতে ট্যাপ করুন।&quot;</p>
+        <h2>কতদিন রাখা হয়</h2>
+        <p>আপনার কমিউনিটির সার্ভার একটি ভয়েস বার্তা 30 দিন রাখে, তারপর শব্দটি মুছে দেয়। বার্তাটি চ্যাটে থেকে যায়।</p>
+        <ul>
+            <li><strong>ফোনে</strong>, আপনার পাঠানো বা শোনা শব্দগুলো ফোনে রাখা হয়, 200 MB পর্যন্ত, সবচেয়ে পুরোনোগুলো আগে যায়। সেখানে আপনি যে ভয়েস বার্তা শুনেছেন তা 30 দিন পরেও চলে।</li>
+            <li><strong>ওয়েব অ্যাপে</strong>, ব্রাউজারে কিছু রাখা হয় না। 30 দিন পরে, এবং যে ফোন এটি কখনো চালায়নি সেখানে, বার্তাটি বলে &quot;এই ভয়েস বার্তা আর সার্ভারে নেই।&quot;</li>
+            <li>গ্রুপের চ্যাটে রিপোর্ট করা ভয়েস বার্তা রিপোর্ট অপেক্ষায় থাকা পর্যন্ত মডারেটরদের জন্য রাখা হয়।</li>
+        </ul>
+        <p>ভয়েস বার্তা সেই ছবিগুলোর মধ্যে গোনা হয় যা আপনি একদিনে পাঠাতে পারেন (একদিনে 100 MB, যদি না আপনার কমিউনিটি অন্য পরিমাণ ঠিক করে)। তার পরে অ্যাপ বলে &quot;আপনি আজ অনেক ছবি শেয়ার করেছেন। কাল আবার চেষ্টা করুন।&quot;</p>
+        <h2>কী গোপন</h2>
+        <p>ভয়েস বার্তা পাঠানোর আগে আপনার ফোনে বা আপনার ব্রাউজারে লক করা হয়, ওই চ্যাটের ছবির একই চাবি দিয়ে, এবং আপনার স্বাক্ষরসহ। আপনার কমিউনিটির সার্ভার এটি শুনতে পারে না। সে জানে এটি কত বড়, যা থেকে মোটামুটি বোঝা যায় কত লম্বা, এবং কে কাকে পাঠিয়েছে, আর কখন। এর দৈর্ঘ্য ও এর তরঙ্গ লকের ভেতরে।</p>
+        <p>আপনি যেকোনো বার্তার মতোই ভয়েস বার্তার রিপোর্ট করতে পারেন (&quot;সমস্যার রিপোর্ট করা&quot; দেখুন)। আপনার কমিউনিটির মডারেটররা সেটিংসে রিপোর্ট করা ভয়েস বার্তা এখনও চালাতে পারেন না: তাঁরা দেখেন যে এটির রিপোর্ট হয়েছে, কে পাঠিয়েছে এবং আপনার কারণ।</p>
+        <p>আপনার অ্যাকাউন্ট মুছলে আপনার পাঠানো প্রতিটি ভয়েস বার্তা আপনার কমিউনিটির সার্ভার থেকে মুছে যায়। &quot;অ্যাকাউন্ট ত্যাগ বা মুছে ফেলা&quot; দেখুন।</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="messages.html"><strong>বার্তাসমূহ</strong><span>একটি চ্যাট শুরু করুন, ছবি পাঠান, উত্তর দিন, প্রতিক্রিয়া দিন, সম্পাদনা করুন, মুছুন, মিউট করুন এবং কী গোপনীয়।</span></a></li>
+            <li><a href="groups.html"><strong>গ্রুপ</strong><span>একটি গ্রুপে যোগদান, শুরু করা, গ্রুপ চ্যাট, উন্মুক্ত ও বন্ধ গ্রুপ, আহ্বায়ক ও প্রধান আহ্বায়ক এবং নতুন প্রধান নির্বাচন।</span></a></li>
+            <li><a href="reporting.html"><strong>সমস্যার রিপোর্ট করা</strong><span>একটি পোস্ট, ইভেন্ট, পালস পোস্ট, প্রকল্প বা উদ্যোগ সম্পর্কে আপনার কমিউনিটির মডারেটরদের জানান।</span></a></li>
+            <li><a href="notifications.html"><strong>বিজ্ঞপ্তিসমূহ</strong><span>কোন সতর্কতাগুলো আপনার ফোনে পৌঁছাবে এবং ইভেন্টগুলো কখন আপনাকে মনে করিয়ে দেবে তা নির্বাচন করুন।</span></a></li>
+            <li><a href="privacy.html"><strong>আপনার গোপনীয়তা</strong><span>অন্যরা আপনার সম্পর্কে কী দেখতে পারে এবং সেটিংস যা এটি নিয়ন্ত্রণ করে।</span></a></li>
+            <li><a href="forum.html"><strong>ফোরাম</strong><span>আপনার কমিউনিটির সদস্যদের জন্য বিভাগে সাজানো বিষয়, যার নিচে উত্তর থাকে। এটি কোথায়, পোস্ট করা, বিশ্বজুড়ে কমিউনিটিতে নতুন কারও প্রথম বিষয়, বিষয় অনুসরণ করা, এবং কারা এটি পড়তে পারেন।</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

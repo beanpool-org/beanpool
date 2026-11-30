@@ -1,8 +1,8 @@
 {
   "schema": 2,
-  "version": 8,
+  "version": 9,
   "language": "vi",
-  "hash": "1e5938a4f66ea73f1178ac02c77d27674dfd97d565f1ce0939ca0d9135d8e1fc",
+  "hash": "e14d107b3caf5fa92c2d1c6dea59b68a31f49d233a1de54f94799f06b23e0973",
   "sections": [
     {
       "id": "about",
@@ -44,6 +44,7 @@
         "your-shop",
         "my-deals",
         "a-deal-step-by-step",
+        "bills",
         "when-a-deal-goes-wrong"
       ]
     },
@@ -60,11 +61,15 @@
     {
       "id": "talk",
       "title": "Chat",
-      "summary": "Tin nhắn, nhóm và các đoạn chat, mọi người và bạn bè, chat sự kiện, tắt thông báo, nhắc đến và khóa đã đổi.",
+      "summary": "Tin nhắn, tin nhắn thoại, diễn đàn, nhóm và các đoạn chat của nhóm, mọi người và bạn bè, danh bạ riêng của bạn, người ở cộng đồng khác, chat sự kiện, tắt thông báo, nhắc đến và khóa đã đổi.",
       "slugs": [
         "messages",
+        "voice-messages",
+        "forum",
         "groups",
         "people",
+        "contacts",
+        "other-communities",
         "event-chat",
         "mute",
         "mentions",
@@ -74,7 +79,7 @@
     {
       "id": "pulse",
       "title": "Nhịp đập",
-      "summary": "Những gì hàng xóm chia sẻ, video Tìm hiểu và thêm các kênh của riêng bạn.",
+      "summary": "Những gì hàng xóm chia sẻ, các video Cách thức hoạt động và thêm các kênh của riêng bạn.",
       "slugs": [
         "the-pulse",
         "learn",
@@ -84,12 +89,13 @@
     {
       "id": "commons",
       "title": "Chung",
-      "summary": "Quyết định và bỏ phiếu, đậu chung, các nhóm, dự án cộng đồng và người quản lý. Thăm dò và sự kiện cũng có ở đây; bạn tìm thấy chúng trong Chợ.",
+      "summary": "Quyết định và bỏ phiếu, đậu chung, các nhóm, dự án cộng đồng và người quản lý, cùng Tri thức địa phương trong Tìm hiểu. Thăm dò và sự kiện cũng có ở đây; bạn tìm thấy chúng trong Chợ.",
       "slugs": [
         "decisions",
         "proposing-a-decision",
         "polls",
         "events",
+        "local-knowledge",
         "enterprises",
         "keepers",
         "commons-fund"
@@ -206,7 +212,7 @@
           "type": "ul",
           "items": [
             "Quà tặng chỉ có thể lấy từ số Đậu bạn đang có. Quà tặng không bao giờ có thể khiến bạn xuống dưới mức 0.",
-            "Bạn có thể gửi quà tặng sau khi đã hoàn thành một giao dịch trên chợ. Một giao dịch chỉ 1 hoặc 2 Đậu là quá nhỏ để được tính.",
+            "Bạn có thể gửi quà tặng sau khi đã hoàn thành một giao dịch trên chợ, dù nhỏ đến đâu.",
             "Quà tặng không mất phí."
           ]
         },
@@ -220,7 +226,7 @@
         },
         {
           "type": "p",
-          "text": "Hạn mức tín dụng của bạn bắt đầu từ số 0. Nó sẽ mở ra khi bạn hoàn thành giao dịch đầu tiên trên chợ (giao dịch chỉ 1 hoặc 2 Đậu là quá nhỏ để được tính). Người được cộng đồng chọn để chào đón thành viên mới cũng có thể hỗ trợ bạn một khởi đầu nhỏ bằng cách bảo lãnh cho bạn: 25, 50 hoặc 100 Đậu."
+          "text": "Hạn mức tín dụng của bạn bắt đầu từ số 0. Nó sẽ mở ra khi bạn hoàn thành giao dịch đầu tiên trên chợ, dù nhỏ đến đâu. Người được cộng đồng chọn để chào đón thành viên mới cũng có thể hỗ trợ bạn một khởi đầu nhỏ bằng cách bảo lãnh cho bạn: 25, 50 hoặc 100 Đậu."
         },
         {
           "type": "p",
@@ -242,17 +248,13 @@
         },
         {
           "type": "p",
-          "text": "Uy tín quyết định mức sâu nhất bạn **có thể** chạm tới. Các Lời đề nghị đang hoạt động quyết định mức sâu nhất bạn **được phép** chạm tới lúc này. Bạn sẽ nhận mức nhỏ hơn trong hai mức đó."
+          "text": "Bạn chỉ có thể sử dụng phần hạn mức tín dụng mà các Lời đề nghị đang đăng của bạn mở ra. Không có Lời đề nghị nào đang đăng thì không phần nào được mở."
         },
         {
           "type": "ul",
           "items": [
-            "Không có Lời đề nghị đang hoạt động: bạn không thể xuống dưới mức 0.",
-            "1 Lời đề nghị: xuống đến −200.",
-            "2 Lời đề nghị: xuống đến −500.",
-            "3 Lời đề nghị: xuống đến −1.000.",
-            "4 Lời đề nghị: xuống đến −1.500.",
-            "5 Lời đề nghị: xuống đến −2.000."
+            "Một Lời đề nghị đang đăng mở toàn bộ phần có người đứng ra bảo lãnh cho bạn (lời bảo lãnh, quà tặng hạn mức tín dụng, mức sàn quy định) và 200 đầu tiên bạn kiếm được.",
+            "Phần bạn kiếm được qua giao dịch mở theo từng bước: 2 Lời đề nghị mở 500 trong đó, 3 mở 1.000, 4 mở 1.500 và 5 mở 2.000."
           ]
         },
         {
@@ -652,7 +654,7 @@
         },
         {
           "type": "p",
-          "text": "Một món quà tặng cần hai điều kiện. Bạn phải hoàn thành một giao dịch trên chợ (1 hoặc 2 Đậu là quá nhỏ để được tính), và bạn chỉ có thể tặng số Đậu bạn đang có sẵn. Một món quà tặng không bao giờ có thể khiến bạn xuống dưới mức 0."
+          "text": "Một món quà tặng cần hai điều kiện. Bạn phải hoàn thành một giao dịch trên chợ, dù nhỏ đến đâu, và bạn chỉ có thể tặng số Đậu bạn đang có sẵn. Một món quà tặng không bao giờ có thể khiến bạn xuống dưới mức 0."
         },
         {
           "type": "h2",
@@ -1004,21 +1006,21 @@
         },
         {
           "type": "h2",
-          "text": "Getting started"
+          "text": "Chào mừng và phần giới thiệu"
         },
         {
           "type": "p",
-          "text": "Trang chủ của một thành viên mới bắt đầu gần như trống: một thẻ, **Bắt đầu**, nằm giữa **Cần bạn xử lý** và **Cộng đồng của bạn** (trên cộng đồng toàn cầu, **Tìm cộng đồng của bạn** nằm ở phía trên thẻ này). Thẻ ghi \"Đây là Trang chủ của bạn. Bạn chọn những gì hiển thị ở đây. Trước khi bắt đầu, hãy dành một phút xem qua các tab khác.\""
+          "text": "Trang chủ của thành viên mới có sẵn các thẻ ngay từ giây đầu tiên (xem bên dưới). Thẻ đầu tiên là **Chào mừng**, nằm giữa **Cần bạn xử lý** và các thẻ còn lại (trong cộng đồng toàn cầu, **Tìm cộng đồng của bạn** vẫn ở phía trên). Thẻ cho biết bạn đang ở cộng đồng nào và ai đã mời bạn, kèm **Gửi lời chào ›** để mở cuộc trò chuyện với người đó. Chủ sở hữu ở một mình trong cộng đồng mới và không được ai mời sẽ thấy \"Bạn là người đầu tiên ở đây.\" thay vào đó, kèm **Mời ai đó ›** ở nơi họ có thể mời. **Chào mừng** biến mất khi phần giới thiệu xong hoặc bị bỏ qua, khi bạn chạm **Không phải bây giờ**, hoặc bảy ngày sau khi bạn tham gia, tùy điều nào đến trước."
         },
         {
           "type": "ul",
           "items": [
-            "**Look around** bắt đầu một phần tham quan ngắn. Một thanh ở cuối màn hình sẽ lần lượt chuyển ứng dụng đến từng tab và giới thiệu công dụng của tab đó trong một hoặc hai câu cho mỗi bước, với chú thích như **Step 2 of 8** ở phía trên (số bước tùy thuộc vào ứng dụng và các tab của cộng đồng bạn). Nhấn **Tiếp** để tiếp tục, hoặc **Bỏ qua** để dừng. Tab phía sau thanh điều hướng vẫn hoạt động bình thường: nhấn vào bất kỳ thứ gì, hoặc nhấn vào tab khác và chuyến tham quan sẽ đi theo bạn đến đó.",
-            "Bước cuối cùng sẽ quay lại Trang chủ: **Add your first cards**. Nhấn vào một thẻ để đưa thẻ đó vào Trang chủ, hoặc **More cards** để xem toàn bộ danh sách. Nhấn **Xong**. Nếu bạn không chọn thẻ nào, Trang chủ sẽ bắt đầu với năm thẻ thông thường (bên dưới).",
-            "**Bỏ qua**, trên thẻ hoặc trên thanh điều hướng, sẽ kết thúc phần tham quan. Nếu bạn chưa tự thêm thẻ nào vào Trang chủ, ứng dụng sẽ cung cấp cho bạn năm thẻ thông thường. Nếu bạn đã thêm (từ **Thêm thẻ**, hoặc một lựa chọn ở bước cuối cùng của phần tham quan), Trang chủ sẽ giữ các thẻ bạn đã chọn.",
+            "**Xem giới thiệu ›** bắt đầu một phần tham quan ngắn. Một thanh ở cuối màn hình sẽ lần lượt chuyển ứng dụng đến từng tab và giới thiệu công dụng của tab đó trong một hoặc hai câu cho mỗi bước, với chú thích như **Step 2 of 8** ở phía trên (số bước tùy thuộc vào ứng dụng và các tab của cộng đồng bạn). Nhấn **Tiếp** để tiếp tục, hoặc **Bỏ qua** để dừng. Tab phía sau thanh điều hướng vẫn hoạt động bình thường: nhấn vào bất kỳ thứ gì, hoặc nhấn vào tab khác và chuyến tham quan sẽ đi theo bạn đến đó.",
+            "Bước cuối quay về Trang chủ và nói \"Phần giới thiệu đến đây là hết. Trang chủ bắt đầu với vài thẻ. Thêm thẻ và Sắp xếp nằm ở cuối cùng.\" Chạm **Xong**.",
+            "**Bỏ qua** trên thanh, hoặc **Không phải bây giờ** trên **Chào mừng**, sẽ kết thúc phần giới thiệu. Dù cách nào, **Chào mừng** rời khỏi Trang chủ và không có gì được thêm vào: các thẻ của bạn đã có sẵn.",
             "Phần tham quan không bao giờ tự động bắt đầu. Nếu bạn đóng ứng dụng giữa chừng, thẻ sẽ ghi \"Tiếp tục xem giới thiệu tại bước 3\".",
             "Trạng thái Xong hoặc Bỏ qua được lưu trên tài khoản của bạn, do đó thẻ sẽ không xuất hiện lại trên các điện thoại hoặc trình duyệt khác của bạn. Để xem lại phần tham quan, hãy nhấn vào **?** ở trên cùng và chọn **Xem lại phần giới thiệu**.",
-            "Nếu bạn đã thiết lập Trang chủ của mình trước khi có tính năng tham quan này, sẽ không có gì thay đổi đối với bạn. **Bắt đầu** nằm trong **Thêm thẻ**, dưới mục **Bắt đầu**, nếu bạn muốn thêm."
+            "Nếu bạn đã thiết lập Trang chủ của mình trước khi có tính năng tham quan này, sẽ không có gì thay đổi đối với bạn."
           ]
         },
         {
@@ -1038,7 +1040,7 @@
         },
         {
           "type": "p",
-          "text": "Trên điện thoại và trong ứng dụng web, Trang chủ của bạn là một danh sách các thẻ do bạn chọn. Sau phần tham quan, năm thẻ thông thường gồm: **Những bước đầu tiên**, **Mẹo hữu ích**, **Mới trên Chợ** (**Gần bạn** trên cộng đồng toàn cầu), **Sắp diễn ra** và **Từ cộng đồng của bạn**. **Bạn quan tâm đến điều gì?** và **Cách khôi phục tài khoản** cũng đi kèm, và chỉ hiển thị khi có nội dung để thông báo. **Cần bạn xử lý** luôn ở trên cùng và **Cộng đồng của bạn** luôn ở dưới cùng."
+          "text": "Trên điện thoại và trong ứng dụng web, Trang chủ của bạn là một danh sách các thẻ do bạn chọn. Trang chủ của thành viên mới bắt đầu với danh sách này, theo thứ tự này: **Chào mừng**, **Cách khôi phục tài khoản**, **Mới trên Chợ** (**Gần bạn** trong cộng đồng toàn cầu), **Những bước đầu tiên**, **Bạn quan tâm đến điều gì?**, **Sắp diễn ra**, **Nhịp đập**, **Đậu của bạn**, **Được nhờ gần bạn**, **Giao dịch của bạn**, **Nhóm của bạn**, **Biểu quyết**, **Từ cộng đồng của bạn**, **Thành viên mới**, **Mẹo hữu ích** và **Mặt trời và mặt trăng**. Mỗi thẻ chỉ hiện khi có điều cần nói, nên ngày đầu bạn chỉ thấy vài thẻ, và các thẻ khác xuất hiện đúng chỗ khi có nội dung. Trong cộng đồng toàn cầu không có **Đậu của bạn**, **Giao dịch của bạn** hay **Biểu quyết**. **Cần bạn xử lý** luôn ở trên cùng và **Cộng đồng của bạn** luôn ở dưới cùng. Ứng dụng web xếp cùng thứ tự này vào các cột."
         },
         {
           "type": "ul",
@@ -1049,7 +1051,7 @@
             "**Mặt trời và mặt trăng** hỏi sẽ sử dụng vị trí của ai trước khi được thêm: **Cộng đồng của bạn** (lựa chọn thông thường) hoặc **Khu vực của bạn**.",
             "Một Trang chủ chứa tối đa 24 thẻ. Khi đã đầy, danh sách sẽ thông báo như vậy, và bạn cần xóa bớt một thẻ để thêm thẻ khác.",
             "Các thẻ của bạn được lưu trên tài khoản của bạn, do đó chúng sẽ theo bạn sang các điện thoại và trình duyệt khác. Nếu máy chủ của cộng đồng bạn chưa được cập nhật, chúng sẽ chỉ ở trên điện thoại này hoặc trong trình duyệt này, và **Chỉnh sửa trang chủ** sẽ báo \"Máy chủ của cộng đồng bạn cần được cập nhật trước khi các thẻ của bạn có thể theo bạn sang các thiết bị khác.\" Chúng sẽ được gửi lại mỗi khi bạn mở Trang chủ.",
-            "Nếu bạn đã di chuyển hoặc ẩn thẻ trước lần thay đổi này, Trang chủ của bạn vẫn giữ thứ tự của bạn, không bao gồm các thẻ bạn đã ẩn. Nếu bạn chưa từng thay đổi, bạn sẽ thấy riêng thẻ **Bắt đầu**, và việc nhấn **Bỏ qua** hoặc **Xong** của phần tham quan sẽ cung cấp cho bạn năm thẻ, hoặc các thẻ bạn đã chọn (ở trên). Nếu bạn đã tham gia hơn một tuần trước, Trang chủ cũng sẽ thông báo cho bạn một lần, bên dưới **Bắt đầu** trong lần đầu tiên mở: \"Trang chủ hiện bắt đầu với ít thẻ hơn. Thêm thẻ sẽ mang phần còn lại trở lại.\""
+            "Nếu bạn đã di chuyển hoặc ẩn thẻ trước lần thay đổi này, Trang chủ của bạn vẫn giữ thứ tự của bạn, không bao gồm các thẻ bạn đã ẩn. Nếu chưa, bạn sẽ thấy danh sách ở trên."
           ]
         },
         {
@@ -1086,9 +1088,9 @@
             "**Tìm kiếm đã lưu:** các tin đăng phù hợp với các từ khóa bạn chọn. Bạn có thể có tối đa năm thẻ này. Dòng đầu tiên của thẻ là các từ khóa của bạn và khoảng cách, chẳng hạn như \"trứng · trong vòng 5 km\". Tiếp theo là tối đa bốn tin đăng, mỗi tin đăng sẽ mở tin tương ứng; **Xem thêm** sẽ mở Chợ với các từ khóa của bạn đã có sẵn trong ô tìm kiếm. Tính năng này tìm thấy những gì mà tìm kiếm của Chợ tìm thấy, vì vậy từ \"trứng\" cũng sẽ tìm thấy các tin đăng có từ ngữ mang ý nghĩa tương tự. Khi không có gì phù hợp, thẻ sẽ thông báo như vậy, ví dụ \"Hiện không có trứng trong vòng 5 km\". Một tìm kiếm bạn vừa thêm hoặc vừa thay đổi khi không có kết nối sẽ ghi \"Hiển thị khi cộng đồng phản hồi\" cho đến khi máy chủ của cộng đồng phản hồi. Để thay đổi từ khóa, nhấn **…** rồi chọn **Cài đặt…**: thẻ sẽ giữ nguyên vị trí.",
             "**Nhóm của bạn:** các nhóm và cuộc trò chuyện của bạn, cùng với số lượng tin nhắn chưa đọc.",
             "**Thành viên mới:** những người đã tham gia trong tuần này. Trên một cộng đồng địa phương, thẻ hiển thị tên và ảnh khuôn mặt. Trên cộng đồng toàn cầu, thẻ chỉ hiển thị số lượng theo khu vực và không có tên.",
-            "**Nhịp đập:** các bài đăng được chia sẻ bởi hàng xóm từ các kênh bên ngoài như YouTube và blog, với các danh mục gắn dấu sao hiển thị trước. Nhấn **Xem tất cả** để mở The Pulse.",
+            "**Nhịp đập:** các bài đăng được hàng xóm chia sẻ từ các kênh bên ngoài như YouTube và blog, với các danh mục gắn sao lên trước. Thẻ hiển thị tối đa ba bài đăng trong tuần qua, và không hiển thị gì khi không có ai chia sẻ. Trong ứng dụng web, mỗi bài có ảnh thu nhỏ, tiêu đề, người chia sẻ và thời gian; trên thẻ rộng (từ 480 px trở lên), các bài xếp thành ô, hai ô một hàng. Nhấn **Xem tất cả** để mở Nhịp đập. Trang chủ của thành viên mới có thẻ này, sau **Sắp diễn ra**.",
             "**Mặt trời và mặt trăng:** trăng đêm nay cùng giờ mặt trời mọc và lặn hôm nay, trong một dòng, chẳng hạn như \"🌔 Waxing gibbous, 72% · Sunrise 6:12 · Sunset 17:48\". Điện thoại hoặc trình duyệt của bạn tự tính toán thông tin này: thẻ không yêu cầu gì từ máy chủ cộng đồng của bạn. Thẻ sử dụng vị trí của cộng đồng bạn, được làm tròn đến khoảng một kilômét, hoặc khu vực của bạn ở nơi cộng đồng của bạn không có địa điểm (trên cộng đồng toàn cầu thì luôn là khu vực của bạn). Trên cộng đồng toàn cầu, điện thoại cũng có thể sử dụng vị trí gần nhất của nó, nhưng chỉ khi bạn đã cho phép ứng dụng sử dụng vị trí của mình: ứng dụng không bao giờ tự ý hỏi. Nếu bạn đã nhập thị trấn của mình trong **Tìm cộng đồng của bạn**, điện thoại sẽ sử dụng vị trí đó thay thế. Để sử dụng khu vực của bạn ngay cả khi cộng đồng có địa điểm, nhấn **…** rồi chọn **Cài đặt…** và chọn **Khu vực của bạn**. Thời gian dựa trên đồng hồ của điện thoại hoặc máy tính của bạn, do đó khi bạn đi du lịch, bạn sẽ thấy chúng theo giờ địa phương của bạn. Mặt trăng được vẽ theo hình dáng nhìn từ phía đó của đường xích đạo. Ở những nơi mặt trời không mọc hoặc không lặn hôm nay, thẻ sẽ thông báo như vậy, ví dụ \"Mặt trời mọc cả ngày\" hoặc \"Hôm nay không có hoàng hôn\". Nếu chưa xác định được địa điểm, thẻ sẽ không hiển thị, và **Chỉnh sửa trang chủ** sẽ báo \"Hiện không có gì để hiển thị: chưa xác định được địa điểm.\" Trình đọc màn hình sẽ đọc bằng lời, chẳng hạn như \"Moon waxing gibbous, 72 percent lit. Sunrise 6:12 am. Sunset 5:48 pm.\"",
-            "**Đậu của bạn:** số dư và hạn mức tín dụng của bạn (khoảng trống để chi tiêu). Không có trên cộng đồng toàn cầu. Ở đó, điện thoại sẽ hiển thị một thẻ mẫu thay thế: Đậu làm được gì trong một cộng đồng địa phương, và **Xem sổ cái mẫu**. Thẻ xuất hiện sau khi phần tham quan hoàn tất hoặc được bỏ qua (trong khi **Bắt đầu** còn hiển thị, bước Sổ cái của phần tham quan sẽ hiển thị ví dụ mẫu), và giữ nguyên cho đến khi bạn nhấn **Ẩn thẻ này**, ngay cả sau khi **Những bước đầu tiên** đã biến mất.",
+            "**Đậu của bạn:** số dư và hạn mức tín dụng của bạn (khoảng trống để chi tiêu). Không có trên cộng đồng toàn cầu. Ở đó, điện thoại sẽ hiển thị một thẻ mẫu thay thế: Đậu làm được gì trong một cộng đồng địa phương, và **Xem sổ cái mẫu**. Thẻ xuất hiện sau khi phần tham quan hoàn tất hoặc được bỏ qua (trong khi **Chào mừng** còn hiển thị, bước Sổ cái của phần tham quan sẽ hiển thị ví dụ mẫu), và giữ nguyên cho đến khi bạn nhấn **Ẩn thẻ này**, ngay cả sau khi **Những bước đầu tiên** đã biến mất.",
             "**Từ cộng đồng của bạn:** các thông báo và lưu ý từ quản trị viên của cộng đồng bạn.",
             "**Phát triển cộng đồng:** cho phép bạn mời các thành viên mới sau Lời đề nghị đầu tiên của bạn, ở nơi bật tính năng mời. Không có trên cộng đồng toàn cầu. Trên điện thoại, ở nơi chỉ quản trị viên mới được mời, thẻ chỉ hiển thị cho chủ sở hữu hoặc quản trị viên. Trong ứng dụng web, thẻ không hiển thị ở đó.",
             "**Cộng đồng của bạn:** thẻ cuối cùng, có tiêu đề là tên cộng đồng của bạn (**Cộng đồng toàn cầu** trên cộng đồng toàn cầu). Thẻ hiển thị số lượng thành viên và số giao dịch trong tháng này; trên cộng đồng toàn cầu là số thành viên và số lượng cộng đồng được liệt kê. Thẻ có **Thêm thẻ** và **Chỉnh sửa trang chủ**. Thẻ này luôn ở dưới cùng và không thể di chuyển hoặc xóa."
@@ -1096,7 +1098,7 @@
         },
         {
           "type": "p",
-          "text": "Trên điện thoại, khi cộng đồng của bạn đã chuyển sang một địa chỉ mới, một thẻ phía trên tất cả các thẻ này sẽ hỏi xem có sử dụng địa chỉ đó không: xem \"Khi cộng đồng của bạn chuyển sang địa chỉ mới\" trong \"Nhiều hơn một cộng đồng\"."
+          "text": "Trên điện thoại, khi điện thoại của bạn đã tự chuyển sang một địa chỉ khác của cộng đồng, một dòng phía trên tất cả các thẻ này cho biết điều đó, một lần (nhưng không phải khi nó quay về địa chỉ chính): xem \"Nếu cộng đồng của bạn đổi địa chỉ\" trong \"Nhiều hơn một cộng đồng\"."
         },
         {
           "type": "h2",
@@ -1109,7 +1111,7 @@
         {
           "type": "ul",
           "items": [
-            "**Cần bạn xử lý**, **Bắt đầu** và **Cộng đồng của bạn**. **Bắt đầu** có nút **Bỏ qua** thay thế.",
+            "**Cần bạn xử lý**, **Chào mừng** và **Cộng đồng của bạn**. **Chào mừng** có nút **Không phải bây giờ** thay thế.",
             "**Cách khôi phục tài khoản**, trên điện thoại. Thẻ có nút **✕** riêng.",
             "**Tìm cộng đồng của bạn**, trong 30 ngày đầu tiên của bạn trên cộng đồng toàn cầu."
           ]
@@ -1149,7 +1151,7 @@
             "**＋ Thêm thẻ** xuất hiện đầu tiên. Nút này mở danh sách tương tự như **Thêm thẻ** trên Trang chủ.",
             "Sau đó là các thẻ trên Trang chủ của bạn, theo thứ tự của bạn. Mỗi thẻ có các mũi tên lên và xuống cùng nút **…** riêng (Cài đặt…, Di chuyển lên, Di chuyển xuống, Xóa). Một tìm kiếm đã lưu được liệt kê theo từ khóa của nó, và theo **Lời đề nghị** hoặc **Nhu cầu** khi nó chỉ tìm kiếm một loại, chẳng hạn như \"trứng\" hoặc \"Nhu cầu · trứng\", do đó hai tìm kiếm sẽ là hai hàng khác nhau.",
             "Thẻ hiện không có gì để hiển thị sẽ báo **Hiện không có gì để hiển thị**. **Mẹo hữu ích** sẽ báo **Đã xem hết mẹo** khi bạn đã xem hết mọi mẹo, và **Mặt trời và mặt trăng** sẽ báo **Hiện không có gì để hiển thị: chưa xác định được địa điểm.** trong khi chưa có địa điểm để xử lý.",
-            "Nhấn **Đặt lại về mặc định** để quay lại năm thẻ thông thường.",
+            "**Đặt lại về mặc định**, bên dưới thẻ cuối cùng, đưa lại danh sách mà thành viên mới bắt đầu (trừ **Chào mừng**), rồi đến các thẻ do chính bạn tạo, như một tìm kiếm đã lưu, một cuộc trò chuyện hoặc **Công cụ của bạn**, theo thứ tự của bạn. Trang chủ báo \"Trang chủ đã trở lại như lúc đầu.\" kèm **Hoàn tác**, giúp đưa Trang chủ trước đó của bạn trở lại.",
             "Không có công tắc nào và không có danh sách ẩn: thẻ bạn đã xóa sẽ nằm trong **Thêm thẻ**.",
             "Chỉ những thẻ mà cộng đồng của bạn có thể hiển thị mới được liệt kê, trên điện thoại và trong ứng dụng web. Ví dụ: danh sách của cộng đồng toàn cầu không có **Đậu của bạn** hoặc **Giao dịch của bạn**: ở đó, Sổ cái và **Giao dịch của tôi** sẽ hiển thị các ví dụ từ một cộng đồng địa phương thay thế.",
             "**Cần bạn xử lý** luôn ở trên cùng, và **Cộng đồng của bạn** luôn ở dưới cùng.",
@@ -1235,7 +1237,7 @@
         },
         {
           "type": "p",
-          "text": "Không có lời mời, nhưng có một cộng đồng ở gần bạn? Hãy tham gia cộng đồng toàn cầu, sau đó xin cộng đồng đó cho bạn vào: bất kỳ thành viên nào của cộng đồng đó cũng có thể duyệt, hoặc trong cộng đồng mà chỉ quản trị viên mới được mời thì do các quản trị viên duyệt. Xem \"Tìm một cộng đồng gần bạn\"."
+          "text": "Không có lời mời, nhưng có một cộng đồng ở gần bạn? Hãy tham gia cộng đồng toàn cầu, sau đó xin cộng đồng đó cho bạn vào: bất kỳ thành viên nào của cộng đồng đó cũng có thể duyệt, hoặc trong cộng đồng mà chỉ quản trị viên mới được mời thì do các quản trị viên duyệt. Đã là thành viên ở nơi khác, và xin từ **Trang chủ** của ứng dụng web? Thẻ chờ của nó cũng có **Cho tôi biết khi họ trả lời**, và một câu đồng ý sẽ hiện trong chuông. Xem \"Tìm một cộng đồng gần bạn\"."
         },
         {
           "type": "p",
@@ -1538,6 +1540,24 @@
         {
           "type": "p",
           "text": "Bạn vẫn là thành viên của cộng đồng toàn cầu, và có thể chuyển đổi qua lại giữa các cộng đồng: xem \"Nhiều hơn một cộng đồng\"."
+        },
+        {
+          "type": "h2",
+          "text": "Trong ứng dụng web"
+        },
+        {
+          "type": "p",
+          "text": "Bạn cũng có thể xin từ thẻ **Tìm cộng đồng của bạn** trên **Trang chủ** của ứng dụng web, và chờ ngay tại đó."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Trong lúc chờ, thẻ chờ có **Cho tôi biết khi họ trả lời**. Nhấn **Cho tôi biết**, và trình duyệt sẽ hỏi bạn trước; rồi **Chúng tôi sẽ báo cho bạn tại đây khi {name} trả lời.** Cộng đồng bạn đã hỏi tự báo cho trình duyệt này, kể cả khi đã đóng trang, và không gì khác. Cộng đồng bạn đang ở không giữ gì về yêu cầu của bạn.",
+            "Trên iPhone, tính năng này chỉ chạy từ Màn hình chính, và thẻ cho biết cách làm. Nếu một trình duyệt không thể được báo, thẻ sẽ nói vậy, với **Tải ứng dụng** đứng đầu trên điện thoại; Trang chủ vẫn kiểm tra câu trả lời vài phút một lần khi đang mở.",
+            "Nhấn vào thông báo sẽ mở **Trang chủ** tại cộng đồng đó trên thẻ, với **Tham gia** và tên của nó. Một thông báo không đến từ cộng đồng đó sẽ không mở gì và nói rõ điều ấy.",
+            "Chuông ở trên cùng cũng hiện **🎉 {name} đã đồng ý.** cho đến khi bạn nhấn vào nó hoặc **Tham gia**. Nhấn vào nó sẽ mở cùng một nơi.",
+            "**Tham gia** mở trang của cộng đồng trong trình duyệt này và mang theo tài khoản của bạn: cùng 12 từ. Khi yêu cầu của bạn đã được trả lời và dùng xong, bị hủy hoặc không còn mở, trình duyệt này không còn được báo nữa."
+          ]
         },
         {
           "type": "h2",
@@ -2630,19 +2650,17 @@
         },
         {
           "type": "h2",
-          "text": "Khi cộng đồng của bạn chuyển sang địa chỉ mới"
+          "text": "Nếu cộng đồng của bạn đổi địa chỉ"
         },
         {
           "type": "p",
-          "text": "Một cộng đồng có thể chuyển sang một địa chỉ mới: ví dụ, từ số máy chủ của nó (chẳng hạn như 203.0.113.5) sang một tên miền. Trên điện thoại, Trang chủ sau đó sẽ hiển thị một thẻ ở trên cùng: **Cộng đồng này cũng có tại beans.example.org. Sử dụng địa chỉ đó từ bây giờ?** Thẻ chỉ hiển thị sau khi điện thoại của bạn đã kiểm tra với máy chủ của cộng đồng rằng địa chỉ mới thuộc về cùng một cộng đồng."
+          "text": "Một cộng đồng có thể trả lời ở nhiều hơn một địa chỉ, và chủ sở hữu chọn địa chỉ nào là địa chỉ chính."
         },
         {
           "type": "ul",
           "items": [
-            "Nhấn **Dùng địa chỉ mới**. Điện thoại của bạn sẽ chuyển sang đó cùng với những gì nó lưu giữ cho cộng đồng đó, bao gồm cả tin nhắn của bạn, và mở lại cộng đồng, giống như khi bạn chuyển đổi.",
-            "Nhấn **Không phải bây giờ**, và thẻ sẽ hỏi lại sau 7 ngày. Điện thoại của bạn không bao giờ tự động chuyển đổi địa chỉ.",
-            "Nếu địa chỉ mới phản hồi là một cộng đồng khác, ứng dụng sẽ báo **Điện thoại này giữ nguyên vị trí**, và giữ nguyên địa chỉ hiện có. Nếu việc kiểm tra không thể thực hiện được, ứng dụng sẽ báo **Không có gì thay đổi. Hãy thử lại sau một lát.**",
-            "Nếu địa chỉ cũ ngừng phản hồi trước khi điện thoại của bạn nhận được thông tin về địa chỉ mới, không có cách nào cho điện thoại biết cộng đồng đã chuyển đi đâu. Hãy hỏi các chủ sở hữu của cộng đồng để biết địa chỉ mới, sau đó nhấn vào hạt đậu, chọn **Thêm một cộng đồng**, và nhập địa chỉ đó vào."
+            "**Trên điện thoại, bạn không cần làm gì cả.** Điện thoại tự kiểm tra các địa chỉ của cộng đồng và chuyển sang địa chỉ chính ngay khi địa chỉ đó trả lời bằng chính khóa của cộng đồng bạn. Nếu địa chỉ điện thoại đang dùng ngừng trả lời, hoặc không còn trả lời với tư cách cộng đồng của bạn, điện thoại dùng một địa chỉ khác đã trả lời bằng khóa đó và quay lại ngay khi địa chỉ chính trả lời. Trang chủ cho biết điều đó trong một dòng, một lần. Nếu không có địa chỉ nào trả lời như vậy, điện thoại ở nguyên chỗ. Không có gì khác thay đổi, kể cả tin nhắn của bạn.",
+            "**Trong ứng dụng web,** đăng nhập của bạn thuộc về địa chỉ bạn đã mở, nên ứng dụng web ở lại đó và vẫn hoạt động. Một dòng nhỏ ở trên cùng cho biết địa chỉ chính. Nhấn **Mở ở đó** để đến đó, rồi đăng nhập tại đó bằng **Liên kết trình duyệt này từ điện thoại của bạn**, hoặc bằng đăng nhập của bạn hay 12 từ của bạn."
           ]
         },
         {
@@ -2916,6 +2934,18 @@
             "Sau đó điện thoại sẽ hiển thị **bốn chữ số**. Nhập bốn chữ số đó trên máy tính và nhấn **Xác nhận**. Tài khoản của bạn chỉ chuyển sang máy tính sau bước đó. Ba lần thử sai và không có gì được gửi đi: hãy tạo mã mới. Không bao giờ đọc to các chữ số hoặc gửi chúng cho bất kỳ ai.",
             "Nếu điện thoại báo ứng dụng của nó quá cũ, hãy cập nhật ứng dụng BeanPool trên điện thoại, sau đó quét mã mới."
           ]
+        },
+        {
+          "type": "h2",
+          "text": "Thông báo"
+        },
+        {
+          "type": "p",
+          "text": "Ứng dụng web có thể báo cho bạn điều đã xảy ra, như điện thoại: cùng các cảnh báo, dưới cùng các nút bật tắt. Hãy bật chúng trong **Cài đặt**, rồi **Thông báo**, ở hàng đầu tiên, **Trên thiết bị này**. Trình duyệt sẽ hỏi bạn trước, ngay lúc bạn nhấn. Trình duyệt trên máy tính được báo khi đang chạy, Safari trên Mac và trình duyệt trên điện thoại kể cả khi đã đóng, còn iPhone chỉ từ Màn hình chính. Nếu một trình duyệt không thể được báo, chuông ở trên cùng vẫn liệt kê điều đã xảy ra, và trên trình duyệt điện thoại thì **Tải ứng dụng** đứng đầu. Xem \"Thông báo\"."
+        },
+        {
+          "type": "p",
+          "text": "Đã xin một cộng đồng khác cho bạn vào, từ thẻ **Tìm cộng đồng của bạn** trên **Trang chủ**? Thẻ chờ của nó có **Cho tôi biết khi họ trả lời**, và cộng đồng đó tự báo câu trả lời cho trình duyệt này. Nhấn vào thông báo, hoặc **🎉 {name} đã đồng ý.** trong chuông, sẽ mở **Trang chủ** tại cộng đồng đó, với **Tham gia**. Xem \"Tìm một cộng đồng gần bạn\"."
         },
         {
           "type": "h2",
@@ -3543,6 +3573,158 @@
       ]
     },
     {
+      "slug": "bills",
+      "title": "Hóa đơn",
+      "summary": "Nhờ ai đó trả đậu cho bạn vì một việc gì đó. Hóa đơn không tự trả; người nhận tự quyết định có trả hay không. Hiện tại, hóa đơn có thể đi kèm một lời mời.",
+      "sourceHash": "c53eee0e25384e01",
+      "source-hash": "c53eee0e25384e01",
+      "section": "market",
+      "related": [
+        "joining",
+        "standing-deals",
+        "credit-line",
+        "a-deal-step-by-step",
+        "blocking",
+        "reporting"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Hóa đơn là gì"
+        },
+        {
+          "type": "p",
+          "text": "Hóa đơn nhờ một thành viên trả cho bạn một số đậu. Hóa đơn cho biết nó từ ai, để làm gì và bao nhiêu đậu. **Hóa đơn không bao giờ tự trả. Không có gì bị tự động trừ.** Người nhận hóa đơn tự chọn có trả hay không, và có thể từ chối."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Để làm gì:** từ 3 đến 80 ký tự, bằng lời của bạn.",
+            "**Bao nhiêu đậu:** hơn 0 và tối đa 2,000.",
+            "Đây không phải là giao dịch. Không có gì được giữ ký quỹ, không có đánh giá, và hóa đơn đã trả không làm tăng hạn mức tín dụng của ai. Lòng tin và tín dụng được xây dựng trên Chợ, qua các giao dịch."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "BeanPool và cộng đồng của bạn không bao giờ gửi hóa đơn. Hóa đơn luôn ghi tên thành viên đã gửi."
+        },
+        {
+          "type": "h2",
+          "text": "Hóa đơn trong ứng dụng hiện nay"
+        },
+        {
+          "type": "p",
+          "text": "Hiện tại, nơi duy nhất để gửi hóa đơn là lời mời: bạn có thể thêm hóa đơn cho người bạn mời (xem bên dưới). Người tham gia chưa thể thấy hóa đơn trong ứng dụng, nên cũng chưa thể trả. Hóa đơn chờ họ. Xem \"Sắp ra mắt\" ở cuối trang này."
+        },
+        {
+          "type": "h2",
+          "text": "Thêm hóa đơn vào lời mời"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Mở **Lời mời**: trên điện thoại, biểu tượng người có dấu cộng ở góc trên bên phải; trên ứng dụng web, **Mọi người**, rồi **Lời mời**. Xem \"Tham gia BeanPool\".",
+            "Dưới phần ghi chú (và dưới **Bảo lãnh cho họ**, nếu bạn là người bảo lãnh), nhấn **Thêm hóa đơn cho họ (không bắt buộc)**. Hai ô mở ra: **Hóa đơn này để làm gì?** và **Bao nhiêu đậu?**",
+            "Bên dưới sẽ cho biết bạn nhận được bao nhiêu, ví dụ **Bạn nhận 59.10 trên 60 đậu: 1.5% thuộc về cộng đồng.**, và **Họ tự chọn có trả hay không, sau khi đã tham gia. Không có gì bị tự động trừ.**",
+            "Nhấn **Tạo vé** (trên ứng dụng web, **Tạo lời mời mới**). Hóa đơn chỉ đi kèm lời mời khi phần này đang mở: đóng lại thì lời mời đi không có hóa đơn. Những gì bạn đã nhập vẫn còn, phòng khi bạn mở lại.",
+            "Mỗi lời mời một hóa đơn. Không thể gắn hóa đơn vào vé tạo khi không có kết nối. Nếu không có phản hồi, ứng dụng sẽ báo chưa biết lời mời đã được tạo hay chưa, và **Hãy thử lại đúng hóa đơn đó khi có mạng: nếu lời mời đã được tạo, bạn sẽ nhận lại chính lời mời đó, không phải lời mời thứ hai.**",
+            "Trên điện thoại, lời mời cho một cái tên trong danh sách tên không có phần hóa đơn."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Họ thấy gì.** Khi bạn chia sẻ lời mời, tin nhắn ghi **Rob cũng đã gửi cho bạn một hóa đơn để trả bằng đậu sau khi bạn vào.** Tin nhắn không bao giờ nói số tiền. Quá trình tham gia không bao giờ hiển thị hóa đơn và không bao giờ chờ hóa đơn: không bước nào trong đó hỏi về hóa đơn."
+        },
+        {
+          "type": "p",
+          "text": "**Khi chưa ai dùng lời mời.** Dưới **Đang chờ**, lời mời ghi **hóa đơn 60 đậu**. Nếu bạn thu hồi, ứng dụng báo **Ai có liên kết cũng không dùng được nữa, và hóa đơn đi kèm đã được rút lại.** Lời mời không ai dùng trong 30 ngày sẽ hết hạn, và hóa đơn hết hạn cùng nó."
+        },
+        {
+          "type": "p",
+          "text": "**Khi họ đã tham gia.** Hóa đơn thuộc về họ kể từ lúc họ tham gia bằng lời mời đó, và chờ 30 ngày kể từ hôm đó. Một lời bảo lãnh trên cùng lời mời cho họ tín dụng, nhưng không thể dùng để trả hóa đơn của bạn: hóa đơn đầu tiên từ bạn chỉ có thể được trả bằng đậu họ đang có, cho đến khi hai bạn hoàn tất một giao dịch (xem bên dưới)."
+        },
+        {
+          "type": "h2",
+          "text": "Trả hóa đơn"
+        },
+        {
+          "type": "p",
+          "text": "Đây là những quy tắc máy chủ của cộng đồng bạn áp dụng cho mọi hóa đơn."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Trả hóa đơn chuyển đậu ngay lập tức và vĩnh viễn. Không thể hoàn tác.",
+            "Phí cộng đồng 1.5% được trừ vào số người gửi nhận, như trong mọi giao dịch. Hóa đơn 60 đậu cho người gửi 59.10, và 0.90 vào Commons của cộng đồng bạn.",
+            "**Hóa đơn đầu tiên dùng đậu bạn đang có.** Nếu bạn và người gửi đã hoàn tất một giao dịch trên một tin đăng (bên nào trả cũng được), hoặc đang có một giao dịch định kỳ, bạn có thể trả hóa đơn của họ từ hạn mức tín dụng, trong phạm vi các Lời đề nghị đang đăng của bạn mở ra (xem \"Hạn mức tín dụng\"). Nếu không, hóa đơn từ họ chỉ có thể được trả bằng đậu bạn đang có: không bao giờ đưa bạn xuống dưới mức không.",
+            "Từ chối là âm thầm. Người gửi không được báo: hóa đơn của họ hiển thị \"chưa trả\" cho đến khi hết hạn.",
+            "Hóa đơn chờ 30 ngày kể từ lúc đến tay bạn, rồi hết hạn. Cho đến khi được trả, người gửi có thể rút lại.",
+            "Ứng dụng không bao giờ nhắc bạn về hóa đơn. Hóa đơn từ người bạn chưa từng thêm, nhắn tin hay giao dịch cùng không tạo cảnh báo và không cộng vào bất kỳ số đếm nào.",
+            "Hóa đơn từ người bạn đã chặn không bao giờ hiển thị với bạn và không thể trả.",
+            "Nếu một trong hai người xóa tài khoản, hoặc bị loại khỏi cộng đồng, các hóa đơn giữa hai người sẽ chấm dứt và không có gì được trả."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Giới hạn"
+        },
+        {
+          "type": "p",
+          "text": "Để không ai làm ngập người khác bằng hóa đơn, trong mỗi 24 giờ một thành viên có thể gửi:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "10 hóa đơn;",
+            "trong đó, 3 hóa đơn cho người chưa từng hoàn tất giao dịch cùng. Hóa đơn trên lời mời tính là một trong 3 hóa đơn này."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Và tại mọi thời điểm:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "3 hóa đơn chưa trả cho một người trong 30 ngày. Hóa đơn bị từ chối cũng được tính, hóa đơn đã rút lại cũng vậy, nên giới hạn không bao giờ cho biết một hóa đơn đã bị từ chối.",
+            "20 hóa đơn đang gửi mà chưa được trả."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Khi vượt giới hạn, máy chủ cho biết khi nào bạn có thể gửi thêm, ví dụ **Hôm nay bạn đã gửi 10 hóa đơn. Gửi thêm được từ 16 Nov, 14:30 UTC.** Giới hạn của một doanh nghiệp gấp mười lần của một thành viên."
+        },
+        {
+          "type": "p",
+          "text": "Nếu ba thành viên khác nhau báo cáo hóa đơn của cùng một người trong 7 ngày, hóa đơn của người đó bị tạm giữ: họ không thể gửi hóa đơn nào, và không hóa đơn nào của họ có thể được trả, cho đến khi các chủ sở hữu hoặc quản trị viên xem xét các báo cáo. Các chủ sở hữu được thông báo."
+        },
+        {
+          "type": "h2",
+          "text": "Cần biết"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Doanh nghiệp.** Doanh nghiệp chưa thể trả hóa đơn, nên không ai gửi hóa đơn cho doanh nghiệp được.",
+            "**Nơi có hóa đơn.** Hóa đơn cần đậu. Cộng đồng toàn cầu và cộng đồng không có đậu không có hóa đơn, và **Thêm hóa đơn cho họ** không xuất hiện."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Sắp ra mắt"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Gửi hóa đơn cho bất kỳ thành viên nào, từ hồ sơ của họ hoặc từ phía bạn của một giao dịch định kỳ.",
+            "Xem các hóa đơn gửi đến bạn và các hóa đơn bạn đã gửi, trong **Giao dịch của bạn**.",
+            "Trả hóa đơn, từ chối, chặn người gửi hoặc báo cáo, kèm một dòng cho biết số dư của bạn sẽ là bao nhiêu sau khi trả.",
+            "Một dòng dưới **Cần bạn xử lý** cho hóa đơn đang chờ bạn."
+          ]
+        }
+      ]
+    },
+    {
       "slug": "when-a-deal-goes-wrong",
       "title": "Khi giao dịch trục trặc",
       "summary": "Hủy giao dịch và những gì xảy ra khi hai bên không thể thống nhất ý kiến.",
@@ -3935,7 +4117,7 @@
           "type": "ul",
           "items": [
             "Từ một hồ sơ: mở hồ sơ của họ và nhấn **Nhắn tin**. Bạn cũng có thể kết bạn với họ tại đó.",
-            "Từ **Chat**: nhấn vào nút hình cây bút, sau đó tìm người đó theo tên. Trên cộng đồng toàn cầu, Tin nhắn mới liệt kê những người bạn đã từng giao dịch cùng và bạn bè của bạn. Để tìm bất kỳ ai khác, hãy nhập ít nhất 2 chữ cái trong tên của họ.",
+            "Từ **Chat**: nhấn vào nút hình cây bút, sau đó tìm người đó theo tên. Trên cộng đồng toàn cầu, Tin nhắn mới liệt kê những người bạn đã từng giao dịch cùng và bạn bè của bạn. Để tìm bất kỳ ai khác, hãy nhập ít nhất 2 chữ cái trong tên của họ. Để viết cho một người thuộc cộng đồng khác, xem \"Người ở cộng đồng khác\".",
             "Từ danh sách thành viên: **Chat**, sau đó chọn **Mọi người**, và nhấn 💬 bên cạnh tên một thành viên trong **Cộng đồng** hoặc **Bạn bè**.",
             "Từ một bài đăng: nhấn vào **Nhắn tin** và tên của người đó."
           ]
@@ -4051,12 +4233,336 @@
       ]
     },
     {
+      "slug": "voice-messages",
+      "title": "Tin nhắn thoại",
+      "summary": "Ghi âm một tin nhắn thay vì gõ, trong chat với một người hoặc chat nhóm được khóa. Nơi bạn gửi được, nghe, máy chủ giữ bao lâu, và điều gì vẫn riêng tư.",
+      "help": "Giữ micro để ghi âm và thả ra để gửi. Vuốt sang trái để hủy, lên trên để khóa. Tối đa 3 phút. Máy chủ giữ 30 ngày.",
+      "sourceHash": "2d16565dd0af8fbe",
+      "source-hash": "2d16565dd0af8fbe",
+      "section": "talk",
+      "related": [
+        "messages",
+        "groups",
+        "reporting",
+        "notifications",
+        "privacy",
+        "forum"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Nơi bạn gửi được"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Trong chat với một người**, khi đó đã là chat bình thường: không phải khi tin nhắn đầu tiên của bạn vẫn là một yêu cầu tin nhắn.",
+            "**Trong chat của một nhóm**, nơi chat được khóa đầu cuối.",
+            "Trên điện thoại, và trên ứng dụng web ở Chrome, Edge và Safari."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Không gửi được tin nhắn thoại trong chat sự kiện hoặc chat doanh nghiệp (máy chủ của cộng đồng đọc được các chat đó), trong một yêu cầu tin nhắn, trong diễn đàn, hoặc trong chat với người ở cộng đồng khác. Micro chỉ hiện ở nơi máy chủ của cộng đồng bạn nhận tin nhắn thoại: máy chủ cũ hơn thì không nhận, và khi đó không có micro. Nếu điều đó thay đổi lúc bạn đang ghi âm, bản ghi được giữ lại và khung nhập hiện \"Cộng đồng này chưa nhận tin nhắn thoại. Chưa có gì được gửi đi.\""
+        },
+        {
+          "type": "p",
+          "text": "Tin nhắn thoại ai đó gửi cho bạn trong một yêu cầu tin nhắn hiện là \"🎤 Tin nhắn thoại: hiện ra khi bạn chấp nhận\". Nó không được tải về cho đến khi bạn chấp nhận."
+        },
+        {
+          "type": "h2",
+          "text": "Ghi âm trên điện thoại"
+        },
+        {
+          "type": "p",
+          "text": "Khi khung nhập trống, nút gửi là một micro."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Giữ để ghi âm, và thả ra để gửi.** Micro chuyển sang đỏ và một đồng hồ chạy trong lúc bạn ghi âm.",
+            "**Vuốt sang trái để hủy** (\"Vuốt để hủy\"). Không có gì được gửi.",
+            "**Vuốt lên để khóa**, rồi bạn có thể thả tay. Chạm dừng, rồi nghe lại, xóa bằng biểu tượng thùng rác, hoặc gửi.",
+            "Ngắn hơn một giây thì không gửi gì, và \"Giữ để ghi âm\" hiện phía trên khung nhập.",
+            "Một bản ghi tối đa 3 phút. Ở 3:00 nó tự dừng và chờ bạn gửi.",
+            "Khi bật trình đọc màn hình, hoặc khi cỡ chữ từ 1,5 lần trở lên, không cần giữ gì cả: chạm để bắt đầu (**Ghi âm tin nhắn thoại**), rồi chạm dừng."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Lần đầu tiên, việc giữ micro chỉ xin điện thoại cho phép BeanPool dùng nó. Ứng dụng không bao giờ xin trước đó. Nếu micro đang tắt đối với BeanPool, ứng dụng hiện \"Micro đang tắt đối với BeanPool\" kèm **Mở Cài đặt**."
+        },
+        {
+          "type": "p",
+          "text": "Chuyển sang ứng dụng khác sẽ dừng bản ghi và giữ lại để bạn gửi hoặc xóa: nó không bao giờ tự gửi. Rời khỏi chat sẽ bỏ bản ghi bạn chưa gửi. Nếu không gửi được tin nhắn thoại, ứng dụng hiện \"Tin nhắn thoại chưa được gửi\" và giữ lại bản ghi, để bạn thử lại."
+        },
+        {
+          "type": "h2",
+          "text": "Ghi âm trên ứng dụng web"
+        },
+        {
+          "type": "p",
+          "text": "Nhấp micro để bắt đầu, và dừng khi xong. Rồi nghe lại, xóa, hoặc gửi. Lần nhấp đầu tiên xin trình duyệt cho phép trang dùng micro. Nếu trình duyệt từ chối, ứng dụng web hiện \"Micro đang tắt đối với trang này. Hãy cho phép trong cài đặt trang của trình duyệt, rồi thử lại.\" Ngắn hơn một giây thì không gửi gì: \"Quá ngắn để gửi. Hãy ghi âm ít nhất một giây.\""
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Firefox** phát được tin nhắn thoại nhưng không ghi âm được. Thay vào đó ứng dụng web hiện \"Trình duyệt này không ghi âm được tin nhắn thoại. Chrome, Edge, Safari và ứng dụng trên điện thoại thì được.\"",
+            "**Trang của một cộng đồng mở qua http thường**, như trên mạng gia đình, cũng không ghi âm được: \"Không ghi âm được tin nhắn thoại ở địa chỉ này. Ứng dụng trên điện thoại thì được.\""
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Nghe"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Chạm phát. Kéo dọc theo sóng âm để di chuyển trong đó.",
+            "Nút tốc độ đi qua 1×, 1,5×, 2×, và nhớ lựa chọn của bạn.",
+            "Khi một tin kết thúc, tin nhắn thoại ngay sau nó trong chat sẽ tự phát, nếu không phải của bạn và bạn chưa nghe. Mỗi lúc chỉ một tin phát.",
+            "Trên điện thoại, âm thanh phát qua loa, kể cả khi điện thoại đặt chế độ im lặng. Nó dừng khi bạn rời khỏi chat, hoặc chuyển sang ứng dụng khác. Trên ứng dụng web, nó dừng khi bạn rời khỏi chat.",
+            "Không ai được báo là bạn đã nghe. Hai dấu tích xanh vẫn cho biết một tin nhắn đã được đọc."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Trên điện thoại, danh sách chat của bạn hiện \"🎤 Tin nhắn thoại\"; thẻ chat ở Trang chủ và một trả lời có trích dẫn cũng vậy, trên cả hai ứng dụng. Một cảnh báo chỉ ghi \"Bạn có tin nhắn mới.\" (trong nhóm, \"Tin nhắn mới trong một nhóm của bạn.\")."
+        },
+        {
+          "type": "p",
+          "text": "Tin nhắn thoại không chỉnh sửa được. Bạn có thể xóa tin của mình, như mọi tin nhắn khác: xem \"Tin nhắn\"."
+        },
+        {
+          "type": "p",
+          "text": "Nếu một tin nhắn thoại không phát được, nó cho biết lý do: \"Không phát được tin nhắn thoại này.\" (trên ứng dụng web, \"Trình duyệt này không phát được tin nhắn thoại này.\" khi trình duyệt không phát được âm thanh), hoặc \"Tin nhắn thoại không khả dụng. Chạm để thử lại.\""
+        },
+        {
+          "type": "h2",
+          "text": "Được giữ bao lâu"
+        },
+        {
+          "type": "p",
+          "text": "Máy chủ của cộng đồng bạn giữ một tin nhắn thoại trong 30 ngày, rồi xóa phần âm thanh. Tin nhắn vẫn ở lại trong chat."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Trên điện thoại**, những âm thanh bạn đã gửi hoặc đã nghe được giữ trên điện thoại, tối đa 200 MB, cũ nhất đi trước. Tin nhắn thoại bạn đã nghe ở đó vẫn phát được sau 30 ngày.",
+            "**Trên ứng dụng web**, không có gì được giữ trong trình duyệt. Sau 30 ngày, và trên điện thoại chưa từng nghe, tin nhắn hiện \"Tin nhắn thoại này không còn trên máy chủ.\"",
+            "Một tin nhắn thoại bị báo cáo trong chat nhóm được giữ cho các điều hành viên trong lúc báo cáo đang chờ."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tin nhắn thoại được tính vào số ảnh bạn gửi được trong một ngày (100 MB một ngày trừ khi cộng đồng của bạn đặt mức khác). Vượt mức đó, ứng dụng hiện \"Hôm nay bạn đã chia sẻ rất nhiều ảnh. Ngày mai hãy thử lại.\""
+        },
+        {
+          "type": "h2",
+          "text": "Điều gì riêng tư"
+        },
+        {
+          "type": "p",
+          "text": "Một tin nhắn thoại được khóa trên điện thoại hoặc trong trình duyệt của bạn trước khi gửi, bằng cùng các khóa như một tấm ảnh trong chat đó, và được bạn ký. Máy chủ của cộng đồng bạn không nghe được nó. Máy chủ biết dung lượng của nó, cho biết đại khái dài bao lâu, và ai gửi cho ai, và khi nào. Độ dài và sóng âm của nó nằm trong lớp khóa."
+        },
+        {
+          "type": "p",
+          "text": "Bạn có thể báo cáo một tin nhắn thoại như báo cáo mọi tin nhắn (xem \"Báo cáo vấn đề\"). Điều hành viên của cộng đồng bạn chưa phát được tin nhắn thoại bị báo cáo trong Cài đặt: họ thấy nó bị báo cáo, ai gửi và lý do của bạn."
+        },
+        {
+          "type": "p",
+          "text": "Xóa tài khoản sẽ xóa mọi tin nhắn thoại bạn đã gửi khỏi máy chủ của cộng đồng bạn. Xem \"Rời khỏi hoặc xóa tài khoản\"."
+        }
+      ]
+    },
+    {
+      "slug": "forum",
+      "title": "Diễn đàn",
+      "summary": "Các chủ đề có tiêu đề và trả lời bên dưới, chia theo mục, dành cho thành viên cộng đồng của bạn. Diễn đàn ở đâu, cách đăng bài, chủ đề đầu tiên của người mới ở cộng đồng toàn cầu, theo dõi một chủ đề và ai đọc được.",
+      "help": "Chủ đề và trả lời cho cộng đồng của bạn. Chạm Diễn đàn ở đầu Chat. Máy chủ giữ nội dung: diễn đàn không bị khóa như chat với một người.",
+      "sourceHash": "eabd0557b9c4d296",
+      "source-hash": "eabd0557b9c4d296",
+      "section": "talk",
+      "related": [
+        "messages",
+        "notifications",
+        "reporting",
+        "blocking",
+        "global-community-limits",
+        "what-the-admins-can-see",
+        "voice-messages"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Diễn đàn ở đâu"
+        },
+        {
+          "type": "p",
+          "text": "Chạm **Chat** trên hàng tab. Nếu cộng đồng của bạn có diễn đàn, đầu **Chat** là một công tắc chuyển: **Chat** và **Diễn đàn**. **Chat** chứa tin nhắn và nhóm của bạn như trước. **Diễn đàn** là diễn đàn. Nếu chủ sở hữu cộng đồng đã tắt diễn đàn, hoặc máy chủ của cộng đồng cũ hơn, sẽ không có công tắc chuyển và **Chat** trông như mọi khi. Trên điện thoại và trên ứng dụng web đều như nhau."
+        },
+        {
+          "type": "p",
+          "text": "Mỗi cộng đồng đều có diễn đàn trừ khi chủ sở hữu tắt nó, trong Cài đặt ở mục **Cài đặt cốt lõi**. Khi họ tắt, các chủ đề được giữ lại cho đến khi diễn đàn bật lại, và thành viên được báo ở Trang chủ: \"Chủ sở hữu cộng đồng của bạn đã thay đổi cách cộng đồng hoạt động: diễn đàn đã tắt. Các chủ đề được giữ lại cho đến khi diễn đàn bật lại.\""
+        },
+        {
+          "type": "p",
+          "text": "Trên điện thoại, bạn cũng có thể thêm thẻ **Diễn đàn** vào Trang chủ bằng **Thêm thẻ**: thẻ hiện các chủ đề mới nhất, kèm **Mở diễn đàn ›**. Ứng dụng web chưa có thẻ Diễn đàn."
+        },
+        {
+          "type": "p",
+          "text": "Nếu điện thoại này cũng đã tham gia cộng đồng toàn cầu, diễn đàn của mỗi cộng đồng khác của bạn hiện **Diễn đàn toàn cầu ›**. Chạm vào đó để chuyển sang diễn đàn của cộng đồng toàn cầu. Ứng dụng web không có hàng này."
+        },
+        {
+          "type": "h2",
+          "text": "Các mục và chủ đề"
+        },
+        {
+          "type": "p",
+          "text": "Diễn đàn có các mục, và mỗi chủ đề nằm trong một mục. **Tất cả các mục** ở trên cùng chọn mục để hiện, hoặc hiện tất cả. Chủ đề được ghim đứng đầu, rồi đến chủ đề có trả lời mới nhất. Mỗi chủ đề hiện số lượt trả lời, và **Trả lời mới** đánh dấu chủ đề bạn đang theo dõi có trả lời bạn chưa đọc."
+        },
+        {
+          "type": "p",
+          "text": "Diễn đàn của cộng đồng toàn cầu bắt đầu với các mục sau: **Tin từ BeanPool**, **Giới thiệu bản thân**, **Lập cộng đồng gần bạn**, **Kỹ năng & hướng dẫn** và **Ý tưởng cho BeanPool**. Ở **Tin từ BeanPool**, chỉ chủ sở hữu và quản trị viên mới đăng chủ đề; ai cũng có thể trả lời. Diễn đàn của một cộng đồng địa phương bắt đầu với **Chung** và **Ý tưởng cho cộng đồng của chúng ta**."
+        },
+        {
+          "type": "h2",
+          "text": "Đăng một chủ đề"
+        },
+        {
+          "type": "p",
+          "text": "Chạm **＋ Chủ đề mới**. Chọn một **Mục**, viết **Tiêu đề** (tối đa 100 ký tự) và **Bạn muốn nói gì?** (tối đa 5.000), và nếu muốn, **Địa điểm, bằng lời (không bắt buộc)** như \"gần tòa thị chính\" (tối đa 80 ký tự). Địa điểm chỉ là chữ: không bao giờ là ghim trên bản đồ. Bạn có thể thêm tối đa 3 ảnh, mỗi ảnh được thu nhỏ còn tối đa 800 px ở cạnh dài nhất. Rồi chạm **Đăng chủ đề**."
+        },
+        {
+          "type": "h2",
+          "text": "Trả lời"
+        },
+        {
+          "type": "p",
+          "text": "Mở một chủ đề và viết vào **Viết trả lời…** ở phía dưới, tối đa 3.000 ký tự, rồi chạm **Gửi**. Nút ảnh thêm tối đa 3 ảnh (**📎** trên ứng dụng web). Các trả lời được liệt kê dưới chủ đề theo thứ tự đã viết, 30 lượt mỗi lần: **Xem thêm trả lời** hiện các lượt tiếp theo."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Trả lời một lượt cụ thể:** chạm **⋯** trên lượt đó, rồi **Trả lời**. Trả lời của bạn trích dẫn lượt đó, như trong chat. **Không trích dẫn** bỏ phần trích dẫn.",
+            "**Nhắc đến ai đó:** gõ **@** và tên họ, tối đa 5 người mỗi bài.",
+            "**Liên kết:** địa chỉ web trong bài có thể chạm được, tối đa 5 mỗi bài.",
+            "**Trên điện thoại**, một trả lời bạn chưa gửi vẫn nằm trong khung, cùng phần trích dẫn và ảnh, lần sau bạn mở chủ đề."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Mỗi thành viên có thể đăng tối đa 10 chủ đề và viết tối đa 100 trả lời trong 24 giờ bất kỳ. Chủ sở hữu và quản trị viên dùng giới hạn riêng của cộng đồng họ. Những bài bạn đã xóa vẫn được tính."
+        },
+        {
+          "type": "p",
+          "text": "Diễn đàn không có tin nhắn thoại."
+        },
+        {
+          "type": "h2",
+          "text": "Menu của một bài"
+        },
+        {
+          "type": "p",
+          "text": "Chạm **⋯** trên một bài để có **Trả lời**, **Sao chép**, **Báo cáo**, **Chặn** kèm tên người đó, và trên bài của chính bạn có **Xóa**."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Xóa** hỏi lại trước: \"Xóa bài viết này? Nội dung và ảnh sẽ biến mất với mọi người.\" Bài đó sau đó hiện **Đã bị người viết xóa**.",
+            "Xóa bài mở đầu của chủ đề của chính bạn: nếu chưa ai trả lời, cả chủ đề biến mất. Nếu đã có người trả lời, tiêu đề và phần mở đầu biến mất, chủ đề hiện **Một chủ đề đã bị xóa**, bị đóng, và các trả lời của họ vẫn còn.",
+            "Các ứng dụng chưa có **Chỉnh sửa**. Để đổi những gì bạn đã viết, hãy xóa rồi viết lại."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**⋯** ở đầu một chủ đề có **Tắt thông báo chủ đề này** và **Đóng chủ đề này**. Người viết, chủ sở hữu hoặc quản trị viên có thể đóng một chủ đề. Chủ đề đã đóng vẫn đọc được, và hiện \"Chủ đề này đã đóng nên không nhận trả lời mới.\""
+        },
+        {
+          "type": "h2",
+          "text": "Theo dõi một chủ đề"
+        },
+        {
+          "type": "p",
+          "text": "Bạn theo dõi một chủ đề khi bạn đăng nó hoặc trả lời trong đó. Chuông ở đầu chủ đề theo dõi một chủ đề bạn mới chỉ đọc (**Theo dõi chủ đề này**), và chạm lần nữa thì dừng (**Đang theo dõi: chạm để dừng**). **Tắt thông báo chủ đề này** giữ cho một chủ đề bạn đang tham gia được yên lặng."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Một trả lời trong chủ đề bạn theo dõi tạo một hàng trong chuông của bạn và một cảnh báo: \"Có trả lời mới trong một chủ đề bạn theo dõi.\" Các trả lời tiếp theo cộng vào cùng hàng đó cho đến khi bạn mở chủ đề, nên một chủ đề sôi nổi không làm đầy cảnh báo của bạn. Một trả lời báo cho tối đa 200 người theo dõi chủ đề, ưu tiên người hoạt động trong đó gần đây nhất.",
+            "Khi ai đó nhắc đến bạn, cảnh báo ghi \"Bạn được nhắc đến trong diễn đàn.\", tối đa mỗi giờ một lần từ cùng một người.",
+            "Các cảnh báo này có công tắc riêng: **Diễn đàn** (\"Lượt trả lời trong chủ đề bạn theo dõi, lượt nhắc đến bạn và chủ đề đầu tiên\") trong cài đặt thông báo của bạn, trên điện thoại và trên ứng dụng web. Xem \"Thông báo\"."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Tìm kiếm"
+        },
+        {
+          "type": "p",
+          "text": "**Tìm trên diễn đàn** tìm các chủ đề và trả lời có đủ mọi từ bạn gõ, mới nhất trước. Bạn có thể tìm tối đa 100 lần trong 24 giờ bất kỳ. Tìm kiếm không bao giờ hiện bài đã bị xóa hoặc bị ẩn, chủ đề đang chờ xem xét lần đầu, hay bài của người bạn đã chặn."
+        },
+        {
+          "type": "h2",
+          "text": "Mới ở cộng đồng toàn cầu: chủ đề đầu tiên của bạn"
+        },
+        {
+          "type": "p",
+          "text": "Ở cộng đồng toàn cầu, tài khoản mới bắt đầu nhẹ nhàng:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Bạn có thể trả lời ngay.",
+            "Chủ đề đầu tiên của bạn chờ một điều hành viên xem xét trước khi người khác thấy. Biểu mẫu nói rõ điều này: \"Chủ đề đầu tiên của bạn được điều hành viên xem xét trước khi hiện lên.\", kèm số giờ thường mất, tính từ 20 lần xem xét đầu tiên gần nhất. Trong lúc chờ, diễn đàn hiện \"Chủ đề đầu tiên “…” của bạn đang chờ xem xét lần đầu.\", kèm **Rút lại** để rút nó về. Mỗi lúc chỉ một chủ đề được chờ.",
+            "Khi điều hành viên đăng nó lên, chuông của bạn báo: \"Chủ đề đầu tiên “…” của bạn đã lên diễn đàn. Từ giờ chủ đề của bạn sẽ được đăng ngay.\" Nếu họ không đăng, bạn được cho biết lý do, không bao giờ cho biết ai đã xem. Nếu trong 30 ngày không ai xem, chủ đề quay về với bạn, và bạn có thể đăng lại.",
+            "Khi tài khoản của bạn còn mới, ảnh chỉ được đăng trong chủ đề đầu tiên đó, nơi điều hành viên xem trước. Liên kết trong bài của bạn hiện thành chữ thường, và nhắc đến ai đó không báo cho họ.",
+            "Bạn có thể đăng 2 chủ đề và viết 10 trả lời trong 24 giờ bất kỳ (1 và 5 nếu bạn tham gia bằng 12 từ)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tài khoản của bạn hết là tài khoản mới khi những ngày đầu qua đi (72 giờ và 3 bài vẫn còn hiện; 7 ngày nếu bạn tham gia bằng 12 từ), khi một điều hành viên đã đăng lên một chủ đề của bạn, hoặc khi bạn được giao một vai trò. Các bài diễn đàn vẫn còn hiện được tính trong số bài đó. Ở cộng đồng địa phương không có xem xét lần đầu: mọi chủ đề được đăng ngay."
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn là chủ sở hữu, quản trị viên hoặc điều hành viên ở cộng đồng toàn cầu, **Đang chờ xem xét lần đầu** kèm một con số hiện ở đầu diễn đàn. Mở nó và chạm **OK, đăng lên**, hoặc **Không** rồi chọn lý do (**Vì sao không?**): **Spam hoặc lừa đảo**, **Nội dung phản cảm**, **Gây hiểu lầm**, **Không an toàn hoặc bất hợp pháp** hoặc **Vi phạm quy tắc của cộng đồng này**, rồi **Từ chối**."
+        },
+        {
+          "type": "h2",
+          "text": "Ai đọc được"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Diễn đàn của một cộng đồng địa phương** dành cho thành viên của cộng đồng đó. Không ai khác đọc được.",
+            "**Diễn đàn của cộng đồng toàn cầu** hiện nay thành viên của cộng đồng toàn cầu đọc được. Trước bài đầu tiên của bạn ở đó, một thông báo ghi \"Ai trên web cũng có thể đọc diễn đàn này, kèm tên của bạn. Không kèm ảnh, khu vực hay hồ sơ của bạn.\", kèm **Đăng** và **Không phải bây giờ**. Các trang riêng của diễn đàn trên web chưa được xây dựng: bạn được báo từ bây giờ, để không có gì bạn viết bỗng thành công khai khi chúng ra đời. Máy chủ không nhận bài đầu tiên cho đến khi bạn đã xem thông báo.",
+            "**Diễn đàn không bị khóa như chat với một người.** Như Chợ, máy chủ của cộng đồng bạn giữ nội dung và ảnh, và những người vận hành nó đọc được. Chủ sở hữu, quản trị viên và điều hành viên của cộng đồng bạn đọc được mọi mục.",
+            "Bạn không bao giờ thấy bài của người bạn đã chặn. Chủ đề của họ mà bạn đang mở sẽ ghi \"Bạn đã chặn {name}, nên chủ đề của họ không còn hiện với bạn.\" kèm tên họ. Xem \"Chặn một người\".",
+            "Xóa tài khoản sẽ gỡ nội dung và ảnh khỏi mọi bài bạn đã viết; mỗi bài khi đó hiện **Đã bị người viết xóa**. Xem \"Rời khỏi hoặc xóa tài khoản\"."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Báo cáo một bài"
+        },
+        {
+          "type": "p",
+          "text": "Chạm **⋯** trên bài, rồi **Báo cáo**. \"Điều hành viên của cộng đồng sẽ thấy bài viết này và lý do của bạn.\" Các lý do giống như ở mọi nơi khác. Xem \"Báo cáo vấn đề\"."
+        },
+        {
+          "type": "p",
+          "text": "Ở cộng đồng toàn cầu, một bài bị đủ nhiều người báo cáo sẽ bị ẩn cho đến khi điều hành viên xem; người khác thấy **Đang ẩn trong lúc điều hành viên xem xét**. Điều hành viên sau đó xóa nó, và nó hiện **Đã bị điều hành viên xóa**, hoặc hiện lại. Nếu đó là bài của bạn, bạn được báo từng bước, và lý do nếu nó bị xóa. Một tài khoản có ba bài bị điều hành viên xóa trong 30 ngày sẽ bị tắt tiếng, ở những cộng đồng dùng tắt tiếng tự động: khi bị tắt tiếng, tài khoản không đăng chủ đề hay trả lời được, nhưng vẫn xóa hoặc đóng được bài của chính mình."
+        }
+      ]
+    },
+    {
       "slug": "groups",
       "title": "Nhóm",
       "summary": "Các nhóm và đoạn chat nhóm, trò chuyện, tạo nhóm, mời người khác, tham gia qua lời mời và các cuộc bỏ phiếu riêng của nhóm.",
       "help": "Các nhóm và đoạn chat của bạn. Tạo nhóm, mời người khác, hoặc mở nhóm để trò chuyện và bỏ phiếu cùng nhau.",
-      "sourceHash": "5093ecbc7c68e8dc",
-      "source-hash": "5093ecbc7c68e8dc",
+      "sourceHash": "7669768827172c66",
+      "source-hash": "7669768827172c66",
       "section": "talk",
       "related": [
         "messages",
@@ -4075,7 +4581,7 @@
         },
         {
           "type": "p",
-          "text": "Nhóm là một nơi dành cho một số người thay vì tất cả mọi người: con phố của bạn, một đội làm vườn, một đội hợp xướng, một hội nghề. Mỗi nhóm đều có cuộc trò chuyện riêng. Một số nhóm nắm giữ Đậu: một dự án hoặc một doanh nghiệp (xem \"Dự án và doanh nghiệp\"). Những nhóm khác (nhóm giao lưu, nhóm làm việc, hội nghề) không nắm giữ Đậu. Việc ở trong một nhóm không làm thay đổi mức độ tin cậy hoặc lá phiếu của bạn."
+          "text": "Nhóm là một nơi dành cho một số người thay vì tất cả mọi người: con phố của bạn, một đội làm vườn, một đội hợp xướng, một hội nghề. Mỗi nhóm đều có cuộc trò chuyện riêng. Một số nhóm nắm giữ Đậu: một dự án hoặc một doanh nghiệp (xem \"Dự án và sáng kiến chung\"). Những nhóm khác (nhóm giao lưu, nhóm làm việc, hội nghề) không nắm giữ Đậu. Việc ở trong một nhóm không làm thay đổi mức độ tin cậy hoặc lá phiếu của bạn."
         },
         {
           "type": "p",
@@ -4087,7 +4593,7 @@
         },
         {
           "type": "p",
-          "text": "Nhấn **Chat**, sau đó chọn **Nhóm**. Mọi nhóm bạn tham gia đều được liệt kê ở đó, tin nhắn mới nhất xếp trước, cùng các dự án bạn phụ trách hoặc cộng tác (🎯), các doanh nghiệp bạn quản lý (🥖) và các sự kiện bạn tổ chức hoặc sẽ tham gia (📅). Cuộc trò chuyện của một doanh nghiệp là cuộc thảo luận công khai: bất kỳ thành viên nào trong cộng đồng của bạn đều có thể đọc. Xem \"Tin nhắn\". Mỗi nhóm hiển thị tin nhắn mới nhất và số lượng tin nhắn bạn chưa đọc. Trong một cuộc trò chuyện được mã hóa, hàng hiển thị người đã viết tin nhắn cuối cùng và **🔒 Tin nhắn**, chứ không phải nội dung chữ."
+          "text": "Nhấn **Chat**, sau đó chọn **Nhóm**. Mọi nhóm bạn tham gia đều được liệt kê ở đó, tin nhắn mới nhất xếp trước, cùng các dự án bạn phụ trách hoặc cộng tác (🎯), các doanh nghiệp bạn quản lý (🥖) và các sự kiện bạn tổ chức hoặc sẽ tham gia (📅), khi đã có người viết trong cuộc trò chuyện của sự kiện. Cuộc trò chuyện của một doanh nghiệp là cuộc thảo luận công khai: bất kỳ thành viên nào trong cộng đồng của bạn đều có thể đọc. Xem \"Tin nhắn\". Mỗi nhóm hiển thị tin nhắn mới nhất và số lượng tin nhắn bạn chưa đọc. Trong một cuộc trò chuyện được mã hóa, hàng hiển thị người đã viết tin nhắn cuối cùng và **🔒 Tin nhắn**, chứ không phải nội dung chữ."
         },
         {
           "type": "ul",
@@ -4099,7 +4605,15 @@
         },
         {
           "type": "p",
-          "text": "Trên điện thoại, danh sách tương tự nằm trong **Chung**, dưới mục **Nhóm**, với tên **Nhóm của bạn**, không có các số lượng tin nhắn chưa đọc. Nó sẽ mở các cuộc trò chuyện tương tự."
+          "text": "Trên điện thoại, **Commons** hiển thị **Của bạn** ở đầu mục **Nhóm**: các doanh nghiệp và dự án bạn quản lý được xếp trước (kèm nút **Quản lý** để điều hành chúng), sau đó là các nhóm bạn tham gia, mở ra cùng các cuộc trò chuyện đó."
+        },
+        {
+          "type": "h2",
+          "text": "Nhóm khu vực"
+        },
+        {
+          "type": "p",
+          "text": "Trên cộng đồng toàn cầu, ứng dụng tự tạo một loại nhóm: **place circle** (nhóm khu vực), dành cho những người đang chờ ở gần cùng một nơi và đã nói rằng họ sẽ giúp khởi lập một cộng đồng. Chỉ các thành viên của nhóm mới thấy được nhóm, và tên, mục đích cũng như ai có thể tham gia đều được giữ nguyên. Xem \"Tìm một cộng đồng gần bạn\"."
         },
         {
           "type": "h2",
@@ -4108,21 +4622,22 @@
         {
           "type": "ul",
           "items": [
-            "Trên điện thoại, trong **Chat**, dưới mục **Nhóm**, nhấn **Nhóm mới**. Hoặc trong **Chung**, dưới mục **Nhóm**, nhấn nút tròn **+**. Cả hai đều mở cùng một biểu mẫu **Tạo nhóm**. (Trên thẻ phân loại **Dự án** hoặc **Doanh nghiệp**, nút **+** sẽ bắt đầu một dự án hoặc doanh nghiệp thay thế.)",
-            "Trong ứng dụng web, mở **Chung**, sau đó chọn **Nhóm**, và nhấn **+ Tạo nhóm**. Bạn sẽ ở lại trang **Chung** sau đó. Để mời mọi người, hãy mở nhóm và nhấn **Mời mọi người**. Bạn cũng có thể mở **Chat**, nhấn **Nhóm**, sau đó chọn **Nhóm mới**: thao tác đó sẽ đưa bạn thẳng vào cuộc trò chuyện của nhóm mới.",
+            "Trên điện thoại, trong **Chat**, dưới mục **Nhóm**, nhấn **Nhóm mới**. Hoặc nhấn **+** trên **Commons**, sau đó chọn **Bắt đầu điều gì đó** và chọn **Nhóm chat**. Cả hai đều mở biểu mẫu **Tạo nhóm**.",
+            "Trong ứng dụng web, mở **Commons**, sau đó chọn **Nhóm**, nhấn **Bắt đầu một việc gì đó** và chọn **Nhóm chat**. Bạn sẽ ở lại trang **Commons** sau đó. Để mời mọi người, hãy mở nhóm và nhấn **Mời mọi người**. Bạn cũng có thể mở **Chat**, nhấn **Nhóm**, sau đó chọn **Nhóm mới**: thao tác đó sẽ đưa bạn thẳng vào cuộc trò chuyện của nhóm mới.",
+            "Mỗi nhóm đều có một ảnh: ảnh dành cho loại nhóm đó đã được chọn sẵn, và ảnh sẽ đổi theo **Danh mục** cho đến khi bạn tự chọn một ảnh. Để chọn ảnh khác, nhấn **Chọn cái khác**. Trên điện thoại, bạn có thể chọn từ máy ảnh, ảnh của bạn và các ảnh có sẵn. Trong ứng dụng web, nút này hiển thị các ảnh có sẵn, còn **Chọn ảnh** cho phép chọn một ảnh của riêng bạn.",
             "Đặt **Tên nhóm**, tối đa 60 ký tự, và nếu muốn, nhập **Mục đích / Mô tả**, tối đa 300 ký tự: nhóm dùng để làm gì và dành cho ai.",
-            "Chọn một **Danh mục**: **Nhóm giao lưu**, **Chung**, **Nhóm làm việc** hoặc **Hội nghề**. Trên điện thoại, **Nhóm giao lưu** được chọn sẵn cho bạn. Trong ứng dụng web, **Nhóm làm việc** được chọn sẵn.",
+            "Chọn một **Danh mục**: **Nhóm giao lưu**, **Chung**, **Nhóm làm việc** hoặc **Hội nghề**. **Nhóm giao lưu** được chọn sẵn cho bạn.",
             "Chọn một **Chính sách tham gia**: **Mở**, **Yêu cầu tham gia** hoặc **Chỉ theo lời mời**.",
             "Nhấn **Tạo nhóm**. Bạn trở thành **trưởng ban điều hành** của nhóm. Trên điện thoại, ứng dụng đưa bạn thẳng vào cuộc trò chuyện của nhóm mới."
           ]
         },
         {
           "type": "p",
-          "text": "Bạn có thể bắt đầu tối đa 5 nhóm trong bất kỳ 24 giờ nào."
+          "text": "Bạn có thể bắt đầu tối đa 5 nhóm trong bất kỳ 24 giờ nào. Chủ sở hữu hoặc quản trị viên có thể bắt đầu nhiều nhóm tới mức **Owner and admin limit** của các chủ sở hữu cho phép (100, trừ khi một chủ sở hữu thay đổi mức này)."
         },
         {
           "type": "p",
-          "text": "Có liên quan đến Đậu? Hãy bắt đầu một dự án hoặc một doanh nghiệp thay thế, từ cuối danh sách danh mục: trên điện thoại là **Bắt đầu một dự án hoặc doanh nghiệp**, trên web là **Bắt đầu một dự án** hoặc **Bắt đầu một doanh nghiệp**. Xem \"Dự án và doanh nghiệp\"."
+          "text": "Có liên quan đến Đậu? Hãy bắt đầu một dự án hoặc một doanh nghiệp thay thế: nhấn **Bắt đầu điều gì đó** (trên điện thoại là nút tròn **+**) trên **Commons**, sau đó chọn **Dự án** hoặc **Doanh nghiệp** (hoặc từ liên kết ở cuối biểu mẫu nhóm, **Bắt đầu dự án hoặc dự án cộng đồng →**). Xem \"Dự án và sáng kiến chung\"."
         },
         {
           "type": "h2",
@@ -4135,13 +4650,17 @@
         {
           "type": "ul",
           "items": [
-            "Nhấn **Mời mọi người**, tích chọn những người bạn muốn mời, và nhấn nút ở dưới cùng (ví dụ **Mời 2 người**).",
+            "Nhấn **Mời mọi người**, tích chọn những người bạn muốn mời, và nhấn nút ở dưới cùng (ví dụ **Mời 2 người**). Một đoạn đầu ngắn của khóa hiện dưới tên mỗi người để bạn phân biệt được những người trùng tên.",
             "Hoặc nhấn **Không phải bây giờ** để bỏ qua bước này."
           ]
         },
         {
           "type": "p",
-          "text": "Sau đó, một điều hành viên có thể mời mọi người từ menu **⋮** của cuộc trò chuyện, chọn **Mời mọi người**. Trong ứng dụng web, một điều hành viên mở nhóm và nhấn **Mời mọi người**, tích chọn mọi người và nhấn nút ở dưới cùng theo cách tương tự. Mỗi người bạn mời sẽ thấy nhóm trong **Chung**, dưới mục **Nhóm**, được đánh dấu **ĐÃ MỜI** trong ứng dụng điện thoại (trên điện thoại, trong cộng đồng không có tab **Chung**, mục này nằm dưới **Tìm nhóm** trong **Chat**). Ứng dụng web chưa đánh dấu lời mời: ở đó, họ mở nhóm và nhấn **Chấp nhận lời mời**. Khi họ tham gia, cuộc trò chuyện sẽ thông báo điều đó."
+          "text": "Sau đó, một điều hành viên có thể mời mọi người từ menu **⋮** của cuộc trò chuyện, chọn **Mời mọi người**. Trong ứng dụng web, một điều hành viên mở nhóm và nhấn **Mời mọi người**, tích chọn mọi người và nhấn nút ở dưới cùng theo cách tương tự. Mỗi người bạn mời sẽ được báo: một thông báo trên điện thoại của họ, \"Bạn được mời tham gia một nhóm.\", và một dòng trong **Cần bạn xử lý** trên Trang chủ của họ (trên điện thoại và trong ứng dụng web, còn có một biểu tượng ở trên cùng). Không ai khác nhận được thông báo, kể cả các thành viên khác của nhóm. Họ cũng thấy nhóm trong **Commons**, dưới mục **Nhóm**, được đánh dấu **ĐÃ MỜI** (trên điện thoại, trong cộng đồng không có tab **Commons**, mục này nằm dưới **Tìm nhóm** trong **Chat**). Khi họ tham gia, cuộc trò chuyện sẽ thông báo điều đó."
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn rút lại lời mời rồi mời lại cùng một người, họ sẽ không nhận được thông báo thứ hai trong vòng một giờ. Người đã chặn bạn vẫn nhận được lời mời, nhưng không có thông báo."
         },
         {
           "type": "h2",
@@ -4159,21 +4678,21 @@
         },
         {
           "type": "p",
-          "text": "Cuộc trò chuyện của một nhóm được mã hóa đầu cuối: chỉ các thành viên của nhóm mới có thể đọc, những người vận hành máy chủ cộng đồng của bạn thì không thể. Phía trên ô tin nhắn có ghi rõ nhóm được **Mã hóa đầu cuối**. Máy chủ cộng đồng của bạn vẫn thấy ai đã viết, vào lúc nào, ai được nhắc đến, mỗi dòng trả lời tin nhắn nào, và các biểu tượng cảm xúc phản hồi."
+          "text": "Cuộc trò chuyện của một nhóm được mã hóa đầu cuối: chỉ các thành viên của nhóm mới có thể đọc, những người vận hành máy chủ cộng đồng của bạn thì không thể. Phía trên ô tin nhắn có ghi rõ nhóm được **Mã hóa đầu cuối**. Máy chủ cộng đồng của bạn vẫn thấy ai đã viết, vào lúc nào, ai được nhắc đến, mỗi dòng trả lời tin nhắn nào, các biểu tượng cảm xúc phản hồi, cũng như dòng nào là ảnh và kích thước của từng ảnh."
         },
         {
           "type": "ul",
           "items": [
-            "Bạn chỉ nhìn thấy cuộc trò chuyện kể từ ngày bạn tham gia. Không có nội dung nào được viết trước đó hiển thị, và điện thoại của bạn không bao giờ giữ khóa cho nội dung đó. Bạn vẫn thấy các dòng màu xám từ trước đó, nhưng không thấy lời nói của ai.",
+            "Bạn chỉ nhìn thấy cuộc trò chuyện kể từ ngày bạn tham gia. Không có nội dung nào được viết trước đó hiển thị, và điện thoại của bạn không bao giờ giữ khóa cho nội dung đó. Bạn vẫn thấy các dòng màu xám từ trước đó, nhưng không thấy lời nói hay ảnh của ai.",
             "Khi ai đó bị gỡ bỏ, hoặc rời đi, nhóm sẽ tạo một khóa mới. Trong một nhóm từ 10 người trở lên, cuộc trò chuyện sẽ ghi **Đang bảo mật cuộc trò chuyện cho N người…** trong khi điện thoại của bạn tạo khóa.",
-            "Một tin nhắn không thể khóa sẽ không được gửi đi. Nó sẽ hiển thị **! chưa được gửi**, và một dòng phía trên ô tin nhắn có thể cho biết lý do. Nhấn vào đó để **Gửi lại** hoặc **Hủy bỏ**.",
+            "Một tin nhắn không thể khóa sẽ không được gửi đi. Nó sẽ hiển thị **! chưa được gửi**, và một dòng phía trên ô tin nhắn có thể cho biết lý do. Nhấn vào đó để **Gửi lại** hoặc **Hủy bỏ**; trong ứng dụng web, hãy dùng **Thử lại** hoặc **Hủy bỏ** trên tin nhắn.",
             "Một tin nhắn không kiểm tra được là do thành viên viết sẽ hiển thị dưới dạng **Chưa xác minh**, như là của người lạ, kèm dòng **Không thể xác minh tin nhắn này.** Một tin nhắn mà khóa chưa đến điện thoại của bạn sẽ hiển thị **Đang đợi khóa cho tin nhắn này.**",
             "Nếu máy chủ cộng đồng của bạn cũ hơn và chưa thể khóa các cuộc trò chuyện nhóm, cuộc trò chuyện sẽ thông báo rằng máy chủ có thể đọc được và nhóm sẽ được khóa khi máy chủ được cập nhật. Khi máy chủ được cập nhật, các tin nhắn trước đó của nhóm mà máy chủ có thể đọc được sẽ bị gỡ bỏ, và một dòng trong cuộc trò chuyện sẽ thông báo điều đó. Mỗi tin nhắn trước đó sau đó sẽ hiển thị **Một tin nhắn trước đó đã bị xóa khi đoạn chat này bị khóa**, và nhiều tin nhắn liên tiếp sẽ hiển thị thành một dòng, chẳng hạn như **11 tin nhắn trước đó đã bị xóa khi đoạn chat này bị khóa**."
           ]
         },
         {
           "type": "p",
-          "text": "Trong ứng dụng web, các cuộc trò chuyện nhóm của bạn nằm trong mục **Chat**, được đánh dấu 👥. Bạn có thể đọc và viết ở đó, được mã hóa đầu cuối như trên điện thoại: trả lời, bày tỏ cảm xúc, chỉnh sửa trong vòng 15 phút và tìm kiếm trong cuộc trò chuyện. Việc tắt thông báo, **Xóa** và **Gỡ** chỉ có trên điện thoại. Trong ứng dụng web, hãy nhấn vào tên nhóm ở trên cùng của cuộc trò chuyện để mở nhóm; một điều hành viên có thể mời mọi người từ đó. Cuộc trò chuyện của một doanh nghiệp không được mã hóa: xem \"Tin nhắn\"."
+          "text": "Trong ứng dụng web, các cuộc trò chuyện nhóm của bạn nằm trong mục **Chat**, được đánh dấu 👥. Bạn có thể đọc và viết ở đó, được mã hóa đầu cuối như trên điện thoại: trả lời, bày tỏ cảm xúc, chỉnh sửa trong vòng 15 phút, xóa, gỡ, tắt thông báo, tìm kiếm trong cuộc trò chuyện và báo cáo tin nhắn của ai đó (**Báo cáo**, bên dưới tin nhắn). Hãy nhấn vào tên nhóm ở trên cùng của cuộc trò chuyện để mở nhóm; một điều hành viên có thể mời mọi người từ đó. Cuộc trò chuyện của một doanh nghiệp không được mã hóa: xem \"Tin nhắn\"."
         },
         {
           "type": "h2",
@@ -4188,26 +4707,35 @@
           "items": [
             "**Trả lời** trích dẫn tin nhắn đó phía trên nội dung bạn viết tiếp theo. Nhấn vào phần trích dẫn để nhảy về nội dung được trả lời.",
             "**Bày tỏ cảm xúc** mở bảy biểu tượng cảm xúc. Mỗi người một biểu cảm; nhấn lại vào biểu cảm để rút lại. Các phản hồi hiển thị dưới dạng huy hiệu bên dưới tin nhắn.",
-            "**Chỉnh sửa**, trên các tin nhắn của chính bạn, trong vòng 15 phút. Tin nhắn sau đó sẽ hiển thị **đã chỉnh sửa**.",
+            "**Chỉnh sửa**, trên các tin nhắn của chính bạn, trong vòng 15 phút. Tin nhắn sau đó sẽ hiển thị **đã sửa**. Không thể chỉnh sửa ảnh.",
             "**Xóa**, trên các tin nhắn của chính bạn, bất cứ lúc nào. Ứng dụng sẽ hỏi **Xóa cho mọi người?** một lần, và tin nhắn sau đó sẽ hiển thị **Tin nhắn này đã bị xóa** đối với mọi người trong nhóm.",
-            "**Gỡ**, dành cho điều hành viên, trên tin nhắn của bất kỳ ai khác. Ứng dụng sẽ hỏi một lần, và tin nhắn sau đó sẽ hiển thị **Đã bị người điều hành gỡ**. Tin nhắn của chính bạn là **Xóa**, không phải là **Gỡ**."
+            "**Xóa** (dành cho điều hành viên), trên tin nhắn của bất kỳ ai khác. Ứng dụng sẽ hỏi một lần, và tin nhắn sau đó sẽ hiển thị **Đã bị người điều hành gỡ**. Với tin nhắn của chính bạn, **Xóa** là thao tác xóa thông thường, không phải thao tác của điều hành viên.",
+            "**Báo cáo** (một lá cờ), trên tin nhắn của bất kỳ ai khác. Chọn một lý do, thêm vài lời nếu muốn, rồi nhấn **Gửi báo cáo**. Người kiểm duyệt của cộng đồng bạn chỉ nhận được đúng tin nhắn đó, kèm ảnh nếu có, và người đã gửi nó, ngoài ra không có gì khác trong cuộc trò chuyện. Xem \"Báo cáo vấn đề\"."
           ]
         },
         {
           "type": "p",
-          "text": "Hai hoặc nhiều tin nhắn liên tiếp bị tác giả xóa sẽ hiển thị thành một dòng, chẳng hạn như **3 tin nhắn đã bị xóa**. Hai hoặc nhiều tin nhắn bị điều hành viên gỡ sẽ hiển thị thành **3 tin nhắn đã bị điều phối viên xóa**."
+          "text": "Hai hoặc nhiều tin nhắn liên tiếp bị tác giả xóa sẽ hiển thị thành một dòng, chẳng hạn như **3 tin nhắn đã bị xóa**. Hai hoặc nhiều tin nhắn bị điều hành viên gỡ sẽ hiển thị thành **3 tin nhắn đã bị điều hành viên xóa**."
         },
         {
           "type": "p",
-          "text": "Bên dưới tin nhắn của chính bạn: hình đồng hồ trong khi đang gửi, dấu tích khi máy chủ của nhóm đã nhận được, hoặc **! chưa được gửi** nếu không thể gửi — nhấn vào đó để **Gửi lại** hoặc **Hủy bỏ**. Không có hai dấu tích màu xanh lam trong một nhóm: một nhóm không có một người đọc đơn lẻ."
+          "text": "Bên dưới tin nhắn của chính bạn: hình đồng hồ trong khi đang gửi, dấu tích khi máy chủ của nhóm đã nhận được, hoặc **! chưa được gửi** nếu không thể gửi — nhấn vào đó để **Gửi lại** hoặc **Hủy bỏ**, hoặc trong ứng dụng web hãy dùng **Thử lại** hoặc **Hủy bỏ** trên tin nhắn. Không có hai dấu tích màu xanh lam trong một nhóm: một nhóm không có một người đọc đơn lẻ."
         },
         {
           "type": "p",
-          "text": "Ảnh không thể gửi trong cuộc trò chuyện của nhóm, và một giao dịch không thể bắt đầu trong đó. Cả hai việc này đều thuộc về cuộc trò chuyện giữa hai người. Xem \"Tin nhắn\"."
+          "text": "Trong cuộc trò chuyện nhóm đã khóa, bạn có thể gửi một ảnh cho mỗi tin nhắn, có hoặc không kèm chú thích, trên điện thoại và trên web. Ảnh được thu nhỏ tối đa 800 px ở cạnh dài nhất. Nhấn vào ảnh để mở toàn màn hình, trên điện thoại và trên web. Ảnh trong cuộc trò chuyện nhóm được mã hóa giống như chữ: chỉ các thành viên của nhóm mới mở được, và chỉ trong thời gian họ ở trong nhóm (người mới vào không thấy ảnh từ trước khi họ tham gia; thành viên bị gỡ khỏi nhóm không thấy ảnh nào từ sau đó). Ảnh không mở được, chẳng hạn ảnh bị người khác tráo trên máy chủ, sẽ hiển thị **🔒 Không có hình ảnh**. Không thể chỉnh sửa tin nhắn ảnh. Tin nhắn ảnh có thể bị xóa như mọi tin nhắn khác (bởi người viết; điều hành viên có thể gỡ nó), trên điện thoại và trên web."
         },
         {
           "type": "p",
-          "text": "Một **quan sát viên** có thể đọc cuộc trò chuyện nhưng không thể viết, bày tỏ cảm xúc hoặc trả lời."
+          "text": "Trong cuộc trò chuyện nhóm đã khóa, bạn cũng có thể gửi tin nhắn thoại, trên điện thoại và trong ứng dụng web: trên điện thoại, giữ micrô rồi thả ra để gửi; trong ứng dụng web, nhấp vào micrô để bắt đầu. Xem \"Tin nhắn thoại\"."
+        },
+        {
+          "type": "p",
+          "text": "Không thể bắt đầu một giao dịch trong cuộc trò chuyện của nhóm: giao dịch thuộc về cuộc trò chuyện giữa hai người. Xem \"Tin nhắn\"."
+        },
+        {
+          "type": "p",
+          "text": "Một **quan sát viên** có thể đọc cuộc trò chuyện nhưng không thể viết, bày tỏ cảm xúc hoặc trả lời. Họ có thể báo cáo một tin nhắn."
         },
         {
           "type": "p",
@@ -4230,7 +4758,7 @@
           "items": [
             "**Tôi có điện thoại cũ hoặc 12 từ cũ**: nhập 12 từ cũ của bạn trên điện thoại mới, và các tin nhắn trước đây sẽ được mở khóa. Điện thoại cũ của bạn hiển thị **Tài khoản này đã chuyển sang điện thoại mới**, với một nút để hiển thị các từ đó sau màn hình khóa của nó. Đó là các từ của riêng bạn: chỉ nhập chúng vào điện thoại mới của chính bạn, không bao giờ nhập vào điện thoại do người khác đưa ra.",
             "**Nhờ một thành viên trong nhóm xác nhận điện thoại này**: điện thoại mới của bạn hiển thị một mã. Hãy gặp trực tiếp một thành viên trong nhóm; họ mở menu cuộc trò chuyện của nhóm, nhấn **Xác nhận điện thoại mới** và quét mã đó. Điện thoại của họ sẽ chuyển giao cho điện thoại của bạn các khóa trước đây mà nó nắm giữ cho các nhóm chung giữa hai người.",
-            "**Giữ chúng bị khóa**: không có gì thay đổi. Các tin nhắn của chính bạn từ thời điểm đó sẽ hiển thị dưới tên bạn, không có nội dung chữ."
+            "**Tiếp tục khóa**: không có gì thay đổi. Các tin nhắn của chính bạn từ thời điểm đó sẽ hiển thị dưới tên bạn, không có nội dung chữ."
           ]
         },
         {
@@ -4239,7 +4767,7 @@
         },
         {
           "type": "p",
-          "text": "Khi kết thúc, điện thoại của bạn cho biết điều gì đã xảy ra: **Hoàn tất** chỉ khi nó đã chuyển giao mọi khóa, **Đã bàn giao 3 trên 5** khi máy chủ từ chối một số khóa. Khi máy chủ thông báo điện thoại mới của họ đã giữ một số khóa, điện thoại của bạn sẽ ghi **cộng đồng thông báo** như vậy, vì nó không thể nhìn vào bên trong điện thoại kia: nếu điện thoại mới vẫn không thể đọc được các tin nhắn đó, hãy báo cho chủ sở hữu."
+          "text": "Khi kết thúc, điện thoại của bạn cho biết điều gì đã xảy ra: **Xong** chỉ khi nó đã chuyển giao mọi khóa, **Đã bàn giao 3 trên 5** khi máy chủ từ chối một số khóa. Khi máy chủ thông báo điện thoại mới của họ đã giữ một số khóa, điện thoại của bạn sẽ ghi **cộng đồng thông báo** như vậy, vì nó không thể nhìn vào bên trong điện thoại kia: nếu điện thoại mới vẫn không thể đọc được các tin nhắn đó, hãy báo cho chủ sở hữu."
         },
         {
           "type": "h2",
@@ -4247,7 +4775,7 @@
         },
         {
           "type": "p",
-          "text": "Trên điện thoại, trong **Chung**, dưới mục **Nhóm**, phần **Các nhóm bạn có thể tham gia** liệt kê các nhóm mà bạn chưa tham gia. Lọc các nhóm theo loại bằng các nút phía trên danh sách. Trong ứng dụng web, **Nhóm** liệt kê mọi nhóm bạn có thể thấy, các nhóm của bạn được đánh dấu kèm vai trò của bạn; **Nhóm của tôi** chỉ hiển thị các nhóm của bạn. Mỗi nhóm hiển thị phần đầu của phần mô tả. Mở một nhóm để đọc toàn bộ mô tả, sau đó:"
+          "text": "Trong **Commons**, dưới mục **Nhóm**, các nhóm bạn tham gia được xếp trước dưới **Của bạn**. Bên dưới, danh sách hiển thị những gì bạn có thể tham gia, với một tiêu đề cho biết nội dung đang hiển thị (chẳng hạn **Các nhóm, dự án và doanh nghiệp ở đây**, thay đổi theo các thẻ **Tất cả**, **Dự án**, **Doanh nghiệp** và **Nhóm chat**). Mỗi nhóm hiển thị phần đầu của phần mô tả. Mở một nhóm để đọc toàn bộ mô tả, sau đó:"
         },
         {
           "type": "ul",
@@ -4258,7 +4786,7 @@
         },
         {
           "type": "p",
-          "text": "Trên điện thoại, một nhóm bạn đã yêu cầu tham gia sẽ không nằm trong danh sách nào cho đến khi điều hành viên cho bạn vào. Trên web, nhóm đó vẫn ở trong danh sách và được đánh dấu **Chờ xử lý**."
+          "text": "Trên điện thoại, một nhóm bạn đã yêu cầu tham gia sẽ không nằm trong danh sách nào cho đến khi điều hành viên cho bạn vào. Trên web, nhóm đó vẫn ở trong danh sách và được đánh dấu **Đang chờ**."
         },
         {
           "type": "p",
@@ -4266,7 +4794,7 @@
         },
         {
           "type": "p",
-          "text": "Trên điện thoại, một cộng đồng địa phương không có Đậu sẽ không có tab **Chung**. Ở đó, hãy nhấn **Chat**, sau đó chọn **Nhóm**, rồi chọn **Tìm nhóm**: thao tác này mở cùng danh sách đó. Trước khi bạn ở trong bất kỳ nhóm nào, liên kết sẽ là **Tìm một nhóm để tham gia**. Cộng đồng toàn cầu có tab **Chung**: các nhóm của nó nằm ở đó, bên dưới một ví dụ từ một cộng đồng địa phương (xem \"Đậu và cộng đồng toàn cầu\")."
+          "text": "Trên điện thoại, một cộng đồng địa phương không có Đậu và không có Quyết định sẽ không có tab **Commons**. Ở đó, hãy nhấn **Chat**, sau đó chọn **Nhóm**, rồi chọn **Tìm nhóm**: thao tác này mở cùng danh sách đó. Trước khi bạn ở trong bất kỳ nhóm nào, liên kết sẽ là **Tìm nhóm để tham gia**. Nếu Quyết định được bật, tab **Commons** vẫn còn cho Quyết định và các nhóm. Cộng đồng toàn cầu có tab **Commons**: các nhóm của nó nằm ở đó, bên dưới một ví dụ từ một cộng đồng địa phương (xem \"Đậu và cộng đồng toàn cầu\")."
         },
         {
           "type": "p",
@@ -4282,20 +4810,25 @@
         },
         {
           "type": "p",
-          "text": "Một nhóm bạn được mời tham gia hiển thị trong **Chung**, dưới mục **Nhóm**, được đánh dấu **ĐÃ MỜI** trong ứng dụng điện thoại. Trên điện thoại, trong cộng đồng không có tab **Chung**, mục này nằm dưới **Tìm nhóm** trong **Chat**. Nhấn vào nhóm để xem lời mời: ai đã mời bạn, nhóm là gì, ai ở trong nhóm (đối với nhóm chỉ theo lời mời, có bao nhiêu người), và ai có thể đọc cuộc trò chuyện của nhóm. Trên điện thoại:"
+          "text": "Khi ai đó mời bạn vào một nhóm, điện thoại của bạn nhận được thông báo, \"Bạn được mời tham gia một nhóm.\", và **Cần bạn xử lý** hiển thị lời mời, trên Trang chủ và, trên điện thoại cũng như trong ứng dụng web, dưới dạng một biểu tượng ở trên cùng (một phong bì). Nhấn vào thông báo hoặc dòng đó để mở lời mời. Lời mời vẫn nằm trong **Cần bạn xử lý** cho đến khi bạn tham gia hoặc từ chối, hoặc điều hành viên rút lại. Thông báo này đi cùng các thông báo **Tin nhắn trực tiếp** của bạn, nên sẽ không đến nếu bạn tắt chúng."
+        },
+        {
+          "type": "p",
+          "text": "Một nhóm bạn được mời tham gia cũng hiển thị trong **Commons**, dưới mục **Nhóm**, được đánh dấu **ĐÃ MỜI**. Trên điện thoại, trong cộng đồng không có tab **Commons**, mục này nằm dưới **Tìm nhóm** trong **Chat**. Nhấn vào nhóm để xem lời mời: ai đã mời bạn, nhóm là gì, ai ở trong nhóm (đối với nhóm chỉ theo lời mời, có bao nhiêu người), và ai có thể đọc cuộc trò chuyện của nhóm. Trên điện thoại:"
         },
         {
           "type": "ul",
           "items": [
             "Nhấn **Tham gia nhóm**. Bạn sẽ vào thẳng cuộc trò chuyện của nhóm.",
             "Nhấn **Không phải bây giờ** để quyết định sau. Lời mời vẫn còn đó.",
-            "Nếu thông báo ghi **Lời mời này không còn mở nữa**, lời mời đã bị thu hồi. Hãy nhờ người đã mời bạn gửi lại lời mời.",
+            "Nhấn **Từ chối lời mời** để từ chối. Ứng dụng sẽ hỏi lại một lần nữa, sau đó lời mời sẽ biến mất, kể cả khỏi **Cần bạn xử lý**. Người đã mời bạn có thể mời bạn lại.",
+            "Nếu thông báo ghi **Lời mời này không còn hiệu lực**, lời mời đã bị thu hồi. Hãy nhờ người đã mời bạn gửi lại lời mời.",
             "Nếu thông báo ghi **Không thể mở nhóm này**, điện thoại của bạn không thể kết nối tới máy chủ cộng đồng. Nhấn **Thử lại**."
           ]
         },
         {
           "type": "p",
-          "text": "Ứng dụng web chưa đánh dấu lời mời. Hãy mở nhóm trong **Chung**, dưới mục **Nhóm**, và nhấn **Chấp nhận lời mời**. Bạn tham gia nhóm và ở lại trang của nhóm."
+          "text": "Trong ứng dụng web, nhấn vào dòng trong **Cần bạn** trên Trang chủ, hoặc nhóm được đánh dấu **ĐÃ ĐƯỢC MỜI** trong **Commons**, dưới mục **Nhóm**, rồi nhấn **Chấp nhận lời mời**. Bạn tham gia nhóm và ở lại trang của nhóm. Để từ chối, nhấn **Từ chối lời mời** bên dưới."
         },
         {
           "type": "h2",
@@ -4312,6 +4845,10 @@
         {
           "type": "p",
           "text": "Một điều hành viên trông coi nhóm. Bất kỳ ai tạo ra nhóm là **trưởng ban điều hành** của nhóm, và thẻ của nhóm nêu tên họ, chẳng hạn như **Trưởng ban điều hành: Ali**. Trong danh sách thành viên, hàng của họ được đánh dấu **TRƯỞNG BAN**."
+        },
+        {
+          "type": "p",
+          "text": "Bất kỳ điều hành viên nào cũng có thể đổi ảnh của nhóm: mở nhóm (trên điện thoại, chọn **Thông tin nhóm** trong menu **⋮** của cuộc trò chuyện) và nhấn **Đổi ảnh** (trong ứng dụng web, còn có **Chọn ảnh**). Nhóm luôn có một ảnh; ảnh có thể được thay đổi nhưng không bao giờ bị gỡ bỏ."
         },
         {
           "type": "p",
@@ -4337,7 +4874,7 @@
         },
         {
           "type": "p",
-          "text": "Một điều hành viên gỡ bỏ một bài đăng ngay từ chính bài đăng đó, và trên điện thoại là một tin nhắn trong cuộc trò chuyện. Tên và mô tả của nhóm hiện chưa thể thay đổi trong ứng dụng."
+          "text": "Một điều hành viên gỡ bỏ một bài đăng ngay từ chính bài đăng đó, và một tin nhắn ngay trong cuộc trò chuyện. Tên và mô tả của nhóm hiện chưa thể thay đổi trong ứng dụng."
         },
         {
           "type": "p",
@@ -4373,7 +4910,7 @@
         },
         {
           "type": "p",
-          "text": "Những người bỏ phiếu là các **điều hành viên khác** của nhóm — hoặc các **thành viên** của nhóm, khi không có điều hành viên nào khác được chỉ định làm điều hành viên trước ngày trưởng ban hoạt động gần nhất. Bất kỳ ai tham gia nhóm, hoặc được chỉ định làm điều hành viên, sau ngày đó đều không có phần trong cuộc bỏ phiếu. Bất kỳ ai trong số những người bỏ phiếu đều có thể nhấn **Đề xuất** bên cạnh một cái tên trong bảng đó, bao gồm cả tên của chính họ; việc đề xuất được tính là lá phiếu Đồng ý của người đó. Tất cả những người có quyền bỏ phiếu sau đó sẽ thấy các nút **Đồng ý** và **Không đồng ý**. Bạn được yêu cầu xác nhận, vì một lá phiếu không thể thay đổi, và bạn chỉ thấy số liệu tổng — không bao giờ thấy ai đã bỏ phiếu theo cách nào. Cuộc bỏ phiếu kéo dài trong 14 ngày và được thông qua khi hơn một nửa số người trả lời chọn Đồng ý. Nếu được thông qua, trưởng ban cũ vẫn là điều hành viên khi các điều hành viên khác đã bỏ phiếu, và trở thành thành viên khi các thành viên đã bỏ phiếu. Nếu người trưởng ban im lặng quay trở lại và thực hiện bất kỳ việc gì trong ứng dụng, cuộc bỏ phiếu sẽ đóng lại ngay lập tức. Trên điện thoại, khi thông báo được cho phép, chỉ cần mở ứng dụng là đã được tính. Trong khi tài khoản của trưởng ban bị đình chỉ, không việc gì họ làm được tính. Các quan sát viên có thể nhìn thấy bảng nhưng không có quyền bỏ phiếu, và người trưởng ban im lặng cũng vậy."
+          "text": "Những người bỏ phiếu là các **điều hành viên khác** của nhóm — hoặc các **thành viên** của nhóm, khi không có điều hành viên nào khác được chỉ định làm điều hành viên trước ngày trưởng ban hoạt động gần nhất. Bất kỳ ai tham gia nhóm, hoặc được chỉ định làm điều hành viên, sau ngày đó đều không có phần trong cuộc bỏ phiếu. Bất kỳ ai trong số những người bỏ phiếu đều có thể nhấn **Đề xuất** bên cạnh một cái tên trong bảng đó, bao gồm cả tên của chính họ; việc đề xuất được tính là lá phiếu Đồng ý của người đó. Tất cả những người có quyền bỏ phiếu sau đó sẽ thấy các nút **Có** và **Không**. Bạn được yêu cầu xác nhận, vì một lá phiếu không thể thay đổi, và bạn chỉ thấy số liệu tổng — không bao giờ thấy ai đã bỏ phiếu theo cách nào. Cuộc bỏ phiếu kéo dài trong 14 ngày và được thông qua khi hơn một nửa số người trả lời chọn Đồng ý. Nếu được thông qua, trưởng ban cũ vẫn là điều hành viên khi các điều hành viên khác đã bỏ phiếu, và trở thành thành viên khi các thành viên đã bỏ phiếu. Nếu người trưởng ban im lặng quay trở lại và thực hiện bất kỳ việc gì trong ứng dụng, cuộc bỏ phiếu sẽ đóng lại ngay lập tức. Trên điện thoại, khi thông báo được cho phép, chỉ cần mở ứng dụng là đã được tính. Trong khi tài khoản của trưởng ban bị đình chỉ, không việc gì họ làm được tính. Các quan sát viên có thể nhìn thấy bảng nhưng không có quyền bỏ phiếu, và người trưởng ban im lặng cũng vậy."
         },
         {
           "type": "p",
@@ -4427,7 +4964,7 @@
         },
         {
           "type": "p",
-          "text": "**Được thông báo.** Mọi người trong danh sách bỏ phiếu trừ người đề xuất đều nhận được một thông báo khi cuộc bỏ phiếu mở ra, trừ khi họ đã tắt thông báo cuộc trò chuyện của nhóm hoặc tắt thông báo trò chuyện. Thông báo không nêu tên người hay tên nhóm: nó ghi **Một cuộc bỏ phiếu đã mở trong một nhóm của bạn.** Nhấn vào thông báo và nhóm sẽ mở tại mục **Quyết định**. Trên Trang chủ, một cuộc bỏ phiếu đang mở mà bạn chưa bỏ phiếu sẽ hiển thị dưới mục **Cần bạn xử lý** và cũng sẽ mở nhóm."
+          "text": "**Được thông báo.** Mọi người trong danh sách bỏ phiếu trừ người đề xuất đều nhận được một thông báo khi cuộc bỏ phiếu mở ra, trừ khi họ đã tắt thông báo cuộc trò chuyện của nhóm hoặc tắt thông báo trò chuyện. Thông báo không nêu tên người hay tên nhóm: nó ghi **Một cuộc biểu quyết đã mở trong một trong các nhóm của bạn.** Nhấn vào thông báo và nhóm sẽ mở tại mục **Quyết định**. Trên Trang chủ, một cuộc bỏ phiếu đang mở mà bạn chưa bỏ phiếu sẽ hiển thị dưới mục **Cần bạn xử lý** và cũng sẽ mở nhóm."
         },
         {
           "type": "p",
@@ -4534,11 +5071,318 @@
       ]
     },
     {
+      "slug": "contacts",
+      "title": "Danh bạ riêng của bạn",
+      "summary": "Một danh bạ chỉ mình bạn mở được, trên mọi điện thoại hay trình duyệt và trong mọi cộng đồng bạn tham gia. Cách đưa mọi người vào, mời họ, và những gì máy chủ của cộng đồng bạn thấy được và không thấy được.",
+      "help": "Danh bạ riêng của bạn. Chỉ bạn mở được danh sách. Đưa người từ điện thoại hoặc tệp danh bạ vào, thêm ai đó thủ công, hoặc mời họ.",
+      "sourceHash": "feb5f08e450fe4f9",
+      "source-hash": "feb5f08e450fe4f9",
+      "section": "talk",
+      "related": [
+        "messages",
+        "people",
+        "blocking",
+        "privacy",
+        "recovery",
+        "leaving-or-deleting"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Danh bạ là gì"
+        },
+        {
+          "type": "p",
+          "text": "Danh bạ của bạn thuộc về tài khoản của bạn, không thuộc về một chiếc điện thoại và cũng không thuộc về một cộng đồng. Đăng nhập trên bất kỳ điện thoại hay trình duyệt nào, trong bất kỳ cộng đồng nào của bạn, danh bạ vẫn ở đó. Tính năng này là tùy chọn: không có gì tồn tại, trên điện thoại của bạn hay trên bất kỳ máy chủ nào, cho đến khi bạn thêm liên hệ đầu tiên."
+        },
+        {
+          "type": "p",
+          "text": "Danh bạ không giống Bạn bè. Một người bạn thuộc về một cộng đồng, và thấy rằng bạn đã thêm họ. Danh bạ của bạn là riêng tư: không ai được báo rằng mình có trong danh bạ của bạn, và danh bạ có thể chứa cả những người không dùng BeanPool. Xem \"Mọi người và bạn bè\"."
+        },
+        {
+          "type": "h2",
+          "text": "Mở danh bạ"
+        },
+        {
+          "type": "p",
+          "text": "Nhấn vào **Chat**."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Trên điện thoại:** nhấn nút hình người bên cạnh cây bút chì, trong hàng có ô tìm kiếm. Cho đến khi bạn dùng nút này hoặc đóng nó, một dòng bên dưới hàng đó ghi **Mang danh bạ của bạn theo.**, kèm **Nhập danh bạ** và ⓘ.",
+            "**Trong ứng dụng web:** nhấn **👥 Nhập danh bạ** bên cạnh **✉️ Tin nhắn trực tiếp mới**. Nút này ghi **👥 Danh bạ** khi bạn đã có ai đó trong danh sách. ⓘ bên cạnh cho biết danh sách được lưu giữ như thế nào."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Hàng đầu tiên của **Tin nhắn mới**, trong cả hai ứng dụng, cũng mở được danh bạ."
+        },
+        {
+          "type": "h2",
+          "text": "Đưa mọi người vào"
+        },
+        {
+          "type": "p",
+          "text": "Màn hình **Danh bạ** có **＋ Thêm**, **Nhập** và **⋯**."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Từ danh bạ của điện thoại này** (ứng dụng điện thoại): nhấn **Nhập**, rồi **Từ danh bạ của điện thoại này**. Chỉ đến lúc đó điện thoại mới hỏi liệu BeanPool có được xem danh bạ của bạn hay không. BeanPool chỉ đọc, không bao giờ thay đổi, và đọc một lần: không theo dõi danh bạ. Để đưa người mới vào sau này, hãy nhấn **Nhập** lần nữa. Nếu bạn từ chối, bạn vẫn có thể chọn một tệp danh bạ hoặc thêm người thủ công.",
+            "**WhatsApp** không có tính năng xuất riêng: nó dùng danh bạ của điện thoại bạn, nên nhập danh bạ đó cũng đưa những người này vào. Những liên hệ bạn chỉ lưu bên trong WhatsApp thì không có trong danh bạ của điện thoại: hãy lưu họ vào điện thoại trong WhatsApp trước.",
+            "**Từ tệp danh bạ (.vcf):** không cần cấp quyền. Một trang web không đọc được danh bạ trên điện thoại của bạn, nên trong ứng dụng web đây là cách làm: xuất danh bạ của bạn thành một tệp, rồi đưa tệp đó vào. **Làm sao để xuất tệp danh bạ?** trên điện thoại, và trang Nhập của ứng dụng web, hiển thị các bước cho điện thoại Android, iPhone và Google Contacts. Tệp được đọc trên điện thoại hoặc trong trình duyệt của bạn. Tệp không được tải lên.",
+            "**Chọn từ danh bạ của điện thoại này:** trong trình duyệt điện thoại có hỗ trợ, như Chrome trên Android, ứng dụng web hiện nút này. Trình duyệt của bạn hiện danh bạ và bạn đánh dấu những ai muốn đưa vào.",
+            "**Thủ công:** **＋ Thêm**, rồi nhập tên, số điện thoại, email và ghi chú."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Trước khi có gì được thêm, bạn thấy **Chọn người để đưa vào**, trong đó mọi người đều được đánh dấu, trừ những người đã có trong danh sách của bạn và những mục không có số hay email. Bỏ đánh dấu bất kỳ ai, rồi nhấn **Nhập**. Không có gì được thêm, và không có gì rời khỏi điện thoại hay trình duyệt của bạn, trước khi bạn nhấn nút đó."
+        },
+        {
+          "type": "p",
+          "text": "Bạn có thể lưu tối đa 2.000 liên hệ. Mỗi liên hệ lưu một tên, tối đa 5 số, tối đa 3 email và một ghi chú. Ảnh, địa chỉ và ngày sinh trong tệp sẽ bị bỏ qua."
+        },
+        {
+          "type": "h2",
+          "text": "Người đã có trên BeanPool"
+        },
+        {
+          "type": "p",
+          "text": "Danh sách của bạn có hai phần: **Đã có trên BeanPool** và **Chưa có trên BeanPool**. BeanPool không bao giờ đối chiếu số điện thoại, nên sau khi nhập, mọi người đều nằm dưới **Chưa có trên BeanPool**. Một liên hệ chỉ chuyển sang **Đã có trên BeanPool** bằng chính tay bạn:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Trong ứng dụng web,** trên hồ sơ của một thành viên, nhấn **＋ Thêm vào danh bạ của tôi**. Tên bạn đặt chỉ dành cho bạn, và họ không được báo. Nếu tên đó đã có trong danh sách của bạn, bạn sẽ được hỏi xem có phải cùng một người không. Sau đó hồ sơ hiện **Trong danh bạ của bạn với tên** và tên đó.",
+            "**Khi ai đó tham gia bằng lời mời bạn đã gửi cho một liên hệ** (bên dưới), và bạn xác nhận đó là họ.",
+            "**Trên điện thoại,** **⋯**, rồi **Thêm những người tôi đã chat và bạn bè của tôi** sẽ thêm tất cả những người bạn đã chat hoặc đã thêm làm bạn trong cộng đồng bạn đang dùng."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Dưới **Đã có trên BeanPool**, **Nhắn tin** mở một cuộc chat. Nếu người đó ở một cộng đồng khác của bạn, nút sẽ ghi tên cộng đồng đó: điện thoại đề nghị chuyển bạn sang đó, còn ứng dụng web mở ứng dụng web của cộng đồng ấy. Một thành viên bạn đã chặn hiện **Đã chặn** và **Bỏ chặn**. Chặn ai đó không đưa họ ra khỏi danh bạ của bạn, và đưa họ ra khỏi danh bạ không bỏ chặn họ. Có trong danh bạ của bạn không giúp ai vượt qua yêu cầu tin nhắn."
+        },
+        {
+          "type": "h2",
+          "text": "Mời ai đó"
+        },
+        {
+          "type": "p",
+          "text": "Trên một người dưới **Chưa có trên BeanPool**, nhấn **Mời**. Đó là một lời mời cho một người, và dùng được một lần, trong 30 ngày. Hãy gửi từ các ứng dụng của chính bạn: **Chia sẻ…**, **Tin nhắn văn bản** (trên điện thoại, khi họ có số), **Email** (trong ứng dụng web, khi họ có email) hoặc **Sao chép**. BeanPool không tự gửi gì cả. Lời mời không kèm ghi chú: tên, số điện thoại và email của họ không được gửi đến máy chủ của cộng đồng bạn. Sau đó hàng đó cho biết bạn đã mời họ khi nào."
+        },
+        {
+          "type": "p",
+          "text": "Không có nút để mời tất cả mọi người: mỗi lời mời dành cho một người, do bạn gửi."
+        },
+        {
+          "type": "p",
+          "text": "Khi ai đó tham gia bằng lời mời đó, hàng này hỏi xem có phải họ không. Liên kết có thể bị chuyển tiếp, nên hàng này hỏi chứ không giả định. **Có** chuyển họ sang **Đã có trên BeanPool**. **Không** giữ nguyên liên hệ như cũ: người khác đã dùng lời mời, và nếu đó là vấn đề, hãy báo cho một quản trị viên."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Trong một cộng đồng mà chỉ quản trị viên mới mời người, nút này sẽ nhờ một quản trị viên thay bạn, bằng yêu cầu thông thường. Các quản trị viên sẽ thấy tên đầu tiên bạn nhập ở đó.",
+            "Cộng đồng toàn cầu không nhận lời mời. Ở đó bạn có thể chia sẻ liên kết của cộng đồng. Xem \"Tham gia BeanPool\".",
+            "Xóa một liên hệ mà lời mời vẫn còn hiệu lực sẽ đề nghị **Hủy luôn lời mời tôi đã gửi**."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Danh bạ được lưu ở đâu"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Danh sách của bạn được khóa trên điện thoại hoặc trong trình duyệt của bạn bằng khóa của tài khoản, khóa do 12 từ của bạn tạo ra. Chỉ bạn mở được.",
+            "Mỗi cộng đồng của bạn giữ một bản sao đã khóa cho bạn. Những người vận hành các máy chủ đó không đọc được, và không ai ngoài bạn có thể tạo một bản sao nhân danh bạn. Một cộng đồng mà bạn chỉ đang xem qua với tư cách khách thì không có bản sao nào.",
+            "Cuối màn hình **Danh bạ** cho biết danh sách của bạn được lưu ở đâu, chẳng hạn **Lưu trên điện thoại này và tại:** cùng tên các cộng đồng của bạn. Sau một thay đổi, danh sách của bạn chờ tối đa 15 phút trước khi được gửi đến các cộng đồng, nên thời điểm lưu không cho biết bạn vừa làm gì.",
+            "Ứng dụng điện thoại giữ cho từng cộng đồng của bạn luôn được cập nhật. Ứng dụng web chỉ lưu vào cộng đồng mà ứng dụng web của nó bạn đang mở.",
+            "Các chủ sở hữu của một cộng đồng có thể chọn không lưu danh bạ. Khi đó cuối màn hình ghi rằng cộng đồng đó không lưu danh bạ, và danh sách của bạn vẫn ở trên điện thoại và ở các cộng đồng khác của bạn.",
+            "Trên điện thoại mới hoặc trong trình duyệt mới, khi tài khoản của bạn đã có ở đó, danh sách của bạn trở lại từ các bản sao ở cộng đồng của bạn: **Danh bạ của bạn đã trở lại** kèm số người.",
+            "**Đăng xuất** trong ứng dụng web sẽ xóa danh sách khỏi trình duyệt đó. Nếu các thay đổi mới nhất của bạn chưa đến cộng đồng của bạn, Cài đặt sẽ báo điều đó trước và đề nghị **Lưu ngay**. Trên điện thoại, danh sách đã khóa vẫn nằm dưới tài khoản của bạn khi bạn đăng xuất, và không ai khác trên điện thoại đó mở được.",
+            "**⋯**, rồi **Lưu một bản sao dưới dạng tệp (.vcf)**, cho bạn toàn bộ danh sách để mang đi bất cứ đâu. Tệp đó không được khóa: ai có nó cũng đọc được. Hãy giữ ở nơi an toàn."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Máy chủ của cộng đồng bạn thấy được và không thấy được gì"
+        },
+        {
+          "type": "p",
+          "text": "Máy chủ không thấy được tên, số điện thoại, email hay ghi chú trong danh sách của bạn, cũng không thấy ai trong số đó là thành viên BeanPool. Không ai trong danh sách của bạn được báo."
+        },
+        {
+          "type": "p",
+          "text": "Máy chủ thấy được:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "việc bạn lưu một danh sách ở đó, và độ dài xấp xỉ của nó: theo từng bậc 16 KB, không bao giờ là số người;",
+            "thời điểm lưu, lệch trong khoảng thời gian chờ nói trên;",
+            "những gì bạn làm công khai, như nó vẫn luôn thấy được: rằng bạn đã tạo một lời mời (không bao giờ cho ai), ai đã tham gia bằng lời mời đó, và bạn nhắn tin cho ai."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Máy chủ có thể từ chối bản sao của bạn, xóa nó, hoặc trả lại một bản cũ hơn. Nó không thể đọc nó, hay tạo một bản nhân danh bạn. Một bản cũ không thể hoàn tác một thay đổi mà điện thoại hay trình duyệt của bạn đã có, và một chiếc điện thoại mới được một trong các cộng đồng của bạn đưa bản cũ hơn sẽ nhận bản mới hơn từ cộng đồng khác."
+        },
+        {
+          "type": "p",
+          "text": "Trong ứng dụng web, việc khóa do ứng dụng mà máy chủ của cộng đồng bạn gửi đến trình duyệt của bạn thực hiện, nên một máy chủ không trung thực có thể gửi một ứng dụng làm rò rỉ danh sách đã mở của bạn. Ứng dụng điện thoại đến từ cửa hàng ứng dụng. Điều tương tự cũng đúng với các cuộc chat trong ứng dụng web: xem \"Tin nhắn\"."
+        },
+        {
+          "type": "p",
+          "text": "Các cuộc chat giữa hai người và chat nhóm luôn được mã hóa đầu cuối: không cần bật gì cả. Chat sự kiện và chat doanh nghiệp thì không: máy chủ của cộng đồng bạn đọc được những chat đó."
+        },
+        {
+          "type": "h2",
+          "text": "Xóa người khỏi danh bạ"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Nhấn vào một liên hệ, rồi **Xóa khỏi danh bạ**. Không ai được báo. Các cuộc chat của bạn, và tình bạn nếu có, vẫn như cũ.",
+            "**⋯**, rồi **Xóa tất cả mọi người**, làm trống danh sách của bạn trên mọi thiết bị và trong bản sao của mọi cộng đồng: bản sao của mỗi cộng đồng trở thành một danh sách đã khóa trống khi điện thoại hoặc trình duyệt của bạn lưu vào đó lần tới. Bạn không thể hoàn tác, nên hãy lưu một bản sao dưới dạng tệp trước nếu có thể bạn sẽ cần họ."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Nếu bạn mất điện thoại"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "12 từ của bạn, một cách đăng nhập đã liên kết, hoặc việc quản trị viên cộng đồng của bạn khôi phục tài khoản đều cho bạn cùng một khóa, nên danh sách của bạn trở lại cùng với tài khoản.",
+            "Nếu bạn mất cả điện thoại lẫn 12 từ, và không có cách đăng nhập nào, cũng không có quản trị viên nào có thể khôi phục cho bạn, danh bạ của bạn không thể mở lại được nữa. Lưu một bản sao dưới dạng tệp giúp bạn phòng trường hợp đó.",
+            "Nếu sau đó một quản trị viên đổi khóa cho bạn, bạn nhận một khóa mới, và danh sách của bạn đã được khóa bằng khóa cũ. Cộng đồng đã đổi khóa cho bạn giữ danh sách khóa cũ đó trong một năm. Trên điện thoại, **Danh bạ** ghi **Danh bạ của bạn đang bị khóa bằng khóa cũ. Nếu bạn tìm lại được 12 từ cũ, bạn có thể mở chúng tại đây.** **Mở bằng 12 từ cũ của tôi** đưa nó vào danh sách mới của bạn, và **Xóa** xóa nó vĩnh viễn. Ứng dụng web ghi y như vậy, và hướng bạn sang ứng dụng điện thoại để mở. Sau một năm, danh sách đó bị xóa.",
+            "Việc đổi khóa chuyển các cuộc chat và bạn bè của bạn sang khóa mới, nên trên điện thoại **Thêm những người tôi đã chat và bạn bè của tôi** đưa những người đó trở lại. Bạn cũng có thể nhập lại từ điện thoại."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn xóa tài khoản của mình trong một cộng đồng, hoặc cộng đồng đó xóa bạn, cộng đồng đó xóa bản sao của nó. Điện thoại của bạn và các cộng đồng khác của bạn vẫn giữ bản của họ. Xem \"Rời khỏi hoặc xóa tài khoản\"."
+        }
+      ]
+    },
+    {
+      "slug": "other-communities",
+      "title": "Người ở cộng đồng khác",
+      "summary": "Nhắn tin cho một người thuộc cộng đồng khác. Thẻ địa chỉ của bạn, các công tắc cho phép người khác liên lạc với bạn, tìm một người theo đúng tên của họ, và mỗi cộng đồng lưu giữ những gì.",
+      "help": "Cho xem thẻ địa chỉ của bạn, hoặc tìm một người theo đúng tên nếu họ đã đồng ý. Tin nhắn đầu tiên của họ là một yêu cầu: bạn chọn có chấp nhận hay không.",
+      "sourceHash": "10e6343765465d89",
+      "source-hash": "10e6343765465d89",
+      "section": "talk",
+      "related": [
+        "messages",
+        "contacts",
+        "blocking",
+        "privacy",
+        "communities"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Đó là gì"
+        },
+        {
+          "type": "p",
+          "text": "Bạn có thể viết cho một người thuộc cộng đồng BeanPool khác mà không cần tham gia cộng đồng đó. Cộng đồng của họ và cộng đồng của bạn chuyển tin nhắn qua lại giữa hai bạn. Tin nhắn đầu tiên của bạn là một yêu cầu nhắn tin: họ chọn có chấp nhận hay không, giống như với một thành viên trong cộng đồng của bạn."
+        },
+        {
+          "type": "p",
+          "text": "Tính năng này chỉ hoạt động khi cả hai cộng đồng đều nhận tin nhắn từ các cộng đồng khác. Chủ sở hữu của mỗi cộng đồng quyết định. Nếu cộng đồng của bạn không nhận, ứng dụng không hiện thẻ địa chỉ và cũng không có **Một người ở cộng đồng khác**."
+        },
+        {
+          "type": "h2",
+          "text": "Thẻ địa chỉ của bạn"
+        },
+        {
+          "type": "p",
+          "text": "Thẻ địa chỉ của bạn là một mã QR và một liên kết có tên và cộng đồng của bạn. Bất kỳ ai bạn cho xem thẻ đều có thể gửi cho bạn một yêu cầu nhắn tin từ cộng đồng của họ."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Trên điện thoại:** mở **Cài đặt**, rồi **Thẻ địa chỉ của tôi**. Nhấn **Hiện thẻ của tôi**, rồi cho xem mã, hoặc nhấn **Chia sẻ thẻ của tôi** để gửi liên kết.",
+            "**Trong ứng dụng web:** mở **Chat**, rồi **✉️ Tin nhắn trực tiếp mới**, rồi **🌐 Một người ở cộng đồng khác**. Nhấn **Hiện thẻ của tôi**, rồi **Sao chép liên kết** hoặc **Chia sẻ thẻ của tôi**."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Bên dưới thẻ có một công tắc: **Người ở cộng đồng khác có thể gửi yêu cầu nhắn tin cho tôi trên điện thoại này** (trong ứng dụng web là **trên trình duyệt này**). Mỗi điện thoại hoặc trình duyệt bạn dùng có công tắc riêng. Khi công tắc tắt, không ai ở cộng đồng khác có thể liên lạc với bạn ở đó."
+        },
+        {
+          "type": "h2",
+          "text": "Được tìm thấy qua tên của bạn"
+        },
+        {
+          "type": "p",
+          "text": "Nếu không có thẻ, không ai ở cộng đồng khác có thể tìm thấy bạn, trừ khi bạn bật **Người ở cộng đồng khác có thể tìm tôi theo tên**. Công tắc này nằm dưới thẻ địa chỉ của bạn, và tắt cho đến khi bạn bật. Bật nó cũng bật công tắc ở trên cho điện thoại hoặc trình duyệt này."
+        },
+        {
+          "type": "p",
+          "text": "Sau đó, một người ở cộng đồng khác gõ đúng tên của bạn, như bạn dùng ở đây, sẽ nhận được thẻ địa chỉ của bạn và có thể gửi cho bạn một yêu cầu nhắn tin. Không ai có thể xem danh sách tên, và không ai có thể tìm theo một phần của tên."
+        },
+        {
+          "type": "h2",
+          "text": "Viết cho một người"
+        },
+        {
+          "type": "p",
+          "text": "Trong **Chat**, mở **Tin nhắn mới** (nút hình cây bút; trong ứng dụng web là **✉️ Tin nhắn trực tiếp mới**), rồi **Một người ở cộng đồng khác**."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Thẻ của họ:** nhấn **Quét thẻ** và hướng camera vào mã QR trên thẻ của họ, hoặc dán liên kết họ gửi cho bạn vào ô **Dán liên kết thẻ**, rồi nhấn **Đọc thẻ**. Trong ứng dụng web, **Quét thẻ** chỉ hiện ở nơi trình duyệt đọc được mã QR.",
+            "**Tên của họ:** dưới **Một người ở cộng đồng khác**, nhập **Địa chỉ cộng đồng của họ**, rồi **Tên chính xác của họ**, và nhấn **Tìm**. Chỉ những người đã đồng ý mới có thể được tìm thấy.",
+            "Nếu không có ai mang tên đó, hoặc người đó chưa đồng ý, bạn sẽ thấy cùng một dòng: **Không có ai mang tên đó nhận tin nhắn ở đây.** Dòng này không bao giờ cho biết là trường hợp nào.",
+            "Bạn có thể tra 10 tên mỗi ngày. Một tên dài tối đa 60 ký tự."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Thẻ của họ hiển thị tên và cộng đồng của họ. Tên đến từ cộng đồng khác là do chính họ tự nói, và không bao giờ được kiểm tra ở đây, nên bên cạnh tên cộng đồng luôn ghi **tên chưa được xác nhận ở đây**, trên thẻ và trong cuộc trò chuyện của bạn với họ. Viết **Tin nhắn đầu tiên của bạn**, rồi nhấn **Gửi yêu cầu nhắn tin**."
+        },
+        {
+          "type": "p",
+          "text": "Cuộc trò chuyện hiện trong danh sách chat của bạn, với cộng đồng của họ ở dưới tên họ. Cho đến khi cộng đồng của họ nhận được, tin nhắn của bạn ghi **Đang chờ cộng đồng của họ**."
+        },
+        {
+          "type": "h2",
+          "text": "Yêu cầu từ cộng đồng khác"
+        },
+        {
+          "type": "p",
+          "text": "Một yêu cầu cho biết ai đã viết và từ cộng đồng nào: **‹tên› từ ‹cộng đồng› muốn nhắn tin cho bạn.** Họ sẽ không biết bạn đã xem trừ khi bạn chấp nhận. Nhấn **Chấp nhận** để trả lời, **Từ chối** để nói không, hoặc **Chặn**."
+        },
+        {
+          "type": "p",
+          "text": "Bạn có thể báo cáo một tin nhắn, như trong bất kỳ cuộc chat nào. Xem \"Báo cáo vấn đề\" và \"Chặn một người\"."
+        },
+        {
+          "type": "h2",
+          "text": "Mỗi cộng đồng lưu giữ những gì"
+        },
+        {
+          "type": "p",
+          "text": "Không cộng đồng nào giữ bản sao của các cuộc chat này. Mỗi tin nhắn chỉ được lưu trên điện thoại hoặc trình duyệt nhận nó. Trên điện thoại, cuộc chat ghi **Chỉ lưu trên điện thoại này. Cộng đồng của bạn không giữ bản sao.** Vì vậy, một điện thoại mới, hoặc một điện thoại được khôi phục từ 12 từ của bạn, sẽ không có các tin nhắn trước đây của bạn trong những cuộc chat này."
+        },
+        {
+          "type": "p",
+          "text": "Mỗi tin nhắn được khóa trên điện thoại hoặc trình duyệt gửi nó, chỉ dành cho một người nhận: không cộng đồng nào đọc được. Hai cộng đồng thấy rằng có một tin nhắn đã qua lại giữa hai bạn, và vào lúc nào, giống như cộng đồng của bạn thấy với một tin nhắn bên trong cộng đồng."
+        }
+      ]
+    },
+    {
       "slug": "event-chat",
       "title": "Chat sự kiện",
       "summary": "Trò chuyện với người tổ chức và tất cả những người tham gia sự kiện.",
-      "sourceHash": "5db33c065b67e6b8",
-      "source-hash": "5db33c065b67e6b8",
+      "sourceHash": "6da207cb35f1e3c7",
+      "source-hash": "6da207cb35f1e3c7",
       "section": "talk",
       "related": [
         "events",
@@ -4562,8 +5406,8 @@
         {
           "type": "ul",
           "items": [
-            "Mở sự kiện và nhấn **Mở trò chuyện sự kiện**.",
-            "Hoặc tìm sự kiện trong mục **Chat**, dưới phần **Nhóm**, được đánh dấu 📅 **Sự kiện**. Trong ứng dụng web, mục này nằm trong tab **Chat**, cùng với các cuộc trò chuyện khác của bạn."
+            "Mở sự kiện và nhấn **Trò chuyện với những người sẽ đến**. Khi có tin nhắn bạn chưa đọc, nút sẽ cho biết số lượng, chẳng hạn **3 tin mới**.",
+            "Khi đã có người viết trong đó, cuộc trò chuyện này cũng nằm trong mục **Chat**, dưới phần **Nhóm**, được đánh dấu 📅 **Sự kiện**. Trong ứng dụng web, mục này nằm trong tab **Chat**, cùng với các cuộc trò chuyện khác của bạn. Trước đó, nó không có trong các danh sách này: hãy mở nó từ sự kiện."
           ]
         },
         {
@@ -4585,7 +5429,7 @@
         {
           "type": "ul",
           "items": [
-            "Các cuộc trò chuyện sự kiện không được mã hóa đầu cuối. Người tổ chức, tất cả những người tham gia (nơi người tổ chức duyệt người vào, là những người được người tổ chức cho vào), và những người vận hành máy chủ cộng đồng của bạn đều có thể đọc được chúng. Cuộc trò chuyện sẽ thông báo điều đó phía trên ô tin nhắn.",
+            "Các cuộc trò chuyện sự kiện không được mã hóa đầu cuối. Người tổ chức, tất cả những người tham gia (nơi người tổ chức duyệt người vào, là những người được người tổ chức cho vào), và những người vận hành máy chủ cộng đồng của bạn đều có thể đọc được chúng. Cuộc trò chuyện sẽ thông báo điều đó phía trên ô tin nhắn. Vì máy chủ có thể đọc cuộc trò chuyện, nên không thể gửi ảnh trong cuộc trò chuyện sự kiện.",
             "Người tổ chức có thể gỡ bỏ bất kỳ tin nhắn nào. Nhấn vào tin nhắn, sau đó nhấn **Xóa**. Tin nhắn sau đó sẽ hiển thị \"đã bị người tổ chức gỡ\".",
             "Một cuộc trò chuyện sự kiện không có tính năng trả lời, không có biểu cảm, không có chỉnh sửa và không thể xóa tin nhắn của chính bạn — không giống như cuộc trò chuyện với một người hoặc cuộc trò chuyện của nhóm. Hãy nhờ người tổ chức gỡ bỏ điều gì đó mà bạn hối tiếc. Nếu bạn xóa tài khoản của mình, mọi tin nhắn bạn đã viết tại đây sẽ hiển thị **Tin nhắn này đã bị xóa**.",
             "Khi sự kiện kết thúc hoặc bị hủy, cuộc trò chuyện sẽ chuyển sang chế độ chỉ đọc. Cuộc trò chuyện của một sự kiện lặp lại vẫn mở giữa các ngày diễn ra: cho đến ngày cuối cùng nếu người tổ chức đặt **Đến ngày**, và cho đến khi người tổ chức hủy sự kiện nếu không đặt. Ba mươi ngày sau khi kết thúc, cuộc trò chuyện sẽ biến mất."
@@ -4708,9 +5552,9 @@
     {
       "slug": "key-changed",
       "title": "Khi đoạn chat báo khóa của người trò chuyện đã đổi",
-      "summary": "Tại sao đoạn chat ngừng gửi tin, cách kiểm tra mã khóa với người đó và khi nào nên tiếp tục.",
-      "sourceHash": "c6be30fdc4888113",
-      "source-hash": "c6be30fdc4888113",
+      "summary": "Ý nghĩa của dòng màu xám về khóa đã thay đổi, cách kiểm tra mã khóa với người đó và tác dụng của Đánh dấu đã xác minh.",
+      "sourceHash": "d4dfaf863af532c6",
+      "source-hash": "d4dfaf863af532c6",
       "section": "talk",
       "related": [
         "messages",
@@ -4724,28 +5568,32 @@
         },
         {
           "type": "p",
-          "text": "Mỗi tin nhắn giữa hai người đều được khóa lại sao cho chỉ có điện thoại của người kia mới mở được. Tin nhắn được khóa theo **khóa** của họ, không phải theo tên của họ. Điện thoại của bạn ghi nhớ khóa mà nó đã dùng để khóa cuộc trò chuyện của bạn."
+          "text": "Mỗi tin nhắn giữa hai người đều được khóa lại sao cho chỉ có điện thoại của người kia mới mở được. Tin nhắn được khóa theo **khóa** của họ, không phải theo tên của họ. Cộng đồng của bạn liệt kê khóa nào thuộc về người đó, và điện thoại của bạn ghi nhớ khóa mà nó đã dùng để khóa cuộc trò chuyện của bạn."
         },
         {
           "type": "p",
-          "text": "Nếu cộng đồng của bạn giờ đây nêu ra một khóa khác cho người đó, điện thoại của bạn sẽ dừng lại và thông báo cho bạn, thay vì âm thầm gửi đến khóa mới. Ở trên cùng của cuộc trò chuyện, bạn sẽ thấy **Khóa của \"Ben\" đã thay đổi.** Ô tin nhắn sẽ chuyển sang màu xám và thông báo việc gửi tin nhắn đã tạm dừng."
-        },
-        {
-          "type": "p",
-          "text": "Các tin nhắn trước đây của bạn với họ thường vẫn đọc được như cũ. Trên một điện thoại bạn vừa khôi phục hoặc thiết lập lại, các tin nhắn từ khóa mới sẽ hiển thị **Được gửi từ khóa mới. Sẽ hiển thị sau khi bạn tiếp tục.** cho đến khi bạn quyết định."
-        },
-        {
-          "type": "p",
-          "text": "Điều này có trên ứng dụng điện thoại. Ứng dụng web hiện chưa ghi nhớ các khóa."
+          "text": "Khi cộng đồng của bạn liệt kê một khóa mới cho người đó, điện thoại của bạn làm gì phụ thuộc vào một điều: bạn đã đánh dấu họ là đã xác minh trên điện thoại này hay chưa."
         },
         {
           "type": "h2",
-          "text": "Lý do có thể xảy ra"
+          "text": "Người bạn chưa đánh dấu là đã xác minh"
+        },
+        {
+          "type": "p",
+          "text": "Cuộc trò chuyện tiếp tục với khóa mới. Điện thoại của bạn ghi một dòng màu xám trong cuộc trò chuyện, ví dụ: **Khóa của Ben đã thay đổi. Thường điều này có nghĩa là họ đã vào lại tài khoản trên điện thoại mới. Chạm để xem mã khóa của họ.**"
+        },
+        {
+          "type": "p",
+          "text": "Không có gì bị tạm dừng, cuộc trò chuyện không có thẻ nào trong mục **Chat**, và các tin nhắn trước đây của bạn vẫn đọc được. Dòng này có mặt để báo cho bạn biết, không phải để cảnh báo bạn. Nhấn vào dòng này để xem mã khóa của họ."
+        },
+        {
+          "type": "h2",
+          "text": "Lý do khóa có thể thay đổi"
         },
         {
           "type": "ul",
           "items": [
-            "**Họ có điện thoại mới và đổi khóa.** Đây là lý do thông thường. Khóa cũ của họ đã mất, vì vậy họ có khóa mới.",
+            "**Họ đã vào lại tài khoản trên điện thoại mới.** Đây là lý do thông thường. Một quản trị viên đã chuyển tài khoản của họ sang điện thoại mới, vì vậy họ có khóa mới.",
             "**Có vấn đề gì đó không ổn.** Máy chủ của cộng đồng liệt kê những ai có mặt trong mỗi cuộc trò chuyện. Một máy chủ muốn đọc tin nhắn của bạn có thể đặt khóa của người khác vào sau tên bạn của bạn. Tên thì trông đúng, nhưng khóa thì không."
           ]
         },
@@ -4755,21 +5603,17 @@
         },
         {
           "type": "h2",
-          "text": "Kiểm tra mã khóa với người đó"
+          "text": "Kiểm tra mã khóa của một người"
         },
         {
           "type": "ul",
           "items": [
-            "Biểu ngữ hiển thị một mã: 20 chữ số chia thành năm nhóm bốn chữ số.",
-            "Hãy nhờ người đó mở **Cài đặt**, sau đó vào **Bảo vệ tài khoản**, và đọc cho bạn nghe **Mã khóa của tôi**.",
-            "**Mã khóa của tôi** chỉ có trên ứng dụng điện thoại. Nếu người đó chỉ dùng ứng dụng web, họ chưa thể đọc mã cho bạn: hãy nhấn **Không phải bây giờ** cho đến khi họ có thể mở ứng dụng điện thoại.",
+            "Trong cuộc trò chuyện, nhấn **⋯** ở trên cùng, rồi nhấn **Mã khóa**. Nhấn vào dòng màu xám cũng mở được mục này.",
+            "Bạn sẽ thấy mã khóa của họ: 20 chữ số chia thành năm nhóm bốn chữ số.",
+            "Hãy nhờ người đó đọc cho bạn nghe **Mã khóa của tôi**. Trên ứng dụng điện thoại, mục này nằm trong **Cài đặt**, dưới **Bảo vệ tài khoản**. Trên ứng dụng web, mục này nằm trong **Cài đặt**, dưới **TÀI KHOẢN & DANH TÍNH**.",
             "Kiểm tra mã **trực tiếp, hoặc qua cuộc gọi thoại hay gọi video** nơi bạn biết chắc đó là họ. Đừng kiểm tra bằng tin nhắn trong BeanPool: nếu khóa bị sai, thì người trả lời tin nhắn cũng có thể là người khác.",
-            "Nếu từng chữ số đều khớp, hãy đánh dấu vào **Tôi đã kiểm tra với Ben: mã khóa trong Cài đặt của họ khớp với mã này**, sau đó nhấn **Tiếp tục với khóa mới**."
+            "Nếu từng chữ số đều khớp, cuộc trò chuyện này thật sự là với họ. Khi đó bạn có thể nhấn **Đánh dấu đã xác minh**."
           ]
-        },
-        {
-          "type": "p",
-          "text": "Kể từ thời điểm đó, các tin nhắn của bạn sẽ được gửi tới khóa mới. Biểu ngữ và thẻ **khóa đã đổi** trên cuộc trò chuyện trong mục **Chat** sẽ biến mất, và các tin nhắn trước đây của bạn vẫn đọc được."
         },
         {
           "type": "p",
@@ -4777,91 +5621,47 @@
         },
         {
           "type": "h2",
-          "text": "Nếu mã không khớp, hoặc bạn không thể kiểm tra"
+          "text": "Đánh dấu đã xác minh"
         },
         {
           "type": "p",
-          "text": "Nhấn **Không phải bây giờ**. Không có gì được gửi đi và không có gì thay đổi. Bạn có thể quay lại cuộc trò chuyện sau."
+          "text": "**Đánh dấu đã xác minh** khiến điện thoại của bạn hỏi bạn trước khi gửi đến một khóa mới của người này. Khi đó màn hình mã khóa sẽ hiện **Đã xác minh ✓**, và phần trên cùng của cuộc trò chuyện cũng vậy, bên cạnh **🔒 Mã hóa đầu cuối** dưới tên của họ."
         },
         {
           "type": "p",
-          "text": "Một cuộc trò chuyện bị tạm dừng có thể vẫn bị tạm dừng cho đến khi bạn tiếp tục. Không có cách nào khác để tiếp tục nói chuyện trong đó: cộng đồng của bạn chỉ lưu giữ một cuộc trò chuyện duy nhất cho hai bạn, vì vậy việc bắt đầu một cuộc trò chuyện mới với cùng người đó sẽ mở chính cuộc trò chuyện này."
+          "text": "Dấu này chỉ được lưu trên điện thoại này, cho cuộc trò chuyện này trong cộng đồng này. Ứng dụng web không có dấu này, và việc đặt lại bộ nhớ đoạn chat của cộng đồng (bên dưới) sẽ xóa nó."
+        },
+        {
+          "type": "p",
+          "text": "Để bỏ dấu, hãy mở lại **Mã khóa**, nhấn **Bỏ xác minh**, rồi xác nhận bằng **Bỏ xác minh**."
+        },
+        {
+          "type": "h2",
+          "text": "Nếu khóa của người bạn đã đánh dấu là đã xác minh thay đổi"
+        },
+        {
+          "type": "p",
+          "text": "Điện thoại của bạn sẽ dừng lại và hỏi bạn, thay vì gửi đến khóa mới. Ở trên cùng của cuộc trò chuyện, bạn sẽ thấy **Khóa của \"Ben\" đã thay đổi.** Biểu ngữ bắt đầu bằng **Bạn đã đánh dấu Ben là đã xác minh, nên điện thoại này sẽ hỏi trước khi gửi đến khóa mới.** và hiển thị mã khóa mới."
+        },
+        {
+          "type": "p",
+          "text": "Ô tin nhắn chuyển sang màu xám, và phía trên nó có dòng **Khóa của Ben đã thay đổi, vì vậy việc gửi tin nhắn bị tạm dừng.** Một tin nhắn từ khóa mới sẽ hiển thị **Được gửi từ khóa mới. Sẽ hiển thị sau khi bạn tiếp tục.** cho đến khi bạn quyết định. Cuộc trò chuyện có thẻ **khóa đã đổi** trong mục **Chat**."
+        },
+        {
+          "type": "p",
+          "text": "Hãy kiểm tra mã mới với người đó, như ở trên. Nếu từng chữ số đều khớp, hãy tích vào **Tôi đã kiểm tra với Ben: mã khóa trong Cài đặt của họ khớp với mã này.**, sau đó nhấn **Tiếp tục với khóa mới**. Kể từ đó, các tin nhắn của bạn sẽ được gửi tới khóa mới, Ben vẫn **Đã xác minh ✓**, biểu ngữ và thẻ sẽ biến mất, và các tin nhắn trước đây của bạn vẫn đọc được."
+        },
+        {
+          "type": "p",
+          "text": "Nếu mã không khớp, hoặc bạn không thể kiểm tra, hãy nhấn **Không phải bây giờ**. Không có gì được gửi đi và không có gì thay đổi. Cuộc trò chuyện vẫn tạm dừng cho đến khi bạn tiếp tục: cộng đồng của bạn chỉ lưu giữ một cuộc trò chuyện duy nhất cho hai bạn, vì vậy việc bắt đầu một cuộc trò chuyện mới với cùng người đó sẽ mở chính cuộc trò chuyện này."
         },
         {
           "type": "p",
           "text": "Nếu mã không khớp, đừng tiếp tục. Hãy báo cho người đó và các quản trị viên cộng đồng của bạn: ai đó có thể đang cố gắng đọc tin nhắn của bạn."
         },
         {
-          "type": "h2",
-          "text": "Nếu biểu ngữ không cung cấp khóa nào để tiếp tục"
-        },
-        {
           "type": "p",
-          "text": "Đôi khi cộng đồng không liệt kê một khóa duy nhất cho người đó trong cuộc trò chuyện giữa hai người: cộng đồng liệt kê nhiều khóa, hoặc không liệt kê khóa nào. Khi đó không có khóa nào để tiếp tục, vì vậy biểu ngữ sẽ thông báo điều đó và chỉ đưa ra lựa chọn **Không phải bây giờ**. Không có gì được gửi đi. Hãy nói chuyện trực tiếp với người đó hoặc qua cuộc gọi. Điện thoại của bạn sẽ tự kiểm tra lại cuộc trò chuyện khi danh sách của cộng đồng thay đổi, và một cuộc trò chuyện mới với cùng người đó sẽ là chính cuộc trò chuyện này."
-        },
-        {
-          "type": "h2",
-          "text": "Nếu biểu ngữ thông báo điện thoại đang kiểm tra đoạn chat từ đầu"
-        },
-        {
-          "type": "p",
-          "text": "Sau khi bạn khôi phục điện thoại từ 12 từ, hoặc cập nhật ứng dụng, điện thoại của bạn sẽ kiểm tra từng cuộc trò chuyện đối chiếu với các tin nhắn trước đó của chính nó. Nếu những tin nhắn đó đến từ một khóa khác với khóa mà cộng đồng hiện cung cấp cho người đó, biểu ngữ sẽ bắt đầu bằng **Điện thoại này đang kiểm tra đoạn chat này từ đầu, như thường làm sau khi bạn khôi phục hoặc cập nhật ứng dụng.** Hãy kiểm tra mã với người đó như ở trên. Sau khi bạn đặt lại bộ nhớ đoạn chat của cộng đồng, biểu ngữ sẽ bắt đầu bằng dòng chữ **Bộ nhớ đoạn chat của cộng đồng này đã được đặt lại, vì vậy điện thoại đang kiểm tra lại đoạn chat này từ đầu.** thay thế."
-        },
-        {
-          "type": "h2",
-          "text": "Bộ nhớ đoạn chat"
-        },
-        {
-          "type": "p",
-          "text": "Điện thoại của bạn lưu giữ một bộ nhớ nhỏ cho từng cộng đồng: mỗi cuộc trò chuyện của bạn là với khóa nào, và cuộc trò chuyện nào là riêng tư. Bộ nhớ này được lưu trên điện thoại, và máy chủ cộng đồng không thể tự chuyển một cuộc trò chuyện sang một khóa khác: chỉ bạn mới có thể làm điều đó trên biểu ngữ. Nó vẫn ở lại trên điện thoại khi bạn đăng xuất, vì vậy việc đăng xuất và đăng nhập lại không xóa bộ nhớ này. Điện thoại không bao giờ tự ý đặt lại bộ nhớ."
-        },
-        {
-          "type": "p",
-          "text": "Bạn có thể đặt lại bộ nhớ cho một cộng đồng: mở **Cài đặt**, nhấn **Bộ nhớ đoạn chat** dưới mục **Tài khoản & danh tính**, nhấn **Đặt lại** bên cạnh cộng đồng, đọc lời cảnh báo và nhấn **Đặt lại** lần nữa. Ứng dụng chỉ hướng dẫn bạn đến đây khi nó thông báo không thể đọc được bộ nhớ đó và việc thử lại không có tác dụng."
-        },
-        {
-          "type": "p",
-          "text": "Sau khi đặt lại, điện thoại của bạn sẽ kiểm tra lại mọi cuộc trò chuyện trong cộng đồng đó từ đầu, từ các tin nhắn mà nó lưu giữ. Một cuộc trò chuyện có tin nhắn đến từ một khóa khác với khóa mà cộng đồng hiện cung cấp sẽ hiển thị lại biểu ngữ, bắt đầu bằng **Bộ nhớ đoạn chat của cộng đồng này đã được đặt lại, vì vậy điện thoại đang kiểm tra lại đoạn chat này từ đầu.** Hãy kiểm tra mã với người đó như ở trên."
-        },
-        {
-          "type": "p",
-          "text": "Hai điều có thể thay đổi sau khi đặt lại, và lời cảnh báo sẽ nêu rõ điều đó trước khi bạn xác nhận: một cuộc trò chuyện bị tạm dừng vì khóa của nó đã thay đổi có thể mở ra với khóa mới, và một cuộc trò chuyện riêng tư từng biến mất khỏi Chat có thể quay trở lại dưới dạng một cuộc trò chuyện nhóm mà cộng đồng có thể đọc được. Hãy kiểm tra mã khóa, hoặc kiểm tra ai có mặt trong cuộc trò chuyện, trước khi bạn gửi tin nhắn."
-        },
-        {
-          "type": "p",
-          "text": "Việc đặt lại không giải quyết được trường hợp cuộc trò chuyện mà điện thoại của bạn không thể khớp với một khóa: nó sẽ được kiểm tra lại và lại dừng lại. Thay vào đó hãy kiểm tra mã với người đó (ở trên)."
-        },
-        {
-          "type": "p",
-          "text": "Điều này có trên ứng dụng điện thoại. Ứng dụng web không có bộ nhớ đoạn chat."
-        },
-        {
-          "type": "h2",
-          "text": "Nếu biểu ngữ thông báo điện thoại không thể khớp đoạn chat với một khóa"
-        },
-        {
-          "type": "p",
-          "text": "Đôi khi các tin nhắn trước đây trong một cuộc trò chuyện đã được khóa vào các khóa mà điện thoại của bạn không thể khớp với một người duy nhất. Phía trên ô tin nhắn có ghi **Điện thoại này không thể khớp đoạn chat này với một khóa duy nhất, vì vậy tính năng gửi đã tắt.** và biểu ngữ hiển thị mã của khóa mà cộng đồng hiện liệt kê cho người đó."
-        },
-        {
-          "type": "p",
-          "text": "Một số tin nhắn có thể vẫn hiển thị. Chúng có thể không phải từ người có tên trên cuộc trò chuyện: các tin nhắn trước đây của chính họ có thể là những tin nhắn hiển thị dòng chữ **🔒 Tin nhắn này không thể xác minh, nên không được hiển thị.** Những tin nhắn đó vẫn giữ nguyên như vậy, ngay cả sau khi bạn tiếp tục."
-        },
-        {
-          "type": "p",
-          "text": "Hãy kiểm tra mã với người đó như ở trên, trực tiếp hoặc qua cuộc gọi. Nếu khớp, hãy tích vào ô và nhấn **Tiếp tục với khóa mới**: kể từ thời điểm đó các tin nhắn của bạn sẽ được gửi tới khóa đó. Nếu mã không khớp, hoặc bạn không thể kiểm tra, hãy nhấn **Không phải bây giờ**. Một cuộc trò chuyện mới với cùng người đó sẽ là chính cuộc trò chuyện này, vì vậy không còn cách nào khác để thử. Nếu cộng đồng không liệt kê một khóa duy nhất cho họ, biểu ngữ chỉ cung cấp lựa chọn **Không phải bây giờ**, và điện thoại của bạn sẽ tự kiểm tra lại cuộc trò chuyện khi danh sách của cộng đồng thay đổi."
-        },
-        {
-          "type": "h2",
-          "text": "Những gì điện thoại của bạn có thể kiểm tra, và những gì không thể"
-        },
-        {
-          "type": "p",
-          "text": "Điện thoại của bạn kiểm tra một cuộc trò chuyện đối chiếu với các tin nhắn mà nó đã lưu giữ sẵn. Một chiếc điện thoại được khôi phục, hoặc một chiếc điện thoại hiện có tại thời điểm cập nhật, chỉ bị điều hướng bởi một máy chủ giữ lại hoặc bao quanh phần cũ nhất của cuộc trò chuyện trong những gì nó gửi. Một chiếc điện thoại đã lưu giữ phần cũ nhất đó sẽ không bị điều hướng bởi bất cứ nội dung gì mà máy chủ gửi sau bản cập nhật."
-        },
-        {
-          "type": "p",
-          "text": "Vì vậy, một chiếc điện thoại bạn vừa khôi phục hoặc vừa cập nhật có thể bị đánh lừa về khóa của một cuộc trò chuyện. Biểu ngữ không thể loại trừ khả năng đó. **Hãy xác nhận trực tiếp một khóa đã thay đổi**, hoặc qua một cuộc gọi nơi bạn biết chắc đó là họ."
+          "text": "Trên màn hình mã khóa, **Bỏ xác minh** cũng kết thúc việc tạm dừng: cuộc trò chuyện tiếp tục với khóa mới, mà không cần kiểm tra."
         },
         {
           "type": "h2",
@@ -4869,7 +5669,83 @@
         },
         {
           "type": "p",
-          "text": "Khi cộng đồng của bạn có thể hiển thị bằng chứng tài khoản đã được cấp khóa mới, biểu ngữ sẽ thông báo điều đó, ví dụ: **Cộng đồng này báo rằng tài khoản đã được cấp khóa mới vào 3 Thg 10 2026.** Điều đó giúp bạn hiểu điều gì đã xảy ra, nhưng nó không thay thế cho việc kiểm tra mã: một máy chủ cũng có thể đưa ra thông báo như vậy."
+          "text": "Khi cộng đồng của bạn có thể cho thấy tài khoản đã được cấp khóa mới, biểu ngữ sẽ thông báo điều đó, ví dụ: **Cộng đồng này báo rằng tài khoản đã được cấp khóa mới vào 3 Thg 10 2026.** Điều đó giúp bạn hiểu điều gì đã xảy ra, nhưng nó không thay thế cho việc kiểm tra mã: một máy chủ cũng có thể nói như vậy."
+        },
+        {
+          "type": "h2",
+          "text": "Nếu không có khóa nào để tiếp tục"
+        },
+        {
+          "type": "p",
+          "text": "Đôi khi cộng đồng không liệt kê một khóa duy nhất cho người đó trong cuộc trò chuyện giữa hai người: cộng đồng liệt kê nhiều khóa, hoặc không liệt kê khóa nào. Khi đó không có khóa nào để khóa tin nhắn của bạn theo, dù bạn đã đánh dấu họ là đã xác minh hay chưa. Biểu ngữ sẽ thông báo điều đó và chỉ đưa ra lựa chọn **Không phải bây giờ**, không có gì được gửi đi, và cuộc trò chuyện có thẻ **khóa đã đổi** trong mục **Chat**. Màn hình mã khóa ghi **Cộng đồng này không liệt kê một khóa duy nhất cho Ben trong đoạn chat này, nên việc gửi tin nhắn phải chờ.**"
+        },
+        {
+          "type": "p",
+          "text": "Hãy nói chuyện trực tiếp với người đó hoặc qua cuộc gọi. Điện thoại của bạn sẽ tự kiểm tra lại cuộc trò chuyện khi danh sách của cộng đồng thay đổi, và một cuộc trò chuyện mới với cùng người đó sẽ là chính cuộc trò chuyện này."
+        },
+        {
+          "type": "p",
+          "text": "Nếu điện thoại của bạn cũng không thể khớp các tin nhắn trước đây với một khóa, phía trên ô tin nhắn có ghi **Điện thoại này không thể khớp đoạn chat này với một khóa duy nhất, vì vậy tính năng gửi đã tắt. Những gì bạn đọc ở đây có thể không phải từ họ.**, và màn hình mã khóa không có mã nào để hiển thị."
+        },
+        {
+          "type": "h2",
+          "text": "Sau khi bạn khôi phục hoặc thiết lập lại điện thoại"
+        },
+        {
+          "type": "p",
+          "text": "Điện thoại của bạn kiểm tra từng cuộc trò chuyện đối chiếu với các tin nhắn trước đây mà nó lưu giữ. Nếu những tin nhắn đó đến từ một khóa cũ hơn khóa mà cộng đồng hiện liệt kê, cuộc trò chuyện tiếp tục với khóa được liệt kê, các tin nhắn trước đây vẫn đọc được, và dòng màu xám hiện một lần."
+        },
+        {
+          "type": "p",
+          "text": "Nếu điện thoại của bạn không thể khớp một số tin nhắn với bất kỳ khóa nào, cuộc trò chuyện vẫn tiếp tục với khóa mà cộng đồng liệt kê, không có dòng nào. Một tin nhắn mà nó không mở được sẽ hiển thị **Tin nhắn này không thể xác minh, nên không được hiển thị.** Tin nhắn đó sẽ giữ nguyên như vậy."
+        },
+        {
+          "type": "h2",
+          "text": "Bộ nhớ đoạn chat"
+        },
+        {
+          "type": "p",
+          "text": "Điện thoại của bạn lưu giữ một bộ nhớ nhỏ cho từng cộng đồng: mỗi cuộc trò chuyện của bạn là với khóa nào, bạn đã đánh dấu ai là đã xác minh, và cuộc trò chuyện nào là riêng tư. Bộ nhớ này được lưu trên điện thoại. Nó vẫn ở lại trên điện thoại khi bạn đăng xuất, vì vậy việc đăng xuất và đăng nhập lại không xóa bộ nhớ này. Điện thoại không bao giờ tự ý đặt lại bộ nhớ."
+        },
+        {
+          "type": "p",
+          "text": "Bạn có thể đặt lại bộ nhớ cho một cộng đồng: mở **Cài đặt**, nhấn **Bộ nhớ đoạn chat** dưới mục **TÀI KHOẢN & DANH TÍNH**, nhấn **Đặt lại** bên cạnh cộng đồng, đọc lời cảnh báo và nhấn **Đặt lại** lần nữa. Ứng dụng chỉ hướng dẫn bạn đến đây khi nó thông báo không thể đọc được bộ nhớ đó và việc thử lại không có tác dụng."
+        },
+        {
+          "type": "p",
+          "text": "Sau khi đặt lại, điện thoại của bạn sẽ kiểm tra lại mọi cuộc trò chuyện trong cộng đồng đó từ đầu, từ các tin nhắn mà nó lưu giữ, giống như sau khi khôi phục."
+        },
+        {
+          "type": "p",
+          "text": "Lời cảnh báo nêu rõ những gì có thể thay đổi trước khi bạn xác nhận. Một cuộc trò chuyện bị tạm dừng vì khóa của nó đã thay đổi có thể mở ra với khóa mới. Một cuộc trò chuyện riêng tư từng biến mất khỏi Chat có thể quay trở lại dưới dạng một cuộc trò chuyện nhóm mà cộng đồng có thể đọc được. Những người bạn đã đánh dấu là đã xác minh trong cộng đồng này sẽ trở lại trạng thái chưa xác minh. Hãy kiểm tra mã khóa, hoặc kiểm tra ai có mặt trong cuộc trò chuyện, trước khi bạn gửi tin nhắn."
+        },
+        {
+          "type": "p",
+          "text": "Điều này có trên ứng dụng điện thoại. Ứng dụng web không có bộ nhớ đoạn chat."
+        },
+        {
+          "type": "h2",
+          "text": "Trên ứng dụng web"
+        },
+        {
+          "type": "p",
+          "text": "Ứng dụng web không ghi nhớ các khóa. Mỗi lần bạn gửi, nó khóa tin nhắn của bạn theo một khóa duy nhất mà cộng đồng liệt kê cho người đó, và nếu cộng đồng liệt kê nhiều khóa hoặc không liệt kê khóa nào, tin nhắn của bạn sẽ không được gửi. Vì vậy nó không hiện dòng màu xám hay biểu ngữ nào, và không có **Đánh dấu đã xác minh**: người bạn đã đánh dấu là đã xác minh trên điện thoại sẽ không bị tạm dừng trên ứng dụng web."
+        },
+        {
+          "type": "p",
+          "text": "Bạn vẫn có thể xem mã khóa ở đó. **Mã khóa của tôi** nằm trong **Cài đặt**, dưới **TÀI KHOẢN & DANH TÍNH**. Trong cuộc trò chuyện giữa hai người, menu **⋮** có **Mã khóa**: mục này hiển thị mã của người đó, và cho biết trình duyệt không ghi nhớ mã khóa."
+        },
+        {
+          "type": "h2",
+          "text": "Những gì điện thoại của bạn có thể kiểm tra, và những gì không thể"
+        },
+        {
+          "type": "p",
+          "text": "Với người bạn chưa đánh dấu là đã xác minh, danh sách của cộng đồng quyết định khóa mỗi khi khóa thay đổi, và điện thoại của bạn báo cho bạn bằng dòng màu xám. Trên một điện thoại đã có sẵn cuộc trò chuyện, khóa thay đổi luôn để lại dòng này. Một điện thoại bạn vừa khôi phục có thể bị đánh lừa: một máy chủ giữ lại các tin nhắn cũ hơn sẽ không để lại dòng nào."
+        },
+        {
+          "type": "p",
+          "text": "Dòng này không thể phân biệt điện thoại mới với khóa bị tráo. Chỉ mã khóa mới làm được, và chỉ **Đánh dấu đã xác minh** mới khiến điện thoại của bạn dừng lại vào lần sau. Nếu một cuộc trò chuyện quan trọng với bạn, hãy kiểm tra mã trực tiếp, hoặc qua cuộc gọi nơi bạn biết chắc đó là họ, rồi đánh dấu họ là đã xác minh."
         }
       ]
     },
@@ -4878,8 +5754,8 @@
       "title": "Nhịp đập",
       "summary": "Những gì hàng xóm chia sẻ ở nơi khác, tập hợp trong một bảng tin duy nhất.",
       "help": "Liên kết hàng xóm tạo hoặc chia sẻ, trong một bảng tin. Nhấn vào một mục để mở.",
-      "sourceHash": "5a5a0ba505806e0a",
-      "source-hash": "5a5a0ba505806e0a",
+      "sourceHash": "48edba7a67cbc8e2",
+      "source-hash": "48edba7a67cbc8e2",
       "section": "pulse",
       "related": [
         "home",
@@ -4895,7 +5771,11 @@
         },
         {
           "type": "p",
-          "text": "Mở Nhịp đập từ thẻ **Nhịp đập** trên **Trang chủ**: nhấn vào một bài đăng, hoặc nhấn **Xem tất cả**. Nếu thẻ không có trên Trang chủ của bạn, hãy đưa nó trở lại bằng **Thêm thẻ** trên điện thoại, hoặc **Chỉnh sửa trang chủ** trong ứng dụng web. Trên điện thoại, bạn cũng có thể mở mục này từ **Cài đặt**, dưới mục **Nhịp đập**."
+          "text": "Mở **Chợ** và nhấn **Nhịp đập** ở gần phía trên. Tab **Chợ** vẫn sáng khi Nhịp đập đang mở. Trong ứng dụng web, nó cũng nằm trong menu bên cạnh, dưới **Chợ**."
+        },
+        {
+          "type": "p",
+          "text": "Nó cũng có trên **Trang chủ**, dưới dạng thẻ **Nhịp đập**, khi có hàng xóm chia sẻ gì đó trong tuần qua: nhấn vào một bài đăng, hoặc nhấn **Xem tất cả**. Nếu thẻ không có trên Trang chủ của bạn, hãy đưa nó trở lại bằng **Thêm thẻ**. Trên điện thoại, bạn cũng có thể mở mục này từ **Cài đặt**, dưới mục **Nhịp đập**."
         },
         {
           "type": "p",
@@ -4961,22 +5841,27 @@
         },
         {
           "type": "p",
-          "text": "Nhấn **+ Kênh** ở trên cùng. Xem \"Chia sẻ các kênh của bạn\"."
+          "text": "Nhấn **Thêm vào Nhịp đập** ở góc dưới bên phải. Khi Nhịp đập còn trống, nút này nằm giữa trang. Để chia sẻ một bài đăng, trước hết hãy thêm kênh có bài đó: nhấn **Kênh của bạn** ở trên cùng. Xem \"Chia sẻ các kênh của bạn\"."
+        },
+        {
+          "type": "p",
+          "text": "Ở cộng đồng toàn cầu, Nhịp đập chưa đòi hỏi gì ở bạn: không có **Thêm vào Nhịp đập**, và ứng dụng web không gợi ý bài đăng để chia sẻ. Việc đó sẽ chờ đến khi việc thêm ở đó có quy tắc cho thành viên mới. **Kênh của bạn** ở đó hoạt động như ở mọi cộng đồng: thêm một kênh thì bài đăng của kênh vẫn được đưa về, và bạn có thể chia sẻ một bài đăng từ đó."
         }
       ]
     },
     {
       "slug": "learn",
-      "title": "Mục Tìm hiểu",
+      "title": "Video cách thức hoạt động",
       "summary": "Các video ngắn về BeanPool và các trang hướng dẫn đi kèm.",
-      "sourceHash": "166271998bd0833a",
-      "source-hash": "166271998bd0833a",
+      "sourceHash": "82b7f80c056f15e8",
+      "source-hash": "82b7f80c056f15e8",
       "section": "pulse",
       "related": [
         "the-pulse",
         "the-bean",
         "how-it-works",
-        "your-channels"
+        "your-channels",
+        "local-knowledge"
       ],
       "blocks": [
         {
@@ -4985,18 +5870,15 @@
         },
         {
           "type": "p",
-          "text": "Trên điện thoại, mở **Nhịp đập** và nhấn **Tìm hiểu**. Trong ứng dụng web, mở Nhịp đập và nhấn **Cách thức hoạt động** ở dọc trên cùng. Mục này bao gồm:"
-        },
-        {
-          "type": "ul",
-          "items": [
-            "các video từ BeanPool về cách thức hoạt động;",
-            "**Chiêm nghiệm mỗi ngày**, một suy nghĩ ngắn thay đổi vào mỗi buổi sáng. Nhấn vào đó để mở chiêm nghiệm trong ngày."
-          ]
+          "text": "Mở **Nhịp đập** và nhấn **Cách thức hoạt động** ở dọc trên cùng, trên điện thoại cũng như trong ứng dụng web. Mục này có các video từ BeanPool về cách thức hoạt động."
         },
         {
           "type": "p",
-          "text": "Các thành viên cũng có thể thêm các kênh hướng dẫn của riêng mình vào Tìm hiểu, bằng cách chọn chủ đề **Cách thức hoạt động** khi họ thêm một kênh. Những video đó là của riêng thành viên, không phải của BeanPool: hãy kiểm tra xem ai đã đăng video trước khi làm theo lời khuyên trong đó."
+          "text": "Đây không phải là **Tìm hiểu**, những trang riêng của cộng đồng bạn về những điều đáng biết ở nơi bạn sống: xem \"Tri thức địa phương\"."
+        },
+        {
+          "type": "p",
+          "text": "Các thành viên cũng có thể thêm các kênh hướng dẫn của riêng mình vào đây, bằng cách chọn chủ đề **Cách thức hoạt động** khi họ thêm một kênh. Những video đó là của riêng thành viên, không phải của BeanPool: hãy kiểm tra xem ai đã đăng video trước khi làm theo lời khuyên trong đó."
         },
         {
           "type": "h2",
@@ -5008,15 +5890,15 @@
         },
         {
           "type": "p",
-          "text": "Trên điện thoại, trong dải Tìm hiểu, hãy nhấn vào ảnh của video và video sẽ phát ngay trong thẻ. Không có nội dung nào được tải từ YouTube cho đến khi bạn nhấn. Trong ứng dụng web, nhấn vào một video sẽ mở video đó trên YouTube trong một tab mới. Xem \"Nhịp đập\"."
+          "text": "Trên điện thoại, trong mục **Cách thức hoạt động**, hãy nhấn vào ảnh của video và video sẽ phát ngay trong thẻ. Không có nội dung nào được tải từ YouTube cho đến khi bạn nhấn. Trong ứng dụng web, nhấn vào một video sẽ mở video đó trên YouTube trong một tab mới. Xem \"Nhịp đập\"."
         },
         {
           "type": "p",
-          "text": "Khi BeanPool đã tạo một video cho một trang hướng dẫn, và video đó có trong dải Tìm hiểu của cộng đồng bạn, trang sẽ hiển thị **Watch:** và tên của video ở trên cùng. Nhấn vào đó để mở video trên YouTube. Nếu không có video nào cho trang đó, hoặc bạn đang ngoại tuyến, liên kết đơn giản là sẽ không hiển thị."
+          "text": "Khi BeanPool đã tạo một video cho một trang hướng dẫn, và video đó có trong Nhịp đập của cộng đồng bạn dưới **Cách thức hoạt động**, trang sẽ hiển thị **Xem:** và tên của video ở trên cùng. Nhấn vào đó để mở video trên YouTube. Nếu không có video nào cho trang đó, hoặc bạn đang ngoại tuyến, liên kết đơn giản là sẽ không hiển thị."
         },
         {
           "type": "p",
-          "text": "Chỉ có các video của riêng BeanPool mới xuất hiện trên một trang hướng dẫn. Một video mà thành viên thêm vào Tìm hiểu không bao giờ hiển thị ở đó, bất kể tên gọi là gì."
+          "text": "Chỉ có các video của riêng BeanPool mới xuất hiện trên một trang hướng dẫn. Một video mà thành viên thêm vào dưới **Cách thức hoạt động** không bao giờ hiển thị ở đó, bất kể tên gọi là gì."
         },
         {
           "type": "h2",
@@ -5036,8 +5918,8 @@
       "slug": "your-channels",
       "title": "Chia sẻ các kênh của bạn",
       "summary": "Đưa các kênh YouTube, blog, Instagram và các kênh khác của bạn lên Nhịp đập.",
-      "sourceHash": "bc8099cfeda70bea",
-      "source-hash": "bc8099cfeda70bea",
+      "sourceHash": "40a7c578cf3fdbbd",
+      "source-hash": "40a7c578cf3fdbbd",
       "section": "pulse",
       "related": [
         "the-pulse",
@@ -5053,7 +5935,7 @@
         {
           "type": "ul",
           "items": [
-            "Trong **Nhịp đập**, nhấn **+ Kênh**. Trên điện thoại, bạn cũng có thể mở **Cài đặt** và nhấn **Kênh & Giới thiệu**.",
+            "Trong **Nhịp đập**, nhấn **Kênh của bạn** ở trên cùng. Trên điện thoại, bạn cũng có thể mở **Cài đặt** và nhấn **Kênh & Giới thiệu**.",
             "Nhấn **+ Thêm một kênh**.",
             "Dưới mục **Bạn đăng ở đâu?**, hãy chọn trang web.",
             "Nhập hoặc dán **Liên kết hoặc tên tài khoản của bạn**.",
@@ -5613,6 +6495,188 @@
       ]
     },
     {
+      "slug": "local-knowledge",
+      "title": "Tri thức địa phương",
+      "summary": "Tìm hiểu, kệ sách của cộng đồng bạn về những điều đáng biết: tìm một trang, đề xuất một trang, giữ cho trang luôn đúng, và cách chủ sở hữu hoặc quản trị viên kiểm tra từng trang.",
+      "sourceHash": "2705787026927df5",
+      "source-hash": "2705787026927df5",
+      "section": "commons",
+      "related": [
+        "home",
+        "the-pulse",
+        "browsing-the-market",
+        "reporting",
+        "admins-ai-assistants",
+        "gifts"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Đó là gì"
+        },
+        {
+          "type": "p",
+          "text": "**Tìm hiểu** là nơi cộng đồng của bạn lưu giữ **Tri thức địa phương**: những trang ngắn về nơi này, do các thành viên viết. Việc tái chế ở bãi rác diễn ra thế nào, gọi cho ai khi đường bị ngập, bắt xe buýt ở đâu. Chủ sở hữu hoặc quản trị viên kiểm tra mọi trang trước khi người khác nhìn thấy."
+        },
+        {
+          "type": "p",
+          "text": "Tìm hiểu có ở cộng đồng địa phương, khi chủ sở hữu đã bật nó. Ở cộng đồng toàn cầu, mục này chỉ hiện vài trang mẫu từ Example Valley, vì ai cũng có thể tham gia ở đó bằng 12 từ và không ai kiểm tra được ai thật sự biết một nơi. Hãy tham gia một cộng đồng địa phương để dùng mục này."
+        },
+        {
+          "type": "h2",
+          "text": "Mở Tìm hiểu"
+        },
+        {
+          "type": "p",
+          "text": "Tìm hiểu không có tab riêng. Bạn mở nó từ:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Trang chủ:** thẻ **Tìm hiểu chuyện địa phương**. Nhấn một trang, hoặc **Xem tất cả**. Thẻ **Cộng đồng của bạn** cũng có một dòng như \"6 điều đáng biết\" để mở Tìm hiểu. Xem \"Trang chủ\".",
+            "**Chợ:** gõ chữ vào ô tìm kiếm. Khi Tìm hiểu có trang khớp, một dòng nằm phía trên kết quả, như **📖 Trong Tìm hiểu: 2 cho \"bãi rác\" ›**. Nhấn vào đó để mở Tìm hiểu với những chữ bạn vừa gõ đã được tìm sẵn. Các trang Tri thức địa phương không bao giờ bị trộn lẫn với các tin đăng của Chợ.",
+            "**Nhịp đập:** khi một trang mới được đưa vào Tìm hiểu, Nhịp đập hiện một thẻ nhỏ, **Tri thức địa phương mới**, nhiều nhất mỗi ngày một lần. Nhấn vào đó để mở trang. Xem \"Nhịp đập\".",
+            "**Đăng tin:** chọn **📖 Tri thức địa phương** để viết một trang (xem bên dưới). Trong ứng dụng web, đó là một nút trong bảng Bài đăng mới."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nhấn **Quay lại** để trở về nơi bạn vừa ở."
+        },
+        {
+          "type": "h2",
+          "text": "Tìm một trang"
+        },
+        {
+          "type": "p",
+          "text": "Tìm hiểu được sắp xếp theo chủ đề, không bao giờ theo ngày: 🚨 Khẩn cấp, 🚰 Dịch vụ địa phương, 🚌 Đi lại, 🌿 Trồng trọt và chăn nuôi, ⛑️ Sức khỏe và trợ giúp, 🏞️ Địa điểm và lịch sử và 💡 Nên biết. Mỗi chủ đề hiện tối đa ba trang, những trang giúp được nhiều thành viên nhất đứng đầu; nhấn **Xem tất cả** để xem phần còn lại. Các chip ở trên cùng hiện từng chủ đề một."
+        },
+        {
+          "type": "p",
+          "text": "Gõ vào **Tìm trong Tìm hiểu** để tìm trong tiêu đề, nội dung, địa điểm và thẻ gắn. Nếu không có gì khớp, nhấn **Tìm \"…\" trong Chợ ›** để tìm ở đó. Trên một trang, nhấn một thẻ gắn để tìm nó trong Tìm hiểu."
+        },
+        {
+          "type": "p",
+          "text": "Trên điện thoại, Tìm hiểu cũng dùng được khi không có kết nối: nó hiện các trang điện thoại của bạn đã có, kèm dòng \"Không kết nối được với cộng đồng của bạn; đang hiện những gì chúng tôi đã có.\" Ứng dụng web cần có kết nối."
+        },
+        {
+          "type": "h2",
+          "text": "Đọc một trang"
+        },
+        {
+          "type": "p",
+          "text": "Một trang đặt câu trả lời lên trước: chủ đề, tiêu đề và những điều cần biết, rồi **Ở đâu:** nếu trang nói về một địa điểm, các thẻ gắn và ảnh. Dưới **Nguồn** là các trang web nơi bạn có thể kiểm chứng. Mỗi nguồn cho biết nó thuộc trang nào, và mở trong trình duyệt của bạn."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Đã kiểm tra** và một tháng: lần gần nhất chủ sở hữu hoặc quản trị viên xác nhận trang. **Đã kiểm tra hơn một năm trước**, màu hổ phách, nghĩa là hơn một năm nay chưa ai xác nhận.",
+            "**Người viết**: thành viên đã viết trang. Nhấn vào họ để xem hồ sơ. Một trang mà chủ sở hữu hoặc quản trị viên soạn cùng trợ lý AI của họ ghi **Soạn cùng trợ lý từ các nguồn ở trên. Kiểm tra bởi** và tên họ.",
+            "**Viết bằng** và một ngôn ngữ: trang viết bằng ngôn ngữ khác với ngôn ngữ bạn dùng BeanPool.",
+            "**Có thể đã lỗi thời.**, trong một khung màu hổ phách: người viết, chủ sở hữu hoặc quản trị viên cho rằng một phần có thể đã thay đổi. Đọc ghi chú bên dưới, và kiểm tra các nguồn."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Mỗi trang kết thúc bằng cùng một dòng: \"Tri thức địa phương do các thành viên viết. Hãy kiểm tra nguồn trước khi dựa vào.\""
+        },
+        {
+          "type": "h2",
+          "text": "Điều này hữu ích"
+        },
+        {
+          "type": "p",
+          "text": "Nếu một trang đã giúp bạn, nhấn **👍 Điều này hữu ích**. Nhấn lần nữa để rút lại. Trang cho biết nó đã giúp bao nhiêu thành viên, như **Đã giúp 12**, và không bao giờ cho biết là ai. Bạn không thể nhấn nút này ở trang của chính mình."
+        },
+        {
+          "type": "h2",
+          "text": "Người hướng dẫn địa phương"
+        },
+        {
+          "type": "p",
+          "text": "Một thành viên đã viết 3 trang hiện có trong Tìm hiểu, mỗi trang đã giúp ít nhất 3 thành viên, sẽ có **🗺️ Người hướng dẫn địa phương**: trên dòng **Người viết** của các trang họ viết, và trên hồ sơ của họ. Các trang soạn cùng trợ lý AI không được tính. Danh hiệu này mất đi nếu các trang của họ không còn, hoặc nếu Tìm hiểu bị tắt. Đây chỉ là một lời cảm ơn: nó không mang lại đậu và không cho ai làm thêm điều gì."
+        },
+        {
+          "type": "h2",
+          "text": "Cảm ơn người viết"
+        },
+        {
+          "type": "p",
+          "text": "Bên dưới một trang do người khác viết, nhấn nút có tên của họ, chẳng hạn **🫘 Cảm ơn Ada**. Nút này mở biểu mẫu gửi đậu thông thường của Sổ cái, với người viết đã được chọn và một ghi chú như **Cảm ơn vì “Xe buýt vào thị trấn”** đã được điền sẵn. Thay đổi số lượng hoặc ghi chú, rồi gửi như bất kỳ món quà nào bằng đậu của chính bạn. Không ai khác phải trả gì. Nút này chỉ hiện ở nơi cộng đồng của bạn dùng đậu, và không hiện trên trang soạn cùng trợ lý AI. Xem \"Gửi quà tặng\"."
+        },
+        {
+          "type": "h2",
+          "text": "Đề xuất một trang"
+        },
+        {
+          "type": "p",
+          "text": "Nhấn **＋ Đề xuất tri thức** ở cuối Tìm hiểu, hoặc chọn **📖 Tri thức địa phương** trong **Đăng tin**. Hãy viết về cách một việc vận hành, nơi cần đến hoặc người cần gọi: không bao giờ viết về một cá nhân riêng tư, và luôn bằng lời của chính bạn."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Tiêu đề** và **Điều cần biết** là bắt buộc: đặt câu trả lời lên trước, rồi đến chi tiết. Chọn một **Chủ đề**.",
+            "**Ở đâu**, các liên kết dưới **Mọi người có thể kiểm chứng điều này ở đâu?** (tối đa 5), thẻ gắn và ảnh là tùy chọn. Chỉ thêm ảnh của chính bạn: nếu không có ảnh, trang hiện một hình theo chủ đề.",
+            "Nhấn **Gửi cho quản trị viên**. Không ai khác nhìn thấy cho đến khi chủ sở hữu hoặc quản trị viên đã kiểm tra."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Bạn có thể có 3 đề xuất đang chờ cùng lúc, và gửi 5 đề xuất mỗi ngày. Để đề xuất, hồ sơ của bạn cần có tên và ảnh, như khi đăng ở Chợ."
+        },
+        {
+          "type": "p",
+          "text": "Câu trả lời đến với bạn dưới dạng thông báo: **Tri thức địa phương của bạn đã được đưa vào**, hoặc **Tri thức địa phương của bạn chưa được thêm**, kèm lý do và những lời chủ sở hữu hoặc quản trị viên thêm vào. Thông báo không bao giờ nói ai đã trả lời."
+        },
+        {
+          "type": "h2",
+          "text": "Đề xuất của tôi"
+        },
+        {
+          "type": "p",
+          "text": "Khi bạn có đề xuất đang chờ, Tìm hiểu hiện một dòng như **1 đề xuất của bạn đang chờ quản trị viên ›**. Nhấn vào đó để xem **Đề xuất của tôi**: mỗi đề xuất ghi **Mới** hoặc **Sửa** và đã chờ từ khi nào. Nhấn **Rút lại** để thu hồi một đề xuất trước khi nó được trả lời. Các đề xuất đã được trả lời vẫn ở trong danh sách 30 ngày, đánh dấu **Đã thêm** hoặc **Chưa thêm** kèm lý do."
+        },
+        {
+          "type": "h2",
+          "text": "Có gì thay đổi không?"
+        },
+        {
+          "type": "p",
+          "text": "Trên bất kỳ trang nào, nhấn **Có gì thay đổi không? Đề xuất sửa lại**. Hãy nói ở **Điều gì đã thay đổi?** bây giờ có gì khác, như \"Bãi rác đóng cửa vào thứ Hai từ tháng Ba\", và đổi chữ nếu bạn muốn, hoặc chỉ gửi ghi chú. Chủ sở hữu hoặc quản trị viên kiểm tra trước: trang giữ nguyên cho đến lúc đó. Mỗi trang bạn có thể có một đề xuất sửa đang chờ. Bạn nhận được tin là **Bản sửa của bạn đã được đưa vào** hoặc **Bản sửa của bạn không được dùng**."
+        },
+        {
+          "type": "p",
+          "text": "Người viết một trang cũng có thể nhấn **Đánh dấu là lỗi thời** và nói lý do. Việc đó đặt khung màu hổ phách lên trang cho đến khi chủ sở hữu hoặc quản trị viên gỡ dấu."
+        },
+        {
+          "type": "h2",
+          "text": "Dành cho chủ sở hữu và quản trị viên"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Những gì bạn tự viết sẽ vào Tìm hiểu ngay: nút ghi **＋ Thêm tri thức địa phương**, rồi **Xuất bản**. Nhịp đập thông báo việc đó.",
+            "**Cần kiểm tra** có trong ứng dụng web: Tìm hiểu hiện một dòng như **3 cần kiểm tra ›**, và chuông báo khi một thành viên đề xuất gì đó. Mở một đề xuất để xem nó như các thành viên sẽ thấy. Với một bản sửa, bạn thấy điều đã thay đổi bên cạnh trang như hiện tại. Rồi **Phê duyệt**, **Chỉnh sửa trước**, hoặc **Không phải trang này** kèm lý do. Phê duyệt một trang mới sẽ thêm nó vào Tìm hiểu và thông báo trong Nhịp đập. Một bản nháp từ trợ lý AI chờ cho đến khi bạn đánh dấu **Tôi đã mở các nguồn và chúng nói đúng như vậy.**",
+            "Trên bất kỳ trang nào: **Chỉnh sửa** đổi ngay, **Vẫn đúng** xác nhận trang như hiện có và đặt **Đã kiểm tra** thành tháng này, còn **Đánh dấu là lỗi thời** hoặc **Gỡ dấu** đặt hoặc bỏ khung màu hổ phách.",
+            "**Cần kiểm tra** cũng liệt kê các trang một năm nay chưa ai xác nhận, dưới **Một năm chưa kiểm tra**.",
+            "Để gỡ một trang xuống, mở Cài đặt: trong **People & Safety → Triage & Moderation**, chọn **Local knowledge** trong **Type Filter** của danh sách bài đăng rồi xóa."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Trên điện thoại, Cần kiểm tra sẽ có trong bản cập nhật sau: hãy dùng ứng dụng web cho việc này."
+        },
+        {
+          "type": "h2",
+          "text": "Trang có gì không ổn"
+        },
+        {
+          "type": "p",
+          "text": "Nhấn **🚩 Báo cáo** ở cuối trang và chọn lý do, như với mọi bài đăng. Xem \"Báo cáo vấn đề\". Những người điều hành cộng đồng của bạn sẽ xem, và chủ sở hữu hoặc quản trị viên có thể gỡ trang xuống."
+        }
+      ]
+    },
+    {
       "slug": "enterprises",
       "title": "Dự án và sáng kiến chung",
       "summary": "Các dự án chung có quỹ đậu riêng: tìm kiếm, ủng hộ hoặc khởi tạo một dự án.",
@@ -5980,9 +7044,9 @@
         {
           "type": "ul",
           "items": [
-            "**Số dư của bạn**, và tương đương khoảng bao nhiêu giờ giúp đỡ, với tỷ lệ 40 đậu một giờ.",
+            "**Số dư của bạn**, và tương đương khoảng bao nhiêu giờ giúp đỡ, với tỷ lệ 40 đậu một giờ, cùng hạn mức tín dụng của bạn.",
             "**Commons:** quỹ chung của cộng đồng bạn.",
-            "**SÀN TÍN DỤNG:** bạn có thể xuống sâu đến mức nào dưới 0.",
+            "**Hạn mức tín dụng:** bạn có thể xuống dưới 0 đến mức nào, dưới dạng một con số: 500 nghĩa là bạn có thể xuống đến −500. Xem \"Hạn mức tín dụng\".",
             "Số đậu của bạn đang bị giữ trong các giao dịch đang thực hiện, nếu có.",
             "**Luân chuyển cộng đồng:** hiển thị khi bạn đang nắm giữ đậu. Xem \"Phí lưu thông\".",
             "**CAM KẾT DỰ ÁN:** số đậu bạn đã cam kết cho các dự án, nếu có.",
@@ -5991,7 +7055,7 @@
         },
         {
           "type": "p",
-          "text": "Trong ứng dụng web, tab Ví ngắn gọn hơn: **Mức sàn thấu chi**, **Quỹ Commons**, **Gửi đậu** và **Luân chuyển cộng đồng**. Số dư của bạn hiển thị ở trên cùng của Sổ cái."
+          "text": "Trong ứng dụng web, tab Ví ngắn gọn hơn: **Hạn mức tín dụng**, **Quỹ Commons**, **Gửi đậu** và **Luân chuyển cộng đồng**. Số dư của bạn hiển thị ở trên cùng của Sổ cái."
         },
         {
           "type": "h2",
@@ -6015,7 +7079,7 @@
         },
         {
           "type": "p",
-          "text": "Trên điện thoại, nhấn vào biểu tượng **ⓘ** bên cạnh Số dư của bạn để xem giải thích ngắn gọn về số dư và mức sàn của bạn."
+          "text": "Trên điện thoại, nhấn vào biểu tượng **ⓘ** bên cạnh Số dư của bạn để xem giải thích ngắn gọn về số dư và hạn mức tín dụng của bạn. Thẻ ở đầu Sổ cái tự giải thích: nhấn vào nó, trên điện thoại hoặc trên web, để xem **Đậu và hạn mức tín dụng của bạn**."
         }
       ]
     },
@@ -6047,20 +7111,30 @@
         },
         {
           "type": "p",
-          "text": "Trên **Sổ cái**, bên dưới số dư của bạn, một thanh trượt sẽ hiển thị vị trí hiện tại của bạn:"
+          "text": "Trên **Sổ cái**, ở đầu trang, một thẻ cho bạn biết bạn đang ở đâu. Hai câu cho biết tổng số, ví dụ \"Bạn nợ 50 đậu\" và \"Bạn có thể chi thêm 450 trong hạn mức tín dụng 500.\""
+        },
+        {
+          "type": "p",
+          "text": "Bên dưới là một thanh có màu như cầu vồng:"
         },
         {
           "type": "ul",
           "items": [
-            "số 0 nằm ở chính giữa;",
-            "đầu bên trái là **hạn mức của bạn**, mức thấp nhất bạn có thể đạt tới;",
-            "các vạch đánh dấu bên trái hiển thị độ sâu mà các Lời đề nghị của bạn cho phép đạt tới;",
-            "vượt qua **+200** ở bên phải là nơi phí lưu thông bắt đầu được áp dụng."
+            "chấm là vị trí số dư của bạn hiện tại;",
+            "**0**, ở giữa, là **cân bằng**: bạn đã cho đi bằng số bạn đã nhận;",
+            "đầu bên trái là **hạn mức của bạn**: mức thấp nhất số dư của bạn có thể xuống;",
+            "**+200** là nơi **bắt đầu tính phí tháng**: nếu bạn giữ hơn 200 đậu, một khoản phí hằng tháng nhỏ sẽ bắt đầu tính trên phần vượt quá (xem \"Phí lưu thông\");",
+            "dải mỏng bên dưới nửa trái là thứ tạo nên hạn mức tín dụng của bạn: khối đặc là tín dụng bạn kiếm được qua giao dịch, khối viền là tín dụng có người đứng ra bảo lãnh cho bạn;",
+            "phần có sọc là phần tạm đóng: các Lời đề nghị đang đăng của bạn sẽ mở nó."
           ]
         },
         {
           "type": "p",
-          "text": "Trên điện thoại, nhấn vào thanh này để xem **Thông tin thanh trượt tín dụng**, giải thích từng phần."
+          "text": "Một dòng dưới thanh nêu tên các phần, và luôn là toàn bộ hạn mức, ví dụ \"Hạn mức tín dụng 500: ■ Kiếm được qua giao dịch 0 cho đến nay · □ @Jane đã bảo lãnh 500\". Trước khi bạn có hạn mức tín dụng, nửa bên trái có sọc và ghi **chưa có hạn mức tín dụng**."
+        },
+        {
+          "type": "p",
+          "text": "Nhấn vào thẻ, trên điện thoại hoặc trên web, để xem **Đậu và hạn mức tín dụng của bạn**, nơi giải thích từng phần."
         },
         {
           "type": "h2",
@@ -6068,7 +7142,7 @@
         },
         {
           "type": "p",
-          "text": "Hạn mức bắt đầu từ số 0. Nó mở ra khi bạn hoàn thành giao dịch đầu tiên trên chợ (giao dịch chỉ có 1 hoặc 2 đậu là quá nhỏ để được tính), hoặc khi một người được chọn để chào đón thành viên mới đứng ra bảo lãnh cho bạn. Cho đến lúc đó, Sổ cái sẽ báo **Chưa có hạn mức tín dụng**. Bạn vẫn có thể giao dịch bằng số đậu bạn đang có."
+          "text": "Hạn mức bắt đầu từ số 0. Nó mở ra khi bạn hoàn thành giao dịch đầu tiên trên chợ, dù nhỏ đến đâu, hoặc khi một người bảo lãnh bảo lãnh cho bạn trên lời mời đưa bạn vào hoặc trên hồ sơ của bạn. Cho đến lúc đó, thẻ ghi **chưa có hạn mức tín dụng**. Bạn vẫn có thể giao dịch bằng số đậu bạn đang có."
         },
         {
           "type": "h2",
@@ -6088,22 +7162,18 @@
         },
         {
           "type": "p",
-          "text": "Bạn chỉ có thể sử dụng hạn mức tín dụng trong phạm vi mà các Lời đề nghị đang mở của bạn cho phép:"
+          "text": "Bạn chỉ có thể sử dụng phần hạn mức tín dụng mà các Lời đề nghị đang đăng của bạn mở ra. Không có Lời đề nghị nào đang đăng thì không phần nào được mở."
         },
         {
           "type": "ul",
           "items": [
-            "không có Lời đề nghị: 0;",
-            "1 Lời đề nghị: xuống đến −200;",
-            "2: −500;",
-            "3: −1.000;",
-            "4: −1.500;",
-            "5: −2.000."
+            "Một Lời đề nghị đang đăng mở toàn bộ phần có người đứng ra bảo lãnh cho bạn (lời bảo lãnh, quà tặng hạn mức tín dụng, mức sàn quy định) và 200 đầu tiên bạn kiếm được.",
+            "Phần bạn kiếm được qua giao dịch mở theo từng bước: 2 Lời đề nghị mở 500 trong đó, 3 mở 1.000, 4 mở 1.500 và 5 mở 2.000."
           ]
         },
         {
           "type": "p",
-          "text": "Dòng chữ bên dưới thanh trượt sẽ cho bạn biết điều này, ví dụ \"Hãy đăng một lời đề nghị để mở hạn mức tín dụng của bạn\"."
+          "text": "Thẻ cho biết phần nào đang mở. Ví dụ: \"Bạn có thể chi thêm 380: 1 Lời đề nghị đang đăng của bạn mở 500 trong hạn mức tín dụng 900.\", và bên dưới là \"400 đang tạm đóng. Thêm một Lời đề nghị đang đăng mở 800 trong 900 của bạn, và 3 Lời đề nghị đang đăng mở toàn bộ.\" Khi không có Lời đề nghị nào đang đăng, thẻ ghi, ví dụ, \"Hạn mức tín dụng 500 của bạn đang ngủ yên. Đăng một Lời đề nghị là toàn bộ được mở.\""
         },
         {
           "type": "h2",
@@ -6180,7 +7250,7 @@
         {
           "type": "ul",
           "items": [
-            "Bạn cần hoàn tất một giao dịch trên chợ. Giao dịch chỉ có 1 hoặc 2 đậu là quá nhỏ để được tính.",
+            "Bạn cần hoàn tất một giao dịch trên chợ, dù nhỏ đến đâu.",
             "Bạn chỉ có thể tặng số đậu bạn đang có. Một món quà tặng không bao giờ có thể đưa số dư của bạn xuống dưới mức 0."
           ]
         },
@@ -6415,6 +7485,10 @@
         },
         {
           "type": "p",
+          "text": "Trên **Sổ cái**, thẻ ở đầu trang đánh dấu **+200** trên thanh của nó: **bắt đầu tính phí tháng**. Khi bạn giữ hơn 200, thẻ sẽ cho bạn biết, ví dụ \"400 đậu của bạn vượt quá 200. Một khoản phí hằng tháng nhỏ trên số đó chuyển vào Quỹ Commons: khoảng 4,50 trong tháng này.\" Nhấn vào thẻ để xem **Đậu và hạn mức tín dụng của bạn**: phần **Hai loại phí** nêu mọi mức phí."
+        },
+        {
+          "type": "p",
           "text": "Trên **Sổ cái**, mục **Ví**, ô **Luân chuyển cộng đồng** hiển thị số tiền ước tính bạn sẽ phải trả trong tháng này. Ô này chỉ hiển thị khi bạn đang nắm giữ đậu. Khi vượt quá 1.000 đậu, ô sẽ chuyển sang màu hổ phách. Trên điện thoại, ứng dụng cũng gợi ý chi tiêu bớt, và bạn có thể nhấn vào đó để xem **Lưu thông hệ thống**, giải thích chi tiết về khoản phí này."
         },
         {
@@ -6436,7 +7510,8 @@
         "your-area",
         "pin-locations",
         "blocking",
-        "messages"
+        "messages",
+        "other-communities"
       ],
       "blocks": [
         {
@@ -6504,7 +7579,8 @@
             "**Vị trí (điện thoại):** trong Cài đặt, dưới mục **Cài đặt ứng dụng**, bật **Vị trí** để sử dụng vị trí của bạn cho bản đồ và các bài đăng lân cận. Để tắt, hãy thay đổi trong phần cài đặt riêng của điện thoại; ứng dụng sẽ chỉ cho bạn cách thực hiện. Trong trình duyệt web không có nút bật tắt như vậy: trình duyệt sẽ hỏi bạn và ghi nhớ câu trả lời của bạn.",
             "**Khu vực của bạn** (trên cộng đồng toàn cầu): trong Cài đặt, dưới mục **Khu vực của bạn**, xem khu vực bạn đã cung cấp, khoảng 10 km xung quanh một thị trấn hoặc hai con số, hoặc **Chưa đặt**. **Xóa** sẽ gỡ bỏ khu vực đó. Bên dưới, **Bạn đang ở khoảng đâu?** thiết lập một khu vực mới bằng **Dùng vị trí của tôi** hoặc **Nhập tên thị trấn hoặc khu phố**, và **Hủy** (trong trình duyệt là **← Quay lại Cài đặt**) giữ nguyên như hiện tại. Chỉ khu vực đã làm tròn mới được gửi đi. Các thành viên khác thấy bạn ở cách bao xa, và một cuộc khảo sát bạn tạo sẽ được hiển thị tại khu vực của bạn. Nếu không có khu vực, bạn sẽ thấy các tin đăng mới nhất trên toàn thế giới, và các thành viên ở gần sẽ không thấy cuộc khảo sát bạn tạo trong danh sách của họ, mặc dù họ vẫn có thể tìm thấy cuộc khảo sát bằng cách tìm kiếm. Xem \"Khu vực bạn\".",
             "**Khóa ứng dụng:** yêu cầu khóa màn hình của điện thoại (mã PIN, hình mở khóa, mật khẩu, vân tay hoặc khuôn mặt) khi mở ứng dụng, và khi bạn quay lại ứng dụng sau 15 giây trở lên rời đi. Khóa này bao quát các màn hình và cửa sổ bật lên của ứng dụng. Trên iPhone, tính năng này cũng đóng trang web mà ứng dụng đã mở, chẳng hạn như Cài đặt cộng đồng từ **Quản lý …**. Khóa không thể bao quát trang web mà ứng dụng đã mở trên điện thoại Android (trang web mở bên ngoài ứng dụng), hoặc bảng chia sẻ nội dung trên cả hai loại điện thoại: hãy đóng chúng trước khi bạn đặt điện thoại xuống. Cài đặt cộng đồng của bạn, được mở từ **Quản lý …**, sẽ đăng xuất bạn sau 15 phút không sử dụng. Trong khi Khóa ứng dụng đang bật, ứng dụng sẽ chuyển sang màn hình trống khi bạn rời đi và hiển thị lại khi bạn quay lại. Tính năng này cần có khóa màn hình trên điện thoại: nếu không có, ứng dụng sẽ không có gì để yêu cầu.",
-            "**Kênh:** bất kỳ nội dung nào bạn chia sẻ lên Nhịp đập đều được hiển thị cùng tên của bạn, cho tất cả mọi người trong cộng đồng của bạn. Xem \"Chia sẻ các kênh của bạn\"."
+            "**Kênh:** bất kỳ nội dung nào bạn chia sẻ lên Nhịp đập đều được hiển thị cùng tên của bạn, cho tất cả mọi người trong cộng đồng của bạn. Xem \"Chia sẻ các kênh của bạn\".",
+            "**Người ở cộng đồng khác:** không ai ở cộng đồng khác có thể tìm thấy bạn qua tên của bạn trừ khi bạn bật **Người ở cộng đồng khác có thể tìm tôi theo tên**, dưới thẻ địa chỉ của bạn. Công tắc này tắt cho đến khi bạn bật. Ngay cả khi đó, họ phải gõ đúng tên của bạn: không ai thấy danh sách. Thẻ và công tắc chỉ có ở nơi cộng đồng của bạn nhận tin nhắn từ các cộng đồng khác. Xem \"Người ở cộng đồng khác\"."
           ]
         },
         {

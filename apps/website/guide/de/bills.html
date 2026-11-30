@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/de by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rechnungen — BeanPool members' guide</title>
+    <meta name="description" content="Jemanden bitten, dir für etwas Bohnen zu zahlen. Eine Rechnung bezahlt sich nie von selbst: Die andere Person entscheidet, ob sie zahlt. Vorerst kann eine Rechnung zu einer Einladung gehören.">
+    <link rel="canonical" href="https://beanpool.org/guide/de/bills">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Rechnungen — BeanPool members' guide">
+    <meta property="og:description" content="Jemanden bitten, dir für etwas Bohnen zu zahlen. Eine Rechnung bezahlt sich nie von selbst: Die andere Person entscheidet, ob sie zahlt. Vorerst kann eine Rechnung zu einer Einladung gehören.">
+    <meta property="og:url" content="https://beanpool.org/guide/de/bills">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="de_DE">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">Markt</a></p>
+        <h1>Rechnungen</h1>
+        <p class="lede">Jemanden bitten, dir für etwas Bohnen zu zahlen. Eine Rechnung bezahlt sich nie von selbst: Die andere Person entscheidet, ob sie zahlt. Vorerst kann eine Rechnung zu einer Einladung gehören.</p>
+        <h2>Was eine Rechnung ist</h2>
+        <p>Eine Rechnung bittet ein Mitglied, dir einige Bohnen zu zahlen. Sie sagt, von wem sie kommt, wofür sie ist und wie viele Bohnen. <strong>Eine Rechnung bezahlt sich nie von selbst. Es wird nie etwas von selbst abgebucht.</strong> Die Person, an die sie geht, entscheidet, ob sie zahlt, und kann Nein sagen.</p>
+        <ul>
+            <li><strong>Wofür sie ist:</strong> 3 bis 80 Zeichen, in deinen eigenen Worten.</li>
+            <li><strong>Wie viele Bohnen:</strong> mehr als 0, höchstens 2.000.</li>
+            <li>Sie ist keine Vereinbarung. Es wird nichts treuhänderisch gehalten, es gibt keine Bewertung, und eine bezahlte Rechnung erhöht niemandes Kreditrahmen. Vertrauen und Kredit werden auf dem Markt verdient, in Vereinbarungen.</li>
+        </ul>
+        <p>BeanPool und deine Community schicken nie Rechnungen. Eine Rechnung nennt immer das Mitglied, das sie geschickt hat.</p>
+        <h2>Rechnungen in der App heute</h2>
+        <p>Vorerst ist der einzige Ort, eine Rechnung zu schicken, eine Einladung: Du kannst für die Person, die du einlädst, eine Rechnung hinzufügen (unten). Wer beitritt, kann die Rechnung in der App noch nicht sehen und sie deshalb auch noch nicht bezahlen. Sie wartet auf die Person. Siehe „Demnächst“ am Ende dieser Seite.</p>
+        <h2>Eine Rechnung zu einer Einladung hinzufügen</h2>
+        <ul>
+            <li>Öffne <strong>Einladungen</strong>: auf dem Telefon die Person mit dem Plus oben rechts; in der Web-App <strong>Personen</strong>, dann <strong>Einladungen</strong>. Siehe „BeanPool beitreten“.</li>
+            <li>Unter der Notiz (und unter <strong>Bürgen</strong>, wenn du bürgst) tippst du auf <strong>Rechnung für diese Person hinzufügen (optional)</strong>. Zwei Felder öffnen sich: <strong>Wofür ist sie?</strong> und <strong>Wie viele Bohnen?</strong></li>
+            <li>Darunter steht, was du erhalten würdest, zum Beispiel <strong>Du erhältst 59,10 von 60 Bohnen: 1,5 % gehen an die Community.</strong>, und <strong>Die Person entscheidet, ob sie zahlt, sobald sie beigetreten ist. Es wird nichts von selbst abgebucht.</strong></li>
+            <li>Tippe auf <strong>Ticket erstellen</strong> (in der Web-App <strong>Neue Einladung erstellen</strong>). Die Rechnung geht nur mit der Einladung mit, solange der ausklappbare Bereich offen ist: Schließe ihn, und die Einladung geht ohne Rechnung raus. Was du eingetippt hast, bleibt, falls du ihn wieder öffnest.</li>
+            <li>Eine Rechnung pro Einladung. Zu einem Ticket, das ohne Verbindung erstellt wurde, kann keine Rechnung gehören. Kommt keine Antwort zurück, sagt die App es sei nicht bekannt, ob die Einladung erstellt wurde, und <strong>Versuche dieselbe Rechnung erneut, wenn du online bist: Wurde sie erstellt, bekommst du diese Einladung, keine zweite.</strong></li>
+            <li>Auf dem Telefon hat eine Einladung für einen Namen aus der Namensliste keinen Rechnungsbereich.</li>
+        </ul>
+        <p><strong>Was die Person sieht.</strong> Wenn du die Einladung teilst, steht in der Nachricht <strong>Rob hat dir auch eine Rechnung geschickt, die du in Bohnen zahlen kannst, sobald du dabei bist.</strong> Wie viel, steht nie dort. Der Beitritt zeigt die Rechnung nie und wartet nie auf sie: Nichts im Beitritt fragt danach.</p>
+        <p><strong>Solange niemand die Einladung benutzt hat.</strong> Unter <strong>Ausstehend</strong> steht bei der Einladung <strong>Rechnung 60 Bohnen</strong>. Wenn du sie widerrufst, sagt die App <strong>Wer den Link hat, kann ihn nicht benutzen, und die Rechnung, die dazugehörte, ist zurückgezogen.</strong> Eine Einladung, die in ihren 30 Tagen niemand benutzt, endet, und ihre Rechnung endet mit ihr.</p>
+        <p><strong>Sobald die Person beigetreten ist.</strong> Die Rechnung gehört ihr ab dem Moment, in dem sie mit dieser Einladung beitritt, und wartet 30 Tage ab diesem Tag. Eine Bürgschaft auf derselben Einladung gibt ihr Kredit, kann aber deine Rechnung nicht bezahlen: Eine erste Rechnung von dir kann nur mit Bohnen bezahlt werden, die die Person hält, bis ihr beide eine Vereinbarung abgeschlossen habt (siehe unten).</p>
+        <h2>Eine Rechnung bezahlen</h2>
+        <p>Das sind die Regeln, die der Server deiner Community für jede Rechnung einhält.</p>
+        <ul>
+            <li>Bezahlen bewegt die Bohnen sofort und endgültig. Es lässt sich nicht rückgängig machen.</li>
+            <li>Die Community-Gebühr von 1,5 % wird von dem abgezogen, was die absendende Person erhält, wie bei jeder Vereinbarung. Eine Rechnung über 60 Bohnen gibt der absendenden Person 59,10, und 0,90 gehen an das Gemeingut deiner Community.</li>
+            <li><strong>Eine erste Rechnung nutzt Bohnen, die du hältst.</strong> Wenn du und die absendende Person eine Vereinbarung zu einem Eintrag abgeschlossen habt (egal wer von euch zahlt) oder eine Dauervereinbarung läuft, kannst du ihre Rechnung mit deinem Kreditrahmen bezahlen, soweit deine aktiven Angebote ihn öffnen (siehe „Dein Kreditrahmen“). Sonst kann eine Rechnung von ihr nur mit Bohnen bezahlt werden, die du hältst: Sie kann dich nie unter null bringen.</li>
+            <li>Nein zu sagen geschieht leise. Die absendende Person erfährt es nicht: Ihre Rechnung steht als „nicht bezahlt“, bis sie abläuft.</li>
+            <li>Eine Rechnung wartet 30 Tage ab dem Eingang bei dir und läuft dann ab. Solange sie nicht bezahlt ist, kann die absendende Person sie zurückziehen.</li>
+            <li>Die App erinnert dich nie an eine Rechnung. Eine Rechnung von jemandem, den du nie hinzugefügt, dem du nie geschrieben und mit dem du nie gehandelt hast, löst keinen Hinweis aus und erhöht keine Zahl.</li>
+            <li>Eine Rechnung von jemandem, den du blockiert hast, wird dir nie angezeigt und kann nicht bezahlt werden.</li>
+            <li>Wird eines der beiden Konten gelöscht oder aus der Community entfernt, enden die Rechnungen zwischen euch, und nichts wird bezahlt.</li>
+        </ul>
+        <h2>Limits</h2>
+        <p>Damit niemand Leute mit Rechnungen überschwemmt, kann ein Mitglied in jeweils 24 Stunden senden:</p>
+        <ul>
+            <li>10 Rechnungen;</li>
+            <li>davon 3 an Personen, mit denen es nie eine Vereinbarung abgeschlossen hat. Eine Rechnung auf einer Einladung zählt zu diesen 3.</li>
+        </ul>
+        <p>Und jederzeit:</p>
+        <ul>
+            <li>3 Rechnungen an dieselbe Person in 30 Tagen, die nicht bezahlt sind. Eine, zu der Nein gesagt wurde, zählt mit, ebenso eine zurückgezogene, damit das Limit dir nie verrät, dass eine Rechnung abgelehnt wurde.</li>
+            <li>20 versandte Rechnungen, die nicht bezahlt sind.</li>
+        </ul>
+        <p>Über einem Limit sagt der Server, wann du wieder mehr senden kannst, zum Beispiel <strong>Du hast heute 10 Rechnungen gesendet. Mehr ab 16. Nov., 14:30 UTC.</strong> Die Limits eines Betriebs sind zehnmal so hoch wie die eines Mitglieds.</p>
+        <p>Melden drei verschiedene Mitglieder innerhalb von 7 Tagen die Rechnungen einer Person, werden ihre Rechnungen angehalten: Sie kann keine senden, und keine ihrer Rechnungen kann bezahlt werden, bis die Eigentümer oder Admins die Meldungen geprüft haben. Die Eigentümer werden informiert.</p>
+        <h2>Gut zu wissen</h2>
+        <ul>
+            <li><strong>Betriebe.</strong> Ein Betrieb kann noch keine Rechnungen bezahlen, also kann ihm niemand eine schicken.</li>
+            <li><strong>Wo es Rechnungen gibt.</strong> Rechnungen brauchen Bohnen. Die globale Community und eine Community ohne Bohnen haben keine Rechnungen, und <strong>Rechnung für diese Person hinzufügen</strong> erscheint nicht.</li>
+        </ul>
+        <h2>Demnächst</h2>
+        <ul>
+            <li>Eine Rechnung an ein beliebiges Mitglied schicken, vom Profil aus oder von deiner Seite einer Dauervereinbarung.</li>
+            <li>Die Rechnungen sehen, die an dich gingen, und die, die du geschickt hast, in <strong>Deine Vereinbarungen</strong>.</li>
+            <li>Eine Rechnung bezahlen, Nein dazu sagen, ihre absendende Person blockieren oder sie melden, mit einer Zeile, die sagt, wo dein Kontostand nach dem Bezahlen läge.</li>
+            <li>Eine Zeile unter <strong>Braucht dich</strong> für eine Rechnung, die auf dich wartet.</li>
+        </ul>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="joining.html"><strong>BeanPool beitreten</strong><span>Zwei Wege: eine Community mit Einladung oder die globale Community mit 12 geheimen Wörtern oder einem Login. Beitritt anfragen und andere einladen.</span></a></li>
+            <li><a href="../standing-deals.html"><strong>Standing deals</strong><span>Paying for something by the week or the month. Each week or month is paid when it starts, nothing is held, and either of you can stop it.</span></a></li>
+            <li><a href="credit-line.html"><strong>Dein Kreditrahmen</strong><span>Wie weit du ins Minus gehen kannst und wie dieser Rahmen wächst.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>Deal Schritt für Schritt</strong><span>Von der Anfrage bis zur Zahlung, für Angebote und Gesuche, und wie man eine Bewertung abgibt.</span></a></li>
+            <li><a href="blocking.html"><strong>Jemanden blockieren</strong><span>Beiträge und Nachrichten einer Person ausblenden und dies später wieder aufheben.</span></a></li>
+            <li><a href="reporting.html"><strong>Ein Problem melden</strong><span>Den Moderatoren deiner Community einen Beitrag, ein Event, einen Puls-Beitrag, ein Projekt oder einen Betrieb melden.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/es by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facturas — BeanPool members' guide</title>
+    <meta name="description" content="Pedirle a alguien que te pague frijoles por algo. Una factura nunca se paga sola: la otra persona decide si pagar. Por ahora, una factura puede ir con una invitación.">
+    <link rel="canonical" href="https://beanpool.org/guide/es/bills">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Facturas — BeanPool members' guide">
+    <meta property="og:description" content="Pedirle a alguien que te pague frijoles por algo. Una factura nunca se paga sola: la otra persona decide si pagar. Por ahora, una factura puede ir con una invitación.">
+    <meta property="og:url" content="https://beanpool.org/guide/es/bills">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="es_ES">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">Mercado</a></p>
+        <h1>Facturas</h1>
+        <p class="lede">Pedirle a alguien que te pague frijoles por algo. Una factura nunca se paga sola: la otra persona decide si pagar. Por ahora, una factura puede ir con una invitación.</p>
+        <h2>Qué es una factura</h2>
+        <p>Una factura le pide a un miembro que te pague algunos frijoles. Dice de quién viene, para qué es y cuántos frijoles. <strong>Una factura nunca se paga sola. Nunca se toma nada por sí solo.</strong> La persona que la recibe decide si pagarla, y puede decir que no.</p>
+        <ul>
+            <li><strong>Para qué es:</strong> de 3 a 80 caracteres, con tus propias palabras.</li>
+            <li><strong>Cuántos frijoles:</strong> más de 0, y 2.000 como máximo.</li>
+            <li>No es un trato. No se guarda nada en custodia, no hay reseña, y una factura pagada no suma a la línea de crédito de nadie. La confianza y el crédito se ganan en el Mercado, con tratos.</li>
+        </ul>
+        <p>BeanPool y tu comunidad nunca envían facturas. Una factura siempre nombra al miembro que la envió.</p>
+        <h2>Las facturas en la aplicación hoy</h2>
+        <p>Por ahora, el único lugar para enviar una factura es una invitación: puedes añadir una factura para la persona que invitas (abajo). La persona que se une todavía no puede ver la factura en la aplicación, así que tampoco puede pagarla todavía. La factura la espera. Consulta «Próximamente» al final de esta página.</p>
+        <h2>Añadir una factura a una invitación</h2>
+        <ul>
+            <li>Abre <strong>Invitaciones</strong>: en el teléfono, la persona con un más arriba a la derecha; en la aplicación web, <strong>Personas</strong> y luego <strong>Invitaciones</strong>. Consulta «Unirse a BeanPool».</li>
+            <li>Bajo la nota (y bajo <strong>Avalar</strong>, si avalas a personas), toca <strong>Añadir un cobro para esa persona (opcional)</strong>. Se abren dos cuadros: <strong>¿Para qué es?</strong> y <strong>¿Cuántos frijoles?</strong></li>
+            <li>Debajo dice lo que recibirías, por ejemplo <strong>Recibes 59,10 de 60 frijoles: el 1,5% va a la comunidad.</strong>, y <strong>La persona decide si paga, cuando ya se haya unido. No se toma nada por sí solo.</strong></li>
+            <li>Toca <strong>Generar boleto</strong> (en la aplicación web, <strong>Generar nueva invitación</strong>). La factura va con la invitación solo mientras la sección desplegable está abierta: ciérrala y la invitación sale sin factura. Lo que escribiste se queda, por si la abres de nuevo.</li>
+            <li>Una factura por invitación. No se puede poner una factura en un boleto hecho sin conexión. Si no llega respuesta, la aplicación dice que no se sabe si la invitación se creó, y <strong>Vuelve a intentar con la misma factura cuando estés en línea: si se creó, recibirás esa invitación, no una segunda.</strong></li>
+            <li>En el teléfono, una invitación para un nombre de la lista de nombres no tiene sección de factura.</li>
+        </ul>
+        <p><strong>Lo que ve la persona.</strong> Cuando compartes la invitación, el mensaje dice <strong>Rob también te ha enviado una factura para pagar en frijoles cuando entres.</strong> Nunca dice cuánto. Unirse nunca muestra la factura ni la espera: nada en el proceso de unirse pregunta por ella.</p>
+        <p><strong>Mientras nadie haya usado la invitación.</strong> Bajo <strong>Pendiente</strong>, la invitación dice <strong>cobro de 60 frijoles</strong>. Si la revocas, la aplicación dice <strong>Quien tenga el enlace no podrá usarlo, y el cobro que iba con él queda retirado.</strong> Una invitación que nadie usa en sus 30 días termina, y su factura termina con ella.</p>
+        <p><strong>Cuando la persona se une.</strong> La factura es suya desde el momento en que se une con esa invitación, y espera 30 días desde ese día. Un aval en la misma invitación le da crédito, pero no puede pagar tu factura: una primera factura tuya solo puede pagarse con frijoles que la persona tenga, hasta que ustedes dos hayan terminado un trato (ver abajo).</p>
+        <h2>Pagar una factura</h2>
+        <p>Estas son las reglas que el servidor de tu comunidad aplica a cada factura.</p>
+        <ul>
+            <li>Pagar mueve los frijoles al instante y para siempre. No se puede deshacer.</li>
+            <li>La comisión comunitaria del 1,5% se descuenta de lo que recibe quien envía, como en cualquier trato. Una factura de 60 frijoles le da a quien envía 59,10, y 0,90 va a los Bienes comunes de tu comunidad.</li>
+            <li><strong>Una primera factura usa frijoles que tienes.</strong> Si quien envía y tú han terminado un trato en una publicación (pagando cualquiera de los dos), o tienen un trato permanente en marcha, puedes pagar su factura con tu línea de crédito, hasta donde tus Ofertas activas la abran (ver «Tu línea de crédito»). Si no, una factura suya solo puede pagarse con frijoles que tienes: nunca puede dejarte por debajo de cero.</li>
+            <li>Decir que no es silencioso. A quien envía no se le avisa: su factura figura como «no pagada» hasta que vence.</li>
+            <li>Una factura espera 30 días desde que te llega, y luego vence. Mientras no se pague, quien envía puede retirarla.</li>
+            <li>La aplicación nunca te recuerda una factura. Una factura de alguien a quien nunca has añadido, escrito ni con quien nunca has intercambiado no genera ninguna alerta y no suma a ningún contador.</li>
+            <li>Una factura de alguien a quien has bloqueado nunca se te muestra, y no se puede pagar.</li>
+            <li>Si una de las dos cuentas se elimina, o se retira de la comunidad, las facturas entre ustedes terminan y no se paga nada.</li>
+        </ul>
+        <h2>Límites</h2>
+        <p>Para que nadie inunde a otras personas de facturas, en cualquier periodo de 24 horas un miembro puede enviar:</p>
+        <ul>
+            <li>10 facturas;</li>
+            <li>de ellas, 3 a personas con las que nunca ha terminado un trato. Una factura en una invitación cuenta como una de estas 3.</li>
+        </ul>
+        <p>Y en cualquier momento:</p>
+        <ul>
+            <li>3 facturas a una misma persona en 30 días que no estén pagadas. Cuenta una a la que dijo que no, y también una retirada, así que el límite nunca te dice que una factura fue rechazada.</li>
+            <li>20 facturas enviadas que no estén pagadas.</li>
+        </ul>
+        <p>Si te pasas de un límite, el servidor dice cuándo puedes enviar más, por ejemplo <strong>Has enviado 10 facturas hoy. Más desde el 16 nov, 14:30 UTC.</strong> Los límites de un emprendimiento son diez veces los de un miembro.</p>
+        <p>Si tres miembros distintos denuncian las facturas de una persona en 7 días, sus facturas quedan en espera: no puede enviar ninguna, y ninguna suya se puede pagar, hasta que los propietarios o administradores hayan revisado las denuncias. Se avisa a los propietarios.</p>
+        <h2>Bueno saber</h2>
+        <ul>
+            <li><strong>Emprendimientos.</strong> Un emprendimiento aún no puede pagar facturas, así que nadie puede enviarle una.</li>
+            <li><strong>Dónde hay facturas.</strong> Las facturas necesitan frijoles. La comunidad global y una comunidad sin frijoles no tienen facturas, y <strong>Añadir un cobro para esa persona</strong> no aparece.</li>
+        </ul>
+        <h2>Próximamente</h2>
+        <ul>
+            <li>Enviar una factura a cualquier miembro, desde su perfil o desde tu lado de un trato permanente.</li>
+            <li>Ver las facturas que te enviaron y las que enviaste, en <strong>Tus tratos</strong>.</li>
+            <li>Pagar una factura, decirle que no, bloquear a quien la envió o denunciarla, con una línea que dice dónde estaría tu saldo después de pagar.</li>
+            <li>Una línea bajo <strong>Te necesita</strong> para una factura que te espera.</li>
+        </ul>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="joining.html"><strong>Unirse a BeanPool</strong><span>Dos vías: una comunidad con invitación de un miembro, o la comunidad global si está abierta, con 12 palabras secretas o un inicio de sesión. Pedir entrar e invitar a otros.</span></a></li>
+            <li><a href="../standing-deals.html"><strong>Standing deals</strong><span>Paying for something by the week or the month. Each week or month is paid when it starts, nothing is held, and either of you can stop it.</span></a></li>
+            <li><a href="credit-line.html"><strong>Tu línea de crédito</strong><span>Hasta cuánto puedes tener saldo negativo y cómo se incrementa.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>Un trato paso a paso</strong><span>Desde consultar hasta recibir el pago, para una Oferta y una Necesidad, y dejar una reseña.</span></a></li>
+            <li><a href="blocking.html"><strong>Bloquear a alguien</strong><span>Oculta las publicaciones y mensajes de alguien para no verlos, y reviértelo cuando quieras.</span></a></li>
+            <li><a href="reporting.html"><strong>Reportar un problema</strong><span>Avisa a los moderadores de tu comunidad sobre una publicación, evento, publicación del Pulso, proyecto o emprendimiento.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

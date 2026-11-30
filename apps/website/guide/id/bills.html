@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/id by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tagihan — BeanPool members' guide</title>
+    <meta name="description" content="Meminta seseorang membayarmu dengan kacang untuk sesuatu. Tagihan tidak pernah membayar dirinya sendiri; orang itu yang memilih apakah akan membayar. Untuk saat ini, tagihan bisa disertakan pada undangan.">
+    <link rel="canonical" href="https://beanpool.org/guide/id/bills">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Tagihan — BeanPool members' guide">
+    <meta property="og:description" content="Meminta seseorang membayarmu dengan kacang untuk sesuatu. Tagihan tidak pernah membayar dirinya sendiri; orang itu yang memilih apakah akan membayar. Untuk saat ini, tagihan bisa disertakan pada undangan.">
+    <meta property="og:url" content="https://beanpool.org/guide/id/bills">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="id_ID">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">Pasar</a></p>
+        <h1>Tagihan</h1>
+        <p class="lede">Meminta seseorang membayarmu dengan kacang untuk sesuatu. Tagihan tidak pernah membayar dirinya sendiri; orang itu yang memilih apakah akan membayar. Untuk saat ini, tagihan bisa disertakan pada undangan.</p>
+        <h2>Apa itu tagihan</h2>
+        <p>Tagihan meminta satu anggota membayarmu sejumlah kacang. Isinya menyebut dari siapa, untuk apa, dan berapa kacang. <strong>Tagihan tidak pernah membayar dirinya sendiri. Tidak ada yang diambil secara otomatis.</strong> Orang yang menerimanya memilih apakah akan membayar, dan boleh menolak.</p>
+        <ul>
+            <li><strong>Untuk apa:</strong> 3 sampai 80 karakter, dengan kata-katamu sendiri.</li>
+            <li><strong>Berapa kacang:</strong> lebih dari 0, dan paling banyak 2.000.</li>
+            <li>Ini bukan kesepakatan. Tidak ada yang disimpan dalam jaminan aman, tidak ada ulasan, dan tagihan yang dibayar tidak menambah batas kredit siapa pun. Kepercayaan dan kredit diperoleh di Pasar, lewat kesepakatan.</li>
+        </ul>
+        <p>BeanPool dan komunitasmu tidak pernah mengirim tagihan. Tagihan selalu menyebut nama anggota yang mengirimnya.</p>
+        <h2>Tagihan di aplikasi saat ini</h2>
+        <p>Untuk saat ini, satu-satunya tempat mengirim tagihan adalah undangan: kamu bisa menambahkan tagihan untuk orang yang kamu undang (di bawah). Orang yang bergabung belum bisa melihat tagihan itu di aplikasi, jadi belum bisa membayarnya juga. Tagihan itu menunggunya. Lihat &quot;Segera hadir&quot; di akhir halaman ini.</p>
+        <h2>Menambahkan tagihan ke undangan</h2>
+        <ul>
+            <li>Buka <strong>Undangan</strong>: di ponsel, ikon orang dengan tanda plus di kanan atas; di aplikasi web, <strong>Orang</strong>, lalu <strong>Undangan</strong>. Lihat &quot;Bergabung ke BeanPool&quot;.</li>
+            <li>Di bawah catatan (dan di bawah <strong>Jamin mereka</strong>, jika kamu penjamin), ketuk <strong>Tambahkan tagihan untuk mereka (opsional)</strong>. Dua kotak terbuka: <strong>Untuk apa?</strong> dan <strong>Berapa kacang?</strong></li>
+            <li>Di bawahnya tertulis apa yang akan kamu terima, seperti <strong>Kamu menerima 59,10 dari 60 kacang: 1,5% masuk ke komunitas.</strong>, dan <strong>Mereka memilih apakah akan membayar, setelah bergabung. Tidak ada yang diambil secara otomatis.</strong></li>
+            <li>Ketuk <strong>Buat Tiket</strong> (di aplikasi web, <strong>Buat Undangan Baru</strong>). Tagihan ikut bersama undangan hanya selama bagiannya terbuka: tutup, dan undangan pergi tanpa tagihan. Yang sudah kamu ketik tetap ada, kalau-kalau kamu membukanya lagi.</li>
+            <li>Satu tagihan per undangan. Tagihan tidak bisa dipasang pada tiket yang dibuat tanpa koneksi. Jika tidak ada balasan, aplikasi menulis tidak diketahui apakah undangan sudah dibuat, dan <strong>Coba lagi tagihan yang sama saat kamu online: jika sudah dibuat, kamu akan mendapat undangan itu, bukan yang kedua.</strong></li>
+            <li>Di ponsel, undangan untuk nama di daftar nama tidak punya bagian tagihan.</li>
+        </ul>
+        <p><strong>Yang mereka lihat.</strong> Saat kamu membagikan undangan, pesannya berbunyi <strong>Rob juga mengirimimu tagihan untuk dibayar dengan kacang setelah kamu bergabung.</strong> Pesan itu tidak pernah menyebut jumlahnya. Bergabung tidak pernah menampilkan tagihan dan tidak menunggunya: tidak ada langkah dalam bergabung yang menanyakannya.</p>
+        <p><strong>Selama belum ada yang memakai undangan.</strong> Di bawah <strong>Menunggu</strong> undangan itu berbunyi <strong>tagihan 60 kacang</strong>. Jika kamu mencabutnya, aplikasi menulis <strong>Siapa pun yang punya tautan tidak bisa memakainya, dan tagihan yang menyertainya ditarik.</strong> Undangan yang tidak dipakai siapa pun dalam 30 harinya berakhir, dan tagihannya berakhir bersamanya.</p>
+        <p><strong>Setelah mereka bergabung.</strong> Tagihan itu menjadi milik mereka sejak mereka bergabung dengan undangan tersebut, dan menunggu 30 hari dari hari itu. Jaminan pada undangan yang sama memberi mereka kredit, tetapi tidak bisa membayar tagihanmu: tagihan pertama darimu hanya bisa dibayar dengan kacang yang mereka pegang, sampai kalian berdua menyelesaikan satu kesepakatan (lihat di bawah).</p>
+        <h2>Membayar tagihan</h2>
+        <p>Ini aturan yang dijalankan server komunitasmu untuk setiap tagihan.</p>
+        <ul>
+            <li>Membayar memindahkan kacang seketika dan untuk selamanya. Tidak bisa dibatalkan.</li>
+            <li>Biaya komunitas 1,5% dipotong dari yang diterima pengirim, seperti dalam kesepakatan apa pun. Tagihan 60 kacang memberi pengirim 59,10, dan 0,90 masuk ke Sarana Bersama komunitasmu.</li>
+            <li><strong>Tagihan pertama memakai kacang yang kamu pegang.</strong> Jika kamu dan pengirim sudah menyelesaikan kesepakatan pada sebuah daftar (siapa pun yang membayar), atau sedang menjalankan kesepakatan tetap, kamu bisa membayar tagihannya dari batas kreditmu, sejauh Penawaran aktifmu membukanya (lihat &quot;Batas kreditmu&quot;). Jika tidak, tagihan darinya hanya bisa dibayar dengan kacang yang kamu pegang: tidak pernah membuatmu di bawah nol.</li>
+            <li>Menolak itu tenang. Pengirim tidak diberi tahu: tagihannya tertulis &quot;belum dibayar&quot; sampai kedaluwarsa.</li>
+            <li>Tagihan menunggu 30 hari sejak sampai kepadamu, lalu kedaluwarsa. Selama belum dibayar, pengirim bisa menariknya.</li>
+            <li>Aplikasi tidak pernah mengingatkanmu tentang tagihan. Tagihan dari seseorang yang belum pernah kamu tambahkan, kamu kirimi pesan, atau ajak bertransaksi tidak membuat pemberitahuan dan tidak menambah hitungan apa pun.</li>
+            <li>Tagihan dari orang yang kamu blokir tidak pernah ditampilkan kepadamu, dan tidak bisa dibayar.</li>
+            <li>Jika salah satu dari kalian menghapus akun, atau dikeluarkan dari komunitas, tagihan di antara kalian berakhir, dan tidak ada yang dibayar.</li>
+        </ul>
+        <h2>Batas</h2>
+        <p>Agar tidak ada yang membanjiri orang dengan tagihan, dalam 24 jam mana pun satu anggota bisa mengirim:</p>
+        <ul>
+            <li>10 tagihan;</li>
+            <li>dari itu, 3 kepada orang yang belum pernah menyelesaikan kesepakatan dengannya. Tagihan pada undangan termasuk dalam 3 itu.</li>
+        </ul>
+        <p>Dan setiap saat:</p>
+        <ul>
+            <li>3 tagihan kepada satu orang dalam 30 hari yang belum dibayar. Yang ditolak ikut dihitung, begitu juga yang ditarik, sehingga batas ini tidak pernah memberi tahu bahwa tagihan ditolak.</li>
+            <li>20 tagihan keluar yang belum dibayar.</li>
+        </ul>
+        <p>Jika melewati batas, server memberi tahu kapan kamu bisa mengirim lagi, seperti <strong>Kamu sudah mengirim 10 tagihan hari ini. Bisa lagi mulai 16 Nov, 14:30 UTC.</strong> Batas usaha sepuluh kali lipat batas anggota.</p>
+        <p>Jika tiga anggota berbeda melaporkan tagihan satu orang dalam 7 hari, tagihan orang itu ditahan: dia tidak bisa mengirimnya, dan tidak ada tagihannya yang bisa dibayar, sampai pemilik atau admin memeriksa laporan. Pemilik diberi tahu.</p>
+        <h2>Baik untuk diketahui</h2>
+        <ul>
+            <li><strong>Usaha.</strong> Usaha belum bisa membayar tagihan, jadi tidak ada yang bisa mengirimkan tagihan kepadanya.</li>
+            <li><strong>Di mana ada tagihan.</strong> Tagihan membutuhkan kacang. Komunitas global dan komunitas tanpa kacang tidak punya tagihan, dan <strong>Tambahkan tagihan untuk mereka</strong> tidak ada.</li>
+        </ul>
+        <h2>Segera hadir</h2>
+        <ul>
+            <li>Mengirim tagihan kepada anggota mana pun, dari profilnya atau dari sisimu dalam kesepakatan tetap.</li>
+            <li>Melihat tagihan yang dikirim kepadamu dan yang kamu kirim, di <strong>Kesepakatan Anda</strong>.</li>
+            <li>Membayar tagihan, menolaknya, memblokir pengirimnya, atau melaporkannya, dengan baris yang menyebut di mana saldomu setelah membayar.</li>
+            <li>Satu baris di bawah <strong>Membutuhkanmu</strong> untuk tagihan yang menunggumu.</li>
+        </ul>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="joining.html"><strong>Bergabung ke BeanPool</strong><span>Dua cara masuk: komunitas dengan undangan anggota, atau komunitas global saat terbuka dengan 12 kata rahasia atau satu akun masuk. Meminta bergabung ke komunitas, dan mengundang orang lain.</span></a></li>
+            <li><a href="../standing-deals.html"><strong>Standing deals</strong><span>Paying for something by the week or the month. Each week or month is paid when it starts, nothing is held, and either of you can stop it.</span></a></li>
+            <li><a href="credit-line.html"><strong>Batas kreditmu</strong><span>Seberapa jauh saldomu bisa di bawah nol, dan bagaimana batas ini bertambah.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>Tahapan kesepakatan</strong><span>Dari permintaan hingga pembayaran, untuk Penawaran maupun Permintaan, serta memberikan ulasan.</span></a></li>
+            <li><a href="blocking.html"><strong>Memblokir seseorang</strong><span>Sembunyikan kiriman dan pesan seseorang darimu, dan batalkan pemblokiran nanti jika diinginkan.</span></a></li>
+            <li><a href="reporting.html"><strong>Melaporkan masalah</strong><span>Beri tahu moderator komunitas tentang kiriman, acara, kiriman Kabar, proyek, atau usaha.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

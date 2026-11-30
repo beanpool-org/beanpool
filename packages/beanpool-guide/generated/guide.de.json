@@ -1,8 +1,8 @@
 {
   "schema": 2,
-  "version": 8,
+  "version": 9,
   "language": "de",
-  "hash": "31bd930763ee3b7e5aa10dcc6eb534ab7a3d55e9dd2cb8d32870bdb5847cff79",
+  "hash": "c7f8299b3230301fcc7746ea0061646a0baf581eecb397138f2d94c9ff7484a8",
   "sections": [
     {
       "id": "about",
@@ -44,6 +44,7 @@
         "your-shop",
         "my-deals",
         "a-deal-step-by-step",
+        "bills",
         "when-a-deal-goes-wrong"
       ]
     },
@@ -60,11 +61,15 @@
     {
       "id": "talk",
       "title": "Chat",
-      "summary": "Nachrichten, Gruppen und deren Chats, Leute und Freunde, Event-Chats, Stummschalten, Erwähnungen und geänderte Schlüssel.",
+      "summary": "Nachrichten, Sprachnachrichten, das Forum, Gruppen und deren Chats, Leute und Freunde, deine privaten Kontakte, Menschen aus anderen Communities, Event-Chats, Stummschalten, Erwähnungen und geänderte Schlüssel.",
       "slugs": [
         "messages",
+        "voice-messages",
+        "forum",
         "groups",
         "people",
+        "contacts",
+        "other-communities",
         "event-chat",
         "mute",
         "mentions",
@@ -74,7 +79,7 @@
     {
       "id": "pulse",
       "title": "Pulse",
-      "summary": "Was deine Nachbarn teilen, die Lern-Videos und das Hinzufügen eigener Kanäle.",
+      "summary": "Was deine Nachbarn teilen, die Videos „So funktioniert's“ und das Hinzufügen eigener Kanäle.",
       "slugs": [
         "the-pulse",
         "learn",
@@ -84,12 +89,13 @@
     {
       "id": "commons",
       "title": "Gemeingut",
-      "summary": "Entscheidungen und Abstimmungen, die gemeinsamen Bohnen, Gruppen, Betriebe und Verwalter. Umfragen und Veranstaltungen findest du im Markt.",
+      "summary": "Entscheidungen und Abstimmungen, die gemeinsamen Bohnen, deine Gruppen, Betriebe und Verwalter, und Ortswissen in Lernen. Umfragen und Veranstaltungen sind auch hier; du findest sie im Markt.",
       "slugs": [
         "decisions",
         "proposing-a-decision",
         "polls",
         "events",
+        "local-knowledge",
         "enterprises",
         "keepers",
         "commons-fund"
@@ -206,7 +212,7 @@
           "type": "ul",
           "items": [
             "Ein Geschenk kann nur aus Bohnen stammen, die du hast. Es kann dich niemals unter null bringen.",
-            "Du kannst Geschenke senden, sobald du einen Handel im Markt abgeschlossen hast. Ein Handel von nur 1 oder 2 Bohnen ist zu klein, um zu zählen.",
+            "Du kannst Geschenke senden, sobald du einen Handel im Markt abgeschlossen hast, wie klein auch immer.",
             "Geschenke haben keine Gebühr."
           ]
         },
@@ -220,7 +226,7 @@
         },
         {
           "type": "p",
-          "text": "Dein Kreditrahmen beginnt bei null. Er öffnet sich, wenn du deinen ersten Handel im Markt abschließt (ein Handel von nur 1 oder 2 Bohnen ist zu klein, um zu zählen). Jemand, den deine Community ausgewählt hat, um Neulinge zu begrüßen, kann dir auch einen kleinen Start ermöglichen, indem er für dich bürgt: 25, 50 oder 100 Bohnen."
+          "text": "Dein Kreditrahmen beginnt bei null. Er öffnet sich, wenn du deinen ersten Handel im Markt abschließt, wie klein auch immer. Jemand, den deine Community ausgewählt hat, um Neulinge zu begrüßen, kann dir auch einen kleinen Start ermöglichen, indem er für dich bürgt: 25, 50 oder 100 Bohnen."
         },
         {
           "type": "p",
@@ -242,17 +248,13 @@
         },
         {
           "type": "p",
-          "text": "Das Vertrauen legt fest, wie weit du ins Minus gehen **könntest**. Deine aktiven Angebote legen fest, wie weit du im Moment ins Minus gehen **darfst**. Du erhältst den kleineren der beiden Werte."
+          "text": "Du kannst nur so viel von deinem Kreditrahmen nutzen, wie deine aktiven Angebote öffnen. Ohne aktives Angebot ist nichts davon offen."
         },
         {
           "type": "ul",
           "items": [
-            "Keine aktiven Angebote: Du kannst nicht unter null gehen.",
-            "1 Angebot: Bis zu 200 unter null.",
-            "2 Angebote: Bis zu 500.",
-            "3 Angebote: Bis zu 1.000.",
-            "4 Angebote: Bis zu 1.500.",
-            "5 Angebote: Bis zu 2.000."
+            "Ein aktives Angebot öffnet alles, wofür Leute für dich bürgen (eine Bürgschaft, ein Geschenk an Kreditrahmen, den bekannten Kreditrahmen) und die ersten 200, die du erarbeitet hast.",
+            "Was du durch Handeln erarbeitet hast, öffnet sich in Stufen: 2 Angebote öffnen 500 davon, 3 öffnen 1.000, 4 öffnen 1.500 und 5 öffnen 2.000."
           ]
         },
         {
@@ -652,7 +654,7 @@
         },
         {
           "type": "p",
-          "text": "Ein Geschenk erfordert zwei Dinge. Du musst einen Handel im Markt abgeschlossen haben (1 oder 2 Bohnen sind zu klein, um zu zählen), und du kannst nur Bohnen verschenken, die du hast. Ein Geschenk kann dich niemals unter null bringen."
+          "text": "Ein Geschenk erfordert zwei Dinge. Du musst einen Handel im Markt abgeschlossen haben, wie klein auch immer, und du kannst nur Bohnen verschenken, die du hast. Ein Geschenk kann dich niemals unter null bringen."
         },
         {
           "type": "h2",
@@ -1004,21 +1006,21 @@
         },
         {
           "type": "h2",
-          "text": "Getting started"
+          "text": "Willkommen und die Tour"
         },
         {
           "type": "p",
-          "text": "Die Startseite eines neuen Mitglieds beginnt fast leer: eine Karte, **Erste Schritte**, zwischen **Braucht dich** und **Deine Community** (in der globalen Community bleibt **Finde deine Community** darüber). Sie besagt: „Dies ist deine Startseite. Du wählst aus, was hierher gehört. Bevor du anfängst, wirf einen einminütigen Blick auf die anderen Tabs.“"
+          "text": "Die Startseite eines neuen Mitglieds hat ihre Karten von der ersten Sekunde an (siehe unten). Die erste ist **Willkommen**, zwischen **Braucht dich** und den übrigen (in der globalen Gemeinschaft bleibt **Finde deine Community** darüber). Sie sagt, in welcher Gemeinschaft du bist und wer dich eingeladen hat, mit **Hallo sagen ›**, um einen Chat mit dieser Person zu öffnen. Wer als Eigentümer allein in einer neuen Gemeinschaft ist und von niemandem eingeladen wurde, sieht stattdessen „Du bist die erste Person hier.“, mit **Jemanden einladen ›**, wo Einladen möglich ist. **Willkommen** verschwindet, wenn die Tour beendet oder übersprungen ist, wenn du **Nicht jetzt** tippst, oder sieben Tage nach deinem Beitritt, je nachdem, was zuerst eintritt."
         },
         {
           "type": "ul",
           "items": [
-            "**Look around** startet eine kurze Tour. Eine Leiste am unteren Bildschirmrand führt die App nacheinander zu jedem Tab und erklärt in ein oder zwei Sätzen pro Schritt, wofür er da ist, mit einer Beschriftung wie **Schritt 2 von 8** darüber (die Zahl hängt von der App und den Tabs deiner Community ab). Tippe auf **Weiter**, um fortzufahren, oder auf **Überspringen**, um zu stoppen. Der Tab hinter der Leiste funktioniert wie gewohnt: Tippe auf beliebige Inhalte, oder tippe auf einen anderen Tab und die Tour folgt dir dorthin.",
-            "Der letzte Schritt kehrt zur Startseite zurück: **Add your first cards**. Tippe auf eine Karte, um sie auf die Startseite zu setzen, oder auf **More cards** für die gesamte Liste. Tippe auf **Fertig**. Wenn du nichts ausgewählt hast, beginnt die Startseite mit den üblichen fünf Karten (unten).",
-            "**Überspringen**, auf der Karte oder der Leiste, beendet die Tour. Wenn du selbst keine Karte auf die Startseite gesetzt hast, erhältst du die üblichen fünf. Wenn du dies getan hast (über **Karte hinzufügen** oder eine Auswahl im letzten Schritt der Tour), behält die Startseite die von dir gewählten Karten.",
+            "**Tour machen ›** startet eine kurze Tour. Eine Leiste am unteren Bildschirmrand führt die App nacheinander zu jedem Tab und erklärt in ein oder zwei Sätzen pro Schritt, wofür er da ist, mit einer Beschriftung wie **Schritt 2 von 8** darüber (die Zahl hängt von der App und den Tabs deiner Community ab). Tippe auf **Weiter**, um fortzufahren, oder auf **Überspringen**, um zu stoppen. Der Tab hinter der Leiste funktioniert wie gewohnt: Tippe auf beliebige Inhalte, oder tippe auf einen anderen Tab und die Tour folgt dir dorthin.",
+            "Der letzte Schritt kehrt zur Startseite zurück und sagt: „Das war die Tour. Die Startseite beginnt mit ein paar Karten. Karte hinzufügen und Anordnen findest du ganz unten.“ Tippe auf **Fertig**.",
+            "**Überspringen** in der Leiste oder **Nicht jetzt** auf **Willkommen** beendet die Tour. So oder so verschwindet **Willkommen** von der Startseite, und nichts wird hinzugefügt: Deine Karten sind schon da.",
             "Die Tour startet niemals von selbst. Wenn du die App mittendrin schließt, sagt die Karte: „Pick up the tour at step 3“.",
             "„Fertig“ oder „Überspringen“ wird in deinem Konto gespeichert, sodass die Karte auf deinen anderen Telefonen oder Browsern nicht wieder erscheint. Um die Tour erneut zu sehen, tippe oben auf **?** und auf **Tour erneut machen**.",
-            "Wenn du deine Startseite vor der Einführung der Tour eingerichtet hattest, ändert sich für dich nichts. **Erste Schritte** befindet sich in **Karte hinzufügen**, unter **Erste Schritte**, falls du sie haben möchtest."
+            "Wenn du deine Startseite vor der Einführung der Tour eingerichtet hattest, ändert sich für dich nichts."
           ]
         },
         {
@@ -1038,7 +1040,7 @@
         },
         {
           "type": "p",
-          "text": "Auf dem Smartphone und in der Web-App ist deine Startseite eine Liste von Karten, die du auswählst. Nach der Tour sind die üblichen fünf: **Erste Schritte**, **Tipps**, **Neu auf dem Markt** (**In deiner Nähe** in der globalen Community), **Demnächst** und **Aus deiner Community**. **Was interessiert dich?** und **Dein Weg zurück ins Konto** kommen ebenfalls hinzu und erscheinen nur, wenn sie etwas mitzuteilen haben. **Braucht dich** ist immer ganz oben und **Deine Community** immer ganz unten."
+          "text": "Auf dem Smartphone und in der Web-App ist deine Startseite eine Liste von Karten, die du auswählst. Die Startseite eines neuen Mitglieds beginnt mit dieser Liste, in dieser Reihenfolge: **Willkommen**, **Dein Weg zurück ins Konto**, **Neu auf dem Markt** (**In deiner Nähe** in der globalen Gemeinschaft), **Erste Schritte**, **Was interessiert dich?**, **Demnächst**, **Der Puls**, **Deine Bohnen**, **In deiner Nähe gesucht**, **Deine Vereinbarungen**, **Deine Gruppen**, **Entscheiden**, **Aus deiner Community**, **Neu beigetreten**, **Tipps** und **Sonne und Mond**. Jede Karte erscheint nur, solange sie etwas zu sagen hat. Am ersten Tag siehst du also einige davon, und die anderen erscheinen an ihrem Platz, sobald sie etwas haben. In der globalen Gemeinschaft gibt es kein **Deine Bohnen**, **Deine Vereinbarungen** oder **Entscheiden**. **Braucht dich** steht immer oben und **Deine Community** immer unten. Die Web-App stellt dieselbe Reihenfolge in ihre Spalten."
         },
         {
           "type": "ul",
@@ -1049,7 +1051,7 @@
             "**Sonne und Mond** fragt vor dem Hinzufügen, welcher Ort verwendet werden soll: **Deine Community** (die übliche Wahl) oder **Deine Gegend**.",
             "Eine Startseite fasst höchstens 24 Karten. Wenn sie voll ist, weist die Liste darauf hin, und du entfernst eine Karte, um eine andere hinzuzufügen.",
             "Deine Karten werden in deinem Konto gespeichert, sodass sie dir auf deine anderen Telefone und Browser folgen. Wenn der Server deiner Community noch nicht aktualisiert wurde, bleiben sie auf diesem Smartphone oder in diesem Browser, und **Startseite bearbeiten** meldet: „Der Server deiner Community benötigt ein Update, bevor deine Karten auf andere Geräte synchronisiert werden.“ Sie werden jedes Mal neu übertragen, wenn du die Startseite öffnest.",
-            "Wenn du vor dieser Änderung bereits Karten verschoben oder ausgeblendet hattest, behält deine Startseite deine Reihenfolge bei, ohne die ausgeblendeten Karten. Wenn nicht, siehst du **Erste Schritte** für sich allein, und **Überspringen** oder **Fertig** bei der Tour gibt dir die fünf Karten oder die von dir ausgewählten Karten (siehe oben). Wenn du vor mehr als einer Woche beigetreten bist, informiert dich die Startseite beim ersten Öffnen unter **Erste Schritte** einmalig: „Die Startseite beginnt jetzt mit weniger Karten. Karte hinzufügen bringt die restlichen zurück.“"
+            "Wenn du vor dieser Änderung bereits Karten verschoben oder ausgeblendet hattest, behält deine Startseite deine Reihenfolge bei, ohne die ausgeblendeten Karten. Wenn nicht, siehst du die Liste oben."
           ]
         },
         {
@@ -1086,9 +1088,9 @@
             "**Eine gespeicherte Suche:** Einträge, die zu Begriffen passen, die du auswählst. Du kannst bis zu fünf haben. Ihre erste Zeile enthält deine Suchbegriffe und die Entfernung, wie etwa „Eier · innerhalb von 5 km“. Danach folgen bis zu vier Einträge, von denen jeder den Eintrag öffnet; **Mehr anzeigen** öffnet den Markt, wobei deine Suchbegriffe bereits in der Suche stehen. Sie findet das, was die Suche des Markts findet, sodass „Eier“ auch Einträge mit ähnlich bedeutenden Worten findet. Wenn nichts passt, wird dies mitgeteilt, etwa „Derzeit keine Eier innerhalb von 5 km“. Eine Suche, die du gerade ohne Internetverbindung hinzugefügt oder geändert hast, besagt „Wird angezeigt, sobald deine Community antwortet“, bis der Server deiner Community antwortet. Um die Begriffe zu ändern, tippe auf **…** und dann auf **Einstellungen…**: Die Karte bleibt an ihrem Platz.",
             "**Deine Gruppen:** Deine Gruppen und Chats mit der Anzahl ungelesener Nachrichten.",
             "**Neu beigetreten:** Personen, die diese Woche beigetreten sind. In einer lokalen Community zeigt sie Namen und Gesichter. In der globalen Community zeigt sie nur eine Anzahl nach Region und keine Namen.",
-            "**Puls:** Beiträge, die von Nachbarn aus externen Kanälen wie YouTube und Blogs geteilt wurden, mit favorisierten Kategorien zuerst. Tippe auf **Alle anzeigen**, um Pulse zu öffnen.",
+            "**Der Puls:** Beiträge, die Nachbarn von externen Kanälen wie YouTube und Blogs teilen, die mit einem Stern markierten Kategorien zuerst. Er zeigt bis zu drei Beiträge der letzten Woche, und keinen, wenn nichts geteilt wurde. In der Web-App hat jeder sein Vorschaubild, seinen Titel, wer ihn geteilt hat und wann; auf breiten Kacheln (ab 480 px) als Kacheln, zwei pro Reihe. Tippe auf **Alle ansehen**, um den Puls zu öffnen. Auf der Startseite eines neuen Mitglieds steht er nach **Demnächst**.",
             "**Sonne und Mond:** Der heutige Mond sowie der heutige Sonnenaufgang und Sonnenuntergang in einer Zeile, wie etwa „🌔 Waxing gibbous, 72% · Sunrise 6:12 · Sunset 17:48“. Dein Smartphone oder Browser berechnet dies selbst: Die Karte fragt nichts beim Server deiner Community ab. Sie verwendet den Ort deiner Community, gerundet auf etwa einen Kilometer, oder deine Gegend, wo deine Community keinen Ort hat (in der globalen Community ist es immer deine Gegend). In der globalen Community kann das Smartphone auch den letzten bekannten Standort nutzen, aber nur, wenn du der App bereits erlaubt hast, deinen Standort zu verwenden: Sie fragt niemals ungefragt. Wenn du deinen Ort in **Finde deine Community** eingegeben hast, verwendet das Smartphone stattdessen diesen. Um deine Gegend auch dort zu nutzen, wo deine Community einen Ort hat, tippe auf **…**, dann auf **Einstellungen…** und wähle **Deine Gegend**. Die Zeiten richten sich nach der Uhr deines eigenen Smartphones oder Computers, sodass du sie auf Reisen in deiner eigenen Zeit siehst. Der Mond wird so dargestellt, wie er von dieser Seite des Äquators aus aussieht. Wo die Sonne heute nicht auf- oder untergeht, wird dies angegeben, wie etwa „Sonne den ganzen Tag über dem Horizont“ oder „Heute kein Sonnenuntergang“. Wenn kein Ort bekannt ist, wird die Karte nicht angezeigt, und **Startseite bearbeiten** meldet: „Derzeit nichts anzuzeigen: kein Ort bekannt.“ Ein Screenreader liest dies in Worten vor, wie etwa „Mond zunehmend, zu 72 Prozent beleuchtet. Sonnenaufgang 6:12 Uhr. Sonnenuntergang 17:48 Uhr.“",
-            "**Deine Bohnen:** Dein Kontostand und Kreditrahmen (Verfügungsrahmen). Nicht in der globalen Community. Dort zeigt das Smartphone stattdessen eine Beispielkarte: Was Bohnen in einer lokalen Community bewirken, und **Beispiel-Hauptbuch ansehen**. Sie erscheint, sobald die Tour abgeschlossen oder übersprungen wurde (solange **Erste Schritte** aktiv ist, zeigt der Schritt „Buch“ der Tour das Beispiel), und bleibt erhalten, bis du auf **Diese Karte ausblenden** tippst, selbst nachdem **Erste Schritte** verschwunden ist.",
+            "**Deine Bohnen:** Dein Kontostand und Kreditrahmen (Verfügungsrahmen). Nicht in der globalen Community. Dort zeigt das Smartphone stattdessen eine Beispielkarte: Was Bohnen in einer lokalen Community bewirken, und **Beispiel-Hauptbuch ansehen**. Sie erscheint, sobald die Tour abgeschlossen oder übersprungen wurde (solange **Willkommen** aktiv ist, zeigt der Schritt „Buch“ der Tour das Beispiel), und bleibt erhalten, bis du auf **Diese Karte ausblenden** tippst, selbst nachdem **Erste Schritte** verschwunden ist.",
             "**Aus deiner Community:** Ankündigungen und Mitteilungen von den Admins deiner Community.",
             "**Lass deine Community wachsen:** Lässt dich nach deinem ersten Angebot neue Mitglieder einladen, sofern Einladungen aktiviert sind. Nicht in der globalen Community. Auf dem Smartphone, wo nur die Admins einladen, wird sie nur für Eigentümer oder Admins angezeigt. In der Web-App wird sie dort überhaupt nicht angezeigt.",
             "**Deine Community:** Die letzte Karte, betitelt mit dem Namen deiner Community (**Die weltweite Community** in der globalen Community). Sie zeigt die Mitgliederzahl und die Transaktionen in diesem Monat; in der globalen Community die Mitglieder und wie viele Communities gelistet sind. Sie bietet **Karte hinzufügen** und **Startseite bearbeiten**. Diese Karte bleibt ganz unten und kann weder verschoben noch entfernt werden."
@@ -1096,7 +1098,7 @@
         },
         {
           "type": "p",
-          "text": "Auf dem Smartphone fragt eine Karte über all diesen, wenn deine Community an eine neue Adresse umgezogen ist, ob diese verwendet werden soll: siehe „Wenn deine Community an eine neue Adresse umzieht“ in „Mehr als eine Community“."
+          "text": "Auf dem Telefon sagt eine Zeile über all diesen einmal Bescheid, wenn dein Telefon von selbst zu einer anderen Adresse deiner Community gewechselt ist (aber nicht, wenn es zur Hauptadresse zurückkehrt): siehe „Wenn deine Community ihre Adresse ändert“ in „Mehrere Communitys“."
         },
         {
           "type": "h2",
@@ -1109,7 +1111,7 @@
         {
           "type": "ul",
           "items": [
-            "**Braucht dich**, **Erste Schritte** und **Deine Community**. **Erste Schritte** hat stattdessen **Überspringen**.",
+            "**Braucht dich**, **Willkommen** und **Deine Community**. **Willkommen** hat stattdessen **Nicht jetzt**.",
             "**Dein Weg zurück ins Konto**, auf dem Smartphone. Sie hat ein eigenes **✕**.",
             "**Finde deine Community**, während deiner ersten 30 Tage in der globalen Community."
           ]
@@ -1149,7 +1151,7 @@
             "**＋ Karte hinzufügen** steht an erster Stelle. Sie öffnet dieselbe Liste wie **Karte hinzufügen** auf der Startseite.",
             "Dann folgen die Karten auf deiner Startseite in deiner Reihenfolge. Jede hat Auf- und Ab-Pfeile sowie ihr eigenes **…** (Einstellungen…, Nach oben verschieben, Nach unten verschieben, Entfernen). Eine gespeicherte Suche wird mit ihren Suchbegriffen aufgeführt sowie mit **Angebote** oder **Gesuche**, wenn sie nur nach einem von beiden sucht, wie etwa „Eier“ oder „Gesuche · Eier“, sodass zwei Suchen zwei verschiedene Zeilen bilden.",
             "Eine Karte, die im Moment nichts anzuzeigen hat, meldet **Derzeit nichts anzuzeigen**. **Tipps** meldet **Alle Tipps gesehen**, sobald du jeden Tipp gesehen hast, und **Sonne und Mond** meldet **Derzeit nichts anzuzeigen: kein Ort bekannt.**, solange kein Ort als Ausgangspunkt vorhanden ist.",
-            "Tippe auf **Auf Standard zurücksetzen**, um zu den üblichen fünf Karten zurückzukehren.",
+            "Unter der letzten Karte setzt **Auf Standard zurücksetzen** die Liste wieder ein, mit der ein neues Mitglied beginnt (ohne **Willkommen**); danach folgen die Karten, die du selbst angelegt hast, etwa eine gespeicherte Suche, ein Chat oder **Deine Werkzeuge**, in deiner Reihenfolge. Die Startseite meldet „Die Startseite ist wieder wie am Anfang.“ mit **Rückgängig**, womit du die Startseite von vorher zurückbekommst.",
             "Es gibt keine Schalter und keine versteckte Liste: Eine Karte, die du entfernt hast, befindet sich in **Karte hinzufügen**.",
             "Es werden sowohl auf dem Smartphone als auch in der Web-App nur die Karten aufgeführt, die deine Community anzeigen kann. Beispielsweise enthält die Liste der globalen Community weder **Deine Bohnen** noch **Deine Vereinbarungen**: Dort zeigen das Buch und **Meine Deals** stattdessen Beispiele aus einer lokalen Community.",
             "**Braucht dich** bleibt immer ganz oben, und **Deine Community** bleibt immer ganz unten.",
@@ -1235,7 +1237,7 @@
         },
         {
           "type": "p",
-          "text": "Keine Einladung, aber eine Community in deiner Nähe? Tritt der globalen Community bei und bitte dann diese Community um Aufnahme: Jedes ihrer Mitglieder kann dich hereinlassen, oder in einer Community, in der nur die Admins einladen, deren Admins. Siehe „Community in deiner Nähe finden“."
+          "text": "Keine Einladung, aber eine Community in deiner Nähe? Tritt der globalen Community bei und bitte dann diese Community um Aufnahme: Jedes ihrer Mitglieder kann dich hereinlassen, oder in einer Community, in der nur die Admins einladen, deren Admins. Schon anderswo Mitglied und von der **Startseite** der Web-App aus gefragt? Auch deren Wartekarte hat **Benachrichtige mich, wenn sie antworten**, und ein Ja erscheint in der Glocke. Siehe „Community in deiner Nähe finden“."
         },
         {
           "type": "p",
@@ -1538,6 +1540,24 @@
         {
           "type": "p",
           "text": "Du bleibst weiterhin Mitglied der globalen Community und kannst zwischen ihnen wechseln: Siehe „Mehr als eine Community“."
+        },
+        {
+          "type": "h2",
+          "text": "In der Web-App"
+        },
+        {
+          "type": "p",
+          "text": "Du kannst auch über die Karte **Finde deine Community** auf der **Startseite** der Web-App fragen und dort warten."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Während du wartest, hat die Wartekarte **Benachrichtige mich, wenn sie antworten**. Tippe auf **Benachrichtigen**, und dein Browser fragt dich zuerst; dann **Wir benachrichtigen dich hier, wenn {name} antwortet.** Die Community, die du gefragt hast, benachrichtigt diesen Browser selbst, auch bei geschlossener Seite, und sonst nichts. Die Community, in der du bist, behält nichts von deiner Anfrage.",
+            "Auf einem iPhone geht das nur vom Home-Bildschirm aus, und die Karte sagt, wie. Wo ein Browser nicht benachrichtigt werden kann, sagt die Karte das, auf einem Smartphone mit **App herunterladen** zuerst; die Startseite prüft weiter alle paar Minuten auf die Antwort, solange sie offen ist.",
+            "Tippst du auf die Benachrichtigung, öffnet sich die **Startseite** bei dieser Community auf der Karte, mit **Teilnehmen** und ihrem Namen. Eine Benachrichtigung, die nicht von dieser Community kam, öffnet nichts und sagt das.",
+            "Die Glocke oben zeigt auch **🎉 {name} hat zugestimmt.**, bis du sie oder **Teilnehmen** antippst. Antippen öffnet dieselbe Stelle.",
+            "**Teilnehmen** öffnet die Seite der Community in diesem Browser und bringt dein Konto mit: dieselben 12 Wörter. Wenn deine Anfrage beantwortet und verwendet, abgebrochen oder nicht mehr offen ist, wird dieser Browser nicht mehr benachrichtigt."
+          ]
         },
         {
           "type": "h2",
@@ -2630,19 +2650,17 @@
         },
         {
           "type": "h2",
-          "text": "Wenn deine Community an eine neue Adresse umzieht"
+          "text": "Wenn deine Community ihre Adresse ändert"
         },
         {
           "type": "p",
-          "text": "Eine Community kann an eine neue Adresse umziehen: beispielsweise von der Nummer ihres Servers (wie etwa 203.0.113.5) zu einem Namen. Auf dem Telefon zeigt die Startseite dann ganz oben eine Karte an: **Diese Community ist auch unter beans.example.org erreichbar. Diese Adresse ab jetzt nutzen?** Sie erscheint erst, nachdem dein Telefon beim Server der Community überprüft hat, dass die neue Adresse dieselbe Community ist."
+          "text": "Eine Community kann unter mehr als einer Adresse antworten, und ihre Eigentümer legen fest, welche ihre Hauptadresse ist."
         },
         {
           "type": "ul",
           "items": [
-            "Tippe auf **Neue Adresse verwenden**. Dein Telefon wechselt dorthin mit allem, was es für diese Community aufbewahrt, einschließlich deiner Nachrichten, und öffnet die Community erneut, genau wie beim Wechseln.",
-            "Tippe auf **Nicht jetzt**, und die Karte fragt in 7 Tagen erneut nach. Dein Telefon zieht niemals von selbst um.",
-            "Wenn die neue Adresse als andere Community antwortet, meldet die App: **Dieses Telefon bleibt wie es ist** und behält die bisherige Adresse. Kann die Überprüfung nicht durchgeführt werden, heißt es: **Es wurde nichts geändert. Bitte versuche es bald erneut.**",
-            "Wenn die alte Adresse nicht mehr antwortet, bevor dein Telefon von der neuen erfahren hat, kann nichts deinem Telefon mitteilen, wohin die Community gezogen ist. Frage ihre Eigentümer nach der neuen Adresse, tippe dann auf die Bohne, danach auf **Community hinzufügen** und gib sie dort ein."
+            "**Auf dem Telefon musst du nichts tun.** Dein Telefon prüft die Adressen deiner Community von selbst und wechselt zur Hauptadresse, sobald diese mit dem eigenen Schlüssel deiner Community geantwortet hat. Antwortet die Adresse, die dein Telefon nutzt, nicht mehr oder nicht mehr als deine Community, nutzt es eine andere Adresse, die mit diesem Schlüssel geantwortet hat, und kehrt zurück, sobald die Hauptadresse wieder antwortet. Die Startseite sagt das einmal in einer Zeile. Hat keine so geantwortet, bleibt es, wo es ist. Sonst ändert sich nichts, auch nicht an deinen Nachrichten.",
+            "**In der Web-App** gehört deine Anmeldung zu der Adresse, die du geöffnet hast. Darum bleibt die Web-App dort und funktioniert weiter. Eine unauffällige Zeile oben nennt die Hauptadresse. Tippe auf **Dort öffnen**, um dorthin zu gehen, und melde dich dort mit **Diesen Browser vom Telefon aus verknüpfen** an, oder mit deiner Anmeldung oder deinen 12 Wörtern."
           ]
         },
         {
@@ -2916,6 +2934,18 @@
             "Das Smartphone zeigt daraufhin **vier Ziffern** an. Gib diese auf dem Computer ein und drücke auf **Bestätigen**. Dein Konto gelangt erst danach auf den Computer. Drei falsche Versuche und es wird nichts gesendet: Erstelle einen neuen Code. Lies die Ziffern niemals laut vor und sende sie niemandem.",
             "Wenn das Smartphone meldet, dass seine App zu alt ist, aktualisiere die BeanPool-App darauf und scanne dann einen neuen Code."
           ]
+        },
+        {
+          "type": "h2",
+          "text": "Benachrichtigungen"
+        },
+        {
+          "type": "p",
+          "text": "Die Web-App kann dir sagen, was passiert ist, wie das Smartphone: dieselben Hinweise, mit denselben Schaltern. Schalte sie in den **Einstellungen** ein, dann **Benachrichtigungen**, in der ersten Zeile, **Auf diesem Gerät**. Dein Browser fragt dich zuerst, bei diesem Tippen. Der Browser eines Computers wird benachrichtigt, solange er läuft, Safari auf einem Mac und der Browser eines Smartphones auch geschlossen, und ein iPhone nur vom Home-Bildschirm aus. Wo ein Browser nicht benachrichtigt werden kann, listet die Glocke oben trotzdem, was passiert ist, und im Browser eines Smartphones steht **App herunterladen** an erster Stelle. Siehe „Benachrichtigungen“."
+        },
+        {
+          "type": "p",
+          "text": "Hast du eine andere Community gebeten, dich aufzunehmen, über die Karte **Finde deine Community** auf der **Startseite**? Deren Wartekarte hat **Benachrichtige mich, wenn sie antworten**, und diese Community teilt diesem Browser ihre Antwort selbst mit. Tippst du auf die Benachrichtigung oder auf **🎉 {name} hat zugestimmt.** in der Glocke, öffnet sich die **Startseite** bei dieser Community, mit **Teilnehmen**. Siehe „Community in deiner Nähe finden“."
         },
         {
           "type": "h2",
@@ -3543,6 +3573,158 @@
       ]
     },
     {
+      "slug": "bills",
+      "title": "Rechnungen",
+      "summary": "Jemanden bitten, dir für etwas Bohnen zu zahlen. Eine Rechnung bezahlt sich nie von selbst: Die andere Person entscheidet, ob sie zahlt. Vorerst kann eine Rechnung zu einer Einladung gehören.",
+      "sourceHash": "c53eee0e25384e01",
+      "source-hash": "c53eee0e25384e01",
+      "section": "market",
+      "related": [
+        "joining",
+        "standing-deals",
+        "credit-line",
+        "a-deal-step-by-step",
+        "blocking",
+        "reporting"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Was eine Rechnung ist"
+        },
+        {
+          "type": "p",
+          "text": "Eine Rechnung bittet ein Mitglied, dir einige Bohnen zu zahlen. Sie sagt, von wem sie kommt, wofür sie ist und wie viele Bohnen. **Eine Rechnung bezahlt sich nie von selbst. Es wird nie etwas von selbst abgebucht.** Die Person, an die sie geht, entscheidet, ob sie zahlt, und kann Nein sagen."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Wofür sie ist:** 3 bis 80 Zeichen, in deinen eigenen Worten.",
+            "**Wie viele Bohnen:** mehr als 0, höchstens 2.000.",
+            "Sie ist keine Vereinbarung. Es wird nichts treuhänderisch gehalten, es gibt keine Bewertung, und eine bezahlte Rechnung erhöht niemandes Kreditrahmen. Vertrauen und Kredit werden auf dem Markt verdient, in Vereinbarungen."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "BeanPool und deine Community schicken nie Rechnungen. Eine Rechnung nennt immer das Mitglied, das sie geschickt hat."
+        },
+        {
+          "type": "h2",
+          "text": "Rechnungen in der App heute"
+        },
+        {
+          "type": "p",
+          "text": "Vorerst ist der einzige Ort, eine Rechnung zu schicken, eine Einladung: Du kannst für die Person, die du einlädst, eine Rechnung hinzufügen (unten). Wer beitritt, kann die Rechnung in der App noch nicht sehen und sie deshalb auch noch nicht bezahlen. Sie wartet auf die Person. Siehe „Demnächst“ am Ende dieser Seite."
+        },
+        {
+          "type": "h2",
+          "text": "Eine Rechnung zu einer Einladung hinzufügen"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Öffne **Einladungen**: auf dem Telefon die Person mit dem Plus oben rechts; in der Web-App **Personen**, dann **Einladungen**. Siehe „BeanPool beitreten“.",
+            "Unter der Notiz (und unter **Bürgen**, wenn du bürgst) tippst du auf **Rechnung für diese Person hinzufügen (optional)**. Zwei Felder öffnen sich: **Wofür ist sie?** und **Wie viele Bohnen?**",
+            "Darunter steht, was du erhalten würdest, zum Beispiel **Du erhältst 59,10 von 60 Bohnen: 1,5 % gehen an die Community.**, und **Die Person entscheidet, ob sie zahlt, sobald sie beigetreten ist. Es wird nichts von selbst abgebucht.**",
+            "Tippe auf **Ticket erstellen** (in der Web-App **Neue Einladung erstellen**). Die Rechnung geht nur mit der Einladung mit, solange der ausklappbare Bereich offen ist: Schließe ihn, und die Einladung geht ohne Rechnung raus. Was du eingetippt hast, bleibt, falls du ihn wieder öffnest.",
+            "Eine Rechnung pro Einladung. Zu einem Ticket, das ohne Verbindung erstellt wurde, kann keine Rechnung gehören. Kommt keine Antwort zurück, sagt die App es sei nicht bekannt, ob die Einladung erstellt wurde, und **Versuche dieselbe Rechnung erneut, wenn du online bist: Wurde sie erstellt, bekommst du diese Einladung, keine zweite.**",
+            "Auf dem Telefon hat eine Einladung für einen Namen aus der Namensliste keinen Rechnungsbereich."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Was die Person sieht.** Wenn du die Einladung teilst, steht in der Nachricht **Rob hat dir auch eine Rechnung geschickt, die du in Bohnen zahlen kannst, sobald du dabei bist.** Wie viel, steht nie dort. Der Beitritt zeigt die Rechnung nie und wartet nie auf sie: Nichts im Beitritt fragt danach."
+        },
+        {
+          "type": "p",
+          "text": "**Solange niemand die Einladung benutzt hat.** Unter **Ausstehend** steht bei der Einladung **Rechnung 60 Bohnen**. Wenn du sie widerrufst, sagt die App **Wer den Link hat, kann ihn nicht benutzen, und die Rechnung, die dazugehörte, ist zurückgezogen.** Eine Einladung, die in ihren 30 Tagen niemand benutzt, endet, und ihre Rechnung endet mit ihr."
+        },
+        {
+          "type": "p",
+          "text": "**Sobald die Person beigetreten ist.** Die Rechnung gehört ihr ab dem Moment, in dem sie mit dieser Einladung beitritt, und wartet 30 Tage ab diesem Tag. Eine Bürgschaft auf derselben Einladung gibt ihr Kredit, kann aber deine Rechnung nicht bezahlen: Eine erste Rechnung von dir kann nur mit Bohnen bezahlt werden, die die Person hält, bis ihr beide eine Vereinbarung abgeschlossen habt (siehe unten)."
+        },
+        {
+          "type": "h2",
+          "text": "Eine Rechnung bezahlen"
+        },
+        {
+          "type": "p",
+          "text": "Das sind die Regeln, die der Server deiner Community für jede Rechnung einhält."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Bezahlen bewegt die Bohnen sofort und endgültig. Es lässt sich nicht rückgängig machen.",
+            "Die Community-Gebühr von 1,5 % wird von dem abgezogen, was die absendende Person erhält, wie bei jeder Vereinbarung. Eine Rechnung über 60 Bohnen gibt der absendenden Person 59,10, und 0,90 gehen an das Gemeingut deiner Community.",
+            "**Eine erste Rechnung nutzt Bohnen, die du hältst.** Wenn du und die absendende Person eine Vereinbarung zu einem Eintrag abgeschlossen habt (egal wer von euch zahlt) oder eine Dauervereinbarung läuft, kannst du ihre Rechnung mit deinem Kreditrahmen bezahlen, soweit deine aktiven Angebote ihn öffnen (siehe „Dein Kreditrahmen“). Sonst kann eine Rechnung von ihr nur mit Bohnen bezahlt werden, die du hältst: Sie kann dich nie unter null bringen.",
+            "Nein zu sagen geschieht leise. Die absendende Person erfährt es nicht: Ihre Rechnung steht als „nicht bezahlt“, bis sie abläuft.",
+            "Eine Rechnung wartet 30 Tage ab dem Eingang bei dir und läuft dann ab. Solange sie nicht bezahlt ist, kann die absendende Person sie zurückziehen.",
+            "Die App erinnert dich nie an eine Rechnung. Eine Rechnung von jemandem, den du nie hinzugefügt, dem du nie geschrieben und mit dem du nie gehandelt hast, löst keinen Hinweis aus und erhöht keine Zahl.",
+            "Eine Rechnung von jemandem, den du blockiert hast, wird dir nie angezeigt und kann nicht bezahlt werden.",
+            "Wird eines der beiden Konten gelöscht oder aus der Community entfernt, enden die Rechnungen zwischen euch, und nichts wird bezahlt."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Limits"
+        },
+        {
+          "type": "p",
+          "text": "Damit niemand Leute mit Rechnungen überschwemmt, kann ein Mitglied in jeweils 24 Stunden senden:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "10 Rechnungen;",
+            "davon 3 an Personen, mit denen es nie eine Vereinbarung abgeschlossen hat. Eine Rechnung auf einer Einladung zählt zu diesen 3."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Und jederzeit:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "3 Rechnungen an dieselbe Person in 30 Tagen, die nicht bezahlt sind. Eine, zu der Nein gesagt wurde, zählt mit, ebenso eine zurückgezogene, damit das Limit dir nie verrät, dass eine Rechnung abgelehnt wurde.",
+            "20 versandte Rechnungen, die nicht bezahlt sind."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Über einem Limit sagt der Server, wann du wieder mehr senden kannst, zum Beispiel **Du hast heute 10 Rechnungen gesendet. Mehr ab 16. Nov., 14:30 UTC.** Die Limits eines Betriebs sind zehnmal so hoch wie die eines Mitglieds."
+        },
+        {
+          "type": "p",
+          "text": "Melden drei verschiedene Mitglieder innerhalb von 7 Tagen die Rechnungen einer Person, werden ihre Rechnungen angehalten: Sie kann keine senden, und keine ihrer Rechnungen kann bezahlt werden, bis die Eigentümer oder Admins die Meldungen geprüft haben. Die Eigentümer werden informiert."
+        },
+        {
+          "type": "h2",
+          "text": "Gut zu wissen"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Betriebe.** Ein Betrieb kann noch keine Rechnungen bezahlen, also kann ihm niemand eine schicken.",
+            "**Wo es Rechnungen gibt.** Rechnungen brauchen Bohnen. Die globale Community und eine Community ohne Bohnen haben keine Rechnungen, und **Rechnung für diese Person hinzufügen** erscheint nicht."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Demnächst"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Eine Rechnung an ein beliebiges Mitglied schicken, vom Profil aus oder von deiner Seite einer Dauervereinbarung.",
+            "Die Rechnungen sehen, die an dich gingen, und die, die du geschickt hast, in **Deine Vereinbarungen**.",
+            "Eine Rechnung bezahlen, Nein dazu sagen, ihre absendende Person blockieren oder sie melden, mit einer Zeile, die sagt, wo dein Kontostand nach dem Bezahlen läge.",
+            "Eine Zeile unter **Braucht dich** für eine Rechnung, die auf dich wartet."
+          ]
+        }
+      ]
+    },
+    {
       "slug": "when-a-deal-goes-wrong",
       "title": "Wenn ein Deal scheitert",
       "summary": "Einen Deal abbrechen und was passiert, wenn ihr euch nicht einig werdet.",
@@ -3935,7 +4117,7 @@
           "type": "ul",
           "items": [
             "Aus einem Profil: Öffne das Profil der Person und tippe auf **Nachricht**. Dort kannst du sie auch als Freund hinzufügen.",
-            "Aus dem **Chat**: Tippe auf die Stift-Schaltfläche und suche die Person nach Namen. In der weltweiten Gemeinschaft listet „Neue Nachricht“ die Personen auf, mit denen du gehandelt hast, sowie deine Freunde. Um andere zu finden, gib mindestens 2 Buchstaben ihres Namens ein.",
+            "Aus dem **Chat**: Tippe auf die Stift-Schaltfläche und suche die Person nach Namen. In der weltweiten Gemeinschaft listet „Neue Nachricht“ die Personen auf, mit denen du gehandelt hast, sowie deine Freunde. Um andere zu finden, gib mindestens 2 Buchstaben ihres Namens ein. Wie du jemandem schreibst, der zu einer anderen Community gehört, steht unter „Menschen aus anderen Communities“.",
             "Aus der Mitgliederliste: **Chat**, dann **Personen**, und tippe auf 💬 neben dem Namen eines Mitglieds unter **Community** oder **Freunde**.",
             "Aus einem Beitrag: Tippe auf **Nachricht** und den Namen der Person."
           ]
@@ -4051,12 +4233,336 @@
       ]
     },
     {
+      "slug": "voice-messages",
+      "title": "Sprachnachrichten",
+      "summary": "Nimm eine Nachricht auf, statt sie zu tippen, in einem Chat mit einer Person oder im verschlüsselten Chat einer Gruppe. Wo du eine senden kannst, Zuhören, wie lange der Server sie aufbewahrt und was privat bleibt.",
+      "help": "Halte das Mikrofon zum Aufnehmen und lass zum Senden los. Nach links wischen bricht ab, nach oben sperrt. Bis zu 3 Minuten. Der Server behält sie 30 Tage.",
+      "sourceHash": "2d16565dd0af8fbe",
+      "source-hash": "2d16565dd0af8fbe",
+      "section": "talk",
+      "related": [
+        "messages",
+        "groups",
+        "reporting",
+        "notifications",
+        "privacy",
+        "forum"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Wo du eine senden kannst"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**In einem Chat mit einer Person**, sobald es ein gewöhnlicher Chat ist: nicht, solange deine erste Nachricht noch eine Nachrichtenanfrage ist.",
+            "**Im Chat einer Gruppe**, wo er Ende-zu-Ende verschlüsselt ist.",
+            "Auf dem Telefon und in der Web-App in Chrome, Edge und Safari."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "In Event-Chats oder Betriebs-Chats (die der Server der Community lesen kann), in einer Nachrichtenanfrage, im Forum oder in einem Chat mit jemandem aus einer anderen Community können keine Sprachnachrichten gesendet werden. Das Mikrofon erscheint nur dort, wo der Server deiner Community Sprachnachrichten annimmt: Ein älterer Server tut das nicht, und dann gibt es kein Mikrofon. Wenn sich das ändert, während du aufnimmst, bleibt die Aufnahme erhalten, und das Feld sagt „Diese Community nimmt noch keine Sprachnachrichten an. Es wurde nichts gesendet.“"
+        },
+        {
+          "type": "p",
+          "text": "Eine Sprachnachricht, die dir jemand in einer Nachrichtenanfrage sendet, erscheint als „🎤 Sprachnachricht: wird angezeigt, wenn du annimmst“. Sie wird erst abgerufen, wenn du annimmst."
+        },
+        {
+          "type": "h2",
+          "text": "Aufnehmen auf dem Telefon"
+        },
+        {
+          "type": "p",
+          "text": "Wenn das Feld leer ist, ist die Senden-Schaltfläche ein Mikrofon."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Halte es zum Aufnehmen und lass zum Senden los.** Das Mikrofon wird rot, und eine Uhr läuft, während du aufnimmst.",
+            "**Nach links wischen bricht ab** („Zum Abbrechen wischen“). Es wird nichts gesendet.",
+            "**Nach oben wischen sperrt**, und du kannst loslassen. Tippe auf Stopp, dann kannst du sie anhören, mit dem Papierkorb löschen oder senden.",
+            "Kürzer als eine Sekunde sendet nichts, und über dem Feld erscheint „Zum Aufnehmen halten“.",
+            "Eine Aufnahme kann bis zu 3 Minuten dauern. Bei 3:00 stoppt sie von selbst und wartet darauf, dass du sie sendest.",
+            "Mit einem Screenreader oder bei Text in 1,5-facher Größe oder mehr gibt es nichts zu halten: Tippe zum Starten (**Sprachnachricht aufnehmen**), dann tippe auf Stopp."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Beim ersten Mal fragt das Halten des Mikrofons nur das Telefon, ob BeanPool es nutzen darf. Vorher fragt es nie. Wenn das Mikrofon für BeanPool aus ist, sagt die App „Das Mikrofon ist für BeanPool aus“ mit **Einstellungen öffnen**."
+        },
+        {
+          "type": "p",
+          "text": "Wenn du zu einer anderen App wechselst, stoppt eine Aufnahme und bleibt für dich zum Senden oder Löschen erhalten: Sie wird nie von selbst gesendet. Wenn du den Chat verlässt, wird eine Aufnahme, die du nicht gesendet hast, verworfen. Wenn eine Sprachnachricht nicht gesendet werden kann, sagt die App „Sprachnachricht nicht gesendet“ und behält die Aufnahme, damit du es noch einmal versuchen kannst."
+        },
+        {
+          "type": "h2",
+          "text": "Aufnehmen in der Web-App"
+        },
+        {
+          "type": "p",
+          "text": "Klicke auf das Mikrofon zum Starten und höre auf, wenn du fertig bist. Dann kannst du sie anhören, löschen oder senden. Beim ersten Klick fragt dein Browser, ob die Seite das Mikrofon nutzen darf. Wenn der Browser es verweigert, sagt die Web-App „Das Mikrofon ist für diese Seite aus. Erlaube es in den Seiteneinstellungen des Browsers und versuche es dann noch einmal.“ Kürzer als eine Sekunde sendet nichts: „Zu kurz zum Senden. Nimm mindestens 1 Sekunde lang auf.“"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Firefox** kann Sprachnachrichten abspielen, aber nicht aufnehmen. Stattdessen sagt die Web-App „Dieser Browser kann keine Sprachnachrichten aufnehmen. Chrome, Edge, Safari und die Handy-App können es.“",
+            "**Die Seite einer Community, die über einfaches http geöffnet wird**, wie in einem Heimnetz, kann ebenfalls nicht aufnehmen: „Unter dieser Adresse lassen sich keine Sprachnachrichten aufnehmen. Die Handy-App kann es.“"
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Zuhören"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Tippe auf Wiedergabe. Ziehe an der Wellenform entlang, um dich darin zu bewegen.",
+            "Die Geschwindigkeits-Schaltfläche geht 1×, 1,5×, 2× und merkt sich deine Wahl.",
+            "Wenn eine endet, wird die direkt folgende Sprachnachricht im Chat von selbst abgespielt, wenn sie nicht von dir ist und du sie noch nicht gehört hast. Es wird immer nur eine abgespielt.",
+            "Auf dem Telefon wird sie über den Lautsprecher abgespielt, auch wenn das Telefon auf lautlos steht. Sie stoppt, wenn du den Chat verlässt oder zu einer anderen App wechselst. In der Web-App stoppt sie, wenn du den Chat verlässt.",
+            "Niemand erfährt, dass du zugehört hast. Die zwei blauen Haken sagen weiterhin, dass eine Nachricht gelesen wurde."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Auf dem Telefon zeigt deine Chatliste „🎤 Sprachnachricht“; ebenso eine Chat-Karte auf der Startseite und eine zitierte Antwort, in beiden Apps. Eine Benachrichtigung sagt nur „Du hast eine neue Nachricht.“ (in einer Gruppe „Neue Nachricht in einer deiner Gruppen.“)."
+        },
+        {
+          "type": "p",
+          "text": "Sprachnachrichten können nicht bearbeitet werden. Du kannst eine von dir löschen, wie jede Nachricht: siehe „Nachrichten“."
+        },
+        {
+          "type": "p",
+          "text": "Wenn eine Sprachnachricht nicht abgespielt wird, sagt sie, warum: „Diese Sprachnachricht lässt sich nicht abspielen.“ (in der Web-App „Diese Sprachnachricht lässt sich in diesem Browser nicht abspielen.“, wo der Browser den Ton nicht abspielen kann) oder „Sprachnachricht nicht verfügbar. Tippe, um es noch einmal zu versuchen.“"
+        },
+        {
+          "type": "h2",
+          "text": "Wie lange sie aufbewahrt wird"
+        },
+        {
+          "type": "p",
+          "text": "Der Server deiner Community bewahrt eine Sprachnachricht 30 Tage auf und löscht dann den Ton. Die Nachricht bleibt im Chat."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Auf dem Telefon** bleiben die Töne, die du gesendet oder abgespielt hast, auf dem Telefon, bis zu 200 MB, die ältesten zuerst weg. Eine Sprachnachricht, die du dort abgespielt hast, lässt sich auch nach den 30 Tagen noch abspielen.",
+            "**In der Web-App** bleibt nichts im Browser. Nach 30 Tagen, und auf einem Telefon, das sie nie abgespielt hat, sagt die Nachricht „Diese Sprachnachricht ist nicht mehr auf dem Server.“",
+            "Eine Sprachnachricht, die im Chat einer Gruppe gemeldet wurde, wird für die Moderation aufbewahrt, solange die Meldung wartet."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sprachnachrichten zählen zu den Fotos, die du an einem Tag senden kannst (100 MB am Tag, sofern deine Community keinen anderen Wert festlegt). Darüber sagt die App „Du hast heute viele Fotos geteilt. Versuche es morgen wieder.“"
+        },
+        {
+          "type": "h2",
+          "text": "Was privat bleibt"
+        },
+        {
+          "type": "p",
+          "text": "Eine Sprachnachricht wird auf deinem Telefon oder in deinem Browser verschlüsselt, bevor sie gesendet wird, mit denselben Schlüsseln wie ein Foto in diesem Chat, und von dir signiert. Der Server deiner Community kann sie nicht anhören. Er weiß, wie groß sie ist, was ungefähr auf ihre Länge schließen lässt, und wer sie wem wann gesendet hat. Ihre Länge und ihre Wellenform sind im verschlüsselten Teil."
+        },
+        {
+          "type": "p",
+          "text": "Du kannst eine Sprachnachricht melden, wie du jede Nachricht meldest (siehe „Ein Problem melden“). Die Moderation deiner Community kann eine gemeldete Sprachnachricht in den Einstellungen noch nicht abspielen: Sie sieht, dass sie gemeldet wurde, wer sie gesendet hat und deinen Grund."
+        },
+        {
+          "type": "p",
+          "text": "Wenn du dein Konto löschst, werden alle Sprachnachrichten, die du gesendet hast, vom Server deiner Community gelöscht. Siehe „Konto verlassen oder löschen“."
+        }
+      ]
+    },
+    {
+      "slug": "forum",
+      "title": "Das Forum",
+      "summary": "Themen mit Titel und Antworten darunter, in Bereichen, für die Mitglieder deiner Community. Wo du es findest, Beiträge schreiben, das erste Thema einer neuen Person in der globalen Community, einem Thema folgen und wer es lesen kann.",
+      "help": "Themen und Antworten für deine Community. Tippe oben im Chat auf Forum. Der Server hält die Worte: Es ist nicht verschlüsselt wie ein Chat mit einer Person.",
+      "sourceHash": "eabd0557b9c4d296",
+      "source-hash": "eabd0557b9c4d296",
+      "section": "talk",
+      "related": [
+        "messages",
+        "notifications",
+        "reporting",
+        "blocking",
+        "global-community-limits",
+        "what-the-admins-can-see",
+        "voice-messages"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Wo du es findest"
+        },
+        {
+          "type": "p",
+          "text": "Tippe in der Leiste der Reiter auf **Chat**. Wenn deine Community ein Forum hat, steht oben im **Chat** ein Schalter: **Chats** und **Forum**. **Chats** enthält wie bisher deine Nachrichten und Gruppen. **Forum** ist das Forum. Wo die Eigentümer deiner Community das Forum ausgeschaltet haben oder ihr Server älter ist, gibt es keinen Schalter, und der **Chat** sieht aus wie immer. Auf dem Telefon und in der Web-App ist es gleich."
+        },
+        {
+          "type": "p",
+          "text": "Jede Community hat ein Forum, solange ihre Eigentümer es nicht ausschalten, in den Einstellungen unter **Kerneinstellungen**. Wenn sie es tun, bleiben die Themen erhalten, bis es wieder an ist, und die Mitglieder erfahren es auf der Startseite: „Die Eigentümer deiner Community haben geändert, wie sie funktioniert: Das Forum ist aus. Seine Themen bleiben erhalten, bis es wieder an ist.“"
+        },
+        {
+          "type": "p",
+          "text": "Auf dem Telefon kannst du mit **Karte hinzufügen** auch eine **Forum**-Karte zur Startseite hinzufügen: Sie zeigt die neuesten Themen, mit **Forum öffnen ›**. Die Web-App hat noch keine Forum-Karte."
+        },
+        {
+          "type": "p",
+          "text": "Wenn dieses Telefon auch der globalen Community beigetreten ist, zeigt das Forum jeder deiner anderen Communities **Weltweites Forum ›**. Tippe darauf, um zum Forum der globalen Community zu wechseln. Die Web-App hat diese Zeile nicht."
+        },
+        {
+          "type": "h2",
+          "text": "Bereiche und Themen"
+        },
+        {
+          "type": "p",
+          "text": "Ein Forum hat Bereiche, und jedes Thema gehört zu einem davon. Mit **Alle Bereiche** oben wählst du den Bereich, der angezeigt wird, oder alle. Angeheftete Themen stehen zuerst, danach das Thema mit der neuesten Antwort. Jedes Thema zeigt, wie viele Antworten es hat, und **Neue Antworten** markiert ein Thema, dem du folgst und das Antworten hat, die du noch nicht gelesen hast."
+        },
+        {
+          "type": "p",
+          "text": "Das Forum der globalen Community beginnt mit diesen Bereichen: **Neuigkeiten von BeanPool**, **Stell dich vor**, **Gründe eine Community in deiner Nähe**, **Können & Anleitungen** und **Ideen für BeanPool**. In **Neuigkeiten von BeanPool** beginnen nur die Eigentümer und Admins Themen; alle können darauf antworten. Das Forum einer lokalen Community beginnt mit **Allgemein** und **Ideen für unsere Community**."
+        },
+        {
+          "type": "h2",
+          "text": "Ein Thema beginnen"
+        },
+        {
+          "type": "p",
+          "text": "Tippe auf **＋ Neues Thema**. Wähle einen **Bereich**, schreibe einen **Titel** (bis zu 100 Zeichen) und **Was möchtest du sagen?** (bis zu 5.000), und, wenn du magst, einen **Ort, in Worten (optional)** wie „in der Nähe des Rathauses“ (bis zu 80 Zeichen). Ein Ort besteht nur aus Worten: Er ist nie eine Markierung auf der Karte. Du kannst bis zu 3 Fotos hinzufügen, die höchstens 800 px an der längsten Seite haben. Tippe dann auf **Thema veröffentlichen**."
+        },
+        {
+          "type": "h2",
+          "text": "Antworten"
+        },
+        {
+          "type": "p",
+          "text": "Öffne ein Thema und schreibe unten in **Antwort schreiben…** bis zu 3.000 Zeichen, dann tippe auf **Senden**. Mit der Foto-Schaltfläche fügst du bis zu 3 Fotos hinzu (**📎** in der Web-App). Die Antworten stehen unter dem Thema in der Reihenfolge, in der sie geschrieben wurden, jeweils 30: **Mehr Antworten anzeigen** holt die nächsten."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Auf eine Antwort antworten:** Tippe darauf auf **⋯**, dann auf **Antworten**. Deine Antwort zitiert sie, wie in einem Chat. **Nicht zitieren** nimmt das Zitat weg.",
+            "**Jemanden erwähnen:** Tippe **@** und den Namen, bis zu 5 Personen pro Beitrag.",
+            "**Links:** Eine Webadresse in einem Beitrag kann angetippt werden, bis zu 5 pro Beitrag.",
+            "**Auf dem Telefon** bleibt eine Antwort, die du nicht gesendet hast, mit Zitat und Fotos im Feld, wenn du das Thema das nächste Mal öffnest."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Jedes Mitglied kann innerhalb von 24 Stunden bis zu 10 Themen beginnen und bis zu 100 Antworten schreiben. Für Eigentümer und Admins gilt stattdessen das Limit ihrer Community. Beiträge, die du entfernt hast, zählen weiter mit."
+        },
+        {
+          "type": "p",
+          "text": "Im Forum gibt es keine Sprachnachrichten."
+        },
+        {
+          "type": "h2",
+          "text": "Das Menü eines Beitrags"
+        },
+        {
+          "type": "p",
+          "text": "Tippe bei einem Beitrag auf **⋯** für **Antworten**, **Kopieren**, **Melden**, **Blockieren** und den Namen der Person, und bei deinen eigenen Beiträgen für **Entfernen**."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Entfernen** fragt zuerst: „Diesen Beitrag entfernen? Text und Fotos verschwinden für alle.“ Der Beitrag lautet dann **Von der Person selbst entfernt**.",
+            "Wenn du den ersten Beitrag deines eigenen Themas entfernst: Hat sonst niemand geantwortet, ist das ganze Thema weg. Haben andere geantwortet, verschwinden Titel und erste Worte, es lautet **Ein entferntes Thema**, es ist geschlossen, und die Antworten der anderen bleiben.",
+            "Die Apps haben noch kein **Bearbeiten**. Um zu ändern, was du geschrieben hast, entferne es und schreibe es neu."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Das **⋯** oben in einem Thema hat **Dieses Thema stummschalten** und **Dieses Thema schließen**. Ein Thema kann von der Person, die es geschrieben hat, von einem Eigentümer oder von einem Admin geschlossen werden. Ein geschlossenes Thema kann weiter gelesen werden und sagt: „Dieses Thema ist geschlossen und nimmt keine neuen Antworten an.“"
+        },
+        {
+          "type": "h2",
+          "text": "Einem Thema folgen"
+        },
+        {
+          "type": "p",
+          "text": "Du folgst einem Thema, wenn du es beginnst oder darin antwortest. Die Glocke oben in einem Thema folgt einem Thema, das du nur gelesen hast (**Diesem Thema folgen**), und ein erneutes Antippen beendet das (**Du folgst: tippen zum Beenden**). **Dieses Thema stummschalten** hält ein Thema, in dem du bist, ruhig."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Eine Antwort in einem Thema, dem du folgst, ergibt eine Zeile in deiner Glocke und eine Benachrichtigung: „Es gibt eine neue Antwort in einem Thema, dem du folgst.“ Weitere Antworten kommen in dieselbe Zeile, bis du das Thema öffnest, damit ein reges Thema nicht deine Benachrichtigungen füllt. Eine Antwort benachrichtigt höchstens 200 Personen, die dem Thema folgen, zuerst die, die zuletzt darin aktiv waren.",
+            "Wenn dich jemand erwähnt, lautet die Benachrichtigung „Du wurdest im Forum erwähnt.“, höchstens einmal pro Stunde von derselben Person.",
+            "Diese Benachrichtigungen haben einen eigenen Schalter: **Forum** („Antworten in Themen, denen du folgst, Erwähnungen und erste Themen“) in deinen Benachrichtigungseinstellungen, auf dem Telefon und in der Web-App. Siehe „Benachrichtigungen“."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Suchen"
+        },
+        {
+          "type": "p",
+          "text": "**Forum durchsuchen** findet Themen und Antworten, die alle eingegebenen Wörter enthalten, die neuesten zuerst. Du kannst innerhalb von 24 Stunden bis zu 100 Mal suchen. Die Suche zeigt nie einen Beitrag, der entfernt oder ausgeblendet wurde, ein Thema, das auf einen ersten Blick wartet, oder Beiträge von jemandem, den du blockiert hast."
+        },
+        {
+          "type": "h2",
+          "text": "Neu in der globalen Community: dein erstes Thema"
+        },
+        {
+          "type": "p",
+          "text": "In der globalen Community beginnt ein neues Konto behutsam:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Du kannst sofort antworten.",
+            "Dein erstes Thema wartet, bis die Moderation es angesehen hat, bevor es jemand anderes sieht. Das Formular sagt es: „Jemand aus der Moderation sieht sich dein erstes Thema an, bevor es erscheint.“, dazu, wie viele Stunden das üblicherweise dauert, berechnet aus den letzten 20 ersten Blicken. Solange es wartet, zeigt das Forum „Dein erstes Thema ‚…‘ wartet auf den ersten Blick.“, mit **Zurückziehen**, um es zurückzunehmen. Es kann immer nur ein Thema warten.",
+            "Wenn die Moderation es veröffentlicht, sagt deine Glocke: „Dein erstes Thema ‚…‘ ist im Forum. Ab jetzt erscheinen deine Themen sofort.“ Wenn nicht, erfährst du den Grund, aber nie, wer hingesehen hat. Wenn es innerhalb von 30 Tagen niemand ansieht, kommt es zu dir zurück, und du kannst es noch einmal beginnen.",
+            "Solange dein Konto neu ist, kommen Fotos nur in dieses erste Thema, wo die Moderation sie zuerst sieht. Links in deinen Beiträgen erscheinen als einfacher Text, und wenn du jemanden erwähnst, erfährt diese Person es nicht.",
+            "Du kannst innerhalb von 24 Stunden 2 Themen beginnen und 10 Antworten schreiben (1 und 5, wenn du mit 12 Wörtern beigetreten bist)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Dein Konto ist nicht mehr neu, wenn seine ersten Tage vorbei sind (72 Stunden und 3 Beiträge, die noch online sind; 7 Tage, wenn du mit 12 Wörtern beigetreten bist), wenn die Moderation eines deiner Themen veröffentlicht hat oder wenn du eine Rolle bekommst. Forumsbeiträge, die noch online sind, zählen zu diesen Beiträgen. In einer lokalen Community gibt es keine ersten Blicke: Jedes Thema erscheint sofort."
+        },
+        {
+          "type": "p",
+          "text": "Wenn du Eigentümer, Admin oder Moderator in der globalen Community bist, steht oben im Forum **Wartet auf den ersten Blick** mit einer Zahl. Öffne es und tippe auf **OK, veröffentlichen**, oder auf **Nein** und dann auf den Grund (**Warum nicht?**): **Spam oder Betrug**, **Anstößiger Inhalt**, **Irreführend**, **Gefährlich oder illegal** oder **Gegen die Regeln dieser Community**, dann auf **Ablehnen**."
+        },
+        {
+          "type": "h2",
+          "text": "Wer es lesen kann"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Das Forum einer lokalen Community** ist für ihre Mitglieder. Niemand sonst kann es lesen.",
+            "**Das Forum der globalen Community** können heute die Mitglieder der globalen Community lesen. Vor deinem ersten Beitrag dort sagt eine Meldung: „Alle im Web können dieses Forum lesen, mit deinem Namen. Nicht dein Bild, deine Gegend oder dein Profil.“, mit **Veröffentlichen** und **Nicht jetzt**. Die eigenen Seiten des Forums im Web gibt es noch nicht: Du erfährst es jetzt, damit nichts, was du schreibst, überraschend öffentlich wird, wenn sie kommen. Der Server nimmt keinen ersten Beitrag an, bevor du sie gesehen hast.",
+            "**Es ist nicht verschlüsselt wie ein Chat mit einer Person.** Wie beim Markt hält der Server deiner Community die Worte und Fotos, und die Menschen, die ihn betreiben, können sie lesen. Die Eigentümer, Admins und Moderatoren deiner Community können jeden Bereich lesen.",
+            "Beiträge von jemandem, den du blockiert hast, siehst du nie. Ein Thema von dieser Person, das du offen hattest, sagt „Du hast {name} blockiert, deshalb siehst du das Thema nicht mehr.“, mit dem Namen. Siehe „Jemanden blockieren“.",
+            "Wenn du dein Konto löschst, verschwinden die Worte und Fotos von jedem Beitrag, den du geschrieben hast; jeder lautet dann **Von der Person selbst entfernt**. Siehe „Konto verlassen oder löschen“."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Einen Beitrag melden"
+        },
+        {
+          "type": "p",
+          "text": "Tippe beim Beitrag auf **⋯**, dann auf **Melden**. „Die Moderation der Community sieht diesen Beitrag und deinen Grund.“ Die Gründe sind dieselben wie überall sonst. Siehe „Ein Problem melden“."
+        },
+        {
+          "type": "p",
+          "text": "In der globalen Community wird ein Beitrag, den genug Leute melden, ausgeblendet, bis die Moderation hinsieht; andere lesen **Ausgeblendet, solange die Moderation hinschaut**. Die Moderation entfernt ihn dann, und er lautet **Von der Moderation entfernt**, oder zeigt ihn wieder. Ist es dein Beitrag, erfährst du jeden Schritt und, wenn er entfernt wird, den Grund. Ein Konto, bei dem die Moderation innerhalb von 30 Tagen drei Beiträge entfernt hat, wird stummgeschaltet, wo die Community die automatische Stummschaltung nutzt: Solange es stummgeschaltet ist, kann es keine Themen beginnen und nicht antworten, aber eigene Beiträge noch entfernen oder schließen."
+        }
+      ]
+    },
+    {
       "slug": "groups",
       "title": "Gruppen",
       "summary": "Einer Gruppe beitreten, eine gründen, Gruppenchats, offene und geschlossene Gruppen, Koordinatoren und neue Leitung wählen.",
       "help": "Deine Gruppen und Gruppen zum Beitreten. Tippe auf eine Gruppe zum Öffnen des Chats oder auf + zum Starten.",
-      "sourceHash": "5093ecbc7c68e8dc",
-      "source-hash": "5093ecbc7c68e8dc",
+      "sourceHash": "7669768827172c66",
+      "source-hash": "7669768827172c66",
       "section": "talk",
       "related": [
         "messages",
@@ -4087,7 +4593,7 @@
         },
         {
           "type": "p",
-          "text": "Tippe auf **Chat**, dann auf **Gruppen**. Jede Gruppe, in der du bist, ist dort aufgelistet – mit der neuesten Nachricht zuerst –, zusammen mit den Projekten, die du leitest oder an denen du mitarbeitest (🎯), den Betrieben, die du verwaltest (🥖), und den Veranstaltungen, die du veranstaltest oder besuchst (📅). Der Chat eines Betriebs ist dessen öffentliche Diskussion: Jedes Mitglied deiner Community kann darin lesen. Siehe „Nachrichten“. Jede Gruppe zeigt ihre neueste Nachricht und die Anzahl deiner ungelesenen Nachrichten an. In einem verschlüsselten Chat zeigt die Zeile, wer zuletzt geschrieben hat, und **🔒 Nachricht**, nicht den Text."
+          "text": "Tippe auf **Chat**, dann auf **Gruppen**. Jede Gruppe, in der du bist, ist dort aufgelistet – mit der neuesten Nachricht zuerst –, zusammen mit den Projekten, die du leitest oder an denen du mitarbeitest (🎯), den Betrieben, die du verwaltest (🥖), und den Veranstaltungen, die du veranstaltest oder besuchst (📅), sobald jemand im Chat der Veranstaltung geschrieben hat. Der Chat eines Betriebs ist dessen öffentliche Diskussion: Jedes Mitglied deiner Community kann darin lesen. Siehe „Nachrichten“. Jede Gruppe zeigt ihre neueste Nachricht und die Anzahl deiner ungelesenen Nachrichten an. In einem verschlüsselten Chat zeigt die Zeile, wer zuletzt geschrieben hat, und **🔒 Nachricht**, nicht den Text."
         },
         {
           "type": "ul",
@@ -4099,7 +4605,15 @@
         },
         {
           "type": "p",
-          "text": "Auf dem Telefon befindet sich dieselbe Liste im **Gemeingut** unter **Gruppen** als **Deine Gruppen**, ohne die ungelesenen Zahlen. Sie öffnet dieselben Chats."
+          "text": "Auf dem Telefon zeigt **Gemeingut** ganz oben unter **Gruppen** den Bereich **Deine**: zuerst die Betriebe und Projekte, die du verwaltest (mit einer Schaltfläche **Verwalten**, um sie zu führen), dann die Gruppen, in denen du bist; sie öffnen dieselben Chats."
+        },
+        {
+          "type": "h2",
+          "text": "Ortskreise"
+        },
+        {
+          "type": "p",
+          "text": "In der globalen Community legt die App eine Art von Gruppe selbst an: einen **place circle** (Ortskreis), für Menschen, die in der Nähe desselben Ortes warten und gesagt haben, dass sie beim Gründen einer Community helfen würden. Nur seine Mitglieder können ihn sehen, und sein Name, sein Zweck und wer beitreten kann, bleiben, wie sie sind. Siehe „Community in der Nähe finden“."
         },
         {
           "type": "h2",
@@ -4108,21 +4622,22 @@
         {
           "type": "ul",
           "items": [
-            "Auf dem Telefon tippst du im **Chat** unter **Gruppen** auf **Neue Gruppe**. Oder im **Gemeingut** unter **Gruppen** auf die runde **+**-Schaltfläche. Beide öffnen dasselbe Formular **Gruppe erstellen**. (Auf dem Chip **Projekte** oder **Betriebe** startet das **+** stattdessen ein Projekt oder einen Betrieb.)",
-            "In der Web-App öffnest du das **Gemeingut**, dann **Gruppen**, und tippst auf **+ Gruppe erstellen**. Danach bleibst du im **Gemeingut**. Um Personen einzuladen, öffne die Gruppe und tippe auf **Personen einladen**. Du kannst auch den **Chat** öffnen, auf **Gruppen** und dann auf **Neue Gruppe** tippen: Das führt dich direkt in den Chat der neuen Gruppe.",
+            "Auf dem Telefon tippst du im **Chat** unter **Gruppen** auf **Neue Gruppe**. Oder tippe im **Gemeingut** auf **+**, dann auf **Etwas starten** und wähle **Chatgruppe**. Beide öffnen das Formular **Gruppe erstellen**.",
+            "In der Web-App öffnest du das **Gemeingut**, dann **Gruppen**, tippst auf **Etwas starten** und wählst **Chatgruppe**. Danach bleibst du im **Gemeingut**. Um Personen einzuladen, öffne die Gruppe und tippe auf **Personen einladen**. Du kannst auch den **Chat** öffnen, auf **Gruppen** und dann auf **Neue Gruppe** tippen: Das führt dich direkt in den Chat der neuen Gruppe.",
+            "Jede Gruppe hat ein Bild: Das Bild für ihre Art ist schon ausgewählt, und es folgt der **Kategorie**, bis du selbst eines wählst. Um ein anderes zu wählen, tippe auf **Anderes wählen**. Auf dem Telefon bietet es deine Kamera, deine Fotos und die fertigen Bilder an. In der Web-App zeigt es die fertigen Bilder, und mit **Foto auswählen** wählst du eines deiner eigenen.",
             "Gib einen **Gruppennamen** ein, bis zu 60 Zeichen, und, wenn du möchtest, einen **Zweck / Beschreibung**, bis zu 300 Zeichen: wofür die Gruppe da ist und an wen sie sich richtet.",
-            "Wähle eine **Kategorie**: **Freundeskreis**, **Allgemein**, **Arbeitsgruppe** oder **Gilde**. Auf dem Telefon ist standardmäßig **Freundeskreis** ausgewählt. In der Web-App ist es **Arbeitsgruppe**.",
+            "Wähle eine **Kategorie**: **Freundeskreis**, **Allgemein**, **Arbeitsgruppe** oder **Gilde**. Standardmäßig ist **Freundeskreis** ausgewählt.",
             "Wähle eine **Beitrittsrichtlinie**: **Offen**, **Beitritt anfragen** oder **Nur auf Einladung**.",
             "Tippe auf **Gruppe erstellen**. Du wirst ihr **Hauptkoordinator**. Auf dem Telefon führt dich die App direkt in den Chat der neuen Gruppe."
           ]
         },
         {
           "type": "p",
-          "text": "Du kannst innerhalb von 24 Stunden bis zu 5 Gruppen gründen."
+          "text": "Du kannst innerhalb von 24 Stunden bis zu 5 Gruppen gründen. Ein Eigentümer oder Admin kann so viele gründen, wie das **Owner and admin limit** der Eigentümer erlaubt (100, sofern ein Eigentümer es nicht ändert)."
         },
         {
           "type": "p",
-          "text": "Sind Bohnen im Spiel? Starte stattdessen ein Projekt oder einen Betrieb ganz unten bei den Kategorien: auf dem Telefon **Projekt oder Betrieb starten**, im Web **Projekt starten** oder **Betrieb starten**. Siehe „Projekte und Betriebe“."
+          "text": "Sind Bohnen im Spiel? Starte stattdessen ein Projekt oder einen Betrieb: Tippe im **Gemeingut** auf **Etwas starten** (auf dem Telefon die runde **+**-Schaltfläche) und wähle dann **Projekt** oder **Betrieb** (oder über den Link unten im Gruppenformular, **Starte ein Projekt oder einen Betrieb →**). Siehe „Projekte und Betriebe“."
         },
         {
           "type": "h2",
@@ -4135,13 +4650,17 @@
         {
           "type": "ul",
           "items": [
-            "Tippe auf **Personen einladen**, hake die gewünschten Personen an und tippe auf die Schaltfläche unten (beispielsweise **2 Personen einladen**).",
+            "Tippe auf **Personen einladen**, hake die gewünschten Personen an und tippe auf die Schaltfläche unten (beispielsweise **2 Personen einladen**). Unter dem Namen jeder Person erscheint der kurze Anfang ihres Schlüssels, damit du Personen mit demselben Namen unterscheiden kannst.",
             "Oder tippe auf **Nicht jetzt**, um dies zu überspringen."
           ]
         },
         {
           "type": "p",
-          "text": "Später kann ein Koordinator Personen über das Menü **⋮** des Chats unter **Personen einladen** einladen. In der Web-App öffnet ein Koordinator die Gruppe, tippt auf **Personen einladen**, wählt die Personen aus und tippt unten auf dieselbe Weise auf die Schaltfläche. Jede eingeladene Person sieht die Gruppe im **Gemeingut** unter **Gruppen**, in der Telefon-App mit **EINGELADEN** gekennzeichnet (auf dem Telefon in einer Community ohne **Gemeingut**-Reiter unter **Gruppen finden** im **Chat**). Die Web-App kennzeichnet Einladungen noch nicht: Dort öffnet man die Gruppe und tippt auf **Einladung annehmen**. Wenn jemand beitritt, weist der Chat darauf hin."
+          "text": "Später kann ein Koordinator Personen über das Menü **⋮** des Chats unter **Personen einladen** einladen. In der Web-App öffnet ein Koordinator die Gruppe, tippt auf **Personen einladen**, wählt die Personen aus und tippt unten auf dieselbe Weise auf die Schaltfläche. Jede eingeladene Person wird benachrichtigt: eine Benachrichtigung auf ihrem Telefon, „Du wurdest eingeladen, einer Gruppe beizutreten.“, und eine Zeile in **Braucht dich** auf ihrer Startseite (auf dem Telefon und in der Web-App zusätzlich ein Symbol oben). Sonst bekommt niemand eine Benachrichtigung, nicht einmal die anderen Mitglieder der Gruppe. Die Person sieht die Gruppe außerdem im **Gemeingut** unter **Gruppen**, mit **EINGELADEN** gekennzeichnet (auf dem Telefon in einer Community ohne **Gemeingut**-Reiter unter **Gruppen finden** im **Chat**). Wenn sie beitritt, weist der Chat darauf hin."
+        },
+        {
+          "type": "p",
+          "text": "Wenn du eine Einladung zurückziehst und dieselbe Person erneut einlädst, bekommt sie innerhalb einer Stunde keine zweite Benachrichtigung. Wer dich blockiert hat, bekommt die Einladung trotzdem, aber ohne Benachrichtigung."
         },
         {
           "type": "h2",
@@ -4159,21 +4678,21 @@
         },
         {
           "type": "p",
-          "text": "Der Chat einer Gruppe ist Ende-zu-Ende verschlüsselt: Nur die Mitglieder der Gruppe können ihn lesen, nicht die Betreiber des Servers deiner Community. Über dem Eingabefeld steht **Ende-zu-Ende verschlüsselt**. Der Server deiner Community sieht weiterhin, wer wann geschrieben hat, wer erwähnt wurde, auf welche Nachricht geantwortet wurde und die Emoji-Reaktionen."
+          "text": "Der Chat einer Gruppe ist Ende-zu-Ende verschlüsselt: Nur die Mitglieder der Gruppe können ihn lesen, nicht die Betreiber des Servers deiner Community. Über dem Eingabefeld steht **Ende-zu-Ende-verschlüsselt**. Der Server deiner Community sieht weiterhin, wer wann geschrieben hat, wer erwähnt wurde, auf welche Nachricht geantwortet wurde, die Emoji-Reaktionen sowie welche Zeilen Fotos sind und wie groß jedes davon ist."
         },
         {
           "type": "ul",
           "items": [
-            "Du siehst den Chat erst ab dem Tag deines Beitritts. Vorher Geschriebenes wird nicht angezeigt, und dein Telefon besitzt niemals den Schlüssel dazu. Du siehst die grauen Zeilen von früher, aber niemandes Worte.",
+            "Du siehst den Chat erst ab dem Tag deines Beitritts. Vorher Geschriebenes wird nicht angezeigt, und dein Telefon besitzt niemals den Schlüssel dazu. Du siehst die grauen Zeilen von früher, aber niemandes Worte oder Fotos.",
             "Wenn jemand entfernt wird oder austritt, erstellt die Gruppe einen neuen Schlüssel. In einer Gruppe ab 10 Personen meldet der Chat: **Chat für N Personen wird gesichert…**, während dein Telefon ihn erstellt.",
-            "Eine Nachricht, die nicht verschlüsselt werden kann, wird nicht gesendet. Sie zeigt **! nicht zugestellt**, und eine Zeile über dem Eingabefeld kann den Grund nennen. Tippe darauf, um sie **Erneut senden** oder **Verwerfen**.",
-            "Eine Nachricht, die sich nicht als von einem Mitglied verfasst bestätigt, erscheint als **Unbestätigt** ohne Zuordnung, mit dem Hinweis: **Diese Nachricht konnte nicht verifiziert werden.** Eine Nachricht, deren Schlüssel dein Telefon noch nicht erreicht hat, zeigt: **Warten auf den Schlüssel zu dieser Nachricht.**",
-            "Wenn der Server deiner Community älter ist und Gruppenchats noch nicht verschlüsseln kann, meldet der Chat, dass der Server mitlesen kann und dass er verschlüsselt wird, sobald der Server aktualisiert wird. Nach der Aktualisierung werden frühere Nachrichten, die der Server lesen konnte, entfernt, worauf eine Zeile im Chat hinweist. Jede frühere Nachricht lautet dann **Eine frühere Nachricht wurde entfernt, als dieser Chat verschlüsselt wurde**, und mehrere hintereinander erscheinen als eine Zeile, etwa **11 frühere Nachrichten entfernt, als dieser Chat verschlüsselt wurde**."
+            "Eine Nachricht, die nicht verschlüsselt werden kann, wird nicht gesendet. Sie zeigt **! nicht zugestellt**, und eine Zeile über dem Eingabefeld kann den Grund nennen. Tippe darauf, um sie **Erneut senden** oder **Verwerfen**; in der Web-App nutzt du **Erneut versuchen** oder **Verwerfen** an der Nachricht.",
+            "Eine Nachricht, die sich nicht als von einem Mitglied verfasst bestätigt, erscheint als **Unverifiziert** ohne Zuordnung, mit dem Hinweis: **Diese Nachricht konnte nicht verifiziert werden.** Eine Nachricht, deren Schlüssel dein Telefon noch nicht erreicht hat, zeigt: **Warten auf den Schlüssel zu dieser Nachricht.**",
+            "Wenn der Server deiner Community älter ist und Gruppenchats noch nicht verschlüsseln kann, meldet der Chat, dass der Server mitlesen kann und dass er verschlüsselt wird, sobald der Server aktualisiert wird. Nach der Aktualisierung werden frühere Nachrichten, die der Server lesen konnte, entfernt, worauf eine Zeile im Chat hinweist. Jede frühere Nachricht lautet dann **Eine frühere Nachricht wurde entfernt, als dieser Chat gesperrt wurde**, und mehrere hintereinander erscheinen als eine Zeile, etwa **11 frühere Nachrichten entfernt, als dieser Chat gesperrt wurde**."
           ]
         },
         {
           "type": "p",
-          "text": "In der Web-App befinden sich deine Gruppenchats unter **Chat**, gekennzeichnet mit 👥. Du kannst dort Ende-zu-Ende verschlüsselt wie auf dem Telefon lesen und schreiben: antworten, reagieren, 15 Minuten lang bearbeiten und den Chat durchsuchen. Stummschalten, **Löschen** und **Entfernen** gibt es nur auf dem Telefon. In der Web-App klickst du oben im Chat auf den Gruppennamen, um die Gruppe zu öffnen; Koordinatoren können von dort aus Personen einladen. Der Chat eines Betriebs ist nicht verschlüsselt: Siehe „Nachrichten“."
+          "text": "In der Web-App befinden sich deine Gruppenchats unter **Chat**, gekennzeichnet mit 👥. Du kannst dort Ende-zu-Ende verschlüsselt wie auf dem Telefon lesen und schreiben: antworten, reagieren, 15 Minuten lang bearbeiten, löschen, entfernen, Benachrichtigungen stummschalten, den Chat durchsuchen und die Nachricht einer anderen Person melden (**Melden**, darunter). Klicke oben im Chat auf den Gruppennamen, um die Gruppe zu öffnen; Koordinatoren können von dort aus Personen einladen. Der Chat eines Betriebs ist nicht verschlüsselt: Siehe „Nachrichten“."
         },
         {
           "type": "h2",
@@ -4188,26 +4707,35 @@
           "items": [
             "**Antworten** zitiert die Nachricht über deiner nächsten Eingabe. Tippe auf das Zitat, um zur beantworteten Nachricht zu springen.",
             "**Reagieren** öffnet sieben Emojis. Eins pro Person; tippe erneut darauf, um es zurückzunehmen. Die Reaktionen erscheinen als kleines Abzeichen unter der Nachricht.",
-            "**Bearbeiten**, bei eigenen Nachrichten, 15 Minuten lang. Die Nachricht zeigt danach **bearbeitet**.",
+            "**Bearbeiten**, bei eigenen Nachrichten, 15 Minuten lang. Die Nachricht zeigt danach **bearbeitet**. Fotos können nicht bearbeitet werden.",
             "**Löschen**, bei eigenen Nachrichten, jederzeit. Es erfolgt eine einmalige Nachfrage: **Für alle löschen?**, und die Nachricht lautet danach für alle in der Gruppe: **Diese Nachricht wurde gelöscht**.",
-            "**Entfernen**, für Koordinatoren, bei jeder fremden Nachricht. Es erfolgt eine einmalige Nachfrage, und die Nachricht lautet danach: **Von einem Koordinator entfernt**. Eine eigene Nachricht wird über **Löschen** gelöscht, nicht über **Entfernen**."
+            "**Entfernen**, für Koordinatoren, bei jeder fremden Nachricht. Es erfolgt eine einmalige Nachfrage, und die Nachricht lautet danach: **Von einem Koordinator entfernt**. Eine eigene Nachricht wird über **Löschen** gelöscht, nicht über **Entfernen**.",
+            "**Melden** (eine Fahne), bei der Nachricht einer anderen Person. Wähle einen Grund, füge auf Wunsch ein paar Worte hinzu und tippe auf **Meldung absenden**. Die Moderatoren deiner Community erhalten nur diese eine Nachricht, mit ihrem Foto, falls sie eines hat, und wer sie gesendet hat, sonst nichts aus dem Chat. Siehe „Ein Problem melden“."
           ]
         },
         {
           "type": "p",
-          "text": "Zwei oder mehr aufeinanderfolgende Nachrichten, die ihre Verfasser gelöscht haben, erscheinen als eine Zeile, wie etwa **3 Nachrichten wurden gelöscht**. Zwei oder mehr von einem Koordinator entfernte Nachrichten erscheinen als **3 Nachrichten von einem Koordinator entfernt**."
+          "text": "Zwei oder mehr aufeinanderfolgende Nachrichten, die ihre Verfasser gelöscht haben, erscheinen als eine Zeile, wie etwa **3 Nachrichten wurden gelöscht**. Zwei oder mehr von einem Koordinator entfernte Nachrichten erscheinen als **3 Nachrichten von einem Moderator entfernt**."
         },
         {
           "type": "p",
-          "text": "Unter deiner eigenen Nachricht: eine Uhr, während sie gesendet wird, ein Haken, sobald der Server der Gruppe sie erhalten hat, oder **! nicht zugestellt**, falls sie nicht gesendet werden konnte – tippe darauf, um sie **Erneut senden** oder **Verwerfen**. In einer Gruppe gibt es keine blauen Doppelhaken: Eine Gruppe hat keinen einzelnen Leser."
+          "text": "Unter deiner eigenen Nachricht: eine Uhr, während sie gesendet wird, ein Haken, sobald der Server der Gruppe sie erhalten hat, oder **! nicht zugestellt**, falls sie nicht gesendet werden konnte — tippe darauf, um sie **Erneut senden** oder **Verwerfen**, oder nutze in der Web-App **Erneut versuchen** oder **Verwerfen** an der Nachricht. In einer Gruppe gibt es keine blauen Doppelhaken: Eine Gruppe hat keinen einzelnen Leser."
         },
         {
           "type": "p",
-          "text": "Fotos können in einem Gruppenchat nicht gesendet werden, und ein Deal kann darin nicht gestartet werden. Beides gehört in einen Chat zwischen zwei Personen. Siehe „Nachrichten“."
+          "text": "In einem verschlüsselten Gruppenchat kannst du ein Foto pro Nachricht senden, mit oder ohne Bildunterschrift, auf dem Telefon und im Web. Fotos werden an ihrer längsten Seite auf höchstens 800 px verkleinert. Tippe auf ein Foto, um es im Vollbild zu öffnen, auf dem Telefon und im Web. Fotos in einem Gruppenchat sind wie die Worte verschlüsselt: Nur die Mitglieder der Gruppe können sie öffnen, und nur für die Zeit, in der sie in der Gruppe waren (wer neu dazukommt, sieht keine Fotos von vor dem Beitritt; ein entferntes Mitglied sieht keine von danach). Ein Foto, das sich nicht öffnen lässt, etwa eines, das jemand anderes auf dem Server ausgetauscht hat, zeigt **🔒 Bild nicht verfügbar**. Eine Fotonachricht kann nicht bearbeitet werden. Sie kann wie jede Nachricht gelöscht werden (von der Person, die sie gesendet hat; ein Koordinator kann sie entfernen), auf dem Telefon und im Web."
         },
         {
           "type": "p",
-          "text": "Ein **Beobachter** kann den Chat lesen, aber darin weder schreiben noch reagieren oder antworten."
+          "text": "In einem verschlüsselten Gruppenchat kannst du auch eine Sprachnachricht senden, auf dem Telefon und in der Web-App: Auf dem Telefon hältst du das Mikrofon gedrückt und lässt zum Senden los; in der Web-App klickst du darauf, um zu beginnen. Siehe „Sprachnachrichten“."
+        },
+        {
+          "type": "p",
+          "text": "In einem Gruppenchat kann kein Deal gestartet werden: Deals gehören in einen Chat zwischen zwei Personen. Siehe „Nachrichten“."
+        },
+        {
+          "type": "p",
+          "text": "Ein **Beobachter** kann den Chat lesen, aber darin weder schreiben noch reagieren oder antworten. Eine Nachricht melden kann er aber."
         },
         {
           "type": "p",
@@ -4247,13 +4775,13 @@
         },
         {
           "type": "p",
-          "text": "Auf dem Telefon listet im **Gemeingut** unter **Gruppen** der Bereich **Gruppen, denen du beitreten kannst** die Gruppen auf, in denen du noch nicht bist. Filtere sie nach Art mit den Schaltflächen über der Liste. In der Web-App listet **Gruppen** jede sichtbare Gruppe auf, deine eigenen mit deiner Rolle gekennzeichnet; **Meine Gruppen** zeigt nur deine eigenen an. Jede Gruppe zeigt den Beginn ihrer Beschreibung. Öffne eine Gruppe, um alles zu lesen, und wähle dann:"
+          "text": "Im **Gemeingut** unter **Gruppen** stehen die Gruppen, in denen du bist, ganz oben unter **Deine**. Darunter zeigt die Liste, wo du beitreten könntest, mit einer Überschrift, die nennt, was angezeigt wird (zum Beispiel **Gruppen, Projekte und Betriebe hier**; sie ändert sich mit den Chips **Alle**, **Projekte**, **Betriebe** und **Chatgruppen**). Jede Gruppe zeigt den Beginn ihrer Beschreibung. Öffne eine Gruppe, um alles zu lesen, und wähle dann:"
         },
         {
           "type": "ul",
           "items": [
             "**Gruppe beitreten**, wenn sie für alle offen ist;",
-            "**Beitritt anfragen**, wenn ein Koordinator Mitglieder bestätigt. Bis zur Bestätigung siehst du **Anfrage wartet auf Genehmigung**."
+            "**Beitritt anfragen**, wenn ein Koordinator Mitglieder bestätigt. Bis zur Bestätigung siehst du **Anfrage wartet auf Bestätigung**."
           ]
         },
         {
@@ -4266,7 +4794,7 @@
         },
         {
           "type": "p",
-          "text": "Auf dem Telefon hat eine lokale Community ohne Bohnen keinen **Gemeingut**-Reiter. Tippe dort auf **Chat**, dann auf **Gruppen** und anschließend auf **Gruppen finden**: Dies öffnet dieselbe Liste. Bevor du in einer Gruppe bist, lautet der Link **Eine Gruppe zum Beitreten finden**. Die globale Gemeinschaft besitzt den **Gemeingut**-Reiter: Ihre Gruppen befinden sich dort unter einem Beispiel aus einer lokalen Community (siehe „Regeln und Entscheidungen“)."
+          "text": "Auf dem Telefon hat eine lokale Community ohne Bohnen und ohne Beschlüsse keinen **Gemeingut**-Reiter. Tippe dort auf **Chat**, dann auf **Gruppen** und anschließend auf **Gruppen finden**: Dies öffnet dieselbe Liste. Bevor du in einer Gruppe bist, lautet der Link **Finde eine Gruppe zum Beitreten**. Wenn Beschlüsse eingeschaltet sind, bleibt der **Gemeingut**-Reiter für Beschlüsse und Gruppen. Die globale Gemeinschaft besitzt den **Gemeingut**-Reiter: Ihre Gruppen befinden sich dort unter einem Beispiel aus einer lokalen Community (siehe „Bohnen & globale Community“)."
         },
         {
           "type": "p",
@@ -4282,20 +4810,25 @@
         },
         {
           "type": "p",
-          "text": "Eine Gruppe, zu der du eingeladen wurdest, erscheint im **Gemeingut** unter **Gruppen**, in der Telefon-App mit **EINGELADEN** markiert. Auf dem Telefon in einer Community ohne **Gemeingut**-Reiter findest du sie unter **Gruppen finden** im **Chat**. Tippe darauf, um die Einladung anzusehen: wer dich eingeladen hat, worum es in der Gruppe geht, wer dabei ist (bei geschlossenen Gruppen: wie viele) und wer den Chat lesen kann. Auf dem Telefon:"
+          "text": "Wenn dich jemand in eine Gruppe einlädt, bekommt dein Telefon eine Benachrichtigung, „Du wurdest eingeladen, einer Gruppe beizutreten.“, und **Braucht dich** zeigt die Einladung, auf der Startseite und, auf dem Telefon und in der Web-App, als Symbol oben (ein Briefumschlag). Tippe auf die Benachrichtigung oder die Zeile, um die Einladung zu öffnen. Sie bleibt in **Braucht dich**, bis du beitrittst oder ablehnst oder der Koordinator sie zurückzieht. Die Benachrichtigung kommt zusammen mit deinen Benachrichtigungen für **Direktnachrichten**, sie kommt also nicht, wenn du diese ausschaltest."
+        },
+        {
+          "type": "p",
+          "text": "Eine Gruppe, zu der du eingeladen wurdest, erscheint auch im **Gemeingut** unter **Gruppen**, mit **EINGELADEN** markiert. Auf dem Telefon in einer Community ohne **Gemeingut**-Reiter findest du sie unter **Gruppen finden** im **Chat**. Tippe darauf, um die Einladung anzusehen: wer dich eingeladen hat, worum es in der Gruppe geht, wer dabei ist (bei geschlossenen Gruppen: wie viele) und wer den Chat lesen kann. Auf dem Telefon:"
         },
         {
           "type": "ul",
           "items": [
             "Tippe auf **Der Gruppe beitreten**. Du landest direkt in ihrem Chat.",
             "Tippe auf **Nicht jetzt**, um später zu entscheiden. Die Einladung bleibt bestehen.",
+            "Tippe auf **Einladung ablehnen**, um abzulehnen. Die App fragt noch einmal nach, dann verschwindet die Einladung, auch aus **Braucht dich**. Wer dich eingeladen hat, kann dich erneut einladen.",
             "Steht dort **Diese Einladung ist nicht mehr gültig**, wurde sie zurückgezogen. Bitte die einladende Person um eine erneute Einladung.",
-            "Steht dort **Diese Gruppe konnte nicht geöffnet werden**, konnte dein Telefon den Server deiner Community nicht erreichen. Tippe auf **Erneut versuchen**."
+            "Steht dort **Gruppe konnte nicht geöffnet werden**, konnte dein Telefon den Server deiner Community nicht erreichen. Tippe auf **Erneut versuchen**."
           ]
         },
         {
           "type": "p",
-          "text": "Die Web-App kennzeichnet Einladungen noch nicht. Öffne die Gruppe im **Gemeingut** unter **Gruppen** und klicke auf **Einladung annehmen**. Du trittst ihr bei und bleibst auf der Gruppenseite."
+          "text": "Tippe in der Web-App auf die Zeile in **Braucht dich** auf der Startseite oder auf die mit **EINGELADEN** markierte Gruppe im **Gemeingut** unter **Gruppen**, und klicke auf **Einladung annehmen**. Du trittst ihr bei und bleibst auf der Gruppenseite. Um abzulehnen, tippe darunter auf **Einladung ablehnen**."
         },
         {
           "type": "h2",
@@ -4312,6 +4845,10 @@
         {
           "type": "p",
           "text": "Ein Koordinator betreut die Gruppe. Wer sie gegründet hat, ist ihr **Hauptkoordinator**, und die Gruppenkarte nennt ihn: **Hauptkoordinator: Ali**. In der Mitgliederliste ist diese Zeile mit **LEITUNG** gekennzeichnet."
+        },
+        {
+          "type": "p",
+          "text": "Jeder Koordinator kann das Bild der Gruppe ändern: Öffne die Gruppe (auf dem Telefon **Gruppeninfo** im Menü **⋮** ihres Chats) und tippe auf **Bild ändern** (in der Web-App auch **Foto auswählen**). Eine Gruppe hat immer ein Bild; es kann geändert, aber nie entfernt werden."
         },
         {
           "type": "p",
@@ -4337,7 +4874,7 @@
         },
         {
           "type": "p",
-          "text": "Ein Koordinator entfernt ein Inserat direkt am Inserat selbst, und auf dem Telefon eine Nachricht im Chat. Der Name und die Beschreibung einer Gruppe können in der App derzeit noch nicht geändert werden."
+          "text": "Ein Koordinator entfernt ein Inserat direkt am Inserat selbst, und eine Nachricht im Chat. Der Name und die Beschreibung einer Gruppe können in der App derzeit noch nicht geändert werden."
         },
         {
           "type": "p",
@@ -4389,7 +4926,7 @@
         },
         {
           "type": "p",
-          "text": "Die Mitglieder einer Gruppe können gemeinsam über gruppeneigene Angelegenheiten abstimmen. Öffne die Gruppe (auf dem Telefon tippe oben im Chat auf ihren Namen; im Web öffne sie im **Gemeingut** unter **Gruppen**): Ihre Abstimmungen stehen unter **Beschlüsse** weit oben auf der Seite. Nur die Personen in der Gruppe können sie sehen."
+          "text": "Die Mitglieder einer Gruppe können gemeinsam über gruppeneigene Angelegenheiten abstimmen. Öffne die Gruppe (auf dem Telefon tippe oben im Chat auf ihren Namen; im Web öffne sie im **Gemeingut** unter **Gruppen**): Ihre Abstimmungen stehen unter **Entscheidungen** weit oben auf der Seite. Nur die Personen in der Gruppe können sie sehen."
         },
         {
           "type": "p",
@@ -4427,7 +4964,7 @@
         },
         {
           "type": "p",
-          "text": "**Benachrichtigung.** Alle Stimmberechtigten mit Ausnahme der vorschlagenden Person erhalten beim Start eine Benachrichtigung, sofern sie den Chat der Gruppe nicht stummgeschaltet oder Chat-Benachrichtigungen deaktiviert haben. Sie nennt weder Person noch Gruppe: Sie lautet **In einer deiner Gruppen wurde eine Abstimmung eröffnet.** Tippe darauf, und die Gruppe öffnet sich bei ihren **Beschlüsse**. Auf der Startseite erscheint eine offene Abstimmung, an der du noch nicht teilgenommen hast, unter **Braucht dich** und öffnet ebenfalls die Gruppe."
+          "text": "**Benachrichtigung.** Alle Stimmberechtigten mit Ausnahme der vorschlagenden Person erhalten beim Start eine Benachrichtigung, sofern sie den Chat der Gruppe nicht stummgeschaltet oder Chat-Benachrichtigungen deaktiviert haben. Sie nennt weder Person noch Gruppe: Sie lautet **In einer deiner Gruppen wurde eine Abstimmung eröffnet.** Tippe darauf, und die Gruppe öffnet sich bei ihren **Entscheidungen**. Auf der Startseite erscheint eine offene Abstimmung, an der du noch nicht teilgenommen hast, unter **Braucht dich** und öffnet ebenfalls die Gruppe."
         },
         {
           "type": "p",
@@ -4534,11 +5071,318 @@
       ]
     },
     {
+      "slug": "contacts",
+      "title": "Deine privaten Kontakte",
+      "summary": "Eine Kontaktliste, die nur du öffnen kannst, auf jedem Telefon oder Browser und in jeder Community, der du angehörst. Leute herholen, sie einladen und was der Server deiner Community sehen kann und was nicht.",
+      "help": "Deine privaten Kontakte. Nur du kannst die Liste öffnen. Hole Leute vom Telefon oder aus einer Kontaktdatei, füge jemanden von Hand hinzu oder lade ihn ein.",
+      "sourceHash": "feb5f08e450fe4f9",
+      "source-hash": "feb5f08e450fe4f9",
+      "section": "talk",
+      "related": [
+        "messages",
+        "people",
+        "blocking",
+        "privacy",
+        "recovery",
+        "leaving-or-deleting"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Was es ist"
+        },
+        {
+          "type": "p",
+          "text": "Deine Kontaktliste gehört zu deinem Konto, nicht zu einem Telefon und nicht zu einer einzelnen Community. Melde dich auf einem beliebigen Telefon oder Browser an, in einer beliebigen deiner Communities, und sie ist da. Sie ist freiwillig: Nichts existiert, weder auf deinem Telefon noch auf einem Server, bis du einen ersten Kontakt hinzufügst."
+        },
+        {
+          "type": "p",
+          "text": "Sie ist nicht dasselbe wie Freunde. Ein Freund gehört zu einer Community und sieht, dass du ihn hinzugefügt hast. Deine Kontakte sind privat: Niemand erfährt, dass er in deiner Liste steht, und sie kann Leute enthalten, die nicht bei BeanPool sind. Siehe „Leute und Freunde“."
+        },
+        {
+          "type": "h2",
+          "text": "Sie öffnen"
+        },
+        {
+          "type": "p",
+          "text": "Tippe auf **Chat**."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Auf dem Telefon:** Tippe auf die Personen-Schaltfläche neben dem Stift, in der Zeile mit dem Suchfeld. Solange du sie nicht benutzt oder geschlossen hast, steht unter dieser Zeile **Hol deine Kontakte mit.** mit **Kontakte importieren** und ⓘ.",
+            "**In der Web-App:** Tippe auf **👥 Kontakte importieren** neben **✉️ Neue Direktnachricht**. Dort steht **👥 Kontakte**, sobald du jemanden in deiner Liste hast. Das ⓘ daneben sagt, wie die Liste aufbewahrt wird."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Die erste Zeile von **Neue Nachricht** öffnet sie in beiden Apps ebenfalls."
+        },
+        {
+          "type": "h2",
+          "text": "Leute herholen"
+        },
+        {
+          "type": "p",
+          "text": "Der Bildschirm **Kontakte** hat **＋ Hinzufügen**, **Importieren** und **⋯**."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Aus den Kontakten dieses Telefons** (die Telefon-App): Tippe auf **Importieren**, dann auf **Aus den Kontakten dieses Telefons**. Erst dann fragt dein Telefon, ob BeanPool deine Kontakte sehen darf. BeanPool liest sie nur, ändert sie nie und liest sie einmal: Es beobachtet sie nicht. Um später neue zu holen, tippe erneut auf **Importieren**. Wenn du Nein sagst, kannst du eine Kontaktdatei wählen oder Leute von Hand hinzufügen.",
+            "**WhatsApp** hat keinen eigenen Export: Es nutzt die Kontakte deines Telefons, also holt der Import auch diese. Kontakte, die du nur in WhatsApp gespeichert hast, sind nicht in den Kontakten deines Telefons: Speichere sie zuerst in WhatsApp auf deinem Telefon.",
+            "**Aus einer Kontaktdatei (.vcf):** Es ist keine Berechtigung nötig. Eine Webseite kann die Kontakte deines Telefons nicht lesen, also ist das in der Web-App der Weg: Exportiere deine Kontakte als Datei und hole dann die Datei herein. **Wie exportiere ich eine Kontaktdatei?** auf dem Telefon und die Seite Importieren der Web-App zeigen die Schritte für ein Android-Telefon, ein iPhone und Google Contacts. Die Datei wird auf deinem Telefon oder in deinem Browser gelesen. Sie wird nicht hochgeladen.",
+            "**Aus den Kontakten dieses Telefons wählen:** In einem Telefon-Browser, der es anbietet, etwa Chrome auf Android, zeigt die Web-App diese Schaltfläche. Dein Browser zeigt deine Kontakte und du hakst an, wen du holen willst.",
+            "**Von Hand:** **＋ Hinzufügen**, dann ein Name, eine Telefonnummer, eine E-Mail-Adresse und eine Notiz."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Bevor etwas hinzugefügt wird, siehst du **Wähle, wen du holen willst**, mit allen angehakt außer Leuten, die schon in deiner Liste sind, und Einträgen ohne Nummer oder E-Mail. Entferne den Haken bei wem du willst und tippe dann auf **Importieren**. Nichts wird hinzugefügt und nichts verlässt dein Telefon oder deinen Browser, bevor du darauf tippst."
+        },
+        {
+          "type": "p",
+          "text": "Du kannst bis zu 2.000 Kontakte behalten. Jeder behält einen Namen, bis zu 5 Nummern, bis zu 3 E-Mail-Adressen und eine Notiz. Fotos, Adressen und Geburtstage aus einer Datei bleiben draußen."
+        },
+        {
+          "type": "h2",
+          "text": "Leute bei BeanPool"
+        },
+        {
+          "type": "p",
+          "text": "Deine Liste hat zwei Teile: **Bei BeanPool** und **Noch nicht bei BeanPool**. BeanPool gleicht nie Telefonnummern ab, also stehen nach einem Import alle unter **Noch nicht bei BeanPool**. Ein Kontakt wechselt nur durch deine eigene Hand zu **Bei BeanPool**:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**In der Web-App** tippst du im Profil eines Mitglieds auf **＋ Zu meinen Kontakten hinzufügen**. Der Name, den du vergibst, ist nur für dich, und die Person erfährt nichts davon. Wenn der Name schon in deiner Liste steht, wirst du gefragt, ob es dieselbe Person ist. Das Profil zeigt dann **In deinen Kontakten als** und den Namen.",
+            "**Wenn jemand mit einer Einladung beitritt, die du einem Kontakt geschickt hast** (unten), und du sagst, dass er es war.",
+            "**Auf dem Telefon** fügt **⋯**, dann **Leute, mit denen ich gechattet habe, und meine Freunde hinzufügen** alle hinzu, mit denen du gechattet hast oder die du in der Community, in der du gerade bist, als Freunde hinzugefügt hast."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Unter **Bei BeanPool** öffnet **Nachricht** einen Chat. Wenn die Person in einer anderen deiner Communities ist, nennt die Schaltfläche sie: Das Telefon bietet an, dich dorthin zu wechseln, und die Web-App öffnet die Web-App dieser Community. Ein Mitglied, das du blockiert hast, zeigt **Blockiert** und **Freigeben**. Jemanden zu blockieren nimmt ihn nicht aus deinen Kontakten, und ihn aus den Kontakten zu nehmen gibt ihn nicht frei. Dass jemand in deinen Kontakten steht, lässt ihn nicht an den Nachrichtenanfragen vorbei."
+        },
+        {
+          "type": "h2",
+          "text": "Jemanden einladen"
+        },
+        {
+          "type": "p",
+          "text": "Tippe bei jemandem unter **Noch nicht bei BeanPool** auf **Einladen**. Es ist eine Einladung für eine Person, und sie gilt einmal, 30 Tage lang. Schicke sie aus deinen eigenen Apps: **Teilen**, **Textnachricht** (auf dem Telefon, wenn die Person eine Nummer hat), **E-Mail** (in der Web-App, wenn die Person eine E-Mail-Adresse hat) oder **Kopieren**. BeanPool schickt selbst nichts. Die Einladung trägt keine Notiz: Name, Nummer und E-Mail-Adresse der Person werden nicht an den Server deiner Community gesendet. Die Zeile zeigt dann, wann du sie eingeladen hast."
+        },
+        {
+          "type": "p",
+          "text": "Es gibt keine Schaltfläche, um alle einzuladen: Jede Einladung gilt einer Person und wird von dir geschickt."
+        },
+        {
+          "type": "p",
+          "text": "Wenn jemand mit dieser Einladung beitritt, fragt die Zeile, ob er es war. Links werden weitergegeben, also fragt sie, statt es anzunehmen. **Ja** verschiebt ihn zu **Bei BeanPool**. **Nein** lässt den Kontakt, wie er war: Jemand anderes hat die Einladung benutzt, und wenn das ein Problem ist, sag es einem Admin."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "In einer Community, in der nur die Admins Leute einladen, fragt die Schaltfläche stattdessen einen Admin, mit der üblichen Anfrage. Die Admins sehen den ersten Namen, den du dort eingibst.",
+            "Die weltweite Gemeinschaft nimmt keine Einladungen an. Dort kannst du stattdessen ihren Link teilen. Siehe „BeanPool beitreten“.",
+            "Wenn du einen Kontakt entfernst, dessen Einladung noch offen ist, wird **Auch die von mir gesendete Einladung zurückziehen** angeboten."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Wo sie aufbewahrt wird"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Deine Liste wird auf deinem Telefon oder in deinem Browser mit dem Schlüssel deines Kontos gesperrt, dem, den deine 12 Wörter bilden. Nur du kannst sie öffnen.",
+            "Jede deiner Communities behält eine gesperrte Kopie für dich. Die Leute, die diese Server betreiben, können sie nicht lesen, und niemand außer dir kann eine in deinem Namen erstellen. Eine Community, die du nur als Gast ansiehst, bekommt keine.",
+            "Unten auf dem Bildschirm **Kontakte** steht, wo deine Liste aufbewahrt wird, etwa **Aufbewahrt auf diesem Telefon und bei:** und die Namen deiner Communities. Nach einer Änderung wartet deine Liste bis zu 15 Minuten, bevor sie an deine Communities geht, also sagt die Uhrzeit eines Speicherns nicht, was du gerade getan hast.",
+            "Die Telefon-App hält jede deiner Communities aktuell. Die Web-App speichert nur in der Community, deren Web-App du geöffnet hast.",
+            "Die Eigentümer einer Community können beschließen, keine Kontaktlisten aufzubewahren. Dann steht unten auf dem Bildschirm, dass diese Community keine Kontaktlisten aufbewahrt, und deine Liste bleibt auf deinem Telefon und bei deinen anderen Communities.",
+            "Auf einem neuen Telefon oder in einem neuen Browser kommt deine Liste, sobald dein Konto dort ist, aus den Kopien deiner Communities zurück: **Deine Kontakte sind zurück** und wie viele Leute.",
+            "**Abmelden** in der Web-App löscht die Liste aus diesem Browser. Wenn deine letzten Änderungen deine Community noch nicht erreicht haben, sagt dir das zuerst Einstellungen und bietet **Jetzt speichern** an. Auf dem Telefon bleibt die gesperrte Liste beim Abmelden unter deinem Konto, und niemand sonst auf dem Telefon kann sie öffnen.",
+            "**⋯**, dann **Kopie als Datei speichern (.vcf)**, gibt dir deine ganze Liste zum Mitnehmen. Diese Datei ist nicht gesperrt: Jeder, der sie hat, kann sie lesen. Bewahre sie an einem sicheren Ort auf."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Was der Server deiner Community sehen kann und was nicht"
+        },
+        {
+          "type": "p",
+          "text": "Er kann die Namen, Nummern, E-Mail-Adressen oder Notizen in deiner Liste nicht sehen, und auch nicht, wer davon Mitglied bei BeanPool ist. Niemand in deiner Liste erfährt etwas."
+        },
+        {
+          "type": "p",
+          "text": "Er kann sehen:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "dass du dort eine Liste hast, und ungefähr wie lang sie ist: in Schritten von 16 KB, nie eine Anzahl von Leuten;",
+            "wann sie gespeichert wurde, plus minus diese Wartezeit;",
+            "was du offen tust, wie er es immer konnte: dass du eine Einladung erstellt hast (nie für wen), wer damit beigetreten ist und wem du schreibst."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Er kann deine Kopie ablehnen, sie löschen oder eine ältere zurückgeben. Er kann sie nicht lesen und keine in deinem Namen erstellen. Eine ältere Kopie kann keine Änderung rückgängig machen, die dein Telefon oder Browser schon hat, und ein neues Telefon, dem eine deiner Communities eine ältere Kopie gibt, bekommt die neuere von einer anderen."
+        },
+        {
+          "type": "p",
+          "text": "In der Web-App übernimmt das Sperren die App, die der Server deiner Community an deinen Browser schickt, also könnte ein unehrlicher Server eine App schicken, die deine geöffnete Liste verrät. Die Telefon-App kommt aus dem App-Store. Dasselbe gilt für Chats in der Web-App: Siehe „Nachrichten“."
+        },
+        {
+          "type": "p",
+          "text": "Chats zwischen zwei Personen und Gruppenchats sind immer Ende-zu-Ende-verschlüsselt: Es gibt nichts einzuschalten. Event-Chats und Betriebs-Chats sind es nicht: Der Server deiner Community kann sie lesen."
+        },
+        {
+          "type": "h2",
+          "text": "Leute entfernen"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Tippe auf einen Kontakt, dann auf **Aus Kontakten entfernen**. Niemand erfährt etwas. Deine Chats und deine Freundschaft, falls du eine hast, bleiben, wie sie sind.",
+            "**⋯**, dann **Alle entfernen**, leert deine Liste auf jedem Gerät und in der Kopie jeder Community: Die Kopie jeder Community wird zu einer leeren gesperrten Liste, wenn dein Telefon oder Browser dort das nächste Mal speichert. Das lässt sich nicht rückgängig machen, speichere also zuerst eine Kopie als Datei, falls du sie vielleicht wiederhaben willst."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Wenn du dein Telefon verlierst"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Deine 12 Wörter, ein verknüpfter Login oder die Admins deiner Community, die dein Konto zurückbringen, geben dir alle denselben Schlüssel, also kommt deine Liste mit deinem Konto zurück.",
+            "Wenn du dein Telefon und deine 12 Wörter verlierst und keinen Login und keinen Admin hast, der dich zurückbringen kann, lässt sich deine Kontaktliste nicht mehr öffnen. Eine Kopie als Datei zu speichern schützt davor.",
+            "Wenn dir ein Admin danach einen neuen Schlüssel gibt, bekommst du einen neuen Schlüssel, und deine Liste war mit dem alten gesperrt. Die Community, die dir den neuen Schlüssel gegeben hat, behält diese alte gesperrte Liste ein Jahr lang. Auf dem Telefon steht unter **Kontakte** **Deine Kontakte sind mit deinem alten Schlüssel gesperrt. Falls du deine alten 12 Wörter je wiederfindest, kannst du sie hier öffnen.** **Mit meinen alten 12 Wörtern öffnen** bringt sie in deine neue Liste, und **Löschen** löscht sie für immer. Die Web-App sagt dasselbe und schickt dich zum Öffnen in die Telefon-App. Nach einem Jahr wird sie gelöscht.",
+            "Ein neuer Schlüssel verschiebt deine Chats und Freunde auf deinen neuen Schlüssel, also holt auf dem Telefon **Leute, mit denen ich gechattet habe, und meine Freunde hinzufügen** diese Leute zurück. Du kannst auch erneut von deinem Telefon importieren."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Wenn du dein Konto in einer Community löschst oder sie dich entfernt, löscht diese Community ihre Kopie. Dein Telefon und deine anderen Communities behalten ihre. Siehe „Konto verlassen oder löschen“."
+        }
+      ]
+    },
+    {
+      "slug": "other-communities",
+      "title": "Menschen aus anderen Communities",
+      "summary": "Jemandem schreiben, der zu einer anderen Community gehört. Deine Adresskarte, die Schalter, über die man dich erreichen kann, jemanden über den genauen Namen finden und was jede Community aufbewahrt.",
+      "help": "Zeige deine Adresskarte oder finde jemanden über den genauen Namen, wenn er Ja gesagt hat. Seine erste Nachricht ist eine Anfrage: Du wählst, ob du annimmst.",
+      "sourceHash": "10e6343765465d89",
+      "source-hash": "10e6343765465d89",
+      "section": "talk",
+      "related": [
+        "messages",
+        "contacts",
+        "blocking",
+        "privacy",
+        "communities"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Was es ist"
+        },
+        {
+          "type": "p",
+          "text": "Du kannst jemandem schreiben, der zu einer anderen BeanPool-Community gehört, ohne ihr beizutreten. Deren Community und deine reichen die Nachrichten zwischen euch weiter. Deine erste Nachricht ist eine Nachrichtenanfrage: Die Person entscheidet, ob sie sie annimmt, wie bei einem Mitglied deiner eigenen Community."
+        },
+        {
+          "type": "p",
+          "text": "Das geht nur, wenn beide Communities Nachrichten aus anderen Communities annehmen. Das entscheiden ihre Eigentümer. Wo deine es nicht tut, zeigt die App weder eine Adresskarte noch den Eintrag **Jemand aus einer anderen Community**."
+        },
+        {
+          "type": "h2",
+          "text": "Deine Adresskarte"
+        },
+        {
+          "type": "p",
+          "text": "Deine Adresskarte ist ein QR-Code und ein Link mit deinem Namen und deiner Community. Wer sie von dir gezeigt bekommt, kann dir aus der eigenen Community eine Nachrichtenanfrage senden."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Auf dem Telefon:** Öffne **Einstellungen**, dann **Meine Adresskarte**. Tippe auf **Meine Karte zeigen** und zeige dann den Code, oder tippe auf **Meine Karte teilen**, um den Link zu senden.",
+            "**In der Web-App:** Öffne **Chat**, dann **✉️ Neue Direktnachricht**, dann **🌐 Jemand aus einer anderen Community**. Tippe auf **Meine Karte zeigen**, dann auf **Link kopieren** oder **Meine Karte teilen**."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Unter der Karte ist ein Schalter: **Menschen aus anderen Communities können mir auf diesem Telefon eine Nachrichtenanfrage senden** (in der Web-App **in diesem Browser**). Jedes Telefon und jeder Browser, den du nutzt, hat einen eigenen Schalter. Ist er aus, kann dich dort niemand aus einer anderen Community erreichen."
+        },
+        {
+          "type": "h2",
+          "text": "Über deinen Namen gefunden werden"
+        },
+        {
+          "type": "p",
+          "text": "Ohne Karte kann dich niemand aus einer anderen Community finden, außer du schaltest **Menschen aus anderen Communities können mich über meinen Namen finden** ein. Der Schalter ist unter deiner Adresskarte und bleibt aus, bis du ihn einschaltest. Schaltest du ihn ein, geht auch der Schalter darüber für dieses Telefon oder diesen Browser an."
+        },
+        {
+          "type": "p",
+          "text": "Dann bekommt jemand aus einer anderen Community, der deinen genauen Namen eingibt, so wie du ihn hier nutzt, deine Adresskarte und kann dir eine Nachrichtenanfrage senden. Niemand kann eine Liste von Namen sehen, und niemand kann nach einem Teil eines Namens suchen."
+        },
+        {
+          "type": "h2",
+          "text": "Jemandem schreiben"
+        },
+        {
+          "type": "p",
+          "text": "Tippe im **Chat** auf **Neue Nachricht** (die Stift-Schaltfläche; in der Web-App **✉️ Neue Direktnachricht**), dann auf **Jemand aus einer anderen Community**."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Mit ihrer Karte:** Tippe auf **Karte scannen** und richte die Kamera auf den QR-Code ihrer Karte, oder füge den Link, den die Person dir geschickt hat, unter **Kartenlink einfügen** ein, und tippe dann auf **Karte lesen**. In der Web-App gibt es **Karte scannen** nur, wo der Browser einen QR-Code lesen kann.",
+            "**Mit ihrem Namen:** Gib unter **Jemand aus einer anderen Community** die Adresse in **Adresse ihrer Community** ein, dann den Namen in **Der genaue Name**, und tippe auf **Finden**. Nur wer Ja gesagt hat, kann gefunden werden.",
+            "Wenn niemand unter diesem Namen antwortet oder die Person nicht Ja gesagt hat, siehst du dieselbe Zeile: **Unter diesem Namen nimmt hier niemand Nachrichten an.** Sie sagt nie, was davon zutrifft.",
+            "Du kannst 10 Namen pro Tag nachschlagen. Ein Name hat bis zu 60 Zeichen."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ihre Karte zeigt ihren Namen und ihre Community. Ein Name aus einer anderen Community ist ihre eigene Angabe und wird hier nie geprüft. Darum steht neben der Community immer **Name hier nicht bestätigt**, auf der Karte und in eurem Chat. Schreibe in das Feld **Deine erste Nachricht** und tippe dann auf **Nachrichtenanfrage senden**."
+        },
+        {
+          "type": "p",
+          "text": "Der Chat erscheint in deiner Liste der Chats, mit ihrer Community unter ihrem Namen. Bis ihre Community die Nachricht hat, steht bei deiner Nachricht **Wartet auf ihre Community**."
+        },
+        {
+          "type": "h2",
+          "text": "Eine Anfrage aus einer anderen Community"
+        },
+        {
+          "type": "p",
+          "text": "Eine Anfrage zeigt, wer geschrieben hat und aus welcher Community: **‹Name› aus ‹Community› möchte dir schreiben.** Die Person erfährt nicht, dass du sie gesehen hast, außer du nimmst an. Tippe auf **Annehmen**, um zu antworten, auf **Ablehnen**, um Nein zu sagen, oder auf **Blockieren**."
+        },
+        {
+          "type": "p",
+          "text": "Du kannst eine Nachricht melden, wie in jedem Chat. Siehe „Ein Problem melden“ und „Jemanden blockieren“."
+        },
+        {
+          "type": "h2",
+          "text": "Was jede Community aufbewahrt"
+        },
+        {
+          "type": "p",
+          "text": "Keine der beiden Communities bewahrt eine Kopie dieser Chats auf. Jede Nachricht wird nur auf dem Telefon oder im Browser aufbewahrt, der sie empfängt. Auf dem Telefon steht in einem solchen Chat **Nur auf diesem Telefon gespeichert. Deine Community bewahrt keine Kopie auf.** Ein neues Telefon, oder eines, das mit deinen 12 Wörtern eingerichtet wurde, hat deine früheren Nachrichten in diesen Chats also nicht."
+        },
+        {
+          "type": "p",
+          "text": "Jede Nachricht wird auf dem Telefon oder im Browser, der sie sendet, für die eine Person verschlüsselt, an die sie geht: Keine der beiden Communities kann sie lesen. Die beiden Communities sehen, dass eine Nachricht zwischen euch ging und wann, so wie deine Community es bei einer Nachricht innerhalb der Community sieht."
+        }
+      ]
+    },
+    {
       "slug": "event-chat",
       "title": "Event-Chat",
       "summary": "Ein Gruppenchat für alle Teilnehmenden und wie er sich von anderen Chats unterscheidet.",
-      "sourceHash": "5db33c065b67e6b8",
-      "source-hash": "5db33c065b67e6b8",
+      "sourceHash": "6da207cb35f1e3c7",
+      "source-hash": "6da207cb35f1e3c7",
       "section": "talk",
       "related": [
         "events",
@@ -4562,8 +5406,8 @@
         {
           "type": "ul",
           "items": [
-            "Öffne die Veranstaltung und tippe auf **Veranstaltungs-Chat öffnen**.",
-            "Oder finde ihn im **Chat** unter **Gruppen**, gekennzeichnet mit 📅 **Veranstaltung**. In der Web-App befindet er sich im Reiter **Chat** bei deinen anderen Chats."
+            "Öffne die Veranstaltung und tippe auf **Mit allen chatten, die kommen**. Wenn es Nachrichten gibt, die du noch nicht gelesen hast, zeigt die Schaltfläche, wie viele, zum Beispiel **3 neu**.",
+            "Sobald jemand darin geschrieben hat, findest du ihn auch im **Chat** unter **Gruppen**, gekennzeichnet mit 📅 **Veranstaltung**. In der Web-App befindet er sich im Reiter **Chat** bei deinen anderen Chats. Bis dahin steht er nicht in diesen Listen: Öffne ihn über die Veranstaltung."
           ]
         },
         {
@@ -4585,7 +5429,7 @@
         {
           "type": "ul",
           "items": [
-            "Event-Chats sind nicht Ende-zu-Ende-verschlüsselt. Der Gastgeber, alle Teilnehmenden (sofern der Gastgeber Teilnehmende zulässt: diejenigen, die hereingelassen wurden) sowie die Personen, die den Server deiner Community betreiben, können mitlesen. Der Chat weist über dem Eingabefeld darauf hin.",
+            "Event-Chats sind nicht Ende-zu-Ende-verschlüsselt. Der Gastgeber, alle Teilnehmenden (sofern der Gastgeber Teilnehmende zulässt: diejenigen, die hereingelassen wurden) sowie die Personen, die den Server deiner Community betreiben, können mitlesen. Der Chat weist über dem Eingabefeld darauf hin. Weil der Server den Chat lesen kann, können in einem Event-Chat keine Fotos gesendet werden.",
             "Der Gastgeber kann jede Nachricht entfernen: auf die Nachricht tippen, dann auf **Entfernen**. Dort steht dann „vom Gastgeber entfernt“.",
             "Ein Event-Chat bietet keine Antworten, keine Reaktionen, kein Bearbeiten und kein Löschen eigener Nachrichten – anders als ein Chat mit einer Person oder ein Gruppenchat. Bitte den Gastgeber, etwas zu entfernen, wenn du es bereust. Wenn du dein Konto löschst, lautet jede von dir verfasste Nachricht hier **Diese Nachricht wurde gelöscht**.",
             "Wenn die Veranstaltung endet oder abgesagt wird, wird der Chat schreibgeschützt. Der Chat einer wiederkehrenden Veranstaltung bleibt zwischen den Terminen geöffnet: bis zu ihrem letzten Termin, wenn der Gastgeber ein **Bis** festgelegt hat, und ansonsten, bis der Gastgeber die Veranstaltung absagt. Dreißig Tage nach dem Ende verschwindet der Chat."
@@ -4708,9 +5552,9 @@
     {
       "slug": "key-changed",
       "title": "Wenn ein Schlüssel im Chat wechselt",
-      "summary": "Warum ein Chat den Versand stoppt, wie du den Schlüsselcode prüfst und wann du fortfahren kannst.",
-      "sourceHash": "c6be30fdc4888113",
-      "source-hash": "c6be30fdc4888113",
+      "summary": "Was die graue Zeile über einen geänderten Schlüssel bedeutet, wie du einen Schlüsselcode mit der Person abgleichst und was „Als verifiziert markieren“ bewirkt.",
+      "sourceHash": "d4dfaf863af532c6",
+      "source-hash": "d4dfaf863af532c6",
       "section": "talk",
       "related": [
         "messages",
@@ -4724,52 +5568,52 @@
         },
         {
           "type": "p",
-          "text": "Jede Nachricht zwischen zwei Personen wird so verschlüsselt, dass nur das Telefon der anderen Person sie öffnen kann. Sie wird für deren **Schlüssel** verschlüsselt, nicht für deren Namen. Dein Telefon merkt sich, für welchen Schlüssel es deinen Chat verschlüsselt hat."
+          "text": "Jede Nachricht zwischen zwei Personen wird so verschlüsselt, dass nur das Telefon der anderen Person sie öffnen kann. Sie wird für deren **Schlüssel** verschlüsselt, nicht für deren Namen. Deine Community listet auf, welcher Schlüssel zu der Person gehört, und dein Telefon merkt sich, für welchen Schlüssel es deinen Chat verschlüsselt hat."
         },
         {
           "type": "p",
-          "text": "Wenn deine Community nun einen anderen Schlüssel für die Person nennt, hält dein Telefon inne und informiert dich, statt unbemerkt an den neuen Schlüssel zu senden. Oben im Chat siehst du **Der Schlüssel hinter „Ben“ hat sich geändert.** Das Eingabefeld ist ausgegraut und meldet, dass das Senden pausiert ist."
-        },
-        {
-          "type": "p",
-          "text": "Deine früheren Nachrichten mit der Person sind in der Regel weiterhin lesbar wie zuvor. Auf einem Telefon, das du gerade wiederhergestellt oder neu eingerichtet hast, steht bei Nachrichten vom neuen Schlüssel: **Mit dem neuen Schlüssel gesendet. Wird angezeigt, nachdem du fortfährst.**, bis du eine Entscheidung triffst."
-        },
-        {
-          "type": "p",
-          "text": "Dies gilt für die Telefon-App. Die Web-App speichert Schlüssel derzeit noch nicht."
+          "text": "Wenn deine Community einen neuen Schlüssel für die Person nennt, hängt das, was dein Telefon tut, von einer Sache ab: ob du die Person auf diesem Telefon als verifiziert markiert hast."
         },
         {
           "type": "h2",
-          "text": "Warum das passieren kann"
+          "text": "Jemand, den du nicht als verifiziert markiert hast"
+        },
+        {
+          "type": "p",
+          "text": "Der Chat geht mit dem neuen Schlüssel weiter. Dein Telefon schreibt eine graue Zeile in den Chat, zum Beispiel: **Der Schlüssel von Ben hat sich geändert. Meist heißt das, dass die Person auf einem neuen Telefon wieder in ihr Konto gekommen ist. Tippe, um den Schlüsselcode zu sehen.**"
+        },
+        {
+          "type": "p",
+          "text": "Nichts wird pausiert, der Chat bekommt unter **Chat** keinen Hinweis, und deine früheren Nachrichten bleiben lesbar. Die Zeile soll dich informieren, nicht warnen. Tippe darauf, um den Schlüsselcode zu sehen."
+        },
+        {
+          "type": "h2",
+          "text": "Warum sich ein Schlüssel ändern kann"
         },
         {
           "type": "ul",
           "items": [
-            "**Die Person hat ein neues Telefon und einen neuen Schlüssel.** Das ist der häufigste Grund. Der alte Schlüssel ist weg, also hat sie einen neuen.",
-            "**Etwas stimmt nicht.** Der Server einer Community listet auf, wer an jedem Chat beteiligt ist. Ein Server, der deine Nachrichten mitlesen wollte, könnte den Schlüssel einer fremden Person hinter den Namen deines Freundes setzen. Der Name sieht richtig aus, aber der Schlüssel ist es nicht."
+            "**Die Person ist auf einem neuen Telefon wieder in ihr Konto gekommen.** Das ist der übliche Grund. Ein Admin hat ihr Konto auf das neue Telefon übertragen, daher hat sie einen neuen Schlüssel.",
+            "**Etwas stimmt nicht.** Der Server einer Community listet auf, wer an jedem Chat beteiligt ist. Ein Server, der deine Nachrichten mitlesen wollte, könnte den Schlüssel einer fremden Person hinter den Namen deines Freundes setzen. Der Name sieht richtig aus, der Schlüssel aber nicht."
           ]
         },
         {
           "type": "p",
-          "text": "Dein Telefon kann diese Fälle nicht von alleine unterscheiden. Du kannst es – anhand des Schlüsselcodes."
+          "text": "Dein Telefon kann diese Fälle nicht von allein unterscheiden. Du kannst es – mit dem Schlüsselcode."
         },
         {
           "type": "h2",
-          "text": "Den Schlüsselcode mit der Person abgleichen"
+          "text": "Den Schlüsselcode einer Person prüfen"
         },
         {
           "type": "ul",
           "items": [
-            "Das Banner zeigt einen Code an: 20 Ziffern in fünf Vierergruppen.",
-            "Bitte die Person, die **Einstellungen** zu öffnen, dann **Kontoschutz**, und dir **Mein Schlüsselcode** vorzulesen.",
-            "**Mein Schlüsselcode** gibt es nur in der Telefon-App. Nutzt die Person ausschließlich die Web-App, kann sie ihn dir noch nicht vorlesen: Tippe auf **Nicht jetzt**, bis sie die Telefon-App öffnen kann.",
-            "Gleiche den Code **persönlich oder in einem Telefon- oder Videoanruf** ab, bei dem du sicher bist, dass es die Person ist. Gleiche ihn nicht über eine Nachricht in BeanPool ab: Wenn der Schlüssel falsch ist, gilt das auch für jeden, der antwortet.",
-            "Stimmt jede Ziffer überein, setze das Häkchen bei **Ich habe mit Ben gesprochen: Der Schlüsselcode in ihren Einstellungen stimmt mit diesem überein** und tippe auf **Mit neuem Schlüssel fortfahren**."
+            "Tippe im Chat oben auf **⋯** und dann auf **Schlüsselcode**. Ein Tippen auf die graue Zeile öffnet ihn ebenfalls.",
+            "Du siehst den Schlüsselcode der Person: 20 Ziffern in fünf Vierergruppen.",
+            "Bitte die Person, dir ihren Code unter **Mein Schlüsselcode** vorzulesen. In der Telefon-App steht er unter **Einstellungen**, bei **Kontoschutz**. In der Web-App steht er unter **Einstellungen**, bei **Konto & Identität**.",
+            "Prüfe ihn **persönlich oder in einem Telefon- oder Videoanruf**, bei dem du sicher bist, dass es die Person ist. Prüfe ihn nicht über eine Nachricht in BeanPool: Wenn der Schlüssel falsch ist, gilt das auch für jeden, der antwortet.",
+            "Stimmt jede Ziffer überein, ist dieser Chat wirklich mit der Person. Dann kannst du auf **Als verifiziert markieren** tippen."
           ]
-        },
-        {
-          "type": "p",
-          "text": "Von da an gehen deine Nachrichten an den neuen Schlüssel. Das Banner und der Hinweis **Schlüssel geändert** am Chat im **Chat** verschwinden, und deine früheren Nachrichten bleiben lesbar."
         },
         {
           "type": "p",
@@ -4777,91 +5621,47 @@
         },
         {
           "type": "h2",
-          "text": "Wenn der Code nicht übereinstimmt oder du ihn nicht prüfen kannst"
+          "text": "Als verifiziert markieren"
         },
         {
           "type": "p",
-          "text": "Tippe auf **Nicht jetzt**. Es wird nichts gesendet und nichts geändert. Du kannst später zum Chat zurückkehren."
+          "text": "**Als verifiziert markieren** sorgt dafür, dass dein Telefon dich fragt, bevor es für diese Person an einen neuen Schlüssel sendet. Der Schlüsselcode-Bildschirm zeigt dann **Verifiziert ✓**, und ebenso der obere Rand des Chats, neben **🔒 Ende-zu-Ende-verschlüsselt** unter dem Namen der Person."
         },
         {
           "type": "p",
-          "text": "Ein pausierter Chat bleibt möglicherweise pausiert, bis du fortfährst. Es gibt keinen anderen Weg, darin weiterzuschreiben: Deine Community führt genau einen Chat für euch beide, sodass das Starten eines neuen Chats mit derselben Person denselben Chat öffnet."
+          "text": "Die Markierung wird nur auf diesem Telefon gespeichert, für diesen Chat in dieser Community. Die Web-App kennt sie nicht, und das Zurücksetzen des Chat-Speichers der Community (siehe unten) entfernt sie."
+        },
+        {
+          "type": "p",
+          "text": "Um sie zurückzunehmen, öffne erneut **Schlüsselcode**, tippe auf **Verifizierung entfernen** und bestätige mit **Verifizierung entfernen**."
+        },
+        {
+          "type": "h2",
+          "text": "Wenn sich der Schlüssel einer Person ändert, die du als verifiziert markiert hast"
+        },
+        {
+          "type": "p",
+          "text": "Dein Telefon hält an und fragt dich, statt an den neuen Schlüssel zu senden. Oben im Chat siehst du **Der Schlüssel hinter „Ben“ hat sich geändert.** Das Banner beginnt mit **Du hast Ben als verifiziert markiert, daher fragt dieses Telefon nach, bevor es an einen neuen Schlüssel sendet.** und zeigt den neuen Schlüsselcode."
+        },
+        {
+          "type": "p",
+          "text": "Das Eingabefeld ist ausgegraut, und darüber steht **Der Schlüssel hinter Ben hat sich geändert, daher ist das Senden pausiert.** Eine Nachricht vom neuen Schlüssel zeigt **Mit dem neuen Schlüssel gesendet. Wird angezeigt, nachdem du fortfährst.**, bis du dich entscheidest. Der Chat trägt unter **Chat** den Hinweis **Schlüssel geändert**."
+        },
+        {
+          "type": "p",
+          "text": "Prüfe den neuen Code mit der Person, wie oben beschrieben. Stimmt jede Ziffer überein, setze das Häkchen bei **Ich habe es mit Ben abgeglichen: Der Schlüsselcode in ihren Einstellungen stimmt mit diesem überein.** und tippe dann auf **Mit dem neuen Schlüssel fortfahren**. Von da an gehen deine Nachrichten an den neuen Schlüssel, Ben bleibt **Verifiziert ✓**, das Banner und der Hinweis verschwinden, und deine früheren Nachrichten bleiben lesbar."
+        },
+        {
+          "type": "p",
+          "text": "Stimmt der Code nicht überein oder kannst du ihn nicht prüfen, tippe auf **Nicht jetzt**. Es wird nichts gesendet und nichts geändert. Der Chat bleibt pausiert, bis du fortfährst: Deine Community führt genau einen Chat für euch beide, sodass ein neuer Chat mit derselben Person denselben Chat öffnet."
         },
         {
           "type": "p",
           "text": "Stimmt der Code nicht überein, fahre nicht fort. Informiere die Person und die Admins deiner Community: Möglicherweise versucht jemand, deine Nachrichten mitzulesen."
         },
         {
-          "type": "h2",
-          "text": "Wenn das Banner keinen Schlüssel zum Fortfahren anbietet"
-        },
-        {
           "type": "p",
-          "text": "Manchmal nennt die Community in einem Chat zwischen zwei Personen keinen einzelnen Schlüssel für die Person: Sie listet mehrere oder gar keinen auf. Dann gibt es keinen Schlüssel zum Fortfahren, das Banner weist darauf hin und bietet nur **Nicht jetzt** an. Es wird nichts gesendet. Sprich persönlich oder telefonisch mit der Person. Dein Telefon überprüft den Chat von selbst erneut, sobald sich die Liste der Community ändert, und ein neuer Chat mit derselben Person ist derselbe Chat."
-        },
-        {
-          "type": "h2",
-          "text": "Wenn das Banner meldet, dass dein Telefon den Chat von Anfang an überprüft"
-        },
-        {
-          "type": "p",
-          "text": "Nachdem du dein Telefon aus deinen 12 Wörtern wiederhergestellt oder die App aktualisiert hast, prüft dein Telefon jeden Chat anhand seiner eigenen früheren Nachrichten. Kamen diese von einem anderen Schlüssel als dem, den deine Community jetzt für die Person angibt, beginnt das Banner mit: **Dieses Telefon überprüft diesen Chat von Anfang an, wie nach einer Wiederherstellung oder einem App-Update.** Gleiche den Code wie oben beschrieben mit der Person ab. Nachdem du den Chat-Speicher der Community zurückgesetzt hast, beginnt es stattdessen mit: **Der Chat-Speicher dieser Community wurde zurückgesetzt, daher überprüft dieses Telefon den Chat von Beginn an.**"
-        },
-        {
-          "type": "h2",
-          "text": "Chat-Speicher"
-        },
-        {
-          "type": "p",
-          "text": "Dein Telefon führt für jede Community einen kleinen Speicher: mit welchem Schlüssel jeder deiner Chats geführt wird und welche Chats privat sind. Er wird auf dem Telefon gespeichert, und der Server der Community kann einen Chat nicht von sich aus auf einen anderen Schlüssel übertragen: Das kannst nur du über das Banner. Er bleibt auf dem Telefon erhalten, wenn du dich abmeldest, sodass das Ab- und erneute Anmelden ihn nicht löscht. Das Telefon setzt ihn niemals von sich aus zurück."
-        },
-        {
-          "type": "p",
-          "text": "Du kannst ihn für eine Community zurücksetzen: Öffne die **Einstellungen**, tippe unter **Konto & Identität** auf **Chat-Speicher**, tippe neben der Community auf **Zurücksetzen**, lies die Warnung und tippe erneut auf **Zurücksetzen**. Die App verweist dich nur hierher, wenn sie meldet, dass sie diesen Speicher nicht lesen konnte und ein erneuter Versuch nicht geholfen hat."
-        },
-        {
-          "type": "p",
-          "text": "Nach einem Zurücksetzen prüft dein Telefon jeden Chat in dieser Community anhand der gespeicherten Nachrichten noch einmal von Anfang an. Ein Chat, dessen Nachrichten von einem anderen Schlüssel stammten als dem, den die Community jetzt angibt, zeigt das Banner erneut, beginnend mit: **Der Chat-Speicher dieser Community wurde zurückgesetzt, daher überprüft dieses Telefon den Chat von Beginn an.** Gleiche den Code wie oben beschrieben mit der Person ab."
-        },
-        {
-          "type": "p",
-          "text": "Zwei Dinge können sich nach einem Zurücksetzen ändern, und die Warnung weist vor deiner Bestätigung darauf hin: Ein Chat, der wegen eines geänderten Schlüssels pausiert war, kann sich mit dem neuen Schlüssel öffnen, und ein privater Chat, der aus dem Chat verschwunden war, kann als Gruppenchat zurückkehren, den die Community mitlesen kann. Prüfe vor dem Absenden den Schlüsselcode oder wer im Chat ist."
-        },
-        {
-          "type": "p",
-          "text": "Ein Zurücksetzen hilft nicht bei einem Chat, den dein Telefon keinem einzelnen Schlüssel zuordnen kann: Er wird erneut geprüft und stoppt wieder. Gleiche stattdessen den Code wie oben beschrieben mit der Person ab."
-        },
-        {
-          "type": "p",
-          "text": "Dies gilt für die Telefon-App. Die Web-App besitzt keinen Chat-Speicher."
-        },
-        {
-          "type": "h2",
-          "text": "Wenn das Banner meldet, dass dein Telefon den Chat keinem Schlüssel zuordnen kann"
-        },
-        {
-          "type": "p",
-          "text": "Manchmal waren die früheren Nachrichten in einem Chat mit Schlüsseln verschlüsselt, die dein Telefon nicht einer einzelnen Person zuordnen kann. Über dem Eingabefeld steht dann: **Dieses Telefon kann diesen Chat keinem Schlüssel zuordnen, daher ist das Senden deaktiviert.** und das Banner zeigt den Code des Schlüssels, den deine Community jetzt für die Person listet."
-        },
-        {
-          "type": "p",
-          "text": "Einige Nachrichten werden möglicherweise weiterhin angezeigt. Sie stammen vielleicht nicht von der Person, deren Name über dem Chat steht: Die eigenen früheren Nachrichten dieser Person können diejenigen sein, bei denen steht: **Diese Nachricht konnte nicht verifiziert werden und wird daher nicht angezeigt.** Diese bleiben auch so, nachdem du fortfährst."
-        },
-        {
-          "type": "p",
-          "text": "Gleiche den Code wie oben beschrieben persönlich oder bei einem Anruf mit der Person ab. Stimmt er überein, setze das Häkchen und tippe auf **Mit neuem Schlüssel fortfahren**: Von da an gehen deine Nachrichten an diesen Schlüssel. Stimmt er nicht überein oder kannst du ihn nicht prüfen, tippe auf **Nicht jetzt**. Ein neuer Chat mit derselben Person ist derselbe Chat; es gibt also nichts anderes zu versuchen. Nennt die Community keinen einzelnen Schlüssel für die Person, bietet das Banner nur **Nicht jetzt** an, und dein Telefon prüft den Chat von selbst erneut, sobald sich die Liste der Community ändert."
-        },
-        {
-          "type": "h2",
-          "text": "Was dein Telefon prüfen kann und was nicht"
-        },
-        {
-          "type": "p",
-          "text": "Dein Telefon überprüft einen Chat anhand der Nachrichten, die es bereits gespeichert hat. Ein wiederhergestelltes Telefon oder ein bestehendes Telefon beim Update wird nur von einem Server gesteuert, der den ältesten Teil des Chats in den gesendeten Daten zurückhält oder umgibt. Ein Telefon, das diesen ältesten Teil bereits gespeichert hatte, lässt sich durch nichts täuschen, was der Server nach dem Update sendet."
-        },
-        {
-          "type": "p",
-          "text": "Ein gerade wiederhergestelltes oder frisch aktualisiertes Telefon kann daher über den Schlüssel eines Chats getäuscht werden. Ein Banner kann das nicht ausschließen. **Bestätige einen geänderten Schlüssel persönlich** oder bei einem Anruf, bei dem du sicher bist, dass es die Person ist."
+          "text": "Auf dem Schlüsselcode-Bildschirm beendet auch **Verifizierung entfernen** die Pause: Der Chat geht mit dem neuen Schlüssel weiter, ohne die Prüfung."
         },
         {
           "type": "h2",
@@ -4869,7 +5669,83 @@
         },
         {
           "type": "p",
-          "text": "Wenn deine Community nachweisen kann, dass das Konto einen neuen Schlüssel erhalten hat, weist das Banner darauf hin, zum Beispiel: **Diese Community meldet, dass das Konto am 3. Okt. 2026 einen neuen Schlüssel erhalten hat.** Das hilft dir zu verstehen, was passiert ist, ersetzt aber nicht den Abgleich des Codes: Ein Server könnte dies ebenfalls behaupten."
+          "text": "Wenn deine Community zeigen kann, dass das Konto einen neuen Schlüssel erhalten hat, sagt das Banner das, zum Beispiel: **Diese Community meldet, dass das Konto am 3. Okt. 2026 einen neuen Schlüssel erhalten hat.** Das hilft dir zu verstehen, was passiert ist, ersetzt aber nicht das Prüfen des Codes: Ein Server könnte das ebenfalls behaupten."
+        },
+        {
+          "type": "h2",
+          "text": "Wenn es keinen Schlüssel zum Fortfahren gibt"
+        },
+        {
+          "type": "p",
+          "text": "Manchmal nennt die Community in einem Chat zwischen zwei Personen keinen einzelnen Schlüssel für die Person: Sie listet mehrere oder gar keinen auf. Dann gibt es niemanden, für den deine Nachrichten verschlüsselt werden könnten, ob du die Person als verifiziert markiert hast oder nicht. Das Banner weist darauf hin und bietet nur **Nicht jetzt** an, es wird nichts gesendet, und der Chat trägt unter **Chat** den Hinweis **Schlüssel geändert**. Der Schlüsselcode-Bildschirm zeigt **Diese Community führt keinen eindeutigen Schlüssel für Ben in diesem Chat auf, daher wird noch nicht gesendet.**"
+        },
+        {
+          "type": "p",
+          "text": "Sprich persönlich oder telefonisch mit der Person. Dein Telefon prüft den Chat von selbst erneut, sobald sich die Liste der Community ändert, und ein neuer Chat mit derselben Person ist derselbe Chat."
+        },
+        {
+          "type": "p",
+          "text": "Konnte dein Telefon auch die früheren Nachrichten keinem einzelnen Schlüssel zuordnen, steht über dem Eingabefeld **Dieses Telefon kann diesen Chat keinem Schlüssel zuordnen, daher ist das Senden deaktiviert. Was du hier liest, stammt möglicherweise nicht von der Person.**, und der Schlüsselcode-Bildschirm hat keinen Code zum Anzeigen."
+        },
+        {
+          "type": "h2",
+          "text": "Nachdem du dein Telefon wiederhergestellt oder neu eingerichtet hast"
+        },
+        {
+          "type": "p",
+          "text": "Dein Telefon prüft jeden Chat anhand der früheren Nachrichten, die es gespeichert hat. Stammten diese Nachrichten von einem älteren Schlüssel als dem, den deine Community jetzt nennt, geht der Chat mit dem genannten Schlüssel weiter, die früheren Nachrichten bleiben lesbar, und die graue Zeile erscheint einmal."
+        },
+        {
+          "type": "p",
+          "text": "Kann dein Telefon einige davon keinem Schlüssel zuordnen, geht der Chat trotzdem mit dem Schlüssel weiter, den deine Community nennt, ohne Zeile. Eine Nachricht, die es nicht öffnen konnte, zeigt **Diese Nachricht konnte nicht verifiziert werden und wird daher nicht angezeigt.** Das bleibt so."
+        },
+        {
+          "type": "h2",
+          "text": "Chat-Speicher"
+        },
+        {
+          "type": "p",
+          "text": "Dein Telefon führt für jede Community einen kleinen Speicher: mit welchem Schlüssel jeder deiner Chats geführt wird, wen du als verifiziert markiert hast und welche Chats privat sind. Er liegt auf dem Telefon. Er bleibt auf dem Telefon, wenn du dich abmeldest, sodass Ab- und erneutes Anmelden ihn nicht löscht. Das Telefon setzt ihn nie von sich aus zurück."
+        },
+        {
+          "type": "p",
+          "text": "Du kannst ihn für eine Community zurücksetzen: Öffne **Einstellungen**, tippe unter **Konto & Identität** auf **Chat-Speicher**, tippe neben der Community auf **Zurücksetzen**, lies die Warnung und tippe erneut auf **Zurücksetzen**. Die App verweist dich nur hierher, wenn sie meldet, dass sie diesen Speicher nicht lesen konnte und ein erneuter Versuch nicht geholfen hat."
+        },
+        {
+          "type": "p",
+          "text": "Nach einem Zurücksetzen prüft dein Telefon jeden Chat in dieser Community noch einmal von Anfang an, anhand der Nachrichten, die es gespeichert hat, wie nach einer Wiederherstellung."
+        },
+        {
+          "type": "p",
+          "text": "Die Warnung sagt dir vor dem Bestätigen, was sich ändern kann. Ein Chat, der wegen eines geänderten Schlüssels pausiert war, kann sich mit dem neuen Schlüssel öffnen. Ein privater Chat, der aus Chat verschwunden war, kann als Gruppenchat zurückkehren, den die Community lesen kann. Personen, die du in dieser Community als verifiziert markiert hast, sind wieder nicht verifiziert. Prüfe vor dem Senden den Schlüsselcode oder wer im Chat ist."
+        },
+        {
+          "type": "p",
+          "text": "Dies gilt für die Telefon-App. Die Web-App hat keinen Chat-Speicher."
+        },
+        {
+          "type": "h2",
+          "text": "In der Web-App"
+        },
+        {
+          "type": "p",
+          "text": "Die Web-App merkt sich keine Schlüssel. Bei jedem Senden verschlüsselt sie deine Nachricht für den einen Schlüssel, den deine Community für die Person nennt, und nennt sie mehrere oder keinen, wird deine Nachricht nicht gesendet. Daher zeigt sie keine graue Zeile und kein Banner, und sie hat kein **Als verifiziert markieren**: Eine Person, die du auf deinem Telefon als verifiziert markiert hast, löst in der Web-App keine Pause aus."
+        },
+        {
+          "type": "p",
+          "text": "Schlüsselcodes kannst du dort trotzdem lesen. **Mein Schlüsselcode** steht unter **Einstellungen**, bei **Konto & Identität**. In einem Chat zwischen zwei Personen hat das Menü **⋮** den Eintrag **Schlüsselcode**: Er zeigt den Code der Person und sagt, dass der Browser sich keine Schlüsselcodes merkt."
+        },
+        {
+          "type": "h2",
+          "text": "Was dein Telefon prüfen kann und was nicht"
+        },
+        {
+          "type": "p",
+          "text": "Bei einer Person, die du nicht als verifiziert markiert hast, entscheidet die Liste deiner Community bei jeder Änderung über den Schlüssel, und dein Telefon informiert dich mit der grauen Zeile. Auf einem Telefon, das den Chat schon gespeichert hatte, hinterlässt ein geänderter Schlüssel immer die Zeile. Ein gerade wiederhergestelltes Telefon kann getäuscht werden: Ein Server, der die älteren Nachrichten zurückhält, hinterlässt keine Zeile."
+        },
+        {
+          "type": "p",
+          "text": "Die Zeile kann ein neues Telefon nicht von einem ausgetauschten Schlüssel unterscheiden. Das kann nur der Schlüsselcode, und nur **Als verifiziert markieren** bringt dein Telefon dazu, beim nächsten Mal anzuhalten. Wenn dir ein Chat wichtig ist, prüfe den Code persönlich oder bei einem Anruf, bei dem du sicher bist, dass es die Person ist, und markiere sie als verifiziert."
         }
       ]
     },
@@ -4878,8 +5754,8 @@
       "title": "Der Puls",
       "summary": "Was Nachbarn anderswo erstellen und teilen, gesammelt in einem Feed.",
       "help": "Beiträge, die Nachbarn erstellt oder geteilt haben, in einem Feed. Tippe darauf zum Öffnen.",
-      "sourceHash": "5a5a0ba505806e0a",
-      "source-hash": "5a5a0ba505806e0a",
+      "sourceHash": "48edba7a67cbc8e2",
+      "source-hash": "48edba7a67cbc8e2",
       "section": "pulse",
       "related": [
         "home",
@@ -4895,7 +5771,11 @@
         },
         {
           "type": "p",
-          "text": "Öffne den Pulse über die Kachel **Der Puls** auf der **Startseite**: Tippe auf einen Beitrag oder auf **Alle ansehen**. Wenn die Kachel nicht auf deiner Startseite ist, hole sie mit **Karte hinzufügen** auf dem Smartphone oder **Startseite bearbeiten** in der Web-App zurück. Auf dem Smartphone kannst du ihn auch aus den **Einstellungen** unter **Der Puls** öffnen."
+          "text": "Öffne den **Markt** und tippe oben auf **Puls**. Der Tab **Markt** bleibt hell, solange der Puls offen ist. In der Web-App findest du ihn auch im Menü an der Seite, unter **Markt**."
+        },
+        {
+          "type": "p",
+          "text": "Auch auf der **Startseite** ist er als Kachel **Der Puls** zu sehen, wenn ein Nachbar in der letzten Woche etwas geteilt hat: Tippe auf einen Beitrag oder auf **Alle ansehen**. Wenn die Kachel nicht auf deiner Startseite ist, hole sie mit **Karte hinzufügen** zurück. Auf dem Smartphone kannst du ihn auch aus den **Einstellungen** unter **Der Puls** öffnen."
         },
         {
           "type": "p",
@@ -4961,73 +5841,75 @@
         },
         {
           "type": "p",
-          "text": "Tippe oben auf **+ Kanäle**. Siehe „Eigene Kanäle teilen“."
+          "text": "Tippe unten rechts auf **Zu Pulse hinzufügen**. Wenn der Puls leer ist, sitzt der Button stattdessen in der Mitte der Seite. Um einen Beitrag zu teilen, füge zuerst den Kanal hinzu, auf dem er liegt: Tippe oben auf **Deine Kanäle**. Siehe „Eigene Kanäle teilen“."
+        },
+        {
+          "type": "p",
+          "text": "Auf der globalen Community verlangt der Puls noch nichts von dir: Es gibt dort kein **Zu Pulse hinzufügen**, und die Web-App schlägt keine Beiträge zum Teilen vor. Das wartet, bis das Hinzufügen dort Regeln für neue Mitglieder hat. **Deine Kanäle** funktioniert dort wie in jeder Community: Füge einen Kanal hinzu, seine Beiträge kommen trotzdem an, und du kannst von dort einen Beitrag teilen."
         }
       ]
     },
     {
       "slug": "learn",
-      "title": "Die Lernspur",
+      "title": "So funktioniert's: Videos",
       "summary": "Kurze Videos über BeanPool und die passenden Seiten aus dem Guide.",
-      "sourceHash": "166271998bd0833a",
-      "source-hash": "166271998bd0833a",
+      "sourceHash": "82b7f80c056f15e8",
+      "source-hash": "82b7f80c056f15e8",
       "section": "pulse",
       "related": [
         "the-pulse",
         "the-bean",
         "how-it-works",
-        "your-channels"
+        "your-channels",
+        "local-knowledge"
       ],
       "blocks": [
         {
           "type": "h2",
-          "text": "Was darin enthalten ist"
+          "text": "Was drin ist"
         },
         {
           "type": "p",
-          "text": "Öffne auf dem Smartphone den **Puls** und tippe auf **Lernen**. Öffne in der Web-App den Pulse und tippe oben auf **So funktioniert's**. Die Spur enthält:"
+          "text": "Öffne den **Puls** und tippe oben auf **So funktioniert's**, auf dem Telefon und in der Web-App. Dort liegen Videos von BeanPool darüber, wie es funktioniert."
+        },
+        {
+          "type": "p",
+          "text": "Das ist nicht **Lernen**, die eigenen Seiten deiner Community mit Wissenswertem über den Ort, an dem du lebst: siehe „Ortswissen“."
+        },
+        {
+          "type": "p",
+          "text": "Auch Mitglieder können hier eigene Anleitungskanäle hinzufügen, indem sie beim Hinzufügen eines Kanals das Thema **So funktioniert's** wählen. Diese Videos stammen von den Mitgliedern, nicht von BeanPool: Prüfe, wer ein Video eingestellt hat, bevor du seinem Rat folgst."
+        },
+        {
+          "type": "h2",
+          "text": "Videos sind ein Extra"
+        },
+        {
+          "type": "p",
+          "text": "Alles, was du brauchst, steht in diesem Guide. Die Videos sind für den Fall da, dass du lieber zuschaust."
+        },
+        {
+          "type": "p",
+          "text": "Tippe auf dem Telefon unter **So funktioniert's** auf das Bild eines Videos, dann wird es direkt in der Karte abgespielt. Von YouTube wird nichts geladen, bis du tippst. In der Web-App öffnet ein Tipp auf ein Video es in einem neuen Tab auf YouTube. Siehe „Der Puls“."
+        },
+        {
+          "type": "p",
+          "text": "Wenn BeanPool ein Video zu einer Guide-Seite gemacht hat und es im Puls deiner Community unter **So funktioniert's** liegt, zeigt die Seite oben **Ansehen:** und den Namen des Videos. Tippe darauf, um das Video auf YouTube zu öffnen. Gibt es für die Seite kein Video oder bist du offline, erscheint der Link einfach nicht."
+        },
+        {
+          "type": "p",
+          "text": "Auf einer Guide-Seite erscheinen nur BeanPools eigene Videos. Ein Video, das ein Mitglied unter **So funktioniert's** hinzufügt, erscheint dort nie, egal wie es heißt."
+        },
+        {
+          "type": "h2",
+          "text": "Warum ein Video nicht erscheint"
         },
         {
           "type": "ul",
           "items": [
-            "Videos von BeanPool darüber, wie es funktioniert;",
-            "die **Tägliche Reflexion**, ein kurzer Gedanke, der jeden Morgen wechselt. Tippe darauf, um die Tagesreflexion zu öffnen."
-          ]
-        },
-        {
-          "type": "p",
-          "text": "Mitglieder können zu „Lernen“ auch eigene Anleitungs-Kanäle hinzufügen, indem sie beim Hinzufügen eines Kanals das Thema **So funktioniert's** wählen. Diese Videos stammen von den Mitgliedern selbst, nicht von BeanPool: Prüfe, wer ein Video eingestellt hat, bevor du seinen Ratschlägen folgst."
-        },
-        {
-          "type": "h2",
-          "text": "Videos sind eine Ergänzung"
-        },
-        {
-          "type": "p",
-          "text": "Alles, was du benötigst, steht in diesem Guide. Die Videos sind für diejenigen da, die lieber zuschauen."
-        },
-        {
-          "type": "p",
-          "text": "Tippe auf dem Smartphone in der Lernspur auf das Bild eines Videos, und es wird direkt in der Karte abgespielt. Vor dem Antippen wird nichts von YouTube geladen. In der Web-App öffnet das Antippen eines Videos dieses in einem neuen Tab auf YouTube. Siehe „Der Puls“."
-        },
-        {
-          "type": "p",
-          "text": "Wenn BeanPool ein Video für eine Seite des Guides erstellt hat und dieses in der Lernspur deiner Community vorhanden ist, zeigt die Seite ganz oben **Ansehen:** und den Namen des Videos. Tippe darauf, um das Video auf YouTube zu öffnen. Wenn es kein Video für diese Seite gibt oder du offline bist, wird der Link schlicht nicht angezeigt."
-        },
-        {
-          "type": "p",
-          "text": "Nur die eigenen Videos von BeanPool erscheinen jemals auf einer Seite des Guides. Ein Video, das ein Mitglied zu „Lernen“ hinzufügt, wird dort niemals angezeigt, unabhängig von seinem Titel."
-        },
-        {
-          "type": "h2",
-          "text": "Warum ein Video eventuell nicht angezeigt wird"
-        },
-        {
-          "type": "ul",
-          "items": [
-            "Dein Smartphone ist offline oder kann den Server deiner Community nicht erreichen.",
-            "Ein neues Video von BeanPool erscheint erst auf den Guide-Seiten, nachdem der Server deiner Community aktualisiert wurde.",
-            "Für diese Seite existiert noch kein Video."
+            "Dein Telefon ist offline oder erreicht den Server deiner Community nicht.",
+            "Ein neues BeanPool-Video erscheint erst auf Guide-Seiten, wenn der Server deiner Community aktualisiert wurde.",
+            "Für diese Seite gibt es noch kein Video."
           ]
         }
       ]
@@ -5036,8 +5918,8 @@
       "slug": "your-channels",
       "title": "Eigene Kanäle teilen",
       "summary": "Bringe YouTube, Blogs, Instagram und andere Kanäle in den Puls.",
-      "sourceHash": "bc8099cfeda70bea",
-      "source-hash": "bc8099cfeda70bea",
+      "sourceHash": "40a7c578cf3fdbbd",
+      "source-hash": "40a7c578cf3fdbbd",
       "section": "pulse",
       "related": [
         "the-pulse",
@@ -5053,7 +5935,7 @@
         {
           "type": "ul",
           "items": [
-            "Tippe im **Puls** auf **+ Kanäle**. Auf dem Smartphone kannst du auch die **Einstellungen** öffnen und auf **Kanäle & Schaufenster** tippen.",
+            "Tippe im **Puls** oben auf **Deine Kanäle**. Auf dem Smartphone kannst du auch die **Einstellungen** öffnen und auf **Kanäle & Schaufenster** tippen.",
             "Tippe auf **+ Einen Kanal hinzufügen**.",
             "Wähle unter **Wo veröffentlichst du?** die Plattform aus.",
             "Gib **Dein Link oder Benutzername** ein oder füge ihn ein.",
@@ -5613,6 +6495,188 @@
       ]
     },
     {
+      "slug": "local-knowledge",
+      "title": "Ortswissen",
+      "summary": "Lernen, das Regal deiner Community mit Wissenswertem: eine Seite finden, eine vorschlagen, sie aktuell halten und wie ein Eigentümer oder Admin jede einzelne prüft.",
+      "sourceHash": "2705787026927df5",
+      "source-hash": "2705787026927df5",
+      "section": "commons",
+      "related": [
+        "home",
+        "the-pulse",
+        "browsing-the-market",
+        "reporting",
+        "admins-ai-assistants",
+        "gifts"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Was es ist"
+        },
+        {
+          "type": "p",
+          "text": "**Lernen** ist der Ort, an dem deine Community ihr **Ortswissen** sammelt: kurze Seiten über diese Gegend, geschrieben von Mitgliedern. Wie das Recycling auf dem Wertstoffhof funktioniert, wen man anruft, wenn die Straße überflutet ist, wo der Bus abfährt. Ein Eigentümer oder Admin prüft jede Seite, bevor sie jemand sonst sieht."
+        },
+        {
+          "type": "p",
+          "text": "Lernen gibt es in einer lokalen Community, in der die Eigentümer es eingeschaltet haben. In der globalen Community zeigt es ein paar Beispielseiten aus Example Valley, denn dort kann jeder mit 12 Wörtern beitreten und niemand kann prüfen, wer einen Ort kennt. Tritt einer lokalen Community bei, um es zu nutzen."
+        },
+        {
+          "type": "h2",
+          "text": "Lernen öffnen"
+        },
+        {
+          "type": "p",
+          "text": "Lernen hat keinen eigenen Tab. Du erreichst es so:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Startseite:** die Karte **Etwas Lokales lernen**. Tippe auf eine Seite oder auf **Alle anzeigen**. Die Karte **Deine Community** hat außerdem eine Zeile wie „6 Dinge, die man wissen sollte“, die Lernen öffnet. Siehe „Startseite“.",
+            "**Der Markt:** Gib Wörter in das Suchfeld ein. Wenn es in Lernen passende Seiten gibt, steht über den Ergebnissen eine Zeile, zum Beispiel **📖 In Lernen: 2 für „Wertstoffhof“ ›**. Tippe darauf, um Lernen mit deinen Wörtern schon gesucht zu öffnen. Seiten des Ortswissens werden nie unter die Angebote des Markts gemischt.",
+            "**Der Puls:** Wenn eine neue Seite in Lernen kommt, zeigt der Puls eine kleine Karte, **Neues Ortswissen**, höchstens eine pro Tag. Tippe darauf, um die Seite zu öffnen. Siehe „Der Puls“.",
+            "**Beitrag hinzufügen:** Wähle **📖 Ortswissen**, um eine Seite zu schreiben (siehe unten). In der Web-App ist das eine Schaltfläche im Panel für neue Beiträge."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tippe auf **Zurück**, um dorthin zurückzukehren, wo du warst."
+        },
+        {
+          "type": "h2",
+          "text": "Eine Seite finden"
+        },
+        {
+          "type": "p",
+          "text": "Lernen ist nach Themen sortiert, nie nach Datum: 🚨 Notfälle, 🚰 Lokale Dienste, 🚌 Unterwegs, 🌿 Anbau und Tiere, ⛑️ Gesundheit und Hilfe, 🏞️ Orte und Geschichte und 💡 Gut zu wissen. Jedes Thema zeigt bis zu drei Seiten, zuerst die, die den meisten Mitgliedern geholfen haben; tippe auf **Alle anzeigen** für den Rest. Die Chips oben zeigen jeweils ein Thema."
+        },
+        {
+          "type": "p",
+          "text": "Tippe in **Lernen durchsuchen**, um Titel, Wörter, Orte und Tags zu durchsuchen. Wenn nichts passt, tippe auf **Im Markt nach „…“ suchen ›**, um dort zu schauen. Tippe auf einer Seite auf einen Tag, um in Lernen danach zu suchen."
+        },
+        {
+          "type": "p",
+          "text": "Auf dem Telefon funktioniert Lernen auch ohne Verbindung: Es zeigt die Seiten, die dein Telefon schon hat, mit „Deine Community war nicht erreichbar; hier ist, was wir hatten.“ Die Web-App braucht eine Verbindung."
+        },
+        {
+          "type": "h2",
+          "text": "Eine Seite lesen"
+        },
+        {
+          "type": "p",
+          "text": "Eine Seite nennt zuerst die Antwort: ihr Thema, den Titel und was man wissen sollte, dann **Wo:**, wenn es um einen Ort geht, ihre Tags und ihre Fotos. Unter **Quellen** stehen die Webseiten, auf denen du es nachprüfen kannst. Jede zeigt, auf welcher Seite sie liegt, und öffnet sich in deinem Browser."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Geprüft** und ein Monat: wann ein Eigentümer oder Admin die Seite zuletzt bestätigt hat. **Vor über einem Jahr geprüft**, in Bernstein, heißt: Seit mehr als einem Jahr hat sie niemand bestätigt.",
+            "**Geschrieben von**: das Mitglied, das sie geschrieben hat. Tippe darauf, um sein Profil zu sehen. Bei einer Seite, die ein Eigentümer oder Admin mit seinem KI-Assistenten zusammengestellt hat, steht **Mit dem Assistenten aus den obigen Quellen zusammengestellt. Geprüft von** und der Name.",
+            "**Geschrieben auf** und eine Sprache: Die Seite ist in einer anderen Sprache als der, in der du BeanPool nutzt.",
+            "**Das kann veraltet sein.**, in einem bernsteinfarbenen Kasten: Die Autorin oder der Autor, ein Eigentümer oder ein Admin glaubt, dass sich etwas geändert haben könnte. Lies den Hinweis darunter und prüfe die Quellen."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Jede Seite endet mit derselben Zeile: „Ortswissen wird von Mitgliedern geschrieben. Prüfe die Quelle, bevor du dich darauf verlässt.“"
+        },
+        {
+          "type": "h2",
+          "text": "Das hat geholfen"
+        },
+        {
+          "type": "p",
+          "text": "Wenn dir eine Seite geholfen hat, tippe auf **👍 Das hat geholfen**. Tippe noch einmal, um es zurückzunehmen. Die Seite zeigt, wie vielen Mitgliedern sie geholfen hat, zum Beispiel **Geholfen: 12**, und nie, wem. Auf deiner eigenen Seite kannst du es nicht antippen."
+        },
+        {
+          "type": "h2",
+          "text": "Ortskundig"
+        },
+        {
+          "type": "p",
+          "text": "Ein Mitglied, das 3 Seiten geschrieben hat, die jetzt in Lernen stehen und von denen jede mindestens 3 Mitgliedern geholfen hat, zeigt **🗺️ Ortskundig**: in der Zeile **Geschrieben von** seiner Seiten und in seinem Profil. Seiten, die mit einem KI-Assistenten zusammengestellt wurden, zählen nicht. Es verschwindet wieder, wenn seine Seiten verschwinden oder wenn Lernen ausgeschaltet wird. Es ist nur ein Dankeschön: Es bringt keine Bohnen und erlaubt niemandem, mehr zu tun."
+        },
+        {
+          "type": "h2",
+          "text": "Der Autorin oder dem Autor danken"
+        },
+        {
+          "type": "p",
+          "text": "Tippe unter einer Seite, die jemand anderes geschrieben hat, auf die Schaltfläche mit dem Namen, zum Beispiel **🫘 Ada danken**. Sie öffnet das gewöhnliche Formular im Buch zum Senden von Bohnen, mit der Autorin oder dem Autor schon ausgewählt und einer Notiz wie **Danke für „Bus in die Stadt“** schon eingetragen. Ändere den Betrag oder die Notiz und sende es dann wie jedes Geschenk deiner eigenen Bohnen. Niemand sonst zahlt etwas. Die Schaltfläche erscheint nur, wo deine Community Bohnen nutzt, und nicht auf einer Seite, die mit einem KI-Assistenten zusammengestellt wurde. Siehe „Bohnen schenken“."
+        },
+        {
+          "type": "h2",
+          "text": "Eine Seite vorschlagen"
+        },
+        {
+          "type": "p",
+          "text": "Tippe unten in Lernen auf **＋ Wissen vorschlagen** oder wähle **📖 Ortswissen** unter **Beitrag hinzufügen**. Schreibe darüber, wie etwas funktioniert, wohin man geht oder wen man anruft: nie über eine Privatperson, und immer in deinen eigenen Worten."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Titel** und **Was man wissen sollte** sind nötig: erst die Antwort, dann die Einzelheiten. Wähle ein **Thema**.",
+            "**Wo**, Links unter **Wo kann man das prüfen?** (bis zu 5), Tags und ein Foto sind freiwillig. Füge nur dein eigenes Foto hinzu: Ohne eins zeigt die Seite ein Bild zu ihrem Thema.",
+            "Tippe auf **An die Admins senden**. Niemand sonst sieht es, bis ein Eigentümer oder Admin es geprüft hat."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Du kannst 3 Vorschläge gleichzeitig warten lassen und 5 pro Tag senden. Um etwas vorzuschlagen, braucht dein Profil einen Namen und ein Foto, wie beim Veröffentlichen im Markt."
+        },
+        {
+          "type": "p",
+          "text": "Die Antwort kommt als Mitteilung: **Dein Ortswissen ist drin** oder **Dein Ortswissen wurde nicht aufgenommen**, mit dem Grund und allen Worten, die der Eigentümer oder Admin hinzugefügt hat. Eine Mitteilung sagt nie, wer geantwortet hat."
+        },
+        {
+          "type": "h2",
+          "text": "Meine Vorschläge"
+        },
+        {
+          "type": "p",
+          "text": "Wenn etwas auf Antwort wartet, zeigt Lernen eine Zeile wie **1 von dir wartet auf einen Admin ›**. Tippe darauf, um **Meine Vorschläge** zu sehen: Jeder sagt **Neu** oder **Korrektur** und seit wann er wartet. Tippe auf **Zurückziehen**, um einen vor der Antwort zurückzunehmen. Beantwortete bleiben 30 Tage in der Liste, markiert als **Aufgenommen** oder **Nicht aufgenommen** mit dem Grund."
+        },
+        {
+          "type": "h2",
+          "text": "Hat sich etwas geändert?"
+        },
+        {
+          "type": "p",
+          "text": "Tippe auf einer Seite auf **Hat sich etwas geändert? Korrektur vorschlagen**. Schreibe unter **Was hat sich geändert?**, was jetzt anders ist, zum Beispiel „Der Wertstoffhof ist seit März montags geschlossen“, und ändere den Text, wenn du magst, oder sende nur den Hinweis. Ein Eigentümer oder Admin prüft es zuerst: Bis dahin bleibt die Seite, wie sie ist. Pro Seite kann eine Korrektur warten. Du erfährst es als **Deine Korrektur ist drin** oder **Deine Korrektur wurde nicht übernommen**."
+        },
+        {
+          "type": "p",
+          "text": "Die Autorin oder der Autor einer Seite kann auch auf **Als veraltet markieren** tippen und sagen, warum. Dann steht der bernsteinfarbene Kasten auf der Seite, bis ein Eigentümer oder Admin die Markierung entfernt."
+        },
+        {
+          "type": "h2",
+          "text": "Für Eigentümer und Admins"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Was du selbst schreibst, kommt sofort in Lernen: Die Schaltfläche heißt **＋ Ortswissen hinzufügen**, dann **Veröffentlichen**. Der Puls kündigt es an.",
+            "**Zu prüfen** gibt es in der Web-App: Lernen zeigt eine Zeile wie **3 zu prüfen ›**, und die Glocke meldet, wenn ein Mitglied etwas vorschlägt. Öffne einen Vorschlag, um ihn so zu sehen, wie ihn Mitglieder sehen würden. Bei einer Korrektur siehst du, was sich geändert hat, neben der Seite, wie sie jetzt ist. Dann **Genehmigen**, **Erst bearbeiten** oder **Nicht diese** mit einem Grund. Wenn du eine neue Seite genehmigst, kommt sie in Lernen und der Puls kündigt sie an. Ein Entwurf eines KI-Assistenten wartet, bis du **Ich habe die Quellen geöffnet und sie sagen das.** ankreuzt.",
+            "Auf jeder Seite: **Bearbeiten** ändert sie sofort, **Stimmt noch** bestätigt sie so, wie sie ist, und setzt **Geprüft** auf diesen Monat, und **Als veraltet markieren** oder **Markierung entfernen** setzt den bernsteinfarbenen Kasten oder nimmt ihn weg.",
+            "**Zu prüfen** listet auch die Seiten, die seit einem Jahr niemand bestätigt hat, unter **Seit einem Jahr nicht geprüft**.",
+            "Um eine Seite zu entfernen, öffne Einstellungen: Wähle unter **People & Safety → Triage & Moderation** in der **Type Filter** der Beitragsliste **Local knowledge** und lösche sie."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Auf dem Telefon kommt Zu prüfen mit einem späteren Update: Nutze dafür die Web-App."
+        },
+        {
+          "type": "h2",
+          "text": "Etwas stimmt mit einer Seite nicht"
+        },
+        {
+          "type": "p",
+          "text": "Tippe unten auf der Seite auf **🚩 Melden** und wähle den Grund, wie bei jedem Beitrag. Siehe „Ein Problem melden“. Die Leute, die deine Community betreuen, sehen es sich an, und ein Eigentümer oder Admin kann die Seite entfernen."
+        }
+      ]
+    },
+    {
       "slug": "enterprises",
       "title": "Projekte und Betriebe",
       "summary": "Gemeinsame Unternehmungen mit eigenen Bohnen: finden, unterstützen oder selbst gründen.",
@@ -5980,9 +7044,9 @@
         {
           "type": "ul",
           "items": [
-            "**Dein Guthaben** und wie vielen Stunden Hilfe es ungefähr entspricht, bei 40 Bohnen pro Stunde.",
+            "**Dein Guthaben** und wie vielen Stunden Hilfe es ungefähr entspricht, bei 40 Bohnen pro Stunde, und dein Kreditrahmen.",
             "**Gemeingut:** der gemeinsame Pool deiner Community.",
-            "**Kreditrahmen:** wie weit du unter null gehen könntest.",
+            "**Kreditrahmen:** wie weit du unter null gehen kannst, als Zahl: 500 heißt, du kannst bis −500 gehen. Siehe „Dein Kreditrahmen“.",
             "Wie viele deiner Bohnen in laufenden Deals gebunden sind, sofern welche vorhanden sind.",
             "**Community-Umlauf:** wird angezeigt, wenn du Bohnen besitzt. Siehe „Die Umlaufgebühr“.",
             "**Projektbeiträge:** Bohnen, die du für Projekte zugesagt hast, falls vorhanden.",
@@ -5991,7 +7055,7 @@
         },
         {
           "type": "p",
-          "text": "In der Web-App ist der Tab „Wallet“ kompakter: **Kreditlimit**, **Gemeinschaftspool**, **Bohnen senden** und **Community-Umlauf**. Dein Kontostand befindet sich oben im Buch."
+          "text": "In der Web-App ist der Tab „Wallet“ kompakter: **Kreditrahmen**, **Gemeinschaftspool**, **Bohnen senden** und **Community-Umlauf**. Dein Kontostand befindet sich oben im Buch."
         },
         {
           "type": "h2",
@@ -6015,7 +7079,7 @@
         },
         {
           "type": "p",
-          "text": "Tippe auf dem Smartphone auf das **ⓘ** neben „Dein Guthaben“ für eine kurze Erklärung deines Guthabens und deines Rahmens."
+          "text": "Tippe auf dem Smartphone auf das **ⓘ** neben „Dein Guthaben“ für eine kurze Erklärung deines Guthabens und deines Kreditrahmens. Die Karte oben im Buch erklärt sich selbst: Tippe darauf, auf dem Smartphone oder im Web, für **Deine Bohnen und dein Kreditrahmen**."
         }
       ]
     },
@@ -6047,20 +7111,30 @@
         },
         {
           "type": "p",
-          "text": "Im **Buch** zeigt unter deinem Kontostand eine Leiste an, wo du stehst:"
+          "text": "Im **Buch** zeigt oben eine Karte, wo du stehst. Zwei Sätze nennen die Summen, zum Beispiel „Du schuldest 50 Bohnen“ und „Du kannst 450 mehr von deinem Kreditrahmen von 500 ausgeben.“"
+        },
+        {
+          "type": "p",
+          "text": "Darunter ist eine Leiste, regenbogenfarben:"
         },
         {
           "type": "ul",
           "items": [
-            "Null ist in der Mitte;",
-            "das linke Ende ist **dein Limit**, das Tiefste, bis zu dem du gehen kannst;",
-            "die Markierungen auf der linken Seite zeigen, wie weit deine Angebote dich gehen lassen;",
-            "rechts ab **+200** beginnt die Umlaufgebühr."
+            "der Punkt ist dort, wo dein Guthaben jetzt steht;",
+            "**0**, in der Mitte, ist **ausgeglichen**: Du hast so viel gegeben, wie du erhalten hast;",
+            "das linke Ende ist **dein Limit**: das Tiefste, bis zu dem dein Kontostand gehen kann;",
+            "**+200** heißt **Monatsgebühr beginnt**: Hältst du mehr als 200 Bohnen, beginnt auf den Teil darüber eine kleine Monatsgebühr (siehe „Die Umlaufgebühr“);",
+            "der dünne Streifen unter der linken Hälfte zeigt, woraus dein Kreditrahmen besteht: Ein voller Block ist Kredit, den du durch Handeln erarbeitet hast, ein Block mit Umriss ist Kredit, für den jemand für dich bürgt;",
+            "ein gestreifter Teil ist vorerst geschlossen: Deine aktiven Angebote öffnen ihn."
           ]
         },
         {
           "type": "p",
-          "text": "Tippe auf dem Smartphone auf die Leiste, um **Info zum Schieberegler** zu öffnen, wo jeder Teil erläutert wird."
+          "text": "Eine Zeile unter der Leiste nennt die Teile, immer den ganzen Rahmen, zum Beispiel „Kreditrahmen 500: ■ Durch Handeln bisher erarbeitet 0 · □ @Jane hat mit 500 gebürgt“. Bevor du einen Kreditrahmen hast, ist die linke Hälfte gestreift und sagt **noch kein Kreditrahmen**."
+        },
+        {
+          "type": "p",
+          "text": "Tippe auf die Karte, auf dem Smartphone oder im Web, für **Deine Bohnen und dein Kreditrahmen**, das jeden Teil erklärt."
         },
         {
           "type": "h2",
@@ -6068,7 +7142,7 @@
         },
         {
           "type": "p",
-          "text": "Er beginnt bei null. Er öffnet sich, sobald du deinen ersten Handel im Markt abschließt (ein Handel von nur 1 oder 2 Bohnen ist zu klein, um zu zählen), oder wenn jemand, der zur Begrüßung von Neulingen ausgewählt wurde, für dich bürgt. Bis dahin steht im Buch **Noch kein Kreditrahmen**. Du kannst weiterhin mit Bohnen handeln, die du besitzt."
+          "text": "Er beginnt bei null. Er öffnet sich, sobald du deinen ersten Handel im Markt abschließt, wie klein auch immer, oder wenn ein Bürge für dich bürgt, in der Einladung, die dich hereingebracht hat, oder auf deinem Profil. Bis dahin steht auf der Karte **noch kein Kreditrahmen**. Du kannst weiterhin mit Bohnen handeln, die du besitzt."
         },
         {
           "type": "h2",
@@ -6088,22 +7162,18 @@
         },
         {
           "type": "p",
-          "text": "Du kannst nur so viel von deinem Kreditrahmen nutzen, wie deine aktiven Angebote erlauben:"
+          "text": "Du kannst nur so viel von deinem Kreditrahmen nutzen, wie deine aktiven Angebote öffnen. Ohne aktives Angebot ist nichts davon offen."
         },
         {
           "type": "ul",
           "items": [
-            "keine Angebote: nichts;",
-            "1 Angebot: bis zu −200;",
-            "2: −500;",
-            "3: −1.000;",
-            "4: −1.500;",
-            "5: −2.000."
+            "Ein aktives Angebot öffnet alles, wofür Leute für dich bürgen (eine Bürgschaft, ein Geschenk an Kreditrahmen, den bekannten Kreditrahmen) und die ersten 200, die du erarbeitet hast.",
+            "Was du durch Handeln erarbeitet hast, öffnet sich in Stufen: 2 Angebote öffnen 500 davon, 3 öffnen 1.000, 4 öffnen 1.500 und 5 öffnen 2.000."
           ]
         },
         {
           "type": "p",
-          "text": "Die Zeile unter der Leiste informiert dich darüber, zum Beispiel „Veröffentliche ein Angebot, um deinen Kreditrahmen zu eröffnen“."
+          "text": "Die Karte sagt, was offen ist. Zum Beispiel: „Du kannst 380 mehr ausgeben: Dein aktives Angebot öffnet 500 von deinem Kreditrahmen von 900.“ und darunter „400 sind vorerst geschlossen. Ein weiteres aktives Angebot öffnet 800 von deinen 900, und 3 aktive Angebote öffnen alles.“ Ohne aktives Angebot steht dort zum Beispiel: „Dein Kreditrahmen von 500 ruht. Veröffentliche ein Angebot, und alles öffnet sich.“"
         },
         {
           "type": "h2",
@@ -6180,7 +7250,7 @@
         {
           "type": "ul",
           "items": [
-            "Du musst mindestens einen Handel im Markt abgeschlossen haben. Ein Handel von nur 1 oder 2 Bohnen ist zu klein, um zu zählen.",
+            "Du musst mindestens einen Handel im Markt abgeschlossen haben, wie klein auch immer.",
             "Du kannst nur Bohnen verschenken, die du besitzt. Ein Geschenk kann dich niemals unter null bringen."
           ]
         },
@@ -6415,6 +7485,10 @@
         },
         {
           "type": "p",
+          "text": "Im **Buch** markiert die Karte oben auf ihrer Leiste **+200**: **Monatsgebühr beginnt**. Hältst du mehr als 200, sagt die Karte das, zum Beispiel „400 deiner Bohnen liegen über 200. Eine kleine Monatsgebühr darauf geht an das Gemeingut: etwa 4,50 in diesem Monat.“ Tippe auf die Karte für **Deine Bohnen und dein Kreditrahmen**: Der Teil **Die zwei Gebühren** nennt jeden Satz."
+        },
+        {
+          "type": "p",
           "text": "Im **Buch** unter **Wallet** zeigt das Feld **Community-Umlauf** ungefähr an, wie viel du diesen Monat zahlen wirst. Es wird nur angezeigt, wenn du Bohnen besitzt. Ab 1.000 Bohnen wird es bernsteinfarben. Auf dem Smartphone schlägt es zudem vor, etwas davon auszugeben, und du kannst darauf tippen, um **Systemumlauf** zu öffnen, was die Gebühr näher erläutert."
         },
         {
@@ -6436,7 +7510,8 @@
         "your-area",
         "pin-locations",
         "blocking",
-        "messages"
+        "messages",
+        "other-communities"
       ],
       "blocks": [
         {
@@ -6504,7 +7579,8 @@
             "**Standort (Smartphone):** Schalte in den Einstellungen unter **App-Einstellungen** die Option **Standort** ein, um deine Position für die Karte und Beiträge in der Nähe zu nutzen. Um sie auszuschalten, ändere dies in den Geräteeinstellungen deines Smartphones; die App zeigt dir, wie. Im Webbrowser gibt es keinen solchen Schalter: Der Browser fragt dich und merkt sich deine Antwort.",
             "**Deine Gegend** (in der globalen Community): Sieh in den Einstellungen unter **Deine Gegend** die von dir angegebene Gegend, etwa 10 km um einen Ort oder zwei Koordinaten, oder **Nicht festgelegt**. **Löschen** entfernt sie. Darunter legt **Wo bist du ungefähr?** mit **Meinen Standort verwenden** oder **Ort oder Stadtteil eingeben** eine neue Gegend fest, und **Abbrechen** (im Browser: **← Zurück zu Einstellungen**) belässt sie unverändert. Es wird immer nur das gerundete Gebiet übertragen. Andere Mitglieder sehen, wie weit du entfernt bist, und eine von dir erstellte Umfrage wird in deiner Gegend angezeigt. Ohne festgelegte Gegend siehst du die neuesten Einträge weltweit, und Mitglieder in deiner Nähe sehen eine von dir erstellte Umfrage nicht in ihrer Liste, können sie aber über die Suche finden. Siehe „Deine Gegend“.",
             "**App-Sperre:** Verlangt die Bildschirmsperre deines Smartphones (PIN, Muster, Passwort, Fingerabdruck oder Gesichtserkennung), wenn die App geöffnet wird und wenn du nach 15 Sekunden oder mehr Abwesenheit zu ihr zurückkehrst. Die Sperre schützt die Bildschirme und Pop-ups der App. Auf einem iPhone schließt sie auch eine von der App geöffnete Webseite, wie etwa die Einstellungen deiner Community über **Verwalten**. Sie kann eine Webseite nicht absichern, die die App auf einem Android-Gerät geöffnet hat, da diese außerhalb der App öffnet, und ebenso wenig das Teilen-Menü auf beiden Systemen: Schließe diese, bevor du dein Smartphone aus der Hand legst. Die über **Verwalten** geöffneten Einstellungen deiner Community melden dich nach 15 Minuten Inaktivität ab. Bei aktivierter App-Sperre wird der Bildschirm beim Verlassen der App leer und kehrt zurück, sobald du wieder da bist. Sie erfordert eine Bildschirmsperre auf dem Smartphone: Ohne diese gibt es nichts, was abgefragt werden könnte.",
-            "**Kanäle:** Alles, was du im Pulse teilst, wird mit deinem Namen für jedes Mitglied deiner Community angezeigt. Siehe „Eigene Kanäle teilen“."
+            "**Kanäle:** Alles, was du im Pulse teilst, wird mit deinem Namen für jedes Mitglied deiner Community angezeigt. Siehe „Eigene Kanäle teilen“.",
+            "**Menschen aus anderen Communities:** Niemand aus einer anderen Community kann dich über deinen Namen finden, außer du schaltest **Menschen aus anderen Communities können mich über meinen Namen finden** unter deiner Adresskarte ein. Der Schalter ist aus, bis du das tust. Auch dann muss die Person deinen genauen Namen eingeben: Niemand sieht eine Liste. Die Karte und der Schalter sind nur da, wo deine Community Nachrichten aus anderen Communities annimmt. Siehe „Menschen aus anderen Communities“."
           ]
         },
         {

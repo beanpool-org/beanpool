@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/hi by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>वॉयस संदेश — BeanPool members' guide</title>
+    <meta name="description" content="टाइप करने की जगह संदेश रिकॉर्ड करें, किसी एक व्यक्ति के साथ चैट में या समूह की लॉक चैट में। कहाँ भेज सकते हैं, सुनना, सर्वर इसे कितने समय रखता है, और क्या निजी रहता है।">
+    <link rel="canonical" href="https://beanpool.org/guide/hi/voice-messages">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="वॉयस संदेश — BeanPool members' guide">
+    <meta property="og:description" content="टाइप करने की जगह संदेश रिकॉर्ड करें, किसी एक व्यक्ति के साथ चैट में या समूह की लॉक चैट में। कहाँ भेज सकते हैं, सुनना, सर्वर इसे कितने समय रखता है, और क्या निजी रहता है।">
+    <meta property="og:url" content="https://beanpool.org/guide/hi/voice-messages">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="hi_IN">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#talk">चैट</a></p>
+        <h1>वॉयस संदेश</h1>
+        <p class="lede">टाइप करने की जगह संदेश रिकॉर्ड करें, किसी एक व्यक्ति के साथ चैट में या समूह की लॉक चैट में। कहाँ भेज सकते हैं, सुनना, सर्वर इसे कितने समय रखता है, और क्या निजी रहता है।</p>
+        <p class="guide-stale-note">This page is newer in English.</p>
+        <h2>आप कहाँ भेज सकते हैं</h2>
+        <ul>
+            <li><strong>किसी एक व्यक्ति के साथ चैट में</strong>, जब वह सामान्य चैट हो: तब नहीं जब आपका पहला संदेश अभी संदेश अनुरोध हो।</li>
+            <li><strong>समूह की चैट में</strong>, जहाँ वह शुरू से अंत तक लॉक होती है।</li>
+            <li>फ़ोन पर, और वेब ऐप में Chrome, Edge और Safari में।</li>
+        </ul>
+        <p>वॉयस संदेश कार्यक्रम चैट या उपक्रम चैट में नहीं भेजे जा सकते (उन्हें समुदाय का सर्वर पढ़ सकता है), संदेश अनुरोध में नहीं, फ़ोरम में नहीं, और किसी दूसरे समुदाय के व्यक्ति के साथ चैट में नहीं। माइक्रोफ़ोन केवल वहीं दिखता है जहाँ आपके समुदाय का सर्वर वॉयस संदेश लेता है: पुराना सर्वर नहीं लेता, और तब कोई माइक्रोफ़ोन नहीं होता। अगर आपके रिकॉर्ड करते समय यह बदल जाए, तो रिकॉर्डिंग रखी जाती है और बॉक्स कहता है &quot;यह समुदाय अभी वॉयस संदेश नहीं लेता। कुछ भेजा नहीं गया।&quot;</p>
+        <p>संदेश अनुरोध में कोई आपको जो वॉयस संदेश भेजता है वह &quot;🎤 वॉयस संदेश: आपके स्वीकार करने पर दिखेगा&quot; के रूप में दिखता है। आपके स्वीकार करने तक उसे लाया नहीं जाता।</p>
+        <h2>फ़ोन पर रिकॉर्ड करना</h2>
+        <p>जब बॉक्स खाली हो, तो भेजें बटन माइक्रोफ़ोन होता है।</p>
+        <ul>
+            <li><strong>रिकॉर्ड करने के लिए इसे दबाए रखें, और भेजने के लिए छोड़ दें।</strong> रिकॉर्ड करते समय माइक्रोफ़ोन लाल हो जाता है और एक घड़ी चलती है।</li>
+            <li><strong>रद्द करने के लिए बाईं ओर स्लाइड करें</strong> (&quot;रद्द करने के लिए स्लाइड करें&quot;)। कुछ नहीं भेजा जाता।</li>
+            <li><strong>लॉक करने के लिए ऊपर स्लाइड करें</strong>, और आप छोड़ सकते हैं। रोकने के लिए टैप करें, फिर उसे वापस सुनें, कूड़ेदान से हटाएँ, या भेजें।</li>
+            <li>एक सेकंड से छोटा कुछ नहीं भेजता, और बॉक्स के ऊपर &quot;रिकॉर्ड करने के लिए दबाए रखें&quot; दिखता है।</li>
+            <li>रिकॉर्डिंग 3 मिनट तक की हो सकती है। 3:00 पर वह अपने आप रुक जाती है और आपके भेजने की प्रतीक्षा करती है।</li>
+            <li>स्क्रीन रीडर चालू होने पर, या 1.5 गुना या उससे बड़े टेक्स्ट के साथ, दबाए रखने जैसा कुछ नहीं होता: शुरू करने के लिए टैप करें (<strong>वॉयस संदेश रिकॉर्ड करें</strong>), फिर रोकने के लिए टैप करें।</li>
+        </ul>
+        <p>पहली बार, माइक्रोफ़ोन को दबाए रखने पर बस फ़ोन से कहा जाता है कि BeanPool को इसे इस्तेमाल करने दे। इससे पहले यह कभी नहीं पूछता। अगर BeanPool के लिए माइक्रोफ़ोन बंद है, तो ऐप कहता है &quot;BeanPool के लिए माइक्रोफ़ोन बंद है&quot;, साथ में <strong>सेटिंग्स खोलें</strong>।</p>
+        <p>किसी दूसरे ऐप में जाने से रिकॉर्डिंग रुक जाती है और आपके भेजने या हटाने के लिए रखी रहती है: वह अपने आप कभी नहीं भेजी जाती। चैट छोड़ने पर वह रिकॉर्डिंग हट जाती है जो आपने भेजी नहीं। अगर वॉयस संदेश भेजा न जा सके, तो ऐप कहता है &quot;वॉयस संदेश भेजा नहीं गया&quot; और रिकॉर्डिंग रख लेता है, ताकि आप फिर कोशिश कर सकें।</p>
+        <h2>वेब ऐप में रिकॉर्ड करना</h2>
+        <p>शुरू करने के लिए माइक्रोफ़ोन पर क्लिक करें, और पूरा होने पर रोकें। फिर उसे वापस सुनें, हटाएँ, या भेजें। पहले क्लिक पर आपका ब्राउज़र पूछता है कि साइट को माइक्रोफ़ोन इस्तेमाल करने दें या नहीं। अगर ब्राउज़र मना कर दे, तो वेब ऐप कहता है &quot;इस साइट के लिए माइक्रोफ़ोन बंद है। ब्राउज़र की साइट सेटिंग्स में उसे अनुमति दें, फिर कोशिश करें।&quot; एक सेकंड से छोटा कुछ नहीं भेजता: &quot;भेजने के लिए बहुत छोटा है। कम से कम एक सेकंड रिकॉर्ड करें।&quot;</p>
+        <ul>
+            <li><strong>Firefox</strong> वॉयस संदेश चला सकता है पर रिकॉर्ड नहीं कर सकता। उसकी जगह वेब ऐप कहता है &quot;यह ब्राउज़र वॉयस संदेश रिकॉर्ड नहीं कर सकता। Chrome, Edge, Safari और फ़ोन ऐप कर सकते हैं।&quot;</li>
+            <li><strong>सादे http पर खुला समुदाय का पेज</strong>, जैसे घर के नेटवर्क पर, वह भी रिकॉर्ड नहीं कर सकता: &quot;इस पते पर वॉयस संदेश रिकॉर्ड नहीं हो सकते। फ़ोन ऐप में हो सकते हैं।&quot;</li>
+        </ul>
+        <h2>सुनना</h2>
+        <ul>
+            <li>प्ले पर टैप करें। आगे-पीछे जाने के लिए तरंग पर उँगली खींचें।</li>
+            <li>स्पीड बटन 1×, 1.5×, 2× पर जाता है, और आपकी पसंद याद रखता है।</li>
+            <li>जब एक ख़त्म होता है, तो चैट में ठीक अगला वॉयस संदेश अपने आप चलता है, अगर वह आपका नहीं है और आपने उसे नहीं सुना है। एक समय में केवल एक चलता है।</li>
+            <li>फ़ोन पर यह स्पीकर से चलता है, फ़ोन साइलेंट पर हो तब भी। चैट छोड़ने या किसी दूसरे ऐप में जाने पर यह रुक जाता है। वेब ऐप में चैट छोड़ने पर यह रुक जाता है।</li>
+            <li>किसी को नहीं बताया जाता कि आपने सुना। दो नीली टिक अब भी बताती हैं कि संदेश पढ़ा गया।</li>
+        </ul>
+        <p>फ़ोन पर आपकी चैट की सूची में &quot;🎤 वॉयस संदेश&quot; दिखता है; दोनों ऐप में होम पर चैट कार्ड और उद्धृत उत्तर में भी यही दिखता है। अलर्ट केवल यह कहता है: &quot;आपके पास एक नया संदेश है।&quot; (समूह में, &quot;आपके एक समूह में नया संदेश।&quot;)</p>
+        <p>वॉयस संदेश संपादित नहीं किए जा सकते। आप अपना कोई भी वॉयस संदेश हटा सकते हैं, किसी भी संदेश की तरह: &quot;संदेश&quot; देखें।</p>
+        <p>अगर कोई वॉयस संदेश नहीं चलता, तो वह कारण बताता है: &quot;यह वॉयस संदेश चलाया नहीं जा सकता।&quot; (वेब ऐप में, &quot;यह वॉयस संदेश इस ब्राउज़र में चलाया नहीं जा सकता।&quot; जहाँ ब्राउज़र आवाज़ नहीं चला सकता), या &quot;वॉयस संदेश उपलब्ध नहीं है। फिर कोशिश करने के लिए टैप करें।&quot;</p>
+        <h2>यह कितने समय रखा जाता है</h2>
+        <p>आपके समुदाय का सर्वर वॉयस संदेश को 30 दिन रखता है, फिर आवाज़ हटा देता है। संदेश चैट में रहता है।</p>
+        <ul>
+            <li><strong>फ़ोन पर</strong>, जो आवाज़ें आपने भेजीं या सुनीं वे फ़ोन पर रखी जाती हैं, 200 MB तक, सबसे पुरानी पहले हटती हैं। जो वॉयस संदेश आपने वहाँ सुना वह 30 दिन बाद भी चलता है।</li>
+            <li><strong>वेब ऐप में</strong>, ब्राउज़र में कुछ नहीं रखा जाता। 30 दिन बाद, और उस फ़ोन पर जिसने उसे कभी नहीं चलाया, संदेश कहता है &quot;यह वॉयस संदेश अब सर्वर पर नहीं है।&quot;</li>
+            <li>समूह की चैट में जिस वॉयस संदेश की रिपोर्ट हुई, वह रिपोर्ट के लंबित रहने तक मॉडरेटरों के लिए रखा जाता है।</li>
+        </ul>
+        <p>वॉयस संदेश उन फ़ोटो में गिने जाते हैं जो आप एक दिन में भेज सकते हैं (एक दिन में 100 MB, जब तक आपका समुदाय कोई और मात्रा न रखे)। उसके बाद ऐप कहता है &quot;आपने आज बहुत सारी फ़ोटो शेयर कर दी हैं। कल फिर कोशिश करें।&quot;</p>
+        <h2>क्या निजी है</h2>
+        <p>वॉयस संदेश भेजे जाने से पहले आपके फ़ोन या आपके ब्राउज़र में लॉक किया जाता है, उसी चैट में फ़ोटो की ही चाबियों से, और आपके हस्ताक्षर के साथ। आपके समुदाय का सर्वर उसे नहीं सुन सकता। उसे पता होता है कि वह कितना बड़ा है, जिससे मोटे तौर पर पता चलता है कि कितना लंबा है, और किसने किसे भेजा, और कब। उसकी लंबाई और उसकी तरंग लॉक के अंदर हैं।</p>
+        <p>आप वॉयस संदेश की रिपोर्ट वैसे ही कर सकते हैं जैसे किसी भी संदेश की (&quot;समस्या की रिपोर्ट करना&quot; देखें)। आपके समुदाय के मॉडरेटर सेटिंग्स में रिपोर्ट किया गया वॉयस संदेश अभी चला नहीं सकते: वे देखते हैं कि उसकी रिपोर्ट हुई, किसने भेजा और आपका कारण।</p>
+        <p>आपका खाता हटाने से आपके समुदाय के सर्वर से आपके भेजे हर वॉयस संदेश हट जाते हैं। &quot;खाता छोड़ना या हटाना&quot; देखें।</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="messages.html"><strong>संदेश</strong><span>चैट शुरू करें, फ़ोटो भेजें, जवाब दें, प्रतिक्रिया दें, संपादित करें, हटाएं, म्यूट करें, और क्या निजी है।</span></a></li>
+            <li><a href="groups.html"><strong>समूह</strong><span>आपके समूह और उनकी चैट, उनमें बातचीत, समूह शुरू करना, लोगों को आमंत्रित करना, निमंत्रण द्वारा जुड़ना, और समूह के अपने वोट।</span></a></li>
+            <li><a href="reporting.html"><strong>समस्या की रिपोर्ट करना</strong><span>किसी पोस्ट, कार्यक्रम, हलचल पोस्ट, परियोजना या उपक्रम के बारे में समुदाय के मॉडरेटर को बताएं।</span></a></li>
+            <li><a href="notifications.html"><strong>सूचनाएं</strong><span>चुनें कि कौन से अलर्ट आपके फ़ोन तक पहुंचें, और कार्यक्रम आपको कब याद दिलाएं।</span></a></li>
+            <li><a href="privacy.html"><strong>आपकी गोपनीयता</strong><span>दूसरे आपके बारे में क्या देख सकते हैं, और इसे नियंत्रित करने वाली सेटिंग्स।</span></a></li>
+            <li><a href="forum.html"><strong>फ़ोरम</strong><span>आपके समुदाय के सदस्यों के लिए खंडों में बँटे विषय, जिनके नीचे उत्तर होते हैं। यह कहाँ है, पोस्ट करना, दुनिया भर के समुदाय पर नए व्यक्ति का पहला विषय, विषय को फ़ॉलो करना, और इसे कौन पढ़ सकता है।</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

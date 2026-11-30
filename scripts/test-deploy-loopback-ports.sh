@@ -18,11 +18,12 @@
 #
 #   bash scripts/test-deploy-loopback-ports.sh
 #   DEPLOY_SH=/path/to/an/older/deploy.sh bash scripts/test-deploy-loopback-ports.sh   # uses the scripts/deploy-lib.sh beside it
+#   COMPOSE_SRC=/path/to/another/docker-compose.yml bash scripts/test-deploy-loopback-ports.sh   # e.g. a branch's own
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DEPLOY_SH="${DEPLOY_SH:-$ROOT/deploy.sh}"
 DEPLOY_LIB="$(cd "$(dirname "$DEPLOY_SH")" && pwd)/scripts/deploy-lib.sh"
-COMPOSE_SRC="$ROOT/docker-compose.yml"
+COMPOSE_SRC="${COMPOSE_SRC:-$ROOT/docker-compose.yml}"
 SB="$(cd "$(mktemp -d)" && pwd -P)"; trap 'rm -rf "$SB"' EXIT
 run=0; passed=0
 assert() { run=$((run+1)); if [ "$2" = "$3" ]; then passed=$((passed+1)); echo "✓ $1"; else echo "✗ $1"; echo "    expected: $3"; echo "    got:      $2"; fi; }
@@ -53,6 +54,8 @@ OVERRIDE_WANT="$(printf '%s\n' \
   '      - BEANPOOL_PORTS_ON_LOOPBACK=yes')"
 
 echo "--- deploy.sh as written: $DEPLOY_SH ---"
+# The step's awk runs on the servers (mawk on Ubuntu); say which awk this run had.
+echo "ℹ️  awk here: $( (awk -W version 2>/dev/null || awk --version 2>/dev/null) | head -n1 | grep . || echo 'the BSD one-true-awk')"
 # Every branch deploy.sh has gets a row: a new branch fails here until it is added above.
 have=$(grep -oE '"\$DIR" = "BeanPool-[A-Za-z]+"' "$DEPLOY_SH" | sed -E 's/.*"(BeanPool-[A-Za-z]+)"/\1/' | sort -u | tr '\n' ' ')
 want=$(for r in "${ROWS[@]}"; do row_dir "$r"; done | grep -v Riverside | sort -u | tr '\n' ' ')

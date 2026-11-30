@@ -20,16 +20,21 @@
  *   - TRUSTED_PROXIES: the operator's own proxies, by their own IPs or CIDRs, comma-separated (a reverse proxy on
  *     another host, or in another container at an address pinned to it: Docker can hand a container a different address
  *     each time it starts or is recreated, and whoever gets the old one would be believed);
- *   - TRUSTED_PROXIES=docker-host: the machine Docker runs on, through this container's default gateway, for a tunnel
- *     or web server there that dials localhost:<published port>. Only with the ports published on 127.0.0.1: else
- *     whoever reaches a published port over IPv6 (Docker's port proxy hands it on from the gateway) or from a
- *     neighbouring container arrives from there too and could name any address it likes. Published so in
- *     docker-compose.override.yml, which updates keep; an edit to docker-compose.yml goes with the next update, and
- *     daemon.json's "ip" covers only Docker's default bridge, which this container is not on (the operator manual, Rate limits);
+ *   - the machine Docker runs on, through this container's default gateway, for a tunnel or web server there that dials
+ *     127.0.0.1:<published port>: only once the ports are published on 127.0.0.1 alone, since with them open on every
+ *     address whoever reaches one over IPv6 (Docker's port proxy hands it on from the gateway) or from a neighbouring
+ *     container arrives from there too and could name any address it likes. Nothing inside a container can see where its
+ *     ports are published, so the file that publishes them says so beside them: BEANPOOL_PORTS_ON_LOOPBACK=yes in the
+ *     same docker-compose.override.yml (updates keep it). docker-compose.yml never passes that variable on from .env, so
+ *     it can only sit next to the ports it describes, and the trust goes with them when the override does (the operator
+ *     manual, Rate limits). TRUSTED_PROXIES=docker-host says the same from .env, for a host whose ports are published so
+ *     in a file that updates replace (deploy.sh's), where an override would not stay. An edit to docker-compose.yml goes
+ *     with the next update, and daemon.json's "ip" covers only Docker's default bridge, which this container is not on;
  *   - Cloudflare's published edge ranges — trusted for CF-Connecting-IP only, never for X-Forwarded-For, which
  *     Cloudflare passes through with the client's own entries still in it.
- * Never "any private subnet" of this machine, and never the bridge gateway unless the operator said docker-host: Docker's
- * port proxy hands on an IPv6 visitor from the gateway, and a neighbour on beanpool-shared is on a private subnet.
+ * Never "any private subnet" of this machine, and never the bridge gateway by default (nothing set: a server reached
+ * through its own .beanpool.org name, straight over the internet or through Cloudflare's proxy never arrives from it):
+ * Docker's port proxy hands on an IPv6 visitor from the gateway, and a neighbour on beanpool-shared is on a private subnet.
  */
 import net from 'node:net';
 import type Koa from 'koa';
@@ -86,7 +91,7 @@ function inList(list: net.BlockList, ip: string): boolean {
 export interface TrustConfig {
     loopback: boolean;
     cloudflare: boolean;
-    /** TRUSTED_PROXIES=docker-host: this container's default gateway, the machine Docker runs on (above). */
+    /** This container's default gateway, the machine Docker runs on: BEANPOOL_PORTS_ON_LOOPBACK, or TRUSTED_PROXIES=docker-host (above). */
     dockerHost: boolean;
     extra: string[];
 }
@@ -94,9 +99,17 @@ export interface TrustConfig {
 /** The TRUSTED_PROXIES word for the machine Docker runs on (above). */
 export const DOCKER_HOST_ENTRY = 'docker-host';
 
+/** What the override that publishes the ports on 127.0.0.1 sets beside them (above); docker-compose.yml never passes it from .env. */
+export const PORTS_ON_LOOPBACK_ENV = 'BEANPOOL_PORTS_ON_LOOPBACK';
+
+/** Whether the file that publishes the ports says they are on 127.0.0.1 alone: yes, true or 1, nothing else. */
+export function portsOnLoopback(env: NodeJS.ProcessEnv = process.env): boolean {
+    return /^(?:yes|true|1)$/i.test((env[PORTS_ON_LOOPBACK_ENV] || '').trim());
+}
+
 function defaultTrustConfig(): TrustConfig {
     const entries = (process.env.TRUSTED_PROXIES || '').split(',').map(s => s.trim()).filter(Boolean);
-    const dockerHost = entries.some(e => e.toLowerCase() === DOCKER_HOST_ENTRY);
+    const dockerHost = portsOnLoopback() || entries.some(e => e.toLowerCase() === DOCKER_HOST_ENTRY);
     const extra = entries.filter(e => e.toLowerCase() !== DOCKER_HOST_ENTRY);
     return { loopback: true, cloudflare: true, dockerHost, extra };
 }
@@ -129,8 +142,9 @@ function localProxyList(): net.BlockList {
     return localProxies;
 }
 
-/** A peer whose CF-Connecting-IP and X-Forwarded-For are believed: loopback, TRUSTED_PROXIES, and with docker-host the
- *  default gateway (read as default-gateways.ts reads it, so a network attached after the start counts). */
+/** A peer whose CF-Connecting-IP and X-Forwarded-For are believed: loopback, TRUSTED_PROXIES, and with the ports on
+ *  loopback (or docker-host) the default gateway (read as default-gateways.ts reads it, so a network attached after the
+ *  start counts). */
 export function isTrustedProxy(peer: string | undefined): boolean {
     const ip = normalizeIp(peer);
     if (!ip) return false;
@@ -177,7 +191,7 @@ function noteUntrustedForwarder(ip: string): void {
         // From Docker's bridge gateway it is a tunnel or web server on the host (or anyone Docker's port proxy hands on).
         // `docker compose up -d`, not a restart: a restart keeps the environment the container was made with.
         const fix = defaultGateways().has(ip)
-            ? `If that is a tunnel (cloudflared) or web server on the machine Docker runs on, publish the server's ports on 127.0.0.1 only, in docker-compose.override.yml so that updates keep it (never in docker-compose.yml, which an update replaces), set TRUSTED_PROXIES=${DOCKER_HOST_ENTRY} in the node's .env, then run docker compose up -d (the operator manual, Rate limits: Behind a proxy or tunnel of your own)`
+            ? `If that is a tunnel (cloudflared) or web server on the machine Docker runs on, publish the server's ports on 127.0.0.1 only in docker-compose.override.yml, with ${PORTS_ON_LOOPBACK_ENV}=yes beside them in the same file (updates keep it; never docker-compose.yml, which an update replaces), then run docker compose up -d (the operator manual, Rate limits: Behind a proxy or tunnel of your own)`
             : `If that is your reverse proxy, add its address to TRUSTED_PROXIES in the node's .env, then run docker compose up -d; a proxy in another container first needs an address that stays its own (the operator manual, Rate limits: Behind a proxy or tunnel of your own)`;
         console.warn(`[client-ip] A peer (${logAddressTag(key)}: its address, hashed with a key that changes daily) sent forwarding headers (X-Forwarded-For or similar) but is not a trusted proxy, so they are ignored and every request through it counts as coming from that one address. ${fix}; until then the members behind it share one set of rate limits and one admin-password brake.`);
     }

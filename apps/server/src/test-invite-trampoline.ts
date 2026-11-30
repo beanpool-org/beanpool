@@ -44,7 +44,7 @@ class FakeEl {
     value = '';
     /** Whether the page moved the reader's place (focus) here. */
     focused = false;
-    constructor(public tag: string, attrs: Record<string, string>, private onSelect: (el: FakeEl) => void = () => {}) {
+    constructor(public tag: string, attrs: Record<string, string>, private onSelect: (el: FakeEl) => void = () => {}, private onFocus: (el: FakeEl) => void = () => {}) {
         this.attrs = attrs;
         this.href = attrs.href ?? '';
         for (const decl of (attrs.style ?? '').split(';')) {
@@ -89,8 +89,8 @@ class FakeEl {
     get firstChild(): FakeNode | null { return this.children[0] ?? null; }
     get nextSibling(): FakeNode | null { const p = this.parentNode; return p ? p.children[p.children.indexOf(this) + 1] ?? null : null; }
     addEventListener(ev: string, fn: (e: any) => void) { (this.handlers[ev] ||= []).push(fn); }
-    select() { this.onSelect(this); }
-    focus() { this.focused = true; }
+    select() { this.onFocus(this); this.onSelect(this); }
+    focus() { this.focused = true; this.onFocus(this); }
     setSelectionRange() {}
 }
 
@@ -98,8 +98,8 @@ const VOID_TAGS = new Set(['img', 'br', 'meta', 'input', 'link', 'hr']);
 const decodeEntities = (s: string) => s.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 
 /** The page's `<body>` as a tree of FakeEl, its script left out (the test runs it). */
-function fakeDom(html: string, onSelect: (el: FakeEl) => void): FakeEl {
-    const body = new FakeEl('body', {}, onSelect);
+function fakeDom(html: string, onSelect: (el: FakeEl) => void, onFocus: (el: FakeEl) => void = () => {}): FakeEl {
+    const body = new FakeEl('body', {}, onSelect, onFocus);
     const source = /<body>([\s\S]*)<\/body>/.exec(html)![1].replace(/<script>[\s\S]*?<\/script>/g, '');
     const stack: FakeEl[] = [body];
     for (const m of source.matchAll(/<(\/)?([a-zA-Z0-9]+)((?:[^>"]|"[^"]*")*)>|([^<]+)/g)) {
@@ -108,7 +108,7 @@ function fakeDom(html: string, onSelect: (el: FakeEl) => void): FakeEl {
         if (m[1]) { if (stack.length > 1 && stack[stack.length - 1].tag === tag) stack.pop(); continue; }
         const attrs: Record<string, string> = {};
         for (const a of m[3].matchAll(/([^\s=/]+)(?:="([^"]*)")?/g)) attrs[a[1]] = decodeEntities(a[2] ?? '');
-        const el = new FakeEl(tag, attrs, onSelect);
+        const el = new FakeEl(tag, attrs, onSelect, onFocus);
         stack[stack.length - 1].appendChild(el);
         if (!VOID_TAGS.has(tag)) stack.push(el);
     }
@@ -155,7 +155,10 @@ function runTrampoline(search: string, ua: string, origin = 'https://mullum.bean
     const html = renderInviteTrampoline({ webJoin: true, lang: opts.lang ?? null });
     const script = /<script>([\s\S]*?)<\/script>/.exec(html)![1];
     let selected = '';
-    const body = fakeDom(html, (el) => { selected = el.value; });
+    let activeEl: FakeEl | null = null;
+    const onFocus = (e: FakeEl) => { activeEl = e; };
+    const body = fakeDom(html, (el) => { selected = el.value; }, onFocus);
+    activeEl = body;
     const el = (id: string) => {
         const found = findById(body, id);
         if (!found) throw new Error(`no element #${id}`);
@@ -173,8 +176,16 @@ function runTrampoline(search: string, ua: string, origin = 'https://mullum.bean
     const loc = { search, origin, href: '', protocol: url.protocol, host: url.host };
     const document: any = {
         getElementById: (id: string) => findById(body, id),
-        createElement: (tag: string) => new FakeEl(tag, {}, (e) => { selected = e.value; }),
-        createRange: () => ({ selectNode() {} }),
+        createElement: (tag: string) => new FakeEl(tag, {}, (e) => { selected = e.value; }, onFocus),
+        createRange: () => {
+            const r: { node: FakeEl | null; selectNode(n: FakeEl): void; selectNodeContents(n: FakeEl): void } = {
+                node: null,
+                selectNode(n: FakeEl) { r.node = n; },
+                selectNodeContents(n: FakeEl) { r.node = n; },
+            };
+            return r;
+        },
+        get activeElement() { return activeEl; },
         body,
         ontouchend: null,
         visibilityState: 'visible',
@@ -239,7 +250,10 @@ function runTrampoline(search: string, ua: string, origin = 'https://mullum.bean
         document,
         Blob: FakeBlob,
         window: {
-            getSelection: () => ({ removeAllRanges() {}, addRange() {} }),
+            getSelection: () => ({
+                removeAllRanges() { selected = ''; },
+                addRange(r: { node: FakeEl | null }) { if (r && r.node) selected = r.node.textContent; },
+            }),
             sessionStorage: { getItem: (k: string) => storage.get(k) ?? null, setItem: (k: string, v: string) => { storage.set(k, String(v)); } },
             addEventListener(ev: string, fn: (e: any) => void) { (winHandlers[ev] ||= []).push(fn); },
             ...(clip.startsWith('item') ? { ClipboardItem: FakeClipboardItem } : {}),
@@ -258,7 +272,7 @@ function runTrampoline(search: string, ua: string, origin = 'https://mullum.bean
     const installOrder = () => el('installArea').children.filter((c): c is FakeEl => c instanceof FakeEl && shows(c) && !empty(c)).map((c) => c.id);
     /** The browser's copy starts working (or stops) mid-page: a later tap meets the new behaviour. */
     const setCopy = (e: NonNullable<TrampolineOpts['exec']>, c: NonNullable<TrampolineOpts['clipboard']>) => { exec = e; clip = c; };
-    return { el, click, copied, writes, pendingWrites, loc, storage, leaveAndComeBack, pageshow, installOrder, setCopy, text: () => visibleText(body), html };
+    return { el, click, copied, writes, pendingWrites, loc, storage, leaveAndComeBack, pageshow, installOrder, setCopy, activeElement: () => activeEl, text: () => visibleText(body), html };
 }
 /** Lets the page's promises (an async copy's answer) settle. */
 const settle = () => new Promise<void>((resolve) => setImmediate(resolve));
@@ -758,9 +772,11 @@ async function main() {
             'Android: "Type the code instead ›" opens the card in place, with its "Copy code"');
         and.click('installBtn');
         assert(and.copied[0] === LINK, 'Android: the main button still copies the invite link');
+        and.el('copyBtn').focus();
         and.click('copyBtn');
         await settle();
         assert(and.el('copyBtn').textContent === 'Copied ✓' && and.writes[and.writes.length - 1].types['text/uri-list'] === LINK, 'Android: Copy code that worked says "Copied ✓", both forms written');
+        assert(and.activeElement() === and.el('copyBtn'), 'Android: copyByEvent uses a Range on a span and never steals focus from Copy code');
         const andNo = runTrampoline(Q, ANDROID, RIVER, { exec: 'no', clipboard: 'rejects' });
         andNo.click('codeFold');
         andNo.click('copyBtn');

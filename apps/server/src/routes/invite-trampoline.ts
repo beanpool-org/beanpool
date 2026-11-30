@@ -338,25 +338,29 @@ export function renderInviteTrampoline(opts: { webJoin: boolean; lang?: Lang | n
         e.preventDefault();
       } catch (_) {}
     };
-    // The link selected in a box nobody sees: Safari copies only with something selected, and a browser that ignores the
-    // page's own data still copies the link. Read-only, so no keyboard; 12pt, so iOS does not zoom.
-    var box = document.createElement('textarea');
-    box.value = inviteLink;
-    box.setAttribute('readonly', '');
-    box.setAttribute('aria-hidden', 'true');
+    // The link selected in a non-editable span nobody sees: Safari copies only with something selected, a readonly
+    // textarea can fail to select on iOS Safari and steals focus, while a Range on a span never opens the keyboard or
+    // moves document.activeElement, and a browser that ignores the page's own data still copies the selected link.
+    var box = document.createElement('span');
+    box.textContent = inviteLink;
     box.style.position = 'fixed'; box.style.top = '0'; box.style.left = '-9999px';
-    box.style.fontSize = '12pt'; box.style.border = '0'; box.style.padding = '0'; box.style.opacity = '0';
+    box.style.fontSize = '12pt'; box.style.opacity = '0'; box.style.whiteSpace = 'pre';
+    box.style.webkitUserSelect = 'text'; box.style.userSelect = 'text';
     var ok = false;
+    var sel = null;
     try {
       document.body.appendChild(box);
-      box.select();
-      box.setSelectionRange(0, inviteLink.length);
+      var range = document.createRange();
+      range.selectNodeContents(box);
+      sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
       document.addEventListener('copy', filled);
       ok = document.execCommand('copy') === true;
     } catch (_) { ok = false; }
     document.removeEventListener('copy', filled);
+    try { if (sel) sel.removeAllRanges(); } catch (_) {}
     try { document.body.removeChild(box); } catch (_) {}
-    try { window.getSelection().removeAllRanges(); } catch (_) {}
     return ok;
   }
   function copyByClipboard(){

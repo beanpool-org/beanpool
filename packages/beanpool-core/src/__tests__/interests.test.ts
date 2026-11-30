@@ -11,6 +11,8 @@ import {
     normalizeCategory,
     TAG_LIBRARY,
     isTagId,
+    INTERESTS_WORDS,
+    homeCardType,
 } from '../index.js';
 
 /** Pulse channel categories from apps/server/src/engine/creator-channels.ts (written out: core cannot import server). */
@@ -320,5 +322,14 @@ describe('interests: list invariants and exhaustive matching table', () => {
             'proto',
             'food',
         ]);
+    });
+});
+
+describe('one line for starring (sweep-20)', () => {
+    it("Home's What are you into? card says core's INTERESTS_WORDS.line (the For You panels' line on both apps), never \"categories\"", () => {
+        expect(homeCardType('interests')?.line).toBe(INTERESTS_WORDS.line);
+        // Five of the 22 are themes matched by tags, not Market categories.
+        expect(INTERESTS.some((i) => i.category === undefined)).toBe(true);
+        expect(INTERESTS_WORDS.line).not.toMatch(/categor/i);
     });
 });

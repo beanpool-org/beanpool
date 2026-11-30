@@ -172,7 +172,7 @@ vi.mock('../blocklist', () => ({ getBlockedUsers: async () => [], BLOCKLIST_UPDA
 const net = vi.hoisted(() => ({ calls: [] as string[], answer: null as null | ((name: string, args: unknown[]) => Promise<unknown> | undefined) }));
 vi.mock('../db', async () => (await import('./net-spy-db')).dbStandIn(net.calls, (name, args) => net.answer?.(name, args)));
 
-import { INTEREST_IDS, pseudoLocalise, setLanguage, type UiLang } from '@beanpool/core';
+import { INTEREST_IDS, INTERESTS_WORDS, pseudoLocalise, setLanguage, type UiLang } from '@beanpool/core';
 import { DrawnInLanguage, LanguageProvider } from '../../components/LanguageProvider';
 import { LanguageRow } from '../../components/LanguagePicker';
 import { FilterChipPanel } from '../../components/FilterChipPicker';
@@ -460,6 +460,9 @@ describe('the Market in the pseudo-locale: every word on it came through t() (wo
         await renderIn('xx');
         await click(Array.from(host.querySelectorAll('button')).find((b) => b.getAttribute('aria-label') === pseudoLocalise('★ For You')) ?? null, 'the For You pill');
         expect(host.textContent).toContain(pseudoLocalise('★ CUSTOMIZE INTERESTS'));
+        // Core's one line for starring (Home's card and the web's panel say it too): five of the chips are themes, never "categories".
+        expect(host.textContent).toContain(pseudoLocalise(INTERESTS_WORDS.line));
+        expect(byTestId('for-you-panel-line')?.textContent).toBe(pseudoLocalise(INTERESTS_WORDS.line));
         expect(bypassing()).toEqual([]);
         interests.now = ['food', 'tools'];
         root.unmount();

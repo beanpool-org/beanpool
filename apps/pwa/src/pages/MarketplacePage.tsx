@@ -71,7 +71,7 @@ import { dealAmountFor, eventCopyOf, aboutOfPost, chatAboutDrafts, feeOf, format
 // A price for each one: the price box's lines (slice P2; its own lines so a parallel slice's edits to the import above do not meet these).
 import { forumOn, perItemCard } from '@beanpool/core';
 // For You: what a member can star here and the one rule a listing is matched by (core interests.ts, #3408).
-import { INTERESTS, interestsShown, isStarred } from '@beanpool/core';
+import { INTERESTS, INTERESTS_WORDS, interestsShown, isStarred } from '@beanpool/core';
 import { PhotoFocusDialog } from '../components/PhotoFocusDialog';
 import { usePhotoFocusByPhoto } from '../lib/photo-focus';
 import { LISTING_AFTER_JOIN_WORDS } from '@beanpool/core';
@@ -4876,8 +4876,9 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                     <h4 data-testid="for-you-panel-heading" className="text-xs font-black text-violet-800 dark:text-violet-400 uppercase tracking-widest mb-1.5 pr-16 flex items-center gap-1.5">
                                         <span>★</span> {t('Customize Interests')}
                                     </h4>
-                                    <p className="text-nature-500 dark:text-nature-400 text-xs mb-3">
-                                        {t('Select categories to prioritize in your personalized "★ For You" feed.')}
+                                    {/* Core's one line for starring, Home's card's and the phone's panel's too: five of the chips are themes, not categories. */}
+                                    <p data-testid="for-you-panel-line" className="text-nature-500 dark:text-nature-400 text-xs mb-3">
+                                        {t(INTERESTS_WORDS.line)}
                                     </p>
                                     {/* The node's list in the picker's order, the same chips and short words as Home's (core interestsShown). */}
                                     <div className="flex flex-wrap gap-1.5">

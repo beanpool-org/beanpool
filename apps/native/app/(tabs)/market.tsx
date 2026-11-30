@@ -72,7 +72,7 @@ import { MarketCircleLine } from '../../components/MarketCircleLine';
 import { MarketLearnLine } from '../../components/learn/MarketLearnLine';
 import * as Location from 'expo-location';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { copyPriceLine, eventCopyOf, listingChips, listingChipWords, listingFreeTags, readsOwnData, t, tn, upperCase, word, elsewhereFill, FILL_BELOW, postTagsOf, searchTagsFor, tagIndex, freshBanner, recordFreshBannerDismissal, MARKET_SEEN_KEY, NEW_SINCE_LINE, newestListed, newSinceIndex, parseSeenListed, type WordKey } from '@beanpool/core';
+import { copyPriceLine, eventCopyOf, listingChips, listingChipWords, listingFreeTags, readsOwnData, t, tn, upperCase, word, elsewhereFill, FILL_BELOW, postTagsOf, searchTagsFor, tagIndex, freshBanner, recordFreshBannerDismissal, MARKET_SEEN_KEY, NEW_SINCE_LINE, newestListed, newSinceIndex, parseSeenListed, INTERESTS_WORDS, type WordKey } from '@beanpool/core';
 // A price for each one: the card's pieces (slice P2).
 import { isPriceUnit, perItemCard } from '@beanpool/core';
 import { ELSEWHERE_HEADING, fillWanted as marketFillWanted, readElsewhere, marketServerFilter, normalizeServerPosts } from '../../utils/market-fill';
@@ -1515,7 +1515,8 @@ export default function MarketScreen() {
                                 <Text style={{ fontSize: 10, fontWeight: '800', color: colors.accent.primary }}>{t('✕ HIDE')}</Text>
                             </Pressable>
                         </View>
-                        <Text style={styles.favPanelSub}>{t('Select categories to prioritize in your feed:')}</Text>
+                        {/* Core's one line for starring, Home's card's and the web's panel's too: five of the chips are themes, not categories. */}
+                        <Text style={styles.favPanelSub} testID="for-you-panel-line">{t(INTERESTS_WORDS.line)}</Text>
                         <View style={styles.favTagsContainer}>
                             {forYouChips.map(cat => {
                                 const isFav = favCategories.includes(cat.id);

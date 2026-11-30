@@ -19,7 +19,7 @@
  *   3. The whole table: each way a request can arrive x each setting (nothing set, TRUSTED_PROXIES=docker-host, the
  *      ports on loopback, a proxy's own IP, an IP and the ports on loopback) -> the visitor's address the server believes
  *      and whether it believes the visitor came over https (the plain port's answer, on a server with a certificate of
- *      its own, through the real listener). Then what keeps BEANPOOL_PORTS_ON_LOOPBACK beside the ports: docker-compose.yml
+ *      its own, through the real listener, and Koa's ctx.protocol there: forwarded-host.ts reachedScheme). Then what keeps BEANPOOL_PORTS_ON_LOOPBACK beside the ports: docker-compose.yml
  *      never passes it on from .env, and the manual's override sets it in the same file as the 127.0.0.1 ports.
  *
  * The gateway is taken from one of this machine's own private subnets where it has one (as it is in a container), so on
@@ -93,6 +93,7 @@ const { resetGatewayRateLimit } = await import('./gateway-rate-limit.js');
 const { resolveClientIp, isTrustedProxy, standsForMany, setTrustConfigForTests, portsOnLoopback } = await import('./client-ip.js');
 const { _setDefaultGatewaysForTests } = await import('./default-gateways.js');
 const { isDirectLanRequest } = await import('./direct-lan.js');
+const { reachedScheme } = await import('./forwarded-host.js');
 
 await tlsMod.initTls();
 se.initStateEngine();
@@ -365,6 +366,9 @@ console.log('\n3. Each way a request arrives x each setting: the visitor\'s addr
             cells++;
             if (gotAddress !== wantAddress) wrong.push(`${a.how}: address ${gotAddress}, want ${wantAddress}`);
             if (gotHttps !== believed) wrong.push(`${a.how}: plain port ${status}, want ${believed ? 200 : 301}`);
+            // Koa's ctx.protocol on the plain port (forwarded-host.ts reachedScheme, #3297): the same answer by the same rule.
+            const koa = reachedScheme({ headers: { 'x-forwarded-proto': 'https' }, socket: { remoteAddress: a.from, encrypted: false } });
+            if (koa !== (believed ? 'https' : 'http')) wrong.push(`${a.how}: ctx.protocol ${koa}, want ${believed ? 'https' : 'http'}`);
         }
         // A believed peer that names nobody is its own address: nothing to believe.
         const bare = resolveClientIp(GATEWAY, {});

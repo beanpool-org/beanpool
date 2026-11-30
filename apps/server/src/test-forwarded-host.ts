@@ -127,7 +127,7 @@ const tlsMod = await import('./services/tls.js');
 const se = await import('./state-engine.js');
 const { startHttpServer, _setPlainConnectionHookForTests } = await import('./http-server.js');
 const { startHttpsServer } = await import('./https-server.js');
-const { updateGatewayConfig, DEFAULT_GATEWAY_CONFIG } = await import('./config/local-config.js');
+const { updateGatewayConfig, DEFAULT_GATEWAY_CONFIG, updateLocalConfig } = await import('./config/local-config.js');
 const { resetGatewayRateLimit } = await import('./gateway-rate-limit.js');
 const { setTrustConfigForTests } = await import('./client-ip.js');
 const { _setDefaultGatewaysForTests } = await import('./default-gateways.js');
@@ -138,6 +138,8 @@ se.initStateEngine();
 const httpPort = await startHttpServer(0);
 const httpsPort = await startHttpsServer(0);
 updateGatewayConfig({ ...DEFAULT_GATEWAY_CONFIG, rateLimiting: { enabled: false, maxRequestsPerMinute: 1000 } });
+// The assistant door's metadata rows read its issuer; the door is off until an owner turns it on (#3294: off, 404 to everyone).
+updateLocalConfig({ aiAssistantsAllowed: true });
 
 /** A private subnet of this machine (a container's docker network), and its first address as the bridge gateway (as test-client-ip-trust). */
 function gatewayAndNeighbour(): { gateway: string; neighbour: string } {

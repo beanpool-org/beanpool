@@ -741,15 +741,18 @@ async function main() {
         assert(ar.el('iosLead').getAttribute('dir') === 'rtl' && ar.el('iosLead').getAttribute('lang') === 'ar' && ar.el('codeFold').getAttribute('dir') === 'rtl', 'iPhone in Arabic: the lines read right to left');
         const arBdi = ar.el('codeAt').children.find((c): c is FakeEl => c instanceof FakeEl && c.tag === 'bdi');
         assert(ar.el('codecard').getAttribute('dir') === 'rtl'
+            && ar.el('codeLabel').getAttribute('dir') === 'rtl'
             && !!arBdi && arBdi.getAttribute('dir') === 'ltr' && arBdi.textContent === 'riverside.example'
             && ar.el('codeAt').textContent === wordsIn('ar').t(W.codeAt).replace('{address}', 'riverside.example'),
-            'iPhone in Arabic: #codecard carries dir="rtl" and {address} in #codeAt is isolated in <bdi dir="ltr">');
+            'iPhone in Arabic: #codecard and #codeLabel carry dir="rtl" and {address} in #codeAt is isolated in <bdi dir="ltr">');
         const arHttp = runTrampoline(Q, IPHONE, HALL, { exec: 'yes', clipboard: 'none', lang: 'ar' });
         const arHttpBdi = arHttp.el('codeAt').children.find((c): c is FakeEl => c instanceof FakeEl && c.tag === 'bdi');
         assert(!!arHttpBdi && arHttpBdi.getAttribute('dir') === 'ltr' && arHttpBdi.textContent === HALL,
             'iPhone in Arabic on plain http://: origin with scheme and port is isolated in <bdi dir="ltr">');
         assert(/#code \{[^}]*direction:ltr; unicode-bidi:isolate;/.test(html) && /\.codecard\[dir="rtl"\] #code \{ text-align:right; \}/.test(html),
             'RTL code card keeps #code LTR-isolated and right-aligned to match RTL labels');
+        assert(/\.codelabel\[dir="rtl"\] \{ letter-spacing:normal; text-transform:none; \}/.test(html),
+            'RTL code label clears letter-spacing and uppercase so cursive scripts (ar/fa/ur) stay joined on iOS Safari');
         useCatalogsForTests('tr', { server: {} });
         const trBare = runTrampoline(Q, IPHONE, RIVER, { exec: 'yes', lang: 'tr' });
         useCatalogsForTests('tr', null);

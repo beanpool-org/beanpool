@@ -167,6 +167,7 @@ export function renderInviteTrampoline(opts: { webJoin: boolean; lang?: Lang | n
     font-size:18px; font-weight:600; color:var(--accent); letter-spacing:0.04em;
     word-break:break-all; direction:ltr; unicode-bidi:isolate; -webkit-user-select:text; user-select:text; }
   .codecard[dir="rtl"] #code { text-align:right; }
+  .codelabel[dir="rtl"] { letter-spacing:normal; text-transform:none; }
   .copybtn { flex-shrink:0; border:1px solid var(--line); background:var(--card2); color:var(--ink);
     font-size:13px; font-weight:600; padding:9px 13px; border-radius:10px; cursor:pointer; }
   .copybtn:active { transform:scale(0.97); }

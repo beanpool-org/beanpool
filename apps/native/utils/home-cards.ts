@@ -955,8 +955,8 @@ export function starredFirst<T>(items: readonly T[], of: (t: T) => StarredBy, in
  * (`features.interestIds`, sent by a server from slice I2), in the picker's order, by core interestsShown. A server from
  * before it names none, and the Market's 17 categories are drawn, as before: a chip is never drawn whose star it would drop.
  */
-export function interestChips(features: { interestIds?: unknown } | null | undefined): readonly Interest[] {
-    const ids = features?.interestIds;
+export function interestChips(features: object | null | undefined): readonly Interest[] {
+    const ids = (features as { interestIds?: unknown } | null | undefined)?.interestIds;
     return interestsShown(Array.isArray(ids) ? ids.filter((id): id is string => typeof id === 'string') : null);
 }
 

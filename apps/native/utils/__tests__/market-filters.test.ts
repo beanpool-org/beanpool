@@ -193,7 +193,7 @@ describe("the feed's own filters still work", () => {
         it('the same answer as core for every listing and every one of the 22', () => {
             for (const p of LISTINGS.filter(l => l.type !== 'poll' && l.type !== 'event')) {
                 for (const id of INTEREST_IDS) {
-                    expect(forYouKeeps(p, [id]), `${p.id} / ${id}`).toBe(isStarred(new Set([id]), p.category as string, postTagsOf(p.tags)));
+                    expect(forYouKeeps(p, [id]), `${p.id} / ${id}`).toBe(isStarred(new Set([id]), p.category, postTagsOf((p as { tags?: unknown }).tags)));
                 }
             }
         });

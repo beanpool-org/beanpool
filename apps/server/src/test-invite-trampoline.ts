@@ -138,8 +138,8 @@ interface TrampolineOpts {
     lang?: Lang | null;
     /** What document.execCommand('copy') does: fire the copy event and say yes, say no, throw, or not exist at all. */
     exec?: 'yes' | 'yes-no-data' | 'no' | 'throws' | 'missing';
-    /** navigator.clipboard: absent (plain http://), writeText only, writeText refusing, or write() with ClipboardItem. */
-    clipboard?: 'none' | 'text' | 'rejects' | 'item' | 'item-rejects' | 'item-no-uri-list';
+    /** navigator.clipboard: absent (plain http://), writeText only, writeText refusing, write() with ClipboardItem, or deferred promises. */
+    clipboard?: 'none' | 'text' | 'rejects' | 'item' | 'item-rejects' | 'item-no-uri-list' | 'deferred';
     /** The tab's sessionStorage, shared between runs to stand for a reload in the same tab. */
     storage?: Map<string, string>;
     /** What GET /api/invite/check answers (the preflight); absent = not ok, so the preflight does nothing. */
@@ -206,9 +206,18 @@ function runTrampoline(search: string, ua: string, origin = 'https://mullum.bean
         static supports(type: string) { return clip !== 'item-no-uri-list' || type !== 'text/uri-list'; }
     }
     class FakeBlob { constructor(public parts: string[], public options: { type: string }) {} get text() { return this.parts.join(''); } }
+    const pendingWrites: Array<{ resolve: () => void; reject: () => void }> = [];
     const clipboard: any = clip === 'none' ? undefined : {
         writeText: (t: string) => {
             writes.push({ via: 'writeText', types: { 'text/plain': t } });
+            if (clip === 'deferred') {
+                return new Promise<void>((res, rej) => {
+                    pendingWrites.push({
+                        resolve: () => { copied.push(t); res(); },
+                        reject: () => rej(new Error('NotAllowedError')),
+                    });
+                });
+            }
             if (clip === 'rejects') return Promise.reject(new Error('NotAllowedError'));
             copied.push(t);
             return Promise.resolve();
@@ -249,7 +258,7 @@ function runTrampoline(search: string, ua: string, origin = 'https://mullum.bean
     const installOrder = () => el('installArea').children.filter((c): c is FakeEl => c instanceof FakeEl && shows(c) && !empty(c)).map((c) => c.id);
     /** The browser's copy starts working (or stops) mid-page: a later tap meets the new behaviour. */
     const setCopy = (e: NonNullable<TrampolineOpts['exec']>, c: NonNullable<TrampolineOpts['clipboard']>) => { exec = e; clip = c; };
-    return { el, click, copied, writes, loc, storage, leaveAndComeBack, pageshow, installOrder, setCopy, text: () => visibleText(body), html };
+    return { el, click, copied, writes, pendingWrites, loc, storage, leaveAndComeBack, pageshow, installOrder, setCopy, text: () => visibleText(body), html };
 }
 /** Lets the page's promises (an async copy's answer) settle. */
 const settle = () => new Promise<void>((resolve) => setImmediate(resolve));
@@ -675,6 +684,23 @@ async function main() {
         openOnly.click('openAppBtn');
         await settle();
         assert(openOnly.writes.length === 1 && !openOnly.storage.has('beanpool-invite-store-tap') && openOnly.installOrder()[0] === 'iosLead', 'iPhone: the second button copies, and with no store tap keeps no record and moves nothing');
+
+        // #3314 review: out-of-order async clipboard promises cannot overwrite a newer successful copy back to 'failed'.
+        for (const [label, secondBtn] of [['second badge tap', 'iosStore'], ['openAppBtn tap', 'openAppBtn']] as const) {
+            const raceTab = new Map<string, string>();
+            const race = runTrampoline(Q, IPHONE, RIVER, { exec: 'no', clipboard: 'deferred', storage: raceTab });
+            race.click('iosStore');
+            race.click(secondBtn);
+            assert(race.pendingWrites.length === 2, `iPhone (${label} race): both async clipboard writes are in flight`);
+            // Second tap succeeds first; first (stale) tap fails afterwards.
+            race.pendingWrites[1].resolve();
+            await settle();
+            race.pendingWrites[0].reject();
+            await settle();
+            assert(race.el('copyNote').textContent === ''
+                && JSON.parse(raceTab.get('beanpool-invite-store-tap') ?? 'null')?.copy === 'copied',
+                `iPhone (${label} race): stale failure does not overwrite newer copied state in #copyNote or sessionStorage`);
+        }
 
         // In the visitor's language: the catalog's words, marked with the language; right to left where it reads so.
         const fr = runTrampoline(Q, IPHONE, RIVER, { exec: 'no', clipboard: 'rejects', lang: 'fr' });

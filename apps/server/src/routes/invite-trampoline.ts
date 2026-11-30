@@ -469,16 +469,19 @@ export function renderInviteTrampoline(opts: { webJoin: boolean; lang?: Lang | n
         put(openAppBtn, W.openBack);
       }
     }
-    function answered(ok){ copy = ok ? 'copied' : 'failed'; keep(); show(); }
+    var seq = 0;
+    function answered(id, ok){ if (id !== seq) return; copy = ok ? 'copied' : 'failed'; keep(); show(); }
     iosStore.addEventListener('click', function(){
+      var id = ++seq;
       copy = 'pending'; back = false;
       keep(); show();
-      copyInvite().then(answered);
+      copyInvite().then(function(ok){ answered(id, ok); });
     });
     // The second button's tap copies too, for the app's Paste. It needs no copy (its link carries the invite), so only a
     // copy that worked there counts, and only once there was a store tap: it takes a failed copy's line away.
     openAppBtn.addEventListener('click', function(){
-      copyInvite().then(function(ok){ if (ok && copy !== null) answered(true); });
+      var at = seq;
+      copyInvite().then(function(ok){ if (ok && copy !== null && at === seq) answered(++seq, true); });
     });
     function cameBack(){ if (copy === null) return; back = true; show(); }
     document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible') cameBack(); });

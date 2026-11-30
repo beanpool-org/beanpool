@@ -1359,8 +1359,8 @@ export async function startHttpsServer(port: number): Promise<number> {
     checkEnvAddresses();
     const app = new Koa();
     // Koa's ctx.host, ctx.protocol and all that reads them (origin, href, URL, secure, the cookies' Secure flag) by one rule:
-    // the Host header the request carried, and the scheme the socket had or a proxy we trust says (forwarded-host.ts). Koa's
-    // own app.proxy believed X-Forwarded-Host and X-Forwarded-Proto from any peer.
+    // the Host header the request carried, and the scheme the socket had or what a sender maySayScheme allows says
+    // (forwarded-host.ts). Koa's own app.proxy believed X-Forwarded-Host and X-Forwarded-Proto from any peer.
     useOwnHostAndScheme(app);
     _koaApp = app;
     const router = new Router();

@@ -178,7 +178,8 @@ export function trustInWords(): string {
             : ` ${unreadable} TRUSTED_PROXIES entries are not an IP, a CIDR or ${DOCKER_HOST_ENTRY}, and are ignored.`;
     const fix = trustConfig.dockerHost ? '' : ' A tunnel or web server on this machine? See the operator manual, Rate limits: Behind a proxy or tunnel of your own.';
     return `Visitors' addresses are believed from: ${believed.join('; ') || 'nobody'}. ${gateway}${ignored}`
-        + ' Whether a visitor came over https is also taken from any private address, since it decides only that sender\'s own answer: a proxy not named yet is never sent round a redirect loop.'
+        + ' Whether a visitor came over https is also taken from any private address, since it decides only that sender\'s own answer:'
+        + ' a proxy not named yet that says the visitor came over https is never sent round a redirect loop for not being named.'
         + fix;
 }
 

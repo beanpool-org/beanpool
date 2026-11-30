@@ -780,7 +780,8 @@ export function createBackupRoutes(deps: RouteDeps): Router {
     }
 
     // Helper: resolve the public URL for backup enrollment: the host and scheme the request reached, by the one rule
-    // (forwarded-host.ts): the Host header, and X-Forwarded-Proto only from a proxy this server trusts, never the caller's.
+    // (forwarded-host.ts): the Host header, and X-Forwarded-Proto only from a sender maySayScheme allows (a trusted
+    // proxy or any private address), never a public caller's.
     function resolvePrimaryUrl(ctx: any): string {
         if (process.env.CF_RECORD_NAME) return 'https://' + process.env.CF_RECORD_NAME;
         return `${ctx.protocol || 'https'}://${ctx.host}`;

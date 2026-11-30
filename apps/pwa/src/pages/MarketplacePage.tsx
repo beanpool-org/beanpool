@@ -70,6 +70,8 @@ import {
 import { dealAmountFor, eventCopyOf, aboutOfPost, chatAboutDrafts, feeOf, formatHundredths, isHundredths, parseHundredths } from '@beanpool/core';
 // A price for each one: the price box's lines (slice P2; its own lines so a parallel slice's edits to the import above do not meet these).
 import { forumOn, perItemCard } from '@beanpool/core';
+// For You: what a member can star here and the one rule a listing is matched by (core interests.ts, #3408).
+import { INTERESTS, interestsShown, isStarred } from '@beanpool/core';
 import { PhotoFocusDialog } from '../components/PhotoFocusDialog';
 import { usePhotoFocusByPhoto } from '../lib/photo-focus';
 import { LISTING_AFTER_JOIN_WORDS } from '@beanpool/core';
@@ -117,7 +119,7 @@ import { getBlockedUsers, onBlocklistUpdated } from '../lib/blocklist';
 import { VisitorCard, VisitorPostDetail } from '../components/VisitorListing';
 import { ListingCopyFooter } from '../components/ListingCopyFooter';
 import { ForumLinkedTopics, LINK_WORDS } from '../components/forum/ForumLinks';
-import { shareInterests } from '../lib/home-interests';
+import { readBrowserInterests, shareInterests } from '../lib/home-interests';
 import { accountEpochHolds } from '../lib/account-epoch';
 import { REPORT_REASONS, REPORT_WORDS } from '../lib/reportReasons';
 import { ShopToggle, type ShopToggleState } from '../components/shop/ShopToggle';
@@ -375,24 +377,10 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
     const [userGroups, setUserGroups] = useState<Group[]>([]);
     const [loading, setLoading] = useState(true);
 
-    const [favCategories, setFavCategories] = useState<string[]>(() => {
-        try {
-            const val = localStorage.getItem('bp_fav_categories');
-            return val ? JSON.parse(val) : [];
-        } catch {
-            return [];
-        }
-    });
+    // The member's stars as this browser keeps them (lib/home-interests.ts): ids core knows only, each once.
+    const [favCategories, setFavCategories] = useState<string[]>(() => readBrowserInterests());
 
-    const [isCustomizerExpanded, setIsCustomizerExpanded] = useState<boolean>(() => {
-        try {
-            const val = localStorage.getItem('bp_fav_categories');
-            const parsed = val ? JSON.parse(val) : [];
-            return parsed.length === 0;
-        } catch {
-            return true;
-        }
-    });
+    const [isCustomizerExpanded, setIsCustomizerExpanded] = useState<boolean>(() => readBrowserInterests().length === 0);
 
     const toggleFavCategory = (catId: string) => {
         const updated = favCategories.includes(catId)
@@ -1493,9 +1481,11 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
             });
         }
 
-        // Local "★ For You" category filter (exclude polls)
+        // Local "★ For You" filter (exclude polls and events): a listing in a starred category (older category words too), or
+        // with a tag at or under a starred theme's root. Core's one rule (interests.ts isStarred), the one Home orders by.
         if (typeFilter === 'for-you') {
-            filtered = filtered.filter(p => p.type !== 'poll' && p.type !== 'event' && favCategories.includes(p.category));
+            const stars = new Set(favCategories);
+            filtered = filtered.filter(p => p.type !== 'poll' && p.type !== 'event' && isStarred(stars, p.category, p.tags));
         }
 
         // Beans-only filter (exclude polls and events). Off screen under Events.
@@ -4838,14 +4828,16 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                     >
                                         {t('✕ HIDE')}
                                     </button>
-                                    <h4 className="text-xs font-black text-violet-800 dark:text-violet-400 uppercase tracking-widest mb-1.5 flex items-center gap-1.5">
+                                    {/* Clear of ✕ HIDE (absolute, top right): at 320 px and 1.3x text the heading wraps instead of running under it. */}
+                                    <h4 data-testid="for-you-panel-heading" className="text-xs font-black text-violet-800 dark:text-violet-400 uppercase tracking-widest mb-1.5 pr-16 flex items-center gap-1.5">
                                         <span>★</span> {t('Customize Interests')}
                                     </h4>
                                     <p className="text-nature-500 dark:text-nature-400 text-xs mb-3">
                                         {t('Select categories to prioritize in your personalized "★ For You" feed.')}
                                     </p>
+                                    {/* The node's list in the picker's order, the same chips and short words as Home's (core interestsShown). */}
                                     <div className="flex flex-wrap gap-1.5">
-                                        {MARKETPLACE_CATEGORIES.map(cat => {
+                                        {interestsShown(communityInfo?.features?.interestIds).map(cat => {
                                             const isFav = favCategories.includes(cat.id);
                                             return (
                                                 <button
@@ -4858,7 +4850,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                                     }`}
                                                 >
                                                     <span>{cat.emoji}</span>
-                                                    <span>{t(cat.label)}</span>
+                                                    <span>{t(cat.short)}</span>
                                                     {isFav && <span className="text-[9px]">★</span>}
                                                 </button>
                                             );
@@ -4874,7 +4866,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                         <span className="text-violet-600 dark:text-violet-400 font-bold">★</span>
                                         <span className="truncate">
                                             {favCategories.length > 0
-                                                ? t('Prioritizing: {emojis}', { emojis: favCategories.map(id => MARKETPLACE_CATEGORIES_BY_ID.get(id)?.emoji || '').join(' ') })
+                                                ? t('Prioritizing: {emojis}', { emojis: favCategories.map(id => INTERESTS.find(i => i.id === id)?.emoji || '').join(' ') })
                                                 : t('Prioritizing: None selected yet')}
                                         </span>
                                     </div>

@@ -166,9 +166,9 @@ describe('the Market in the pseudo-locale', () => {
         expect(screen.getByText(xx('Today'))).toBeInTheDocument();
         allThroughT(15);
 
-        // ★ For You: the interests, every category's name, then folded.
+        // ★ For You: the interests, each chip's short word (core interests.ts, #3408: "Food", as on Home), then folded.
         fireEvent.click(screen.getByRole('button', { name: xx('★ For You') }));
-        expect(screen.getByText(xx('Food & Produce'))).toBeInTheDocument();
+        expect(screen.getByText(xx('Food'))).toBeInTheDocument();
         allThroughT(30);
         fireEvent.click(screen.getByRole('button', { name: xx('✕ HIDE') }));
         expect(screen.getByText(xx('Prioritizing: None selected yet'))).toBeInTheDocument();

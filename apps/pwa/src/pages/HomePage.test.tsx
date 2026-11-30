@@ -54,6 +54,7 @@ import * as api from '../lib/api';
 import { readPricingGuide } from '../lib/starter-offers';
 import { HomePage, HOME_FAILED, HOME_HINT, HOME_OFFLINE, HOME_SIGNED_OUT, TIPS_DONE_WORDS, tipsKey } from './HomePage';
 import { NodeTooOldError } from '../lib/node-version-gate';
+import { INTEREST_IDS, interestsShown } from '@beanpool/core';
 import { ARRANGE_WORDS, COMMUNITY_WELCOME_DISMISSED_KEY, DEFAULT_PRICING_CATALOG, HOME_DEFAULT_LIST, FIND_TOWN_SEARCH_WORDS, TOUR_WORDS, WAY_BACK_ASKS, localDay, searchFromMarket, setLanguage, skyToday, starterCards, tipsFor, tourSteps, t, wayBackSchedule } from '@beanpool/core';
 import { backToEnglish, bracketed, bypassing, showIn, xx } from '../words-xx.test-support';
 import * as tourStore from '../lib/tour-store';
@@ -563,6 +564,94 @@ describe('interests (§4.3, §6.2)', () => {
         fireEvent.click(screen.getByTestId('home-tune'));
         expect(await screen.findByTestId('home-card-interests')).toBeInTheDocument();
         expect(screen.getByTestId('home-interest-arts')).toHaveAttribute('aria-pressed', 'true');
+    });
+
+    // #3408 slice I3: the chips are core's one list as the node names it (features.interestIds), in the picker's order, with
+    // the short chip words (design §1.5) through t() (§1.6 item 2); a theme star orders the cards by a listing's tags.
+    const chipIds = (card: HTMLElement) => Array.from(card.querySelectorAll('[data-testid^="home-interest-"]')).map(b => b.getAttribute('data-testid')!.replace('home-interest-', ''));
+    const withStars = (over: Partial<HomeAnswer> = {}, cards: HomeAnswer['cards'] = {}) => answer({
+        features: { ...answer().features, interestIds: [...INTEREST_IDS] },
+        me: { ...answer().me!, interests: [] },
+        ...over,
+    }, cards);
+
+    it("the node's 22, in the picker's order, each with its emoji and short word; 17 where a node names none", async () => {
+        vi.mocked(api.getHome).mockResolvedValue(fresh(withStars()));
+        render(<HomePage identity={ME} onNavigate={vi.fn()} />);
+        const card = await screen.findByTestId('home-card-interests');
+        const shown = chipIds(card);
+        expect(shown).toEqual([...INTEREST_IDS]);
+        expect(shown.slice(0, 8)).toEqual(['food', 'garden', 'music', 'sport', 'arts', 'clothing', 'fun', 'culture']);
+        expect(screen.getByTestId('home-interest-music')).toHaveTextContent('🎵 Music');
+        expect(screen.getByTestId('home-interest-music')).not.toHaveTextContent('Performance');
+        expect(screen.getByTestId('home-interest-fun')).toHaveTextContent('🎲 Fun & Games');
+        expect(screen.getByTestId('home-interest-culture')).toHaveTextContent('Culture');
+        // The short words the phone says ("Food", not the Market's "Food & Produce").
+        expect(screen.getByTestId('home-interest-food')).toHaveTextContent(/^🥕 Food$/u);
+        expect(screen.getByTestId('home-interest-health')).toHaveTextContent(/^\S+ Health$/u);
+        cleanup();
+        resetHomeCacheForTest();
+        vi.stubGlobal('indexedDB', memoryIndexedDB());
+        // A node from before the list: the Market's 17, as before, in the same picker order, and no theme.
+        vi.mocked(api.getHome).mockResolvedValue(fresh(answer({ me: { ...answer().me!, interests: [] } })));
+        render(<HomePage identity={ME} onNavigate={vi.fn()} />);
+        const older = await screen.findByTestId('home-card-interests');
+        const olderShown = chipIds(older);
+        expect(olderShown).toEqual(interestsShown(undefined).map(i => i.id));
+        expect(olderShown).toHaveLength(17);
+        expect(screen.queryByTestId('home-interest-music')).toBeNull();
+    });
+
+    it('a node that names fewer draws only those: a chip is never drawn for a star that node would drop', async () => {
+        vi.mocked(api.getHome).mockResolvedValue(fresh(withStars({ features: { ...answer().features, interestIds: ['music', 'food', 'not-an-interest'] } })));
+        render(<HomePage identity={ME} onNavigate={vi.fn()} />);
+        const card = await screen.findByTestId('home-card-interests');
+        expect(chipIds(card)).toEqual(['food', 'music']);
+    });
+
+    it('a Music star brings a guitar lesson filed under Education up the Market card and Asked near you, by its tag, and saves it', async () => {
+        const hour = 3_600_000;
+        vi.mocked(api.getHome).mockResolvedValue(fresh(withStars({ layout: v2(['interests', 'market', 'asked']) as never }, {
+            market: {
+                items: [
+                    ...answer().cards.market!.items,
+                    { id: 'p4', type: 'offer', title: 'Guitar lessons', category: 'education', price_c: 3000, photoUrl: null, tags: ['arts.music.guitar'] },
+                ], total14d: 4, more: false,
+            },
+            asked: { items: [
+                { id: 'n1', title: 'Borrow a trailer', category: 'tools', price_c: 2000, createdAt: new Date(Date.now() - hour).toISOString(), photoUrl: null },
+                { id: 'n2', title: 'PA for a party', category: 'general', price_c: 0, createdAt: new Date(Date.now() - 2 * hour).toISOString(), photoUrl: null, tags: ['general.hire.sound-hire'] },
+            ] },
+        })));
+        render(<HomePage identity={ME} onNavigate={vi.fn()} />);
+        const card = await screen.findByTestId('home-card-interests');
+        const asked = () => within(screen.getByTestId('home-card-asked')).getAllByTestId('home-asked-item').map(r => r.getAttribute('aria-label'));
+        expect(marketTitles()[0]).toBe('Offer, Pottery lessons, 20 Beans');
+        expect(asked()[0]).toMatch(/^Need, Borrow a trailer,/);
+        fireEvent.click(within(card).getByTestId('home-interest-music'));
+        expect(within(card).getByTestId('home-interest-music')).toHaveAttribute('aria-pressed', 'true');
+        // The same second: the tagged rows first, nothing dropped, each part in the node's order.
+        expect(marketTitles()).toEqual(['Offer, Guitar lessons, 30 Beans', 'Offer, Pottery lessons, 20 Beans', 'Offer, Sourdough, 12 Beans', 'Need, Borrow a drill, Free']);
+        expect(asked()).toEqual([expect.stringMatching(/^Need, PA for a party,/), expect.stringMatching(/^Need, Borrow a trailer,/)]);
+        expect(api.saveHomePreferences).toHaveBeenCalledWith(ME.publicKey, { interests: ['music'] });
+        expect(JSON.parse(localStorage.getItem('bp_fav_categories')!)).toEqual(['music']);
+    });
+
+    it('in the pseudo-locale, every chip and the note go through the words layer (they read in English everywhere before)', async () => {
+        await showIn('xx');
+        try {
+            vi.mocked(api.getHome).mockResolvedValue(fresh(withStars()));
+            render(<HomePage identity={ME} onNavigate={vi.fn()} />);
+            const card = await screen.findByTestId('home-card-interests');
+            expect(screen.getByTestId('home-interest-music')).toHaveTextContent(xx('Music'));
+            expect(screen.getByTestId('home-interest-food')).toHaveTextContent(xx('Food'));
+            expect(screen.getByTestId('home-interest-clothing')).toHaveTextContent(xx('Clothing'));
+            const group = within(card).getByRole('group');
+            expect(bracketed(group)).toBe(INTEREST_IDS.length);
+            expect(bypassing(group)).toEqual([]);
+        } finally {
+            backToEnglish();
+        }
     });
 });
 

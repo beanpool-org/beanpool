@@ -416,6 +416,9 @@ export interface CommunityInfo {
         /** Present, and true, only where this community takes bills (core billsOn): the invite page offers "Add a bill for
          *  them" (slice B3). Absent (the global community, or an older node): no bills. */
         bills?: true;
+        /** What a member can star here, in the picker's order (core INTEREST_IDS, #3408): the Market's For You chips are drawn
+         *  from it (core interestsShown). Absent (a node from before it): the 17 categories, as before. Never who starred what. */
+        interestIds?: readonly string[];
     };
     /** Where Start a community's "how to run a node" leads (lib/features.ts startCommunityUrl). Absent: beanpool.org's. */
     startCommunityUrl?: string;

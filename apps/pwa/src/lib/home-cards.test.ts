@@ -122,12 +122,47 @@ describe('what each person sees, top down (§3.2)', () => {
 });
 
 describe('interests reorder, they never filter (§4.3)', () => {
-    const items = [{ c: 'tools' }, { c: 'food' }, { c: 'garden' }, { c: 'Food' }];
+    const items = [{ category: 'tools' }, { category: 'food' }, { category: 'garden' }, { category: 'Food' }];
 
     it('starred categories first, each part in the order it came; nothing dropped', () => {
-        expect(starredFirst(items, i => i.c, ['food']).map(i => i.c)).toEqual(['food', 'Food', 'tools', 'garden']);
-        expect(starredFirst(items, i => i.c, ['energy'])).toEqual(items);
-        expect(starredFirst(items, i => i.c, [])).toEqual(items);
+        expect(starredFirst(items, ['food']).map(i => i.category)).toEqual(['food', 'Food', 'tools', 'garden']);
+        expect(starredFirst(items, ['energy'])).toEqual(items);
+        expect(starredFirst(items, [])).toEqual(items);
+    });
+
+    // #3408 slice I3: Home orders by core's one rule (interests.ts), so a theme star finds a row by its tags, wherever it is filed.
+    const rows = [
+        { id: 'drill', category: 'tools' },
+        { id: 'guitar', category: 'education', tags: ['arts.music.guitar'] },
+        { id: 'yoga', category: 'health', tags: ['health.fitness.yoga'] },
+        { id: 'mending', category: 'services', tags: ['services.sewing.clothes-mending'] },
+        { id: 'sound', category: 'general', tags: ['general.hire.sound-hire'] },
+        { id: 'jam', category: 'food', tags: ['food.preserves.jam'] },
+        { id: 'old-words', category: 'food_produce' },
+    ];
+    const ids = (star: string[]) => starredFirst(rows, star).map(r => r.id);
+
+    it.each([
+        ['music', ['guitar', 'sound', 'drill', 'yoga', 'mending', 'jam', 'old-words']],
+        ['sport', ['yoga', 'drill', 'guitar', 'mending', 'sound', 'jam', 'old-words']],
+        ['clothing', ['mending', 'drill', 'guitar', 'yoga', 'sound', 'jam', 'old-words']],
+        ['fun', ['sound', 'drill', 'guitar', 'yoga', 'mending', 'jam', 'old-words']],
+        ['culture', ['drill', 'guitar', 'yoga', 'mending', 'sound', 'jam', 'old-words']],
+    ])('a %s star brings the rows tagged under it first, by tag, wherever filed; nothing dropped', (star, order) => {
+        expect(ids([star])).toEqual(order);
+    });
+
+    it('a category star still finds by category, older category words too; two stars find what either finds', () => {
+        expect(ids(['food'])).toEqual(['jam', 'old-words', 'drill', 'guitar', 'yoga', 'mending', 'sound']);
+        // Guitar is filed under Education: an Education star finds it by its category, a Music star by its tag.
+        expect(ids(['education'])).toEqual(['guitar', 'drill', 'yoga', 'mending', 'sound', 'jam', 'old-words']);
+        // Two stars: every row either finds, each part in the order it came.
+        expect(ids(['tools', 'music'])).toEqual(['drill', 'guitar', 'sound', 'yoga', 'mending', 'jam', 'old-words']);
+    });
+
+    it('a row with no tags or an unknown star is never dropped, and an id the rule does not know orders nothing', () => {
+        expect(ids(['not-an-interest'])).toEqual(rows.map(r => r.id));
+        expect(starredFirst([{ category: 'arts', tags: null }], ['music'])).toEqual([{ category: 'arts', tags: null }]);
     });
 
     it('a tap turns a chip on or off, keeping the order they were chosen in', () => {

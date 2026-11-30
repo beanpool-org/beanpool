@@ -15,7 +15,7 @@ vi.mock('expo-crypto', () => ({ getRandomBytes: vi.fn((n: number) => new Uint8Ar
 import {
     HOME_DRAWN, HOME_DOORBELL_SETTLE_MS, beansLines, canRemoveCard, cardCaption, cardLabelName, cardName, cardRowName, cardOrder, cardsToAsk, cardsToDraw, communityLines,
     DECIDE_HREF, POLLS_HREF, canTailor, cardOnNode, createDoorbellDebounce, decideLines, decideOnNode, dealsLine, dismissSafety, effectiveInterests, enterpriseLine, eventDay, formatBeans, groupLine,
-    invitesForReader, welcomeFacts, FIND_PINNED_DAYS, askPinned, canMoveCard, findPinned, firstSteps, globalStepLines, isFindCard, joinedNames, marketInOrder,
+    invitesForReader, welcomeFacts, FIND_PINNED_DAYS, askPinned, canMoveCard, findPinned, firstSteps, globalStepLines, interestChips, isFindCard, joinedNames, marketInOrder,
     pinnedCards, probationSentence,
     joinedLine, localNeeds, marketForward, mergeNeeds, moveCard, pickLayout, readHomeAnswer, readHomeLayout,
     askedFacts, addCard, listOf, needsLineA11y, pickerGroups, removeCard, resetLayout, safetyWord, sentence, starredFirst, stepLines, voteLabelHere,
@@ -570,7 +570,77 @@ describe('interests reorder, they never filter (§4.3)', () => {
     it('an old category word counts as its id', () => {
         const old = [{ id: 'x', category: 'Food & Produce' }, { id: 'y', category: 'goods' }];
         const n = normalizeCategory('Food & Produce');
-        expect(starredFirst(old, i => i.category, [n], normalizeCategory).map(i => i.id)[0]).toBe('x');
+        expect(starredFirst(old, i => i.category, [n]).map(i => i.id)[0]).toBe('x');
+        // An older category word that is an alias (core LEGACY_CATEGORY_ALIASES) is its id's: food_produce is Food.
+        const alias = [{ id: 'y', category: 'goods' }, { id: 'x', category: 'food_produce' }];
+        expect(starredFirst(alias, i => i.category, ['food']).map(i => i.id)).toEqual(['x', 'y']);
+    });
+
+    // #3408 slice I4: the order is core's one rule (interests.ts), the server's own (I2), so the phone's re-sort keeps it.
+    describe('a theme star (Music, Sport...) by the listing\'s tags, wherever it is filed (#3408 I4)', () => {
+        const rows = [
+            { id: 'shed', category: 'tools' },
+            { id: 'guitar', category: 'education', tags: ['arts.music.guitar'] },
+            { id: 'yoga', category: 'health', tags: ['health.fitness.yoga'] },
+            { id: 'pottery', category: 'arts', tags: ['arts.crafts.pottery'] },
+            { id: 'sound', category: 'general', tags: ['general.hire.sound-hire'] },
+            { id: 'hire-x', category: 'general', tags: ['general.hire-x'] },
+            { id: 'kazoo', category: 'education', tags: 'arts.music.kazoo' },
+        ];
+        const order = (stars: string[]) => starredFirst(rows, i => ({ category: i.category, tags: i.tags }), stars).map(i => i.id);
+
+        it('Music: the guitar lesson under Education, the sound hire under General and a newer library\'s tag come first; the rest keep their order', () => {
+            expect(order(['music'])).toEqual(['guitar', 'sound', 'kazoo', 'shed', 'yoga', 'pottery', 'hire-x']);
+        });
+        it('Sport takes the yoga class, not the guitar; Fun & Games the sound hire, never the dot trap (general.hire-x)', () => {
+            expect(order(['sport'])).toEqual(['yoga', 'shed', 'guitar', 'pottery', 'sound', 'hire-x', 'kazoo']);
+            expect(order(['fun'])).toEqual(['sound', 'shed', 'guitar', 'yoga', 'pottery', 'hire-x', 'kazoo']);
+        });
+        it('a theme and a category together: each row once, in the order it came', () => {
+            expect(order(['music', 'tools'])).toEqual(['shed', 'guitar', 'sound', 'kazoo', 'yoga', 'pottery', 'hire-x']);
+        });
+        it('a node from before I2 sends no tags: category stars order exactly as before, and a theme star moves nothing', () => {
+            const bare = rows.map(({ tags: _t, ...r }) => r);
+            const before = (stars: string[]) => {
+                const set = new Set(stars);
+                const hit = (r: { category: string }) => set.has(normalizeCategory(r.category));
+                return [...bare.filter(hit), ...bare.filter(r => !hit(r))].map(r => r.id);
+            };
+            for (const stars of [['education'], ['arts', 'general'], ['mindset'], []]) {
+                expect(starredFirst(bare, i => ({ category: i.category }), stars).map(i => i.id), stars.join()).toEqual(before(stars));
+            }
+            expect(starredFirst(bare, i => ({ category: i.category }), ['music']).map(i => i.id)).toEqual(bare.map(r => r.id));
+        });
+        it('"Near you" and Asked near you read the tags the node sends on each row', () => {
+            expect(marketInOrder(rows, ['music'], 'local').map(i => i.id)).toEqual(order(['music']));
+        });
+    });
+
+    describe('the chips: what the community keeps, in the picker\'s order (#3408 I4; core interestsShown)', () => {
+        const PICKER = ['food', 'garden', 'music', 'sport', 'arts', 'clothing', 'fun', 'culture', 'animals', 'health', 'care',
+            'education', 'tools', 'labour', 'services', 'goods', 'housing', 'transport', 'tech', 'energy', 'mindset', 'general'];
+        const THEMES = ['music', 'sport', 'clothing', 'fun', 'culture'];
+
+        it('a server from I2 names all 22: every one, Mindset and the five themes included, in the picker\'s order', () => {
+            expect(interestChips({ interestIds: [...PICKER].reverse() }).map(c => c.id)).toEqual(PICKER);
+        });
+        it('a server from before it (1.4.7) names none: the Market\'s 17 categories, Mindset among them, and no theme a star of which it would drop', () => {
+            for (const features of [{}, null, undefined, { interestIds: 'food' }, { interestIds: 17 }]) {
+                const ids = interestChips(features as never).map(c => c.id);
+                expect(ids).toEqual(PICKER.filter(id => !THEMES.includes(id)));
+                expect(ids).toContain('mindset');
+            }
+        });
+        it('an id this build cannot name is no chip; junk in the list is skipped', () => {
+            expect(interestChips({ interestIds: ['food', 'kazoo-club', 7, null, 'music'] }).map(c => c.id)).toEqual(['food', 'music']);
+        });
+        it('each chip carries its short word and its emoji (Transport the car, as For You drew it)', () => {
+            const byId = new Map(interestChips({ interestIds: PICKER }).map(c => [c.id, c]));
+            expect(byId.get('music')).toMatchObject({ emoji: '🎵', short: 'Music' });
+            expect(byId.get('culture')).toMatchObject({ emoji: '🗣️', short: 'Culture' });
+            expect(byId.get('food')).toMatchObject({ emoji: '🥕', short: 'Food' });
+            expect(byId.get('transport')).toMatchObject({ emoji: '🚗', short: 'Transport' });
+        });
     });
 
     it('the account\'s stars, else the phone\'s (the Market\'s For You stars from before Home)', () => {

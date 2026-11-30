@@ -502,6 +502,16 @@ networks:
   hostnet:
     name: host
     external: true
+@@ 1 open - | the host's network named through a variable
+services:
+  a:
+    image: x
+    networks:
+      - n
+networks:
+  n:
+    name: ${N:-host}
+    external: true
 @@ 1 open - | ports from another file (extends)
 services:
   a:
@@ -598,6 +608,9 @@ ROWS
     assert "another compose file ($other) in the folder: refused, no override" \
       "$(write_loopback_override "$SB/ov" > /dev/null; echo $?)|$(ls -A "$SB/ov" | tr '\n' ' ')" "1|$other "
   done
+  rm -rf "$SB/ov"; mkdir -p "$SB/ov"
+  assert "COMPOSE_FILE set where compose starts (sudo -E keeps it): refused, no override" \
+    "$(COMPOSE_FILE=docker-compose.yml:more.yml; export COMPOSE_FILE; write_loopback_override "$SB/ov" > /dev/null; echo $?)|$(ls -A "$SB/ov" | tr '\n' ' ')" "1|"
   rm -rf "$SB/ov"; mkdir -p "$SB/ov"; printf 'NODE_PROFILE=\nCOMPOSE_FILE=docker-compose.yml:more.yml\n' > "$SB/ov/.env"
   assert "a .env that names COMPOSE_FILE: refused, no override" \
     "$(write_loopback_override "$SB/ov" > /dev/null; echo $?)|$(ls -A "$SB/ov" | tr '\n' ' ')" "1|.env "

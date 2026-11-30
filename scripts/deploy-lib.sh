@@ -244,7 +244,8 @@ compose_ports_all_loopback() {
       # `network: host` is only the network of the build (compose refuses `network` on a service). Any other host is the
       # network or a namespace of the host itself, which a service can join through networks: as well as network_mode.
       if (code ~ /^[ \t]*["'\'']?network["'\'']?[ \t]*:[ \t]*["'\'']?host["'\'']?[ \t]*$/) next
-      if (code ~ /(^|[^A-Za-z0-9_.-])host([^A-Za-z0-9_.-]|$)/) bad("the network of the host itself, where no port is held to 127.0.0.1")
+      if (code ~ /(^|[^A-Za-z0-9_.-])host([^A-Za-z0-9_.-]|$)/) { bad("the network of the host itself, where no port is held to 127.0.0.1"); next }
+      if (code ~ /^[ \t]*(-[ \t]+)?["'\'']?name["'\'']?[ \t]*:.*[$]/) bad("a name from a variable, which can be the network of the host itself")
     }
     END { exit failed ? 1 : 0 }' "$file"
 }
@@ -256,9 +257,14 @@ compose_ports_all_loopback() {
 # would need this step to add to it instead): it says so and returns 1, and the server is told nothing.
 # The same when docker compose might start from another file than the one that was checked: another compose file in the
 # folder (compose.yaml wins over docker-compose.yml, and the first override found is the one read), or a .env that names
-# COMPOSE_FILE (or that it cannot read), as compose takes COMPOSE_FILE from the folder's .env.
+# COMPOSE_FILE (or that it cannot read), as compose takes COMPOSE_FILE from the folder's .env, or a COMPOSE_FILE in this
+# shell's own environment (deploy.sh starts compose with sudo -E, which keeps it).
 write_loopback_override() {
   local f="$1/docker-compose.override.yml" tmp other
+  if [ -n "${COMPOSE_FILE:-}" ]; then
+    echo "   COMPOSE_FILE is set where docker compose starts: it could start from other files than the one that was checked."
+    return 1
+  fi
   for other in compose.yaml compose.yml docker-compose.yaml compose.override.yml compose.override.yaml docker-compose.override.yaml; do
     if [ -e "$1/$other" ] || [ -L "$1/$other" ]; then
       echo "   $1/$other is there too: docker compose could start from it instead of the file that was checked."

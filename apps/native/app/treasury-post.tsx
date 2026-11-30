@@ -18,7 +18,7 @@ import { useTheme, useStyles } from './ThemeContext';
 import { useNodeProfile } from '../utils/use-node-profile';
 import {
     amountRefusalWords, carryTotalToEach, formatNumber, inCapitalsOf, isAmbiguousAmount, isHundredths, isShopCategory, parseHundredths, perItemCreateFields,
-    perItemLines, priceUnitsOffered, t, upperCase, word, type PerItemField, type WordKey,
+    perItemLines, priceUnitsOffered, t, upperCase, word, type PerItemField, type PriceUnit, type WordKey,
 } from '@beanpool/core';
 import { signedRequestWords } from '../components/signed-request-lines';
 
@@ -27,17 +27,29 @@ import { signedRequestWords } from '../components/signed-request-lines';
 // The treasury id rides the params → the signed operator route; the operator signs on the
 // treasury's behalf.
 //
-// The units the price button cycles are core's (priceUnitsOffered): Total, per hour, day, week and month, and on an Offer,
-// where the node says it takes them up (`perItem`), Each right after Total: a price for one, how many the enterprise has, and
-// an optional price for all of them, the member's own create form's boxes and rules (components/PerItemFields, core
-// per-item-form), so a keeper prices the enterprise's own goods for each one exactly as a member prices theirs (stall slice 5).
+// The units the price button cycles are core's (priceUnitsOffered): Total, per hour, day, week, month (and per year / per
+// kilo when offered), and on an Offer, where the node says it takes them up (`perItem`), Each right after Total: a price
+// for one, how many the enterprise has, and an optional price for all of them, the member's own create form's boxes and
+// rules (components/PerItemFields, core per-item-form), so a keeper prices the enterprise's own goods for each one exactly
+// as a member prices theirs (stall slice 5).
 /** The price box's unit, and the type a screen reader says: marked here, translated where shown. Each says core's own word. */
-const PRICE_TYPE_LABEL: Record<string, WordKey> = {
-    fixed: word('Total', 'price unit'), hourly: word('/hr'), daily: word('/day'), weekly: word('/wk'), monthly: word('/mo'),
+const PRICE_TYPE_LABEL: Record<Exclude<PriceUnit, 'each'>, WordKey> = {
+    fixed: word('Total', 'price unit'),
+    hourly: word('/hr'),
+    daily: word('/day'),
+    weekly: word('/wk'),
+    monthly: word('/mo'),
+    yearly: word('/yr', 'price per year'),
+    per_kg: word('/kg', 'price per kilo'),
 };
-const PRICE_TYPE_SPOKEN: Record<string, WordKey> = {
-    fixed: word('fixed', 'price type'), hourly: word('hourly', 'price type'), daily: word('daily', 'price type'),
-    weekly: word('weekly', 'price type'), monthly: word('monthly', 'price type'),
+const PRICE_TYPE_SPOKEN: Record<Exclude<PriceUnit, 'each'>, WordKey> = {
+    fixed: word('fixed', 'price type'),
+    hourly: word('hourly', 'price type'),
+    daily: word('daily', 'price type'),
+    weekly: word('weekly', 'price type'),
+    monthly: word('monthly', 'price type'),
+    yearly: word('yearly', 'price type'),
+    per_kg: word('per kilo', 'price type'),
 };
 
 export default function TreasuryPostScreen() {
@@ -51,6 +63,7 @@ export default function TreasuryPostScreen() {
     // The name its members gave it, as written; with none, each sentence says "this enterprise" itself.
     const treasuryName = nameStr || null;
     const { theme, colors } = useTheme();
+    const nodeProfile = useNodeProfile();
 
     const styles = useStyles(({ theme, colors }) => StyleSheet.create({
         container: { flex: 1, backgroundColor: colors.surface.page },
@@ -90,10 +103,10 @@ export default function TreasuryPostScreen() {
     const [freeTags, setFreeTags] = useState<string[]>([]);
     const [credits, setCredits] = useState('');
     /** The unit the keeper picked; `priceType` below is the one in force (Total where core's list lacks it). */
-    const [pickedPriceType, setPickedPriceType] = useState<string>('fixed');
+    const [pickedPriceType, setPickedPriceType] = useState<PriceUnit>('fixed');
     // Each only on an Offer, and only once the node says it takes them up; a Need never offers it.
-    const priceUnits: readonly string[] = priceUnitsOffered(useNodeProfile()?.features, isNeed ? 'need' : 'offer');
-    const priceType = priceUnits.includes(pickedPriceType) ? pickedPriceType : 'fixed';
+    const priceUnits: readonly PriceUnit[] = priceUnitsOffered(nodeProfile?.features, isNeed ? 'need' : 'offer');
+    const priceType: PriceUnit = priceUnits.includes(pickedPriceType) ? pickedPriceType : 'fixed';
     const eachChosen = priceType === 'each';
     // A price for each one: how many the enterprise has, and the optional price for all of them, with the box a refusal is about.
     const [itemCount, setItemCount] = useState('');
@@ -304,8 +317,8 @@ export default function TreasuryPostScreen() {
                                 onChangeText={(v) => { setCredits(v); clearError('credits'); }}
                                 maxLength={6}
                             />
-                            <Pressable style={styles.priceTypeBtn} onPress={cyclePriceType} accessibilityRole="button" accessibilityLabel={t('Price type: {type}. Tap to change.', { type: eachChosen ? perItemLines.unitEach() : t(PRICE_TYPE_SPOKEN[priceType]) })}>
-                                <Text style={styles.priceTypeText}>{eachChosen ? perItemLines.unitEach() : t(PRICE_TYPE_LABEL[priceType])}</Text>
+                            <Pressable style={styles.priceTypeBtn} onPress={cyclePriceType} accessibilityRole="button" accessibilityLabel={t('Price type: {type}. Tap to change.', { type: priceType === 'each' ? perItemLines.unitEach() : t(PRICE_TYPE_SPOKEN[priceType]) })}>
+                                <Text style={styles.priceTypeText}>{priceType === 'each' ? perItemLines.unitEach() : t(PRICE_TYPE_LABEL[priceType])}</Text>
                             </Pressable>
                         </View>
                         <Text style={styles.hint}>{t('Tap the box on the right to switch between a fixed total and hourly/daily rates.')}</Text>

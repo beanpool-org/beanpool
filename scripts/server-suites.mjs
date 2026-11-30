@@ -251,6 +251,7 @@ export const SUITES = [
     'test-mcp-owner-tags',
     'test-mcp-owner-photos',
     'test-mcp-owner-seeds',
+    'test-mcp-owner-price-units',
     'test-mcp-photo-link',
     'test-settings-qr-signin',
     'test-approval-number-match',
@@ -692,6 +693,7 @@ export const SUITES = [
     'test-enterprise-take-up',
     // Stall slice 5: an enterprise prices its own Offer for each one from its own form; the keeper's route passes the count through.
     'test-enterprise-each-offer',
+    'test-price-units',
     'test-process-handlers',
     'test-shutdown-recovery',
     'test-clean-stop',

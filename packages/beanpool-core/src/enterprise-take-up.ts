@@ -12,6 +12,7 @@
 import { t, word } from './words.js';
 import { feeOf, formatHundredths, isHundredths, type Hundredths } from './hundredths.js';
 import { EACH, ITEM_TAKE_UP_REFUSALS, sellerReceives } from './per-item.js';
+import { priceUnitTakesQuantity } from './price-units.js';
 import { itemTakeUpRefusalIn, type ItemTakeUpSend } from './per-item-deal.js';
 import { billAnswerLost, billNewId } from './bills.js';
 import { isBusyError } from './busy-answer.js';
@@ -389,10 +390,11 @@ export function takeUpAnswerOf(body: unknown): TakeUpAnswer {
 }
 
 /**
- * Whether a release in an enterprise's console asks how many hours (both consoles): only for a deal priced by the hour, day,
- * week or month. A deal on a listing priced for each one is for a number of items, not a time (a take-up the release of
- * which was left held, D5), and a fixed price has no quantity: neither asks, and both pay what is held.
+ * Whether a release in an enterprise's console asks for a quantity (both consoles): only for a deal whose price unit takes
+ * a quantity (core priceUnitTakesQuantity: hourly, daily, weekly, monthly, yearly, per_kg). A deal on a listing priced for
+ * each one is for a number of items, not a time (a take-up the release of which was left held, D5), a fixed price has no
+ * quantity, and an unknown unit fails safe: none of them asks, and all pay what is held.
  */
 export function releaseAsksHours(priceType: string | null | undefined): boolean {
-    return !!priceType && priceType !== 'fixed' && priceType !== EACH;
+    return priceUnitTakesQuantity(priceType);
 }

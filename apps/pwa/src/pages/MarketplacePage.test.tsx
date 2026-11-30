@@ -1,12 +1,13 @@
 import { render, screen, waitFor, act, fireEvent, within } from '@testing-library/react';
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import React from 'react';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { MarketplacePage } from './MarketplacePage';
 import type { BeanPoolIdentity } from '../lib/identity';
 import * as api from '../lib/api';
-import { SAVE_SEARCH_BUTTON, livePostChange, setLanguage, chatAboutDrafts } from '@beanpool/core';
+import { SAVE_SEARCH_BUTTON, livePostChange, setLanguage, chatAboutDrafts, INTEREST_IDS, interestsShown } from '@beanpool/core';
+import { resetCommunityInfoOnce } from '../lib/visitor-lobby-gate';
 import { routeLivePostChange, resetLivePostsForTest } from '../lib/live-posts';
 import { ACCOUNT_EPOCH_KEY, resetAccountEpochForTest } from '../lib/account-epoch';
 import { epochEndsInAnotherTab } from '../lib/another-tab';
@@ -409,7 +410,7 @@ describe('MarketplacePage: "Your events" under ★ For You', () => {
         localStorage.removeItem('bp_fav_categories');
         const save = vi.spyOn(api, 'saveHomePreferences').mockResolvedValue({ success: true });
         await openForYou();
-        await act(async () => { screen.getByRole('button', { name: /Food & Produce/ }).click(); });
+        await act(async () => { screen.getByRole('button', { name: /^🥕\s*Food/u }).click(); });
         expect(JSON.parse(localStorage.getItem('bp_fav_categories')!)).toEqual(['food']);
         await waitFor(() => expect(save).toHaveBeenCalledWith(identity.publicKey, { interests: ['food'] }));
         localStorage.removeItem('bp_fav_categories');
@@ -421,7 +422,7 @@ describe('MarketplacePage: "Your events" under ★ For You', () => {
         await openForYou();
         epochEndsInAnotherTab('signed-out');
         try {
-            await act(async () => { screen.getByRole('button', { name: /Food & Produce/ }).click(); });
+            await act(async () => { screen.getByRole('button', { name: /^🥕\s*Food/u }).click(); });
             expect(localStorage.getItem('bp_fav_categories')).toBeNull();
             expect(save).not.toHaveBeenCalled();
         } finally {
@@ -436,6 +437,90 @@ describe('MarketplacePage: "Your events" under ★ For You', () => {
         await openForYou();
         await waitFor(() => expect(api.getMyEvents).toHaveBeenCalled());
         expect(screen.queryByTestId('your-events')).toBeNull();
+    });
+});
+
+// #3408 slice I3: ★ For You is core's one rule (interests.ts isStarred), the one Home orders by. A theme star finds a listing by
+// a tag at or under the theme's root, wherever the listing is filed; a category star finds older category words too (the
+// phone's rule, design §1.6 item 3). The panel's chips are the node's list (features.interestIds), in the picker's order, with
+// the short chip words, the same as Home's.
+describe('MarketplacePage: ★ For You by stars over tags (#3408)', () => {
+    const at = '2026-09-15T00:00:00Z';
+    const listing = (id: string, title: string, category: string, tags?: string[], type = 'offer') => ({
+        id, title, description: '', type, category, price_c: 1000, status: 'active', authorPublicKey: 'member-david',
+        authorCallsign: 'David', createdAt: at, ...(tags ? { tags } : {}),
+    });
+    const listings = [
+        listing('p-bike', 'Bicycle Repair', 'services'),
+        listing('p-guitar', 'Guitar lessons', 'education', ['arts.music.guitar']),
+        listing('p-pa', 'PA speakers to borrow', 'general', ['general.hire.sound-hire']),
+        listing('p-mend', 'Jeans mended', 'services', ['services.sewing.clothes-mending']),
+        listing('p-jam', 'Plum jam', 'food_produce'),
+        listing('p-gig', 'Open mic night', 'arts', ['arts.music.singing'], 'event'),
+    ];
+
+    beforeEach(() => {
+        vi.restoreAllMocks();
+        localStorage.removeItem('bp_fav_categories');
+        resetCommunityInfoOnce();
+        vi.spyOn(api, 'getMarketplacePosts').mockResolvedValue(listings as any);
+        vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
+        vi.spyOn(api, 'getMembers').mockResolvedValue([]);
+        vi.spyOn(api, 'getNodeInfo').mockResolvedValue({ peerNodes: [] } as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getMyEvents').mockResolvedValue([] as any);
+        vi.spyOn(api, 'saveHomePreferences').mockResolvedValue({ success: true });
+        vi.spyOn(api, 'getCommunityInfo').mockResolvedValue({ features: { interestIds: [...INTEREST_IDS] } } as any);
+    });
+    afterEach(() => {
+        localStorage.removeItem('bp_fav_categories');
+        resetCommunityInfoOnce();
+    });
+
+    const openForYou = async (stars: string[]) => {
+        localStorage.setItem('bp_fav_categories', JSON.stringify(stars));
+        render(<MarketplacePage identity={identity} />);
+        await screen.findByText('Bicycle Repair');
+        await act(async () => { screen.getByRole('button', { name: '★ For You' }).click(); });
+    };
+    const titlesShown = () => listings.map(l => l.title).filter(t => screen.queryAllByText(t).length > 0);
+
+    it.each([
+        [['music'], ['Guitar lessons', 'PA speakers to borrow']],
+        [['clothing'], ['Jeans mended']],
+        [['fun'], ['PA speakers to borrow']],
+        [['services'], ['Bicycle Repair', 'Jeans mended']],
+        [['food'], ['Plum jam']],
+        [['culture'], []],
+        [['music', 'services'], ['Bicycle Repair', 'Guitar lessons', 'PA speakers to borrow', 'Jeans mended']],
+    ])('stars %j show %j: by tag wherever filed, by category (older words too), never an event or a poll', async (stars, shown) => {
+        await openForYou(stars);
+        await waitFor(() => expect(titlesShown()).toEqual(shown));
+    });
+
+    it("the panel is the node's 22 in the picker's order with the short words; the collapsed line shows a theme's emoji", async () => {
+        await openForYou(['music']);
+        expect(await screen.findByText('Prioritizing: 🎵')).toBeInTheDocument();
+        await act(async () => { screen.getByText('Prioritizing: 🎵').click(); });
+        const music = await screen.findByRole('button', { name: /^🎵\s*Music\s*★$/u });
+        const panel = music.parentElement!;
+        const chips = within(panel).getAllByRole('button');
+        expect(chips).toHaveLength(INTEREST_IDS.length);
+        expect(chips.map(c => c.textContent!.replace('★', '').trim())).toEqual(interestsShown(INTEREST_IDS).map(i => `${i.emoji}${i.short}`));
+        expect(within(panel).queryByText('Food & Produce')).toBeNull();
+        // A star on a theme is kept on the account, as a category's is.
+        await act(async () => { within(panel).getByRole('button', { name: /^🏃\s*Sport$/u }).click(); });
+        expect(JSON.parse(localStorage.getItem('bp_fav_categories')!)).toEqual(['music', 'sport']);
+        await waitFor(() => expect(api.saveHomePreferences).toHaveBeenCalledWith(identity.publicKey, { interests: ['music', 'sport'] }));
+        await waitFor(() => expect(titlesShown()).toEqual(['Guitar lessons', 'PA speakers to borrow']));
+    });
+
+    it('a node that names no list keeps the 17 categories and no theme chip', async () => {
+        vi.mocked(api.getCommunityInfo).mockResolvedValue({ features: {} } as any);
+        await openForYou([]);
+        const food = await screen.findByRole('button', { name: /^🥕\s*Food$/u });
+        expect(within(food.parentElement!).getAllByRole('button')).toHaveLength(17);
+        expect(screen.queryByRole('button', { name: /^🎵\s*Music/u })).toBeNull();
     });
 });
 

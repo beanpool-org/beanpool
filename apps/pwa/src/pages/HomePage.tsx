@@ -92,6 +92,8 @@ import { getBundledGuide, loadBundledGuide } from '../lib/guide';
 import type { Guide } from '@beanpool/core';
 import { ASKED_PUSH_WORDS, askedPushOn, copyPriceLine, eventCopyOf, freePriceWords, notifyInterestsPromise, shapeFeaturesOf } from '@beanpool/core';
 import { perItemCard, perItemLines } from '@beanpool/core';
+// The chips a member can star here: core's one list, as the node names it (features.interestIds, #3408).
+import { interestsShown as interestChipsFor } from '@beanpool/core';
 import { BeansText } from '../components/BeansText';
 import { ShopHomeBody } from '../components/shop/ShopHomeBody';
 import type { ShopHomeCard } from '../lib/shop';
@@ -106,7 +108,7 @@ import { CommunityWelcomeAgain, HomeWelcomeRow, type CommunityWelcomeProps } fro
 import {
     keepPendingTourRecord, lendTourHome, offerTour, pendingTourRecord, readProgress, startTour, takePendingEnd, takeTourAgain, tourRecordRefused, useTour,
 } from '../lib/tour-store';
-import { MARKETPLACE_CATEGORIES, MARKETPLACE_CATEGORIES_BY_ID } from '../lib/marketplace';
+import { MARKETPLACE_CATEGORIES_BY_ID } from '../lib/marketplace';
 import { CategoryTile } from '../components/CategoryTile';
 import { ListPhoto } from '../components/ListPhoto';
 import { EXAMPLE_LISTINGS, EXAMPLE_WORDS, exampleLabel } from '../lib/example-listings';
@@ -550,7 +552,7 @@ function MarketBody({
     nextImageLoading: () => 'eager' | 'lazy';
 }) {
     const { wide } = useCardContainer();
-    const items = pinnedFirst(starredFirst(m.items, i => i.category, isVisitor ? [] : myInterests));
+    const items = pinnedFirst(starredFirst(m.items, isVisitor ? [] : myInterests));
     const examples = m.examples && m.items.length < 6;
 
     return (
@@ -3235,15 +3237,17 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
                                 : askedPush
                                     ? t('Tap a few. What you star comes first here and in the Market.')
                                     : t('Tap what you like: those come first on Home and in the Market. Nothing is hidden.')}</p>
+                            {/* The node's list in the picker's order (core interestsShown: the 17 categories where a node names none), each
+                                chip in the member's language with its short word ("Music", not "Music & Performance"; design §1.5). */}
                             <div className="flex flex-wrap gap-1.5" role="group" aria-label={t('Things you like')}>
-                                {MARKETPLACE_CATEGORIES.map(cat => {
-                                    const on = myInterests.includes(cat.id);
+                                {interestChipsFor(a.features.interestIds).map(item => {
+                                    const on = myInterests.includes(item.id);
                                     return (
-                                        <button key={cat.id} type="button" aria-pressed={on} onClick={() => toggleChip(cat.id)} data-testid={`home-interest-${cat.id}`}
+                                        <button key={item.id} type="button" aria-pressed={on} onClick={() => toggleChip(item.id)} data-testid={`home-interest-${item.id}`}
                                             className={`min-h-[44px] max-w-full px-3 rounded-full text-sm font-semibold border cursor-pointer break-words text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${on
                                                 ? 'bg-bp-commit-fill border-bp-commit-fill text-bp-commit-on'
                                                 : 'bg-transparent border-nature-300 dark:border-nature-700 text-nature-900 dark:text-nature-100'}`}>
-                                            <span aria-hidden="true">{cat.emoji} </span>{cat.label}
+                                            <span aria-hidden="true">{item.emoji} </span>{t(item.short)}
                                         </button>
                                     );
                                 })}
@@ -3349,7 +3353,7 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
                 return (
                     <HomeCard key={id} {...common}>
                         <AskedBody
-                            items={starredFirst(asked.items, i => i.category, isVisitor ? [] : myInterests)}
+                            items={starredFirst(asked.items, isVisitor ? [] : myInterests)}
                             beansOn={beansOn}
                             onNavigate={onNavigate}
                             nextImageLoading={nextImageLoading}

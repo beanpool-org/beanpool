@@ -1031,7 +1031,7 @@ describe("a sign-in in a page that heard another tab's sign-out: the account sig
         fireEvent.click(within(await screen.findByTestId('mobile-bottom-nav')).getByText('Market'));
         await screen.findAllByText('Sourdough loaves');
         await act(async () => { screen.getByRole('button', { name: '★ For You' }).click(); });
-        await act(async () => { screen.getByRole('button', { name: /Food & Produce/ }).click(); });
+        await act(async () => { screen.getByRole('button', { name: /^🥕\s*Food/u }).click(); });
         await waitFor(() => expect(calls.some(c => c.path === '/api/members/preferences' && c.method === 'POST'
             && c.body?.publicKey === member.publicKey && JSON.stringify(c.body?.preferences?.interests) === '["food"]')).toBe(true));
         expect(JSON.parse(localStorage.getItem('bp_fav_categories') ?? '[]')).toEqual(['food']);

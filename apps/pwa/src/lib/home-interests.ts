@@ -21,9 +21,9 @@
  * Nothing here is written once the account has left this browser (lib/account-epoch.ts): a Market or Home still open in
  * another tab after Sign Out keeps no key of the member's.
  */
+import { INTEREST_IDS } from '@beanpool/core';
 import { saveHomePreferences } from './api';
 import { accountEpochHolds } from './account-epoch';
-import { MARKETPLACE_CATEGORIES } from './marketplace';
 
 export const FAV_CATEGORIES_KEY = 'bp_fav_categories';
 /** The account's stamp this browser last matched, or '1' where the node gave none. Absent: never matched. */
@@ -33,7 +33,8 @@ const unsavedKey = (publicKey: string) => `beanpool_interests_unsaved_${publicKe
 let unsavedSeq = 0;
 /** How many earlier lists of one run of unsaved changes are remembered as this browser's own. */
 const SENT_KEPT = 8;
-const KNOWN: ReadonlySet<string> = new Set(MARKETPLACE_CATEGORIES.map(c => c.id));
+/** What can be starred: core's one list (interests.ts, #3408), the Market's 17 categories and the themes matched by tags. */
+const KNOWN: ReadonlySet<string> = new Set(INTEREST_IDS);
 
 /** A change made here that the account hasn't confirmed yet. */
 interface UnsavedChange {
@@ -47,7 +48,7 @@ interface UnsavedChange {
     sent: string[][];
 }
 
-/** Category ids only, each once, in the order given. */
+/** Interest ids only (core INTEREST_IDS), each once, in the order given. */
 export function knownInterests(list: unknown): string[] {
     return Array.isArray(list) ? [...new Set(list.filter((c): c is string => typeof c === 'string' && KNOWN.has(c)))] : [];
 }

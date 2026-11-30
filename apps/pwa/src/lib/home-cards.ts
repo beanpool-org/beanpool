@@ -10,7 +10,7 @@
  *     draws it, `needs` first and `community` last (it carries Add a card and Arrange);
  *   - **the two cards with no data of their own** (§3.1): `interests` while no interest is set (or opened from the
  *     Market card's Tune), and `invite` where invites are on, after the member's first Offer;
- *   - **interests reorder, they never filter** (§4.3): starred categories first, the rest after;
+ *   - **interests reorder, they never filter** (§4.3): starred rows first (core's interests rule), the rest after;
  *   - **unknown ids are dropped, never refused**, on both sides (§4.1: a node older or newer than the app).
  *
  * The layout is kept on the account (`home.layout`, H1, apps/server/src/engine/home-preferences.ts) with a copy in this
@@ -22,6 +22,7 @@ import { copyFromLine, eventCopyOf, freePriceWords, formatHundredths, isPriceUni
 import { readSearchSettings, readSkySettings, skyPlaceFor, skyToday, type SkyToday } from '@beanpool/core';
 import { readTourRecord, tourEnded } from '@beanpool/core';
 import { forumPublicOn } from '@beanpool/core';
+import { starredFirst as interestsStarredFirst } from '@beanpool/core';
 import { learnHomeLines, type HomeLearnCard } from '@beanpool/core';
 import { FIRST_STEPS_WORDS, firstStepsLeft, firstStepsOver, welcomeShape } from '@beanpool/core';
 import { FIND_COMMUNITY_WORDS, communitiesNear, communityPromiseLines, findCommunityState, isNearKm, knownCommunityCount, notAnsweringLately, t, type FindCommunityState } from '@beanpool/core';
@@ -175,12 +176,18 @@ export interface HomeMarketItem {
     priceType?: string; unitsLeft?: number; lot?: { units: number; price_c: number } | null;
     /** An owner's or admin's live pin (DESIGN-pinning-fable.md §2.2): the row leads its card with 📌. Absent from an older node. */
     pinned?: boolean;
+    /** Its tag ids as stored, the ones a theme star is matched by (core interests.ts, #3408): only on a tagged row. */
+    tags?: string[];
 }
 /**
  * One row of "Asked near you" (apps/server routes/home-answer.ts NeedItem): a neighbour's open Need, with the Market card's own
  * fields for the row. `credits` only where Beans are on; `priceType` only when the post has one.
  */
-export interface HomeNeedItem { id: string; title: string; category: string; price_c?: number; priceType?: string; createdAt: string; photoUrl: string | null; photoFocus?: PhotoFocus | null }
+export interface HomeNeedItem {
+    id: string; title: string; category: string; price_c?: number; priceType?: string; createdAt: string; photoUrl: string | null; photoFocus?: PhotoFocus | null;
+    /** Its tag ids as stored, as on a Market row: only on a tagged row. */
+    tags?: string[];
+}
 /** A saved search as the node builds it (apps/server routes/home-answer.ts `searchCard`), keyed by its instance id. */
 export interface HomeSearchCard { q: string; kind: 'offer' | 'need' | 'any'; category: string | null; km: number | null; items: HomeMarketItem[]; more: boolean }
 export interface HomeEventItem {
@@ -319,6 +326,8 @@ export interface HomeFeatures {
     showcase?: boolean;
     /** The forum is on (@beanpool/core forumOn): the tour's Chat step names both sides of the Chats · Forum switch. */
     forum?: boolean;
+    /** What a member can star here (core INTEREST_IDS, #3408): the chips are drawn from it (core interestsShown). Absent from an older node. */
+    interestIds?: readonly string[];
     [k: string]: unknown;
 }
 
@@ -656,12 +665,13 @@ export function askedFacts(p: Pick<HomeNeedItem, 'price_c' | 'priceType' | 'crea
 
 // ── interests ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-/** Starred categories first, the rest after, each part in the order it came: interests reorder, never filter (§4.3). */
-export function starredFirst<T>(items: readonly T[], categoryOf: (t: T) => string, interests: readonly string[]): T[] {
-    if (!interests.length) return [...items];
-    const starred = new Set(interests);
-    const isStarred = (t: T) => starred.has(String(categoryOf(t) ?? '').trim().toLowerCase());
-    return [...items.filter(isStarred), ...items.filter(t => !isStarred(t))];
+/**
+ * Home's rows, the reader's stars first, the rest after, each part in the order it came: interests reorder, never filter
+ * (§4.3). The rule is core's one (interests.ts starredFirst, #3408): a row is starred by its category, or by a tag at or
+ * under a starred theme's root.
+ */
+export function starredFirst<T extends { category?: string | null; tags?: readonly string[] | null }>(items: readonly T[], interests: readonly string[]): T[] {
+    return interestsStarredFirst(items, i => ({ category: i.category, tags: i.tags }), interests);
 }
 
 /** Live pins first, the rest after, each part in the order it came: the node put the pins first, the stars must not move them. */

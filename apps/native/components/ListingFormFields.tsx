@@ -14,6 +14,7 @@ import { Alert } from '../utils/keyboard-alert';
 import { useStyles, useTheme } from '../app/ThemeContext';
 import { HAS_MAPS_KEY } from '../utils/maps';
 import { darkMapStyle, mapSchemeKey } from '../utils/map-scheme';
+import { readDevicePosition } from '../utils/device-position';
 
 /** Shared read-only reason lines for fields the node keeps fixed on edit. */
 export const EDIT_LOCK_LINES = {
@@ -66,16 +67,13 @@ export async function requestDeviceLocation(): Promise<{ lat: number; lng: numbe
         }
     }
     if (status !== 'granted') return null;
-    try {
-        const loc = await Location.getCurrentPositionAsync({});
-        return {
-            lat: roundCoord(loc.coords.latitude),
-            lng: roundCoord(loc.coords.longitude),
-        };
-    } catch {
+    // Also on a phone without Google Play services, where expo-location alone finds nothing (utils/device-position.ts).
+    const here = await readDevicePosition(Location);
+    if (!here) {
         Alert.alert(t('Error'), t("Could not get your location. Try 'Drop a pin' instead."));
         return null;
     }
+    return { lat: roundCoord(here.latitude), lng: roundCoord(here.longitude) };
 }
 
 /**

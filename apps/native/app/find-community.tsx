@@ -45,6 +45,7 @@ import { communityRecordByKey, directoryRowCommunity, recordAddresses } from '..
 import { askMemberHere, directoryRowDoor } from '../utils/member-here';
 import { communityRecordsReady } from '../utils/community-record';
 import { twoParagraphs } from '../utils/alert-words';
+import { readPhoneOwnPosition } from '../utils/device-position';
 
 export { ErrorBoundary };
 
@@ -168,8 +169,17 @@ export default function FindCommunityScreen() {
                 setTownOpen(true);
                 return;
             }
-            const here = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
-            setPoint({ lat: here.coords.latitude, lng: here.coords.longitude });
+            let point: { lat: number; lng: number } | null = null;
+            try {
+                const here = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
+                point = { lat: here.coords.latitude, lng: here.coords.longitude };
+            } catch {
+                // None, as on a phone without Google Play services: the phone's own providers (utils/device-position.ts).
+                const plain = await readPhoneOwnPosition();
+                point = plain ? { lat: plain.latitude, lng: plain.longitude } : null;
+            }
+            if (!point) throw new Error('no position');
+            setPoint(point);
             setTyped(null);
             setTownOpen(false);
             void forgetTypedPlace();

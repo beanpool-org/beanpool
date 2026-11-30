@@ -71,6 +71,8 @@ const unitsIn = (form: HTMLElement) => Array.from(unitSelect(form).options).map(
 
 const WITHOUT_FLAG = [['fixed', 'Fixed Total'], ['hourly', 'Hourly (/hr)'], ['daily', 'Daily (/day)'], ['weekly', 'Weekly (/wk)'], ['monthly', 'Monthly (/mo)']];
 const WITH_FLAG = [...WITHOUT_FLAG, ['yearly', 'Yearly (/yr)'], ['per_kg', 'Per kilo (/kg)']];
+// Stall slice 5 (#3398) added Each right after Total on an enterprise's Offer form when the node offers `perItem` (never on Need).
+const WITH_FLAG_OFFER = [WITHOUT_FLAG[0], ['each', 'Each'], ...WITHOUT_FLAG.slice(1), ['yearly', 'Yearly (/yr)'], ['per_kg', 'Per kilo (/kg)']];
 
 describe("an enterprise's listing composer on the web: the units offered, the one sent, and Total again after", () => {
     for (const which of ['Post Offer', 'Post Need'] as const) {
@@ -81,11 +83,11 @@ describe("an enterprise's listing composer on the web: the units offered, the on
             expect(unitSelect(form).value).toBe('fixed');
         });
 
-        it(`${which}: a node with priceUnitsKgYear adds per year and per kilo, in the forms' order`, async () => {
+        it(`${which}: a node with priceUnitsKgYear and perItem adds per year and per kilo (and Each on Offer only), in the forms' order`, async () => {
             node.features = { priceUnitsKgYear: true, perItem: true };
             await openManage();
             const form = await openForm(which);
-            expect(unitsIn(form)).toEqual(WITH_FLAG);
+            expect(unitsIn(form)).toEqual(which === 'Post Offer' ? WITH_FLAG_OFFER : WITH_FLAG);
         });
     }
 

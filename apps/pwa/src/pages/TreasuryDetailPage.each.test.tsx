@@ -76,8 +76,8 @@ const publish = async (form: HTMLElement) => { await act(async () => { fireEvent
 describe("an enterprise's Offer priced for each one, on the web", () => {
     it('Each is offered right after Fixed Total on an Offer, and shows the count and the price for all, with no Recurring', async () => {
         const form = await openForm('Post Offer');
-        // Red if the form keeps its own two units, or reads Each without asking core (priceUnitsOffered).
-        expect(unitsOffered(form)).toEqual(['Fixed Total', 'Each', 'Hourly (/hr)']);
+        // Red if the form keeps its own hard-coded units, or reads Each without asking core (priceUnitsOffered).
+        expect(unitsOffered(form)).toEqual(['Fixed Total', 'Each', 'Hourly (/hr)', 'Daily (/day)', 'Weekly (/wk)', 'Monthly (/mo)']);
         expect(within(form).queryByTestId('per-item-fields')).toBeNull();
         expect(recurring(form)).not.toBeNull();
 
@@ -163,7 +163,7 @@ describe("an enterprise's Offer priced for each one, on the web", () => {
         fireEvent.click(within(offer).getByRole('button', { name: 'Cancel' }));
         fireEvent.click(screen.getByRole('button', { name: /Post Need/ }));
         const need = screen.getByRole('dialog');
-        expect(unitsOffered(need)).toEqual(['Fixed Total', 'Hourly (/hr)']);
+        expect(unitsOffered(need)).toEqual(['Fixed Total', 'Hourly (/hr)', 'Daily (/day)', 'Weekly (/wk)', 'Monthly (/mo)']);
         expect(unitSelect(need).value).toBe('fixed');
         expect(within(need).queryByTestId('per-item-fields')).toBeNull();
         await addPhoto(need);
@@ -178,6 +178,6 @@ describe("an enterprise's Offer priced for each one, on the web", () => {
         'a node that does not say perItem offers no Each (%j)', async (features) => {
             NODE.features = features;
             const form = await openForm('Post Offer');
-            expect(unitsOffered(form)).toEqual(['Fixed Total', 'Hourly (/hr)']);
+            expect(unitsOffered(form)).toEqual(['Fixed Total', 'Hourly (/hr)', 'Daily (/day)', 'Weekly (/wk)', 'Monthly (/mo)']);
         });
 });

@@ -424,6 +424,9 @@ console.log('\n3. Each way a request arrives x each setting: the visitor\'s addr
     // The manual's one command for a tunnel or web server on the same machine: the ports on 127.0.0.1 alone and the
     // setting, in the one override file (operators/server/rate-limits.md; the page, not the bundled JSON).
     const page = fs.readFileSync(path.join(repo, 'packages', 'beanpool-guide', 'operators', 'server', 'rate-limits.md'), 'utf8');
+    // The words the manual tells an owner to look for in the log are the start-up line's own (client-ip.ts trustInWords).
+    const logWords = /its log says who it believes, in a line that says "([^"]+)"/.exec(page)?.[1];
+    check('the manual quotes the start-up line as it is', !!logWords && trustInWords().startsWith(logWords), `${logWords} | ${trustInWords().slice(0, 60)}`);
     const recipe = /printf '([^']*BEANPOOL_PORTS_ON_LOOPBACK[^']*)' > docker-compose\.override\.yml/.exec(page)?.[1];
     const yaml = (recipe ?? '').replace(/\\n/g, '\n');
     const portLines = yaml.split('\n').filter((l) => /^\s*- "[^"]*:\d+:\d+"$/.test(l));

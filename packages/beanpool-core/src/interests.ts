@@ -125,6 +125,15 @@ export const INTERESTS: readonly Interest[] = Object.freeze(ORDERED_INTERESTS);
 /** All 22 interest ids in picker order. */
 export const INTEREST_IDS: readonly string[] = Object.freeze(INTERESTS.map((i) => i.id));
 
+/** The words wherever a member stars interests. */
+export const INTERESTS_WORDS = {
+    /**
+     * What starring does, in one line: Home's "What are you into?" card and the Market's For You panel on both apps.
+     * Never "categories": five of the 22 are themes, not Market categories.
+     */
+    line: word('Star what you like to see it first.'),
+} as const;
+
 const CATEGORY_INTERESTS_IN_PICKER_ORDER: readonly Interest[] = Object.freeze(
     INTERESTS.filter((i) => i.category !== undefined),
 );

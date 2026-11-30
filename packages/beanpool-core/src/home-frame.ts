@@ -28,6 +28,7 @@ import { KNOWLEDGE_PLACE_LINE, LEARN_HOME_WORDS, knowledgeFeatureMode } from './
 import { FORUM_HOME_WORDS, forumOn } from './forum.js';
 import { t, word, type WordKey } from './words.js';
 import { FIRST_STEPS_DAYS } from './first-steps.js';
+import { INTERESTS_WORDS } from './interests.js';
 import type { CardHue } from './brand-colours.js';
 
 // ── The shape ─────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -377,7 +378,7 @@ export const HOME_CARD_TYPES: readonly HomeCardType[] = [
     { id: 'start', hue: 'sky', name: word('Getting started'), line: word('A one-minute look at the other tabs.'), group: 'start', asks: 'none', onNode: everywhere },
     { id: 'steps', hue: 'sky', name: word('First steps'), globalName: word('Your first week'), line: word('Things to do in your first weeks.'), group: 'start', asks: 'node', onNode: everywhere },
     { id: 'tips', hue: 'indigo', name: word('Tips'), line: word('One tip at a time on how things work.'), group: 'start', asks: 'none', onNode: everywhere },
-    { id: 'interests', hue: 'pink', name: word('What are you into?'), line: word('Star what you like to see it first.'), group: 'start', asks: 'none', onNode: everywhere },
+    { id: 'interests', hue: 'pink', name: word('What are you into?'), line: INTERESTS_WORDS.line, group: 'start', asks: 'none', onNode: everywhere },
     { id: 'deals', hue: 'teal', name: word('Your deals'), line: word('Open deals and ones waiting on you.'), group: 'you', asks: 'node', onNode: (a) => notGlobal(a) && a.features.escrow !== false },
     {
         id: 'enterprise', hue: 'clay', name: word('Your enterprise'), line: word('Requests for the enterprise you keep.'), group: 'you', asks: 'node',

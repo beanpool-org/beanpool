@@ -6,7 +6,7 @@ import path from 'node:path';
 import { MarketplacePage } from './MarketplacePage';
 import type { BeanPoolIdentity } from '../lib/identity';
 import * as api from '../lib/api';
-import { SAVE_SEARCH_BUTTON, livePostChange, setLanguage, chatAboutDrafts, INTEREST_IDS, interestsShown } from '@beanpool/core';
+import { SAVE_SEARCH_BUTTON, livePostChange, setLanguage, chatAboutDrafts, INTEREST_IDS, INTERESTS_WORDS, interestsShown } from '@beanpool/core';
 import { resetCommunityInfoOnce } from '../lib/visitor-lobby-gate';
 import { routeLivePostChange, resetLivePostsForTest } from '../lib/live-posts';
 import { ACCOUNT_EPOCH_KEY, resetAccountEpochForTest } from '../lib/account-epoch';
@@ -513,6 +513,15 @@ describe('MarketplacePage: ★ For You by stars over tags (#3408)', () => {
         expect(JSON.parse(localStorage.getItem('bp_fav_categories')!)).toEqual(['music', 'sport']);
         await waitFor(() => expect(api.saveHomePreferences).toHaveBeenCalledWith(identity.publicKey, { interests: ['music', 'sport'] }));
         await waitFor(() => expect(titlesShown()).toEqual(['Guitar lessons', 'PA speakers to borrow']));
+    });
+
+    it("the panel's line is core's one line for starring, as Home's card and the phone's panel say it: never \"categories\"", async () => {
+        await openForYou(['music']);
+        await act(async () => { (await screen.findByText('Prioritizing: 🎵')).click(); });
+        // The line under the heading, read by its place, so the words are what is judged.
+        const line = (await screen.findByTestId('for-you-panel-heading')).nextElementSibling!;
+        expect(line.textContent!.trim()).toBe(INTERESTS_WORDS.line);
+        expect(line.textContent).not.toMatch(/categor/i);
     });
 
     it('a node that names no list keeps the 17 categories and no theme chip', async () => {

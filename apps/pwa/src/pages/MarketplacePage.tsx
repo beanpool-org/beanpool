@@ -71,7 +71,7 @@ import { dealAmountFor, eventCopyOf, aboutOfPost, chatAboutDrafts, feeOf, format
 // A price for each one: the price box's lines (slice P2; its own lines so a parallel slice's edits to the import above do not meet these).
 import { forumOn, perItemCard } from '@beanpool/core';
 // For You: what a member can star here and the one rule a listing is matched by (core interests.ts, #3408).
-import { INTERESTS, interestsShown, isStarred } from '@beanpool/core';
+import { INTERESTS, INTERESTS_WORDS, interestsShown, isStarred } from '@beanpool/core';
 import { PhotoFocusDialog } from '../components/PhotoFocusDialog';
 import { usePhotoFocusByPhoto } from '../lib/photo-focus';
 import { LISTING_AFTER_JOIN_WORDS } from '@beanpool/core';
@@ -584,6 +584,11 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
     // "New members" picks authors with no trade yet: where Beans are marked (global) that is everyone, so no chip and no filter.
     const foundingOnly = foundingOnlyPicked && !priceMarked;
     const dealMarked = marked(dealsMode);
+    // Deals off here and not previewed (core's featureModeFor says `hidden`: an owner turned them off): an open listing
+    // offers no take-up at all, as the phone's (post/[id].tsx escrowOn), so no Accept leads to a gate that waits for a photo
+    // the profile wizard rightly doesn't ask for there. Only once the node's info has said so: before it arrives, or where it
+    // can't be read, deals count as on, as the phone counts an unknown switch.
+    const dealsOff = dealsMode === 'hidden' && communityInfo != null;
     const markWays = {
         onNearYou: onNavigate ? () => { setSelectedPost(null); onNavigate('home'); } : undefined,
         onGuide: onNavigate ? (slug: string) => { setSelectedPost(null); onNavigate('guide', slug); } : undefined,
@@ -1678,6 +1683,44 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
             }}
         />
     );
+    // The two gates the take-up's Accept opens (a name and a photo first; an Offer listed first), drawn by the list AND the
+    // listing page, as the deals sheet is: Accept is tapped on an open listing, and a gate drawn only by the list said nothing there.
+    const acceptGates = (
+        <>
+            {profileGateMsg && (
+                <ProfileGateModal
+                    message={profileGateMsg}
+                    onSetup={() => { setProfileGateMsg(null); onNavigate?.('profile-setup'); }}
+                    onClose={() => setProfileGateMsg(null)}
+                />
+            )}
+
+            {/* Contribution-first gate: blocks accepting an Offer until the member lists one. */}
+            {showContributionRequired && (
+                <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4" onClick={() => setShowContributionRequired(false)}>
+                    <div className="bg-white dark:bg-nature-900 rounded-2xl p-6 max-w-sm w-full shadow-xl" onClick={e => e.stopPropagation()}>
+                        <div className="text-center text-3xl mb-2">🔒</div>
+                        <h3 className="text-center font-extrabold text-nature-900 dark:text-white text-lg mb-2">{t('Contribution Required')}</h3>
+                        <p className="text-sm text-nature-600 dark:text-nature-300 text-center leading-snug mb-5">
+                            {t('To accept Offers or post Needs, first list at least one Offer detailing what you can contribute to the community. (Or ask an Elder to vouch for you.)')}
+                        </p>
+                        <button
+                            onClick={() => { setShowContributionRequired(false); onNavigate?.('map-post'); }}
+                            className="w-full py-3 rounded-xl bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on font-bold transition-colors mb-2"
+                        >
+                            {t('➕ Create an Offer')}
+                        </button>
+                        <button
+                            onClick={() => setShowContributionRequired(false)}
+                            className="w-full py-2.5 rounded-xl border border-nature-200 dark:border-nature-700 text-nature-600 dark:text-nature-300 font-bold hover:bg-nature-100 dark:hover:bg-nature-800 transition-colors text-sm"
+                        >
+                            {t('Not now')}
+                        </button>
+                    </div>
+                </div>
+            )}
+        </>
+    );
     if (selectedPost) {
         if (selectedPost.type === 'event') {
             return (
@@ -2646,8 +2689,8 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                     </div>
                 )}
 
-                {/* 2. Unaccepted Posts Displayed to Browsers */}
-                {(myRequest || deals.canTakeUp) && selectedPost.status === 'active' && !isAcceptedByMe && (
+                {/* 2. Unaccepted Posts Displayed to Browsers: none where deals are off here (dealsOff, as the phone's escrowOn). */}
+                {!dealsOff && (myRequest || deals.canTakeUp) && selectedPost.status === 'active' && !isAcceptedByMe && (
                     <div className="flex flex-col gap-2 mt-3">
                         {(() => {
                             // A lendable Offer is asked for, never taken in one step: the lender says yes first (the node refuses a
@@ -4009,6 +4052,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                     />
                 )}
                 {dealsModal}
+                {acceptGates}
             </div>
         );
     }
@@ -4832,8 +4876,9 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                     <h4 data-testid="for-you-panel-heading" className="text-xs font-black text-violet-800 dark:text-violet-400 uppercase tracking-widest mb-1.5 pr-16 flex items-center gap-1.5">
                                         <span>★</span> {t('Customize Interests')}
                                     </h4>
-                                    <p className="text-nature-500 dark:text-nature-400 text-xs mb-3">
-                                        {t('Select categories to prioritize in your personalized "★ For You" feed.')}
+                                    {/* Core's one line for starring, Home's card's and the phone's panel's too: five of the chips are themes, not categories. */}
+                                    <p data-testid="for-you-panel-line" className="text-nature-500 dark:text-nature-400 text-xs mb-3">
+                                        {t(INTERESTS_WORDS.line)}
                                     </p>
                                     {/* The node's list in the picker's order, the same chips and short words as Home's (core interestsShown). */}
                                     <div className="flex flex-wrap gap-1.5">
@@ -5138,38 +5183,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                 }}
             />
 
-            {profileGateMsg && (
-                <ProfileGateModal
-                    message={profileGateMsg}
-                    onSetup={() => { setProfileGateMsg(null); onNavigate?.('profile-setup'); }}
-                    onClose={() => setProfileGateMsg(null)}
-                />
-            )}
-
-            {/* Contribution-first gate: blocks accepting an Offer until the member lists one. */}
-            {showContributionRequired && (
-                <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4" onClick={() => setShowContributionRequired(false)}>
-                    <div className="bg-white dark:bg-nature-900 rounded-2xl p-6 max-w-sm w-full shadow-xl" onClick={e => e.stopPropagation()}>
-                        <div className="text-center text-3xl mb-2">🔒</div>
-                        <h3 className="text-center font-extrabold text-nature-900 dark:text-white text-lg mb-2">{t('Contribution Required')}</h3>
-                        <p className="text-sm text-nature-600 dark:text-nature-300 text-center leading-snug mb-5">
-                            {t('To accept Offers or post Needs, first list at least one Offer detailing what you can contribute to the community. (Or ask an Elder to vouch for you.)')}
-                        </p>
-                        <button
-                            onClick={() => { setShowContributionRequired(false); onNavigate?.('map-post'); }}
-                            className="w-full py-3 rounded-xl bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on font-bold transition-colors mb-2"
-                        >
-                            {t('➕ Create an Offer')}
-                        </button>
-                        <button
-                            onClick={() => setShowContributionRequired(false)}
-                            className="w-full py-2.5 rounded-xl border border-nature-200 dark:border-nature-700 text-nature-600 dark:text-nature-300 font-bold hover:bg-nature-100 dark:hover:bg-nature-800 transition-colors text-sm"
-                        >
-                            {t('Not now')}
-                        </button>
-                    </div>
-                </div>
-            )}
+            {acceptGates}
 
             {lightboxState?.isOpen && (
                 <ImageLightbox

@@ -22,7 +22,8 @@ git init -q --bare "$T/origin.git"
 git init -q -b main "$T/repo"
 print -l '.claude/' 'scratch/' '.env' > "$T/repo/.gitignore"
 print -l '#!/bin/bash' 'echo "fake deploy.sh args=$* DEPLOY_TAG=$DEPLOY_TAG DEPLOY_PULL=$DEPLOY_PULL" >> "$FAKE_STATE/deploy.calls"' > "$T/repo/deploy.sh"
-print -l '10:mullum:192.0.2.10:mullum.example:root:BeanPool-Mullum' '11:test:192.0.2.11:test.example:root:BeanPool-Test' > "$T/repo/deploy-targets.conf"
+# The test node's line ends in a 7th field, as deploy.sh allows (loopback): deploy_main must still find its compose project.
+print -l '10:mullum:192.0.2.10:mullum.example:root:BeanPool-Mullum' '11:test:192.0.2.11:test.example:root:BeanPool-Test:loopback' > "$T/repo/deploy-targets.conf"
 git -C "$T/repo" add .gitignore deploy.sh deploy-targets.conf
 git -C "$T/repo" commit -qm "selftest base"
 git -C "$T/repo" remote add origin "$T/origin.git"
@@ -215,10 +216,11 @@ check "deploy.sh never ran"                      [ ! -e "$FAKE_STATE/deploy.call
 scenario "18. deploy_main to the test node: revision label AND symbol both verified"
 print "FAKE=1" > "$LANE_DEPLOY_WT/.env"
 full=$(git -C "$T/repo" rev-parse origin/main)
-FAKE_SSH_REVISION=$full FAKE_SSH_SYMBOL=found
+FAKE_SSH_REVISION=$full FAKE_SSH_SYMBOL=found FAKE_SSH_PROJECT=beanpool-test   # the project deploy.sh names for BeanPool-Test
 { deploy_main 11 renderEnterpriseMap selftest-ok; rc=$?; } >> "$LOG" 2>&1
 show
 check "DEPLOY_OK=1"                              [ "$rc:$DEPLOY_OK" = 0:1 ]
+check "found the container by project beanpool-test, the 7th field left out" grep -qF "label=com.docker.compose.project=beanpool-test --filter" "$FAKE_STATE/ssh.calls"
 check "deploy.sh got node 11 only, DEPLOY_TAG=<7-char sha>, DEPLOY_PULL=1" grep -qx "fake deploy.sh args=11 DEPLOY_TAG=${full[1,7]} DEPLOY_PULL=1" "$FAKE_STATE/deploy.calls"
 check "deploy lock released"                     [ ! -e "$LANE_LOCK_DIR/deploy.lock" ]
 

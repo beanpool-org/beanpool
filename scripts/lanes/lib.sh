@@ -599,7 +599,7 @@ merge_if_clean(){ [ "$CLEAN" = 1 ] || { log "PR #$1 NOT clean — left open"; re
 deploy_main(){ # NODE SYMBOL [LABEL] — deploy origin/<base> to ONE explicitly numbered node, then verify it.
   # There is NO default node: plain `bash deploy.sh` deploys to every node in deploy-targets.conf.
   # SYMBOL is a string only the new code has; it must be found in the RUNNING container. Sets DEPLOY_OK.
-  local node=$1 symbol=$2 label=${3:-$LANE_NAME} wt=$LANE_DEPLOY_WT line num name ip dns user dir l full sha r n rc
+  local node=$1 symbol=$2 label=${3:-$LANE_NAME} wt=$LANE_DEPLOY_WT line num name ip dns user dir _rest l full sha r n rc
   local target proj cid rev state hits dlog
   local -a sshopts
   DEPLOY_OK=0
@@ -611,7 +611,9 @@ deploy_main(){ # NODE SYMBOL [LABEL] — deploy origin/<base> to ONE explicitly 
   # Deploy from a dedicated worktree: stashing the maintainer's deploy.sh edit once left their checkout conflicted.
   line=$(grep -E "^${node}:" "$wt/deploy-targets.conf" 2>/dev/null | head -1)
   [ -n "$line" ] || { log "node $node is not in $wt/deploy-targets.conf — refusing"; return 1; }
-  IFS=: read -r num name ip dns user dir <<< "$line"
+  # A line may end in more fields (a 7th, loopback, puts that node's ports on 127.0.0.1): _rest takes them, so dir stays
+  # the folder alone and the compose project below is the one deploy.sh starts.
+  IFS=: read -r num name ip dns user dir _rest <<< "$line"
   for l in ${=LANE_LIVE_NODES}; do
     if [ "$name" = "$l" ] && [ "$LANE_ALLOW_LIVE_DEPLOY" != "$name" ]; then
       log "node $node is $name, a LIVE community — lanes never deploy there (LANE_ALLOW_LIVE_DEPLOY=$name overrides); refusing"; return 1

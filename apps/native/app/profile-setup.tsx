@@ -135,9 +135,8 @@ export default function ProfileSetupScreen() {
         else void handleFinish();
     };
 
-    // What the wizard SHOWS: this session's pick, else this community's current photo. It is also what
-    // "do you have an avatar yet?" means for the Next button, so someone whose photo is already on the
-    // node is not forced to re-pick one to get through a step they only opened to change their name.
+    // What the wizard SHOWS: this session's pick, else this community's current photo, else (null) the default picture
+    // MemberAvatar draws for this member. It never holds the steps: Next and Done go on with the default (handleFinish).
     const displayAvatar = pendingAvatar ?? nodeAvatar;
 
     // The box is ticked exactly while the photo it offers is this session's pick: picking another photo un-ticks it,
@@ -191,7 +190,9 @@ export default function ProfileSetupScreen() {
 
     async function handleFinish() {
         // One Done at a time: the last step's button, or the area step's save or skip, while a publish is still out.
-        if (!identity || !nameOk || !displayAvatar || finishing.current) return;
+        // No photo is no stop (onboarding never hard-gates): with none picked, the member keeps the picture the step shows,
+        // the default every screen draws for them (MemberAvatar, bundledAvatarForPubkey), and no avatar is sent. As on the web.
+        if (!identity || !nameOk || finishing.current) return;
         finishing.current = true;
         setLoading(true);
         setError(null);
@@ -428,19 +429,18 @@ export default function ProfileSetupScreen() {
                             {error && <Text style={styles.error}>{error}</Text>}
                             {lastStep ? (
                                 <Pressable
-                                    style={[styles.primaryBtn, (!displayAvatar || loading) && styles.disabledBtn]}
-                                    disabled={!displayAvatar || loading}
+                                    style={[styles.primaryBtn, loading && styles.disabledBtn]}
+                                    disabled={loading}
                                     onPress={handleFinish}
                                     accessibilityRole="button"
                                     accessibilityLabel={loading ? t('Saving profile...') : t('Done')}
-                                    accessibilityState={{ disabled: !displayAvatar || loading, busy: loading }}
+                                    accessibilityState={{ disabled: loading, busy: loading }}
                                 >
                                     {loading ? <ActivityIndicator color={colors.text.inverse} /> : <Text style={styles.primaryBtnText}>{t('Done ✓')}</Text>}
                                 </Pressable>
                             ) : (
                                 <Pressable
-                                    style={[styles.primaryBtn, !displayAvatar && styles.disabledBtn]}
-                                    disabled={!displayAvatar}
+                                    style={styles.primaryBtn}
                                     onPress={nextStep}
                                     accessibilityRole="button"
                                 >

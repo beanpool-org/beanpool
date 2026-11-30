@@ -190,12 +190,23 @@ describe('joining offers the last photo as a tickbox that starts off', () => {
         // The photo is shown only as the thing on offer (the small picture inside the offer), never as this community's.
         expect(previewPhoto()).toBe('');
         expect(box.querySelector('[data-size="40"]')!.getAttribute('data-avatar')).toBe(LAST_PHOTO);
-        // Nothing is chosen yet, so the step cannot go on: the box did not tick itself.
-        expect(button('Done')!.getAttribute('aria-disabled')).toBe('true');
+        // Nothing is chosen yet and the box did not tick itself; the step still goes on (onboarding never hard-gates), with the
+        // default picture the step shows.
+        expect(box.getAttribute('aria-checked')).toBe('false');
+        expect(button('Done')!.getAttribute('aria-disabled')).toBeNull();
         expect(requests).toEqual([]);
-        // Ticking it is the member's own act, and is what lets the step go on.
+        // Ticking it is the member's own act, and Done stays open.
         await tick();
         expect(button('Done')!.getAttribute('aria-disabled')).toBeNull();
+    });
+
+    it('with nothing picked, Done goes on and keeps the default picture: no avatar is sent, nothing of the offer', async () => {
+        await render();
+        expect(previewPhoto()).toBe('');
+        await click('Done');
+        expect(published()).toEqual([{ publicKey: KEY }]);
+        expect(JSON.stringify(requests)).not.toContain(LAST_PHOTO);
+        expect(calls.updateMemberProfile.map(c => c.data.avatar_url)).toEqual([undefined]);
     });
 
     it('names the community by its host when the phone keeps no name for it, and plainly when it does not know where the photo came from', async () => {

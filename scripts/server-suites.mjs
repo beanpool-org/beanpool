@@ -137,6 +137,7 @@ export const SUITES = [
     'test-home-asked-card',
     'test-home-asked-card-global',
     'test-asked-push',
+    'test-interests-table',
     'test-event-new-push',
     'test-event-new-push-paths',
     'test-knock',

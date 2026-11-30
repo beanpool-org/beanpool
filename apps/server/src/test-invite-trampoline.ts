@@ -521,7 +521,8 @@ async function main() {
         assert(hostile.split('</script>').length === 2 && !hostile.includes('<img src=x') && hostile.includes('\\u003c/script\\u003e\\u003cimg src=x onerror=alert(1)\\u003e\\u2028\\u0026'),
             'iPhone: a catalog sentence holding </script>, a tag, U+2028 or & is escaped inside the script block');
         // With no script (and so on a desktop as served) the code card is open and its fold line hidden.
-        assert(/<button class="codefold" id="codeFold" type="button" hidden><\/button>\s*<div class="codecard" id="codecard">/.test(noScript), 'the page as served: the fold line is hidden and the code card open (a browser with no script, a desktop)');
+        assert(/<button class="codefold" id="codeFold" type="button" aria-expanded="false" aria-controls="codecard" hidden><\/button>\s*<div class="codecard" id="codecard" role="region" aria-labelledby="codeLabel">/.test(noScript), 'the page as served: the fold line is hidden (with disclosure ARIA) and the code card open as a labeled region');
+        assert(/\.codecard:focus-visible \{ outline:3px solid var\(--accent\); outline-offset:2px; \}/.test(html), 'the code card has a :focus-visible ring when programmatic focus moves to it');
         assert(/#code \{[^}]*-webkit-user-select:text; user-select:text; \}/.test(html) && !/user-select:\s*none/.test(html), 'the code is selectable text (with no Copy button on an iPhone, a long press selects it for the phone\'s own Copy)');
 
         // Before any tap: the one line, the badge, the second button; the code card folded under them; nothing written.
@@ -540,12 +541,15 @@ async function main() {
 
         // The code card folds away on a phone behind one line, which opens it in place; an iPhone's has no Copy button.
         assert(before.el('codecard').hidden && shows(before.el('codeFold')) && before.el('codeFold').textContent === TYPE_CODE
+            && before.el('codeFold').getAttribute('aria-expanded') === 'false' && before.el('codeFold').getAttribute('aria-controls') === 'codecard'
             && !shown0.includes('INV-AB12-CD34') && !shown0.includes('Your invite code'), 'iPhone: the code card is folded behind "Type the code instead ›"');
         before.click('codeFold');
         const opened = before.text();
-        assert(!before.el('codecard').hidden && before.el('codeFold').hidden && opened.includes('Your invite code') && opened.includes('INV-AB12-CD34') && opened.includes('at riverside.example') && !opened.includes(TYPE_CODE),
+        assert(!before.el('codecard').hidden && before.el('codeFold').hidden && before.el('codeFold').getAttribute('aria-expanded') === 'true' && opened.includes('Your invite code') && opened.includes('INV-AB12-CD34') && opened.includes('at riverside.example') && !opened.includes(TYPE_CODE),
             'iPhone: "Type the code instead ›" opens the card in place: the code and the address it belongs to');
-        assert(before.el('codecard').focused && before.el('codecard').getAttribute('tabindex') === '-1', 'iPhone: the reader\'s place moves to the card it opened');
+        assert(before.el('codecard').focused && before.el('codecard').getAttribute('tabindex') === '-1'
+            && before.el('codecard').getAttribute('role') === 'region' && before.el('codecard').getAttribute('aria-labelledby') === 'codeLabel',
+            'iPhone: the reader\'s place moves to the labeled card region it opened');
         assert(before.el('copyBtn').hidden && !/\bCopy\b/.test(opened), 'iPhone: the opened card has no Copy button');
         assert(before.el('codeAt').textContent === 'at riverside.example' && before.el('codeLabel').textContent === 'Your invite code', 'iPhone: the card says "Your invite code" and names the address the code belongs to');
 

@@ -158,6 +158,8 @@ export function renderInviteTrampoline(opts: { webJoin: boolean; lang?: Lang | n
 
   .codecard { background:var(--card); border:1px solid var(--line); border-radius:16px;
     padding:16px; margin-bottom:22px; }
+  .codecard:focus { outline:none; }
+  .codecard:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
   .codelabel { font-size:11px; text-transform:uppercase; letter-spacing:0.12em; color:var(--faint);
     margin-bottom:8px; }
   .coderow { display:flex; align-items:center; gap:10px; }
@@ -237,8 +239,8 @@ export function renderInviteTrampoline(opts: { webJoin: boolean; lang?: Lang | n
   <div class="banner" id="banner"></div>
 
   <div id="codeArea">
-    <button class="codefold" id="codeFold" type="button" hidden></button>
-    <div class="codecard" id="codecard">
+    <button class="codefold" id="codeFold" type="button" aria-expanded="false" aria-controls="codecard" hidden></button>
+    <div class="codecard" id="codecard" role="region" aria-labelledby="codeLabel">
       <div class="codelabel" id="codeLabel">Your invite code</div>
       <div class="coderow">
         <span id="code">—</span>
@@ -511,6 +513,7 @@ export function renderInviteTrampoline(opts: { webJoin: boolean; lang?: Lang | n
     codeFold.hidden = false;
     codecard.hidden = true;
     codeFold.addEventListener('click', function(){
+      codeFold.setAttribute('aria-expanded', 'true');
       codeFold.hidden = true;
       codecard.hidden = false;
       // The line is gone, so the reader's place moves to the card it opened.

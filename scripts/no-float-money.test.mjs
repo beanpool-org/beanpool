@@ -99,8 +99,9 @@ export const PHONE_ALLOWED = new Map([
     // Coordinates: a watched place, a listing's point to four places, an event's pin, a place rounded to a neighbourhood.
     ['apps/native/app/find-community.tsx', ["<Text style={styles.rowTitle}>{t('Watching {lat}, {lng}', { lat: w.lat.toFixed(1), lng: w.lng.toFixed(1) })}</Text>"]],
     ['apps/native/app/new-listing.tsx', [
-        'const lat = Math.round(loc.coords.latitude * 10000) / 10000;',
-        'const lng = Math.round(loc.coords.longitude * 10000) / 10000;',
+        // "My location": the phone's position (utils/device-position.ts), to four places like the pin below.
+        'const lat = Math.round(here.latitude * 10000) / 10000;',
+        'const lng = Math.round(here.longitude * 10000) / 10000;',
         'const lat = Math.round(latitude * 10000) / 10000;',
         'const lng = Math.round(longitude * 10000) / 10000;',
     ]],

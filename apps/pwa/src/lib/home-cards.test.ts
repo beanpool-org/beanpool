@@ -152,7 +152,7 @@ describe('interests reorder, they never filter (§4.3)', () => {
         expect(ids([star])).toEqual(order);
     });
 
-    it('a category star still finds by category, older category words too; a star on a tag only meets its own theme', () => {
+    it('a category star still finds by category, older category words too; two stars find what either finds', () => {
         expect(ids(['food'])).toEqual(['jam', 'old-words', 'drill', 'guitar', 'yoga', 'mending', 'sound']);
         // Guitar is filed under Education: an Education star finds it by its category, a Music star by its tag.
         expect(ids(['education'])).toEqual(['guitar', 'drill', 'yoga', 'mending', 'sound', 'jam', 'old-words']);

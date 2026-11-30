@@ -7,7 +7,9 @@
  * breaking differ.
  *
  * Checks, per theme: no sideways scroll; nothing past the 320dp edge; the note reads in full and wraps whole; every chip at
- * least 44dp tall and inside the card. Screenshots with --shots <dir>: interests-<scheme>.
+ * least 44dp tall, on one line and inside the card. Drawn twice (#3408 slice I4): for a server that keeps all 22 interests
+ * (its `features.interestIds`), with a category and a theme starred, and for one from before it, which names none (the
+ * Market's 17). Screenshots with --shots <dir>: interests-<scheme> (22) and interests-older-<scheme> (17).
  */
 import fs from 'node:fs';
 import os from 'node:os';
@@ -22,7 +24,8 @@ const NATIVE = path.resolve(HERE, '..');
 const ROOT = path.resolve(NATIVE, '../..');
 const SCALE = 1.3;
 const WIDTH = 320;
-const HEIGHT = 700;
+// Tall enough for the whole card with 22 chips at 1.3x (about 840dp), so the shot holds all of it.
+const HEIGHT = 1100;
 const shotsAt = process.argv.indexOf('--shots');
 const SHOTS = shotsAt > 0 ? path.resolve(process.argv[shotsAt + 1]) : null;
 if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
@@ -42,13 +45,15 @@ const STUBS = {
         };
         export const Text = React.forwardRef((p, ref) => React.createElement(RNW.Text, { ...p, ref, style: scaled(p.style) }));
         export const Platform = { ...RNW.Platform, OS: 'android', select: (o) => o['android'] ?? o.default };
-        export default { ...RNW, Text, Platform };
+        // utils/notification-permission.ts (the card's Tell me line, slice N2b) asks for a native module only when it runs.
+        export const TurboModuleRegistry = { get: () => null, getEnforcing: () => null };
+        export default { ...RNW, Text, Platform, TurboModuleRegistry };
     `,
     '@expo/vector-icons': `
         import React from 'react';
         export const MaterialCommunityIcons = ({ name, size, color, style }) => React.createElement('span', { 'aria-hidden': true, style: { color, fontSize: size, fontWeight: 900, ...(style || {}) } }, name === 'dots-horizontal' ? '…' : '');
     `,
-    'expo-router': `export const router = { push() {}, navigate() {}, replace() {} }; export const useLocalSearchParams = () => ({});`,
+    'expo-router': `export const router = { push() {}, navigate() {}, replace() {} }; export const useLocalSearchParams = () => ({}); export const useFocusEffect = () => {};`,
     'expo-image': `import React from 'react'; export const Image = (p) => React.createElement('img', { src: p.source?.uri, alt: '' });`,
     '@react-native-async-storage/async-storage': `export default { getItem: async () => null, setItem: async () => {}, removeItem: async () => {} };`,
     'expo-secure-store': `export const getItemAsync = async () => null; export const setItemAsync = async () => {}; export const deleteItemAsync = async () => {};`,
@@ -65,16 +70,21 @@ import { View, ScrollView } from 'react-native';
 import { lightColors, darkColors } from ${JSON.stringify(path.join(NATIVE, 'constants/colors'))};
 import { HomeCard } from ${JSON.stringify(path.join(NATIVE, 'components/home/HomeParts'))};
 import { InterestsBody } from ${JSON.stringify(path.join(NATIVE, 'components/home/HomeCardBodies'))};
+import { interestChips } from ${JSON.stringify(path.join(NATIVE, 'utils/home-cards'))};
+import { INTEREST_IDS } from '@beanpool/core';
 
 const q = new URLSearchParams(location.search);
 const colors = q.get('scheme') === 'dark' ? darkColors : lightColors;
+const older = q.get('server') === 'older';
 const noop = () => {};
+// This phone allows notifications, so the note may promise the push (slice N2b: never a promise the phone can't keep).
+const ALLOWED = { available: true, granted: true, canAskAgain: true };
 
 createRoot(document.getElementById('root')).render(
     <View style={{ backgroundColor: colors.surface.page }}>
         <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 24, paddingTop: 8 }}>
             <HomeCard id="interests" caption="What are you into?" colors={colors} hue="sage" testID="home-card-interests" onMenu={noop}>
-                <InterestsBody interests={['garden', 'tools']} colors={colors} onToggle={noop} askedPush />
+                <InterestsBody interests={older ? ['garden', 'tools'] : ['garden', 'tools', 'culture']} chips={interestChips(older ? {} : { interestIds: INTEREST_IDS })} colors={colors} onToggle={noop} askedPush phone={ALLOWED} />
             </HomeCard>
         </ScrollView>
     </View>
@@ -139,8 +149,10 @@ try {
     await context.route('**/*', (route) => (route.request().url().startsWith(base) ? route.continue() : route.abort()));
     const page = await context.newPage();
     page.on('pageerror', (e) => problems.push(`page error: ${e}`));
-    for (const scheme of ['light', 'dark']) {
-        await page.goto(`${base}/?scheme=${scheme}`);
+    for (const [scheme, server] of [['light', 'i2'], ['dark', 'i2'], ['light', 'older'], ['dark', 'older']]) {
+        const named = server === 'older' ? 17 : 22;
+        const label = server === 'older' ? `${scheme}, older server` : scheme;
+        await page.goto(`${base}/?scheme=${scheme}&server=${server}`);
         await page.getByTestId('home-card-interests').waitFor();
         await page.waitForTimeout(250);
         const m = await page.evaluate(() => {
@@ -149,18 +161,29 @@ try {
             const n = note.getBoundingClientRect();
             const chips = Array.from(document.querySelectorAll('[data-testid^="home-interest-"]')).map((c) => {
                 const b = c.getBoundingClientRect();
-                return { h: Math.round(b.height), inside: b.left >= card.left - 0.5 && b.right <= card.right + 0.5 };
+                const words = c.querySelector('[dir]') ?? c;
+                // The words' line boxes: one top for a chip on one line.
+                const range = document.createRange();
+                range.selectNodeContents(words);
+                const lines = new Set(Array.from(range.getClientRects()).filter((r) => r.width > 0).map((r) => Math.round(r.top))).size;
+                return { id: c.getAttribute('data-testid').slice('home-interest-'.length), h: Math.round(b.height), top: Math.round(b.top), lines, inside: b.left >= card.left - 0.5 && b.right <= card.right + 0.5, cut: words.scrollWidth > words.clientWidth + 1 };
             });
+            const chipBlock = chips.length ? Math.round(Math.max(...chips.map((c) => c.top + c.h)) - Math.min(...chips.map((c) => c.top))) : 0;
             return {
                 wide: document.documentElement.scrollWidth, text: note.textContent, noteInside: n.left >= card.left - 0.5 && n.right <= card.right + 0.5,
                 noteCut: note.scrollWidth > note.clientWidth + 1, noteH: Math.round(n.height), chips,
+                rows: new Set(chips.map((c) => c.top)).size, chipBlock, cardH: Math.round(card.height),
             };
         });
-        check(m.wide <= WIDTH, `${scheme}: no sideways scroll (${m.wide} wide)`);
-        check(m.text === "Tap a few. What you star comes first here and in the Market, and we'll tell you when a neighbour asks for it.", `${scheme}: the note reads in full (${m.text})`);
-        check(m.noteInside && !m.noteCut, `${scheme}: the note wraps whole inside the card (${m.noteH}dp tall)`);
-        check(m.chips.length === 17 && m.chips.every((c) => c.h >= 44 && c.inside), `${scheme}: 17 chips, each at least 44dp (least ${Math.min(...m.chips.map((c) => c.h))}) and inside the card`);
-        if (SHOTS) await page.getByTestId('home-card-interests').screenshot({ path: path.join(SHOTS, `interests-${scheme}.png`) });
+        check(m.wide <= WIDTH, `${label}: no sideways scroll (${m.wide} wide)`);
+        check(m.text === "Tap a few. What you star comes first here and in the Market, and we'll tell you when a neighbour asks for it.", `${label}: the note reads in full (${m.text})`);
+        check(m.noteInside && !m.noteCut, `${label}: the note wraps whole inside the card (${m.noteH}dp tall)`);
+        check(m.chips.length === named && m.chips.every((c) => c.h >= 44 && c.inside), `${label}: ${named} chips, each at least 44dp (least ${Math.min(...m.chips.map((c) => c.h))}) and inside the card`);
+        check(m.chips.every((c) => c.lines === 1 && !c.cut), `${label}: every chip's words on one line, none cut${m.chips.filter((c) => c.lines !== 1 || c.cut).map((c) => ` ${c.id}`).join('')}`);
+        const themes = ['music', 'sport', 'clothing', 'fun', 'culture'];
+        check(server === 'older' ? !m.chips.some((c) => themes.includes(c.id)) : themes.every((t) => m.chips.some((c) => c.id === t)), `${label}: ${server === 'older' ? 'no theme chip (its star would be dropped there)' : 'the five themes drawn'}; Mindset drawn: ${m.chips.some((c) => c.id === 'mindset')}`);
+        console.log(`  · ${label}: ${m.rows} rows of chips, ${m.chipBlock}dp; the card ${m.cardH}dp`);
+        if (SHOTS) await page.getByTestId('home-card-interests').screenshot({ path: path.join(SHOTS, `interests-${server === 'older' ? 'older-' : ''}${scheme}.png`) });
     }
 } finally {
     await browser.close();

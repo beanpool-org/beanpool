@@ -28,10 +28,11 @@ You don't have to answer: joining never waits for it. Tap **Not now** and the ap
 
 ## Visiting a community's address
 
-A community's own address (such as castlemaine.beanpool.org) shows its card to anyone who isn't a member: its name, how many members it has and its town or area if the community shares them, and whether it **Takes requests to join** or **Takes new members by invite**. Nothing else: no members' names, no listings, no balances, never an exact place. The website's map links each community's card with **See** and its name.
+A community's own address (such as castlemaine.beanpool.org) shows its card to anyone who isn't a member: its name, how many members it has and its town or area if the community shares them, and whether it **Takes requests to join**, **Takes new members by invite**, or says **Anyone can join**. Nothing else: no members' names, no listings, no balances, never an exact place. The website's map links each community's card with **See** and its name.
 
 - **Ask to join**: write your name and a few words about yourself, and tap **Send**. That makes your account here, in this browser, and sends your request to this community: its members decide, and no invite is needed. The page then says when you asked and that your request arrived; it checks for an answer while it is open, and **Check again** asks now. When a member says yes, tap **Join** and the community's name: your account joins, you choose a photo, and you see your 12 words for the first time. Write them down. You can **Cancel my request**, and ask again after 24 hours. A request that is no longer open can be forgotten with **Forget this request**, which removes the account it made from this browser. On an Android phone with the BeanPool app, **Ask to join** opens the community's card in the app, and **or ask here in your browser** asks from the browser instead.
 - **I have an invite**: the form for your invite code.
+- **Join**: in place of **I have an invite**, where **Anyone can join**: the community's web app (its address followed by /app), whose first screen is the same as the app's (see "Joining BeanPool").
 - **Already a member**: the ways back into your account.
 - **Look around the global community**: where the community links to one.
 
@@ -49,11 +50,11 @@ Under **Your communities** there is always a row for the **Global community**. I
 - Check the name people there will see, and tap **Join**. If someone already has that name, the app suggests others.
 - Then choose your photo for the global community, as for any new community, and then roughly where you are (**Roughly where are you?**; you can tap **Skip for now**): the global community shows you the listings near it. See "Joining BeanPool".
 
-Nothing changes in your other communities, and your 12 words stay the same. A sign-in also becomes a way back into the same account: a locked copy of it is kept for that sign-in, so if you lose your phone, it brings back this account, not a new one. See "Getting your account back". A sign-in you linked to your account before keeps working. If you join with 12 words and no sign-in keeps a copy of your account, the app shows the **Your account has one way back** card, as for anyone who joins with 12 words (see "Joining BeanPool").
+Nothing changes in your other communities, and your 12 words stay the same. A sign-in also becomes a way back into the same account: a locked copy of it is kept for that sign-in, so if you lose your phone, it brings back this account, not a new one. See "Getting your account back". A sign-in you linked to your account before keeps working. If you join with 12 words and no sign-in keeps a copy of your account, the app shows the **Your way back in** card on **Home**, as for anyone who joins with 12 words (see "Joining BeanPool").
 
 If the app says **This sign-in already joined the global community with a different BeanPool account**, that sign-in has its own account there. Use a different sign-in: one sign-in account makes one account in the global community.
 
-On a new phone with no account yet, tap **I'm New Here** on the first screen, then **Explore BeanPool worldwide**, instead. See "Joining BeanPool".
+On a new phone with no account yet, tap **No invite? Look around** on the first screen instead. See "Joining BeanPool".
 
 ## What the global community shows you
 
@@ -107,4 +108,4 @@ To delete your account in one community, open it and use **Permanently Delete Ac
 
 If you add a community without an invite, you are a guest there. A **Join** button shows at the top, beside the **?**. A guest sees very little until they register with an invite. In the global community, which has no invites, a guest joins with their 12 words or a sign-in instead: see "Joining the global community from your account" above.
 
-On a new phone with no account yet, **I'm New Here** on the first screen, then **Explore BeanPool worldwide**, opens the global community as a guest too, before there is any account: you see its listings and its map, and nothing about you is made or sent until you tap **Join**. See "Joining BeanPool".
+On a new phone with no account yet, **No invite? Look around** on the first screen opens the global community as a guest too, before there is any account: you see its listings and its map, and nothing about you is made or sent until you tap **Join**. See "Joining BeanPool".

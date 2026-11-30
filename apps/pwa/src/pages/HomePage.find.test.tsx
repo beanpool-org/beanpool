@@ -27,6 +27,9 @@ vi.mock('../lib/api', () => ({
     getListedCommunityByHost: vi.fn(async () => null),
     // lib/knock's own calls (where a test doesn't stub them): no network here, as a browser offline would say.
     signedFetchAt: vi.fn(async () => { throw new TypeError('Failed to fetch'); }),
+    // Home's let-go of a done request (HomePage's "Told from here" effect, lib/web-push stopTellingMeAtHome): no network here.
+    // Without it, a late let-go hit the mock and failed the run (#3290: 'No "sendSignedAt" export is defined').
+    sendSignedAt: vi.fn(async () => { throw new TypeError('Failed to fetch'); }),
 }));
 vi.mock('../components/AddressSearch', () => ({
     AddressSearch: ({ onPick }: { onPick: (r: unknown) => void }) => (
@@ -456,10 +459,10 @@ describe('Ask to join from the web find card (front doors S2)', () => {
         expect(screen.getByRole('link', { name: /Sleepy Hollow/ })).toHaveAttribute('href', 'https://sleepy.example.org');
 
         fireEvent.click(ask);
-        fireEvent.change(screen.getByTestId('home-find-ask-q-message'), { target: { value: 'I fix bikes.' } });
+        fireEvent.change(screen.getByTestId('home-find-ask-q-message'), { target: { value: 'I fix bikes in my shed.' } });
         fireEvent.click(screen.getByTestId('home-find-ask-q-send'));
         expect(await screen.findByTestId('home-waiting-card-https://sleepy.example.org')).toBeTruthy();
-        expect(sendSpy).toHaveBeenCalledWith('https://sleepy.example.org', ME, { callsign: 'Ana', message: 'I fix bikes.' });
+        expect(sendSpy).toHaveBeenCalledWith('https://sleepy.example.org', ME, { callsign: 'Ana', message: 'I fix bikes in my shed.' });
         // Cancel comes with the card's status read (it says "Checking…" until then).
         expect(await screen.findByTestId('home-cancel-knock-https://sleepy.example.org')).toHaveTextContent('Cancel my request');
         // The card is the one place that says how it fares: the row has no line of its own beside it, which would outlive a
@@ -510,7 +513,7 @@ describe('Ask to join from the web find card (front doors S2)', () => {
     /** Ask Sleepy Hollow from its row; resolves with Home's waiting card for it. */
     async function askSleepy() {
         fireEvent.click(await screen.findByTestId('home-find-ask-q'));
-        fireEvent.change(screen.getByTestId('home-find-ask-q-message'), { target: { value: 'I fix bikes.' } });
+        fireEvent.change(screen.getByTestId('home-find-ask-q-message'), { target: { value: 'I fix bikes in my shed.' } });
         fireEvent.click(screen.getByTestId('home-find-ask-q-send'));
         return screen.findByTestId('home-waiting-card-https://sleepy.example.org');
     }
@@ -566,7 +569,19 @@ describe('Ask to join from the web find card (front doors S2)', () => {
     });
 });
 
+// The next two blocks remember requests sent on 25-27 Oct 2026, and the web forgets a request after KNOCK_ANSWERABLE_DAYS
+// (61): on the real clock their rows went red from 25 Dec 2026 (a date bomb). Their clock reads 21 Nov 2026 (Date only;
+// timers stay real).
+function pinClockAfterTheOctoberRequests() {
+    beforeEach(() => {
+        vi.useFakeTimers({ toFake: ['Date'] });
+        vi.setSystemTime(Date.parse('2026-11-21T00:00:00.000Z'));
+    });
+    afterEach(() => { vi.useRealTimers(); });
+}
+
 describe("I'd help on the waiting card (PR #2687 review: its answer was drawn only with no community near, so here, nowhere)", () => {
+    pinClockAfterTheOctoberRequests();
     const COMM = { key: 'byron', name: 'Byron Shire BeanPool', url: 'https://byron.example.org', memberCount: 40, distanceKm: 12 };
     const DEMAND = { waiting: 4, helping: null };
 
@@ -614,6 +629,7 @@ describe("I'd help on the waiting card (PR #2687 review: its answer was drawn on
 });
 
 describe('the honest waiting card on the web find card (Lounge L1)', () => {
+    pinClockAfterTheOctoberRequests();
     it('shows sent date, arrived status, and measured line for a waiting knock', async () => {
         const comm = {
             key: 'byron', name: 'Byron Shire BeanPool', url: 'https://byron.example.org',
@@ -1399,5 +1415,23 @@ describe('told from another origin on the waiting row (global yes Y2)', () => {
         render(<HomePage identity={ME} onNavigate={vi.fn()} />);
         await waitFor(() => expect(new Set(letGo.mock.calls.map(c => c[0]))).toEqual(new Set([RIVERSIDE.url, HILLSIDE.url])));
         expect(letGo.mock.calls.every(c => c[1] === ME)).toBe(true);
+    });
+
+    // #3290's red ('No "sendSignedAt" export is defined on the "../lib/api" mock'): the test above stubs the let-go, and its
+    // afterEach puts the real one back while Home is still drawn, so a late effect reached lib/api's sendSignedAt, which this
+    // file's mock didn't have. Here the real let-go runs on purpose: the DELETE leaves for that community alone.
+    it('the real let-go of a done request: a signed DELETE for its pin goes to that community, and the pin goes; a waiting one keeps its pin', async () => {
+        vi.mocked(api.sendSignedAt).mockClear();
+        await askedOf(RIVERSIDE, HILLSIDE);
+        const pin = (origin: string) => ({ origin, publicKey: ME.publicKey, subId: (origin === RIVERSIDE.url ? 'e' : 'f').repeat(64), pushKey: 'd'.repeat(64), vapidKey: 'v', for: 'asker' });
+        localStorage.setItem('beanpool_web_push', JSON.stringify([pin(RIVERSIDE.url), pin(HILLSIDE.url)]));
+        vi.spyOn(knockModule, 'readKnockStatus').mockImplementation(async (url) => (url === RIVERSIDE.url
+            ? { ok: true, value: { status: 'approved', invite: 'ABCD-EFGH', expiresAt: null, member: true } }
+            : { ok: true, value: { status: 'pending' } }));
+        render(<HomePage identity={ME} onNavigate={vi.fn()} />);
+        await waitFor(() => expect(vi.mocked(api.sendSignedAt)).toHaveBeenCalledTimes(1));
+        expect(vi.mocked(api.sendSignedAt)).toHaveBeenCalledWith('DELETE', RIVERSIDE.url, webPushModule.WEB_PUSH_PATH, JSON.stringify({ subId: 'e'.repeat(64) }), ME);
+        await waitFor(() => expect(webPushModule.readWebPushPin(RIVERSIDE.url, ME.publicKey)).toBeNull());
+        expect(webPushModule.readWebPushPin(HILLSIDE.url, ME.publicKey)?.subId).toBe('f'.repeat(64));
     });
 });

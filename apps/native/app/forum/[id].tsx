@@ -20,6 +20,9 @@
  * - **Links** (slice F9 part 3, components/forum/ForumLinks.tsx): the chips under the opening words, exactly as the node answered
  *   them for this member; the writer's ⋯ adds Link (the picker) and Make this a Need (utils/forum-need.ts). After a pick the topic
  *   is read again, so a chip is only ever the node's answer.
+ * - **Follow** (DESIGN-notify-and-backup-asks-fable-amend2.md §12.3 slice N2b): the bell's follow, once saved, may bring one
+ *   named line under it, "Hear when someone replies here." [Tell me], by core's rule (components/NotifyLine.tsx); it shows
+ *   while the topic stays followed, and leaving the topic is its no.
  */
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Platform, Pressable, ScrollView, Text, View } from 'react-native';
@@ -30,7 +33,7 @@ import { leaveScreen } from '../../utils/leave-screen';
 import { useAfterDismiss } from '../../utils/screen-presented';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import * as Clipboard from 'expo-clipboard';
-import { FORUM_LIMITS, currentLanguage, forumSectionName, forumWriterLine, t, timeAgo } from '@beanpool/core';
+import { FORUM_LIMITS, currentLanguage, forumSectionName, forumWriterLine, t, timeAgo, type ForumFollow } from '@beanpool/core';
 import { useStyles, useTheme } from '../ThemeContext';
 import { Alert } from '../../utils/keyboard-alert';
 import { blockUser } from '../../utils/blocklist';
@@ -50,6 +53,7 @@ import type { ForumDraft } from '../../utils/forum-kept';
 import { useForumStyles } from '../../components/forum/forum-style';
 import { LINK_WORDS, TOPIC_WORDS } from '../../components/forum/forum-words';
 import { useScreenKeyboardOffset } from '../../components/useScreenKeyboardOffset';
+import { useNotifyLine, useScreenShowing } from '../../components/NotifyLine';
 
 type Menu = { kind: 'post'; post: ForumPost; confirm?: 'block' | 'remove' } | { kind: 'topic' } | null;
 
@@ -70,6 +74,10 @@ export default function ForumTopicScreen() {
     const screenKeyboard = useScreenKeyboardOffset();
     const insets = useSafeAreaInsets();
     const [me, setMe] = useState<string | null>(null);
+    // A topic followed may bring one named line under the bell, "Hear when someone replies here." [Tell me] (slice N2b; core's
+    // rule decides, once on a phone). Leaving the topic is its no.
+    const inFront = useScreenShowing();
+    const notify = useNotifyLine(me, inFront);
     const [front, setFront] = useState<ForumFront | null>(null);
     const [page, setPage] = useState<ForumTopicPage | null>(null);
     const [failed, setFailed] = useState(false);
@@ -170,19 +178,28 @@ export default function ForumTopicScreen() {
     const replies = page?.posts.filter((p) => p.number > 1) ?? [];
     const section = front?.sections.find((s) => s.id === topic?.sectionId);
     const open = !!topic && !topic.closed;
+    // Whether this member may reply here now: open, and the node's own word in the topic's read (its section not archived,
+    // theirs to write in: a group's observers, owners and moderators read only; review of #3339). The reply box, the line
+    // that says why there is none, and the offer to hear of replies all follow it. Archived is the topic read's word alone,
+    // never the front's section list: a kept front from before an unarchive would hide the box over the node's fresh answer
+    // until the fresh front landed (review of #3345).
+    const archived = !!topic?.sectionArchived;
+    const canReply = !!topic && open && !archived && topic.canReply !== false;
+    // Why no reply goes: the topic is closed or its section archived (the closed line), or this member only reads here.
+    const readsOnly = open && !archived && !canReply;
     const name = (p: { writer: ForumWriter }) => forumWriterLine(p.writer, t(TOPIC_WORDS.member));
 
     // The kept draft goes into the box once, when the box is drawn (an open topic), with its quote if that post is drawn then (a
     // quote of a post gone or blocked since is dropped; the words stay). Once only: never again over what the member types next.
     useEffect(() => {
-        if (!draft || !open || !composer.current) return;
+        if (!draft || !canReply || !composer.current) return;
         composer.current.setText(draft.words);
         setPhotos(draft.photos);
         const q = draft.quotes ? page?.posts.find((p) => p.number === draft.quotes && !p.removed) ?? null : null;
         if (q) setQuote(q);
         setDraft(null);
         draftRead.current = true;
-    }, [draft, open, page]);
+    }, [draft, canReply, page]);
 
     /** Up to 3 photos with the reply, each fitted within 800 px; past 3 the web's line. */
     async function attach() {
@@ -253,6 +270,16 @@ export default function ForumTopicScreen() {
         await readThrough(0, lastOf(pageRef.current), goneWords);
     }
 
+    /**
+     * The member's follow saved (the bell, Mute), drawn from the save's own answer at once: the read again after it may
+     * fail, and the bell must never then show the topic as it was before the save (N2b notes, #3348).
+     */
+    async function saveFollow(id: string, to: ForumFollow | null): Promise<ForumFollow | null> {
+        const saved = await followForumTopic(id, to);
+        if (shown.current) setPage((p) => (p && p.topic.id === id ? { ...p, topic: { ...p.topic, follow: saved } } : p));
+        return saved;
+    }
+
     const quoted = (n: number | null) => (n ? page?.posts.find((p) => p.number === n) ?? null : null);
 
     function postBody(post: ForumPost) {
@@ -289,7 +316,7 @@ export default function ForumTopicScreen() {
             if (!topic) return [];
             const items: ForumMenuItem[] = [[
                 topic.follow === 'muted' ? t(TOPIC_WORDS.unmute) : t(TOPIC_WORDS.mute),
-                () => void act(() => followForumTopic(topic.id, topic.follow === 'muted' ? null : 'muted')),
+                () => void act(() => saveFollow(topic.id, topic.follow === 'muted' ? null : 'muted')),
             ]];
             if (open && (topic.writer.publicKey === me || front?.moderator)) items.push([t(TOPIC_WORDS.close), () => void act(() => closeForumTopic(topic.id))]);
             // Only its writer links (the node refuses anyone else) and makes a Need of it (design §10.2, §10.4).
@@ -322,7 +349,7 @@ export default function ForumTopicScreen() {
             ];
         }
         const items: ForumMenuItem[] = [];
-        if (open && !post.removed && post.words) items.push([t(TOPIC_WORDS.reply), () => { setQuote(post); setMenu(null); composer.current?.focus(); }]);
+        if (canReply && !post.removed && post.words) items.push([t(TOPIC_WORDS.reply), () => { setQuote(post); setMenu(null); composer.current?.focus(); }]);
         if (post.words) items.push([t(TOPIC_WORDS.copy), () => { void Clipboard.setStringAsync(post.words).catch(() => {}); setMenu(null); }]);
         if (!mine && !post.removed) items.push([t(TOPIC_WORDS.report), () => closeMenuThen(() => setReporting(post))]);
         if (!mine) items.push([t(TOPIC_WORDS.block, { name: name(post) }), () => setMenu({ ...m, confirm: 'block' }), true]);
@@ -344,7 +371,16 @@ export default function ForumTopicScreen() {
                     {topic && (
                         <Pressable accessibilityRole="button" testID="forum-follow" accessibilityState={{ selected: following }}
                             accessibilityLabel={following ? t(TOPIC_WORDS.following) : t(TOPIC_WORDS.follow)}
-                            onPress={() => void act(() => followForumTopic(topic.id, following ? null : 'following'))} style={styles.iconBtn}>
+                            onPress={() => {
+                                const next = following ? null : 'following';
+                                void act(async () => {
+                                    await saveFollow(topic.id, next);
+                                    // Followed: the member's own act, the moment for "Hear when someone replies here."
+                                    // Never where no reply can go (a closed topic, an archived section, a section this member only reads):
+                                    // the node refuses them (forum.ts), so none can be heard.
+                                    if (next && canReply) void notify.offer({ kind: 'follow', align: 'end' });
+                                });
+                            }} style={styles.iconBtn}>
                             <MaterialCommunityIcons name={topic.follow === 'muted' ? 'bell-off-outline' : following ? 'bell' : 'bell-outline'} size={22} color={following ? colors.accent.primary : colors.text.muted} />
                         </Pressable>
                     )}
@@ -354,6 +390,8 @@ export default function ForumTopicScreen() {
                         </Pressable>
                     )}
                 </View>
+                {/* Under the bell, while the topic is still followed. */}
+                {following && notify.view ? <View style={{ paddingHorizontal: 12 }} testID="forum-follow-line">{notify.view}</View> : null}
                 <ScrollView ref={scroller} style={{ flex: 1 }} contentContainerStyle={[styles.pad, { paddingTop: 10 }]} keyboardShouldPersistTaps="handled">
                     {failed && !page && (
                         <View style={{ gap: 8, alignItems: 'flex-start' }}>
@@ -393,11 +431,14 @@ export default function ForumTopicScreen() {
                     {page?.next != null && (
                         <Pressable accessibilityRole="button" onPress={() => void readThrough(page.next!, 0)} style={styles.quiet}><Text style={styles.quietText}>{t(TOPIC_WORDS.moreReplies)}</Text></Pressable>
                     )}
-                    {/* With no reply box (a closed topic), the line ends the posts; with one, it sits just above the box (below). */}
-                    {error && !(topic && open) && <Text style={styles.danger} accessibilityRole="alert">{error}</Text>}
-                    {topic && !open && <Text style={styles.italic} testID="forum-closed">{t(TOPIC_WORDS.closed)}</Text>}
+                    {/* With no reply box (a closed topic, an archived section, one this member only reads), the line ends the posts;
+                        with one, it sits just above the box (below). */}
+                    {error && !(topic && canReply) && <Text style={styles.danger} accessibilityRole="alert">{error}</Text>}
+                    {topic && !canReply && (readsOnly
+                        ? <Text style={styles.italic} testID="forum-reads-only">{t(TOPIC_WORDS.readsOnly)}</Text>
+                        : <Text style={styles.italic} testID="forum-closed">{t(TOPIC_WORDS.closed)}</Text>)}
                 </ScrollView>
-                {topic && open && (
+                {topic && canReply && (
                     <View testID="forum-reply">
                         {/* Why a send didn't go (no connection: the words wait in the box, kept as the draft), where the eye is: the
                             box is pinned at the foot, so a line at the end of a long topic's posts was never seen (F3 part 2 walk). */}

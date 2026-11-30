@@ -16,12 +16,20 @@ import {
     requestMarketplacePost, approveMarketplaceRequest, rejectMarketplaceRequest, cancelMarketplaceRequest,
     acceptMarketplacePost, completeMarketplaceTransaction, cancelMarketplaceTransaction,
     submitRating, reportAbuse, getDb, getMemberRatings, createConversationApi, insertMessage, getUnreadCountForPost, getBalance, refreshBalanceFromServer,
-    treasuryApprove, treasuryComplete, treasuryReject, getMarketplaceTransactions, getDealsFor,
+    treasuryApprove, treasuryComplete, treasuryReject, getMarketplaceTransactions, getDealsFor, treasuryTakeUp, getEnterpriseStatuses,
     fetchGroupDetails, deleteGroupPostApi, unpinPostOnNode, signStandingStart, stopStandingDeal, getListingItems, refreshPost,
-    lowerStandingPeriod, answerStandingAsk, withdrawStandingAsk,
+    lowerStandingPeriod, answerStandingAsk, withdrawStandingAsk, getReachablePeers,
 } from '../../utils/db';
 import { PerItemFields } from '../../components/PerItemFields';
+import {
+    CashAlsoNeededField, EDIT_LOCK_LINES, ListingLocationRow, ListingPinDropModal, ListingReachField,
+    parseStoredReachPeers, requestDeviceLocation, type ReachChoice, type ReachPeerOption,
+} from '../../components/ListingFormFields';
+import { chatMoment, noteNotifyMoment, useScreenShowing } from '../../components/NotifyLine';
 import { PerItemTakeUp } from '../../components/PerItemTakeUp';
+// "Buy for {enterprise}": a keeper takes up a member's Offer priced for each one for the enterprise (stall slice 2).
+import { EnterpriseTakeUp } from '../../components/EnterpriseTakeUp';
+import { enterpriseTakeUpOffered, takeUpButtons, TAKE_UP_WORDS, type TakeUpAnswer, type TakeUpButton, type TakeUpEnterprise } from '@beanpool/core';
 import {
     carryTotalToEach, itemsHeldIn, perItemAfterUnitsChanged, perItemEditFields, perItemEditStart, perItemHeldNote, perItemLines,
     perItemLotForOtherLine, perItemRefusalText, priceUnitsOffered, type ItemLot, type PerItemField,
@@ -40,7 +48,9 @@ import { getProfileStatus, acceptNeedsProfileLine } from '../../utils/profile-st
 import { ReviewModal } from '../../components/ReviewModal';
 import { MyDealsSheet } from '../../components/MyDealsSheet';
 import { BillsTab } from '../../components/Bills';
-import { askForPostPhoto } from '../../utils/post-photo';
+import { askForPostPhotos } from '../../utils/post-photo';
+import { usePhotoFocusList } from '../../utils/use-photo-focus-list';
+import { PhotoFocusAdjust } from '../../components/PhotoFocusAdjust';
 import { CurrencyDisplay } from '../../components/CurrencyDisplay';
 import { BeansText } from '../../components/BeansText';
 import { AuthorCard } from '../../components/AuthorCard';
@@ -221,6 +231,8 @@ function confirmWorkedLabel(priceType: string | null | undefined): string {
 
 function PostDetailModal() {
     const insets = useSafeAreaInsets();
+    // Whether this screen is the one in front: an event's named line goes when the page is covered (slice N2b).
+    const inFront = useScreenShowing();
     const { theme, colors } = useTheme();
     const styles = useStyles(({ theme, colors }) => StyleSheet.create({
         container: { flex: 1, backgroundColor: colors.surface.page },
@@ -318,9 +330,20 @@ function PostDetailModal() {
         editPickerWrap: { backgroundColor: colors.surface.card, borderRadius: 12, borderWidth: 1, borderColor: colors.border.default, marginBottom: 10, overflow: 'hidden' },
         editPicker: { color: colors.text.body, height: 50 },
         editInput: { backgroundColor: colors.surface.card, borderRadius: 12, borderWidth: 1, borderColor: colors.border.default, paddingHorizontal: 14, paddingVertical: 12, color: colors.text.body, fontSize: 15, marginBottom: 10 },
+        editInputDisabled: { opacity: 0.6, backgroundColor: colors.surface.subtle },
+        editSectionLabel: { color: colors.text.secondary, fontSize: 12, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.8, marginBottom: 4, marginTop: 4 },
+        editLockedBox: { backgroundColor: colors.surface.app, borderRadius: 12, borderWidth: 1, borderColor: colors.border.default, padding: 12, marginBottom: 12 },
+        editLockedTitle: { color: colors.text.heading, fontSize: 14, fontWeight: '800' },
+        editLockedHint: { color: colors.text.secondary, fontSize: 12, lineHeight: 17, marginTop: 4 },
+        editFreeChip: { paddingHorizontal: 10, paddingVertical: 8, minHeight: 44, justifyContent: 'center', borderRadius: 12, borderWidth: 2, borderColor: colors.brand.primary, backgroundColor: colors.brand.tint },
+        editFreeChipActive: { backgroundColor: colors.brand.fill, borderColor: colors.brand.fill },
+        editFreeChipText: { color: colors.brand.primary, fontSize: 13, fontWeight: '800' },
+        editFreeChipTextActive: { color: colors.text.onBrand },
+        editFeeNote: { color: colors.text.secondary, fontSize: 13, lineHeight: 18, marginBottom: 10 },
         editPhotoLabel: { color: colors.text.muted, fontSize: 11, fontWeight: '800', letterSpacing: 1, marginBottom: 8 },
         requiredStar: { color: colors.feedback.danger.fg },
         editPhotosRow: { flexDirection: 'row', gap: 8, marginBottom: 16, flexWrap: 'wrap' },
+        editPhotoHint: { color: colors.text.secondary, fontSize: 12, marginTop: -10, marginBottom: 16 },
         editPhotoThumb: { width: 60, height: 60, borderRadius: 12, overflow: 'hidden', position: 'relative' },
         editPhotoImg: { width: 60, height: 60, borderRadius: 12 },
         editPhotoRemove: { position: 'absolute', top: -2, right: -2, width: 20, height: 20, borderRadius: 10, backgroundColor: colors.feedback.danger.solid, justifyContent: 'center', alignItems: 'center' },
@@ -535,6 +558,14 @@ function PostDetailModal() {
     const [editCredits, setEditCredits] = useState('');
     const [editPriceType, setEditPriceType] = useState<string>('fixed');
     const [editRepeatable, setEditRepeatable] = useState(false);
+    const [editCashAlsoNeeded, setEditCashAlsoNeeded] = useState(false);
+    const [editLat, setEditLat] = useState<number | null>(null);
+    const [editLng, setEditLng] = useState<number | null>(null);
+    const [editPinDropVisible, setEditPinDropVisible] = useState(false);
+    const [editReach, setEditReach] = useState<ReachChoice>('local');
+    const [editReachPeers, setEditReachPeers] = useState<string[]>([]);
+    const [editReachTouched, setEditReachTouched] = useState(false);
+    const [reachablePeerList, setReachablePeerList] = useState<ReachPeerOption[]>([]);
     // A listing priced for each one (DESIGN-per-item-price-fable.md §2.5): the two boxes, the count and price for all of them the
     // node held when the form opened (what the count is saved against), whether the seller touched the price-for-all box, and
     // a stored price for all that was for another number than are left (its box opens empty and says why).
@@ -547,6 +578,9 @@ function PostDetailModal() {
     const [editItemLoading, setEditItemLoading] = useState(false);
     const editPriceRef = useRef<TextInput>(null);
     const [editPhotos, setEditPhotos] = useState<string[]>([]);
+    // Each photo's focus, the part its card keeps (core photo-focus.ts): held by the photo itself, so it goes wherever that
+    // photo goes in editPhotos (taken off, several picked at once).
+    const editFocus = usePhotoFocusList();
     // "Put this in your shop" (slice S4′): where the listing is now, as the node says, and where the edit puts it.
     const [editShop, setEditShop] = useState<ShopToggleState>({ kind: 'hidden' });
     const [editInShop, setEditInShop] = useState(false);
@@ -578,8 +612,9 @@ function PostDetailModal() {
     // The photo frame is 4:3 of the column (the screen less the page's 16 a side); the carousel needs the number.
     const { width: screenWidth, fontScale } = useWindowDimensions();
     const photoHeight = Math.round((screenWidth - 32) * SHELL.photo.grid.aspectHeight / SHELL.photo.grid.aspectWidth);
-    // The photo a tap opened whole (the frame crops to 4:3): its own URL, the same ~800 px photo, in the chat's full-screen viewer.
-    const [viewerUri, setViewerUri] = useState<string | null>(null);
+    // The photo a tap opened whole (the frame crops to 4:3), among the photos the carousel drew: the same ~800 px photos in the
+    // full-screen viewer, which swipes through all of them from the one tapped.
+    const [viewer, setViewer] = useState<{ photos: string[]; index: number } | null>(null);
     // The note under IN RETURN, once the member has asked for the whole of it ("More").
     const [termsNoteOpen, setTermsNoteOpen] = useState(false);
     // Where the take-up sits in the page, for the scroll that brings its confirmation into view.
@@ -669,6 +704,8 @@ function PostDetailModal() {
     const [unreadCount, setUnreadCount] = useState<number>(0);
     const [reqUnreadCounts, setReqUnreadCounts] = useState<Record<string, number>>({});
     const [operatedTreasuries, setOperatedTreasuries] = useState<string[]>([]);
+    // Every enterprise by name and state, read only for a keeper on an Offer priced each where the node has the door (slice 2).
+    const [takeUpEnterprises, setTakeUpEnterprises] = useState<TakeUpEnterprise[]>([]);
     const [isConvenor, setIsConvenor] = useState(false);
     const [deletingAsConvenor, setDeletingAsConvenor] = useState(false);
 
@@ -976,6 +1013,16 @@ function PostDetailModal() {
         return () => { cancelled = true; };
     }, [identity?.publicKey]);
 
+    // "Buy for {enterprise}" (stall slice 2) names each enterprise the reader keeps: read their names only when a button
+    // could show (a keeper, an Offer priced each, the node has the door), never for anyone else.
+    const takeUpCould = operatedTreasuries.length > 0 && enterpriseTakeUpOffered(nodeProfile?.features) && post?.type === 'offer' && post?.price_type === 'each';
+    useEffect(() => {
+        if (!takeUpCould) return;
+        let cancelled = false;
+        getEnterpriseStatuses().then((list) => { if (!cancelled) setTakeUpEnterprises(list); }).catch(() => {});
+        return () => { cancelled = true; };
+    }, [takeUpCould]);
+
     // What a standing take-up can pay now (core standingRoomOf), read only from the node's own balance read: the phone's
     // cached getBalance reads floor 0 when its copy is missing or stale, and would disable Agree on a guess. Unknown until
     // that read lands, and when it fails: Agree stays and the node checks (DESIGN-standing-deals-upfront-fable §3).
@@ -1012,7 +1059,7 @@ function PostDetailModal() {
 
     // Events have their own screen: no price, no escrow, RSVP instead of accept (docs/events-on-the-map.md §3).
     if (post.type === 'event') {
-        return <EventDetail post={post} openMembership={hostLetsInDefault(nodeProfile?.features)} onLocalCommunity={nodeProfile?.profile === 'local'} pinsOn={pinsOn} />;
+        return <EventDetail post={post} openMembership={hostLetsInDefault(nodeProfile?.features)} onLocalCommunity={nodeProfile?.profile === 'local'} pinsOn={pinsOn} showing={inFront} />;
     }
     // A poll's page (slice C1, DESIGN-card-style-box-fable.md §2): the Market's compact row opens it. The page is the poll's
     // own card, as the web's is (MarketplacePage setSelectedPost), under this screen's Back: its answers, its Close Poll and its
@@ -1236,6 +1283,28 @@ function PostDetailModal() {
             setAccepting(false);
         }
     };
+    // "Buy for {enterprise}" (stall slice 2): one per enterprise the reader keeps, by core's one rule (the web's too).
+    const takeUps = escrowOn ? takeUpButtons({ features: nodeProfile?.features, listing: post, me, keeperOf: operatedTreasuries, enterprises: takeUpEnterprises }) : [];
+    // A take-up for an enterprise refused because the listing moved on: read it again, so the keeper chooses on it as it is now.
+    const readListingAgain = () => {
+        refreshPost(post.id).catch(() => false);
+        requestSync().catch(console.error);
+    };
+    // The node answered a take-up for an enterprise: paid, or held, with where to find it (the enterprise's console, its deals).
+    const afterTakeUp = (b: TakeUpButton, answer: TakeUpAnswer) => {
+        readListingAgain();
+        if (answer.released) {
+            hapticSuccess();
+            Alert.alert(t('Payment Released ✅'), t('The beans have been paid to the member.'));
+            return;
+        }
+        hapticWarning();
+        // A short title the member knows from the console, the node's words in the message (utils/__tests__/alert-words-in-message).
+        Alert.alert(t('Release Payment'), answer.held ?? t(TAKE_UP_WORDS.fallback), [
+            { text: t('OK'), style: 'cancel' },
+            { text: t('Release Payment'), onPress: () => router.push({ pathname: '/treasury-manage', params: { publicKey: b.enterprise, name: b.name } }) },
+        ]);
+    };
     // Release where the reader pays, as themselves or, a keeper, at the enterprise's own door (routes/treasury.ts).
     const releaseRow = async (m: DealMoves) => {
         if (!identity) return;
@@ -1374,10 +1443,18 @@ function PostDetailModal() {
     }
 
     // The edit's units: Each (right after Total) on an Offer once the node says it takes them up, and for a listing already
-    // priced each, so an edit never takes its unit away. The unit chosen falls back to Total where the list lacks it (a Need).
-    const editUnits = priceUnitsOffered(reader.effective ?? nodeProfile?.features, editType, post.price_type);
+    // priced each, so an edit never takes its unit away. Lendable offers keep lendable units only (fixed, daily, weekly).
+    const isEditLendable = Boolean(post.lendable);
+    const baseEditUnits = priceUnitsOffered(reader.effective ?? nodeProfile?.features, editType, post.price_type);
+    const editUnits = isEditLendable ? baseEditUnits.filter((u) => u === 'fixed' || u === 'daily' || u === 'weekly') : baseEditUnits;
     const editUnit: string = (editUnits as readonly string[]).includes(editPriceType) ? editPriceType : 'fixed';
     const editEach = showsBeans && editUnit === 'each';
+    // The node freezes price & unit while any non-standing deal on the listing is requested or held (engine/posts.ts assertPriceNotFrozen).
+    const hasOpenNonStandingDeal = deals.held.some((m) => !m.tx.standingId)
+        || requests.some((r) => (r.status === 'requested' || r.status === 'pending') && !r.standing_id && !r.standingId);
+    const editScope = post.audience_scope ?? post.audienceScope ?? 'public';
+    const isEditGroupPost = editScope === 'group' || Boolean(post.target_group_id || post.targetGroupId);
+    const isEditPublicLocal = editScope === 'public' && !post.origin_node && !isEditGroupPost && !(post.target_pubkey ?? post.targetPubkey);
     /** What the node held of this listing when the form opened: the count the save is made against, and a stored price for all. */
     const editStoredItems = post.price_type === 'each' && editItemStored
         ? { wasEach: true, unitsLeft: editItemStored.unitsLeft, lot: editItemStored.lot }
@@ -1412,7 +1489,14 @@ function PostDetailModal() {
         // In the language's way ("12,50"), so it reads back as the same price (core parseHundredths).
         setEditCredits(priceAsTyped(post.price_c));
         setEditPriceType(post.price_type || 'fixed');
-        setEditRepeatable(!!post.repeatable);
+        setEditRepeatable(Boolean(post.repeatable || post.lendable));
+        setEditCashAlsoNeeded(Boolean(post.cash_also_needed || post.cashAlsoNeeded));
+        setEditLat(typeof post.lat === 'number' ? post.lat : null);
+        setEditLng(typeof post.lng === 'number' ? post.lng : null);
+        setEditPinDropVisible(false);
+        setEditReach(post.reach === 'peers' || post.reach === 'everywhere' ? post.reach : 'local');
+        setEditReachPeers(parseStoredReachPeers(post.reach_peers ?? post.reachPeers));
+        setEditReachTouched(false);
         // Priced for each one: its count and price for all of them are read from the node now (the phone's copy doesn't keep
         // them), and the count read is the one the save is made against. A listing that is not starts with empty boxes.
         setEditItemCount(''); setEditItemLot(''); setEditLotTouched(false); setEditItemRefusal(null); setEditItemStored(null);
@@ -1431,6 +1515,7 @@ function PostDetailModal() {
             }).finally(() => setEditItemLoading(false));
         }
         setEditPhotos(photos);
+        editFocus.resetFrom(photos, post);
         setEditMode(true);
         // A member's own Offer for everyone here can go in their shop: the toggle starts where the node says it is now, and
         // shows nothing while that can't be read (an enterprise's shop is a later slice).
@@ -1446,6 +1531,20 @@ function PostDetailModal() {
                 setEditInShop(inShop);
             });
         }
+        if (scope === 'public' && !post.origin_node && !(post.target_group_id ?? post.targetGroupId) && !(post.target_pubkey ?? post.targetPubkey)) {
+            void getReachablePeers()
+                .then((peers) => { if (Array.isArray(peers)) setReachablePeerList(peers); })
+                .catch(() => {});
+        } else {
+            setReachablePeerList([]);
+        }
+    };
+
+    const useEditMyLocation = async () => {
+        const coords = await requestDeviceLocation();
+        if (!coords) return;
+        setEditLat(coords.lat);
+        setEditLng(coords.lng);
     };
 
     const handleSave = async () => {
@@ -1472,8 +1571,9 @@ function PostDetailModal() {
             const shopId = await shopIdForEdit(editShop, startedIn, editType === 'offer' && editInShop);
             const tagsChanged = storedPostTags(editTags) !== storedPostTags(editTagsFrom.current);
             const freeTagsChanged = storedFreeTags(editFreeTags) !== storedFreeTags(editFreeTagsFrom.current);
+            const effectiveReach: ReachChoice = (editReach === 'peers' && editReachPeers.length === 0) ? 'local' : editReach;
             await updatePost(post.id, {
-                type: editType,
+                type: post.type,
                 category: editCategory,
                 ...(tagsChanged ? { tags: editTags } : {}),
                 ...(freeTagsChanged ? { freeTags: editFreeTags } : {}),
@@ -1483,7 +1583,15 @@ function PostDetailModal() {
                 price_type: editEach ? 'each' : editUnit,
                 ...(itemSave && itemSave.ok ? itemSave.fields : {}),
                 repeatable: editEach ? false : editRepeatable,
+                cash_also_needed: editCashAlsoNeeded ? 1 : 0,
+                ...(editLat != null && editLng != null ? { lat: editLat, lng: editLng } : {}),
+                ...(isEditPublicLocal && reachablePeerList.length > 0 && editReachTouched ? {
+                    reach: effectiveReach,
+                    ...(effectiveReach === 'peers' ? { reachPeers: editReachPeers } : {}),
+                } : {}),
                 photos: editPhotos.length > 0 ? JSON.stringify(editPhotos) : null,
+                // Each photo's focus, only when the member changed one here (null clears it); untouched, the node keeps each photo's.
+                ...(editFocus.touched ? { photoFocus: editFocus.forEdit(editPhotos) } : {}),
                 ...(shopId !== undefined ? { shopId } : {}),
             });
             // Refresh the post
@@ -1674,9 +1782,10 @@ function PostDetailModal() {
 
     const pickEditPhoto = () => {
         if (editPhotos.length >= 5) return;
-        askForPostPhoto((photo) => {
+        // The photos this pick added open Adjust by themselves, one after another (Marty, 28 Nov 2026); the post's own photos never do.
+        askForPostPhotos(5 - editPhotos.length, (photo) => {
             setEditPhotos(prev => (prev.length < 5 ? [...prev, photo] : prev));
-        });
+        }, undefined, editFocus.added);
     };
 
     const goBack = () => leaveScreen(router, 'post/[id]');
@@ -2086,17 +2195,30 @@ function PostDetailModal() {
                         <View style={styles.editSection}>
                             <Text style={styles.editSectionTitle}>{t('✏️ Edit Post')}</Text>
 
-                            {/* Type Toggle */}
-                            <View style={styles.editTypeRow}>
-                                <Pressable accessibilityRole="button" accessibilityState={{ selected: editType === 'offer' }} style={[styles.editTypeBtn, editType === 'offer' && styles.editTypeBtnOffer]} onPress={() => setEditType('offer')}>
-                                    <Text style={[styles.editTypeBtnText, editType === 'offer' && styles.editTypeBtnTextActive]}>{t('🟢 Offer')}</Text>
-                                </Pressable>
-                                <Pressable accessibilityRole="button" accessibilityState={{ selected: editType === 'need' }} style={[styles.editTypeBtn, editType === 'need' && styles.editTypeBtnNeed]} onPress={() => setEditType('need')}>
-                                    <Text style={[styles.editTypeBtnText, editType === 'need' && styles.editTypeBtnTextActive]}>{t('🟠 Need')}</Text>
-                                </Pressable>
+                            {/* Type — read-only because the node keeps Offer vs Need fixed after posting */}
+                            <View style={styles.editLockedBox} testID="edit-type-readonly">
+                                <Text style={styles.editLockedTitle}>{editType === 'offer' ? t('🟢 Offer') : t('🟠 Need')}</Text>
+                                <Text style={styles.editLockedHint}>{t(EDIT_LOCK_LINES.typeFixed)}</Text>
                             </View>
 
+                            {/* Audience Scope — read-only on group posts */}
+                            {isEditGroupPost && (
+                                <View style={styles.editLockedBox} testID="edit-audience-readonly">
+                                    <Text style={styles.editLockedTitle}>
+                                        {post.target_group_name || post.targetGroupName
+                                            ? t('Only {group} can see this', { group: post.target_group_name || post.targetGroupName })
+                                            : t('Only group members can see this')}
+                                    </Text>
+                                    <Text style={styles.editLockedHint}>{t(EDIT_LOCK_LINES.audienceFixed)}</Text>
+                                </View>
+                            )}
+
+                            {/* Title */}
+                            <Text style={styles.editSectionLabel}>{upperCase(t('Title'))} <Text style={styles.requiredStar}>*</Text></Text>
+                            <TextInput accessibilityLabel={t('Title')} style={styles.editInput} value={editTitle} onChangeText={setEditTitle} placeholder={t('What do you need/offer?')} placeholderTextColor={colors.text.muted} />
+
                             {/* Category */}
+                            <Text style={styles.editSectionLabel}>{upperCase(t('Category'))} <Text style={styles.requiredStar}>*</Text></Text>
                             <View style={styles.editPickerWrap}>
                                 <Picker selectedValue={editCategory} onValueChange={v => setEditCategory(v)} style={styles.editPicker} dropdownIconColor={colors.text.secondary}>
                                     {POST_CATEGORIES.map(c => <Picker.Item key={c.id} label={t('{emoji} {label}', { emoji: c.emoji, label: t(c.label) })} value={c.id} />)}
@@ -2114,13 +2236,64 @@ function PostDetailModal() {
                                 description={editDescription}
                             />
 
-                            {/* Title */}
-                            <TextInput accessibilityLabel={t('Title')} style={styles.editInput} value={editTitle} onChangeText={setEditTitle} placeholder={t('Title')} placeholderTextColor={colors.text.muted} />
-
                             {/* Description */}
-                            <TextInput accessibilityLabel={t('Description')} style={[styles.editInput, { minHeight: 80 }]} value={editDescription} onChangeText={setEditDescription} placeholder={t('Description')} placeholderTextColor={colors.text.muted} multiline textAlignVertical="top" />
+                            <Text style={styles.editSectionLabel}>{upperCase(t('Description'))} <Text style={styles.requiredStar}>*</Text></Text>
+                            <TextInput accessibilityLabel={t('Description')} style={[styles.editInput, { minHeight: 80 }]} value={editDescription} onChangeText={setEditDescription} placeholder={t('Describe what you need/offer...')} placeholderTextColor={colors.text.muted} multiline textAlignVertical="top" />
 
-                            {/* Credits + Price Type; where there are no Beans, a note instead */}
+                            {/* Photos */}
+                            <Text style={styles.editPhotoLabel}>
+                                {t('PHOTOS ({n}/{max})', { n: editPhotos.length, max: 5 })}
+                                {photos.length > 0 ? <Text style={styles.requiredStar}> *</Text> : null}
+                            </Text>
+                            <View style={styles.editPhotosRow}>
+                                {editPhotos.map((uri, i) => (
+                                    uri && typeof uri === 'string' && uri.trim() !== '' && uri !== 'null' && uri !== 'undefined' ? (
+                                        <View key={i} style={styles.editPhotoThumb}>
+                                            <Pressable accessibilityRole="button" accessibilityLabel={t('Choose what the card shows')} testID={`photo-adjust-${i}`} onPress={() => editFocus.open(uri)}>
+                                                <Image accessibilityLabel={t('Post photo')} source={{ uri }} style={styles.editPhotoImg} />
+                                            </Pressable>
+                                            <Pressable accessibilityRole="button" accessibilityLabel={t('Remove photo')} accessibilityHint={t('Removes this photo from the post')} style={styles.editPhotoRemove} onPress={() => { setEditPhotos(prev => prev.filter((_, j) => j !== i)); editFocus.removed(); }}>
+                                                <Text style={styles.editPhotoRemoveText}>✕</Text>
+                                            </Pressable>
+                                        </View>
+                                    ) : null
+                                ))}
+                                {editPhotos.length < 5 && (
+                                    <Pressable accessibilityRole="button" accessibilityLabel={t('Add photo')} style={styles.editPhotoAdd} onPress={pickEditPhoto}>
+                                        <Text style={styles.editPhotoAddIcon}>+</Text>
+                                    </Pressable>
+                                )}
+                            </View>
+                            {editPhotos.length > 0 ? <Text style={styles.editPhotoHint}>{t('Tap a photo to choose what its card shows.')}</Text> : null}
+                            <PhotoFocusAdjust
+                                visible={editFocus.adjusting !== null}
+                                uri={editFocus.adjusting}
+                                focus={editFocus.at(editFocus.adjusting)}
+                                step={editFocus.step}
+                                onCancel={editFocus.close}
+                                onDone={editFocus.done}
+                                onSkip={editFocus.skip}
+                            />
+
+                            {/* Location — same controls as Create (My location + Drop a pin modal) */}
+                            <ListingLocationRow
+                                hasLocation={editLat != null && editLng != null}
+                                pinDropActive={editPinDropVisible}
+                                required={false}
+                                onUseMyLocation={useEditMyLocation}
+                                onDropPin={() => { Keyboard.dismiss(); setEditPinDropVisible(true); }}
+                                testID="edit-location-row"
+                            />
+                            <ListingPinDropModal
+                                visible={editPinDropVisible}
+                                initialLat={editLat}
+                                initialLng={editLng}
+                                postType={editType}
+                                onConfirm={(lat, lng) => { setEditLat(lat); setEditLng(lng); setEditPinDropVisible(false); }}
+                                onCancel={() => setEditPinDropVisible(false)}
+                            />
+
+                            {/* Price + Price Unit + FREE chip; read-only while an open deal holds it, or note when Beans are off */}
                             {!showsBeans ? (
                                 <View style={{ marginBottom: 10 }}>
                                     <Text style={{ color: colors.text.secondary, fontSize: 13, lineHeight: 18 }}>{t(LINES.noBeansEditNote)}</Text>
@@ -2128,13 +2301,56 @@ function PostDetailModal() {
                                 </View>
                             ) : (
                             <View style={{ marginBottom: 10 }}>
-                                {editEach ? <Text style={styles.editPhotoLabel}>{upperCase(perItemLines.priceForOne())} <Text style={styles.requiredStar}>*</Text></Text> : null}
-                                <View style={{ flexDirection: 'row', gap: 8 }}>
-                                    <TextInput ref={editPriceRef} accessibilityLabel={editEach ? perItemLines.priceForOne() : t('Credits')} style={[styles.editInput, { flex: 1, marginBottom: 0 }]} value={editCredits} onChangeText={setEditCredits} placeholder={t('Credits (B)')} placeholderTextColor={colors.text.muted} keyboardType="numeric" />
-                                    <Pressable accessibilityRole="button" onPress={nextEditUnit} style={{ backgroundColor: colors.surface.card, borderRadius: 12, borderWidth: 1, borderColor: colors.border.default, paddingHorizontal: 16, justifyContent: 'center', minHeight: 44 }}>
+                                <Text style={styles.editSectionLabel}>{upperCase(editEach ? perItemLines.priceForOne() : t('Price'))} <Text style={styles.requiredStar}>*</Text></Text>
+                                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+                                    <TextInput
+                                        ref={editPriceRef}
+                                        accessibilityLabel={editEach ? perItemLines.priceForOne() : t('Price')}
+                                        editable={!hasOpenNonStandingDeal}
+                                        style={[styles.editInput, { flex: 1, minWidth: 96, marginBottom: 0 }, hasOpenNonStandingDeal && styles.editInputDisabled]}
+                                        value={editCredits}
+                                        onChangeText={setEditCredits}
+                                        placeholder="0"
+                                        placeholderTextColor={colors.text.muted}
+                                        keyboardType="numeric"
+                                    />
+                                    <Pressable
+                                        accessibilityRole="button"
+                                        accessibilityState={{ disabled: hasOpenNonStandingDeal }}
+                                        disabled={hasOpenNonStandingDeal}
+                                        onPress={nextEditUnit}
+                                        style={[{ backgroundColor: colors.surface.card, borderRadius: 12, borderWidth: 1, borderColor: colors.border.default, paddingHorizontal: 14, justifyContent: 'center', minHeight: 44 }, hasOpenNonStandingDeal && styles.editInputDisabled]}
+                                    >
                                         <Text style={{ color: colors.text.body, fontSize: 13, fontWeight: '700' }}>{editUnit === 'each' ? perItemLines.unitEach() : priceUnitWords(editUnit) || t('Total', undefined, 'a price for the whole job')}</Text>
                                     </Pressable>
+                                    <Pressable
+                                        accessibilityRole="button"
+                                        accessibilityState={{ selected: editCredits === '0', disabled: hasOpenNonStandingDeal }}
+                                        disabled={hasOpenNonStandingDeal}
+                                        style={[styles.editFreeChip, editCredits === '0' && styles.editFreeChipActive, hasOpenNonStandingDeal && styles.editInputDisabled]}
+                                        onPress={() => setEditCredits('0')}
+                                        testID="edit-free-chip"
+                                    >
+                                        <Text style={[styles.editFreeChipText, editCredits === '0' && styles.editFreeChipTextActive]}>{t('FREE')}</Text>
+                                    </Pressable>
                                 </View>
+                                {hasOpenNonStandingDeal && (
+                                    <Text style={styles.editLockedHint} testID="edit-price-frozen-reason">{t(EDIT_LOCK_LINES.priceFrozen)}</Text>
+                                )}
+                                {!editEach && (
+                                    <Text style={styles.editFeeNote}>
+                                        {(() => {
+                                            const parsed = parseHundredths(editCredits);
+                                            if (parsed.ok && parsed.value > 0) {
+                                                const net = formatHundredths(parsed.value - feeOf(parsed.value));
+                                                return editType === 'offer'
+                                                    ? t('1.5% fee: You will receive {amount} Beans.', { amount: net })
+                                                    : t('1.5% fee: Helper receives {amount} Beans.', { amount: net });
+                                            }
+                                            return t('1.5% transaction fee funds community projects & solvency.');
+                                        })()}
+                                    </Text>
+                                )}
                             </View>
                             )}
 
@@ -2157,50 +2373,49 @@ function PostDetailModal() {
                             {/* Repeatable Toggle: not on Each, where the count takes its place (DESIGN-per-item-price-fable.md D4) */}
                             {!editEach && (
                             <Pressable
-                                accessibilityRole="button"
-                                accessibilityState={{ selected: editRepeatable }}
+                                accessibilityRole="checkbox"
+                                accessibilityState={{ checked: editRepeatable, selected: editRepeatable, disabled: isEditLendable }}
+                                disabled={isEditLendable}
                                 onPress={() => setEditRepeatable(!editRepeatable)}
-                                style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: colors.surface.app, padding: 12, borderRadius: 12, borderWidth: 1, borderColor: colors.border.default, marginBottom: 15 }}
+                                testID="edit-repeatable-toggle"
+                                style={[{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 6, minHeight: 44, marginBottom: 4 }, isEditLendable && { opacity: 0.7 }]}
                             >
-                                <View style={{ width: 22, height: 22, borderRadius: 6, borderWidth: 2, borderColor: editRepeatable ? palette.orange500 : colors.border.strong, backgroundColor: editRepeatable ? colors.action.fab : 'transparent', alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
-                                    {editRepeatable && <Text style={{ color: 'white', fontWeight: 'bold', fontSize: 14 }}>✓</Text>}
+                                <View style={{ width: 22, height: 22, borderRadius: 4, borderWidth: 2, borderColor: editRepeatable ? colors.brand.fill : colors.border.strong, backgroundColor: editRepeatable ? colors.brand.fill : 'transparent', alignItems: 'center', justifyContent: 'center' }}>
+                                    {editRepeatable && <Text style={{ color: colors.text.onBrand, fontWeight: '800', fontSize: 14 }}>✓</Text>}
                                 </View>
                                 <View style={{ flex: 1 }}>
-                                    <Text style={{ color: colors.text.heading, fontSize: 14, fontWeight: '700' }}>{t('Recurring Need / Offer')}</Text>
-                                    <Text style={{ color: colors.text.secondary, fontSize: 12, marginTop: 2 }}>{t('Post remains active after completion.')}</Text>
+                                    <Text style={{ color: colors.text.secondary, fontSize: 13, fontWeight: '500', lineHeight: 18 }}>{t('🔁 Repeatable — keep listing active for ongoing bookings')}</Text>
+                                    {isEditLendable && <Text style={styles.editLockedHint}>{t(EDIT_LOCK_LINES.lendableRepeatable)}</Text>}
                                 </View>
                             </Pressable>
                             )}
 
+                            {/* #108 Cash-also-needed toggle (shared with create form) */}
+                            <CashAlsoNeededField
+                                checked={editCashAlsoNeeded}
+                                onChange={setEditCashAlsoNeeded}
+                                type={editType}
+                                testID="edit-cash-also-needed"
+                            />
+
                             {/* Put this in your shop (slice S4′): an Offer only */}
                             {editType === 'offer' ? (
-                                <View style={{ marginBottom: 15 }}>
+                                <View style={{ marginBottom: 10 }}>
                                     <ShopToggle state={editShop} on={editInShop} onChange={setEditInShop} colors={colors} testID="edit-post-shop" />
                                 </View>
                             ) : null}
 
-                            {/* Photos */}
-                            <Text style={styles.editPhotoLabel}>
-                                {t('PHOTOS ({n}/{max})', { n: editPhotos.length, max: 5 })}
-                                {photos.length > 0 ? <Text style={styles.requiredStar}> *</Text> : null}
-                            </Text>
-                            <View style={styles.editPhotosRow}>
-                                {editPhotos.map((uri, i) => (
-                                    uri && typeof uri === 'string' && uri.trim() !== '' && uri !== 'null' && uri !== 'undefined' ? (
-                                        <View key={i} style={styles.editPhotoThumb}>
-                                            <Image accessibilityLabel={t('Post photo')} source={{ uri }} style={styles.editPhotoImg} />
-                                            <Pressable accessibilityRole="button" accessibilityLabel={t('Remove photo')} accessibilityHint={t('Removes this photo from the post')} style={styles.editPhotoRemove} onPress={() => setEditPhotos(prev => prev.filter((_, j) => j !== i))}>
-                                                <Text style={styles.editPhotoRemoveText}>✕</Text>
-                                            </Pressable>
-                                        </View>
-                                    ) : null
-                                ))}
-                                {editPhotos.length < 5 && (
-                                    <Pressable accessibilityRole="button" accessibilityLabel={t('Add photo')} style={styles.editPhotoAdd} onPress={pickEditPhoto}>
-                                        <Text style={styles.editPhotoAddIcon}>+</Text>
-                                    </Pressable>
-                                )}
-                            </View>
+                            {/* #143 step 4 — Where does this travel? (shared with create form; public local listings only) */}
+                            {isEditPublicLocal && (
+                                <ListingReachField
+                                    reach={editReach}
+                                    onReachChange={(next) => { setEditReach(next); setEditReachTouched(true); }}
+                                    reachPeers={editReachPeers}
+                                    onReachPeersChange={(next) => { setEditReachPeers(next); setEditReachTouched(true); }}
+                                    peerList={reachablePeerList}
+                                    testID="edit-reach-field"
+                                />
+                            )}
 
                             {/* Save / Cancel */}
                             <View style={styles.editBtnRow}>
@@ -2354,6 +2569,8 @@ function PostDetailModal() {
                                         setAccepting(true);
                                         try {
                                             const estimatedHrs = hoursRead?.ok ? hoursRead.value : undefined;
+                                            // Asked, not taken (a Need, or a loan): the author's yes is the next step.
+                                            const waitsForYes = !(isOffer && !isLoan);
                                             if (isOffer && !isLoan) {
                                                 await acceptMarketplacePost(post.id, identity.publicKey, estimatedHrs);
                                             } else {
@@ -2375,6 +2592,8 @@ function PostDetailModal() {
                                             try {
                                                 const conv = await createConversationApi('dm', [post.author_pubkey, identity.publicKey], identity.publicKey, undefined, post.id);
                                                 if (conv) {
+                                                    // The named line "Hear when Asha says yes." (slice N2a) in the chat it opens.
+                                                    if (waitsForYes) noteNotifyMoment(chatMoment(String(conv.id)), { kind: 'offer', name: post.author_callsign || null });
                                                     router.replace(`/chat/${conv.id}`);
                                                     return;
                                                 }
@@ -2441,6 +2660,15 @@ function PostDetailModal() {
                                 </Text>
                             </Pressable>
                         )}
+                    </View>
+                )}
+
+                {/* "Buy for {enterprise}" (stall slice 2): a keeper takes this Offer up for the enterprise they keep, which pays the
+                    seller at once. Only where the node has the door and core's takeUpButtons says, as on the web. */}
+                {takeUps.length > 0 && (
+                    <View style={styles.otherPostActions}>
+                        <EnterpriseTakeUp listing={post} postId={post.id} title={post.title} sellerName={post.author_callsign || t('Peer')}
+                            buttons={takeUps} disabled={accepting} send={treasuryTakeUp} onListingMoved={readListingAgain} onDone={afterTakeUp} />
                     </View>
                 )}
 
@@ -2584,7 +2812,7 @@ function PostDetailModal() {
                   */}
                 {photos.length > 0 ? (
                     <View style={styles.photoFrame} testID="post-photo-frame">
-                        <PhotoCarousel photos={photos} height={photoHeight} borderRadius={SHELL.radius} onOpen={(_i, uri) => setViewerUri(uri)} />
+                        <PhotoCarousel photos={photos} height={photoHeight} borderRadius={SHELL.radius} onOpen={(index, _uri, shown) => setViewer({ photos: shown, index })} />
                     </View>
                 ) : (
                     <View style={styles.tileBanner} testID="post-tile-banner">
@@ -2947,7 +3175,7 @@ function PostDetailModal() {
                 </View>
             )}
             {/* The photo whole, over the page, until tapped or closed. Drawn only while open: it is a Modal, and most visits never open it. */}
-            {!!viewerUri && <ChatPhotoViewer uri={viewerUri} onClose={() => setViewerUri(null)} />}
+            {!!viewer && <ChatPhotoViewer uri={viewer.photos[viewer.index]} photos={viewer.photos} index={viewer.index} onClose={() => setViewer(null)} />}
             {showPinSheet && (
                 <PinSheet
                     visible

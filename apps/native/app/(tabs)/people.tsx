@@ -22,6 +22,7 @@ import { normaliseInviteCode, redeemTargetUrl } from '../../utils/invite-parser'
 import { palette } from '../../constants/colors';
 import { useTheme, useStyles } from '../ThemeContext';
 import { initialPeopleView, isPeopleView, type PeopleView } from '../../utils/talk-views';
+import { unbreakable } from '../../utils/unbreakable';
 import { useNodeProfile } from '../../utils/use-node-profile';
 import { useShowcaseModeOnceKnown } from '../../utils/use-reader-features';
 import { LocalCommunityMark, ExampleHeader } from '../../components/showcase/LocalCommunityMark';
@@ -70,6 +71,7 @@ import { useCreditGiver } from '../../utils/use-credit-giver';
 import { CREDIT_FILTERS, type CreditFilter } from '../../utils/credit-view';
 import { usePeopleVisitEnds } from '../../utils/people-visit';
 import { useShowCredit } from '../../utils/use-show-credit';
+import { useCommunityOnline, ONLINE_RETRY_MS } from '../../utils/use-community-online';
 
 type SubView = PeopleView;
 type SortOption = MemberSort;
@@ -118,7 +120,9 @@ export default function PeopleScreen() {
         // "🏘️ Community" is ~96 dp at 11 sp × 1.3, more than the ~94 dp a third of 320 dp gives it.
         pill: { flexGrow: 1, flexShrink: 1, paddingVertical: 10, paddingHorizontal: 2, alignItems: 'center', borderRadius: 12, marginHorizontal: 2 },
         pillActive: { backgroundColor: colors.surface.subtle, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 2, elevation: 1, borderWidth: 1, borderColor: colors.border.default },
-        pillText: { fontSize: 11, fontWeight: '600', color: colors.text.secondary },
+        // The name's box is the pill's whole width (stretch), not just its own words' measured width, so a fraction of a dp
+        // between how Android measures the words and how it draws them comes out of the pill's spare room, never the words.
+        pillText: { alignSelf: 'stretch', fontSize: 11, fontWeight: '600', color: colors.text.secondary },
         pillTextActive: { color: colors.text.body, fontWeight: '800' },
         
         emptyContainer: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 32 },
@@ -271,7 +275,10 @@ export default function PeopleScreen() {
     const { on: creditOn, start: creditStart, open: openCredit, close: closeCredit } = credit;
     const [tierName, setTierName] = useState('');
     const [isGuest, setIsGuest] = useState(false);
-    const [isOnline, setIsOnline] = useState(true);
+    // Whether the community answers, for Invites (utils/use-community-online.ts): asked each time Invites is shown and the app
+    // comes back to the front, a failed ask tried again before it says offline (Marty, 28 Nov: one slow answer greyed the
+    // voucher box for the whole visit while the bean menu said Connected).
+    const isOnline = useCommunityOnline(view === 'invites');
     const [vouchersData, setVouchersData] = useState<{ vouchers: VoucherSummaryRow[]; waiting?: WaitingVoucherRow[]; candidates?: VoucherCandidates; settings: VoucherSettings } | null>(null);
     // Whether the node said this member is on the credit committee (it answers GET /api/names/vouchers only for them; a 403 is
     // its no). Undefined while not heard, or when the ask failed: never read as a no.
@@ -434,21 +441,38 @@ export default function PeopleScreen() {
         }
     }, [view]);
 
+    // The committee read gets the same tries as the online check (ONLINE_RETRY_MS): a phone just woken fails this read and the
+    // first health ask together, the health retry answers, and without these tries "Make them a voucher" stayed greyed for the
+    // visit (#3403 review). Only an unanswered read (status 0) or a server error is tried again, never a 403 (not on the
+    // committee). A newer read, or leaving Invites, ends the older one's tries (vouchersTurn).
+    const vouchersTurn = useRef(0);
     const reloadVouchers = useCallback(async (url?: string) => {
         const u = url || anchorUrl;
         if (!u || !identity) return;
-        const res = await fetchVouchers(u, identity);
-        if (res.ok) setVouchersData(res.value);
-        else setVouchersData(null);
-        setOnCommittee(res.ok ? true : res.status === 403 ? false : undefined);
+        const turn = ++vouchersTurn.current;
+        for (let i = 0; ; i++) {
+            const res = await fetchVouchers(u, identity);
+            if (turn !== vouchersTurn.current) return;
+            const again = !res.ok && (res.status === 0 || res.status >= 500) && i < ONLINE_RETRY_MS.length;
+            if (!again) {
+                if (res.ok) setVouchersData(res.value);
+                else setVouchersData(null);
+                setOnCommittee(res.ok ? true : res.status === 403 ? false : undefined);
+                return;
+            }
+            await new Promise(resolve => setTimeout(resolve, ONLINE_RETRY_MS[i]));
+            if (turn !== vouchersTurn.current) return;
+        }
     }, [anchorUrl, identity]);
 
     useEffect(() => {
         if (view !== 'invites') {
+            vouchersTurn.current++;
             setVouchersData(null);
             setOnCommittee(undefined);
         }
     }, [view]);
+    useEffect(() => () => { vouchersTurn.current++; }, []);
 
     useFocusEffect(
         useCallback(() => {
@@ -459,11 +483,16 @@ export default function PeopleScreen() {
             }
         }, [view, listNote, sortOption, membersOnDemand, reloadVouchers])
     );
+    // The connection back on Invites (it said offline, then the community answered): the committee's answer, unheard while
+    // offline, is asked again, so "Make them a voucher" isn't left greyed for the rest of the visit.
+    const wasOnline = useRef(isOnline);
+    useEffect(() => {
+        const back = isOnline && !wasOnline.current;
+        wasOnline.current = isOnline;
+        if (back && view === 'invites') void reloadVouchers();
+    }, [isOnline, view, reloadVouchers]);
 
     useEffect(() => {
-        if (view === 'invites') {
-            checkOnlineStatus();
-        }
         AsyncStorage.getItem('beanpool_anchor_url').then(async val => {
             if (val) {
                 setAnchorUrl(val);
@@ -582,26 +611,6 @@ export default function PeopleScreen() {
             }
         } catch (e) {
             console.warn('[People] Failed to sync invites from server:', e);
-        }
-    };
-
-    const checkOnlineStatus = async () => {
-        try {
-            const url = await AsyncStorage.getItem('beanpool_anchor_url');
-            if (!url) {
-                setIsOnline(false);
-                return;
-            }
-            const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 2000);
-            const res = await fetch(`${url}/api/community/health`, {
-                method: 'GET',
-                signal: controller.signal
-            });
-            clearTimeout(timeoutId);
-            setIsOnline(res.ok);
-        } catch {
-            setIsOnline(false);
         }
     };
 
@@ -1181,11 +1190,12 @@ export default function PeopleScreen() {
                             onPress={() => { setView(v); setFromNotice(false); router.setParams({ view: v }); }}
                         >
                             {/* One line each: a name too long for the row in another language shrinks, all three together. It never
-                                wraps (the emoji would sit alone on the first line) and never breaks a word. */}
+                                wraps and never breaks a word: its spaces are no-break spaces (utils/unbreakable.ts), so Android cannot
+                                put the emoji alone on a first line and cut the word below it (Marty, 28 Oct and 28 Nov 2026). */}
                             <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} style={[styles.pillText, isActive && styles.pillTextActive, { textAlign: 'center' }]}>
-                                {v === 'invites'
+                                {unbreakable(v === 'invites'
                                     ? (isGuest ? t('🎟️ Register') : knockCount > 0 ? tn(knockCount, '🎟️ Invites ({n})', '🎟️ Invites ({n})') : t('🎟️ Invites'))
-                                    : t(PANE_WORDS[v])}
+                                    : t(PANE_WORDS[v]))}
                             </Text>
                         </Pressable>
                     );

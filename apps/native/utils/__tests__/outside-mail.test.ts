@@ -105,6 +105,8 @@ const server = vi.hoisted(() => ({
     /** Each forget asked (test 19): with what id, and its signal; and how my server answers it. */
     forgets: [] as Array<{ device: string; signal: AbortSignal | undefined }>,
     forgetAnswer: 'ok' as 'ok' | 'refused' | 'never' | 'deaf',
+    /** Slice S5 (#3347 review F2): my server's own `dmRequests` in its mailbox answer, when set; undefined, not said (an older server). */
+    dmRequests: undefined as undefined | boolean,
 }));
 
 /** What waits for `device` at the server: every held item it has not confirmed. */
@@ -136,7 +138,10 @@ vi.mock('../node-post', () => ({
         if (!device || !/^[0-9a-f]{32}$/.test(device)) return new Response(JSON.stringify({ error: 'No device.', code: 'bad_device' }), { status: 400 });
         server.devices.add(device);
         const outbox = server.outboxPages.length ? server.outboxPages.shift()! : { ticks: server.outbox, more: false };
-        return new Response(JSON.stringify({ items: servedTo(device).slice(0, 50), more: false, outbox: outbox.ticks, outboxMore: outbox.more }), { status: 200 });
+        return new Response(JSON.stringify({
+            items: servedTo(device).slice(0, 50), more: false, outbox: outbox.ticks, outboxMore: outbox.more,
+            ...(server.dmRequests === undefined ? {} : { dmRequests: server.dmRequests }),
+        }), { status: 200 });
     }),
     signedPost: vi.fn(async (_url: string, path: string, body: any, _identity: unknown, signal?: AbortSignal) => {
         server.calls.push(`POST ${path}`);
@@ -245,6 +250,7 @@ beforeEach(async () => {
     server.batches = []; server.refuse = null; server.signals = []; server.stallGet = false; server.stallSend = false;
     server.stop = null; server.seen = { confirm: 0, receipt: 0 }; server.stopped = false; server.deadline = null; server.receiptTries = [];
     server.devices = new Set(); server.got = new Map(); server.named = []; server.outboxPages = []; server.forgets = []; server.forgetAnswer = 'ok';
+    server.dmRequests = undefined;
     const s = sqlStore();
     sql = s.sql;
     blocked = new Set();
@@ -328,18 +334,25 @@ describe('3  the request gate, every case', () => {
         null, { state: 'request', theirLines: 0 }, { state: 'request', theirLines: 1 }, { state: 'open', theirLines: 0 }, { state: 'open', theirLines: 5 },
         { state: 'declined', theirLines: 1 },
     ];
-    /** The rule in words: blocked never; an open chat takes lines and changes to lines (X6); a stranger, one line, words only, through an open door. */
-    const expected = (kind: string, chat: typeof chats[number], doorOpen: boolean, isBlocked: boolean) => {
+    /**
+     * The rule in words: blocked never; an open chat takes lines and changes to lines (X6); someone let in (slice S3b) opens a
+     * chat with their first line, door or not, but never past a decline or a request already waiting; a stranger, one line,
+     * words only, through an open door.
+     */
+    const expected = (kind: string, chat: typeof chats[number], doorOpen: boolean, isBlocked: boolean, letIn: boolean) => {
         if (isBlocked) return 'drop';
         if (chat?.state === 'open') return kind === 'dm-line' ? 'line' : ['dm-delete', 'dm-edit', 'dm-reaction'].includes(kind) ? 'change' : 'drop';
         if (kind !== 'dm-line' || chat?.state === 'declined') return 'drop';
         if (chat?.state === 'request') return chat.theirLines === 0 ? 'request' : 'drop';
+        if (letIn) return 'line';
         return doorOpen ? 'request' : 'drop';
     };
-    for (const kind of kinds) for (const chat of chats) for (const doorOpen of [false, true]) for (const isBlocked of [false, true]) {
-        const want = expected(kind, chat, doorOpen, isBlocked);
-        it(`${kind}, chat ${chat ? `${chat.state}/${chat.theirLines}` : 'none'}, door ${doorOpen ? 'open' : 'closed'}${isBlocked ? ', blocked' : ''}: ${want}`, () => {
-            expect(gateIncoming({ kind, chat, doorOpen, blocked: isBlocked })).toBe(want);
+    for (const kind of kinds) for (const chat of chats) for (const doorOpen of [false, true]) for (const isBlocked of [false, true]) for (const letIn of [false, true]) {
+        const want = expected(kind, chat, doorOpen, isBlocked, letIn);
+        it(`${kind}, chat ${chat ? `${chat.state}/${chat.theirLines}` : 'none'}, door ${doorOpen ? 'open' : 'closed'}${isBlocked ? ', blocked' : ''}${letIn ? ', let in' : ''}: ${want}`, () => {
+            expect(gateIncoming({ kind, chat, doorOpen, blocked: isBlocked, letIn })).toBe(want);
+            // Left out, nobody is let in: the gate as before S3b.
+            if (!letIn) expect(gateIncoming({ kind, chat, doorOpen, blocked: isBlocked })).toBe(want);
         });
     }
     it('no voice, no photo, no delete, edit or reaction, ever, from someone not accepted (design §3.5)', () => {
@@ -378,6 +391,90 @@ describe('4  the gate through a round', () => {
         await heldLine(SOL, 'Thanks for accepting');
         expect(await syncOutsideMail(ctx)).toMatchObject({ written: 1 });
         expect(lineRows().map((r) => r.text)).toEqual(['May I ask about the bikes?', 'Thanks for accepting']);
+    });
+
+    it('let in once (S3b): door closed, the first line from someone let in opens a chat; asked only for a first line, never for the blocked', async () => {
+        const asked: string[] = [];
+        ctx.letIn = async (k) => { asked.push(k); return k === SOL.key || k === CY.key; };
+        await heldLine(SOL, 'Hi, we traded at the market');
+        expect(await syncOutsideMail(ctx)).toMatchObject({ written: 1, requests: 0, dropped: 0 });
+        expect(chatOf(SOL.key)).toMatchObject({ state: 'open' });
+        await heldLine(SOL, 'And again');
+        expect(await syncOutsideMail(ctx)).toMatchObject({ written: 1 });
+        // The chat is open now: not asked again. Someone blocked: never asked, dropped.
+        blocked.add(CY.key);
+        await heldLine(CY, 'Blocked, though let in');
+        expect(await syncOutsideMail(ctx)).toMatchObject({ dropped: 1, written: 0 });
+        expect(asked).toEqual([SOL.key]);
+        expect(chatOf(CY.key)).toBeUndefined();
+    });
+
+    it('let in once (S3b): someone not let in, door closed, is dropped as before; a declined chat stays declined', async () => {
+        ctx.letIn = async (k) => k === CY.key;
+        await heldLine(SOL, 'Hi, stranger here');
+        expect(await syncOutsideMail(ctx)).toMatchObject({ dropped: 1, written: 0, requests: 0 });
+        await setDoor(ctx.store, true);
+        await heldLine(CY, 'First');
+        await syncOutsideMail(ctx);
+        expect(chatOf(CY.key)).toMatchObject({ state: 'open' });
+        await ctx.store.decide(BEN.key, relayConversationId(BEN.key, CY.key), 'declined');
+        await heldLine(CY, 'After decline');
+        expect(await syncOutsideMail(ctx)).toMatchObject({ dropped: 1, written: 0 });
+    });
+
+    // Slice S5: a first line across from a member here (my own server's mark beside the item) meets this community's own
+    // rule, not the door: straight in where first messages arrive straight away, a request where requests are on, as my
+    // server says it in the same answer (`dmRequests`; not said, an older server: requests on, the strict side).
+    const fromMember = async (from: { seed: string; key: string }, text: string, mark: 'server' | 'envelope' = 'server') => {
+        const item: any = await heldLine(from, text);
+        if (mark === 'server') item.memberHere = true;
+        else item.envelope = { ...item.envelope, memberHere: true };   // the sending server's own claim: never counted
+        return item;
+    };
+    for (const [community, dmRequests, want] of [['a local community', false, 'written'], ['requests on', true, 'requests'], ['not said (an older server)', undefined, 'requests']] as const) {
+        it(`member here (S5), ${community}, door closed: their first line is ${want === 'written' ? 'straight in' : 'a request'}`, async () => {
+            server.dmRequests = dmRequests;
+            const asked: string[] = [];
+            ctx.unbarred = async (k) => { asked.push(k); return true; };
+            await fromMember(SOL, 'Hello from the garden group');
+            expect(await syncOutsideMail(ctx)).toMatchObject({ [want]: 1, dropped: 0 });
+            expect(chatOf(SOL.key)).toMatchObject({ state: want === 'requests' ? 'request' : 'open' });
+            expect(asked).toEqual([SOL.key]);
+        });
+    }
+
+    it('member here (S5): a block anywhere, an unreadable block list, or no block check at all: the door, as a stranger', async () => {
+        ctx.unbarred = async (k) => k !== SOL.key;
+        await fromMember(SOL, 'Blocked in another community I hold');
+        expect(await syncOutsideMail(ctx)).toMatchObject({ dropped: 1, written: 0, requests: 0 });
+        delete ctx.unbarred;
+        await fromMember(CY, 'No block check given');
+        expect(await syncOutsideMail(ctx)).toMatchObject({ dropped: 1, written: 0, requests: 0 });
+        // Blocked on the phone's own list: dropped before anything is asked.
+        const asked: string[] = [];
+        ctx.unbarred = async (k) => { asked.push(k); return true; };
+        blocked.add(ANA.key);
+        await fromMember(ANA, 'Blocked here');
+        expect(await syncOutsideMail(ctx)).toMatchObject({ dropped: 1, written: 0 });
+        expect(asked).toEqual([]);
+        expect(lineRows()).toEqual([]);
+    });
+
+    it("member here (S5): a mark inside the envelope (the sending server's claim) is no mark: door closed, dropped", async () => {
+        ctx.unbarred = async () => true;
+        await fromMember(SOL, 'Trust me, I am a member', 'envelope');
+        expect(await syncOutsideMail(ctx)).toMatchObject({ dropped: 1, written: 0, requests: 0 });
+        expect(chatOf(SOL.key)).toBeUndefined();
+    });
+
+    it('member here (S5): a chat I declined stays declined', async () => {
+        ctx.unbarred = async () => true;
+        await setDoor(ctx.store, true);
+        await heldLine(SOL, 'First, as a stranger');
+        await syncOutsideMail(ctx);
+        await ctx.store.decide(BEN.key, relayConversationId(BEN.key, SOL.key), 'declined');
+        await fromMember(SOL, 'Now as a member here');
+        expect(await syncOutsideMail(ctx)).toMatchObject({ dropped: 1, written: 0 });
     });
 
     it('declined, then blocked: nothing more from them is kept', async () => {

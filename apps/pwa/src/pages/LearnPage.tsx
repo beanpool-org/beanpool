@@ -28,7 +28,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
     KNOWLEDGE_LIMITS, KNOWLEDGE_NAMES, KNOWLEDGE_TAG_WORDS, KNOWLEDGE_THANK, LEARN_HOME_WORDS, LOCAL_COMMUNITY_SHEET, LOCAL_GUIDE_WORDS, formatCount, forumOn, isKnowledgeTopic,
-    knowledgeThankNote, knowledgeThankOffered, pinLive, t, tn, upperCase, type KnowledgeFront,
+    knowledgeThankNote, knowledgeThankOffered, ownKnowledgeSources, pinLive, t, tn, upperCase, type KnowledgeFront,
     type KnowledgeRow, type KnowledgeTopicPage,
 } from '@beanpool/core';
 import type { BeanPoolIdentity } from '../lib/identity';
@@ -556,7 +556,10 @@ function PageView({ id, preview, identity, samplePosts, onBack, onOpenProfile, o
 }) {
     const [state, setState] = useState<{ id: string; post: LearnPost | null } | 'failed' | null>(null);
     const [tries, setTries] = useState(0);
-    const [photo, setPhoto] = useState<{ index: number; trigger: HTMLElement | null } | null>(null);
+    const photosBoxRef = useRef<HTMLDivElement>(null);
+    const [photo, setPhoto] = useState<{ photos: string[]; index: number; trigger: HTMLElement | null } | null>(null);
+    // Photo URLs that failed to load on this page: hidden so the page never shows an empty box under "Where:".
+    const [failedPhotos, setFailedPhotos] = useState<ReadonlySet<string>>(() => new Set());
     const [reporting, setReporting] = useState(false);
     // Keeping it right (K5): this member's tap and the count it answered, "Still right" done, the out-of-date note being
     // written (null: the box is shut), the fix or edit form open with the page it opened on, a fix sent, and the node's last
@@ -570,13 +573,20 @@ function PageView({ id, preview, identity, samplePosts, onBack, onOpenProfile, o
     const [fixSent, setFixSent] = useState(false);
     const [busy, setBusy] = useState(false);
     const [refusal, setRefusal] = useState<string | null>(null);
+    // Which showing of a page this is, for what lands after it: an answer or a read that comes back once another page is open, this
+    // one is read again, or it is gone, is dropped, as this effect's own read is (review of #3353, N6).
+    const showing = useRef(0);
+    // The read after "photos changed" alone, numbered: an older one is dropped for a newer one, or for any answer shown since.
+    const reread = useRef(0);
     useEffect(() => {
         let live = true;
+        showing.current += 1;
         setState(null);
+        setPhoto(null); setFailedPhotos(new Set());
         setHelped(null); setStillRight(false); setMarking(null); setEditing(null); setRefusal(null);
         const read = preview ? Promise.resolve(samplePosts().find((p) => p.id === id) ?? null) : getLearnPost(id);
         read.then((post) => { if (live) setState({ id, post }); }, () => { if (live) setState('failed'); });
-        return () => { live = false; };
+        return () => { live = false; showing.current += 1; };
     }, [id, preview, tries]);
 
     const header = <Header title={upperCase(t(KNOWLEDGE_NAMES.kind))} label onBack={onBack} />;
@@ -585,25 +595,31 @@ function PageView({ id, preview, identity, samplePosts, onBack, onOpenProfile, o
      * whether the writer is a Local guide (only a read of the page by id does), so the page keeps what it knew rather than
      * reading a pressed tap as taken back or dropping the writer's badge.
      */
-    const showAnswer = (next: LearnPost) => setState((prev) => {
-        const was = prev && prev !== 'failed' ? prev.post?.knowledge : undefined;
-        const kept = {
-            ...(next.knowledge.helpedByMe === undefined && was?.helpedByMe !== undefined ? { helpedByMe: was.helpedByMe } : {}),
-            ...(next.knowledge.writerLocalGuide === undefined && was?.writerLocalGuide !== undefined ? { writerLocalGuide: was.writerLocalGuide } : {}),
-        };
-        return { id, post: Object.keys(kept).length ? { ...next, knowledge: { ...next.knowledge, ...kept } } : next };
-    });
+    const showAnswer = (next: LearnPost) => {
+        reread.current += 1;
+        setState((prev) => {
+            const was = prev && prev !== 'failed' ? prev.post?.knowledge : undefined;
+            const kept = {
+                ...(next.knowledge.helpedByMe === undefined && was?.helpedByMe !== undefined ? { helpedByMe: was.helpedByMe } : {}),
+                ...(next.knowledge.writerLocalGuide === undefined && was?.writerLocalGuide !== undefined ? { writerLocalGuide: was.writerLocalGuide } : {}),
+            };
+            return { id, post: Object.keys(kept).length ? { ...next, knowledge: { ...next.knowledge, ...kept } } : next };
+        });
+    };
     /** One action: the node's answer redraws the page; its refusal is shown in its own words, and nothing else changes. */
-    const act = async (go: () => Promise<unknown>, after?: () => void) => {
+    const act = async <A,>(go: () => Promise<A>, after?: (answer: A) => void) => {
         if (busy) return;
+        const here = showing.current;
         setBusy(true);
         setRefusal(null);
         try {
-            const answer = (await go()) as { post?: LearnPost } | undefined;
-            if (answer?.post?.knowledge) showAnswer(answer.post);
-            after?.();
+            const answer = await go();
+            if (showing.current !== here) return;
+            const post = (answer as { post?: LearnPost } | undefined)?.post;
+            if (post?.knowledge) showAnswer(post);
+            after?.(answer);
         } catch (e) {
-            setRefusal(learnRefusalText(e));
+            if (showing.current === here) setRefusal(learnRefusalText(e));
         } finally {
             setBusy(false);
         }
@@ -625,6 +641,18 @@ function PageView({ id, preview, identity, samplePosts, onBack, onOpenProfile, o
     const pinned = pinLive(post as never);
     // Only addresses the web's image allow-list lets through (lib/avatar.ts, PWA-2): a refused one is not drawn, never fetched.
     const photos = (post.photos ?? []).map((p) => (typeof p === 'string' ? resolveImageUrl(p) : null)).filter((p): p is string => !!p);
+    const shownPhotoEntries = photos
+        .map((src, origIndex) => ({ src, origIndex }))
+        .filter(({ src }) => !failedPhotos.has(src));
+    const shownPhotos = shownPhotoEntries.map((p) => p.src);
+    const markPhotoFailed = (src: string) => {
+        setFailedPhotos((prev) => {
+            if (prev.has(src)) return prev;
+            const next = new Set(prev);
+            next.add(src);
+            return next;
+        });
+    };
     const language = k.lang && k.lang !== shownLanguage() ? languageNameOf(k.lang) : null;
     const own = !!identity && post.authorPublicKey === identity.publicKey;
     // A preview names nobody and has nothing to report: it is Example Valley's.
@@ -648,10 +676,25 @@ function PageView({ id, preview, identity, samplePosts, onBack, onOpenProfile, o
                     </section>
                 ) : (
                     <LearnForm use={editing.use}
-                        initial={{ title: opened.title, body: opened.description, topic: opened.category, place: opened.knowledge.place ?? '', sources: opened.knowledge.sources, freeTags: opened.freeTags ?? [] }}
+                        initial={{ title: opened.title, body: opened.description, topic: opened.category, place: opened.knowledge.place ?? '', sources: ownKnowledgeSources(opened.knowledge.sources), freeTags: opened.freeTags ?? [] }}
+                        pagePhotos={fix ? [] : (opened.photos ?? []).filter((p): p is string => typeof p === 'string')}
                         onSend={async (input) => {
-                            if (fix) { await suggestLearnFix(opened, input); setFixSent(true); return; }
-                            const answer = await editLearnPage(opened, input);
+                            const here = showing.current;
+                            if (fix) { await suggestLearnFix(opened, input); if (showing.current === here) setFixSent(true); return; }
+                            let answer: { post?: LearnPost } | undefined;
+                            try {
+                                answer = await editLearnPage(opened, input);
+                            } catch (e) {
+                                // Another owner or admin changed the page's photos after this form opened: the page behind the form is
+                                // read again, so opening Edit again ("Open it again.") starts from the photos it has now. Only while that
+                                // page is still the one on screen, and unless a later read or a Save's answer showed it since.
+                                if ((e as { code?: unknown } | null)?.code === 'photos_changed' && showing.current === here) {
+                                    const mine = ++reread.current;
+                                    getLearnPost(id).then((p) => { if (p && showing.current === here && reread.current === mine) setState({ id, post: p }); }, () => {});
+                                }
+                                throw e;
+                            }
+                            if (showing.current !== here) return;
                             if (answer?.post?.knowledge) showAnswer(answer.post); else setTries((n) => n + 1);
                             setEditing(null);
                         }} />
@@ -682,13 +725,13 @@ function PageView({ id, preview, identity, samplePosts, onBack, onOpenProfile, o
                 <PostTagChips tags={[]} freeTags={post.freeTags} onPick={NO_LIBRARY_TAG} onPickFree={onTag} freeTagLabel={(tag) => t(KNOWLEDGE_TAG_WORDS.searchFor, { tag })} />
                 {!preview && identity && onOpenTopic && <ForumLinkedTopics kind="learn" id={post.id} heading={t(LINK_WORDS.fromForum)} onOpenTopic={onOpenTopic} />}
 
-                {photos.length > 0 && (
-                    <div data-testid="learn-post-photos" className="flex flex-col gap-2">
-                        {photos.map((src, i) => (
-                            <button key={`${i}-${src}`} type="button" onClick={(e) => setPhoto({ index: i, trigger: e.currentTarget })}
-                                aria-label={t('View enlarged photo {n} of {total}: {title}', { n: i + 1, total: photos.length, title: post.title })}
+                {shownPhotoEntries.length > 0 && (
+                    <div ref={photosBoxRef} data-testid="learn-post-photos" className="flex flex-col gap-2">
+                        {shownPhotoEntries.map(({ src, origIndex }, i) => (
+                            <button key={`${origIndex}-${src}`} type="button" onClick={(e) => setPhoto({ photos: shownPhotos, index: i, trigger: e.currentTarget })}
+                                aria-label={t('View enlarged photo {n} of {total}: {title}', { n: i + 1, total: shownPhotoEntries.length, title: post.title })}
                                 className="p-0 border-0 bg-transparent cursor-pointer rounded-xl overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-ink-learn">
-                                <img src={src} alt="" loading="lazy" className="w-full aspect-[4/3] object-cover" />
+                                <img src={src} alt="" loading="lazy" onError={() => markPhotoFailed(src)} className="w-full aspect-[4/3] object-cover" />
                             </button>
                         ))}
                     </div>
@@ -754,7 +797,7 @@ function PageView({ id, preview, identity, samplePosts, onBack, onOpenProfile, o
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                         {acts.helped && (
                             <button type="button" data-testid="learn-post-helped" aria-pressed={helpedMine} disabled={busy}
-                                onClick={() => void act(() => markLearnHelped(post.id, !helpedMine).then((h) => setHelped({ n: h.helped, mine: h.helpedByMe })))}
+                                onClick={() => void act(() => markLearnHelped(post.id, !helpedMine), (h) => setHelped({ n: h.helped, mine: h.helpedByMe }))}
                                 className={`${TOOL} ${helpedMine ? '!bg-bp-chip-learn-tint !text-bp-chip-learn-ink !border-bp-ink-learn' : ''}`}>
                                 {helpedMine ? t('👍 Helped ✓') : t('👍 This helped')}
                             </button>
@@ -805,7 +848,27 @@ function PageView({ id, preview, identity, samplePosts, onBack, onOpenProfile, o
                     </button>
                 )}
             </article>
-            {photo && <ImageLightbox isOpen photos={photos} initialIndex={photo.index} title={post.title} triggerElement={photo.trigger} onClose={() => setPhoto(null)} />}
+            {photo && (
+                <ImageLightbox
+                    isOpen
+                    photos={photo.photos}
+                    initialIndex={photo.index}
+                    title={post.title}
+                    triggerElement={photo.trigger}
+                    onClose={() => {
+                        const trigger = photo.trigger;
+                        setPhoto(null);
+                        if (!trigger?.isConnected) {
+                            requestAnimationFrame(() => {
+                                const fallback =
+                                    photosBoxRef.current?.querySelector<HTMLElement>('button') ??
+                                    document.querySelector<HTMLElement>('[data-testid="learn-back"]');
+                                fallback?.focus();
+                            });
+                        }
+                    }}
+                />
+            )}
             {reporting && identity && (
                 <ReportModal isOpen onClose={() => setReporting(false)} reporterPubkey={identity.publicKey} targetPubkey={post.authorPublicKey}
                     targetName={post.authorCallsign} targetPostId={post.id} onReported={() => setReporting(false)} />

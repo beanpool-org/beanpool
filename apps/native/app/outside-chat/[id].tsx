@@ -8,6 +8,11 @@
  * In an open chat a tap on a line offers the chat's reactions and, on a line of mine, Edit message and Delete message (X6:
  * each a sealed item of its own, utils/outside-mail.ts sendOutsideChange). A tap on a line of theirs offers Report message in
  * every state of the chat, a request's included (design §3.5: Accept, Decline, Report): core outsideLineActions, the web's rule.
+ *
+ * `community` (slice S4, scratch/fable-design/DESIGN-no-switch-messaging-fable.md §3): the chat is kept in the file of
+ * another community this phone holds. It opens there with no switch: read, answered and fetched in that community's file
+ * and through its server only (utils/outside-chat-live.ts outsideContext), its copy held open in place while this screen
+ * is up (db.ts enterChatInPlace ... leaveChatInPlace). Without it, the community in use's, as before.
  */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { View, Text, StyleSheet, Pressable, TextInput, FlatList, DeviceEventEmitter } from 'react-native';
@@ -16,21 +21,22 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams, useFocusEffect } from 'expo-router';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import {
-    OUTSIDE_LINE_TEXT_MAX, OUTSIDE_REACTIONS, OUTSIDE_WRITES_STAY_THERE, outsideLineActions, outsideLineShown, outsideLineWords, t, type OutsideChange, type OutsideChangeKind,
+    ACROSS_FIRST_LINE_NOTE, OUTSIDE_LINE_TEXT_MAX, OUTSIDE_REACTIONS, OUTSIDE_WRITES_STAY_THERE, acrossFirstLineNoteUnder, outsideLineActions, outsideLineShown, outsideLineWords, t,
+    type OutsideChange, type OutsideChangeKind,
 } from '@beanpool/core';
 import { Alert } from '../../utils/keyboard-alert';
 import { useTheme, useStyles } from '../ThemeContext';
-import { blockUser } from '../../utils/blocklist';
-import { OutsideMailError, reportOutsideLine, sendFromBox, sendOutsideChange } from '../../utils/outside-mail';
+import { enterChatInPlace, leaveChatInPlace } from '../../utils/db';
+import { OutsideMailError, heldReceiptsOn, outsideQuiet, reportOutsideLine, sendFromBox, sendOutsideChange, setOutsideQuiet } from '../../utils/outside-mail';
 import { reportedAlertBody } from '../../utils/reportReasons';
 import { ReportMessageSheet } from '../../components/ReportMessageSheet';
-import { OUTSIDE_CHATS_UPDATED, OUTSIDE_SEND_MS, outsideContext, outsideErrorWords, syncOutsideMailNow } from '../../utils/outside-chat-live';
+import { blockFromAcross, OUTSIDE_CHATS_UPDATED, OUTSIDE_SEND_MS, outsideContext, outsideErrorWords, syncOutsideMailNow } from '../../utils/outside-chat-live';
 import type { OutsideChat, OutsideLine, OutsideLineState } from '../../utils/outside-chat-store';
 import { useScreenKeyboardOffset } from '../../components/useScreenKeyboardOffset';
 import { twoParagraphs } from '../../utils/alert-words';
 
-/** Core's sentence, the web's too (@beanpool/core outside-devices.ts). */
-const LINES = { writesStayThere: OUTSIDE_WRITES_STAY_THERE };
+/** Core's sentences, the web's too (@beanpool/core outside-devices.ts, message-path.ts). */
+const LINES = { writesStayThere: OUTSIDE_WRITES_STAY_THERE, firstLineNote: ACROSS_FIRST_LINE_NOTE };
 
 /** How often an open chat asks for what waits, while it is on screen. */
 const POLL_MS = 15_000;
@@ -48,7 +54,9 @@ function outsideLineStateWords(state: OutsideLineState | null): string | null {
 }
 
 export default function OutsideChatScreen() {
-    const { id } = useLocalSearchParams<{ id: string }>();
+    const { id, community } = useLocalSearchParams<{ id: string; community?: string }>();
+    // The community whose file carries this chat, when not the one in use (slice S4): every read, write and round names it.
+    const where = typeof community === 'string' && community ? community : null;
     const { colors } = useTheme();
     // The screen's top in the window, for the KeyboardAvoidingView (an iPhone sheet starts ~50 pt down: utils/screen-keyboard-offset).
     const screenKeyboard = useScreenKeyboardOffset();
@@ -65,17 +73,30 @@ export default function OutsideChatScreen() {
     const [editing, setEditing] = useState<OutsideLine | null>(null);
     // What was typed in the box when an edit began: set aside, and back in the box after Save or Cancel, never lost.
     const [typedAside, setTypedAside] = useState('');
+    // The across mute (slice S4): their lines ring nothing, as this phone keeps it and my server was told.
+    const [quiet, setQuiet] = useState(false);
     const listRef = useRef<FlatList<OutsideLine>>(null);
 
+    // Held open in place for as long as this screen is up, before its first read (slice S4); closed as it goes.
+    useEffect(() => {
+        if (!where) return;
+        enterChatInPlace(where);
+        return () => { void leaveChatInPlace(where); };
+    }, [where]);
+
     const load = useCallback(async () => {
-        const ctx = await outsideContext();
+        const ctx = await outsideContext(where);
         if (!ctx || !id) { setChat(null); return; }
         setMe(ctx.identity.publicKey);
         const c = await ctx.store.chat(ctx.identity.publicKey, String(id)).catch(() => null);
         setChat(c);
         setLines(c ? await ctx.store.lines(c.id).catch(() => []) : []);
         setChanges(c ? await ctx.store.changes(c.id).catch(() => []) : []);
-    }, [id]);
+        setQuiet(c ? await outsideQuiet(ctx.store, ctx.identity.publicKey, c.peerKey).catch(() => false) : false);
+        // Opened: a chat whose first line the member-here mark let in straight away lets its held receipts go (core
+        // outsideHeldReceipts); a request opened still holds them ("They will not know you saw this unless you accept").
+        if (c) await heldReceiptsOn(ctx, c.id, 'open').catch(() => null);
+    }, [id, where]);
 
     useEffect(() => {
         void load();
@@ -84,14 +105,14 @@ export default function OutsideChatScreen() {
     }, [load]);
 
     useFocusEffect(useCallback(() => {
-        void syncOutsideMailNow().then(load);
-        const timer = setInterval(() => { void syncOutsideMailNow().then(load); }, POLL_MS);
+        void syncOutsideMailNow(undefined, where).then(load);
+        const timer = setInterval(() => { void syncOutsideMailNow(undefined, where).then(load); }, POLL_MS);
         return () => clearInterval(timer);
-    }, [load]));
+    }, [load, where]));
 
     /** An edit, a reaction or a delete of a line, applied here at once and sent (X6); my server's words if it says no. */
     const change = async (c: { kind: OutsideChangeKind; lineId: string; text?: string; emoji?: string }): Promise<boolean> => {
-        const ctx = await outsideContext();
+        const ctx = await outsideContext(where);
         if (!ctx || !chat) return false;
         try {
             await sendOutsideChange(ctx, chat.id, c);
@@ -129,7 +150,7 @@ export default function OutsideChatScreen() {
                 if (await change({ kind: 'dm-edit', lineId: editing.id, text: words })) stopEditing();
                 return;
             }
-            const ctx = await outsideContext();
+            const ctx = await outsideContext(where);
             if (!ctx) return;
             // The box empties once the line is kept here, and the line shows at once (Sending…), never before: a send that fails
             // before that leaves the words in the box. Its own deadline: a send my server never answers leaves the line
@@ -146,11 +167,24 @@ export default function OutsideChatScreen() {
     };
 
     const decide = async (state: 'open' | 'declined') => {
-        const ctx = await outsideContext();
+        const ctx = await outsideContext(where);
         if (!ctx || !chat) return;
         await ctx.store.decide(ctx.identity.publicKey, chat.id, state);
+        await heldReceiptsOn(ctx, chat.id, state === 'open' ? 'accept' : 'decline').catch(() => null);
         if (state === 'declined') { router.back(); return; }
         await load();
+    };
+
+    /** Their lines ring nothing, or ring again: my server told first, then kept here (utils/outside-mail.ts setOutsideQuiet). */
+    const toggleQuiet = async () => {
+        const ctx = await outsideContext(where);
+        if (!ctx || !chat) return;
+        try {
+            await setOutsideQuiet(ctx, chat.peerKey, !quiet);
+            setQuiet(!quiet);
+        } catch (e) {
+            Alert.alert(t('Not sent'), e instanceof OutsideMailError && e.message && !/^HTTP \d+$/.test(e.message) ? e.message : t('That did not go through. Please try again.'));
+        }
     };
 
     const block = () => {
@@ -160,8 +194,11 @@ export default function OutsideChatScreen() {
             { text: t('Cancel'), style: 'cancel' },
             {
                 text: t('Block'), style: 'destructive', onPress: async () => {
-                    await blockUser(chat.peerKey);
-                    const ctx = await outsideContext();
+                    // Blocked for the account, and told to the community that carries this chat, in place or not: its mailbox is
+                    // the one that holds and rings their lines (#3310 r3 review F1).
+                    await blockFromAcross(where, chat.peerKey);
+                    const ctx = await outsideContext(where);
+                    if (ctx) await heldReceiptsOn(ctx, chat.id, 'block').catch(() => null);
                     if (ctx) await ctx.store.decide(ctx.identity.publicKey, chat.id, 'declined');
                     router.back();
                 },
@@ -172,11 +209,12 @@ export default function OutsideChatScreen() {
     // Report on a line from another community always blocks its sender (the sheet says so). The line goes to my community's
     // moderators with its sender's signatures; their community is told, never who reported. The sheet stays until OK.
     const submitReport = async (reason: string) => {
-        const ctx = await outsideContext();
+        const ctx = await outsideContext(where);
         if (!reporting || !chat || !ctx) return;
         try {
             await reportOutsideLine(ctx, reporting.id, reason);
-            await blockUser(chat.peerKey).catch(() => false);
+            await blockFromAcross(where, chat.peerKey);
+            await heldReceiptsOn(ctx, chat.id, 'block').catch(() => null);
             await ctx.store.decide(ctx.identity.publicKey, chat.id, 'declined');
             Alert.alert(t('Reported'), reportedAlertBody(undefined, reason), [{ text: t('OK'), onPress: () => { setReporting(null); router.back(); } }]);
         } catch (e) {
@@ -203,6 +241,7 @@ export default function OutsideChatScreen() {
         mineText: { fontSize: 15, lineHeight: 21, color: colors.text.onAccent },
         theirsText: { fontSize: 15, lineHeight: 21, color: colors.text.body },
         tick: { fontSize: 12, marginTop: 2, alignSelf: 'flex-end', color: colors.text.onAccent, opacity: 0.85 },
+        firstLineNote: { fontSize: 13, lineHeight: 18, marginTop: 4, alignSelf: 'flex-end', maxWidth: '85%', textAlign: 'right', color: colors.text.secondary },
         request: { margin: 12, padding: 14, borderRadius: 14, backgroundColor: colors.surface.card, borderWidth: 1, borderColor: colors.border.default, gap: 10 },
         requestText: { fontSize: 14, lineHeight: 20, color: colors.text.body },
         actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
@@ -231,6 +270,8 @@ export default function OutsideChatScreen() {
 
     if (chat === undefined) return <SafeAreaView style={styles.safeArea} />;
     const name = chat?.peerName ?? t('Someone in another community');
+    // The line the note goes under (core acrossFirstLineNoteUnder): my first, while no line of theirs is here.
+    const noteUnder = chat && me ? acrossFirstLineNoteUnder(lines, me, chat.restored) : null;
 
     return (
         <SafeAreaView style={styles.safeArea} testID="outside-chat" onLayout={screenKeyboard.onScreenLayout}>
@@ -249,6 +290,12 @@ export default function OutsideChatScreen() {
                             </Text>
                         )}
                     </View>
+                    {chat && chat.state === 'open' && (
+                        <Pressable style={styles.backBtn} onPress={() => void toggleQuiet()} accessibilityRole="button" testID="outside-chat-quiet"
+                            accessibilityLabel={quiet ? t('Unmute') : t('Mute notifications')} accessibilityState={{ selected: quiet }}>
+                            <MaterialCommunityIcons name={quiet ? 'bell-off-outline' : 'bell-outline'} size={22} color={colors.text.secondary} />
+                        </Pressable>
+                    )}
                     {chat && chat.state !== 'request' && (
                         <Pressable style={styles.backBtn} onPress={block} accessibilityRole="button" accessibilityLabel={t('Block {name}', { name })}>
                             <MaterialCommunityIcons name="account-cancel-outline" size={22} color={colors.text.secondary} />
@@ -357,6 +404,8 @@ export default function OutsideChatScreen() {
                                         {tick && <Text style={styles.tick} testID="outside-line-state">{tick}</Text>}
                                         {why && <Text style={styles.tick} testID="outside-line-why">{why}</Text>}
                                     </Pressable>
+                                    {/* Under my first line while they have written nothing here (slice S5 part 2: core acrossFirstLineNoteUnder). */}
+                                    {item.id === noteUnder && <Text style={styles.firstLineNote} testID="outside-first-line-note">{t(LINES.firstLineNote)}</Text>}
                                     {reactions}
                                     {actions}
                                 </View>

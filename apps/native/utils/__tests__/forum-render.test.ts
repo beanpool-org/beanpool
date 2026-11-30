@@ -56,15 +56,23 @@ const nav = vi.hoisted(() => ({ pushed: [] as unknown[], back: 0, under: true, p
 // A screen focused again (the member came back to the tab, a screen on top of it closed): `refocus()` runs each focus effect
 // again, as expo-router does, its last undo first.
 const focus = vi.hoisted(() => new Set<() => void>());
+// The same, in two steps the stack runs as two renders: a screen covered (`covered`: each focus effect's undo), then shown again
+// (`shownAgain`: each effect once more).
+const stack = vi.hoisted(() => ({ covered: new Set<() => void>(), shownAgain: new Set<() => void>() }));
 vi.mock('expo-router', () => ({
     router: { push: (to: unknown) => { nav.pushed.push(to); }, back: () => { nav.back += 1; }, replace: (to: unknown) => { nav.pushed.push(to); }, canGoBack: () => nav.under },
     useLocalSearchParams: () => nav.params,
     useFocusEffect: (effect: () => void | (() => void)) => {
         useEffect(() => {
             let undo = effect();
+            let hidden = false;
             const again = () => { if (typeof undo === 'function') undo(); undo = effect(); };
+            const cover = () => { if (hidden) return; hidden = true; if (typeof undo === 'function') undo(); undo = undefined; };
+            const show = () => { if (!hidden) return; hidden = false; undo = effect(); };
             focus.add(again);
-            return () => { focus.delete(again); if (typeof undo === 'function') undo(); };
+            stack.covered.add(cover);
+            stack.shownAgain.add(show);
+            return () => { focus.delete(again); stack.covered.delete(cover); stack.shownAgain.delete(show); if (typeof undo === 'function') undo(); };
         }, [effect]);
     },
 }));
@@ -135,6 +143,8 @@ vi.mock('../../app/NodeStatusContext', () => ({ useNodeStatus: () => ({ recheck:
 vi.mock('../../components/ReportMessageSheet', () => ({ ReportMessageSheet: () => null }));
 
 const ME = 'm'.repeat(64);
+const MUTE = 'Mute this topic';
+const UNMUTE = 'Unmute this topic';
 const ANA = 'a'.repeat(64);
 // No connection: what utils/forum.ts throws with no answer (forumRefusal), no words of its own, so the screen says its line. `refused`:
 // the node's sentence, as forumRefusal hands it on.
@@ -162,6 +172,14 @@ vi.mock('../forum', () => ({
     reportForumPost: vi.fn(), markForumTold: vi.fn(), startForumTopic: vi.fn(async () => ({ topic: { id: 't9' }, post: {} })),
     keptForumDraft: vi.fn(async () => node.draft),
     keepForumDraft: vi.fn(async () => {}),
+}));
+
+// A topic followed may bring a named line under the bell (slice N2b): whether it shows is core's rule through this phone's
+// record (utils/notification-permission.ts offerNamedLine, its own table in notify-named-lines.test.ts), answered here.
+const notifyAsk = vi.hoisted(() => ({ offer: false, offered: [] as string[], turnOns: 0 }));
+vi.mock('../notification-permission', () => ({
+    offerNamedLine: vi.fn(async (kind: string) => { notifyAsk.offered.push(kind); return notifyAsk.offer; }),
+    turnOnNotifications: vi.fn(async () => { notifyAsk.turnOns++; return 'granted'; }),
 }));
 
 import { ForumPane } from '../../components/forum/ForumPane';
@@ -256,6 +274,8 @@ beforeEach(() => {
     document.body.innerHTML = '';
     // An earlier case's screens are never focused again (their roots are left, not unmounted).
     focus.clear();
+    stack.covered.clear();
+    stack.shownAgain.clear();
     nav.pushed = [];
     nav.back = 0;
     nav.under = true;
@@ -265,7 +285,145 @@ beforeEach(() => {
     picker.asked = 0;
     composerCalls.length = 0;
     Object.assign(worldwide, { joined: false, opened: [], answer: 'switched' });
+    Object.assign(notifyAsk, { offer: false, offered: [], turnOns: 0 });
     vi.clearAllMocks();
+});
+
+// Slice N2b (DESIGN-notify-and-backup-asks-fable-amend2.md §12.3): following a topic is the member's own act, and the moment for
+// "Hear when someone replies here." [Tell me] under the bell, while the topic stays followed. Leaving is its no.
+describe.each(LOOKS)('following a topic in %s (%s): the named line under the bell (slice N2b)', (_name, set) => {
+    /** The bell's tap as the node answers it: the follow saved, and the topic read again with it. */
+    async function follow(host: HTMLElement, to: 'following' | null) {
+        const forum = await import('../forum');
+        vi.mocked(forum.followForumTopic).mockImplementationOnce(async () => {
+            node.topic = { ...node.topic, topic: { ...node.topic.topic, follow: to } };
+            return to;
+        });
+        await press(byId(host, 'forum-follow'));
+        await act(async () => {});
+        await act(async () => {});
+    }
+    const unfollowed = () => { node.topic = { ...TOPIC, topic: { ...TOPIC.topic, follow: null } }; };
+
+    it('the bell followed: "Hear when someone replies here." under it, in readable ink; Tell me turns them on and says so', async () => {
+        unfollowed();
+        notifyAsk.offer = true;
+        const host = await render(set, ForumTopicScreen);
+        expect(byId(host, 'forum-follow-line')).toBeNull();
+        await follow(host, 'following');
+        expect(notifyAsk.offered).toEqual(['follow']);
+        const line = byId(host, 'forum-follow-line');
+        expect(words(byId(line, 'notify-line'))).toContain('Hear when someone replies here.');
+        expect(words(byId(line, 'notify-line-tell-me'))).toBe('Tell me');
+        // Under the bell: after the head row, before the topic's words.
+        expect(!!(byId(host, 'forum-follow').compareDocumentPosition(line) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true);
+        expect(!!(line.compareDocumentPosition(byId(host, 'forum-topic-title')) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true);
+        expectReadable(host, set);
+        await press(byId(host, 'notify-line-tell-me'));
+        await act(async () => {});
+        expect(notifyAsk.turnOns).toBe(1);
+        expect(words(byId(host, 'notify-line-done'))).toBe("You'll hear when someone replies here.");
+    });
+
+    it('a closed topic: the follow saves but nothing offers to tell of replies that can never come', async () => {
+        node.topic = { ...TOPIC, topic: { ...TOPIC.topic, follow: null, closed: '2026-11-20T00:00:00.000Z' } };
+        notifyAsk.offer = true;
+        const host = await render(set, ForumTopicScreen);
+        await follow(host, 'following');
+        expect(notifyAsk.offered).toEqual([]);
+        expect(byId(host, 'forum-follow-line')).toBeNull();
+    });
+
+    // Review of #3339: the node refuses a reply in an archived section (forum.ts sectionRow.archived_at) and from a group's
+    // observer (assertWritesIn), though the topic itself is open; the topic's own read says so (canReply, sectionArchived).
+    for (const [why, over] of [
+        ['its section archived', { canReply: false, sectionArchived: true }],
+        ["a section this member only reads (a group's observer)", { canReply: false, sectionArchived: false }],
+    ] as const) {
+        it(`an open topic in ${why}: the follow saves but nothing offers to tell of replies that can never come`, async () => {
+            node.topic = { ...TOPIC, topic: { ...TOPIC.topic, follow: null, ...over } };
+            notifyAsk.offer = true;
+            const host = await render(set, ForumTopicScreen);
+            await follow(host, 'following');
+            expect(notifyAsk.offered).toEqual([]);
+            expect(byId(host, 'forum-follow-line')).toBeNull();
+        });
+    }
+
+    // N2b notes (#3348): the follow saved, then the read again fails (no connection): the bell and its line follow the save's
+    // own answer, never the topic as it read before the save. Mute is the same save.
+    it('the follow saved but the read after it fails: the bell shows it followed, and the line comes', async () => {
+        unfollowed();
+        notifyAsk.offer = true;
+        const host = await render(set, ForumTopicScreen);
+        expect(byId(host, 'forum-follow').getAttribute('aria-selected')).toBe('false');
+        const forum = await import('../forum');
+        vi.mocked(forum.followForumTopic).mockImplementationOnce(async () => { node.offline = true; return 'following'; });
+        await press(byId(host, 'forum-follow'));
+        await act(async () => {});
+        await act(async () => {});
+        expect(vi.mocked(forum.getForumTopic).mock.results.length).toBeGreaterThan(1);
+        expect(byId(host, 'forum-follow').getAttribute('aria-selected')).toBe('true');
+        expect(words(byId(byId(host, 'forum-follow-line'), 'notify-line'))).toContain('Hear when someone replies here.');
+    });
+
+    it('Mute saved but the read after it fails: the bell shows it muted', async () => {
+        unfollowed();
+        const host = await render(set, ForumTopicScreen);
+        const forum = await import('../forum');
+        vi.mocked(forum.followForumTopic).mockImplementationOnce(async () => { node.offline = true; return 'muted'; });
+        await press(byId(host, 'forum-topic-menu'));
+        await press(Array.from(byId(host, 'forum-menu').querySelectorAll('button')).find((b) => words(b) === MUTE)!);
+        await act(async () => {});
+        await press(byId(host, 'forum-topic-menu'));
+        expect(Array.from(byId(host, 'forum-menu').querySelectorAll('button')).map(words)).toContain(UNMUTE);
+    });
+
+    it("the rule says no (a day already taken, the phone's no, allowed already): the follow saves and no line shows", async () => {
+        unfollowed();
+        const host = await render(set, ForumTopicScreen);
+        await follow(host, 'following');
+        expect(notifyAsk.offered).toEqual(['follow']);
+        expect(byId(host, 'forum-follow-line')).toBeNull();
+        expect(byId(host, 'notify-line')).toBeNull();
+    });
+
+    it('unfollowing asks nothing, and takes a line already shown away', async () => {
+        unfollowed();
+        notifyAsk.offer = true;
+        const host = await render(set, ForumTopicScreen);
+        await follow(host, 'following');
+        expect(byId(host, 'forum-follow-line')).toBeTruthy();
+        await follow(host, null);
+        expect(notifyAsk.offered).toEqual(['follow']);
+        expect(byId(host, 'forum-follow-line')).toBeNull();
+    });
+
+    it('a follow the node refuses brings no line', async () => {
+        unfollowed();
+        notifyAsk.offer = true;
+        const host = await render(set, ForumTopicScreen);
+        const forum = await import('../forum');
+        vi.mocked(forum.followForumTopic).mockRejectedValueOnce(new Error('Not saved.'));
+        await press(byId(host, 'forum-follow'));
+        await act(async () => {});
+        expect(notifyAsk.offered).toEqual([]);
+        expect(byId(host, 'forum-follow-line')).toBeNull();
+    });
+
+    it('a screen opened over the topic and back: the follow line is gone, and the bell asks nothing more', async () => {
+        unfollowed();
+        notifyAsk.offer = true;
+        const host = await render(set, ForumTopicScreen);
+        await follow(host, 'following');
+        expect(byId(host, 'forum-follow-line')).toBeTruthy();
+        await act(async () => { for (const cover of [...stack.covered]) cover(); });
+        expect(byId(host, 'forum-follow-line')).toBeNull();
+        await act(async () => { for (const show of [...stack.shownAgain]) show(); });
+        await act(async () => {});
+        expect(byId(host, 'forum-follow-line')).toBeNull();
+        expect(notifyAsk.offered).toEqual(['follow']);
+    });
 });
 
 describe.each(LOOKS)('the forum list in %s (%s)', (_name, set) => {
@@ -381,6 +539,48 @@ describe.each(LOOKS)('a topic in %s (%s)', (_name, set) => {
         expect(words(byId(host, 'forum-closed'))).toBe('This topic is closed, so it takes no new replies.');
         expect(byId(host, 'forum-reply-box')).toBeNull();
         expectReadable(host, set);
+    });
+
+    it("an open topic in an archived section says it is closed and takes no reply, as the node refuses one", async () => {
+        node.topic = { ...TOPIC, topic: { ...TOPIC.topic, canReply: false, sectionArchived: true } };
+        const host = await render(set, ForumTopicScreen);
+        expect(words(byId(host, 'forum-closed'))).toBe('This topic is closed, so it takes no new replies.');
+        expect(byId(host, 'forum-reply')).toBeNull();
+        expect(byId(host, 'forum-reads-only')).toBeNull();
+        await press(byId(host, 'forum-post-menu-2'));
+        expect(Array.from(byId(host, 'forum-menu').querySelectorAll('button')).map(words)).not.toContain('Reply');
+        expectReadable(host, set);
+    });
+
+    it("a group's section this member reads but doesn't write in: the node's own line, no reply box, no Reply", async () => {
+        node.topic = { ...TOPIC, topic: { ...TOPIC.topic, canReply: false, sectionArchived: false } };
+        const host = await render(set, ForumTopicScreen);
+        expect(words(byId(host, 'forum-reads-only'))).toBe('Only this group’s convenors and members write here. You can read it.');
+        expect(byId(host, 'forum-closed')).toBeNull();
+        expect(byId(host, 'forum-reply')).toBeNull();
+        await press(byId(host, 'forum-post-menu-2'));
+        expect(Array.from(byId(host, 'forum-menu').querySelectorAll('button')).map(words)).not.toContain('Reply');
+        expectReadable(host, set);
+    });
+
+    it('the node says a reply goes (canReply): the box, as before', async () => {
+        node.topic = { ...TOPIC, topic: { ...TOPIC.topic, canReply: true, sectionArchived: false } };
+        const host = await render(set, ForumTopicScreen);
+        expect(byId(host, 'forum-reply')).not.toBeNull();
+        expect(byId(host, 'forum-closed')).toBeNull();
+        expect(byId(host, 'forum-reads-only')).toBeNull();
+    });
+
+    // Review of #3345: the topic's own read decides archived, never the front's section list. A front kept from before the section
+    // was unarchived must not hide the box over the node's fresh answer while the fresh front is still on its way.
+    it('a kept front from before an unarchive, the fresh front still out: the topic read says a reply goes, so the box shows', async () => {
+        node.kept = { front: { ...FRONT, sections: SECTIONS.map((x) => (x.id === 'skills' ? { ...x, archived: true } : x)) }, list: null, topic: null };
+        node.topic = { ...TOPIC, topic: { ...TOPIC.topic, canReply: true, sectionArchived: false } };
+        const forum = await import('../forum');
+        vi.mocked(forum.getForumFront).mockImplementationOnce(() => new Promise(() => { /* still on its way */ }));
+        const host = await render(set, ForumTopicScreen);
+        expect(byId(host, 'forum-reply')).not.toBeNull();
+        expect(byId(host, 'forum-closed')).toBeNull();
     });
 
     it('with no connection, the kept topic draws as it was last read', async () => {

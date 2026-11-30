@@ -12,9 +12,13 @@
  * exists ({@link pushPlace}): an iPhone outside the Home Screen, a browser with no push, a private window, a page reached
  * over http, notifications blocked. The waiting page's own 5-minute check and the 30-day invite carry the yes either way.
  */
-import { t, verifyPushNotice, word } from '@beanpool/core';
-import { sendSignedAt, signedFetchAt } from './api';
-import { refuseIfNodeTooOld } from './node-version-gate';
+import {
+    markNotifyAsk, notifyAskRecordFrom, notifyAsks, notifyBrowserOutcome, notifyBrowserPhone, notifyBrowserPrompter, notifyJoinStep, notifyOutcomeEvent, t,
+    verifyPushNotice, word, type NotifyAskEvent, type NotifyAskRecord, type NotifyAskSurface, type NotifyBrowser, type NotifyBrowserResult,
+    type NotifyJoinPath, type NotifyLineKind, type NotifyPhone, type NotifyPrompter,
+} from '@beanpool/core';
+import { getNodeApiUrl, sendSignedAt, signedFetchAt } from './api';
+import { isNodeTooOldError, refuseIfNodeTooOld } from './node-version-gate';
 import type { BeanPoolIdentity } from './identity';
 import { APP_STORE_URL, PLAY_URL } from './peek';
 
@@ -43,12 +47,24 @@ export const TELL_ME_WORDS = {
 
 export const FORGED_NOTICE_LINE = TELL_ME_WORDS.forged;
 
-/** The phone's "Turn on notifications?" words, word for word (apps/native utils/notification-permission.ts), for a member's tap. */
-export const NOTIFICATION_CARD_WORDS = {
-    title: word('Turn on notifications?'),
-    body: word('So you hear when someone answers you, messages you, or asks to join. Nothing else.'),
-    turnOn: word('Turn on'),
-    notNow: word('Not now'),
+/** Plain sentences for each failure after notifications are allowed: browser-side vs community-side vs each node refusal code. */
+export const WEB_PUSH_FAILURE_WORDS = {
+    browser: word("This browser couldn't set up notifications. Some browsers, such as Brave, keep push switched off in their own settings, or you can try another browser."),
+    key: word("This community couldn't provide its notification key. Try again in a moment."),
+    nodeTooOld: word("This community's server needs an update before it can send browser notifications."),
+    nodeUnreachable: word("This community couldn't be reached right now. Try again in a moment."),
+    network: word("Couldn't reach this community to save your notification request. Try again in a moment."),
+    rateLimited: word('Too many new browsers for this account today. Try again tomorrow.'),
+    standby: word("This server is a standby copy of the community, so it can't turn on browser notifications. Try again at the community's main address."),
+    noSealKey: word("This community can't save browser notifications right now. Try again in a moment."),
+    noKey: word("This community can't send browser notifications right now. Try again in a moment."),
+    noOpenRequest: word('Only members, or people with an open request to join, can turn on notifications here.'),
+    featureOff: word("This community isn't taking notification requests right now."),
+    badSubscription: word("This community couldn't accept this browser's notification subscription."),
+    badHost: word("This community's address couldn't be used for notifications."),
+    badRequest: word("This community couldn't accept this notification request."),
+    unsigned: word("This community couldn't verify your account for this request. Reload the page and try again."),
+    fallback: word("This community couldn't take the request. Try again in a moment."),
 } as const;
 
 /** Where this browser stands for push, by feature tests in the design's order (§2.4). */
@@ -180,9 +196,56 @@ export function forgetWebPushPin(origin: string, publicKey: string): void {
 
 // ── The tap ──────────────────────────────────────────────────────────────────────────────────────────────────
 
+/**
+ * Why turning on or keeping web push failed after permission (or where permission itself threw):
+ * - `browser`: the browser couldn't register/activate the worker or make a push subscription
+ * - `key`: reading the community's web push key failed (non-2xx without a specific refusal code, bad JSON, missing/invalid key, or network error)
+ * - `node_too_old`: the community's server is older than MIN_NODE_VERSION or its version couldn't be read
+ * - `network`: posting the subscription to the community didn't reach it (network error or timeout)
+ * - `refused`: the community answered POST /api/web-push (or GET /api/web-push/key with `standby`/`no_key`) with a refusal (`status` and its `code`, if any)
+ */
+export type WebPushFailure =
+    | { reason: 'browser' }
+    | { reason: 'key' }
+    | { reason: 'node_too_old'; nodeVersion: string | null }
+    | { reason: 'network' }
+    | { reason: 'refused'; status: number; code: string | null };
+
 export type TellMeResult =
     | { ok: true; place: PushPlace }
-    | { ok: false; place: PushPlace; reason: 'cannot' | 'blocked' | 'dismissed' | 'failed' };
+    | { ok: false; place: PushPlace; reason: 'cannot' | 'blocked' | 'dismissed' }
+    | ({ ok: false; place: PushPlace } & WebPushFailure);
+
+export function isWebPushFailure(r: TellMeResult): r is { ok: false; place: PushPlace } & WebPushFailure {
+    return !r.ok && r.reason !== 'cannot' && r.reason !== 'blocked' && r.reason !== 'dismissed';
+}
+
+/** Plain translated sentence for a web push failure, naming which side refused without raw error text. */
+export function webPushFailureMessage(failure: WebPushFailure, surface: 'member' | 'waiting' = 'member'): string {
+    if (failure.reason === 'browser') return t(WEB_PUSH_FAILURE_WORDS.browser);
+    if (failure.reason === 'key') return t(WEB_PUSH_FAILURE_WORDS.key);
+    if (failure.reason === 'node_too_old') {
+        return failure.nodeVersion ? t(WEB_PUSH_FAILURE_WORDS.nodeTooOld) : t(WEB_PUSH_FAILURE_WORDS.nodeUnreachable);
+    }
+    if (failure.reason === 'network') return t(WEB_PUSH_FAILURE_WORDS.network);
+    switch (failure.code) {
+        case 'key_rate_limited': return t(WEB_PUSH_FAILURE_WORDS.rateLimited);
+        case 'standby': return t(WEB_PUSH_FAILURE_WORDS.standby);
+        case 'no_seal_key': return t(WEB_PUSH_FAILURE_WORDS.noSealKey);
+        case 'no_key': return t(WEB_PUSH_FAILURE_WORDS.noKey);
+        case 'no_open_request': return t(WEB_PUSH_FAILURE_WORDS.noOpenRequest);
+        case 'feature_off': return t(WEB_PUSH_FAILURE_WORDS.featureOff);
+        case 'bad_subscription': return t(WEB_PUSH_FAILURE_WORDS.badSubscription);
+        case 'bad_host': return t(WEB_PUSH_FAILURE_WORDS.badHost);
+        case 'unsigned': return t(WEB_PUSH_FAILURE_WORDS.unsigned);
+    }
+    if (failure.code === null) {
+        if (failure.status === 400) return t(WEB_PUSH_FAILURE_WORDS.badRequest);
+        if (failure.status === 401) return t(WEB_PUSH_FAILURE_WORDS.unsigned);
+        if (failure.status === 503) return t(WEB_PUSH_FAILURE_WORDS.nodeUnreachable);
+    }
+    return surface === 'waiting' ? t(TELL_ME_WORDS.failed) : t(WEB_PUSH_FAILURE_WORDS.fallback);
+}
 
 const TIMEOUT_MS = 20_000;
 
@@ -195,7 +258,7 @@ export async function tellMeWhenTheyAnswer(origin: string, identity: BeanPoolIde
 }
 
 /**
- * The tap on Turn on (a member: the "Turn on notifications?" card, or Settings → Notifications' row; web push W2): the same
+ * The tap on Turn on (a member: the join's last screen or Home's once card, slice N5a, or Settings → Notifications' row; web push W2): the same
  * steps as Tell me, and the node keeps this browser as the member's, told every kind their phone is. Never throws.
  */
 export async function turnOnWebPush(origin: string, identity: BeanPoolIdentity, lang: string, env: PushEnv = pushEnv()): Promise<TellMeResult> {
@@ -226,7 +289,7 @@ export function knockScope(origin: string): string | null {
  */
 export async function tellMeAtHome(origin: string, identity: BeanPoolIdentity, lang: string, env: PushEnv = pushEnv()): Promise<TellMeResult> {
     const scope = knockScope(origin);
-    if (!scope) return { ok: false, place: pushPlace(env), reason: 'failed' };
+    if (!scope) return { ok: false, place: pushPlace(env), reason: 'refused', status: 400, code: 'bad_host' };
     const result = await subscribeAtTap(origin, identity, lang, env, 'asker', scope);
     // A tap that failed after the registration was made (the key read refused, the subscription not taken) leaves it with no
     // pin, so Home's let-go would never find it: it ends here, unless an earlier Tell me for this key is still kept there.
@@ -307,45 +370,98 @@ async function subscribeAtTap(origin: string, identity: BeanPoolIdentity, lang: 
     const place = pushPlace(env);
     if (place.kind === 'home-screen' || place.kind === 'none') return { ok: false, place, reason: 'cannot' };
     if (place.kind === 'blocked') return { ok: false, place, reason: 'blocked' };
+
+    let permission: NotificationPermission;
     try {
-        const permission = await Notification.requestPermission();
-        if (permission === 'denied') return { ok: false, place: { kind: 'blocked', phone: place.device === 'phone' }, reason: 'blocked' };
-        if (permission !== 'granted') return { ok: false, place, reason: 'dismissed' };
-        const registration = await navigator.serviceWorker.register(SERVICE_WORKER_URL, { scope });
+        permission = await Notification.requestPermission();
+    } catch {
+        return { ok: false, place, reason: 'browser' };
+    }
+    if (permission === 'denied') return { ok: false, place: { kind: 'blocked', phone: place.device === 'phone' }, reason: 'blocked' };
+    if (permission !== 'granted') return { ok: false, place, reason: 'dismissed' };
+
+    let registration: ServiceWorkerRegistration;
+    try {
+        registration = await navigator.serviceWorker.register(SERVICE_WORKER_URL, { scope });
+    } catch {
+        return { ok: false, place, reason: 'browser' };
+    }
+
+    let vapidKey: string;
+    let applicationServerKey: Uint8Array;
+    try {
         // The key read goes past api.ts, so it asks the version first, as the signed post after it does (lib/node-version-gate.ts).
         const keySignal = AbortSignal.timeout(TIMEOUT_MS);
         await refuseIfNodeTooOld(origin, keySignal);
         const keyRes = await fetch(`${origin}${WEB_PUSH_KEY_PATH}`, { cache: 'no-store', signal: keySignal });
-        const vapidKey = keyRes.ok ? (await keyRes.json())?.vapidKey : null;
-        if (typeof vapidKey !== 'string') return { ok: false, place, reason: 'failed' };
+        const keyBody = await keyRes.json().catch(() => null);
+        if (!keyRes.ok) {
+            const code = typeof keyBody?.code === 'string' ? keyBody.code : null;
+            if (code === 'standby' || code === 'no_key') {
+                return { ok: false, place, reason: 'refused', status: keyRes.status, code };
+            }
+            return { ok: false, place, reason: 'key' };
+        }
+        const rawKey = keyBody?.vapidKey;
+        if (typeof rawKey !== 'string' || !rawKey) return { ok: false, place, reason: 'key' };
+        vapidKey = rawKey;
+        applicationServerKey = fromBase64url(vapidKey);
+    } catch (e) {
+        if (isNodeTooOldError(e)) return { ok: false, place, reason: 'node_too_old', nodeVersion: e.nodeVersion };
+        return { ok: false, place, reason: 'key' };
+    }
+
+    let subscription: PushSubscription;
+    try {
         // Not navigator.serviceWorker.ready: that waits for a worker over THIS page, and /app is outside the scope /app/.
         const ready = await activated(registration);
-        let subscription = await ready.pushManager.getSubscription();
+        let existing = await ready.pushManager.getSubscription();
         // A subscription to another key (the community's key changed) can't be told by this one: it goes first.
-        const current = subscription?.options?.applicationServerKey;
-        if (subscription && current && base64url(new Uint8Array(current)) !== vapidKey) {
-            await subscription.unsubscribe().catch(() => false);
-            subscription = null;
+        const current = existing?.options?.applicationServerKey;
+        if (existing && current && base64url(new Uint8Array(current)) !== vapidKey) {
+            await existing.unsubscribe().catch(() => false);
+            existing = null;
         }
-        subscription ??= await ready.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: fromBase64url(vapidKey) as BufferSource });
-        return (await postSubscription(origin, identity, subscription, lang, vapidKey, made)) ? { ok: true, place } : { ok: false, place, reason: 'failed' };
+        subscription = existing ?? await ready.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: applicationServerKey as BufferSource });
     } catch {
-        return { ok: false, place, reason: 'failed' };
+        return { ok: false, place, reason: 'browser' };
     }
+
+    const posted = await postSubscription(origin, identity, subscription, lang, vapidKey, made);
+    return posted.ok ? { ok: true, place } : { ok: false, place, ...posted.failure };
 }
 
-/** Gives the node this browser's subscription, signed; pins its answer's notice key, and which tap it was for. Whether the node kept it. */
-async function postSubscription(origin: string, identity: BeanPoolIdentity, subscription: PushSubscription, lang: string, vapidKey: string, made: WebPushPin['for']): Promise<boolean> {
-    const json = subscription.toJSON();
-    const body = JSON.stringify({ subscription: { endpoint: json.endpoint, keys: json.keys }, lang });
-    const res = await signedFetchAt('POST', origin, WEB_PUSH_PATH, body, identity);
-    const answer = res.ok ? await res.json().catch(() => null) : null;
-    if (!answer?.success || typeof answer.subId !== 'string') return false;
+type PostSubscriptionResult = { ok: true } | { ok: false; failure: WebPushFailure };
+
+/** Gives the node this browser's subscription, signed; pins its answer's notice key, and which tap it was for. */
+async function postSubscription(origin: string, identity: BeanPoolIdentity, subscription: PushSubscription, lang: string, vapidKey: string, made: WebPushPin['for']): Promise<PostSubscriptionResult> {
+    let body: string;
+    try {
+        const json = subscription.toJSON();
+        body = JSON.stringify({ subscription: { endpoint: json.endpoint, keys: json.keys }, lang });
+    } catch {
+        return { ok: false, failure: { reason: 'browser' } };
+    }
+    let res: Response;
+    try {
+        res = await signedFetchAt('POST', origin, WEB_PUSH_PATH, body, identity);
+    } catch (e) {
+        if (isNodeTooOldError(e)) return { ok: false, failure: { reason: 'node_too_old', nodeVersion: e.nodeVersion } };
+        return { ok: false, failure: { reason: 'network' } };
+    }
+    const answer = await res.json().catch(() => null);
+    if (!res.ok) {
+        const code = typeof answer?.code === 'string' ? answer.code : null;
+        return { ok: false, failure: { reason: 'refused', status: res.status, code } };
+    }
+    if (!answer?.success || typeof answer.subId !== 'string') {
+        return { ok: false, failure: { reason: 'refused', status: res.status, code: null } };
+    }
     writeWebPushPin({
         origin, publicKey: identity.publicKey, subId: answer.subId, pushKey: typeof answer.pushKey === 'string' ? answer.pushKey : null,
         vapidKey: typeof answer.vapidKey === 'string' ? answer.vapidKey : vapidKey, for: made,
     });
-    return true;
+    return { ok: true };
 }
 
 /** This browser's push subscription at the worker's scope, if a worker was ever registered here; never registers one. */
@@ -432,6 +548,153 @@ export function webPushOrigin(nodeApiUrl: string): string | null {
     }
 }
 
+// ── The soft ask: the join's last screen and Home's once card (slice N5a) ──────────────────────────────────────────
+
+/**
+ * This account's notifications asks and answers in this browser (scratch/fable-design/DESIGN-notify-and-backup-asks-fable-amend2.md
+ * §6, §7, §10; slice N5a): core's NotifyAskRecord, the phone's record (apps/native utils/notification-permission.ts) kept
+ * here for each key, so another account in this browser starts its own. A new key has none: an empty record.
+ */
+const NOTIFY_ASK_KEY = 'beanpool_notify_ask';
+
+export function readNotifyAsk(publicKey: string): NotifyAskRecord {
+    try {
+        return notifyAskRecordFrom(JSON.parse(localStorage.getItem(`${NOTIFY_ASK_KEY}:${publicKey}`) ?? 'null'));
+    } catch {
+        return {};
+    }
+}
+
+/** One event into this account's record here (core's markNotifyAsk), keeping the rest. Storage off: not kept. */
+export function markNotifyAskHere(publicKey: string, e: NotifyAskEvent, now: number = Date.now()): void {
+    try {
+        localStorage.setItem(`${NOTIFY_ASK_KEY}:${publicKey}`, JSON.stringify(markNotifyAsk(readNotifyAsk(publicKey), e, now)));
+    } catch { /* not kept: the rule reads an older record */ }
+}
+
+/**
+ * This browser for core's rule (notifyBrowserPhone), read from what it already says and never asking: web push here at
+ * all (at the community the app talks to, by feature tests: {@link pushPlace}), its permission, and whether this
+ * account's notifications are on here ({@link webPushState}).
+ */
+export function notifyBrowserHere(publicKey: string | null, env: PushEnv = pushEnv()): NotifyBrowser {
+    const origin = webPushOrigin(getNodeApiUrl());
+    const place = pushPlace(env);
+    return {
+        push: !!origin && (place.kind === 'ok' || place.kind === 'blocked'),
+        permission: env.permission,
+        on: !!publicKey && webPushState(origin, publicKey, env) === 'on',
+    };
+}
+
+/** Who will ask at Turn on here: the browser, or nobody where it already allows this site (core's notifyBrowserPrompter). */
+export function notifyPrompterHere(publicKey: string | null, env: PushEnv = pushEnv()): NotifyPrompter {
+    return notifyBrowserPrompter(notifyBrowserHere(publicKey, env));
+}
+
+/**
+ * Whether the join's last screen shows in this browser now (core's notifyJoinStep): only where web push can reach it, the
+ * browser can still ask, and this account's notifications are not on here. `publicKey` null (no account yet, for the
+ * dots): a new account's empty record.
+ */
+export function notifyJoinDueHere(path: NotifyJoinPath, publicKey: string | null, env: PushEnv = pushEnv(), now: number = Date.now()): boolean {
+    return notifyJoinStep(path, { record: publicKey ? readNotifyAsk(publicKey) : {}, phone: notifyBrowserPhone(notifyBrowserHere(publicKey, env)), now });
+}
+
+/** Whether Home's once card shows for this account here now (core's notifyAsks `once`, the phone's N1h rule). */
+export function notifyOnceDueHere(publicKey: string, env: PushEnv = pushEnv(), now: number = Date.now()): boolean {
+    return notifyAsks({ record: readNotifyAsk(publicKey), phone: notifyBrowserPhone(notifyBrowserHere(publicKey, env)), now }).once;
+}
+
+/**
+ * An answer on the join's last screen or Home's once card, kept as core says (notifyOutcomeEvent: on the once card any
+ * answer closes it for good, a yes included). The join's screen is kept as met (core's `shown`: its `joinAt` and the day's
+ * ask) only WITH its answer, never as it shows: the web's join can't come back to that screen after a reload or a closed tab,
+ * where the phone's resumes on it (core notifyAsks `join`: a join killed on it resumes on it). So a join left there
+ * unanswered is, on the web as on the phone, an ask still owed, and Home's once card, which core draws only while no join's
+ * screen is on record, asks it in the join's place.
+ */
+function answerAsk(publicKey: string, surface: NotifyAskSurface, e: NotifyAskEvent, now: number = Date.now()): void {
+    if (surface === 'join') markNotifyAskHere(publicKey, { type: 'shown', surface: 'join' }, now);
+    markNotifyAskHere(publicKey, e, now);
+}
+
+export type TurnOnAskResult =
+    | { result: 'ok' | 'blocked' | 'dismissed' | 'cannot' }
+    | { result: 'failed'; failure: WebPushFailure };
+
+/**
+ * "Turn on notifications" on the join's last screen, Home's once card, a named line, or EventReminder: {@link turnOnWebPush}
+ * (the browser's own prompt, only inside this tap: nothing is awaited before it), and its answer kept ({@link answerAsk};
+ * core's notifyBrowserOutcome): a yes; the browser's no, apart and dated; a prompt closed with no answer (browsers say
+ * 'default' then) as a "Later", never a no. A failure after permission keeps nothing and returns its {@link WebPushFailure},
+ * so the caller says which side refused and keeps its buttons. Never throws.
+ */
+export async function turnOnAsk(identity: BeanPoolIdentity, lang: string, surface: NotifyAskSurface, env: PushEnv = pushEnv()): Promise<TurnOnAskResult> {
+    const origin = webPushOrigin(getNodeApiUrl());
+    if (!origin) {
+        const outcome = notifyBrowserOutcome('cannot');
+        if (outcome) answerAsk(identity.publicKey, surface, notifyOutcomeEvent(outcome, surface));
+        return { result: 'cannot' };
+    }
+    const a = await turnOnWebPush(origin, identity, lang, env);
+    if (a.ok) {
+        answerAsk(identity.publicKey, surface, notifyOutcomeEvent('granted', surface));
+        return { result: 'ok' };
+    }
+    if (isWebPushFailure(a)) {
+        return { result: 'failed', failure: a };
+    }
+    const outcome = notifyBrowserOutcome(a.reason);
+    if (outcome) answerAsk(identity.publicKey, surface, notifyOutcomeEvent(outcome, surface));
+    return { result: a.reason };
+}
+
+export async function turnOnFromAsk(identity: BeanPoolIdentity, lang: string, surface: NotifyAskSurface, env: PushEnv = pushEnv()): Promise<NotifyBrowserResult> {
+    return (await turnOnAsk(identity, lang, surface, env)).result;
+}
+
+/** "Later" on either: dated, never a no ({@link answerAsk}); on the once card it also puts the card away. */
+export function laterFromAsk(publicKey: string, surface: NotifyAskSurface): void {
+    answerAsk(publicKey, surface, { type: 'later', surface });
+}
+
+// ── The named lines and the true lines (slice N5b) ─────────────────────────────────────────────────────────────
+
+/**
+ * This browser as core's rule reads a phone (notifyBrowserPhone), from what it already says and never asking: nothing to
+ * turn on where web push can't reach it; on where this account's notifications are on here; else it can ask unless the
+ * browser blocks the site. The true lines (an event's "⏰ Reminders need notifications on.", What are you into?'s promise)
+ * read this, as the phone's read its own answer.
+ */
+export function notifyPhoneHere(publicKey: string | null, env: PushEnv = pushEnv()): NotifyPhone {
+    return notifyBrowserPhone(notifyBrowserHere(publicKey, env));
+}
+
+/**
+ * A named line at the member's own act (DESIGN-notify-and-backup-asks-fable-amend2.md §6, §12.3 slice N5b; the phone's
+ * utils/notification-permission.ts offerNamedLine): whether it may show, by core's rule (notifyAsks `line`: each kind once
+ * for this account in this browser, one soft ask a day with one line still allowed on the day of the join's screen, never
+ * after the browser's no, never where web push can't reach it or this account's notifications are already on here), and,
+ * where it may, kept as shown, which spends its kind and the day. Nothing is asked of the browser.
+ */
+export function offerNamedLineHere(publicKey: string, kind: NotifyLineKind, env: PushEnv = pushEnv(), now: number = Date.now()): boolean {
+    if (!notifyAsks({ record: readNotifyAsk(publicKey), phone: notifyPhoneHere(publicKey, env), now, line: kind }).line) return false;
+    markNotifyAskHere(publicKey, { type: 'shown', surface: 'line', line: kind }, now);
+    return true;
+}
+
+/**
+ * Settings → Notifications' Turn off, the member's own (components/WebPushRow.tsx): the choice kept first (core's `off`:
+ * Home's once card never asks again for this account here, though the browser still allows the site and would read as
+ * able to ask), then {@link turnOffWebPush}. Only this tap: an open that finds the browser forgot the permission
+ * (keepWebPushAtOpen) or an account leaving this browser is no choice of the member's, and keeps nothing.
+ */
+export async function turnOffFromSettings(origin: string, identity: BeanPoolIdentity): Promise<void> {
+    markNotifyAskHere(identity.publicKey, { type: 'off' });
+    await turnOffWebPush(origin, identity);
+}
+
 /**
  * Each time the web app opens for a member (web push W2), with nothing asked and no worker installed:
  * - turned on here before, and the browser now blocks or forgot the permission, or holds no subscription: the node lets go
@@ -444,20 +707,19 @@ export function webPushOrigin(nodeApiUrl: string): string | null {
  * the community's row for it the member's (every kind), which only Turn on asks for. It still goes once the browser blocks
  * or forgets the permission.
  */
-export async function keepWebPushAtOpen(origin: string, identity: BeanPoolIdentity, lang: string, env: PushEnv = pushEnv()): Promise<'none' | 'dropped' | 'kept' | 'failed'> {
+export type KeepWebPushResult = 'none' | 'dropped' | 'kept' | WebPushFailure;
+
+export async function keepWebPushAtOpen(origin: string, identity: BeanPoolIdentity, lang: string, env: PushEnv = pushEnv()): Promise<KeepWebPushResult> {
     const pin = readWebPushPin(origin, identity.publicKey);
     if (!pin) return 'none';
-    try {
-        const subscription = env.permission === 'granted' ? await currentSubscription() : null;
-        if (!subscription) {
-            await turnOffWebPush(origin, identity);
-            return 'dropped';
-        }
-        if (!isMemberPin(pin)) return 'none';
-        return (await postSubscription(origin, identity, subscription, lang, pin.vapidKey, 'member')) ? 'kept' : 'failed';
-    } catch {
-        return 'failed';
+    const subscription = env.permission === 'granted' ? await currentSubscription() : null;
+    if (!subscription) {
+        await turnOffWebPush(origin, identity);
+        return 'dropped';
     }
+    if (!isMemberPin(pin)) return 'none';
+    const posted = await postSubscription(origin, identity, subscription, lang, pin.vapidKey, 'member');
+    return posted.ok ? 'kept' : posted.failure;
 }
 
 /** The request is forgotten in this browser: the community lets go of the browser too, signed while the key is still here. */
@@ -475,9 +737,22 @@ const WORKER_WAIT_MS = 10_000;
 async function activated(registration: ServiceWorkerRegistration): Promise<ServiceWorkerRegistration> {
     const worker = registration.installing ?? registration.waiting;
     if (registration.active || !worker) return registration;
-    await new Promise<void>(resolve => {
-        const timer = setTimeout(resolve, WORKER_WAIT_MS);
-        const check = () => { if (worker.state === 'activated') { clearTimeout(timer); resolve(); } };
+    await new Promise<void>((resolve, reject) => {
+        const timer = setTimeout(() => {
+            worker.removeEventListener?.('statechange', check);
+            resolve();
+        }, WORKER_WAIT_MS);
+        const check = () => {
+            if (worker.state === 'activated') {
+                clearTimeout(timer);
+                worker.removeEventListener?.('statechange', check);
+                resolve();
+            } else if (worker.state === 'redundant') {
+                clearTimeout(timer);
+                worker.removeEventListener?.('statechange', check);
+                reject(new Error('service worker activation failed'));
+            }
+        };
         worker.addEventListener('statechange', check);
         check();
     });

@@ -19,7 +19,7 @@ import {
     getThresholds, updateThresholds, DEFAULT_THRESHOLDS, thresholdProblem,
     getGatewayConfig,
 } from '../config/local-config.js';
-import { requireAdminRole, requireFreshProof, TOKEN_REFUSED_CODE, type AdminRole } from '../admin-auth.js';
+import { requireAdminRole, requireFreshProof, holdsOwnerOrAdminSession, TOKEN_REFUSED_CODE, type AdminRole } from '../admin-auth.js';
 import { actingAs } from '../services/security-signal.js';
 import { initDirectoryPublisher, pushDirectoryNow, NOT_LISTED_MESSAGE, directoryPromiseStatus, directoryPromiseSaved } from '../services/directory-publisher.js';
 import { listingFields, publicListingFields, setPromiseTicks } from '../engine/directory-promise.js';
@@ -39,6 +39,7 @@ import type { RouteDeps } from './types.js';
 import { PROTOCOL_CONSTANTS, word, VOUCH_PRESETS, VOUCH_MAX, VOUCHER_BUDGET_MAX } from '@beanpool/core';
 import { myVouching, readVoucherCard, VoucherError, tellVoucherNotice } from '../engine/vouchers.js';
 import { setStartCommunityUrl, START_COMMUNITY_URL_MAX } from '../config/start-community.js';
+import { readCommunityWelcome, setCommunityWelcome } from '../config/community-welcome.js';
 import { cleanLabel, AREA_NAME_MAX } from '../config/clean-label.js';
 import { cardLanguage, serveCommunityCard } from './community-card.js';
 import { servePeekPage } from './peek.js';
@@ -377,6 +378,30 @@ router.post('/api/local/admin/start-community-url', async (ctx) => {
     ctx.body = { startCommunityUrl: set.startCommunityUrl };
 });
 
+// The welcome for new members (config/community-welcome.ts, onboarding slice S6): an owner's or an admin's to read in
+// Settings, an owner's only to change. `{ welcome }`: plain text, or null or empty to have none. A welcome core's rule
+// refuses is answered 400 in words with its `code`, and nothing is stored. The text is never logged: an owner's words
+// might name people.
+router.get('/api/local/admin/community-welcome', async (ctx) => {
+    if (!(await checkAdminAuth(ctx as any))) return;
+    if (!requireAdminRole(ctx, ['owner', 'admin'], 'Only an owner or admin of this community can read its welcome for new members.')) return;
+    ctx.set('Cache-Control', 'no-store');
+    ctx.body = { welcome: readCommunityWelcome() };
+});
+
+router.post('/api/local/admin/community-welcome', async (ctx) => {
+    if (!(await checkAdminAuth(ctx as any))) return;
+    if (!requireAdminRole(ctx, ['owner'], 'Only an owner of this community can change its welcome for new members.')) return;
+    const set = setCommunityWelcome(((ctx as any).requestBody || {}).welcome);
+    if (!set.ok) {
+        ctx.status = 400;
+        ctx.body = { error: set.error, code: set.problem };
+        return;
+    }
+    ctx.set('Cache-Control', 'no-store');
+    ctx.body = { welcome: set.welcome };
+});
+
 router.post('/api/local/admin/community-health', async (ctx) => {
     if (!(await checkAdminAuth(ctx as any))) return;
     if (!requireAdminRole(ctx, ['owner'], 'Only an owner of this community can change what the admins see.')) return;
@@ -579,12 +604,17 @@ if (process.env.DISABLE_UPDATE_CHECK !== 'true') {
     setInterval(() => backgroundUpdateCheck(), 6 * 60 * 60 * 1000).unref();
 }
 
+// The version is everyone's: the apps and the operators' monitors read it before anyone signs in. The commit and what
+// the update check found (whether a newer release is out, which, and when it looked) are an owner's or admin's, read by
+// Settings under its session (holdsOwnerOrAdminSession): to anyone else they said exactly which build runs here and
+// whether it is behind, a stranger's map of what to try (security inventory 17 Nov 2026, risk 10).
 router.get('/api/version', (ctx) => {
     ctx.set('Cache-Control', 'no-cache, no-store, must-revalidate');
-    const cachedUpdateInfo = cachedNodeUpdateInfo();
+    const ownerOrAdmin = holdsOwnerOrAdminSession(ctx);
+    const cachedUpdateInfo = ownerOrAdmin ? cachedNodeUpdateInfo() : null;
     ctx.body = {
         version: getVersion(),
-        commit: getCommit(),
+        ...(ownerOrAdmin ? { commit: getCommit() } : {}),
         buildTime: new Date().toISOString(),
         node: process.env.CF_RECORD_NAME || 'local',
         // Include cached update info if available

@@ -16,7 +16,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { GLOBAL_NODE_URL } from './global-node-url';
 import { readRecoveryCopiesRule, type RecoveryCopiesRule } from './vault-config';
-import { featureModeFor, normaliseLang, shapeFeaturesOf, word, type FeatureMode, type Lang, type ShowcaseFeature, type WordKey } from '@beanpool/core';
+import { addressOf, featureModeFor, normaliseLang, saysNames, saysNoHome, shapeFeaturesOf, word, type FeatureMode, type Lang, type SaidAddresses, type ShowcaseFeature, type WordKey } from '@beanpool/core';
 
 /** The worldwide community's one address (utils/global-node-url.ts, which imports nothing). */
 export { GLOBAL_NODE_URL };
@@ -144,6 +144,13 @@ export interface NodeFeatures {
      */
     askedPush?: boolean;
     /**
+     * The community tells its members when someone posts an event for all of them (`event.new`, notifications NEa; core
+     * newEventPushOn): at most once a day each, under its own switch (`notify_new_events`), which Settings → Notifications
+     * shows only then (slice NEb). A node that doesn't say (the worldwide one, a node from before it) sends no such push and
+     * takes no switch.
+     */
+    newEventPush?: boolean;
+    /**
      * Local knowledge is read in Learn here (@beanpool/core knowledge.ts, DESIGN-local-knowledge-fable.md §2.9): on a local
      * community, off on the worldwide one. Unlike the older switches a node that doesn't say is OFF, not on: a server from
      * before Learn has none (knowledgeFeatureMode reads `=== true`).
@@ -154,6 +161,11 @@ export interface NodeFeatures {
      * edit forms offer the unit Each only then. Absent until every slice is merged, and from a node older than the unit: off.
      */
     perItem?: boolean;
+    /**
+     * This node lets an enterprise's keeper take up a member's Offer priced for each one for the enterprise, in one tap
+     * (POST /api/treasury/:t/take-up, the market-stall slice 1). Absent from an older node: no "Buy for {enterprise}" (slice 2).
+     */
+    enterpriseTakeUp?: boolean;
     /**
      * This node stores a voice line as one (apps/server engine/voice-lines.ts, voice V2; core voiceLinesOn): direct and locked
      * group chats offer the microphone only then. A node that doesn't say is from before it, and stores a voice line as words
@@ -199,7 +211,7 @@ const FEATURE_KEYS: ReadonlyArray<Exclude<keyof NodeFeatures, 'door' | 'nearbyLi
     'beans', 'escrow', 'enterprises', 'openJoin', 'knocks', 'distanceSearch',
     'probation', 'autoHideReports', 'autoMute', 'guestListingsOnly', 'exampleListings', 'decisions', 'invites', 'wordsDoor',
     'privatePreview', 'showcase', 'membersOnDemand', 'onlineEvents', 'inviteAsks', 'openMembership', 'dmRequests', 'shareOutside',
-    'askedPush', 'knowledge', 'perItem', 'voiceLines', 'forum', 'forumPublic', 'forumNotices', 'outsideMessages', 'bills',
+    'askedPush', 'newEventPush', 'knowledge', 'perItem', 'enterpriseTakeUp', 'voiceLines', 'forum', 'forumPublic', 'forumNotices', 'outsideMessages', 'bills',
     'groupGuests', 'contacts',
 ];
 
@@ -234,21 +246,70 @@ export interface NodeProfile {
      * host this phone uses, the phone offers to follow it, after checking it is the same community (utils/address-follow.ts).
      */
     primaryAddress?: string;
+    /** The names it had before (`formerAddresses` in its info), when it had any: never an address to go to. */
+    formerAddresses?: string[];
+    /**
+     * What it says of its own names, whole, as @beanpool/core reads an address ({@link OwnNames}): what utils/community-homes.ts
+     * weighs. `addresses` above are the hosts a link can be. Null: heard, and it says nothing of them, or more than are kept.
+     * Absent only from a copy an older build kept, and read from its hosts (getCachedNodeProfile).
+     */
+    ownNames?: OwnNames | null;
+    /**
+     * It said it knows no address of its own now (core saysNoHome: none published, or `primaryAddress` null), so its server
+     * sends nothing to another community (utils/message-anyone.ts). Absent: it has one, or doesn't say.
+     */
+    noHome?: true;
+}
+
+/**
+ * A community's own names as its info says them, each in core's one spelling (address-list.ts addressOf, as its signed list
+ * has them), an IPv6 number included. One left out would read as none of its names, whatever its signed list says (#3354
+ * review, final re-check), so nothing else is asked of one.
+ */
+export interface OwnNames {
+    addresses: string[];
+    primaryAddress?: string;
+    formerAddresses: string[];
+    /** It says it leaves the names it lost out of `formerAddresses` (core community-homes.ts). */
+    formerExcludesLost?: true;
+}
+
+/** More names than this are not kept, and not cut short either: the info then says nothing of them. */
+const MAX_OWN_NAMES = 64;
+
+/** {@link OwnNames} of an info answer, or of the copy of one this phone keeps; null when it says nothing of its names. */
+function readOwnNames(said: SaidAddresses): OwnNames | null {
+    if (!saysNames(said)) return null;
+    const addresses = said.addresses as unknown[];
+    const former = Array.isArray(said.formerAddresses) ? said.formerAddresses as unknown[] : [];
+    if (addresses.length + former.length > MAX_OWN_NAMES) return null;
+    const homes = (list: readonly unknown[]) => [...new Set(list.flatMap((a) => (typeof a === 'string' ? addressOf(a) ?? [] : [])))];
+    const main = typeof said.primaryAddress === 'string' ? addressOf(said.primaryAddress) : null;
+    return {
+        addresses: homes(addresses), ...(main ? { primaryAddress: main } : {}), formerAddresses: homes(former),
+        ...(said.formerExcludesLost === true ? { formerExcludesLost: true as const } : {}),
+    };
 }
 
 /** A bare host as a node's info names its own: letters, digits, hyphens and dots, an optional port, nothing else. */
 const OWN_HOST = /^[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?(?::\d{1,5})?$/;
 const MAX_ADDRESSES = 32;
 
-/** `addresses` and `primaryAddress` of an info answer: hosts only, at most 32; the primary only when it is one of them. */
-function ownAddresses(addresses: unknown, primary: unknown): Pick<NodeProfile, 'addresses' | 'primaryAddress'> {
-    if (!Array.isArray(addresses)) return {};
-    const hosts = [...new Set(addresses
+/** Bare hosts in lower case, each once, at most 32; anything that isn't one is dropped. */
+function ownHosts(list: readonly unknown[]): string[] {
+    return [...new Set(list
         .filter((a): a is string => typeof a === 'string')
         .map((a) => a.trim().toLowerCase())
         .filter((a) => OWN_HOST.test(a)))].slice(0, MAX_ADDRESSES);
+}
+
+/** `addresses`, `primaryAddress` and `formerAddresses` of an info answer: hosts only; the primary only when it is one of `addresses`. */
+function ownAddresses(addresses: unknown, primary: unknown, former: unknown): Pick<NodeProfile, 'addresses' | 'primaryAddress' | 'formerAddresses'> {
+    if (!Array.isArray(addresses)) return {};
+    const hosts = ownHosts(addresses);
+    const before = Array.isArray(former) ? ownHosts(former) : [];
     const p = typeof primary === 'string' ? primary.trim().toLowerCase() : null;
-    return { addresses: hosts, ...(p && hosts.includes(p) ? { primaryAddress: p } : {}) };
+    return { addresses: hosts, ...(p && hosts.includes(p) ? { primaryAddress: p } : {}), ...(before.length ? { formerAddresses: before } : {}) };
 }
 
 /** The server's own rule (config/start-community.ts cleanStartCommunityUrl): https, a host, no user name or password, at most 300 characters, no spaces. */
@@ -290,8 +351,8 @@ export function readReaderFeatures(body: unknown): NodeFeatures | null {
 export function readNodeProfile(body: unknown, now: Date = new Date()): NodeProfile | null {
     if (!body || typeof body !== 'object' || Array.isArray(body)) return null;
     const b = body as {
-        profile?: unknown; features?: unknown; startCommunityUrl?: unknown; language?: unknown; addresses?: unknown; primaryAddress?: unknown;
-        recoveryCopies?: unknown; pollOther?: unknown;
+        profile?: unknown; features?: unknown; startCommunityUrl?: unknown; language?: unknown; addresses?: unknown; primaryAddress?: unknown; formerAddresses?: unknown;
+        recoveryCopies?: unknown; pollOther?: unknown; noHome?: unknown; formerExcludesLost?: unknown; ownNames?: unknown;
     };
     const features: NodeFeatures = {};
     // Said beside `features` by the node (routes/community.ts), kept among them here.
@@ -320,7 +381,9 @@ export function readNodeProfile(body: unknown, now: Date = new Date()): NodeProf
         ...(startCommunityUrl ? { startCommunityUrl } : {}),
         ...(language ? { language } : {}),
         recoveryCopies: readRecoveryCopiesRule(b.recoveryCopies),
-        ...ownAddresses(b.addresses, b.primaryAddress),
+        ...ownAddresses(b.addresses, b.primaryAddress, b.formerAddresses),
+        ownNames: readOwnNames(b.ownNames && typeof b.ownNames === 'object' ? b.ownNames as SaidAddresses : b),
+        ...(b.noHome === true || saysNoHome(b) ? { noHome: true as const } : {}),
     };
 }
 
@@ -356,6 +419,11 @@ export async function getCachedNodeProfile(url: string | null | undefined): Prom
     const profile = readNodeProfile(cached, new Date(cached.checkedAt || 0));
     // A copy an app from before the rule kept never heard it: unknown here, not the default a node's silence means.
     if (profile && !('recoveryCopies' in cached)) delete profile.recoveryCopies;
+    // Said by the node, never worked out from the copy: the addresses kept leave out one no link can be (ownHosts).
+    if (profile && cached.noHome !== true) delete profile.noHome;
+    // Heard by this build, and it says nothing of its names, whole: none are worked out from the hosts kept, which may be a list
+    // cut short. A copy an older build kept has no `ownNames`: its hosts are names it said, and only add doubt (community-homes.ts).
+    if (profile && 'ownNames' in cached && !cached.ownNames) profile.ownNames = null;
     return profile;
 }
 

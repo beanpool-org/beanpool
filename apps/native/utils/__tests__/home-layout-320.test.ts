@@ -24,16 +24,21 @@ import { contrastRatio } from '../readable-color';
 import { QUIET_OPACITY } from '../../components/home/quiet';
 import { POST_CATEGORIES } from '../../constants/categories';
 import { MAX_FONT_SCALE } from '../../constants/responsive';
-import { CAPTION_MAX_SCALE, HOME_TARGET_DP, HOME_THUMB_DP, communityLinksStyle, homeStyles } from '../../components/home/HomeParts';
+import { CAPTION_MAX_SCALE, HOME_GUTTER_DP, HOME_TARGET_DP, HOME_THUMB_DP, communityLinksStyle, homeStyles } from '../../components/home/HomeParts';
+import { welcomeTileStyles } from '../../components/home/WelcomeTile';
+import { communityWelcomeStyles } from '../../components/home/community-welcome-styles';
 import { sheetStyles } from '../../components/home/sheet-parts';
 import { STRIP_NAME_BASIS_DP, st as arrangeStyles } from '../../components/home/ArrangeParts';
 import { ADD_CARD_DOT_DP, ADD_CARD_DOT_GAP_DP, ADD_CARD_FULL_NOTE, ADD_CARD_NOTE, addCardStyles } from '../../components/home/AddCardSheet';
 import { cardRowName, HOME_HINT_LINE, NOT_ON_ACCOUNT_LINE, SEARCH_KIND_CHIPS, SEARCH_OFFLINE_LINE, SKY_NO_PLACE_LINE, SKY_PLACE_CHIPS, pickerGroups, searchEmptyLine, searchFirstLine } from '../home-cards';
-import { ARRANGE_WORDS, HOME_CARD_GROUPS, HOME_CARD_TYPES, HOME_DECIDE_CHOICES, HOME_SEARCH_KMS, HOME_TIPS, MOON_PHASE_NAMES, TIPS_ALL_SEEN, TIPS_DONT_SHOW, skyToday, tipsCaption, toolHomeCardTypes, word, type ToolManifest, PRICING_CATEGORIES, STARTER_OFFERS, starterSheet, t } from '@beanpool/core';
+import { COMMUNITY_WELCOME_CARD_WORDS, COMMUNITY_WELCOME_MAX_CHARS, WELCOME_TILE_WORDS, welcomeTileLines, ARRANGE_WORDS, HOME_CARD_GROUPS, HOME_CARD_TYPES, HOME_DECIDE_CHOICES, HOME_SEARCH_KMS, HOME_TIPS, MOON_PHASE_NAMES, TIPS_ALL_SEEN, TIPS_DONT_SHOW, skyToday, tipsCaption, toolHomeCardTypes, word, type ToolManifest, PRICING_CATEGORIES, STARTER_OFFERS, starterSheet, t } from '@beanpool/core';
 import { starter } from '../../components/home/StarterOffersSheet';
 import { FAB_BAND_DP } from '../fab-band';
 import { chatCardStyles } from '../../components/home/chat-parts';
+import { marketTileStyles } from '../../components/home/market-tile-styles';
 import { CHAT_CARD_WORDS } from '../home-chat';
+import { notifyAskCardStyles } from '../../components/home/NotifyAskCard';
+import { notifyOnceWords } from '@beanpool/core';
 
 /** Every card's name as a member can see it: core's registry, and the worldwide community's words for the Market. */
 const CARD_NAMES = HOME_CARD_TYPES.flatMap(t => (t.globalName ? [t.name, t.globalName] : [t.name]));
@@ -189,6 +194,32 @@ describe('a card at 320dp × 1.3', () => {
         const home = read('app/(tabs)/index.tsx');
         const pad = Number(/content: \{ paddingBottom: (\d+) \}/.exec(home)?.[1]);
         expect(pad).toBeGreaterThanOrEqual(FAB_BAND_DP);
+    });
+
+    it("the Market card's picture tiles (slice S8): two a row, OFFER/NEED in every language fits its photo, a price fits a line, nothing runs off sideways", () => {
+        const m = marketTileStyles as unknown as Record<string, Record<string, unknown>>;
+        // Two equal cells a row, each free to shrink: a long title can never push the row past the card.
+        expect(m.cell).toMatchObject({ flex: 1, minWidth: 0 });
+        const tile = (CARD_INNER - num(m.row.gap)) / 2;
+        expect(tile).toBeGreaterThan(120);
+        // The photo is the Market grid's 4:3, so a tile at the floor is about 93dp of picture.
+        expect(num(m.photo.aspectRatio)).toBeCloseTo(4 / 3);
+        expect(m.photo.overflow).toBe('hidden');
+        // OFFER and NEED on the photo's corner, at the badge's own cap (1.2x), in each of the 25 languages.
+        const words = [['OFFER', 'NEED']].concat(fs.readdirSync(path.resolve(__dirname, '../../words')).filter(f => f.endsWith('.json'))
+            .map(f => JSON.parse(read(`words/${f}`)) as Record<string, string>).map(cat => [cat.OFFER, cat.NEED].filter(Boolean))).flat();
+        expect(words.length).toBeGreaterThanOrEqual(2 * 25);
+        const chipRoom = tile - 2 * num(m.chip.left);
+        for (const w of words) {
+            const chip = textWidth(w, num(s.badgeText.fontSize), { scale: 1.2, caps: true, letterSpacing: num(s.badgeText.letterSpacing) }) + 2 * num(s.badge.paddingHorizontal);
+            expect(chip, w).toBeLessThan(chipRoom);
+        }
+        // A title word of ten letters fits a line whole; a longer one wraps inside itself at the edge (the title is cut to two lines).
+        expect(longestWord('Wheelbarow', num(m.title.fontSize))).toBeLessThan(tile);
+        expect(longestWord('Neighbourhood', num(m.title.fontSize))).toBeGreaterThan(tile);
+        expect(m.title.flexShrink).toBeUndefined();
+        // A price up to four figures fits a line whole; its distance ("· 2.5 km") may take the second.
+        expect(textWidth('1,250 Beans', num(m.facts.fontSize))).toBeLessThan(tile);
     });
 });
 
@@ -666,47 +697,197 @@ describe('"A chat" at 320dp × 1.3 (DESIGN-home-chosen-chat-fable.md §2, slice 
     });
 });
 
-// DESIGN-home-default-fable.md §2.3, §5.3, §6 (slice D2): Welcome at the floor. Two plain links, never a filled button
-// (in the mock-up a button and a Not now under it pushed the Market off the first screen at 320 dp x 1.3); each link
-// keeps a 44 dp row and wraps whole to its own row where the two don't fit. The model below is this file's (glyph widths
-// at 1.3x); the first screen's pixels are the emulator's.
-describe('Welcome at 320dp × 1.3 (DESIGN-home-default-fable.md §2.3)', () => {
-    const bodies = read('components/home/HomeCardBodies.tsx');
-    const welcome = bodies.slice(bodies.indexOf('export function WelcomeBody('), bodies.indexOf('\n}\n', bodies.indexOf('export function WelcomeBody(')));
+// The WELCOME TO BEANPOOL! tile at the floor (scratch/fable-design/DESIGN-onboarding-home-landing-fable.md §4.4, slice S5;
+// it replaces D2's links-only Welcome card): the title 28 heavy in capitals, the facts 16 beside a 34 dp badge, two buttons
+// that sit side by side where they fit and stack at 320 dp and 1.3x text, each a 48 dp target; after seven days one band
+// with its × (48 dp). The model is this file's (glyph widths at 1.3x); the pixels are the emulator walk's.
+describe('the welcome tile at 320dp × 1.3 (S5)', () => {
+    const w = welcomeTileStyles as unknown as Record<string, Record<string, unknown>>;
+    const TILE_INNER = SCREEN - 2 * num(w.tile.marginHorizontal) - 2 * num(w.tile.paddingHorizontal);
+    const words = (s: string) => t(s as never);
 
-    it('its actions are links in rows that wrap, each a 44 dp target; no filled button', () => {
-        expect(welcome.length).toBeGreaterThan(100);
-        expect(welcome).not.toMatch(/<HomeButton\b/);
-        expect(welcome).toMatch(/minHeight: HOME_TARGET_DP/);
-        expect(welcome.match(/flexWrap: 'wrap'/g)!.length).toBeGreaterThanOrEqual(3);
-        expect(HOME_TARGET_DP).toBeGreaterThanOrEqual(44);
+    it('sits in Home\'s gutters, like every card', () => {
+        expect(w.tile.marginHorizontal).toBe(HOME_GUTTER_DP);
+        expect(w.band.marginHorizontal).toBe(HOME_GUTTER_DP);
+        expect(TILE_INNER).toBe(256);
     });
 
-    it('Welcome, the Market\'s band and the top of its first row are on the first screen at 320 x 569 with text at 1.3x', () => {
-        const line = 21 * FONT_SCALE;
-        const rows = (text: string, size = 15) => Math.ceil(textWidth(text, size) / CARD_INNER);
-        // The design's own example (§2.3): "You're in Byron Shire BeanPool." and "Ana invited you. Say hello ›".
-        const place = rows("You're in Byron Shire BeanPool.") * line;
-        const inviter = textWidth('Ana invited you.', 15) + 8 + textWidth('Say hello ›', 15) <= CARD_INNER ? line : line + HOME_TARGET_DP;
-        const links = textWidth('Take the tour ›', 15) + 20 + textWidth('Not now', 15) <= CARD_INNER ? HOME_TARGET_DP : 2 * HOME_TARGET_DP;
-        const chrome = num(s.card.paddingTop) + num(s.card.paddingBottom) + 2 * num(s.card.borderWidth) + num(s.captionRow.minHeight) + num(s.captionRow.marginBottom) + num(s.captionRow.marginTop);
-        const welcomeH = chrome + place + inviter + links + num(s.card.marginBottom);
-        // New in the Market's band, then its first row's title line (the row's padding and one line at 1.3x).
-        const marketTitleAt = welcomeH + chrome + 6 + 20 * FONT_SCALE;
-        // Above and below the list, from the code: the status bar (24 dp on Android 8, assumed), the header's row
-        // (GlobalHeader.tsx HEADER_ROW_HEIGHT), the page title (PageTitle.tsx, its 36 dp line at 1.3x and its padding),
-        // and the tab strip ((tabs)/_layout.tsx TAB_BAR_HEIGHT).
-        const header = 24 + Number(/HEADER_ROW_HEIGHT = (\d+)/.exec(read('components/GlobalHeader.tsx'))![1]);
-        const titleSrc = read('components/PageTitle.tsx');
-        const title = Number(/PAGE_TITLE_TOP = (\d+)/.exec(titleSrc)![1]) + 36 * FONT_SCALE + Number(/PAGE_TITLE_BOTTOM = (\d+)/.exec(titleSrc)![1]);
-        const tabs = Number(/TAB_BAR_HEIGHT = (\d+)/.exec(read('app/(tabs)/_layout.tsx'))![1]);
-        const list = 569 - header - title - tabs;
-        // This file's glyph widths are generous (0.62em at a full 1.3x), so Welcome's links take two rows here. By it the first
-        // row starts about 42 dp above the tab strip and its title line ends about 2 dp under it (marketTitleAt 387.9 of
-        // 386.2 on 14 Nov 2026): the row is on the first screen, its price line just under, as the design inferred (§8).
-        // The emulator's screenshots are the pixels.
-        const marketRowAt = welcomeH + chrome;
-        expect(marketRowAt + HOME_TARGET_DP / 2).toBeLessThanOrEqual(list);
-        expect(marketTitleAt - list).toBeLessThan(HOME_TARGET_DP / 2);
+    it('the title\'s longest word fits in capitals at the app\'s font cap, and it wraps rather than shrinks', () => {
+        const title = words(WELCOME_TILE_WORDS.title).toUpperCase();
+        expect(w.title.textTransform).toBe('uppercase');
+        expect(longestWord(title, num(w.title.fontSize), { scale: MAX_FONT_SCALE, caps: true })).toBeLessThanOrEqual(TILE_INNER);
+    });
+
+    it('every fact line keeps its longest word beside its badge, for Beans on, Beans off and the global community', () => {
+        const room = TILE_INNER - num(w.badge.width) - num(w.fact.columnGap);
+        const all = [
+            ...welcomeTileLines({ profile: 'local', beans: true }),
+            ...welcomeTileLines({ profile: 'local', beans: false }),
+            ...welcomeTileLines({ profile: 'global', beans: false }),
+        ];
+        for (const l of all) expect(longestWord(l.text, num(w.factText.fontSize)), l.text).toBeLessThanOrEqual(room);
+        expect(w.factText.flex).toBe(1);
+    });
+
+    it('the two buttons are 48 dp targets that stack at 320 dp (side by side only where both fit their basis)', () => {
+        expect(num(w.button.minHeight)).toBeGreaterThanOrEqual(HOME_TARGET_DP);
+        expect(w.buttons.flexWrap).toBe('wrap');
+        // Two bases and the gap are wider than the tile's inside at 320 dp, so they stack, each the whole width.
+        expect(2 * num(w.button.flexBasis) + num(w.buttons.gap)).toBeGreaterThan(TILE_INNER);
+        for (const label of [words(WELCOME_TILE_WORDS.tour), words(WELCOME_TILE_WORDS.gotIt), t('Pick up the tour at step {step} ›', { step: 7 })]) {
+            expect(longestWord(label, num(w.buttonText.fontSize)), label).toBeLessThanOrEqual(TILE_INNER - 2 * num(w.button.paddingHorizontal));
+        }
+    });
+
+    it('the band after seven days: its words beside a 48 dp ×, and the band itself a 48 dp target', () => {
+        expect(num(w.bandOpen.minHeight)).toBeGreaterThanOrEqual(HOME_TARGET_DP);
+        expect(num(w.bandX.minWidth)).toBeGreaterThanOrEqual(HOME_TARGET_DP);
+        const room = SCREEN - 2 * HOME_GUTTER_DP - num(w.bandX.minWidth) - num(w.bandOpen.paddingLeft) - num(w.bandOpen.paddingRight);
+        expect(longestWord(t('Welcome to BeanPool ›'), num(w.bandText.fontSize))).toBeLessThanOrEqual(room);
+    });
+
+    it('words sit on the emerald ground and the gold button only, each at 4.5:1 or more, the same in light and dark', () => {
+        for (const c of [lightColors, darkColors]) {
+            expect(contrastRatio(c.text.onBrand, c.brand.fill)).toBeGreaterThanOrEqual(4.5);
+            expect(contrastRatio(c.text.onBrand, c.brand.fillPressed)).toBeGreaterThanOrEqual(4.5);
+            expect(contrastRatio(c.text.onGold, c.feedback.warning.solid)).toBeGreaterThanOrEqual(4.5);
+        }
+        // The fills are one value in every set (§4.4): the same tile in light and dark.
+        expect(lightColors.brand.fill).toBe(darkColors.brand.fill);
+        expect(lightColors.feedback.warning.solid).toBe(darkColors.feedback.warning.solid);
     });
 });
+
+// The community's own welcome (DESIGN-onboarding-home-landing-fable.md §4.1 item 2, §4.5; slice S7): a Home card with a clay
+// band, "FROM {COMMUNITY}" beside its 48 dp ×, the owners' words (280 characters at most, no line limit, any script), the
+// inviter's line beside "Say hello ›", the owner's prompt and the count. The pixels are the emulator walk's and
+// e2e/community-welcome-320.mjs's.
+describe("the community's welcome at 320dp × 1.3 (S7)", () => {
+    const cw = communityWelcomeStyles as unknown as Record<string, Record<string, unknown>>;
+    const words = (s: string) => t(s as never);
+
+    it('the caption\'s longest word fits beside the 48 dp ×, at the caption\'s own cap; a long community name wraps under it', () => {
+        expect(num(cw.x.width)).toBeGreaterThanOrEqual(HOME_TARGET_DP);
+        expect(num(cw.x.height)).toBeGreaterThanOrEqual(HOME_TARGET_DP);
+        const room = CARD_INNER - num(cw.x.width) - num(cw.x.marginRight);
+        for (const caption of [t('From {community}', { community: 'Riverside' }), words(COMMUNITY_WELCOME_CARD_WORDS.captionUnnamed), t('From {community}', { community: 'Upper Riverside Valley Neighbours' })]) {
+            const w = longestWord(caption.toUpperCase(), num(s.caption.fontSize), { scale: CAPTION_MAX_SCALE, caps: true, letterSpacing: num(s.caption.letterSpacing) });
+            expect(w, caption).toBeLessThan(room);
+        }
+        expect(s.caption.flex).toBe(1);
+    });
+
+    it("the owners' words: no line limit, wrapping at word breaks; 280 characters of one unbroken word break inside the card (never sideways)", () => {
+        const src = read('components/home/CommunityWelcomeCard.tsx');
+        const block = src.slice(src.indexOf('testID="home-welcome-community-words"') - 200, src.indexOf('testID="home-welcome-community-words"'));
+        expect(block).not.toContain('numberOfLines');
+        // A word longer than the card has no break: Android and iOS break it inside the line (no ellipsis, no clipping), so
+        // the text's box is never set to a fixed width or "nowrap" here.
+        for (const k of ['width', 'flexShrink', 'flexWrap', 'whiteSpace']) expect(cw.words[k], k).toBeUndefined();
+        const longest = 'x'.repeat(COMMUNITY_WELCOME_MAX_CHARS);
+        const perLine = Math.floor(CARD_INNER / (0.62 * num(cw.words.fontSize) * FONT_SCALE));
+        expect(perLine).toBeGreaterThan(10);
+        // 280 characters at about 20 a line: about 14 lines, each one card wide. Long, but whole, and the card grows to hold it.
+        expect(Math.ceil(longest.length / perLine)).toBeLessThanOrEqual(30);
+    });
+
+    it("right-to-left words align by their own script, not the app's: textAlign auto and writingDirection auto", () => {
+        expect(cw.words.textAlign).toBe('auto');
+        expect(cw.words.writingDirection).toBe('auto');
+    });
+
+    it('the inviter\'s line and "Say hello ›" wrap to their own rows where they don\'t fit side by side; each link a 48 dp target', () => {
+        expect(cw.row.flexWrap).toBe('wrap');
+        expect(num(cw.link.minHeight)).toBeGreaterThanOrEqual(HOME_TARGET_DP);
+        for (const line of [t('{name} invited you.', { name: 'Asha' }), t("You're the first one here."), t('Say hello ›'), t('Invite someone ›')]) {
+            expect(longestWord(line, num(cw.small.fontSize)), line).toBeLessThanOrEqual(CARD_INNER);
+        }
+        // The owner's prompt is a whole row of its own (HomeRow, 48 dp), wrapping to three lines.
+        expect(longestWord(words(COMMUNITY_WELCOME_CARD_WORDS.write), num(s.rowLine.fontSize))).toBeLessThanOrEqual(CARD_INNER);
+        expect(longestWord(t("{community}'s welcome ›", { community: 'Riverside' }), num(s.rowLine.fontSize))).toBeLessThanOrEqual(CARD_INNER);
+    });
+
+    it('its words read at 4.5:1 or more on the card and its × on the clay band, in light and dark (central tokens only)', () => {
+        for (const c of [lightColors, darkColors]) {
+            expect(contrastRatio(c.text.heading, c.surface.card)).toBeGreaterThanOrEqual(4.5);
+            expect(contrastRatio(c.text.body, c.surface.card)).toBeGreaterThanOrEqual(4.5);
+            expect(contrastRatio(c.text.link, c.surface.card)).toBeGreaterThanOrEqual(4.5);
+            expect(contrastRatio(c.text.secondary, c.surface.card)).toBeGreaterThanOrEqual(4.5);
+            expect(contrastRatio(c.card.clay.ink, c.card.clay.tint)).toBeGreaterThanOrEqual(4.5);
+        }
+        const src = read('components/home/CommunityWelcomeCard.tsx');
+        expect(src).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
+    });
+});
+
+// First steps as a tick list (S5, §4.1 item 4): the ring beside the count, a round tick and the line's words in the row.
+describe('First steps as a tick list at 320dp × 1.3 (S5)', () => {
+    it('"5 of 5 done" fits beside the 40 dp ring; each line keeps its longest word beside its tick and chevron', () => {
+        const bodies = read('components/home/HomeCardBodies.tsx');
+        const steps = bodies.slice(bodies.indexOf('export function StepsBody('), bodies.indexOf('\n}\n', bodies.indexOf('export function StepsBody(')));
+        expect(steps).toContain('<ProgressRing');
+        expect(steps).toContain("onPress={l.done ? undefined : () => onStep(l.id)}");
+        const ring = 40 + 12;
+        expect(longestWord(t('{n} of {m} done', { n: 5, m: 5 }), 18)).toBeLessThanOrEqual(CARD_INNER - ring);
+        const tick = 24 + 10;
+        for (const line of [t('Keep your 12 words safe'), t('Hear when someone answers you'), t('Post your first Offer')]) {
+            expect(longestWord(line, num(s.rowLine.fontSize)), line).toBeLessThanOrEqual(CARD_INNER - tick - HOME_TARGET_DP);
+        }
+    });
+});
+
+// Home's once card (slice N1h; DESIGN-notify-and-backup-asks-fable-amend2.md §7, mockup state 5): the join's ask once, for a
+// member already in, in Home's own card frame with a sky band, above the cards. The model is this file's (glyph widths at
+// 1.3x); the drawn card, every language and every colour set are utils/__tests__/notify-once-card-render.test.ts.
+describe("Home's once card at 320dp × 1.3 (N1h)", () => {
+    const n = notifyAskCardStyles as unknown as Record<string, Record<string, unknown>>;
+    const w = notifyOnceWords({ global: false, community: 'Upper Riverside Valley Neighbours' });
+
+    it('its band\'s word fits in capitals at the caption\'s cap, with no "…" or × beside it (its two answers are its ways off)', () => {
+        const caption = longestWord(w.band.toUpperCase(), num(s.caption.fontSize), { scale: CAPTION_MAX_SCALE, caps: true, letterSpacing: num(s.caption.letterSpacing) });
+        expect(caption).toBeLessThan(CARD_INNER);
+        const src = read('components/home/NotifyAskCard.tsx');
+        expect(src).toContain('<HomeCard id="notify-once"');
+        expect(src).not.toMatch(/onMenu=|onHold=|✕/);
+    });
+
+    it('every line keeps its longest word in the card, a long community name wraps under the title, and nothing is cut', () => {
+        for (const [text, size] of [
+            [w.title, n.title.fontSize], [`${w.never} ${w.only}`, n.body.fontSize], [`${w.arrives} ${w.ads}`, n.arrives.fontSize], [w.confirm, n.confirm.fontSize],
+        ] as Array<[string, number]>) expect(longestWord(text, size), text).toBeLessThanOrEqual(CARD_INNER);
+        expect(read('components/home/NotifyAskCard.tsx')).not.toMatch(/numberOfLines/);
+    });
+
+    it('Turn on notifications and Later are each a whole row and a 48 dp target; their words wrap inside, never shrink', () => {
+        expect(num(n.turnOn.minHeight)).toBeGreaterThanOrEqual(HOME_TARGET_DP);
+        expect(num(n.later.minHeight)).toBeGreaterThanOrEqual(HOME_TARGET_DP);
+        expect(longestWord(w.turnOn, num(n.turnOnText.fontSize))).toBeLessThanOrEqual(CARD_INNER - 2 * num(n.turnOn.paddingHorizontal));
+        expect(longestWord(w.later, num(n.laterText.fontSize))).toBeLessThanOrEqual(CARD_INNER - 2 * num(n.later.paddingHorizontal));
+        // The floating "+ ADD POST" steps aside for both.
+        expect(read('components/home/NotifyAskCard.tsx')).toMatch(/<FabAware id="notify-once:buttons">/);
+    });
+
+    it('its words read at 4.5:1 or more on the card, its band\'s on the sky tint and Turn on\'s on the call to action, in light and dark', () => {
+        for (const c of [lightColors, darkColors]) {
+            for (const ink of [c.text.heading, c.text.body, c.text.secondary]) expect(contrastRatio(ink, c.surface.card)).toBeGreaterThanOrEqual(4.5);
+            expect(contrastRatio(c.card.sky.ink, c.card.sky.tint)).toBeGreaterThanOrEqual(4.5);
+            expect(contrastRatio(c.text.onBrand, c.action.cta)).toBeGreaterThanOrEqual(4.5);
+        }
+    });
+
+    // Review of #3343: "never in Arrange" took the card from above the list as the bar went in, and every card jumped up by its
+    // height. In Arrange it now stays where it is, quiet, and the way-back card stays held there too (the render suite's table
+    // "Arrange keeps the member's place" measures the places).
+    it('Home draws it at the top, above the cards (their places stay as Arrange measures them); in Arrange it stays there, quiet, and the way-back card waits there too', () => {
+        const home = read('app/(tabs)/index.tsx');
+        const at = home.indexOf('<NotifyAskCard');
+        expect(at).toBeGreaterThan(-1);
+        expect(at).toBeLessThan(home.indexOf('<Animated.View onLayout={e => { listY.current'));
+        expect(home.slice(at - 200, at)).toContain('onceMayNow && once?.up && answer && (');
+        expect(home.slice(at, home.indexOf('/>', at))).toContain('quiet={arrangeOn}');
+        expect(home).toContain('const wayBackHeld = !once || once.held;');
+        const safety = home.slice(home.indexOf("case 'safety':"), home.indexOf('<OneWayBackCard'));
+        expect(safety).toContain('if (wayBackHeld) return null;');
+    });
+});
+

@@ -54,7 +54,7 @@ vi.mock('react-native', () => {
         if (typeof s.fontSize === 'number') attrs['data-font'] = String(s.fontSize);
         // What Yoga lays a row out from: read by the sub-nav's 320 dp check.
         const layout: Record<string, unknown> = {};
-        for (const k of ['flex', 'flexGrow', 'flexShrink', 'flexBasis', 'padding', 'paddingHorizontal', 'marginHorizontal', 'borderWidth']) if (s[k] !== undefined) layout[k] = s[k];
+        for (const k of ['flex', 'flexGrow', 'flexShrink', 'flexBasis', 'alignSelf', 'padding', 'paddingHorizontal', 'marginHorizontal', 'borderWidth']) if (s[k] !== undefined) layout[k] = s[k];
         if (Object.keys(layout).length) attrs['data-layout'] = JSON.stringify(layout);
         return createElement(tag, attrs, children);
     };
@@ -154,7 +154,11 @@ vi.mock('../node-post', () => ({
     signedGet: (origin: string) => knockReads.answers.get(origin)?.() ?? new Promise(() => {}), signedPost: () => new Promise(() => {}),
     anchorUrl: async () => store.map.get('beanpool_anchor_url') ?? null,
 }));
-vi.mock('../blocklist', () => ({ getBlockedUsers: async () => [], BLOCKLIST_UPDATED_EVENT: 'blocklist_updated' }));
+// Nobody blocked, in every list Message asks first (utils/message-anyone.ts blockedForMessage, #3354 review).
+vi.mock('../blocklist', () => ({
+    getBlockedUsers: async () => [], BLOCKLIST_UPDATED_EVENT: 'blocklist_updated',
+    readBlockLists: async () => ({ onPhone: new Set<string>(), once: new Set<string>(), seenThere: new Set<string>() }),
+}));
 vi.mock('../crypto', () => ({ buildSignedHeaders: async () => ({}) }));
 vi.mock('../member-statements', () => ({ makeOfflineTicket: () => new Promise(() => {}) }));
 const membership = vi.hoisted(() => ({ isMember: true }));
@@ -176,7 +180,12 @@ const globalDoor = vi.hoisted(() => ({ entry: 'checking' as string, here: false 
 vi.mock('../global-join-existing', () => ({ isGlobalCommunity: () => globalDoor.here }));
 vi.mock('../use-global-entry', () => ({ useGlobalEntry: () => globalDoor.entry }));
 const net = vi.hoisted(() => ({ calls: [] as string[], answer: null as null | ((name: string, args: unknown[]) => Promise<unknown> | undefined) }));
-vi.mock('../db', async () => (await import('./net-spy-db')).dbStandIn(net.calls, (name, args) => net.answer?.(name, args)));
+vi.mock('../db', async () => ({
+    ...(await import('./net-spy-db')).dbStandIn(net.calls, (name, args) => net.answer?.(name, args)),
+    // A pure check, answered as db.ts answers it (no promise): no error a row here throws is its in-place refusal (a private
+    // class there). New message asks it in its catch (#3354 review, noted: that refusal says "Please try again.").
+    isNoCopyInPlace: () => false,
+}));
 const openNoticeCalls = vi.hoisted(() => ({ calls: [] as Array<{ url: string; id: string | null; route: unknown }> }));
 vi.mock('../push-notice-switch', async (importOriginal) => {
     const orig = await importOriginal<Record<string, unknown>>();
@@ -189,17 +198,19 @@ vi.mock('../push-notice-switch', async (importOriginal) => {
     };
 });
 
-import { pseudoLocalise, setLanguage, type UiLang } from '@beanpool/core';
+import { pseudoLocalise, setLanguage, tn, type UiLang } from '@beanpool/core';
 import { DrawnInLanguage, LanguageProvider } from '../../components/LanguageProvider';
 import { LanguageRow } from '../../components/LanguagePicker';
 import { yourGroupsStore } from '../../components/useYourGroups';
 import { joinRequestMeta, wantsToJoinTitle, WANTS_TO_JOIN_HELP } from '../knock-inbox';
 import { KNOCK_MESSAGES } from '../knock';
 import { MyJoinRequests } from '../../components/MyJoinRequests';
+import { unbreakable } from '../unbreakable';
 // People asks where the member is to end a Show credit visit (utils/people-visit.ts; its own test and people-show-credit-visit-render.test.ts): nothing here leaves the tab.
 vi.mock('../people-visit', () => ({ usePeopleVisitEnds: () => 0 }));
 import ChatsScreen from '../../app/(tabs)/chats';
 import NewMessageScreen from '../../app/new-message';
+import { makeCommunityRecord, resetCommunityIndexForTests, setCommunityIndex } from '../community-index';
 
 const NODE = 'https://mullum.example';
 const DAY = 24 * 60 * 60 * 1000;
@@ -276,6 +287,8 @@ type Answers = Record<string, unknown>;
 function community(over: Answers = {}): (name: string, args: unknown[]) => Promise<unknown> | undefined {
     const answers: Answers = {
         getConversations: CONVERSATIONS, getActionableDeals: DEALS, syncMessages: undefined, getFriendsLocal: FRIENDS,
+        // Message's look at the held communities closes their copies as it ends (held-chats.ts heldChatsWith, #3354 review).
+        closeHeldCopies: undefined,
         fetchYourGroups: { items: YOUR_GROUPS, totalUnread: 4 }, fetchAddedYou: { addedYou: ADDED_YOU, more: 2 },
         getRecentChatMembers: [{ publicKey: 'kofi-key', callsign: 'Kofi', avatar_url: null }],
         getDb: { getAllAsync: async (sql: string) => (/FROM members/.test(sql) ? MEMBERS : []), getFirstAsync: async () => null, runAsync: async () => ({}) },
@@ -433,15 +446,15 @@ describe('Talk in the pseudo-locale: every word on it came through t() (words S3
         knocks.list = KNOCKS;
         await renderIn('xx');
         await pane('People');
-        await click(buttonWithText(pseudoLocalise('👫 Friends')), 'Friends');
+        await click(buttonWithText(unbreakable(pseudoLocalise('👫 Friends'))), 'Friends');
         expect(host.textContent).toContain('Rosa');
         expect(host.textContent).toContain(pseudoLocalise('Added recently'));
         expect(bypassing(), 'friends').toEqual([]);
-        await click(buttonWithText(pseudoLocalise('🏘️ Community')), 'Community');
+        await click(buttonWithText(unbreakable(pseudoLocalise('🏘️ Community'))), 'Community');
         expect(host.textContent).toContain('Zoe');
         expect(host.textContent).toContain(pseudoLocalise('Joined today'));
         expect(bypassing(), 'community').toEqual([]);
-        await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent?.startsWith(pseudoLocalise('🎟️ Invites ({n})').slice(0, 6))) ?? null, 'Invites');
+        await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent?.startsWith(unbreakable(pseudoLocalise('🎟️ Invites ({n})')).slice(0, 6))) ?? null, 'Invites');
         expect(host.textContent).toContain('I grow tomatoes');
         expect(host.textContent).toContain(pseudoLocalise('📤 Invite Someone'));
         expect(bypassing(), 'invites').toEqual([]);
@@ -451,7 +464,7 @@ describe('Talk in the pseudo-locale: every word on it came through t() (words S3
         knocks.list = KNOCKS;
         await renderIn('en');
         await pane('People');
-        await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent?.startsWith('🎟️ Invites')) ?? null, 'Invites');
+        await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent?.startsWith(unbreakable('🎟️ Invites'))) ?? null, 'Invites');
         expect(host.textContent).toContain(`🚪 ${wantsToJoinTitle(1)}`);
         expect(host.textContent).toContain(WANTS_TO_JOIN_HELP);
         expect(host.textContent).toContain(joinRequestMeta(KNOCKS[0]));
@@ -461,7 +474,7 @@ describe('Talk in the pseudo-locale: every word on it came through t() (words S3
         knocks.unreachable = true;
         await renderIn('xx');
         await pane('People');
-        await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent?.startsWith(pseudoLocalise('🎟️ Invites').slice(0, 6))) ?? null, 'Invites');
+        await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent?.startsWith(unbreakable(pseudoLocalise('🎟️ Invites')).slice(0, 6))) ?? null, 'Invites');
         expect(host.textContent).toContain(pseudoLocalise("Couldn't reach your community. Check your connection and try again."));
         expect(bypassing()).toEqual([]);
     });
@@ -496,7 +509,7 @@ describe('Talk in the pseudo-locale: every word on it came through t() (words S3
         membership.isMember = false;
         await renderIn('xx');
         await pane('People');
-        await click(buttonWithText(pseudoLocalise('🎟️ Register')), 'Register');
+        await click(buttonWithText(unbreakable(pseudoLocalise('🎟️ Register'))), 'Register');
         expect(host.textContent).toContain(pseudoLocalise('⚠️ Guest Connection Mode'));
         expect(host.textContent).toContain(pseudoLocalise('🛠️ Connection Troubleshooting'));
         expect(bypassing(), 'a guest').toEqual([]);
@@ -508,7 +521,7 @@ describe('Talk in the pseudo-locale: every word on it came through t() (words S3
         globalDoor.entry = 'join';
         await renderIn('xx');
         await pane('People');
-        await click(buttonWithText(pseudoLocalise('🎟️ Register')), 'Register');
+        await click(buttonWithText(unbreakable(pseudoLocalise('🎟️ Register'))), 'Register');
         expect(host.textContent).toContain(pseudoLocalise('🌍 Join with 12 words or a sign-in'));
         expect(bypassing(), 'the global door').toEqual([]);
     });
@@ -520,8 +533,35 @@ describe('Talk in the pseudo-locale: every word on it came through t() (words S3
         expect(bypassing()).toEqual([]);
     });
 
+    // The refusal rows below start a chat with Zoe in a community with no chat yet (`getConversations: []`): with her DM here
+    // (c-zoe), Message's rule 1 opens it (utils/message-anyone.ts, S5 part 2; #3354 review: a real phone never found it).
+    it('the New message picker, someone with a chat here already: it opens, nothing is started and nothing is said', async () => {
+        await renderIn('xx', createElement(NewMessageScreen));
+        await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent?.includes('Zoe')) ?? null, "Zoe's row");
+        expect(net.calls).toContain('db.getConversations');
+        expect(net.calls).not.toContain('db.createConversationApi');
+        expect(alerts.said).toEqual([]);
+        expect(bypassing()).toEqual([]);
+    });
+
+    // #3354 review, round 4: on a guest's look New message refused a person in its own "Recently Chatted", where main opened the
+    // chat. The chat the visitor already has there opens; with none, none is started (its server would refuse it) and it says so.
+    it.each([
+        { name: 'a chat there already: it opens, nothing is started and nothing is said', chats: {}, said: [] as string[] },
+        { name: 'no chat there: none is started, and it says to connect to your community', chats: { getConversations: [] }, said: [pseudoLocalise('Error'), pseudoLocalise('Connect to your community to start a chat.')] },
+    ])("the New message picker on a guest's look, $name", async ({ chats, said }) => {
+        net.answer = community(chats);
+        store.map.set('beanpool_guest_nodes', JSON.stringify([NODE]));
+        await renderIn('xx', createElement(NewMessageScreen));
+        await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent?.includes('Zoe')) ?? null, "Zoe's row");
+        expect(net.calls).toContain('db.getConversations');
+        expect(net.calls).not.toContain('db.createConversationApi');
+        expect(alerts.said).toEqual(said);
+        expect(bypassing()).toEqual([]);
+    });
+
     it("the New message picker, a conversation the node won't open (a paused account): its words, never nothing", async () => {
-        net.answer = community({ createConversationApi: new Error(PAUSED_OPEN_WORDS) });
+        net.answer = community({ getConversations: [], createConversationApi: new Error(PAUSED_OPEN_WORDS) });
         await renderIn('xx', createElement(NewMessageScreen));
         await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent?.includes('Zoe')) ?? null, "Zoe's row");
         expect(net.calls).toContain('db.createConversationApi');
@@ -529,8 +569,23 @@ describe('Talk in the pseudo-locale: every word on it came through t() (words S3
         expect(bypassing()).toEqual([]);
     });
 
+    // S5 part 2 hardening: a member's own switch leaves the record's `using` behind (utils/community-homes.ts). Mutation: the result
+    // named by that address (usingOf) -> it is in doubt, nothing starts, and it says to try again.
+    it('the New message picker, its community reached at another address than its record\'s `using`: the chat starts', async () => {
+        setCommunityIndex([{ ...makeCommunityRecord(NODE), using: 'https://left.example' }]);
+        try {
+            net.answer = community({ getConversations: [] });
+            await renderIn('xx', createElement(NewMessageScreen));
+            await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent?.includes('Zoe')) ?? null, "Zoe's row");
+            expect(net.calls).toContain('db.createConversationApi');
+            expect(alerts.said).not.toContain(pseudoLocalise('Please try again.'));
+        } finally {
+            resetCommunityIndexForTests();
+        }
+    });
+
     it('the New message picker, offline: the phone says to connect, in the member\'s language', async () => {
-        net.answer = community({ createConversationApi: new Error('You are off-grid. Please connect to a node first.') });
+        net.answer = community({ getConversations: [], createConversationApi: new Error('You are off-grid. Please connect to a node first.') });
         await renderIn('xx', createElement(NewMessageScreen));
         await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent?.includes('Zoe')) ?? null, "Zoe's row");
         expect(alerts.said).toEqual([pseudoLocalise('Error'), pseudoLocalise('Connect to your community to start a chat.')]);
@@ -538,7 +593,7 @@ describe('Talk in the pseudo-locale: every word on it came through t() (words S3
     });
 
     it("the New message picker, a refusal without the node's words: the phone's own sentence, in the member's language", async () => {
-        net.answer = community({ createConversationApi: new Error('Failed to create conversation thread.') });
+        net.answer = community({ getConversations: [], createConversationApi: new Error('Failed to create conversation thread.') });
         await renderIn('xx', createElement(NewMessageScreen));
         await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent?.includes('Zoe')) ?? null, "Zoe's row");
         expect(net.calls).toContain('db.createConversationApi');
@@ -616,7 +671,7 @@ describe('Talk at 320 dp with 1.3× text, in the pseudo-locale', () => {
         rememberProfile('local', { ...LOCAL, membersOnDemand: false });
         await renderIn('xx');
         await pane('People');
-        const row = buttonWithText(pseudoLocalise('🏘️ Community'))!.parentElement!;
+        const row = buttonWithText(unbreakable(pseudoLocalise('🏘️ Community')))!.parentElement!;
         const pills = Array.from(row.children);
         expect(pills.length).toBe(3);
         const labels = pills.map((p) => p.querySelector(':scope > span[data-shrinks]')!);
@@ -636,7 +691,7 @@ describe('Talk at 320 dp with 1.3× text, in the pseudo-locale', () => {
             expect(widthOf(longest, 11 * SCALE) * Number(label.getAttribute('data-min-scale')), longest).toBeLessThanOrEqual(scales[i] * dp[i]);
             expect(scales[i], `name ${i + 1}`).toBeGreaterThanOrEqual(Number(label.getAttribute('data-min-scale')) - PSEUDO_SLACK);
         });
-        await click(buttonWithText(pseudoLocalise('🏘️ Community')), 'Community');
+        await click(buttonWithText(unbreakable(pseudoLocalise('🏘️ Community'))), 'Community');
         const sorts = buttonWithText(pseudoLocalise('Newest'))?.parentElement ?? Array.from(host.querySelectorAll('button')).find((b) => b.textContent?.includes(pseudoLocalise('Newest')))!.parentElement!;
         expect(sorts.getAttribute('data-wrap')).toBe('wrap');
     });
@@ -675,10 +730,10 @@ describe('People\'s sub-nav at 320 dp with 1.3× text, in every language', () =>
         rememberProfile('local', { ...LOCAL, membersOnDemand: false });
         await renderIn('en');
         await pane('People');
-        const rows: Array<{ row: Element; pills: Element[]; texts: string[]; lines: string[]; minScale: number[] }> = [];
+        const rows: Array<{ row: Element; pills: Element[]; texts: string[]; lines: string[]; minScale: number[]; stretched: boolean[] }> = [];
         for (const name of ['👫 Friends', '🏘️ Community', '🎟️ Invites']) {
-            await click(buttonWithText(name), name);
-            const live = buttonWithText(name)!.parentElement!;
+            await click(buttonWithText(unbreakable(name)), name);
+            const live = buttonWithText(unbreakable(name))!.parentElement!;
             const labels = Array.from(live.children).map((p) => p.querySelector(':scope > span[data-shrinks]')!);
             const row = live.cloneNode(true) as Element;
             const pills = Array.from(row.children);
@@ -687,6 +742,7 @@ describe('People\'s sub-nav at 320 dp with 1.3× text, in every language', () =>
                 texts: labels.map((l) => l.textContent!),
                 lines: labels.map((l) => l.getAttribute('data-lines')!),
                 minScale: labels.map((l) => Number(l.getAttribute('data-min-scale'))),
+                stretched: labels.map((l) => layoutOf(l).alignSelf === 'stretch'),
             });
         }
         // The selected tab carries the 1 dp border (+ 2 dp of frame). Read after the last click, each copy must still show its own.
@@ -702,14 +758,60 @@ describe('People\'s sub-nav at 320 dp with 1.3× text, in every language', () =>
     };
 
     it('English: all three names whole, on one line, at full size, whichever tab is selected', async () => {
-        for (const { row, pills, texts, lines } of await drawnRows()) {
-            expect(texts).toEqual(['👫 Friends', '🏘️ Community', '🎟️ Invites']);
+        for (const { row, pills, texts, lines, stretched } of await drawnRows()) {
+            // Drawn with no-break spaces (utils/unbreakable.ts): the same words, with no place to break them.
+            expect(texts).toEqual(['👫\u00A0Friends', '🏘️\u00A0Community', '🎟️\u00A0Invites']);
+            // Each name's box is its pill's width, not only its own words' measured width (the spare room absorbs a fraction of
+            // a dp between Android's measuring and drawing).
+            expect(stretched).toEqual([true, true, true]);
             // The third tab also reads "🎟️ Invites ({n})" with requests waiting, and "🎟️ Register" for a guest: the widest of them.
             const invites = Math.max(...['🎟️ Invites', COUNT, '🎟️ Register'].map((l) => emOf('en', l)));
             const dp = [emOf('en', '👫 Friends'), emOf('en', '🏘️ Community'), invites].map((em) => em * FONT);
             // Each name has the width it needs, so none wraps (the emoji alone on a line) or shrinks.
             expect(scalesInRow(row, pills, dp)).toEqual([1, 1, 1]);
             expect(lines).toEqual(['1', '1', '1']);
+        }
+    });
+
+    /**
+     * Marty, 28 Nov 2026 (Android 1.4.8; the second time after 28 Oct): the unselected middle tab read "🏘️" alone. One
+     * Text with numberOfLines={1} drew "🏘️ Community", Android broke the line at the ordinary space after the emoji, and the
+     * word on the second line was cut. Every name the sub-nav draws carries no ordinary space, so there is no place to break it.
+     */
+    it('every name it draws is one unbreakable string: no ordinary space between the emoji and its words (Friends, Community, Invites, Invites with a count, Register)', async () => {
+        // The row found by the Friends pill whichever space it draws, so a plain space fails the assertions below, not the lookup.
+        const friends = () => Array.from(host.querySelectorAll('button')).find((b) => b.textContent?.replace(/\u00A0/g, ' ') === '👫 Friends') ?? null;
+        const drawn = () => Array.from(friends()!.parentElement!.children).map((p) => p.querySelector(':scope > span[data-shrinks]')!.textContent!);
+        const names: string[] = [];
+        rememberProfile('local', { ...LOCAL, membersOnDemand: false });
+        await renderIn('en');
+        await pane('People');
+        names.push(...drawn());
+        expect(names).toEqual(['👫\u00A0Friends', '🏘️\u00A0Community', '🎟️\u00A0Invites']);
+
+        act(() => root.unmount());
+        root = createRoot(host);
+        knocks.list = KNOCKS;
+        await renderIn('en');
+        await pane('People');
+        const withCount = drawn();
+        expect(withCount[2]).toBe(unbreakable(tn(KNOCKS.length, '🎟️ Invites ({n})', '🎟️ Invites ({n})')));
+        names.push(...withCount);
+
+        act(() => root.unmount());
+        root = createRoot(host);
+        knocks.list = [];
+        membership.isMember = false;
+        await renderIn('en');
+        await pane('People');
+        const asGuest = drawn();
+        expect(asGuest[2]).toBe('🎟️\u00A0Register');
+        names.push(...asGuest);
+
+        for (const name of names) {
+            expect(name, JSON.stringify(name)).not.toMatch(/ /);
+            // The emoji and its first word are joined by a no-break space, as one unit.
+            expect(name, JSON.stringify(name)).toMatch(/^\p{Extended_Pictographic}\uFE0F?\u00A0\S/u);
         }
     });
 
@@ -769,12 +871,16 @@ describe('Talk opened on Requests (review 4395541801)', () => {
     const NO_REQUESTS = "No requests. A first message from someone you haven't added or talked to arrives here.";
     const ROSA_ASKS = { count: 1, conversations: [{ id: 'req-rosa', peerCallsign: 'Rosa', participants: [ME.publicKey, 'rosa-key'], request: { state: 'pending', from: 'rosa-key', at: iso(now - 60_000) } }] };
 
-    it('the row at the top of Chat is plain: the words alone, no count and no badge, and it opens the requests', async () => {
+    // Marty, 19 Nov 2026: the row shows how many wait, in a pill (it replaced his 1 Nov "no count and no badge until one
+    // is accepted" for this row alone; components/MessageRequestsRow.tsx, requests-row-render.test.ts for the dot).
+    it('the row at the top of Chat says Message requests with how many wait, and it opens the requests', async () => {
         net.answer = community({ getMessageRequests: ROSA_ASKS });
         await renderIn('en');
 
-        const row = buttonWithText('Message requests');
-        expect(row?.textContent).toBe('Message requests');
+        const row = host.querySelector('[data-testid="message-requests-row"]');
+        expect(row?.getAttribute('role')).toBe('button');
+        expect(row?.textContent).toBe('Message requests1');
+        expect(row?.querySelector('[data-testid="message-requests-count"]')?.textContent).toBe('1');
         await click(row, 'the Message requests row');
         expect(host.textContent).toContain('1 person wants to message you');
     });

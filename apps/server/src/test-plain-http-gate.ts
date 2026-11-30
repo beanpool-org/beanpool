@@ -15,9 +15,11 @@
  *   4. Docker's bridge gateway naming a beanpool.org host is redirected (an IPv6 visitor arrives from there too: security
  *      inventory 17 Nov 2026, risk 5), and served as a host-level tunnel only with TRUSTED_PROXIES=docker-host; a
  *      neighbouring container is redirected either way; the gateway naming any other host is redirected, and a public
- *      source naming a beanpool.org host is redirected; a proxy of the operator's own (saying X-Forwarded-Proto: https or
- *      Forwarded: proto=https) is served only when TRUSTED_PROXIES names it (or docker-host, for the gateway), and a
- *      public source sending the same headers is redirected;
+ *      source naming a beanpool.org host is redirected; a proxy of the operator's own (saying X-Forwarded-Proto: https, or
+ *      Forwarded: proto=https with no X-Forwarded-Proto) is served only when TRUSTED_PROXIES names it (or docker-host, for
+ *      the gateway), a public source sending the same headers is redirected, and a visitor's Forwarded: proto=https never
+ *      overrules the proxy's X-Forwarded-Proto: http; a live-updates socket with Traefik's X-Forwarded-Proto: wss is
+ *      upgraded, one with ws redirected; 4c. saysHttpsBefore's answer for each header combination, wss and ws among them;
  *   5. IPv6: a public source is redirected, a unique-local one naming a beanpool.org host only when it is listed;
  *   6. the ACME challenge route answers from the Internet on a node with a certificate, unknown tokens 404, never a
  *      redirect;
@@ -254,9 +256,84 @@ console.log('\n4b. A web server or proxy of the operator\'s own in front, saying
         '127.0.0.1', true);
     const wsProxy = await wsUpgrade(GATEWAY);
     check('a live-updates socket through the trusted proxy saying https is upgraded', wsProxy.status === 101, `${wsProxy.status}`);
+    // Traefik says wss, not https, for a live-updates socket that came to it over TLS, and ws for one that came in the clear
+    // (its forwardedheaders middleware): the first is upgraded, the second redirected, as a page saying https or http is.
+    const socketVia = (header: string) => raw('172.18.0.1', `GET /ws HTTP/1.1\r\nHost: ${OWN}\r\n${header}\r\nConnection: Upgrade\r\n`
+        + `Upgrade: websocket\r\nSec-WebSocket-Version: 13\r\nSec-WebSocket-Key: ${Buffer.from('0123456789abcdef').toString('base64')}\r\n\r\n`,
+        '127.0.0.1', true);
+    const wsTraefik = await socketVia('X-Forwarded-Proto: wss');
+    check('a live-updates socket from the gateway with Traefik\'s X-Forwarded-Proto: wss is upgraded (no loop)', wsTraefik.status === 101, `${wsTraefik.status}`);
+    const wsPlain = await socketVia('X-Forwarded-Proto: ws');
+    check('… and one with X-Forwarded-Proto: ws (it came to the proxy in the clear) is redirected', wsPlain.status === 301, `${wsPlain.status}`);
+    const wsPub = await raw(PUBLIC, `GET /ws HTTP/1.1\r\nHost: ${OWN}\r\nX-Forwarded-Proto: wss\r\nConnection: Upgrade\r\n`
+        + `Upgrade: websocket\r\nSec-WebSocket-Version: 13\r\nSec-WebSocket-Key: ${Buffer.from('0123456789abcdef').toString('base64')}\r\n\r\n`,
+        '127.0.0.1', true);
+    check('a public source with X-Forwarded-Proto: wss is redirected', wsPub.status === 301, `${wsPub.status}`);
+    // Cloudflare passes a visitor's own Forwarded header on untouched and sets X-Forwarded-Proto itself, so the proxy's
+    // X-Forwarded-Proto: http is the answer and a Forwarded: proto=https beside it is never read (saysHttpsBefore).
+    const both = await via('172.18.0.1', 'X-Forwarded-Proto: http\r\nForwarded: for=198.51.100.2;proto=https');
+    check('X-Forwarded-Proto: http with a visitor\'s Forwarded: proto=https is redirected', redirected(both, `https://${OWN}/api/version`), `${both.status}`);
+    const wsBoth = await raw('172.18.0.1', `GET /ws HTTP/1.1\r\nHost: ${OWN}\r\nX-Forwarded-Proto: http\r\nForwarded: proto=https\r\n`
+        + `Connection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Version: 13\r\nSec-WebSocket-Key: ${Buffer.from('0123456789abcdef').toString('base64')}\r\n\r\n`,
+        '127.0.0.1', true);
+    check('… and so is a live-updates socket with the same two headers', wsBoth.status === 301, `${wsBoth.status}`);
     trusting();
     const wsUntrusted = await wsUpgrade(GATEWAY);
-    check('the same socket from the gateway, not trusted, is refused with a 301', wsUntrusted.status === 301, `${wsUntrusted.status}`);
+    check('a live-updates socket from the gateway saying https, not trusted, is refused with a 301', wsUntrusted.status === 301, `${wsUntrusted.status}`);
+}
+
+console.log('\n4c. saysHttpsBefore: each header combination and its answer');
+{
+    // [X-Forwarded-Proto, Forwarded, the answer]. undefined = the header was not sent.
+    const rows: Array<[string | undefined, string | undefined, boolean]> = [
+        [undefined, undefined, false],
+        ['https', undefined, true],
+        ['HTTPS', undefined, true],
+        [' https ', undefined, true],
+        ['http', undefined, false],
+        ['https, http', undefined, true],
+        ['http, https', undefined, false],
+        ['httpsx', undefined, false],
+        [undefined, 'proto=https', true],
+        [undefined, 'for=198.51.100.2;proto=https;host=beans.example.org', true],
+        [undefined, 'proto="https"', true],
+        [undefined, 'PROTO=HTTPS', true],
+        [undefined, 'proto=http', false],
+        [undefined, 'proto=https, proto=http', true],
+        [undefined, 'proto=http, proto=https', false],
+        [undefined, 'proto=httpsx', false],
+        [undefined, '', false],
+        ['', 'proto=https', true],
+        ['  ', 'proto=https', true],
+        ['http', 'proto=https', false],
+        ['http', 'for=198.51.100.2;proto=https', false],
+        ['HTTP', 'proto="https"', false],
+        ['http, https', 'proto=https', false],
+        ['ws', 'proto=https', false],
+        ['https', 'proto=http', true],
+        ['https', 'proto=https', true],
+        // A live-updates socket: wss came over TLS (Traefik says so of one), ws did not, as https and http.
+        ['wss', undefined, true],
+        ['WSS', undefined, true],
+        [' wss ', undefined, true],
+        ['ws', undefined, false],
+        ['wss, http', undefined, true],
+        ['ws, wss', undefined, false],
+        ['wssx', undefined, false],
+        ['wss', 'proto=http', true],
+        ['ws', 'proto=wss', false],
+        ['http', 'proto=wss', false],
+        [undefined, 'proto=wss', true],
+        [undefined, 'proto="WSS"', true],
+        [undefined, 'for=198.51.100.2;proto=wss;host=beans.example.org', true],
+        [undefined, 'proto=ws', false],
+        [undefined, 'proto=wssx', false],
+        [undefined, 'proto=ws, proto=wss', false],
+        ['', 'proto=wss', true],
+    ];
+    const wrong = rows.filter(([xfp, fwd, want]) => gate.saysHttpsBefore({ forwardedProto: xfp, forwarded: fwd }) !== want);
+    check(`all ${rows.length} rows give their answer`, wrong.length === 0,
+        wrong.map(([xfp, fwd, want]) => `X-Forwarded-Proto ${JSON.stringify(xfp)} + Forwarded ${JSON.stringify(fwd)} should be ${want}`).join('; '));
 }
 
 console.log('\n5. IPv6');

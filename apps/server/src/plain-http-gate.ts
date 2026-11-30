@@ -17,15 +17,19 @@
  *     dials LOOPBACK_ORIGIN (tunnel-connector.ts); so do the registrar's name watch and anything else inside the container.
  *     A connection from outside the container never has a loopback source: the container has its own network namespace.
  *   - a host-level tunnel: cloudflared on the host dials localhost:<published port>, and Docker's port proxy hands that on
- *     from the bridge gateway, never from loopback. With the ports published on 127.0.0.1 and TRUSTED_PROXIES=docker-host
- *     the gateway is trusted, and its requests that name a beanpool.org host (which a browser only ever reaches through
+ *     from the bridge gateway, never from loopback. With the ports published on 127.0.0.1 and BEANPOOL_PORTS_ON_LOOPBACK
+ *     beside them (or TRUSTED_PROXIES=docker-host) the gateway is trusted, and its requests that name a beanpool.org host (which a browser only ever reaches through
  *     Cloudflare, where TLS for that name ends) are let through; else that tunnel is sent round a 301 loop on a node that
  *     holds a certificate of its own.
  *   - a web server or proxy of the operator's own in front (the operator manual, "Behind a web server or proxy of your
- *     own"), listed in TRUSTED_PROXIES (or docker-host, on the same machine), that holds the certificate and passes
- *     requests on to this port. Where it says the visitor's request came over https (X-Forwarded-Proto: https, or
- *     Forwarded: proto=https: Caddy and Traefik send it by themselves, nginx when told to), it is let through, else it
- *     would be sent round the same loop once this server got a certificate of its own.
+ *     own"), listed in TRUSTED_PROXIES (or, on the same machine, with the ports on loopback), that holds the certificate and passes
+ *     requests on to this port. Where it says the visitor's request came over https (X-Forwarded-Proto: https, which Caddy
+ *     and Traefik send by themselves for a page and nginx when told to, or wss, which Traefik sends instead for a
+ *     live-updates socket that reached it over TLS; or, from a proxy that sends no X-Forwarded-Proto at all, RFC 7239's
+ *     Forwarded: proto=https or proto=wss), it is let through, else it would be sent round the same loop once this server
+ *     got a certificate of its own. X-Forwarded-Proto, when there is one, is the answer: a Forwarded header beside it is
+ *     never read, since Cloudflare passes a visitor's own Forwarded header on untouched while it sets X-Forwarded-Proto
+ *     itself (saysHttpsBefore).
  * Any other source is redirected, whatever host or header it sends (the hall's own exemption apart, which takes no
  * header at all: hallMayReach): what lets a request through is a claim about the leg before it, which only a proxy the
  * operator named makes.

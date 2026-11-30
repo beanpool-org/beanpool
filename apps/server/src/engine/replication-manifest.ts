@@ -188,8 +188,10 @@ export const TABLES: Record<string, TableEntry> = {
         },
     },
     // Holiday, notification settings and reminder defaults, in each member's row (`preferences`, G2b): every writer stamps
-    // the member's row (state-engine.ts setMemberPreferences, setHolidayMode; engine/event-reminders.ts), and the import
-    // replaces the member's rows with the ones the copy names.
+    // the member's row (state-engine.ts setMemberPreferences, setHolidayMode; engine/event-reminders.ts; the new-event
+    // push's daily stamp, engine/event-new-push.ts), and the import replaces the member's rows with the ones the copy
+    // names. All but one: engine/asked-push.ts writes its daily stamp alone, so a delta carries it only with the row's
+    // next change (a whole copy always does).
     member_preferences: {
         kind: 'replicated', payload: 'members', watermark: 'updated_at', inRowOf: { table: 'members', field: 'preferences' },
         columns: cols('public_key pref_key pref_value'),
@@ -220,10 +222,10 @@ export const TABLES: Record<string, TableEntry> = {
     // slice T2, which now writes them as it caches) is filled by each server's boot backfill alike, from the same words
     // (state-engine.ts backfillSearchKeywords). `tags` and `free_tags` are the main server's verbatim (engine/sync.ts postTags,
     // postFreeTags), and so are a knowledge post's seven columns (engine/sync.ts postKnowledge) and a per-item Offer's count and
-    // price for all (engine/sync.ts postItems).
+    // price for all (engine/sync.ts postItems), and each photo's focus (engine/sync.ts postPhotoFocus).
     posts: {
         kind: 'replicated-except', payload: 'posts', watermark: 'updated_at',
-        columns: cols('id type category title description price_c author_pubkey created_at active status price_type repeatable accepted_by accepted_at pending_transaction_id completed_at lat lng origin_node updated_at search_keywords cash_also_needed reach reach_peers created_by poll_options poll_closes_at poll_open_vote audience_scope target_group_id target_pubkey assigned_to event_start_at event_end_at event_place_name event_private_note event_host_lets_in event_state event_start_local event_end_local event_tz event_online event_link event_repeat event_repeat_until event_repeat_skips hidden_by_reports_at removed_by_moderator_at lendable lend_max_days lend_terms replacement_value shop_id featured_at pinned_until pinned_at created_via tags free_tags shown_from_host shown_from_post_id shown_price shown_takes_questions knowledge_sources knowledge_place knowledge_lang knowledge_checked_at knowledge_outdated_at knowledge_outdated_note knowledge_helped units_left lot_price_c lot_units'),
+        columns: cols('id type category title description price_c author_pubkey created_at active status price_type repeatable accepted_by accepted_at pending_transaction_id completed_at lat lng origin_node updated_at search_keywords cash_also_needed reach reach_peers created_by poll_options poll_closes_at poll_open_vote audience_scope target_group_id target_pubkey assigned_to event_start_at event_end_at event_place_name event_private_note event_host_lets_in event_state event_start_local event_end_local event_tz event_online event_link event_repeat event_repeat_until event_repeat_skips hidden_by_reports_at removed_by_moderator_at lendable lend_max_days lend_terms replacement_value shop_id featured_at pinned_until pinned_at created_via tags free_tags shown_from_host shown_from_post_id shown_price shown_takes_questions knowledge_sources knowledge_place knowledge_lang knowledge_checked_at knowledge_outdated_at knowledge_outdated_note knowledge_helped units_left lot_price_c lot_units photo_focus'),
         except: {
             target_archetypes: { reason: 'dormant: nothing reads or writes it (db.ts; archetypes gate nothing)' },
             event_conversation_id: { reason: 'dormant: nothing reads or writes it (only db.ts adds the column)' },
@@ -515,6 +517,10 @@ export const TABLES: Record<string, TableEntry> = {
     // An older importer drops the badges: after a take-over from its copy a member shows the tier their own record reads
     // until an admin gives the badge again.
     member_badges: plain('member_pubkey tier set_by set_at updated_at'),
+    // A copy's lease on a node that keeps copies (engine/copy-lease.ts): a take-over keeps each copy's last word from its member's
+    // device, so the copies nobody tends still come off the board when they would have. An older importer drops the leases:
+    // after a take-over from its copy every copy is as one from before the lease, until a device next confirms it.
+    copy_leases: plain('post_id confirmed_at hidden_at updated_at'),
     // An empty duplicate an owner retired (engine/retire-duplicate.ts): a take-over keeps it retired, and Bring back's
     // delete reaches a standby as a tombstone. The account's 'disabled' travels in its members row, as every status does.
     // An older importer drops the mark: after a take-over from its copy the account stays 'disabled', acting as nothing,
@@ -911,6 +917,7 @@ export const NODE_CONFIG_KEYS: Record<string, SettingEntry> = {
     recovery_copies: { kind: 'community-settings', reason: "where members' copies go: BeanPool's key vault, this server, or nowhere (config/recovery-copies.ts)" },
     removal_decider: { kind: 'community-settings', reason: 'who decides a removal: a jury from 100 members, everyone, or a jury (config/removal-decider.ts)' },
     contact_copies: { kind: 'community-settings', reason: "whether members' locked contact lists are kept here: the owners' switch, off stored as `off` (config/contact-copies.ts)" },
+    community_welcome: { kind: 'community-settings', reason: "the owners' welcome for new members: plain text members read on Home, never public (config/community-welcome.ts)" },
     core_settings_lock: { kind: 'community-settings', reason: "the core settings confirmed and locked by an owner, when and by whom (config/core-settings.ts)" },
     commons_projects: {
         kind: 'community', gap: 'G3',

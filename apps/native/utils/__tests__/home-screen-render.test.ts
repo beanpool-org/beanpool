@@ -90,6 +90,11 @@ const nav = vi.hoisted(() => ({
     blur: null as null | (() => void),
     params: {} as Record<string, string>,
     router: { push: vi.fn(), navigate: vi.fn(), replace: vi.fn(), setParams: vi.fn() },
+    /**
+     * Every focus effect mounted now, with what it handed back when it last ran: `nav.focus` is only the last one registered,
+     * so a whole new landing (every effect left, then run again, as the navigator does) goes through these.
+     */
+    all: new Set<{ cb: () => void | (() => void); leave: null | (() => void) }>(),
 }));
 vi.mock('expo-router', () => ({
     router: nav.router,
@@ -100,7 +105,9 @@ vi.mock('expo-router', () => ({
             nav.focus = cb;
             const leave = cb();
             nav.blur = typeof leave === 'function' ? leave : null;
-            return leave ?? undefined;
+            const entry = { cb, leave: nav.blur };
+            nav.all.add(entry);
+            return () => { nav.all.delete(entry); entry.leave?.(); };
         }, [cb]);
     },
 }));
@@ -125,6 +132,18 @@ vi.mock('@react-native-async-storage/async-storage', () => ({
     },
 }));
 vi.mock('../pulse-token-store', () => ({ forgetAllPulseTokens: vi.fn(async () => undefined) }));
+/**
+ * The phone's own answer about notifications (utils/notification-permission.ts readOsNotificationPermission reads it). null:
+ * none to give, as on a runner without them (the read fails: nothing to turn on), which every case but the interests note's has.
+ */
+const phoneSays = vi.hoisted(() => ({ now: null as null | { status: string; canAskAgain: boolean }, asked: 0 }));
+vi.mock('expo-notifications', () => {
+    const getPermissionsAsync = async () => { if (!phoneSays.now) throw new Error('no notifications here'); return phoneSays.now; };
+    // The phone's own pop-up, only ever after a tap on one of our asks: it says yes here.
+    const requestPermissionsAsync = async () => { phoneSays.asked++; phoneSays.now = { status: 'granted', canAskAgain: true }; return phoneSays.now; };
+    return { default: { getPermissionsAsync, requestPermissionsAsync }, getPermissionsAsync, requestPermissionsAsync };
+});
+vi.mock('../../services/push-notifications', () => ({ registerForPushNotifications: vi.fn(async () => null) }));
 const who = vi.hoisted(() => ({ identity: null as any }));
 vi.mock('../../app/IdentityContext', () => ({ useIdentity: () => ({ identity: who.identity }) }));
 const scheme = vi.hoisted(() => ({ dark: false }));
@@ -138,13 +157,29 @@ vi.mock('../../components/PageTitle', () => ({
     PageTitle: ({ title }: { title: string }) => createElement('h1', null, title),
     useTabRetapScrollTop: () => {},
 }));
-const safety = vi.hoisted(() => ({ props: null as any }));
+/** The way-back card's stand-in: `due` makes it up, drawn as a card (a test's own `onUp(true)` does the same without drawing it). */
+const safety = vi.hoisted(() => ({ props: null as any, due: false, beans: false, hold: null as Promise<void> | null }));
 // A found old phone's card (key-replaced.ts): drawn only once the node said this key was replaced; its own tests are
 // group-history-after-rekey.test.ts and e2e/locked-history-320.mjs.
 vi.mock('../../components/KeyMovedCard', () => ({ KeyMovedCard: () => null }));
 vi.mock('../../components/OneWayBackCard', () => ({
-    // Up only when a test says so (props.onUp(true)); in Arrange it draws the band Home hands it, as the real card does.
-    OneWayBackCard: (props: any) => { safety.props = props; useEffect(() => { props.onUp?.(false); }, []); return props.band ?? null; },
+    // Up only when a test says so (`due`, or props.onUp(true)), or with `beans` once the answer Home hands it has Beans (core's
+    // first-Beans return); in Arrange it draws the band Home hands it, as the real card does. As the real card, it says it
+    // settled on Home's landing (`settleFor`) once its read on that landing's answer has ended (`hold`: held till the test
+    // lets it go), after `onUp` (its own tests: one-way-back-card.test.ts, "the card's word to Home").
+    OneWayBackCard: (props: any) => {
+        safety.props = props;
+        const due = safety.due || (safety.beans && (props.toLose?.balance_c ?? 0) > 0);
+        useEffect(() => { props.onUp?.(due); }, [due]);
+        useEffect(() => {
+            if (props.settleFor == null) return;
+            let live = true;
+            const landing = props.settleFor;
+            void (safety.hold ?? Promise.resolve()).then(() => { if (live) props.onSettled?.(landing); });
+            return () => { live = false; };
+        }, [props.settleFor, due]);
+        return due ? createElement('div', { 'data-testid': 'one-way-back' }, props.band ?? null) : (props.band ?? null);
+    },
 }));
 vi.mock('../../components/NewPostTypeSheet', () => ({ NewPostTypeSheet: ({ visible }: { visible: boolean }) => (visible ? createElement('div', { 'data-testid': 'post-type-sheet' }) : null) }));
 vi.mock('../../components/NewPollModal', () => ({ NewPollModal: () => null }));
@@ -172,6 +207,8 @@ const dmStarts = vi.hoisted(() => [] as string[][]);
 vi.mock('../db', () => ({
     getMarketplaceTransactions: vi.fn(async () => []), getUnreadByConversation: vi.fn(async () => []),
     createConversationApi: vi.fn(async (_type: string, participants: string[]) => { dmStarts.push(participants); return { id: 'dm-with-inviter' }; }),
+    // What Home's notifications card reads from the phone itself (slice N3): the member's own posts, the lines of theirs that wait.
+    getMyPosts: vi.fn(async () => []), getMyLinesWaiting: vi.fn(async () => []),
 }));
 // The sheet of starter drafts (slice O2): the community's price guide it reads as it opens, and the composer door a row calls.
 // Their own tests: tools-template.test.ts (the door), starter-offers.test.ts (the guide read).
@@ -200,7 +237,9 @@ import * as tourStore from '../tour-store';
 import { DEFAULT_PRICING_CATALOG, HOME_DEFAULT_LIST, HOME_STARTER_SET, START_CARD_WORDS, searchFromMarket } from '@beanpool/core';
 import { lightColors } from '../../constants/colors';
 import { QUIET_OPACITY } from '../../components/home/quiet';
-import { KNOCKS_STORE_KEY, homeAnswerStoreKey, homeHintStoreKey, homeLayoutPhoneOnlySentStoreKey, homeLayoutPhoneOnlyStoreKey, homeLayoutStoreKey, homeTipsStoreKey } from '../storage-keys';
+import { HOME_CARD_PADDING_DP } from '../../components/home/HomeParts';
+import { EDGE_DP } from '../arrange-drag';
+import { KNOCKS_STORE_KEY, NOTIFICATION_PERMISSION_STORE_KEY, homeAnswerStoreKey, homeHintStoreKey, homeLayoutPhoneOnlySentStoreKey, homeLayoutPhoneOnlyStoreKey, homeLayoutStoreKey, homeTipsStoreKey, homeWelcomePartStoreKey } from '../storage-keys';
 import { HOME_TIPS, localDay, skyToday, translateV1 } from '@beanpool/core';
 import { setLanguage, type UiLang } from '@beanpool/core';
 import { LanguageProvider } from '../../components/LanguageProvider';
@@ -278,6 +317,11 @@ let host: HTMLElement | null = null;
 
 beforeEach(async () => {
     mem.store.clear();
+    phoneSays.now = null;
+    phoneSays.asked = 0;
+    safety.due = false;
+    safety.beans = false;
+    safety.hold = null;
     resetHomeStoreForTests();
     nav.params = {};
     hooks.handlers.clear();
@@ -392,7 +436,7 @@ const homeReads = () => node.requests.filter(r => new URL(r.url).pathname === '/
  * (DESIGN-home-default-fable.md §2.2), each card drawn only where the fixture gives it something to say. The Pulse after
  * Coming up since DESIGN-pulse-home-fable.md §3.5 (P0): the fixture has a neighbour's link this week.
  */
-const NEWCOMER_DRAWN = ['market', 'steps', 'interests', 'events', 'pulse', 'beans', 'joined', 'tips', 'community'];
+const NEWCOMER_DRAWN = ['steps', 'market', 'interests', 'events', 'pulse', 'beans', 'joined', 'tips', 'community'];
 /** The default list less Welcome, less Coming up; and less the Market too (the edits the standby tests make). */
 const STARTER_LESS_EVENTS = HOME_STARTER_SET.filter(id => id !== 'events');
 const STARTER_LESS_BOTH = HOME_STARTER_SET.filter(id => id !== 'events' && id !== 'market');
@@ -566,11 +610,12 @@ describe('Asked near you, and the First steps line for a Need (cold-start N2)', 
 
     // DESIGN-home-default-fable.md §2.4 (slice D2): only what is left is drawn; the count says what is done. The done line
     // used to stay as a ticked row that opened nothing.
-    it('First steps: once a Need is posted the line leaves and the count says it; before the first Offer, or from a node that sent no fact, there is no line', async () => {
+    it('First steps: once a Need is posted the line is ticked (S5\'s tick list) and the count says it; before the first Offer, or from a node that sent no fact, there is no line', async () => {
         node.answer = withAsked({ firstNeed: true });
         await render();
-        expect(document.querySelector('[data-testid="home-step-need"]')).toBeNull();
-        expect(byLabel("Ask for one thing you'd pay a neighbour for, done")).toBeNull();
+        // Ticked, and no longer a button: it opens nothing.
+        expect(byLabel("Ask for one thing you'd pay a neighbour for, done")!.getAttribute('role')).not.toBe('button');
+        expect(byLabel("Ask for one thing you'd pay a neighbour for, not done yet")).toBeNull();
         expect(document.querySelector('[data-testid="home-steps-count"]')!.textContent).toMatch(/^\d+ of \d+ done$/);
         await act(async () => { root!.unmount(); });
         host!.remove();
@@ -747,17 +792,606 @@ describe('tailoring: the "…" menu, Arrange, interests', () => {
         expect(JSON.parse(mem.store.get('bp_fav_categories')!)).toEqual(['food', 'labour']);
     });
 
-    it("What are you into? says we'll tell you when a neighbour asks only where the community says askedPush (cold start N3)", async () => {
+    it("What are you into? says we'll tell you when a neighbour asks only where the community says askedPush (cold start N3) and the phone allows notifications (N2b)", async () => {
         const note = () => document.querySelector('[data-testid="home-interests-note"]')?.textContent;
         node.answer = { ...localMember(), features: { ...localMember().features, askedPush: true } as HomeAnswer['features'] };
+        phoneSays.now = { status: 'granted', canAskAgain: true };
         await render();
         expect(note()).toBe("Tap a few. What you star comes first here and in the Market, and we'll tell you when a neighbour asks for it.");
     });
+
+    // Slice N2b's true line: the note never promises a push this phone can't show.
+    for (const [state, says] of [
+        ['never asked', { status: 'undetermined', canAskAgain: true }],
+        ["the phone said no (Android's first)", { status: 'denied', canAskAgain: true }],
+        ["the phone said no (an iPhone's Don't Allow)", { status: 'denied', canAskAgain: false }],
+        ['nothing to turn on here', null],
+    ] as const) {
+        it(`where the community says askedPush but this phone doesn't allow notifications (${state}): the note promises no push`, async () => {
+            const note = () => document.querySelector('[data-testid="home-interests-note"]')?.textContent;
+            node.answer = { ...localMember(), features: { ...localMember().features, askedPush: true } as HomeAnswer['features'] };
+            phoneSays.now = says;
+            await render();
+            expect(note()).toBe('Tap a few. What you star comes first here and in the Market.');
+        });
+    }
 
     it('a community that says nothing of it (global, Beans off, a node from before N3): the note promises no push', async () => {
         const note = () => document.querySelector('[data-testid="home-interests-note"]')?.textContent;
         await render();
         expect(note()).toBe('Tap a few. What you star comes first here and in the Market.');
+    });
+});
+
+// Slice N2b (DESIGN-notify-and-backup-asks-fable-amend2.md §12.3): a star on What are you into?, where the community tells members
+// when a neighbour asks, is the moment for "Hear when a neighbour asks for one of these." [Tell me] under the chips. Whether it
+// shows is core's rule through this phone's record (the real utils/notification-permission.ts) and the phone's own answer.
+describe('What are you into?: the named line at a star (slice N2b)', () => {
+    afterEach(() => { scheme.dark = false; });
+    const RECORD_KEY = NOTIFICATION_PERMISSION_STORE_KEY;
+    const LINE = 'Hear when a neighbour asks for one of these.';
+    const tapChip = async (id: string) => {
+        await act(async () => { (document.querySelector(`[data-testid="home-interest-${id}"]`) as HTMLElement).click(); });
+        await settle(6);
+    };
+    const lineEl = () => document.querySelector('[data-testid="notify-line"]');
+    /**
+     * Nothing of the member's live (no event they answered; no posts or waiting lines on this phone): Home's card while something
+     * is live (slice N3) is not theirs either, so it takes no day at the landing. Going to an event, it would take it, and one
+     * soft ask a day would leave the star no line that day (the slot's rules: "Home's card while something is live" below).
+     */
+    const nothingLive = (a: HomeAnswer): HomeAnswer => ({
+        ...a, cards: { ...a.cards, events: a.cards.events && { ...a.cards.events, items: a.cards.events.items.map(e => ({ ...e, rsvp: null })) } },
+    });
+    const asksPush = () => { node.answer = nothingLive({ ...localMember(), features: { ...localMember().features, askedPush: true } as HomeAnswer['features'] }); };
+    /**
+     * A member who met the join's screen on this phone a month ago and said Later: the phone never asked, and Home's once card
+     * is not theirs (slice N1h), so the landing takes no day. With an empty record the once card would take it, and one soft
+     * ask a day leaves the star no line that day (notify-once-card.test.ts pins that).
+     */
+    const joinedHere = () => ({ state: 'unanswered', updatedAt: 0, joinAt: Date.now() - 30 * 86_400_000, laterAt: Date.now() - 30 * 86_400_000 });
+
+    for (const dark of [false, true]) {
+        it(`${dark ? 'dark' : 'light'}: never asked, a star brings the line under the chips; Tell me brings the phone's pop-up, says so, and the note promises the push`, async () => {
+            scheme.dark = dark;
+            asksPush();
+            phoneSays.now = { status: 'undetermined', canAskAgain: true };
+            mem.store.set(RECORD_KEY, JSON.stringify(joinedHere()));
+            await render();
+            expect(lineEl()).toBeNull();
+            await tapChip('labour');
+            expect(lineEl()?.textContent).toContain(LINE);
+            // Under the chips: after the last one.
+            const chips = Array.from(document.querySelectorAll('[data-testid^="home-interest-"]'));
+            expect(!!(chips[chips.length - 1].compareDocumentPosition(lineEl()!) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true);
+            expect(phoneSays.asked).toBe(0);
+            expect(JSON.parse(mem.store.get(RECORD_KEY)!)).toMatchObject({ askKind: 'line', lines: ['star'] });
+            await act(async () => { (document.querySelector('[data-testid="notify-line-tell-me"]') as HTMLElement).click(); });
+            await settle(6);
+            expect(phoneSays.asked).toBe(1);
+            expect(document.querySelector('[data-testid="notify-line-done"]')?.textContent).toContain("You'll hear when a neighbour asks for one of these.");
+            expect(document.querySelector('[data-testid="home-interests-note"]')?.textContent).toBe("Tap a few. What you star comes first here and in the Market, and we'll tell you when a neighbour asks for it.");
+        });
+    }
+
+    for (const [state, says, record] of [
+        ["the phone said no (an iPhone's Don't Allow)", { status: 'denied', canAskAgain: false }, null],
+        ["the phone said no (Android 13+'s first)", { status: 'denied', canAskAgain: true }, { state: 'unanswered', updatedAt: 0, phoneNoAt: Date.now() - 86_400_000 }],
+        ['allowed already (or Android 8 to 12)', { status: 'granted', canAskAgain: true }, null],
+        ["the day already taken (Home's once card today)", { status: 'undetermined', canAskAgain: true }, { state: 'unanswered', updatedAt: 0, askDay: localDay(new Date()), askKind: 'once', onceAt: Date.now() - 60_000 }],
+        ['the star line shown before', { status: 'undetermined', canAskAgain: true }, { state: 'unanswered', updatedAt: 0, askDay: '2026-01-01', askKind: 'line', lines: ['star'] }],
+    ] as const) {
+        it(`${state}: a star brings no line, and the phone is not asked`, async () => {
+            asksPush();
+            phoneSays.now = says;
+            if (record) mem.store.set(RECORD_KEY, JSON.stringify(record));
+            await render();
+            await tapChip('labour');
+            expect(lineEl()).toBeNull();
+            expect(phoneSays.asked).toBe(0);
+        });
+    }
+
+    it('a community that sends no such push (global, Beans off): no line, and the rule is not asked', async () => {
+        node.answer = nothingLive(localMember());
+        phoneSays.now = { status: 'undetermined', canAskAgain: true };
+        const kept = JSON.stringify(joinedHere());
+        mem.store.set(RECORD_KEY, kept);
+        await render();
+        await tapChip('labour');
+        expect(lineEl()).toBeNull();
+        // Nothing written: the record is as it was before the landing and the star.
+        expect(mem.store.get(RECORD_KEY)).toBe(kept);
+    });
+
+    it('taking a star off is no moment: no line, though the rule would allow one by then', async () => {
+        asksPush();
+        phoneSays.now = { status: 'undetermined', canAskAgain: true };
+        // The star goes on while the day is taken (no line), then the day is free again, then the star comes off.
+        const taken = { state: 'unanswered', updatedAt: 0, askDay: localDay(new Date()), askKind: 'once', onceAt: Date.now() - 60_000 };
+        mem.store.set(RECORD_KEY, JSON.stringify(taken));
+        await render();
+        await tapChip('labour');
+        expect(lineEl()).toBeNull();
+        expect(document.querySelector('[data-testid="home-interest-labour"]')?.textContent).toContain('★');
+        mem.store.set(RECORD_KEY, JSON.stringify({ state: 'unanswered', updatedAt: 0 }));
+        await tapChip('labour');
+        expect(document.querySelector('[data-testid="home-interest-labour"]')?.textContent).not.toContain('★');
+        expect(lineEl()).toBeNull();
+        expect(JSON.parse(mem.store.get(RECORD_KEY)!)).toEqual({ state: 'unanswered', updatedAt: 0 });
+    });
+});
+
+// Slice N1h (DESIGN-notify-and-backup-asks-fable-amend2.md §7): a member already in (1.4.7's "Not now" on this phone) meets the
+// join's ask once, as a card at the top of Home, through the real utils/notification-permission.ts and core's rule.
+describe("Home's once card (slice N1h)", () => {
+    afterEach(() => { scheme.dark = false; });
+    const RECORD_KEY = NOTIFICATION_PERMISSION_STORE_KEY;
+    const DECLINED_147 = { state: 'declined', updatedAt: Date.now() - 20 * 86_400_000 };
+    const onceCard = () => document.querySelector('[data-testid="home-notify-once"]');
+    const press = async (id: string) => {
+        await act(async () => { (document.querySelector(`[data-testid="${id}"]`) as HTMLElement).click(); });
+        await settle(6);
+    };
+    const hearLine = () => document.body.textContent!.includes('Hear when someone answers you');
+
+    for (const dark of [false, true]) {
+        it(`${dark ? 'dark' : 'light'}: the card at the top with the join's words; First steps' line and the way-back card wait; Later puts it away, not a no`, async () => {
+            scheme.dark = dark;
+            phoneSays.now = { status: 'undetermined', canAskAgain: true };
+            mem.store.set(RECORD_KEY, JSON.stringify(DECLINED_147));
+            safety.props = null;
+            await render();
+            expect(onceCard()).not.toBeNull();
+            expect(document.querySelector('[data-testid="notify-once-title"]')?.textContent).toBe(`Hear from ${localMember().cards.community!.name}`);
+            expect(document.querySelector('[data-testid="notify-once-arrives"]')?.textContent).toBe("When a neighbour writes, someone answers you, or an event you're going to changes. Never ads.");
+            // Above every card.
+            const first = document.querySelector('[data-testid^="home-card-"]')!;
+            expect(!!(onceCard()!.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true);
+            // Never with the way-back card, and First steps' own line waits while it is up.
+            expect(safety.props).toBeNull();
+            expect(hearLine()).toBe(false);
+            expect(JSON.parse(mem.store.get(RECORD_KEY)!)).toMatchObject({ askKind: 'once', onceAt: expect.any(Number) });
+            await press('notify-once-later');
+            expect(onceCard()).toBeNull();
+            expect(phoneSays.asked).toBe(0);
+            const kept = JSON.parse(mem.store.get(RECORD_KEY)!);
+            expect(kept).toMatchObject({ onceClosedAt: expect.any(Number), laterAt: expect.any(Number) });
+            expect(kept.phoneNoAt).toBeUndefined();
+            // Not a no: First steps' line is back; the way-back card takes the next landing, not this one.
+            expect(hearLine()).toBe(true);
+            expect(safety.props).toBeNull();
+        });
+    }
+
+    it('Turn on notifications brings the phone\'s own pop-up (only that tap), and its yes takes the card away', async () => {
+        phoneSays.now = { status: 'undetermined', canAskAgain: true };
+        mem.store.set(RECORD_KEY, JSON.stringify(DECLINED_147));
+        await render();
+        expect(phoneSays.asked).toBe(0);
+        await press('notify-once-turn-on');
+        await settle(6);
+        expect(phoneSays.asked).toBe(1);
+        expect(onceCard()).toBeNull();
+        expect(JSON.parse(mem.store.get(RECORD_KEY)!)).toMatchObject({ state: 'granted' });
+    });
+
+    for (const [state, says, record] of [
+        ["the phone said no (an iPhone's Don't Allow)", { status: 'denied', canAskAgain: false }, DECLINED_147],
+        ['allowed already (or Android 8 to 12)', { status: 'granted', canAskAgain: true }, DECLINED_147],
+        ["the join's screen was shown on this phone", { status: 'undetermined', canAskAgain: true }, { state: 'unanswered', updatedAt: 0, joinAt: Date.now() - 86_400_000, laterAt: Date.now() - 86_400_000 }],
+        ['put away with Later before', { status: 'undetermined', canAskAgain: true }, { ...DECLINED_147, onceAt: Date.now() - 2 * 86_400_000, onceClosedAt: Date.now() - 2 * 86_400_000, laterAt: Date.now() - 2 * 86_400_000 }],
+        ['8 days untouched: folded into First steps', { status: 'undetermined', canAskAgain: true }, { ...DECLINED_147, onceAt: Date.now() - 8 * 86_400_000 }],
+    ] as const) {
+        it(`${state}: no card, and the way-back card is not held`, async () => {
+            phoneSays.now = says;
+            mem.store.set(RECORD_KEY, JSON.stringify(record));
+            safety.props = null;
+            await render();
+            expect(onceCard()).toBeNull();
+            expect(safety.props).not.toBeNull();
+            expect(phoneSays.asked).toBe(0);
+        });
+    }
+});
+
+// Slice N3, deciding review of #3348: Home's card while something of the member's is live (home-notify-live), in the once
+// card's slot (index.tsx `homeMay`). Decided only once the once card is decided and neither up nor held on this landing, this
+// landing's own answer of Home is in (never the one kept from before), and the way-back card has settled on that answer and is
+// not up; one card at a time, and never one drawn for a moment and then gone. Each row says whether it is drawn and whether
+// the day's one soft ask went to it (the record's askKind 'home' today). The fixture's member is going to the Repair café.
+describe("Home's card while something is live (slice N3): the slot's rules, row by row", () => {
+    const RECORD_KEY = NOTIFICATION_PERMISSION_STORE_KEY;
+    const DAY = 86_400_000;
+    /** The join's screen met long ago: no once card, so core's rule for the Home card is what is read. */
+    const JOINED = { state: 'unanswered', updatedAt: 0, joinAt: Date.now() - 60 * DAY };
+    /** 1.4.7's "Not now" on this phone: the once card comes, and on each landing for 7 days. */
+    const DECLINED_147 = { state: 'declined', updatedAt: Date.now() - 20 * DAY };
+    const homeCard = () => document.querySelector('[data-testid="home-notify-live"]');
+    const onceCard = () => document.querySelector('[data-testid="home-notify-once"]');
+    const dayTaken = () => {
+        const r = JSON.parse(mem.store.get(RECORD_KEY) ?? '{}');
+        return r.askKind === 'home' && r.askDay === localDay(new Date());
+    };
+    /** Home in front again: every focus effect left, then run again (a whole new landing, the once card's too). */
+    const landAgain = async () => {
+        await act(async () => {
+            const effects = [...nav.all];
+            for (const e of effects) e.leave?.();
+            for (const e of effects) { const leave = e.cb(); e.leave = typeof leave === 'function' ? leave : null; }
+        });
+        await settle();
+    };
+    /** The app back in front while Home stays (no navigation, so the once card's landing goes on): each AppState listener since `from`. */
+    const appBack = async (from: number) => {
+        const calls = vi.mocked(AppState.addEventListener).mock.calls.slice(from) as unknown as [string, (s: string) => void][];
+        await act(async () => { for (const [event, listener] of calls) if (event === 'change') listener('active'); });
+        await settle();
+    };
+
+    /**
+     * - way-back card: `up` (due on its own days), `down` (not due: up only if the first Beans arrive), `undecided` (its read
+     *   never ends), `unlisted` (not on this Home: no card to wait for).
+     * - once card: `up` (its first landing), `held` (up on this landing, then its record moves on and the app comes back: the
+     *   same landing), `decided` (the join's screen met: no once card).
+     * - answer: `fresh` (the node answers at once), `firstBeans` (the answer kept from before has no Beans and is drawn first;
+     *   the node's answer, held, brings the first Beans).
+     * - superseded: the member lands again while the way-back card's read is out, and the replaced read's word comes late.
+     */
+    type WayBack = 'up' | 'down' | 'undecided' | 'unlisted';
+    type Once = 'up' | 'held' | 'decided';
+    type Answer = 'fresh' | 'firstBeans';
+    const rows: [WayBack, Once, Answer, boolean][] = [];
+    for (const w of ['up', 'down', 'undecided', 'unlisted'] as const) {
+        for (const o of ['up', 'held', 'decided'] as const) {
+            for (const a of ['fresh', 'firstBeans'] as const) for (const s of [false, true]) rows.push([w, o, a, s]);
+        }
+    }
+    /** What the row ends with: drawn (and the day its) only where the slot is free and the once card lets it. */
+    function expected(w: WayBack, o: Once, a: Answer, superseded: boolean): boolean {
+        const wayBackUp = w === 'up' || (w === 'down' && a === 'firstBeans');
+        const slotFree = !wayBackUp && w !== 'undecided';
+        // A held once card waits for the next landing: the superseded rows land again, where the record no longer has it.
+        const onceLets = o === 'decided' || (o === 'held' && superseded);
+        return slotFree && onceLets;
+    }
+
+    for (const [w, o, a, superseded] of rows) {
+        const drawn = expected(w, o, a, superseded);
+        it(`way-back ${w}, once card ${o}, answer ${a}${superseded ? ', a replaced read' : ''}: ${drawn ? 'drawn, the day its' : 'not drawn, the day free'}`, async () => {
+            phoneSays.now = { status: 'undetermined', canAskAgain: true };
+            mem.store.set(RECORD_KEY, JSON.stringify(o === 'decided' ? JOINED : DECLINED_147));
+            safety.props = null;
+            safety.due = w === 'up';
+            safety.beans = a === 'firstBeans';
+            let wayBackGo = () => {};
+            if (w === 'undecided' || superseded) safety.hold = new Promise<void>((r) => { if (w !== 'undecided') wayBackGo = r; });
+            if (w === 'unlisted') {
+                const layout = { ...node.answer.layout!, cards: node.answer.layout!.cards.filter(c => c.type !== 'safety') };
+                node.answer = { ...node.answer, layout };
+                mem.store.set(homeLayoutStoreKey(who.identity.publicKey, NODE), JSON.stringify(layout));
+            }
+            let answerGo = () => {};
+            if (a === 'firstBeans') {
+                mem.store.set(homeAnswerStoreKey(who.identity.publicKey, NODE), JSON.stringify({
+                    url: NODE, publicKey: who.identity.publicKey, asked: 'needs,safety,steps,deals,enterprise,events,market,decide,groups,joined,pulse,beans,notices,community',
+                    etag: 'W/"home-x"', answer: node.answer, at: Date.now() - 60_000,
+                }));
+                node.answer = { ...node.answer, cards: { ...node.answer.cards, beans: { ...node.answer.cards.beans!, balance_c: 4000 } } };
+                node.homeGate = new Promise<void>((r) => { answerGo = r; });
+            }
+            const listeners = vi.mocked(AppState.addEventListener).mock.calls.length;
+            await render();
+            if (a === 'firstBeans') {
+                // The kept answer is drawn; the landing's own is out: nothing is decided on the kept one.
+                expect(cards()).toContain('community');
+                expect(homeCard()).toBeNull();
+                expect(dayTaken()).toBe(false);
+                await act(async () => { answerGo(); });
+                await settle();
+            }
+            if (w === 'unlisted') expect(safety.props).toBeNull();
+            if (o === 'held') {
+                // Up on this landing; its record moves on (no once card by core's rule now) and the app comes back while Home
+                // stays in front: still the once card's landing, which it holds through.
+                expect(onceCard()).not.toBeNull();
+                mem.store.set(RECORD_KEY, JSON.stringify(JOINED));
+                await appBack(listeners);
+                expect(onceCard()).toBeNull();
+                expect(homeCard()).toBeNull();
+                expect(dayTaken()).toBe(false);
+            }
+            if (superseded) {
+                await landAgain();
+                if (w !== 'unlisted') {
+                    // The read the new landing replaced says it settled, late, for the landing before: it decides nothing.
+                    const now = safety.props?.settleFor;
+                    if (typeof now === 'number') await act(async () => { safety.props.onSettled(now - 1); });
+                    await settle(4);
+                    expect(homeCard()).toBeNull();
+                    expect(dayTaken()).toBe(false);
+                }
+                await act(async () => { wayBackGo(); });
+                await settle();
+            }
+            expect(!!homeCard()).toBe(drawn);
+            expect(dayTaken()).toBe(drawn);
+            if (drawn) expect(document.querySelector('[data-testid="notify-home-fact"]')?.textContent).toBe("You're going to Repair café.");
+            expect(phoneSays.asked).toBe(0);
+        });
+    }
+
+    it('× puts it away (30 days, counted), never a Later; Turn on is the phone\'s own pop-up, only at that tap', async () => {
+        phoneSays.now = { status: 'undetermined', canAskAgain: true };
+        mem.store.set(RECORD_KEY, JSON.stringify(JOINED));
+        await render();
+        expect(homeCard()).not.toBeNull();
+        await act(async () => { (document.querySelector('[data-testid="notify-home-away"]') as HTMLElement).click(); });
+        await settle(6);
+        expect(homeCard()).toBeNull();
+        const kept = JSON.parse(mem.store.get(RECORD_KEY)!);
+        expect(kept).toMatchObject({ homeAways: 1, homeAwayAt: expect.any(Number) });
+        expect(kept.laterAt).toBeUndefined();
+        // Not back on the next landing.
+        await landAgain();
+        expect(homeCard()).toBeNull();
+
+        act(() => root?.unmount());
+        host?.remove();
+        mem.store.set(RECORD_KEY, JSON.stringify(JOINED));
+        await render();
+        expect(phoneSays.asked).toBe(0);
+        await act(async () => { (document.querySelector('[data-testid="notify-home-turn-on"]') as HTMLElement).click(); });
+        await settle(6);
+        expect(phoneSays.asked).toBe(1);
+        expect(JSON.parse(mem.store.get(RECORD_KEY)!)).toMatchObject({ state: 'granted' });
+        expect(homeCard()).toBeNull();
+    });
+
+    // Fix round 3 (deciding review of #3348 at 4b9716b3, inline at index.tsx `homeMay`): the app back while Home is in front (a
+    // pull-down of the phone's own panels, a system prompt) reads Home again, and the card went for the whole read (up to 15 s)
+    // and came back, the cards under it jumping up and back. A card already drawn now stays, the same view in the same place,
+    // while a re-read of the same account is out; it goes only on a definite answer. A card not drawn yet still waits for the
+    // landing to settle (the first finding's rule: never drawn for a moment and then gone). Nothing here draws a frame, so
+    // "no jump" is the DOM's own record: the card's view never leaves the tree, and the views above Home's list (what sets the
+    // cards' y) stay the same.
+    describe('a card already drawn, then a re-read while Home is in front: kept in its place, gone only on a definite answer', () => {
+        /** Each time the card's view came into the tree or left it, since the call. */
+        function watchCard() {
+            const seen: string[] = [];
+            const isCard = (n: Node) => n instanceof Element && (n.matches('[data-testid="home-notify-live"]') || !!n.querySelector('[data-testid="home-notify-live"]'));
+            const take = (rs: MutationRecord[]) => rs.forEach((r) => {
+                r.addedNodes.forEach((n) => { if (isCard(n)) seen.push('in'); });
+                r.removedNodes.forEach((n) => { if (isCard(n)) seen.push('out'); });
+            });
+            const obs = new MutationObserver(take);
+            obs.observe(document.body, { childList: true, subtree: true });
+            return { seen: () => { take(obs.takeRecords()); return [...seen]; }, stop: () => obs.disconnect() };
+        }
+        /** The views above Home's list, in order: what the cards' y is made of. */
+        const above = () => {
+            const out: string[] = [];
+            for (let e = document.querySelector('[data-testid="home-list"]')?.previousElementSibling; e; e = e.previousElementSibling) out.unshift(e.getAttribute('data-testid') ?? e.tagName);
+            return out;
+        };
+        const record = () => mem.store.get(RECORD_KEY);
+        /** The card drawn on a first landing that settled (the way-back card listed, not due), the day its. */
+        async function drawnOnLanding(o: { beans?: boolean } = {}) {
+            phoneSays.now = { status: 'undetermined', canAskAgain: true };
+            mem.store.set(RECORD_KEY, JSON.stringify(JOINED));
+            safety.beans = !!o.beans;
+            const listeners = vi.mocked(AppState.addEventListener).mock.calls.length;
+            await render();
+            const card = homeCard();
+            expect(card).not.toBeNull();
+            expect(dayTaken()).toBe(true);
+            return { card, listeners, places: above(), kept: record() };
+        }
+        /** The landing the way-back card was last told is settled (Home's `settleFor`): a newer one once its own answer is in. */
+        const settledOn = () => (typeof safety.props?.settleFor === 'number' ? safety.props.settleFor : 0);
+        /**
+         * Home's next read held at the node: the release, which waits (bounded) until a newer landing than the one before has its
+         * answer in, then lets the decision run. A held once card takes the way-back card off Home: nothing to wait for then.
+         */
+        const holdRead = () => {
+            let go = () => {};
+            node.homeGate = new Promise<void>((r) => { go = r; });
+            const was = settledOn();
+            return async () => {
+                await act(async () => { go(); });
+                for (let i = 0; i < 200 && settledOn() <= was && !onceCard(); i++) await settle(1);
+                await settle();
+            };
+        };
+        /** While the read is out: the very card still drawn where it was, nothing above the list changed. */
+        const stillInPlace = (s: { card: Element | null; places: string[] }, watch: { seen: () => string[] }) => {
+            expect(homeCard()).toBe(s.card);
+            expect(above()).toEqual(s.places);
+            expect(watch.seen()).toEqual([]);
+        };
+
+        it('the app back, nothing changed: drawn through the read and after it, the same card, the day not spent again', async () => {
+            const s = await drawnOnLanding();
+            const reads = homeReads().length;
+            const release = holdRead();
+            const watch = watchCard();
+            await appBack(s.listeners);
+            stillInPlace(s, watch);
+            await release();
+            expect(homeReads().length).toBe(reads + 1);
+            stillInPlace(s, watch);
+            expect(record()).toBe(s.kept);
+            watch.stop();
+        });
+
+        it('Home landed on again (a tab and back), nothing changed: the same, kept through its read', async () => {
+            const s = await drawnOnLanding();
+            const release = holdRead();
+            const watch = watchCard();
+            await landAgain();
+            stillInPlace(s, watch);
+            await release();
+            stillInPlace(s, watch);
+            expect(record()).toBe(s.kept);
+            watch.stop();
+        });
+
+        it('the read brings the first Beans and the way-back card comes up: drawn through the read, then gone as that card comes', async () => {
+            const s = await drawnOnLanding({ beans: true });
+            expect(document.querySelector('[data-testid="one-way-back"]')).toBeNull();
+            node.answer = { ...node.answer, cards: { ...node.answer.cards, beans: { ...node.answer.cards.beans!, balance_c: 4000 } } };
+            const release = holdRead();
+            const watch = watchCard();
+            await appBack(s.listeners);
+            stillInPlace(s, watch);
+            await release();
+            expect(document.querySelector('[data-testid="one-way-back"]')).not.toBeNull();
+            expect(homeCard()).toBeNull();
+            expect(watch.seen()).toEqual(['out']);
+            watch.stop();
+        });
+
+        it('nothing live in the fresh read (no longer going): drawn through the read, gone only once it is in', async () => {
+            const s = await drawnOnLanding();
+            const items = node.answer.cards.events!.items.map(e => ({ ...e, rsvp: null }));
+            node.answer = { ...node.answer, cards: { ...node.answer.cards, events: { ...node.answer.cards.events!, items } } };
+            const release = holdRead();
+            const watch = watchCard();
+            await appBack(s.listeners);
+            stillInPlace(s, watch);
+            await release();
+            expect(homeCard()).toBeNull();
+            expect(watch.seen()).toEqual(['out']);
+            watch.stop();
+        });
+
+        it('the once card comes up at a return while the read is out (another day: its record lets it again): it takes the slot then', async () => {
+            const s = await drawnOnLanding();
+            const release = holdRead();
+            const watch = watchCard();
+            await appBack(s.listeners);
+            stillInPlace(s, watch);
+            mem.store.set(RECORD_KEY, JSON.stringify(DECLINED_147));
+            await appBack(s.listeners);
+            expect(onceCard()).not.toBeNull();
+            expect(homeCard()).toBeNull();
+            await release();
+            expect(onceCard()).not.toBeNull();
+            expect(homeCard()).toBeNull();
+            expect(watch.seen()).toEqual(['out']);
+            watch.stop();
+        });
+
+        it("the phone's answer changes while the read is out (back from its settings with notifications on): gone then, not after the read", async () => {
+            const s = await drawnOnLanding();
+            const release = holdRead();
+            const watch = watchCard();
+            await appBack(s.listeners);
+            stillInPlace(s, watch);
+            phoneSays.now = { status: 'granted', canAskAgain: true };
+            await appBack(s.listeners);
+            expect(homeCard()).toBeNull();
+            await release();
+            expect(homeCard()).toBeNull();
+            expect(watch.seen()).toEqual(['out']);
+            watch.stop();
+        });
+
+        it("once gone, it stays gone while the read is out even if the phone's answer goes back: then decided afresh", async () => {
+            const s = await drawnOnLanding();
+            const release = holdRead();
+            const watch = watchCard();
+            phoneSays.now = { status: 'granted', canAskAgain: true };
+            await appBack(s.listeners);
+            expect(homeCard()).toBeNull();
+            // Turned off again in the phone's settings, and back, the read still out: withdrawn is withdrawn, never drawn undecided.
+            phoneSays.now = { status: 'undetermined', canAskAgain: true };
+            await appBack(s.listeners);
+            expect(homeCard()).toBeNull();
+            expect(watch.seen()).toEqual(['out']);
+            await release();
+            // The landing settled: decided again, a new card (the day was its already: nothing written again).
+            expect(homeCard()).not.toBeNull();
+            expect(homeCard()).not.toBe(s.card);
+            expect(record()).toBe(s.kept);
+            watch.stop();
+        });
+
+        it('another account on the phone while the read is out (its Home kept here): gone with the account, decided afresh on its own landing', async () => {
+            const s = await drawnOnLanding();
+            const release = holdRead();
+            const watch = watchCard();
+            await appBack(s.listeners);
+            stillInPlace(s, watch);
+            const other = await draftIdentity();
+            mem.store.set(homeLayoutStoreKey(other.publicKey, NODE), JSON.stringify(node.answer.layout));
+            mem.store.set(homeAnswerStoreKey(other.publicKey, NODE), JSON.stringify({
+                url: NODE, publicKey: other.publicKey, asked: 'needs,safety,steps,deals,enterprise,events,market,decide,groups,joined,pulse,beans,notices,community',
+                etag: 'W/"home-x"', answer: node.answer, at: Date.now() - 60_000,
+            }));
+            who.identity = other;
+            await act(async () => { root!.render(createElement(HomeScreen) as unknown as Parameters<Root['render']>[0]); });
+            await settle();
+            // Its Home drawn from the phone's copy, its own read out: no card on the kept answer.
+            expect(cards()).toContain('community');
+            expect(homeCard()).toBeNull();
+            expect(watch.seen()).toEqual(['out']);
+            await release();
+            // Its own landing settled: the card is decided for it, a new one.
+            expect(homeCard()).not.toBeNull();
+            expect(homeCard()).not.toBe(s.card);
+            watch.stop();
+        });
+
+        it('the same account switches to another community while the read is out: the first community\'s card never shows on its Home', async () => {
+            // Round 3's review (index.tsx homeCardLive, at 9fbee4a5): the kept card was matched by account only, so the first
+            // community's "You're going to …" stayed on the second community's Home until its read ended.
+            const s = await drawnOnLanding();
+            const release = holdRead();
+            const watch = watchCard();
+            const OTHER = 'https://riverside.example.org';
+            const items = node.answer.cards.events!.items.map(e => ({ ...e, rsvp: null }));
+            const otherAnswer = { ...node.answer, cards: { ...node.answer.cards, events: { ...node.answer.cards.events!, items } } };
+            mem.store.set(homeLayoutStoreKey(who.identity.publicKey, OTHER), JSON.stringify(node.answer.layout));
+            mem.store.set(homeAnswerStoreKey(who.identity.publicKey, OTHER), JSON.stringify({
+                url: OTHER, publicKey: who.identity.publicKey, asked: 'needs,safety,steps,deals,enterprise,events,market,decide,groups,joined,pulse,beans,notices,community',
+                etag: 'W/"home-o"', answer: otherAnswer, at: Date.now() - 60_000,
+            }));
+            mem.store.set('beanpool_anchor_url', OTHER);
+            await landAgain();
+            // The second community's Home drawn from the phone's copy, its read held: the first one's card is gone already.
+            expect(cards()).toContain('community');
+            expect(homeCard()).toBeNull();
+            expect(watch.seen()).toEqual(['out']);
+            await release();
+            expect(homeCard()).not.toBe(s.card);
+            watch.stop();
+        });
+
+        // The first finding's rule through a re-read: a card not drawn yet is decided only on the fresh, settled landing.
+        for (const beans of [false, true]) {
+            it(`a card not drawn yet, then the app back with the phone now able to ask and the read held${beans ? ', the read bringing the first Beans' : ''}: not drawn while it is out; then ${beans ? 'the way-back card, never this one' : 'drawn'}`, async () => {
+                phoneSays.now = null;
+                mem.store.set(RECORD_KEY, JSON.stringify(JOINED));
+                safety.beans = beans;
+                const listeners = vi.mocked(AppState.addEventListener).mock.calls.length;
+                await render();
+                expect(homeCard()).toBeNull();
+                if (beans) node.answer = { ...node.answer, cards: { ...node.answer.cards, beans: { ...node.answer.cards.beans!, balance_c: 4000 } } };
+                const release = holdRead();
+                const watch = watchCard();
+                phoneSays.now = { status: 'undetermined', canAskAgain: true };
+                await appBack(listeners);
+                expect(homeCard()).toBeNull();
+                expect(dayTaken()).toBe(false);
+                await release();
+                expect(!!homeCard()).toBe(!beans);
+                expect(dayTaken()).toBe(!beans);
+                expect(watch.seen()).toEqual(beans ? [] : ['in']);
+                if (beans) expect(document.querySelector('[data-testid="one-way-back"]')).not.toBeNull();
+                watch.stop();
+            });
+        }
     });
 });
 
@@ -1190,8 +1824,8 @@ describe('every line on Home opens a screen this node shows, with what the line 
         mem.store.set(homeHintStoreKey(who.identity.publicKey), '1');
         await render();
         expect(cards()).toContain('steps');
-        // The post made is a line done: not drawn, counted (DESIGN-home-default-fable.md §2.4, §2.9; slice D2).
-        expect(document.querySelector('[data-testid="home-card-steps"]')!.textContent).not.toContain('Post something free or for swap');
+        // The post made is a line done: drawn ticked, opening nothing, and counted (S5's tick list, DESIGN-onboarding-home-landing-fable.md §4.1).
+        expect(byLabel('Post something free or for swap, done')!.getAttribute('role')).not.toBe('button');
         expect(document.querySelector('[data-testid="home-steps-count"]')!.textContent).toMatch(/^[1-9]\d* of \d+ done$/);
         expect(document.querySelector('[data-testid="home-step-watch"]')).not.toBeNull();
         expect(document.querySelector('[data-testid="home-step-ask"]')).toBeNull();
@@ -2063,6 +2697,200 @@ describe('Arrange', () => {
             expect(lists).toHaveLength(2);
             expect(lists[1]).toEqual(lists[0]);
         });
+
+        // ── Arrange keeps the member's place, whatever stands above the cards (review of #3343) ──
+        // Nothing here draws a frame, so `frame` lays one out as a phone would: each thing drawn above the list stands its own
+        // height (Home's once card ONCE_DP, the bar BAR_DP, anything else ABOVE_DP), each slot of the list a card's height while it
+        // holds one and nothing while it holds none, the way-back card plus what its band adds in Arrange (it sits
+        // HOME_CARD_PADDING_DP into the card's frame), the community's welcome its own. The screen is handed those places as
+        // onLayout would; its scrollTo is read back as onScroll. No jump: every card from the one the member was looking at down
+        // stands where it stood on the screen; a card carried on from a hold on Home stays under the finger and in its own place.
+        describe("Arrange keeps the member's place whatever stands above the cards: one row per thing x opening, leaving, a hold carried on (review of #3343)", () => {
+            const ABOVE_DP = 40;
+            const ONCE_DP = 380;
+            const BAR_DP = 104;
+            const BAND_DP = 48;
+            const WELCOME_DP = 220;
+            const TOP = 30;
+            /** Where a carried card stands on the screen: clear of both edges at the floor's 569 dp. */
+            const CARRY_TOP = 200;
+            const view = { y: 0 };
+            const scrollTo = async (y: number) => {
+                view.y = y;
+                await act(async () => { hooks.handlers.get('home-scroll')!.onScroll!({ nativeEvent: { contentOffset: { y } } }); });
+            };
+            const lay = (id: string, y: number, height: number) => hooks.handlers.get(id)!.onLayout!({ nativeEvent: { layout: { x: 0, y, width: 320, height } } });
+            const slotHeight = (slot: Element) => {
+                let h = 0;
+                if (slot.querySelector('[data-testid="one-way-back"]')) h += CARD_DP + (slot.querySelector('[data-testid^="card-band-"]') ? BAND_DP - HOME_CARD_PADDING_DP : 0);
+                else if (slot.querySelector('[data-testid^="home-card-"]')) h += CARD_DP;
+                if (slot.querySelector('[data-testid="home-welcome-community"]')) h += WELCOME_DP;
+                return h;
+            };
+            /** One frame: lays out what is drawn now, hands each place to the screen, and gives each card's top in the scroll's content. */
+            const frame = async () => {
+                const scroll = document.querySelector('[data-testid="home-scroll"]')!;
+                const list = document.querySelector('[data-testid="home-list"]')!;
+                const tops = new Map<string, number>();
+                await act(async () => {
+                    let y = 0;
+                    for (const el of Array.from(scroll.children)) {
+                        if (el === list) break;
+                        const id = el.getAttribute('data-testid');
+                        const h = id === 'home-arrange-bar' ? BAR_DP : id === 'home-notify-once' ? ONCE_DP : ABOVE_DP;
+                        if (id === 'home-arrange-bar') lay(id, y, h);
+                        y += h;
+                    }
+                    lay('home-list', y, 3000);
+                    let inList = 0;
+                    for (const el of Array.from(list.children)) {
+                        const id = el.getAttribute('data-testid') ?? '';
+                        if (!id.startsWith('home-slot-')) { inList += id === 'home-welcome-community' ? WELCOME_DP : 100; continue; }
+                        const h = slotHeight(el);
+                        lay(id, inList, h);
+                        tops.set(id.replace('home-slot-', ''), y + inList);
+                        inList += h;
+                    }
+                    const band = document.querySelector('[data-testid="one-way-back"] [data-testid^="card-band-"]');
+                    if (band) lay(band.getAttribute('data-testid')!, 0, BAND_DP);
+                });
+                return tops;
+            };
+            /** The screen's own scrollTo since `mark`, as the list answers it. */
+            const follow = async (mark: number) => {
+                const asked = hooks.scrollTo.mock.calls.slice(mark);
+                if (asked.length) await scrollTo(Math.max(0, (asked.at(-1)![0] as { y: number }).y));
+            };
+            /** Each drawn card's top on the screen, from the card the place is kept by down (not the community card, which the strip and the tile go above). */
+            const onScreen = (tops: Map<string, number>, from: string, order: string[]) => Object.fromEntries(
+                order.slice(order.indexOf(from)).filter(id => id !== 'community' && tops.has(id)).map(id => [id, tops.get(id)! - view.y]),
+            );
+            /** The first card that moves, under what the row is about: the card the member is looking at (or holds). */
+            const anchorUnder = (thing: Element) => {
+                const slot = Array.from(document.querySelectorAll('[data-testid^="home-slot-"]')).find(el =>
+                    !!(thing.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) && !thing.contains(el) && !el.contains(thing)
+                    && !!el.querySelector('[data-testid$="-menu"]'));
+                expect(slot, 'a card that moves, under it').toBeDefined();
+                return slot!.getAttribute('data-testid')!.replace('home-slot-', '');
+            };
+            const drawnOrder = () => Array.from(document.querySelectorAll('[data-testid^="home-slot-"]')).map(e => e.getAttribute('data-testid')!.replace('home-slot-', ''));
+            const DECLINED_147 = { state: 'declined', updatedAt: Date.now() - 20 * 86_400_000 };
+            const newcomer = (gotIt: boolean): HomeAnswer => {
+                const a = localMember();
+                const { tour: _t, ...me } = a.me!;
+                return {
+                    ...a,
+                    me: { ...me, joinedAt: iso(Date.now() - 3 * 24 * H), invitedBy: { key: 'aa'.repeat(32), name: 'Asha' }, ...(gotIt ? { tour: { v: 1, state: 'skipped', at: iso(Date.now() - H) } } : {}) } as HomeAnswer['me'],
+                    layout: null,
+                    cards: { ...a.cards, community: { name: 'Riverside', members: 84, tradesThisMonth: 23, welcome: "G'day and welcome." } as HomeAnswer['cards']['community'] },
+                };
+            };
+            const asNewcomer = (gotIt: boolean) => {
+                tourStore.closeTour();
+                mem.store.delete(homeLayoutStoreKey(who.identity.publicKey, NODE));
+                mem.store.set(homeHintStoreKey(who.identity.publicKey), '1');
+                node.answer = newcomer(gotIt);
+            };
+            const THINGS: Array<{ name: string; setup: () => void; thing: () => Element | null }> = [
+                {
+                    // Up with the way-back card due and held behind it: in Arrange neither may come or go.
+                    name: "Home's once card, above the list, with the way-back card held",
+                    setup: () => {
+                        phoneSays.now = { status: 'undetermined', canAskAgain: true };
+                        mem.store.set(NOTIFICATION_PERMISSION_STORE_KEY, JSON.stringify(DECLINED_147));
+                        safety.due = true;
+                    },
+                    thing: () => document.querySelector('[data-testid="home-notify-once"]'),
+                },
+                { name: "BeanPool's welcome tile, the community's welcome under it", setup: () => asNewcomer(false), thing: () => document.querySelector('[data-testid="home-welcome-community"]') },
+                { name: "the community's welcome alone at the top (after BeanPool's Got it)", setup: () => asNewcomer(true), thing: () => document.querySelector('[data-testid="home-welcome-community"]') },
+                { name: 'the way-back card, which has a band only in Arrange', setup: () => { safety.due = true; }, thing: () => document.querySelector('[data-testid="one-way-back"]') },
+            ];
+
+            for (const { name, setup, thing } of THINGS) {
+                describe(name, () => {
+                    const landed = async () => {
+                        setup();
+                        await render();
+                        await settle(4);
+                        const el = thing();
+                        expect(el, 'drawn on Home').not.toBeNull();
+                        const tops = await frame();
+                        const anchor = anchorUnder(el!);
+                        await scrollTo(tops.get(anchor)! - TOP);
+                        return { el: el!, anchor, tops: await frame() };
+                    };
+
+                    it('opening Arrange: the cards stay where they were on the screen, and it is still there, the same', async () => {
+                        const { el, anchor, tops } = await landed();
+                        const order = drawnOrder();
+                        const before = onScreen(tops, anchor, order);
+                        expect(before[anchor]).toBe(TOP);
+                        const mark = hooks.scrollTo.mock.calls.length;
+                        await open();
+                        const after = await frame();
+                        await follow(mark);
+                        expect(has('home-arrange-bar')).toBe(true);
+                        expect(thing()).toBe(el);
+                        expect(drawnOrder().slice(0, order.length)).toEqual(order);
+                        expect(onScreen(after, anchor, order)).toEqual(before);
+                        await done();
+                    });
+
+                    it('leaving Arrange (Done): the cards stay where they were on the screen', async () => {
+                        const { el, anchor } = await landed();
+                        let mark = hooks.scrollTo.mock.calls.length;
+                        await open();
+                        let tops = await frame();
+                        await follow(mark);
+                        await scrollTo(tops.get(anchor)! - TOP);
+                        tops = await frame();
+                        const order = drawnOrder().filter(id => id !== 'community');
+                        const before = onScreen(tops, anchor, order);
+                        expect(before[anchor]).toBe(TOP);
+                        mark = hooks.scrollTo.mock.calls.length;
+                        await done();
+                        tops = await frame();
+                        await follow(mark);
+                        expect(has('home-arrange-bar')).toBe(false);
+                        expect(thing()).toBe(el);
+                        expect(onScreen(tops, anchor, order)).toEqual(before);
+                    });
+
+                    it('a hold on Home carried on: the card stays under the finger, in its own place at the first move, and nothing is saved', async () => {
+                        const { el, anchor, tops: landedAt } = await landed();
+                        // Held away from the screen's edges, as a still finger on a phone is: within EDGE_DP of an edge the
+                        // list scrolls by itself (its own rows). And no frame runs between the hold and the drop: the edge
+                        // scroll needs the screen's height, which nothing measures here (CI red at 02f0efc7: a frame came in
+                        // before the drop and the list scrolled under the finger).
+                        await scrollTo(Math.max(0, landedAt.get(anchor)! - CARRY_TOP));
+                        const at = (await frame()).get(anchor)! - view.y;
+                        expect(at).toBeGreaterThan(EDGE_DP);
+                        const frames = vi.spyOn(globalThis, 'requestAnimationFrame').mockImplementation(() => 0);
+                        try {
+                            const order = cards();
+                            const posts = sent().length;
+                            const mark = hooks.scrollTo.mock.calls.length;
+                            // The band, 20 dp into the card, where the card stands on the screen.
+                            await hold(`card-band-${anchor}`, at + 20);
+                            expect(has('home-arrange-bar')).toBe(true);
+                            expect(has(`home-lifted-${anchor}`)).toBe(true);
+                            const tops = await frame();
+                            await follow(mark);
+                            expect(thing()).toBe(el);
+                            expect(tops.get(anchor)! - view.y).toBe(at);
+                            await move(at + 20);
+                            expect(cards()).toEqual(order);
+                            await release();
+                            expect(sent().length).toBe(posts);
+                            expect(cards()).toEqual(order);
+                        } finally {
+                            frames.mockRestore();
+                        }
+                    });
+                });
+            }
+        });
     });
 });
 
@@ -2522,9 +3350,10 @@ describe('the global node\'s Home (H4): Find your community on top, the global F
         mem.store.set(homeHintStoreKey(who.identity.publicKey), '1');
         await render();
         const steps = document.querySelector('[data-testid="home-card-steps"]')!;
-        // Only what is left is drawn ("Choose a name" is done from the start), and the count says it (§2.4, §2.9; slice D2).
+        // Every line in its order, "Choose a name" ticked from the start (S5's tick list), and the count says it.
         expect(Array.from(steps.querySelectorAll('[data-testid^="home-step-"]')).filter(e => e.getAttribute('data-testid') !== 'home-step-post-offer').map(e => e.getAttribute('aria-label')))
             .toEqual([
+                'Choose a name, done',
                 'Say roughly where you are, not done yet',
                 'Add a picture (a preset counts), not done yet',
                 'Look at an example Ledger, not done yet',
@@ -4177,17 +5006,23 @@ describe('Getting started: a newcomer\'s Home is the card alone, the tour is the
         mem.store.delete(homeLayoutStoreKey(who.identity.publicKey, NODE));
     });
 
-    it('a newcomer sees Welcome first and the default list under it: where they are, Take the tour and Not now as links, no "…"; nothing folds behind it', async () => {
+    it('a newcomer sees the WELCOME TO BEANPOOL! tile first and the default list under it: where they are, three facts, Show me around and Got it, no "…"; nothing folds behind it', async () => {
         await render();
-        // DESIGN-home-default-fable.md §2.2: the cards are there from the first second.
+        // DESIGN-home-default-fable.md §2.2: the cards are there from the first second. First steps above the Market (S5).
         expect(cards()).toEqual(['start', ...NEWCOMER_DRAWN]);
-        // §2.3 (slice D2): Welcome's body. Its caption is "Welcome"; the old instruction and its filled button are gone.
-        expect(document.querySelector('[data-testid="home-card-start"]')!.textContent).toContain('Welcome');
+        // DESIGN-onboarding-home-landing-fable.md §4.1 (slice S5): How it Works' 363 words as the tile's 39.
+        expect(document.querySelector('[data-testid="home-welcome-title"]')!.textContent).toBe('Welcome to BeanPool!');
         expect(document.querySelector('[data-testid="home-start-words"]')!.textContent).toBe("You're in Mullumbimby.");
+        expect(Array.from(document.querySelectorAll('[data-testid^="home-welcome-fact-"]')).map(e => e.textContent)).toEqual([
+            'Offer something first. Then ask for anything.',
+            "Beans keep score: about 40 for an hour's help.",
+            'Zero is a good balance: you give as much as you get.',
+        ]);
         expect(document.body.textContent).not.toContain(START_CARD_WORDS);
-        expect(document.querySelector('[data-testid="home-start-look"]')!.textContent).toBe('Take the tour ›');
-        expect(document.querySelector('[data-testid="home-start-skip"]')!.textContent).toBe('Not now');
-        expect(byLabel('Skip the tour')).not.toBeNull();
+        expect(document.querySelector('[data-testid="home-start-look"]')!.textContent).toBe('Show me around');
+        expect(document.querySelector('[data-testid="home-start-skip"]')!.textContent).toBe('Got it');
+        // Full on day one: no band.
+        expect(document.querySelector('[data-testid="home-welcome-band-open"]')).toBeNull();
         // No inviter heard (this answer names none): no "Say hello" line.
         expect(document.querySelector('[data-testid="home-start-hello"]')).toBeNull();
         expect(document.querySelector('[data-testid="home-card-start-menu"]')).toBeNull();
@@ -4197,12 +5032,12 @@ describe('Getting started: a newcomer\'s Home is the card alone, the tour is the
         expect(tourStore.currentTour()).toBeNull();
     });
 
-    // DESIGN-home-default-fable.md §6, slice D2's first test. The window is 320 x 569 dp with text at 1.3x (this file's
-    // useWindowDimensions); nothing here lays out a frame, so what is checked is what decides the first screen: nothing
-    // above Welcome but the page title (no notifications card, no 12-words card on day one, no one-time line), New in
-    // the Market straight under it with its first row, and Welcome's actions as links, never a filled button. Its height
-    // at 320 x 1.3 is home-layout-320.test.ts's; the pixels are the emulator's (the PR's screenshots).
-    it('320 x 569 x 1.3: the first screen holds Welcome and the first Market row', async () => {
+    // DESIGN-onboarding-home-landing-fable.md §4.1, §4.4 (slice S5; D2's links-only card is superseded): the window is 320 x
+    // 569 dp with text at 1.3x (this file's useWindowDimensions); nothing here lays out a frame, so what is checked is the
+    // order that decides the first screen: nothing above the tile but the page title (no notifications card, no 12-words
+    // card on day one, no one-time line), then First steps, then New in the Market with its first row; the tile's two
+    // actions are its own buttons. Its measures at 320 x 1.3 are home-layout-320.test.ts's; the pixels are the emulator's.
+    it('320 x 569 x 1.3: the tile on top, then First steps, then the Market and its first row', async () => {
         await render();
         const scroll = document.querySelector('[data-testid="home-scroll"]')!;
         const firstSlot = scroll.querySelector('[data-testid^="home-slot-"]')!;
@@ -4213,9 +5048,9 @@ describe('Getting started: a newcomer\'s Home is the card alone, the tour is the
         expect(document.body.textContent).not.toContain('Turn on notifications?');
         // The slots that draw something (Your way back in keeps an empty slot while its card is put away: no row).
         const slots = Array.from(scroll.querySelectorAll('[data-testid^="home-slot-"]')).filter(e => e.childElementCount > 0).map(e => e.getAttribute('data-testid'));
-        expect(slots.slice(0, 2)).toEqual(['home-slot-start', 'home-slot-market']);
+        expect(slots.slice(0, 3)).toEqual(['home-slot-start', 'home-slot-steps', 'home-slot-market']);
         expect(document.querySelector('[data-testid="home-slot-market"] [data-testid^="home-market-p"]')).not.toBeNull();
-        // Two plain links, each its own 44 dp target (HomeParts' filled HomeButton is not used: home-layout-320.test.ts).
+        // The tile's two actions, each its own 48 dp target (home-layout-320.test.ts measures them).
         const welcome = document.querySelector('[data-testid="home-card-start"]')!;
         expect(Array.from(welcome.querySelectorAll('[role="button"]')).map(b => b.getAttribute('data-testid')).filter(Boolean))
             .toEqual(['home-start-look', 'home-start-skip']);
@@ -4234,10 +5069,10 @@ describe('Getting started: a newcomer\'s Home is the card alone, the tour is the
         expect(document.querySelector('[data-testid="add-card-sheet"]')).not.toBeNull();
     });
 
-    it('Skip: one layout write, the default list less Welcome (nothing added), the account\'s record "skipped", the card gone', async () => {
+    it('Got it: one layout write, the default list less Welcome (nothing added), the account\'s record "skipped" (1.4.7 Not now\'s), the tile gone', async () => {
         await render();
         const from = node.requests.length;
-        await act(async () => { byLabel('Skip the tour')!.click(); });
+        await act(async () => { (document.querySelector('[data-testid="home-start-skip"]') as HTMLElement).click(); });
         await settle(20);
         const posts = prefsPosts(from).map(r => JSON.parse(r.body).preferences);
         const layoutWrite = posts.find(p => 'home.layout' in p);
@@ -4280,7 +5115,7 @@ describe('Getting started: a newcomer\'s Home is the card alone, the tour is the
     it('a Skip made offline is kept on the phone and sent on the next Home open', async () => {
         await render();
         node.down = true;
-        await act(async () => { byLabel('Skip the tour')!.click(); });
+        await act(async () => { (document.querySelector('[data-testid="home-start-skip"]') as HTMLElement).click(); });
         await settle(20);
         expect(await tourStore.pendingTourRecord(who.identity.publicKey)).toMatchObject({ state: 'skipped' });
         act(() => root?.unmount());
@@ -4317,39 +5152,88 @@ describe('Getting started: a newcomer\'s Home is the card alone, the tour is the
         });
     }
 
-    it('a newcomer 8 days in who never took the tour: no Welcome (seven days at most), the rest of the default list as it was', async () => {
+    // DESIGN-onboarding-home-landing-fable.md §4.2 (slice S5): after seven days the tile folds to one band with its ×, never
+    // gone without the member's tap; the band opens the tile again, and its × is Got it.
+    it('a newcomer 8 days in who never tapped Got it: the tile folded to one band on top, the rest of the default list as it was', async () => {
         node.answer = { ...newcomer(), me: { ...newcomer().me!, joinedAt: iso(Date.now() - 8 * 24 * H) } };
         await render();
-        expect(cards()).not.toContain('start');
-        expect(cards()).toEqual(NEWCOMER_DRAWN);
-        // Inside the seven days it is there.
+        expect(cards()).toEqual(['start', ...NEWCOMER_DRAWN]);
+        expect(document.querySelector('[data-testid="home-welcome-band-open"]')!.textContent).toBe('Welcome to BeanPool ›');
+        expect(document.querySelector('[data-testid="home-welcome-title"]')).toBeNull();
+        expect(byLabel('Put the welcome away')).not.toBeNull();
+        // The band opens the full tile in place; nothing is written by it.
+        const from = node.requests.length;
+        await act(async () => { (document.querySelector('[data-testid="home-welcome-band-open"]') as HTMLElement).click(); });
+        await settle();
+        expect(document.querySelector('[data-testid="home-welcome-title"]')).not.toBeNull();
+        expect(prefsPosts(from)).toEqual([]);
+        // Inside the seven days it is the full tile.
         act(() => root?.unmount());
         host?.remove();
         node.answer = { ...newcomer(), me: { ...newcomer().me!, joinedAt: iso(Date.now() - 6 * 24 * H) } };
         await render();
         expect(cards()[0]).toBe('start');
+        expect(document.querySelector('[data-testid="home-welcome-title"]')).not.toBeNull();
     });
 
-    it('Welcome says who invited them, and "Say hello ›" opens the chat with that person', async () => {
+    it("the band's × is Got it: the account's record 'skipped', the tile gone", async () => {
+        node.answer = { ...newcomer(), me: { ...newcomer().me!, joinedAt: iso(Date.now() - 9 * 24 * H) } };
+        await render();
+        const from = node.requests.length;
+        await act(async () => { byLabel('Put the welcome away')!.click(); });
+        await settle(20);
+        expect(prefsPosts(from).map(r => JSON.parse(r.body).preferences).find(p => 'tour' in p)?.tour).toMatchObject({ v: 1, state: 'skipped' });
+        expect(cards()).not.toContain('start');
+    });
+
+    it("BeanPool's part once per phone: a second community on this phone draws no tile; the first keeps it", async () => {
+        // The mark names another community: this one leaves BeanPool's part out.
+        mem.store.set(homeWelcomePartStoreKey(who.identity.publicKey), JSON.stringify({ v: 1, where: 'hilltop.example', at: iso(Date.now() - H) }));
+        await render();
+        expect(cards()).toEqual(NEWCOMER_DRAWN);
+        act(() => root?.unmount());
+        host?.remove();
+        // No mark yet: this community draws it and the mark then names it.
+        mem.store.delete(homeWelcomePartStoreKey(who.identity.publicKey));
+        await render();
+        await settle(5);
+        expect(cards()[0]).toBe('start');
+        const mark = JSON.parse(mem.store.get(homeWelcomePartStoreKey(who.identity.publicKey))!);
+        expect(mark).toMatchObject({ v: 1 });
+        expect(mark.where).not.toBe('hilltop.example');
+        // Opened again: the mark is its own, so the tile stays.
+        act(() => root?.unmount());
+        host?.remove();
+        await render();
+        expect(cards()[0]).toBe('start');
+    });
+
+    // Slice S7 (DESIGN-onboarding-home-landing-fable.md §4.1 item 2): whose invite brought them moved from BeanPool's tile to
+    // the community's welcome card under it, with the same words and the same "Say hello ›".
+    it('the community\'s welcome under the tile says who invited them, and "Say hello ›" opens the chat with that person', async () => {
         const inviter = 'aa'.repeat(32);
         node.answer = { ...newcomer(), me: { ...newcomer().me!, invitedBy: { key: inviter, name: 'Ana' } } };
         await render();
-        expect(document.querySelector('[data-testid="home-start-inviter"]')!.textContent).toBe('Ana invited you.');
-        expect(document.querySelector('[data-testid="home-start-hello"]')!.textContent).toBe('Say hello ›');
-        expect(byLabel('Say hello to Ana')).not.toBeNull();
-        await act(async () => { (document.querySelector('[data-testid="home-start-hello"]') as HTMLElement).click(); });
+        const tile = document.querySelector('[data-testid="home-card-start"]')!;
+        const welcome = document.querySelector('[data-testid="home-welcome-community"]')!;
+        expect(tile.textContent).not.toContain('Ana invited you.');
+        expect(document.querySelector('[data-testid="home-welcome-community-inviter"]')!.textContent).toBe('Ana invited you.');
+        expect(document.querySelector('[data-testid="home-welcome-community-hello"]')!.textContent).toBe('Say hello ›');
+        expect(welcome.contains(byLabel('Say hello to Ana'))).toBe(true);
+        await act(async () => { (document.querySelector('[data-testid="home-welcome-community-hello"]') as HTMLElement).click(); });
         await settle(3);
         expect(dmStarts).toEqual([[who.identity.publicKey, inviter]]);
         expect(nav.router.push).toHaveBeenCalledWith('/chat/dm-with-inviter');
     });
 
-    it('an owner alone on a new community: "You\'re the first one here." with Invite someone, in place of an inviter', async () => {
+    it('an owner alone on a new community: "You\'re the first one here." with Invite someone, in place of an inviter, on the community\'s welcome', async () => {
         const a = newcomer();
         node.answer = { ...a, me: { ...a.me!, invitedBy: null }, cards: { ...a.cards, community: { name: 'Mullumbimby', members: 1 } } };
         await render();
-        expect(document.querySelector('[data-testid="home-start-first"]')!.textContent).toBe("You're the first one here.");
-        expect(document.querySelector('[data-testid="home-start-hello"]')).toBeNull();
-        await act(async () => { (document.querySelector('[data-testid="home-start-invite"]') as HTMLElement).click(); });
+        expect(document.querySelector('[data-testid="home-welcome-community-first"]')!.textContent).toBe("You're the first one here.");
+        expect(document.querySelector('[data-testid="home-welcome-community-hello"]')).toBeNull();
+        expect(document.querySelector('[data-testid="home-card-start"]')!.textContent).not.toContain("You're the first one here.");
+        await act(async () => { (document.querySelector('[data-testid="home-welcome-community-invite"]') as HTMLElement).click(); });
         expect(nav.router.push).toHaveBeenCalledWith({ pathname: '/(tabs)/people', params: { view: 'invites' } });
     });
 
@@ -4389,7 +5273,7 @@ describe('Getting started: a newcomer\'s Home is the card alone, the tour is the
             mem.store.set(`beanpool_tour_progress_${who.identity.publicKey}`, JSON.stringify({ v: 1, step: 7, startedAt: iso(Date.now() - H) }));
             await render();
             // The default list under the pinned Find your community (DESIGN-home-default-fable.md §2.9): nothing folds behind Welcome.
-            expect(cards()).toEqual(['needs', 'find', 'start', 'market', 'steps', 'events', 'pulse', 'groups', 'notices', 'joined', 'tips', 'community']);
+            expect(cards()).toEqual(['needs', 'find', 'start', 'steps', 'market', 'events', 'pulse', 'groups', 'notices', 'joined', 'tips', 'community']);
             const step = showcase ? 7 : 5;
             expect(document.querySelector('[data-testid="home-start-look"]')!.textContent).toBe(`Pick up the tour at step ${step + 1} ›`);
             await act(async () => { (document.querySelector('[data-testid="home-start-look"]') as HTMLElement).click(); });
@@ -4461,7 +5345,7 @@ describe('the Your Beans card where Beans are previewed: its own card, put away 
         expect(cards().slice(0, 3)).toEqual(['needs', 'find', 'start']);
         expect(cards()).toContain('steps');
         expect(beansCard()).toBeNull();
-        await act(async () => { byLabel('Skip the tour')!.click(); });
+        await act(async () => { (document.querySelector('[data-testid="home-start-skip"]') as HTMLElement).click(); });
         await settle(20);
         const ids = cards();
         expect(ids).not.toContain('start');
@@ -5368,14 +6252,20 @@ describe('What could you offer? (cold start O2): the sheet First steps opens, th
 
     // DESIGN-home-default-fable.md §2.4 (slice D2): a step already done is not drawn at all (it used to be a ticked row
     // that opened nothing); the count says it.
-    it('a step already done is not drawn, so it opens nothing; the count says it', async () => {
+    // First steps as a tick list (DESIGN-onboarding-home-landing-fable.md §4.1 item 4, slice S5): a line done stays, ticked,
+    // and opens nothing; the ring and the count say how far along.
+    it('a step already done is drawn ticked and opens nothing; the count says it', async () => {
         const a = localMember();
         node.answer = { ...a, cards: { ...a.cards, steps: { ...a.cards.steps!, firstOffer: true, firstPost: true, photo: false, invited: false } } };
         await render();
         expect(document.querySelector('[data-testid="home-step-post-offer"]')).toBeNull();
-        expect(document.querySelector('[data-testid="home-step-offer"]')).toBeNull();
-        expect(byLabel('Post your first Offer, done')).toBeNull();
+        const done = byLabel('Post your first Offer, done')!;
+        expect(done).not.toBeNull();
+        expect(done.getAttribute('role')).not.toBe('button');
+        expect(done.querySelector('[data-testid="home-steps-tick-on"]')).not.toBeNull();
+        await act(async () => { done.click(); });
         expect(document.querySelector('[data-testid="home-steps-count"]')!.textContent).toMatch(/^1 of \d+ done$/);
+        expect(document.querySelector('[data-testid="home-steps-ring"]')).not.toBeNull();
         expect(sheet()).toBeNull();
     });
 });
@@ -5433,5 +6323,178 @@ describe('the wait after a doorbell on Home', () => {
         await act(async () => { await new Promise(r => setTimeout(r, 3_300)); });
         await settle();
         expect(homeReads().length).toBe(before + 1);
+    });
+});
+
+// ── The community's own welcome on Home (scratch/fable-design/DESIGN-onboarding-home-landing-fable.md §4.1 item 2, §4.2,
+// §4.3, §4.5; slice S7) at 320 x 569 dp with text at 1.3x, light and dark ──────────────────────────────────────────────
+describe("S7: the community's welcome under BeanPool's tile (owner-written, members only, never translated)", () => {
+    const WORDS = "G'day and welcome. Market day is Saturday at the hall.\nPost what you grow, make or can lend.";
+    const ASHA = { key: 'aa'.repeat(32), name: 'Asha' };
+    /** A newcomer of `days` in Riverside who never saved a Home, never ended the tour; `welcome` absent = a 1.4.7 server. */
+    const newcomerIn = (over: { welcome?: string | null; invitedBy?: typeof ASHA | null; days?: number; members?: number } = {}): HomeAnswer => {
+        const a = localMember();
+        const { tour: _t, ...me } = a.me!;
+        const community: Record<string, unknown> = { name: 'Riverside', members: over.members ?? 84, tradesThisMonth: 23 };
+        if ('welcome' in over) community.welcome = over.welcome;
+        return {
+            ...a,
+            me: { ...me, joinedAt: iso(Date.now() - (over.days ?? 3) * 24 * H), invitedBy: over.invitedBy === undefined ? ASHA : over.invitedBy },
+            layout: null,
+            cards: { ...a.cards, community: community as HomeAnswer['cards']['community'] },
+        };
+    };
+    const prefsPosts = (from = 0) => node.requests.slice(from).filter(r => r.method === 'POST' && new URL(r.url).pathname === '/api/members/preferences');
+    const roleReads = () => node.requests.filter(r => new URL(r.url).pathname === '/api/node-admin/me');
+    const welcomeCard = () => document.querySelector('[data-testid="home-welcome-community"]');
+    const testIdIn = (el: Element | null, id: string) => el?.querySelector(`[data-testid="${id}"]`) ?? null;
+    /** The drawn slots in order, with the community's welcome where it sits among them. */
+    const topOfHome = () => Array.from(document.querySelectorAll('[data-testid^="home-slot-"], [data-testid="home-welcome-community"]'))
+        .filter(e => e.getAttribute('data-testid') === 'home-welcome-community' || e.querySelector('[data-testid^="home-card-"]') !== null)
+        .map(e => e.getAttribute('data-testid')!.replace('home-slot-', ''));
+    beforeEach(() => {
+        tourStore.closeTour();
+        mem.store.delete(homeLayoutStoreKey(who.identity.publicKey, NODE));
+        mem.store.set(homeHintStoreKey(who.identity.publicKey), '1');
+    });
+    afterEach(() => { scheme.dark = false; });
+
+    for (const dark of [false, true]) {
+        const theme = dark ? 'dark' : 'light';
+
+        it(`${theme}: a welcome written: "FROM RIVERSIDE" with its ×, the owners' words as written, the inviter's line and the count, under the tile`, async () => {
+            scheme.dark = dark;
+            node.answer = newcomerIn({ welcome: WORDS });
+            await render();
+            const card = welcomeCard()!;
+            expect(card).not.toBeNull();
+            expect(card.querySelector('[role="heading"]')!.textContent).toBe('From Riverside');
+            expect(testIdIn(card, 'home-welcome-community-words')!.textContent).toBe(WORDS);
+            expect(testIdIn(card, 'home-welcome-community-inviter')!.textContent).toBe('Asha invited you.');
+            expect(testIdIn(card, 'home-welcome-community-members')!.textContent).toBe('84 members');
+            expect(card.contains(byLabel('Put this welcome away'))).toBe(true);
+            expect(testIdIn(card, 'home-welcome-community-write')).toBeNull();
+            // Joined to the tile's foot, inside the tile's slot: the tile, then this card, then First steps (not a card of the list, no "…").
+            expect(topOfHome().slice(0, 4)).toEqual(['start', 'home-welcome-community', 'steps', 'market']);
+            expect(document.querySelector('[data-testid="home-slot-start"]')!.contains(card)).toBe(true);
+            expect(cards()).toEqual(['start', 'steps', 'market', 'interests', 'events', 'pulse', 'beans', 'joined', 'tips', 'community']);
+            expect(card.querySelector('[aria-label^="Card options"]')).toBeNull();
+            // Never twice on Home: the community card has no "Riverside's welcome ›" while this card is up.
+            expect(document.querySelector('[data-testid="home-community-welcome-again"]')).toBeNull();
+        });
+
+        it(`${theme}: no welcome written: the inviter's line and the count alone; a member who is no owner is never asked to write one`, async () => {
+            scheme.dark = dark;
+            node.answer = newcomerIn({ welcome: null });
+            node.role = null;
+            await render();
+            await settle(5);
+            const card = welcomeCard()!;
+            expect(testIdIn(card, 'home-welcome-community-words')).toBeNull();
+            expect(testIdIn(card, 'home-welcome-community-inviter')!.textContent).toBe('Asha invited you.');
+            expect(testIdIn(card, 'home-welcome-community-members')!.textContent).toBe('84 members');
+            expect(testIdIn(card, 'home-welcome-community-write')).toBeNull();
+            expect(document.body.textContent).not.toContain("Write your community's welcome");
+        });
+
+        it(`${theme}: an owner of a community with none: "Write your community's welcome ›", which opens Settings as Manage does`, async () => {
+            scheme.dark = dark;
+            node.answer = newcomerIn({ welcome: null, invitedBy: null });
+            node.role = 'owner';
+            await render();
+            await settle(5);
+            const write = testIdIn(welcomeCard(), 'home-welcome-community-write') as HTMLElement;
+            expect(write.getAttribute('aria-label')).toBe("Write your community's welcome ›");
+            expect(write.getAttribute('role')).toBe('button');
+            await act(async () => { write.click(); });
+            expect(manage.start).toHaveBeenCalledWith('Riverside');
+        });
+
+        it(`${theme}: the ×: one layout write that keeps the member's Home and adds the community-welcome date; the card goes, and "Riverside's welcome ›" shows the words again`, async () => {
+            scheme.dark = dark;
+            node.answer = newcomerIn({ welcome: WORDS });
+            await render();
+            const from = node.requests.length;
+            await act(async () => { byLabel('Put this welcome away')!.click(); });
+            await settle(20);
+            const writes = prefsPosts(from).map(r => JSON.parse(r.body).preferences).filter(p => 'home.layout' in p);
+            expect(writes).toHaveLength(1);
+            const layout = writes[0]['home.layout'];
+            expect(Object.keys(layout.dismissed)).toEqual(['community-welcome']);
+            expect(Number.isFinite(Date.parse(layout.dismissed['community-welcome']))).toBe(true);
+            // Nothing else on Home changed: the newcomer's default list, BeanPool's tile included (it leaves by its own Got it).
+            expect(layout.cards.map((c: { id: string }) => c.id)).toEqual(HOME_DEFAULT_LIST);
+            expect(welcomeCard()).toBeNull();
+            expect(cards()[0]).toBe('start');
+            const again = document.querySelector('[data-testid="home-community-welcome-again"]') as HTMLElement;
+            expect(again.getAttribute('aria-label')).toBe("Riverside's welcome ›");
+            expect(document.querySelector('[data-testid="home-card-community"]')!.contains(again)).toBe(true);
+            expect(document.querySelector('[data-testid="home-community-welcome-words"]')).toBeNull();
+            const before = node.requests.length;
+            await act(async () => { again.click(); });
+            await settle(3);
+            expect(document.querySelector('[data-testid="home-community-welcome-words"]')!.textContent).toBe(WORDS);
+            // Read again in place: nothing is written by it.
+            expect(prefsPosts(before)).toEqual([]);
+        });
+    }
+
+    it("a second community on the same phone: no BeanPool tile (its once-per-phone mark is elsewhere), the community's own welcome still on top", async () => {
+        mem.store.set(homeWelcomePartStoreKey(who.identity.publicKey), JSON.stringify({ v: 1, where: 'hilltop.example', at: iso(Date.now() - H) }));
+        node.answer = newcomerIn({ welcome: WORDS });
+        await render();
+        await settle(5);
+        expect(cards()).not.toContain('start');
+        expect(welcomeCard()).not.toBeNull();
+        expect(topOfHome()[0]).toBe('home-welcome-community');
+        expect(testIdIn(welcomeCard(), 'home-welcome-community-words')!.textContent).toBe(WORDS);
+    });
+
+    it("after BeanPool's Got it the community's welcome stays, at the top, until its own ×", async () => {
+        const a = newcomerIn({ welcome: WORDS });
+        node.answer = { ...a, me: { ...a.me!, tour: { v: 1, state: 'skipped', at: iso(Date.now() - H) } } };
+        await render();
+        expect(cards()).not.toContain('start');
+        expect(topOfHome()[0]).toBe('home-welcome-community');
+    });
+
+    it('a 1.4.7 community (no welcome field): no owners\' words and no prompt, even for an owner, and no role asked for it; the inviter\'s line stays', async () => {
+        node.answer = newcomerIn({});
+        node.role = 'owner';
+        await render();
+        await settle(5);
+        const card = welcomeCard()!;
+        expect(testIdIn(card, 'home-welcome-community-words')).toBeNull();
+        expect(testIdIn(card, 'home-welcome-community-write')).toBeNull();
+        expect(testIdIn(card, 'home-welcome-community-inviter')!.textContent).toBe('Asha invited you.');
+        expect(roleReads()).toEqual([]);
+        expect(document.querySelector('[data-testid="home-community-welcome-again"]')).toBeNull();
+    });
+
+    it('nothing to say (no words, no inviter, not an owner): no card at all', async () => {
+        node.answer = newcomerIn({ welcome: null, invitedBy: null });
+        node.role = null;
+        await render();
+        await settle(5);
+        expect(welcomeCard()).toBeNull();
+    });
+
+    it("a member of months: no welcome card (the newcomer's 30 days are over), and the community card's line reads the words", async () => {
+        node.answer = newcomerIn({ welcome: WORDS, days: 45 });
+        await render();
+        expect(welcomeCard()).toBeNull();
+        expect(document.querySelector('[data-testid="home-community-welcome-again"]')!.getAttribute('aria-label')).toBe("Riverside's welcome ›");
+    });
+
+    it('the owners\' words are drawn as written whatever language the phone is in (never through t())', async () => {
+        const arabic = 'مرحبا بكم في السوق يوم السبت';
+        node.answer = newcomerIn({ welcome: arabic });
+        setLanguage('fr');
+        try {
+            await render();
+            expect(testIdIn(welcomeCard(), 'home-welcome-community-words')!.textContent).toBe(arabic);
+        } finally {
+            setLanguage('en');
+        }
     });
 });

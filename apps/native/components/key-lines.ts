@@ -81,6 +81,8 @@ const FIXED: Readonly<Record<string, WordKey>> = {
     'Connect to your community first.': word('Connect to your community first.'),
     'It looks like a sign-in code but part of it is missing. Get a new code on the computer and scan again.': word('It looks like a sign-in code but part of it is missing. Get a new code on the computer and scan again.'),
     'Not a sign-in code': word('Not a sign-in code'),
+    'A code to link a device': word('A code to link a device'),
+    'That code copies your own account to a browser. Open Settings → Link a device and scan it there.': word('That code copies your own account to a browser. Open Settings → Link a device and scan it there.'),
     "That isn't a BeanPool Settings sign-in code. On the computer, open your community's Settings and choose “Sign in with your phone”.": word("That isn't a BeanPool Settings sign-in code. On the computer, open your community's Settings and choose “Sign in with your phone”."),
     "The code on the computer doesn't match this QR. Get a new code on the computer and scan again.": word("The code on the computer doesn't match this QR. Get a new code on the computer and scan again."),
     'Could not reach the node.': word('Could not reach the node.'),
@@ -438,7 +440,22 @@ export function agentLinesWords(a: AgentAsking): string[] {
         a.name ? t('Assistant: “{name}” (the name it gave itself)', { name: a.name }) : t('Assistant: no name given'),
         t('Sends what it reads to: {host}', { host: a.sendsTo }),
         t('It reads health, backups, totals, reports and join requests as you. If you are an owner, it can also take a backup and post Offers, Needs, events and polls for you, at once, with no approval. Anything else it can only suggest, and nothing changes until you approve.'),
+        ...asksLinesWords(a.asks),
     ];
+}
+
+/** asksLines: what the computer's page asks the assistant may do; the approval covers exactly these. */
+export function asksLinesWords(asks: AgentAsking['asks']): string[] {
+    const lines: string[] = [];
+    if (asks.canPost) lines.push(t("Ticked on the computer: May post for me. An owner's assistant posts Offers, Needs, events and polls as you, at once."));
+    if (asks.canModerate) lines.push(t('Ticked on the computer: May take down posts for me, at once.'));
+    if (!lines.length) lines.push(t('Nothing ticked on the computer: it posts nothing and takes nothing down.'));
+    return lines;
+}
+
+/** OTHER_NETWORK_WARNING: the loud line when the computer is on another network than this phone. */
+export function otherNetworkWords(): string {
+    return t('The computer is on a different network from this phone. If it is not your own computer, in front of you, tap No.');
 }
 
 /** "1:35", as a count-down. */

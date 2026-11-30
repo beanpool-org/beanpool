@@ -7,8 +7,9 @@
  * it named. useOwnHostAndScheme turns that off and puts one rule in its place:
  *
  *   - The scheme: https when the socket is TLS. On the plain port, https only when a proxy this server trusts (client-ip.ts
- *     isTrustedProxy: loopback, TRUSTED_PROXIES, docker-host, the one rule a client's address is read by) says the leg before
- *     it was https: X-Forwarded-Proto's first hop, or Forwarded: proto= (saysHttpsBefore, the plain port's gate reads the same).
+ *     isTrustedProxy: loopback, TRUSTED_PROXIES, the gateway with the ports on loopback, the one rule a client's address is read
+ *     by) says the leg before it was https: X-Forwarded-Proto's first hop, or Forwarded: proto= when no X-Forwarded-Proto came
+ *     (saysHttpsBefore, the plain port's gate reads the same).
  *     Cloudflare overwrites X-Forwarded-Proto with the scheme the visitor used, so the tunnel's is the visitor's real one; Caddy
  *     and Traefik set it themselves, nginx when told to. From anyone else: http, whatever they say.
  *   - The host: the Host header the request carried (HTTP/2's :authority), from everyone. X-Forwarded-Host is believed from no
@@ -24,12 +25,27 @@ import type { IncomingMessage } from 'node:http';
 import type Koa from 'koa';
 import { isTrustedProxy } from './client-ip.js';
 
-/** Whether a proxy's headers say the request before it came over https: the first hop's X-Forwarded-Proto or proto=. */
+/**
+ * The schemes that say the leg before came over TLS: https, and wss for a live-updates socket (Traefik's forwardedheaders
+ * middleware sets X-Forwarded-Proto: wss on a WebSocket upgrade that reached it over TLS, ws on one that did not). ws, like
+ * http, says it came in the clear.
+ */
+const OVER_TLS: ReadonlySet<string> = new Set(['https', 'wss']);
+
+/**
+ * Whether a proxy's headers say the request before it came over https (or wss: {@link OVER_TLS}). When an X-Forwarded-Proto
+ * header is there, its first hop alone is the answer, and a Forwarded header beside it is never read: Cloudflare (and so our
+ * tunnel) and the proxies the operator manual names set X-Forwarded-Proto themselves, while a Forwarded header is passed on
+ * from the visitor as they wrote it, so `Forwarded: proto=https` must not overrule the proxy's own `X-Forwarded-Proto: http`.
+ * Only when no X-Forwarded-Proto came at all (an RFC 7239 proxy that sends Forwarded alone) is the first element's proto= read.
+ * The plain port's gate (plain-http-gate.ts) and Koa's ctx.protocol (reachedScheme) read this one rule.
+ */
 export function saysHttpsBefore(req: { forwardedProto?: string | undefined; forwarded?: string | undefined }): boolean {
-    const xfp = (req.forwardedProto ?? '').split(',')[0].trim().toLowerCase();
-    if (xfp === 'https') return true;
+    if (req.forwardedProto !== undefined && req.forwardedProto.trim() !== '') {
+        return OVER_TLS.has(req.forwardedProto.split(',')[0].trim().toLowerCase());
+    }
     const first = (req.forwarded ?? '').split(',')[0];
-    return /(?:^|;)\s*proto\s*=\s*"?https"?\s*(?:;|$)/i.test(first);
+    return /(?:^|;)\s*proto\s*=\s*"?(?:https|wss)"?\s*(?:;|$)/i.test(first);
 }
 
 const one = (v: string | string[] | undefined): string | undefined => (Array.isArray(v) ? v.join(',') : v);

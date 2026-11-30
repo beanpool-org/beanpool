@@ -296,6 +296,11 @@ async function main(): Promise<void> {
     // Granting or taking a role above moderator, and enrolling such a key, ask the owner's fresh proof (design case 18, C6,
     // C8): those calls go under a session from the phone's Manage, pressed just now, one each.
     const roleChange = (path: string) => /^\/api\/local\/admin\/(node-roles|auth\/enrol)/.test(path);
+    // AI assistants are OFF unless an owner turns them on (risk 3, 18 Nov). With the switch off, the door's writes
+    // (/oauth/register, token, revoke and the consent page's wait, confirm and asks) answer 404 before the middleware
+    // (agent/oauth-route.ts oauthDoorOff; test-admin-mcp-oauth). The sweeps open it, so those routes meet the middleware
+    // as they do on a node whose owners allowed assistants (the larger surface).
+    (await import('./config/local-config.js')).updateLocalConfig({ aiAssistantsAllowed: true });
     const port = await startHttpsServer(0);
     BASE = `https://localhost:${port}`;
     // The signature middleware refuses every signed write from a visitor's row that VISITOR_WRITES doesn't name
@@ -692,10 +697,12 @@ async function main(): Promise<void> {
     // there (the body names Alice's line in its DM), Beans (sections 3 and 4). Section 3 checks each, and that a line outside its
     // DM is answered as for a key with no row. And deleting its own row (test-removed-member-delete), which the sweeps below
     // must not do to Vera or Zed. And a message request sent to it, accepted or ignored, or all of them ignored (the director's
-    // option b on PR #2392 review 4355750376; test-dm-requests section 12b checks each).
+    // option b on PR #2392 review 4355750376; test-dm-requests section 12b checks each). And which pushes it wants: its row
+    // reaches the route's own checks, where a key with no row is refused 403 not_a_member before them (routes/community.ts,
+    // test-strangers-cant-write); section 5 checks that only push switches are saved for it.
     const MAY = new Set(['POST /api/messages/send', 'POST /api/messages/mark-read', 'POST /api/messages/mute', 'POST /api/ledger/transfer',
         'POST /api/messages/edit', 'POST /api/messages/delete', 'POST /api/messages/react', 'POST /api/member/purge',
-        'POST /api/messages/request', 'POST /api/messages/request/ignore-all']);
+        'POST /api/messages/request', 'POST /api/messages/request/ignore-all', 'POST /api/members/preferences']);
     const materialise = (p: string, treasury = enterpriseKey) => p.replace(/:([A-Za-z]+)/g, (_, name: string) => {
         if (name === 'id') return p.startsWith('/api/groups/') ? group.id : p.startsWith('/api/marketplace/') ? event.id
             : p.startsWith('/api/crowdfund/') ? project : p.startsWith('/api/commons/decisions/') ? decision.id : 'sweep';
@@ -710,7 +717,7 @@ async function main(): Promise<void> {
         conversationId: veraDm.id, messageId: aliceLine.id, transactionId: miaBuys.id, projectId: project,
         category: 'produce', title: `Swept ${a.name}`, description: 'Swept for the rule', price_c: hc(1), priceType: 'fixed', amount_c: hc(1),
         ...lockedDm(), emoji: '👍', stars: 5, reason: 'spam', callsign: `Swept ${a.name}`,
-        bio: 'Swept', text: 'Swept line', message: 'Swept line', status: 'going', support: true, choice: 'yes', optionId: 'a', enabled: false,
+        bio: 'Swept', text: 'Swept line', message: 'Swept line, asking to join', status: 'going', support: true, choice: 'yes', optionId: 'a', enabled: false,
         duration: '8h', offsets: [60], lat: -28.5, lng: 153.5, radiusKm: 10, name: `Swept ${a.name}`, goalAmount_c: hc(10), requestedAmount_c: hc(10),
         platform: 'youtube', url: `https://www.youtube.com/@swept${a.name.toLowerCase()}`, touches: 'member', effect: 'freeze_credit', subject: bob.pk,
         token: 'ExponentPushToken[swept]', preferences: { chat: true },

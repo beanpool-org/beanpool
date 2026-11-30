@@ -25,7 +25,7 @@ import {
 } from '../home-cards';
 import { crowdBellDelayMs } from '@beanpool/core';
 import { arrangeCards, cardLine } from '../home-cards';
-import { dismissedOneWayBack, oneWayBackPlace, withAccountDismissal, ONE_WAY_BACK_WEEK_MS, type OneWayBack } from '../one-way-back';
+import { dismissedOneWayBack, oneWayBackPlace, withAccountDismissal, type OneWayBack } from '../one-way-back';
 import { NEAR_COMMUNITY_KM, HOME_DEFAULT_LIST, HOME_STARTER_SET, TIPS_ALL_SEEN, HOME_V1_CARD_IDS, defaultCards, defaultHomeLayout, homeCardType, normalizeCategory, skyToday, starterCards, translateV1 } from '@beanpool/core';
 import { mayInviteHere } from '../invite-entries';
 import { marketFilterFromLink } from '../market-filters';
@@ -88,8 +88,8 @@ describe('the catalogue and the newcomer\'s Home (CARD-FRAME §2.2, §3)', () =>
         for (const t of HOME_DRAWN) expect(homeCardType(t)).toBeDefined();
         // DESIGN-home-default-fable.md §2.2: the seventeen (the Pulse after Coming up, DESIGN-pulse-home-fable.md §3.5; Learn something local after Asked near you, K7), between the fixed two.
         expect(ids(cardOrder(null))).toEqual(['needs', ...HOME_DEFAULT_LIST, 'community']);
-        // "Asked near you" comes after the Market (cold-start N1); this build draws it since N2.
-        expect(ids(cardOrder(STARTER))).toEqual(['needs', 'safety', 'market', 'steps', 'interests', 'events', 'pulse', 'beans', 'asked', 'learn', 'deals', 'groups', 'decide', 'notices', 'joined', 'tips', 'sky', 'community']);
+        // "Asked near you" comes after the Market (cold-start N1); this build draws it since N2. First steps above the Market (S5).
+        expect(ids(cardOrder(STARTER))).toEqual(['needs', 'safety', 'steps', 'market', 'interests', 'events', 'pulse', 'beans', 'asked', 'learn', 'deals', 'groups', 'decide', 'notices', 'joined', 'tips', 'sky', 'community']);
         expect(HOME_DEFAULT_LIST.every(id => HOME_DRAWN.has(id as never))).toBe(true);
         expect(HOME_DRAWN.has('asked')).toBe(true);
     });
@@ -249,11 +249,19 @@ describe('the layout (§4)', () => {
         cards: { events, market: market(2), beans: { balance_c: 100, room_c: 100, tier: 'Resident', activated: true, frozen: false }, community: { name: 'M', members: 9 } },
     });
 
-    it('a card not in the list is never drawn, nor asked for; `needs` and `community` are always there and can\'t be removed', () => {
+    it('a card not in the list is never drawn, nor asked for (but what "Your way back in" goes by); `needs` and `community` are always there and can\'t be removed', () => {
         const l = layout({ hidden: ['market', 'beans'] });
         expect(draw(full, l, ctx({ interests: ['food'] }))).toEqual(['events', 'community']);
         expect(cardsToAsk(l)).not.toContain('market');
-        expect(cardsToAsk(l)).not.toContain('beans');
+        // Review of #3341: "Your way back in" comes back by the balance and an open deal (core way-back-schedule.ts), so with it
+        // on Home, Your Beans and Your deals are asked though the list lacks them (core WAY_BACK_ASKS), and still never drawn.
+        expect(cardsToAsk(l)).toContain('beans');
+        const noWayBack = layout({ hidden: ['market', 'beans', 'safety'] });
+        expect(cardsToAsk(noWayBack)).not.toContain('market');
+        expect(cardsToAsk(noWayBack)).not.toContain('beans');
+        const noneOfThem = layout({ hidden: ['market', 'beans', 'deals'] });
+        expect(cardsToAsk(noneOfThem)).toEqual(expect.arrayContaining(['safety', 'beans', 'deals']));
+        expect(draw({ ...full, cards: { ...full.cards, deals: { open: 1, waiting: 0, waitingOnMe: null } } }, noneOfThem, ctx({ interests: ['food'] }))).toEqual(['events', 'community']);
         expect(removeCard(null, 'needs', NOW)).toBeNull();
         expect(removeCard(null, 'community', NOW)).toBeNull();
         // A version-1 layout reads as the member's order with the hidden cards left out, and never lists the fixed two.
@@ -703,35 +711,56 @@ describe('the safety card\'s schedule (two-doors §2.5) with the account\'s dism
     const joined = NOW - 2 * 24 * H;
     const record: OneWayBack = { url: 'https://global.beanpool.org', joinedAt: joined };
 
-    it('up until put away; back once after the first post and once after a week; then Settings only', () => {
-        expect(oneWayBackPlace(record, NOW, false)).toBe('card');
-        const away = dismissedOneWayBack(record, NOW, false);
-        expect(oneWayBackPlace(away, NOW + H, false)).toBe('settings');
-        expect(oneWayBackPlace(away, NOW + H, true)).toBe('card');
-        const afterPost = dismissedOneWayBack(away, NOW + 2 * H, true);
-        expect(oneWayBackPlace(afterPost, NOW + 3 * H, true)).toBe('settings');
-        expect(oneWayBackPlace(afterPost, joined + ONE_WAY_BACK_WEEK_MS, true)).toBe('card');
-        const afterWeek = dismissedOneWayBack(afterPost, joined + ONE_WAY_BACK_WEEK_MS, true);
-        expect(oneWayBackPlace(afterWeek, joined + 30 * ONE_WAY_BACK_WEEK_MS, true)).toBe('settings');
+    const DAY = 24 * H;
+    it('up until put away; back at the first Beans, at 30 days, then every 90 days while there is something to lose (B1)', () => {
+        expect(oneWayBackPlace(record, NOW)).toBe('card');
+        const away = dismissedOneWayBack(record, NOW);
+        expect(oneWayBackPlace(away, NOW + H)).toBe('settings');
+        // The first Beans seen after the ×: back, once.
+        const withBeans: OneWayBack = { ...away, beansAt: NOW + 2 * H };
+        expect(oneWayBackPlace(withBeans, NOW + 3 * H, { balance_c: 4000 })).toBe('card');
+        const afterBeans = dismissedOneWayBack(withBeans, NOW + 3 * H);
+        expect(oneWayBackPlace(afterBeans, NOW + 4 * H, { balance_c: 4000 })).toBe('settings');
+        // 30 days after joining: once more, with nothing to lose too.
+        expect(oneWayBackPlace(afterBeans, joined + 30 * DAY - 1)).toBe('settings');
+        expect(oneWayBackPlace(afterBeans, joined + 30 * DAY)).toBe('card');
+        const afterMonth = dismissedOneWayBack(afterBeans, joined + 30 * DAY);
+        // Then every 90 days, only while there is something to lose.
+        expect(oneWayBackPlace(afterMonth, joined + 120 * DAY)).toBe('settings');
+        expect(oneWayBackPlace(afterMonth, joined + 120 * DAY, { balance_c: 4000 })).toBe('card');
+        expect(oneWayBackPlace(afterMonth, joined + 120 * DAY, { holds: true })).toBe('card');
+        expect(oneWayBackPlace(afterMonth, joined + 120 * DAY - 1, { holds: true })).toBe('settings');
+        // Never while a way back is kept.
+        expect(oneWayBackPlace(record, NOW, { kept: true })).toBe('settings');
+        expect(oneWayBackPlace(afterMonth, joined + 400 * DAY, { kept: true, balance_c: 4000 })).toBe('settings');
     });
 
-    it('a dismissal on the account (another phone, the web app) puts it away here too, its waiting returns used', () => {
-        const fromAccount = withAccountDismissal(record, iso(NOW), true)!;
+    it('a 1.4.7 record (its first-post and week flags) reads on the new schedule, nothing rewritten', () => {
+        const old = { ...record, dismissedAt: joined + 8 * DAY, postReturnUsed: true, weekReturnUsed: true } as OneWayBack;
+        expect(oneWayBackPlace(old, joined + 9 * DAY)).toBe('settings');
+        expect(oneWayBackPlace(old, joined + 30 * DAY)).toBe('card');
+        expect(dismissedOneWayBack(old, joined + 30 * DAY)).toEqual({ ...old, dismissedAt: joined + 30 * DAY });
+    });
+
+    it('a dismissal on the account (another phone, the web app) puts it away here too; returns still to come stay to come', () => {
+        const fromAccount = withAccountDismissal(record, iso(NOW))!;
         expect(fromAccount.dismissedAt).toBe(NOW);
-        expect(fromAccount.postReturnUsed).toBe(true);
-        expect(oneWayBackPlace(fromAccount, NOW + H, true)).toBe('settings');
-        // The week's return is still to come (it wasn't due when it was put away).
-        expect(oneWayBackPlace(fromAccount, joined + ONE_WAY_BACK_WEEK_MS, true)).toBe('card');
+        expect(oneWayBackPlace(fromAccount, NOW + H, { balance_c: 4000 })).toBe('settings');
+        // The 30 days' return is still to come (it wasn't due when it was put away), and so are the first Beans after it.
+        expect(oneWayBackPlace(fromAccount, joined + 30 * DAY)).toBe('card');
+        expect(oneWayBackPlace({ ...fromAccount, beansAt: NOW + H }, NOW + 2 * H, { balance_c: 4000 })).toBe('card');
+        // Beans first seen before the account's dismissal: answered by it.
+        expect(oneWayBackPlace(withAccountDismissal({ ...record, beansAt: NOW - H }, iso(NOW)), NOW + H, { balance_c: 4000 })).toBe('settings');
     });
 
     it('the phone\'s own dismissal at the same moment or later wins; a done record is left alone; no date, nothing', () => {
-        const mine = dismissedOneWayBack(record, NOW, false);
-        expect(withAccountDismissal(mine, iso(NOW), true)).toBe(mine);
-        expect(withAccountDismissal(mine, iso(NOW - H), true)).toBe(mine);
+        const mine = dismissedOneWayBack(record, NOW);
+        expect(withAccountDismissal(mine, iso(NOW))).toBe(mine);
+        expect(withAccountDismissal(mine, iso(NOW - H))).toBe(mine);
         const done: OneWayBack = { ...record, done: 'checked' };
-        expect(withAccountDismissal(done, iso(NOW), true)).toBe(done);
-        expect(withAccountDismissal(record, null, true)).toBe(record);
-        expect(withAccountDismissal(record, 'not a date', true)).toBe(record);
+        expect(withAccountDismissal(done, iso(NOW))).toBe(done);
+        expect(withAccountDismissal(record, null)).toBe(record);
+        expect(withAccountDismissal(record, 'not a date')).toBe(record);
     });
 
     it('Home keeps the dismissal on the account at the card\'s own moment', () => {
@@ -1213,7 +1242,7 @@ describe('the global node\'s Home (H4)', () => {
 
     it('pinned: under Needs you, and under "Your way back in" while that one leads; after the pin it is the picker\'s, like any card', () => {
         const pins: ['find'] = ['find'];
-        expect(ids(cardOrder(STARTER, pins)).slice(0, 4)).toEqual(['needs', 'safety', 'find', 'market']);
+        expect(ids(cardOrder(STARTER, pins)).slice(0, 4)).toEqual(['needs', 'safety', 'find', 'steps']);
         // A newcomer's Home: the pin under Needs you, then the default list, Welcome first (DESIGN-home-default-fable.md §2.9).
         expect(ids(cardOrder(null, pins))).toEqual(['needs', 'find', ...HOME_DEFAULT_LIST, 'community']);
         expect(ids(cardOrder(layout({ order: ['market', 'events'] }), pins)).slice(0, 4)).toEqual(['needs', 'find', 'market', 'events']);
@@ -1222,8 +1251,8 @@ describe('the global node\'s Home (H4)', () => {
         // A move made during the pin moves the two cards and nothing else.
         const moved = moveCard(STARTER, 'market', 'up', inst('find', 'events', 'market'), NOW, pins)!;
         // First steps and What are you into? are in the starter set but not among the cards this test draws (inst(...) above):
-        // they stay where they were, between the two (the default list, DESIGN-home-default-fable.md §2.2).
-        expect(ids(moved.cards)).toEqual(['safety', 'events', 'steps', 'interests', 'market', 'pulse', 'beans', 'asked', 'learn', 'deals', 'groups', 'decide', 'notices', 'joined', 'tips', 'sky']);
+        // they stay where they were (the default list, First steps above the Market since S5): only the two swap.
+        expect(ids(moved.cards)).toEqual(['safety', 'steps', 'events', 'interests', 'market', 'pulse', 'beans', 'asked', 'learn', 'deals', 'groups', 'decide', 'notices', 'joined', 'tips', 'sky']);
         // The newcomer's list doesn't hold `find`: once the pin ends, the picker brings it back (CARD-FRAME §1.2, §3).
         expect(ids(cardOrder(moved))).not.toContain('find');
         expect(ids(cardOrder(EVERY))).toContain('find');

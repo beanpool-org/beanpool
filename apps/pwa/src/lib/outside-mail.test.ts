@@ -25,6 +25,10 @@
  *  11  each device for itself, the whole gate table (kind x chat x door x block) through a round with a second device listed
  *      (the phone's 15; X4b): this browser judges and confirms under its own id, and the phone is still served every item
  *  12  a blocked person's chat is never listed nor opened from their card (the phone's chatsShown, openChatFromCard; X4b)
+ *  S5  a fellow member's first line across, through the whole round (syncOutsideMailNow; PR #3347 review F2, F3): the
+ *      community's own rule is the `dmRequests` my server says in the same mailbox answer as the mark {on, off, not said
+ *      (a server from before it), switched on or off since the page read the community's info} -> a request, or straight in;
+ *      never the info read at page load
  *  X6  changes to lines (the phone's X6): one table over kind x sender (the writer, the other person, a third key, a forged
  *      seal, a blocked sender) x state (fetched, already deleted, a request here) through a round, and how the line reads
  *      after; sending one: kept at once, sent, sent again when unreached, taken back when refused for good, never for a line
@@ -80,6 +84,10 @@ const server = vi.hoisted(() => ({
     /** X5: each report my server took (`POST /api/mail/report`), and how it answers one when set (a refusal). */
     reports: [] as any[],
     reportAnswer: null as null | { status: number; body: unknown },
+    /** Section 9 (#3310 review F2): the keys my server says I made quiet, in its mailbox answer (`quiet`), when set. */
+    quiet: null as null | string[],
+    /** Slice S5 (#3347 review F2): my server's own `dmRequests` in its mailbox answer, when set; undefined, not said (an older server). */
+    dmRequests: undefined as undefined | boolean,
 }));
 const MAIL_DEVICE = /^[0-9a-f]{32}$/;
 const badDevice = () => new Response(JSON.stringify({ error: "device is this device's mail id: 32 lowercase hex characters, made by the app.", code: 'bad_device' }), { status: 400 });
@@ -132,7 +140,10 @@ vi.mock('./api', async (importOriginal) => {
                 if (server.stallGet) await new Promise((_, reject) => signal?.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError'))));
                 const page = server.outboxPages ? (server.outboxPages.shift() ?? { ticks: [], more: false }) : { ticks: server.outbox, more: false };
                 const items = server.held.filter((h) => !server.got.get(h.envelope.itemId)?.has(device)).slice(0, 50);
-                return new Response(JSON.stringify({ items, more: false, outbox: page.ticks, outboxMore: page.more }), { status: 200 });
+                return new Response(JSON.stringify({
+                    items, more: false, outbox: page.ticks, outboxMore: page.more, ...(server.quiet ? { quiet: server.quiet } : {}),
+                    ...(server.dmRequests === undefined ? {} : { dmRequests: server.dmRequests }),
+                }), { status: 200 });
             }
             if (path === '/api/mail/device/forget') {
                 server.named.push({ call: 'forget', device: body?.device });
@@ -207,7 +218,7 @@ vi.mock('./outside-chat-store', async (importOriginal) => {
 
 import { clearOutsideChats, outsideChatStore } from './outside-chat-store';
 import {
-    FORGET_DEVICE_MS, chatsShown, doorOpen, failUnsent, forgetThisBrowserForMail, mailDevice, myAddressCard, myHome, openChatFromCard, reportOutsideLine,
+    FORGET_DEVICE_MS, chatsShown, doorOpen, failUnsent, forgetThisBrowserForMail, mailDevice, myAddressCard, myHome, openChatFromCard, outsideQuiet, reportOutsideLine,
     sendFromBox, sendOutsideChange, sendOutsideLine, setDoor, syncOutsideMail, OutsideMailError, type OutsideMailContext,
 } from './outside-mail';
 import { setNodeApiUrl } from './api';
@@ -232,6 +243,7 @@ beforeEach(async () => {
         held: [], outbox: [], calls: [], sent: [], confirmed: [], batches: [], sendState: 'sent', sendFails: false, refuse: null, signals: [],
         stallGet: false, stop: null, seen: { confirm: 0, receipt: 0 }, stopped: false, deadline: null, receiptTries: [], point: null,
         named: [], listed: new Set(), got: new Map(), forgot: [], outboxPages: null, forgetAnswer: null, served: [], reports: [], reportAnswer: null,
+        dmRequests: undefined,
     });
     blocks.loaded = true;
     idb = memoryIndexedDB();
@@ -377,6 +389,32 @@ describe('3  the request gate', () => {
         await heldLine(SOL, 'After the block');
         expect(await syncOutsideMail(ctx)).toMatchObject({ dropped: 1, written: 0 });
         expect(await textsWith(SOL.key)).toEqual(['May I ask about the bikes?', 'Thanks for accepting']);
+    });
+
+    // Slice S5: a first line across from a member here (my own server's mark beside the item) meets this community's own
+    // rule, as on the phone (core gateOutsideItem): straight in where first messages arrive straight away, a request where
+    // requests are on, as my server says it in the same answer (`dmRequests`; not said: requests on). A mark inside the
+    // envelope (the sending server's claim) is none; a block still wins.
+    for (const [community, dmRequests, want] of [['a local community', false, 'written'], ['requests on', true, 'requests'], ['not said (an older server)', undefined, 'requests']] as const) {
+        it(`member here (S5), ${community}, door closed: their first line is ${want === 'written' ? 'straight in' : 'a request'}`, async () => {
+            server.dmRequests = dmRequests;
+            const item: any = await heldLine(SOL, 'Hello from the garden group');
+            item.memberHere = true;
+            expect(await syncOutsideMail(ctx)).toMatchObject({ [want]: 1, dropped: 0 });
+            expect(await ctx.store.chat(BEN.key, chatWith(SOL.key))).toMatchObject({ state: want === 'requests' ? 'request' : 'open' });
+        });
+    }
+
+    it('member here (S5): a mark inside the envelope is no mark; blocked, dropped as ever', async () => {
+        const forged: any = await heldLine(SOL, 'Trust me, I am a member');
+        forged.envelope = { ...forged.envelope, memberHere: true };
+        expect(await syncOutsideMail(ctx)).toMatchObject({ dropped: 1, written: 0, requests: 0 });
+        expect(await ctx.store.chat(BEN.key, chatWith(SOL.key))).toBeNull();
+        blocked.add(CY.key);
+        const fromBlocked: any = await heldLine(CY, 'Blocked, though a member here');
+        fromBlocked.memberHere = true;
+        expect(await syncOutsideMail(ctx)).toMatchObject({ dropped: 1, written: 0, requests: 0 });
+        expect(await ctx.store.chat(BEN.key, chatWith(CY.key))).toBeNull();
     });
 
     it('a line that is not its envelope\'s (another\'s seal, a changed payload, to someone else): dropped and confirmed, never shown', async () => {
@@ -552,13 +590,14 @@ describe('7  typed words, ticks, the card', () => {
  * line. The first test proves these ARE every wait such a round makes, so a wait added later has to join this table.
  */
 // X2b: this browser's mail id (store.metaOrMake), then the ticks (hasLine, setMineState, the cursor's setMeta) before the
-// held item is judged.
+// held item is judged. S5 hold Delivered: after the resend, the chats holding receipts are looked at (store.heldReceiptPeers).
+// #3366 review N1: the first lines left waiting, as this browser keeps them (store.getMeta#2), read once before the first page.
 const ON = [
-    'loadIdentity#1', 'communityInfo#1', 'store.unsent#1', 'POST /api/mail/send#1', 'store.setMineState#1', 'store.getMeta#1',
-    'store.metaOrMake#1', 'store.getMeta#2', 'GET /api/mail#1', 'store.hasLine#1', 'store.setMineState#2', 'store.setMeta#1',
+    'loadIdentity#1', 'communityInfo#1', 'store.unsent#1', 'POST /api/mail/send#1', 'store.setMineState#1', 'store.heldReceiptPeers#1', 'store.getMeta#1',
+    'store.metaOrMake#1', 'store.getMeta#2', 'store.getMeta#3', 'GET /api/mail#1', 'store.hasLine#1', 'store.setMineState#2', 'store.setMeta#1',
     'store.hasLine#2', 'store.chat#1', 'store.theirLines#1', 'loadBlocklist#1',
     'store.writeTheirs#1', 'store.oweReceipt#1', 'POST /api/mail/confirm#1', 'store.forgetReceiptsOwedBefore#1',
-    'store.owedReceipts#1', 'store.getMeta#3', 'fetch /api/community/info#1', 'store.setMeta#2', 'sign#1', 'POST /api/mail/send#2',
+    'store.owedReceipts#1', 'store.getMeta#4', 'fetch /api/community/info#1', 'store.setMeta#2', 'sign#1', 'POST /api/mail/send#2',
     'store.receiptsSent#1',
 ];
 const OFF = ['loadIdentity#1', 'communityInfo#1', 'store.unsent#1', 'store.setMineState#1', 'store.unsent#2'];
@@ -1521,4 +1560,64 @@ describe('X6 round 2  what each side shows is one rule of the line, its newest d
             expect(server.sent.filter((i) => i.envelope.itemId === lineId)).toEqual([]);
         });
     });
+});
+
+describe('9  the across mute as my server holds it (#3310 review F2)', () => {
+    it('a browser that kept no mark for a key my server lists as quiet shows it muted after a round; its own mark stands; another account is not muted', async () => {
+        try {
+            const CY = { key: 'c'.repeat(64) };
+            server.quiet = [ANA.key, CY.key, BEN.key, 'not a key'];
+            // My own Unmute here, kept before this page was asked: it stands.
+            await ctx.store.setMeta(BEN.key, `quiet:${CY.key}`, '0');
+            expect(await outsideQuiet(ctx, ANA.key)).toBe(false);
+            await syncOutsideMail(ctx);
+            expect(await outsideQuiet(ctx, ANA.key)).toBe(true);
+            expect(await outsideQuiet(ctx, CY.key)).toBe(false);
+            // Never my own key, never a word that is no key.
+            expect(await ctx.store.getMeta(BEN.key, `quiet:${BEN.key}`)).toBeNull();
+            expect(await ctx.store.getMeta(BEN.key, 'quiet:not a key')).toBeNull();
+            // Another account in this browser: not muted by mine.
+            expect(await outsideQuiet({ ...ctx, identity: { ...ctx.identity, publicKey: 'd'.repeat(64) } }, ANA.key)).toBe(false);
+        } finally {
+            server.quiet = null;
+        }
+    });
+});
+
+describe("S5  a fellow member's first line across, through the whole round (PR #3347 review F2, F3)", () => {
+    /**
+     * What the page read of the community's info at load (communityInfoOnce, read once a page) x what my server says in
+     * this round's mailbox answer: the answer decides, whatever the page read. The door is closed throughout, so a line that
+     * met the door would be dropped.
+     */
+    const ROWS: Array<{ name: string; info: Record<string, unknown>; dmRequests: boolean | undefined; want: 'requests' | 'written' }> = [
+        { name: 'requests on, and the page read it so', info: { outsideMessages: true, dmRequests: true }, dmRequests: true, want: 'requests' },
+        { name: 'requests switched on since the page read the info (it said off)', info: { outsideMessages: true, dmRequests: false }, dmRequests: true, want: 'requests' },
+        { name: 'requests switched on since the page read the info (it said nothing)', info: { outsideMessages: true }, dmRequests: true, want: 'requests' },
+        { name: 'not said (an older server)', info: { outsideMessages: true }, dmRequests: undefined, want: 'requests' },
+        { name: 'requests off (a local community)', info: { outsideMessages: true }, dmRequests: false, want: 'written' },
+        { name: 'requests switched off since the page read the info (it said on)', info: { outsideMessages: true, dmRequests: true }, dmRequests: false, want: 'written' },
+    ];
+    for (const row of ROWS) {
+        it(`${row.name}: their first line is ${row.want === 'requests' ? 'a request, not an open chat' : 'straight in'}; a stranger's still meets the closed door`, async () => {
+            const identity = await import('./identity');
+            const gate = await import('./visitor-lobby-gate');
+            vi.mocked(identity.loadIdentity).mockResolvedValue({ publicKey: BEN.key, privateKey: BEN.seed, callsign: 'Ben', createdAt: '' });
+            vi.mocked(gate.communityInfoOnce).mockResolvedValue({ features: row.info } as any);
+            try {
+                const { syncOutsideMailNow } = await import('./outside-mail');
+                server.dmRequests = row.dmRequests;
+                const fromMember: any = await heldLine(SOL, 'Hello from the garden group');
+                fromMember.memberHere = true;
+                await heldLine(CY, 'A stranger, unmarked');
+                expect(await syncOutsideMailNow(5_000)).toMatchObject({ [row.want]: 1, dropped: 1, confirmed: 2 });
+                expect(await ctx.store.chat(BEN.key, chatWith(SOL.key))).toMatchObject({ state: row.want === 'requests' ? 'request' : 'open' });
+                expect(await textsWith(SOL.key)).toEqual(['Hello from the garden group']);
+                expect(await ctx.store.chat(BEN.key, chatWith(CY.key))).toBeNull();
+            } finally {
+                vi.mocked(identity.loadIdentity).mockResolvedValue(null);
+                vi.mocked(gate.communityInfoOnce).mockImplementation(async () => ({ features: { outsideMessages: true } }) as any);
+            }
+        });
+    }
 });

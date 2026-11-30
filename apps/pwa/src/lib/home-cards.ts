@@ -17,13 +17,13 @@
  * browser (lib/home-cache.ts); the last write wins by `updatedAt`.
  */
 
-import type { CircleCard, CircleDemand, ShownFromLine } from '@beanpool/core';
+import type { CircleCard, CircleDemand, PhotoFocus, ShownFromLine } from '@beanpool/core';
 import { copyFromLine, eventCopyOf, freePriceWords, formatHundredths } from '@beanpool/core';
 import { readSearchSettings, readSkySettings, skyPlaceFor, skyToday, type SkyToday } from '@beanpool/core';
 import { readTourRecord, tourEnded } from '@beanpool/core';
 import { forumPublicOn } from '@beanpool/core';
 import { learnHomeLines, type HomeLearnCard } from '@beanpool/core';
-import { FIRST_STEPS_WORDS, firstStepsLeft, firstStepsOver, welcomeDrawn } from '@beanpool/core';
+import { FIRST_STEPS_WORDS, firstStepsLeft, firstStepsOver, welcomeShape } from '@beanpool/core';
 import { FIND_COMMUNITY_WORDS, communitiesNear, communityPromiseLines, findCommunityState, isNearKm, knownCommunityCount, notAnsweringLately, t, type FindCommunityState } from '@beanpool/core';
 import { formatCount, formatDate, formatNumber, tn, word, type WordKey } from '@beanpool/core';
 import { deviceLocalClock, eventWhenParts, repeatCaption, type RepeatPattern } from '@beanpool/core';
@@ -167,6 +167,8 @@ export interface HomeFind {
 
 export interface HomeMarketItem {
     id: string; type: 'offer' | 'need'; title: string; category: string; price_c?: number; photoUrl: string | null; distanceKm?: number | null; bannerUrl?: string | null;
+    /** The focus of its photo, the part the tile keeps (core photo-focus.ts): only on a row whose photo has one. */
+    photoFocus?: PhotoFocus | null;
     /** A member's copy on the global community (@beanpool/core eventCopyOf): where it is from, and its price there in words. */
     shownCopy?: boolean; shownFrom?: ShownFromLine; shownPrice?: string;
     /** An Offer priced for each one (core per-item.ts): only on such a row, so every other row and an older node's read as they did. */
@@ -178,7 +180,7 @@ export interface HomeMarketItem {
  * One row of "Asked near you" (apps/server routes/home-answer.ts NeedItem): a neighbour's open Need, with the Market card's own
  * fields for the row. `credits` only where Beans are on; `priceType` only when the post has one.
  */
-export interface HomeNeedItem { id: string; title: string; category: string; price_c?: number; priceType?: string; createdAt: string; photoUrl: string | null }
+export interface HomeNeedItem { id: string; title: string; category: string; price_c?: number; priceType?: string; createdAt: string; photoUrl: string | null; photoFocus?: PhotoFocus | null }
 /** A saved search as the node builds it (apps/server routes/home-answer.ts `searchCard`), keyed by its instance id. */
 export interface HomeSearchCard { q: string; kind: 'offer' | 'need' | 'any'; category: string | null; km: number | null; items: HomeMarketItem[]; more: boolean }
 export interface HomeEventItem {
@@ -302,6 +304,11 @@ export interface HomeCards {
         commonsPot_c?: number | null;
         /** The pages Learn shows this member, from 1 (slice K7): absent at 0, where Learn is off, and from an older node. */
         knowledge?: number;
+        /**
+         * The owners' welcome for new members (onboarding S6), as they wrote it, to a member; null where none is written;
+         * absent from a server from before it (core communityWelcomeCard).
+         */
+        welcome?: string | null;
     };
 }
 
@@ -346,6 +353,11 @@ export interface ShownOptions {
     knocks?: readonly { sentAt?: unknown; cancelledAt?: string }[];
     /** The member said here that they still have their 12 words, before the node's answer says so (wayBackOf). */
     wordsKeptHere?: boolean;
+    /**
+     * The community's welcome is up and has something to say (core communityWelcomeCard, the phone's rule; slice W2):
+     * the page works it out, since it knows the reader's role. Absent: not drawn.
+     */
+    communityWelcome?: boolean;
 }
 
 /** Whether the tour has ended for this reader: the account says so, or this browser just ended it. */
@@ -400,12 +412,13 @@ export function shownFrame(answer: HomeAnswer, layout: HomeLayoutV2 | null, opts
                 return !!answer.cards.steps && stepsSaySomething(answer, opts.interests ?? me.interests, now, opts.wordsKeptHere);
             case 'tips':
                 return !!opts.tipsUp;
-            // Welcome (DESIGN-home-default-fable.md §2.3), a member's only, seven days after joining at most (core
-            // welcomeDrawn). The tour's end takes it off: a Home never saved by shownLayout, a saved one by endTourLayout,
-            // and this browser's own Done or Not now at once (`tourOver`). The account's record is not read again here, so
-            // "Take the tour again" (which writes `open` and puts it back) draws it before the answer says `open`.
+            // The WELCOME TO BEANPOOL! tile (DESIGN-onboarding-home-landing-fable.md §4.1-§4.3, slice W2), a member's only:
+            // full for seven days after joining, a band to day 30, then never (core welcomeShape, the phone's rule). The
+            // tour's end takes it off: a Home never saved by shownLayout, a saved one by endTourLayout, and this browser's own
+            // Done or Got it at once (`tourOver`). The account's record is not read again here, so "Take the tour again"
+            // (which writes `open` and puts it back) draws it before the answer says `open`.
             case 'start':
-                return me.standing === 'member' && welcomeDrawn(!!opts.tourOver, me.joinedAt, now);
+                return me.standing === 'member' && welcomeShape(!!opts.tourOver, me.joinedAt, now) !== null;
             // Your way back in: for a member whose 12 words are the only way back (wayBackOf, §2.5); the card itself then
             // goes by its schedule (components/OneWayBack.tsx).
             case 'safety':
@@ -441,8 +454,21 @@ export function shownFrame(answer: HomeAnswer, layout: HomeLayoutV2 | null, opts
         const market = shown.findIndex(c => c.type === 'market');
         shown.splice(market >= 0 ? market + 1 : shown.length - 1, 0, { id: 'interests', type: 'interests' });
     }
+    // The community's welcome once BeanPool's tile is not drawn (after Got it): it stays until its own × (core
+    // communityWelcomeCard, DESIGN-onboarding-home-landing-fable.md §4.2), in the tile's place under Needs you and a pinned
+    // Find. While the tile is drawn it stands beside it, in the tile's row.
+    if (!shown.some(c => c.type === 'start') && opts.communityWelcome) {
+        const at = shown.findIndex(c => c.type !== 'needs' && !pins.includes(c.type));
+        shown.splice(at < 0 ? shown.length : at, 0, { id: WELCOME_ALONE, type: WELCOME_ALONE });
+    }
     return shown;
 }
+
+/**
+ * The community's welcome standing alone in Home's grid (slice W2): never a card on the member's list, never saved, asked
+ * for or offered; drawn where {@link shownFrame} puts it, a full row, and left by its own ×.
+ */
+export const WELCOME_ALONE = 'welcome-from';
 
 // ── First steps ───────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -516,16 +542,15 @@ export function stepsSaySomething(answer: HomeAnswer, interests: readonly string
 // ── Welcome ───────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 /**
- * Welcome's words (DESIGN-home-default-fable.md §2.3, §5.1): who invited you and the way to say hello, or for an owner
- * alone on a new community the way to invite someone; then the tour and Not now. Shown through t(). Where you are is
- * core's (home-welcome.ts `welcomeFacts`, the phone's too), with the global community's own sentence.
+ * The community welcome's lines of ours (DESIGN-onboarding-home-landing-fable.md §4.1 item 2, components/HomeWelcome.tsx):
+ * who invited you and the way to say hello, or for an owner alone on a new community the way to invite someone. Shown
+ * through t(). Where you are is core's (home-welcome.ts `welcomeFacts`, the phone's too), on BeanPool's tile.
  */
 export const WELCOME_WORDS = {
     invitedYou: word('{name} invited you.'),
     sayHello: word('Say hello ›'),
     firstHere: word("You're the first one here."),
     inviteSomeone: word('Invite someone ›'),
-    tour: word('Take the tour ›'),
 } as const;
 
 // ── Your way back in ──────────────────────────────────────────────────────────────────────────────────────────────────
@@ -540,15 +565,25 @@ export interface WayBackOnHome {
      * linkState). Anyone else is refused (404 invite_only, 409 not_words_member), so is never offered it.
      */
     canAddSignIn: boolean;
-    /** The schedule starts as put away: sign-up counted as the first showing (§2.5), for all but the 12-words door's own. */
+    /**
+     * With no showing or put-away this browser knows of, the schedule starts as put away at the join: sign-up counted as
+     * the first showing (§2.5), for all but the 12-words door's own (components/OneWayBack.tsx `wayBackScheduleHere`).
+     */
     startsAway: boolean;
-    /** Posts the member has up, as far as Home's answer tells: the schedule's return after a post. */
-    keptPosts: number;
-    /** When their first week is over (joined + 7 days): the schedule's second return. null when the join date is unknown. */
-    weekOverAt: number | null;
+    /** When the account joined this community (`me.joinedAt`): core's 30 days count from it. null when the answer doesn't say. */
+    joinedAt: number | null;
+    /**
+     * The balance now, whole hundredths, from Your Beans in this answer: core's first Beans, and something to lose. Asked with
+     * this card whether or not Your Beans is on Home (core `WAY_BACK_ASKS`, lib/home-layout.ts `cardsToAsk`; review of #3341).
+     * null where the answer has none (Beans off, the worldwide community).
+     */
+    balance_c: number | null;
+    /**
+     * Something else to lose that Home's answer shows: an open deal, from Your deals, asked with this card as Your Beans is.
+     * (The phone also counts a live listing and a role; Home's answer carries neither, and the card asks for nothing later.)
+     */
+    holds: boolean;
 }
-
-const WEEK_MS = 7 * DAY_MS;
 
 /**
  * Who "Your way back in" is for on Home, from the Home answer alone (DESIGN-home-default-fable.md §2.5, slice D3): every
@@ -562,7 +597,7 @@ const WEEK_MS = 7 * DAY_MS;
  */
 export function wayBackOf(answer: HomeAnswer, wordsKeptHere = false): WayBackOnHome {
     const me = answer.me;
-    const none: WayBackOnHome = { forThem: false, canAddSignIn: false, startsAway: false, keptPosts: 0, weekOverAt: null };
+    const none: WayBackOnHome = { forThem: false, canAddSignIn: false, startsAway: false, joinedAt: null, balance_c: null, holds: false };
     if (!me || answer.welcome || me.standing !== 'member') return none;
     const door = !!answer.cards.safety;
     const s = answer.cards.steps;
@@ -572,12 +607,14 @@ export function wayBackOf(answer: HomeAnswer, wordsKeptHere = false): WayBackOnH
     const kept = wordsKeptHere || me.wordsKept === true || s?.words === true || keptByDoor;
     const forThem = door || (me.wayBack === 'words' && !kept);
     const joined = Date.parse(me.joinedAt ?? '');
+    const balance = answer.cards.beans?.balance_c;
     return {
         forThem,
         canAddSignIn: door,
         startsAway: !door,
-        keptPosts: Math.max(Number(me.probation?.keptPosts) || 0, me.firstOffer || s?.firstPost ? 1 : 0),
-        weekOverAt: Number.isFinite(joined) ? joined + WEEK_MS : null,
+        joinedAt: Number.isFinite(joined) ? joined : null,
+        balance_c: typeof balance === 'number' && Number.isFinite(balance) ? balance : null,
+        holds: (answer.cards.deals?.open ?? 0) > 0,
     };
 }
 
@@ -1038,8 +1075,7 @@ export function skyOf(answer: Pick<HomeAnswer, 'me' | 'cards'>, inst: Pick<HomeC
 
 /**
  * Whether the "Use the phone app" card is due on Home (front doors S4):
- * shown after the first post or a week (when the one-way-back card already comes back),
- * until dismissed by the member.
+ * shown after the first post or a week, until dismissed by the member.
  */
 export function usePhoneAppCardDue({
     dismissed,

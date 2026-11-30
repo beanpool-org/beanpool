@@ -1,7 +1,8 @@
 import crypto from 'node:crypto';
 import { LedgerManager, COMMONS_BALANCE, setCommonsBalance, isHundredths, formatHundredths, beans, HUNDREDTHS_PER_BEAN, hundredthsAsDecimalText, halves, shareOf, getTier, offerCapForCount, offersRequiredForDepth, OFFER_BANDS, usableAllowance, PROTOCOL_CONSTANTS, isSyntheticAccount, isEscrowAccount, ESCROW_FLOOR, postTagsOf, freeTagsOf, isBeanAmount, BLOCKED_BEANS_NOTE } from '@beanpool/core';
 import type { TrustStats, TierInfo, GenesisInviteType, TierName, AudienceScope, PushNoticeKind, TourRecord, UnreadAnswer, BillView, ItemTakeUpIn, AddressListFields } from '@beanpool/core';
-import { pushNoticeWords, PUSH_NOTICE_KINDS, DM_FROM_ADMINS_KEY, DM_LINE_DISCLOSURE_KIND, FORUM_PUSH_PREF, isLang, standingLines, type Lang } from '@beanpool/core';
+import { pushNoticeWords, PUSH_NOTICE_KINDS, DM_FROM_ADMINS_KEY, DM_LINE_DISCLOSURE_KIND, FORUM_PUSH_PREF, NEW_EVENT_PUSH_PREF, isLang, standingLines, type Lang } from '@beanpool/core';
+import { notifyReachCount, type NotifyReach, type NotifyReachRow } from '@beanpool/core';
 import { wordsIn } from './member-words.js';
 export type { EscrowRefundShortfall };
 import * as engine from '@beanpool/engine';
@@ -21,6 +22,7 @@ import { placeAs, placeShownTo } from './config/community-place.js';
 import { getDoor, mayInviteHere, type Door } from './config/door.js';
 import { installAvatarKeysAtBoot, noteFaceUrlShapeNow } from './engine/avatar-keys.js';
 import { closeCopyDoors, readOfCopy, setCopyQuestions as setCopyQuestionsEngine, type CopyColumns } from './engine/event-copy.js';
+import { confirmCopies as confirmCopiesEngine, sweepCopyLeases as sweepCopyLeasesEngine } from './engine/copy-lease.js';
 import { installPhotoKeysAtBoot, notePhotoUrlShapeNow } from './engine/photo-keys.js';
 import { dropOpenVoteWordsOf, pollWordsGoWithThePoll, POLL_ANSWER_REPORT_SUBJECT } from './engine/poll-other.js';
 import { installPollVoteOriginsAtBoot } from './engine/probation.js';
@@ -527,6 +529,7 @@ export {
 import { rollDueSeries, pruneStaleRsvps, setSeriesDateSkipped } from './engine/event-series-roll.js';
 import { HOME_PREFERENCE_KEYS, HOME_MEMBERS_ONLY_MESSAGE, homePreferenceWrites, ownHomePreferences, type HomeLayout } from './engine/home-preferences.js';
 import { ASKED_PUSH_PREF, noticeNeedAsked } from './engine/asked-push.js';
+import { noticeNewEvent } from './engine/event-new-push.js';
 export {
     HOME_PREFERENCE_KEYS, HOME_CARD_IDS, INTEREST_IDS, getHomeLayout, getInterests, ownHomePreferences, homePreferencesNamed,
     type HomeLayout, type HomeCardId,
@@ -1573,6 +1576,14 @@ export function runMarketplaceHygiene(): void {
         console.warn('[Retention] Listing archive failed:', e);
     }
 
+    // 6b. A member's copy that no device of theirs has confirmed in 14 days comes off the board (engine/copy-lease.ts).
+    try {
+        const off = sweepCopyLeases();
+        if (off > 0) console.log(`🪧 Took ${off} copy(ies) off the board: no device of their member confirmed them in 14 days`);
+    } catch (e) {
+        console.warn('[Copies] Lease sweep failed:', e);
+    }
+
     // 7. The pins that ended (engine/pins.ts): every read has already stopped treating them as pins, by the clock.
     try {
         const cleared = tidyEndedPins();
@@ -1629,12 +1640,14 @@ function sweepSettledEscrowAccounts(): void {
 export function addWsClient(ws: any): void {
     wsClients.add(ws);
     try {
-        // The cached counts (communityCountsCached): every socket's greeting ran three full-table counts before.
+        // The cached counts (communityCountsCached): every socket's greeting ran three full-table counts before. The member
+        // and listing counts go to a socket that reads as a member's (`_memberFeed`, https-server.ts), and to anyone else
+        // only with "Share Member Count" on (publicFiguresShownTo, risk 10): an unsigned socket is anyone's.
         const counts = communityCountsCached();
+        const shown = ws._memberFeed === true ? { counts: true } : publicFiguresShownTo(null);
         ws.send(JSON.stringify({
             type: 'state_snapshot',
-            memberCount: counts.memberCount,
-            postCount: counts.postCount,
+            ...communityInfoShown({ memberCount: counts.memberCount, postCount: counts.postCount }, shown),
             commonsBalance_c: COMMONS_BALANCE,
         }));
     } catch { /* ignore */ }
@@ -2424,8 +2437,11 @@ export function getAdminMembersPage(after: [string, string] | null, limit: numbe
  * The counts the admins' screens show where they listed every member to count them (/admin/data's `counts`): members not
  * pruned, of them the community's own accounts (treasuries), those who came in through the open door ('open:<provider>'),
  * the owners among them, and their phones' platforms as the list's rows give them (each push token's platform, or unknown).
+ * `notify` is the owner's count on the Members page (notifications N6): members a phone can notify, of how many, by
+ * core's rule (notifyReachCount: the community's own accounts, visitors and retired duplicates are not members there).
+ * A count only: it names nobody.
  */
-export function getAdminMemberCounts(): { members: number; treasuries: number; doorMembers: number; owners: number; platforms: Record<string, number> } {
+export function getAdminMemberCounts(): { members: number; treasuries: number; doorMembers: number; owners: number; platforms: Record<string, number>; notify: NotifyReach } {
     const r = db.prepare(`SELECT COUNT(*) AS members,
             COALESCE(SUM(CASE WHEN is_treasury = 1 THEN 1 ELSE 0 END), 0) AS treasuries,
             COALESCE(SUM(CASE WHEN invited_by LIKE 'open:%' THEN 1 ELSE 0 END), 0) AS doorMembers
@@ -2433,16 +2449,34 @@ export function getAdminMemberCounts(): { members: number; treasuries: number; d
     const live = new Set(db.prepare("SELECT public_key FROM members WHERE status != 'pruned'").pluck().all() as string[]);
     const owners = listNodeRoles().filter(role => role.role === 'owner' && live.has(role.member_pubkey)).length;
     const platformOf = new Map<string, string>();
+    // Every token's platform, for the owner's count: a member counts as a phone when any one of theirs is a phone's.
+    const tokenPlatformsOf = new Map<string, Array<string | null>>();
     for (const row of db.prepare('SELECT public_key, platform FROM push_tokens').all() as Array<{ public_key: string; platform: string | null }>) {
         if (row.public_key && row.platform) platformOf.set(row.public_key, row.platform.toLowerCase());
+        if (row.public_key) {
+            const held = tokenPlatformsOf.get(row.public_key);
+            if (held) held.push(row.platform);
+            else tokenPlatformsOf.set(row.public_key, [row.platform]);
+        }
     }
+    const reachRows = db.prepare(`SELECT m.public_key, m.status, m.is_treasury, m.is_visitor, r.member_pubkey IS NOT NULL AS retired
+        FROM members m LEFT JOIN retired_accounts r ON r.member_pubkey = m.public_key WHERE m.status != 'pruned'`).all() as
+        Array<{ public_key: string; status: string | null; is_treasury: number | null; is_visitor: number | null; retired: number }>;
+    const notify = notifyReachCount(reachRows.map((row): NotifyReachRow => ({
+        accountId: row.public_key,
+        status: row.status,
+        isTreasury: row.is_treasury === 1,
+        isVisitor: row.is_visitor === 1,
+        retired: row.retired === 1,
+        tokenPlatforms: tokenPlatformsOf.get(row.public_key) ?? [],
+    })));
     const platforms: Record<string, number> = { ios: 0, android: 0, web: 0, unknown: 0 };
     for (const key of live) {
         const p = platformOf.get(key) || 'unknown';
         const bucket = p === 'ios' || p === 'android' ? p : p === 'web' || p === 'pwa' ? 'web' : 'unknown';
         platforms[bucket]++;
     }
-    return { ...r, owners, platforms };
+    return { ...r, owners, platforms, notify };
 }
 
 // Who may see a member's contact details: THE rule, shared by the profile page and every list that sends member
@@ -5890,17 +5924,26 @@ export function createPost(
         beforeWrite?: () => void;
         /** `assistant:<grant id>` for an owner's AI assistant (engine/posts.ts, posts.created_via). */
         createdVia?: string;
+        /** Each photo's focus, beside `photos`, raw (engine/posts.ts; @beanpool/core photoFocusList). */
+        photoFocus?: unknown;
     }
 ): MarketplacePost | null {
     // The same rules an edit is held to (engine/post-fields.ts), before anything else: a price that is not a finite
     // number of Beans never reaches a listing, whichever route made it.
-    const postFields: PostFieldsIn = { title, description, category, price_c: credits, priceType, lat, lng, tags: options?.tags, freeTags: options?.freeTags };
+    const postFields: PostFieldsIn = {
+        title, description, category, price_c: credits, priceType, lat, lng,
+        ...(repeatable !== undefined ? { repeatable } : {}),
+        ...(cashAlsoNeeded !== undefined ? { cashAlsoNeeded } : {}),
+        tags: options?.tags, freeTags: options?.freeTags,
+    };
     assertPostFields(postFields, 'create');
     if (options?.tags !== undefined) options = { ...options, tags: postFields.tags };
     if (options?.freeTags !== undefined) options = { ...options, freeTags: postFields.freeTags };
     title = postFields.title as string;
     description = postFields.description as string;
     category = postFields.category as string;
+    if (postFields.repeatable !== undefined) repeatable = postFields.repeatable as boolean;
+    if (postFields.cashAlsoNeeded !== undefined) cashAlsoNeeded = postFields.cashAlsoNeeded as boolean;
     credits = beansOffPrice(credits);
     const post = createPostEngine(broadcast, type, category, title, description, credits, priceType, authorPublicKey, lat, lng, photos, repeatable, id, cashAlsoNeeded, options);
     // A Need for the whole community tells the members who starred its category, at most once a day each, on a community
@@ -5910,6 +5953,12 @@ export function createPost(
             id: post.id, type, status: post.status, category: post.category, author: authorPublicKey, actor: options?.createdBy ?? null,
             audienceScope: options?.audienceScope ?? 'public', copied: !!options?.shownCopy || !!post.originNode, createdVia: options?.createdVia ?? null,
         }, dispatchPushNotification);
+    }
+    // An event for the whole community tells its members, at most once a day each, under their own switch, on a local
+    // community (engine/event-new-push.ts; notifications amend2 slice NEa). Read back as stored: never a group's own or one
+    // person's, a copy, an owner's assistant's, a hidden one or one already over.
+    if (post && type === 'event') {
+        noticeNewEvent({ id: post.id, author: authorPublicKey, actor: options?.createdBy ?? null, copied: !!options?.shownCopy }, dispatchPushNotification);
     }
     // An event or a poll posted to a group shows up in the group's chat as a card line (decision 12). The
     // acting member is named — the keeper or convenor, not an enterprise's own key.
@@ -5949,6 +5998,16 @@ export function removePost(id: string, authorPublicKey: string): boolean {
     // The push dispatcher is handed in rather than imported by the engine module (it imports this one), so
     // cancelling an event can notify everyone going (docs/events-on-the-map.md §2.2, slice 5).
     return removePostEngine(broadcast, id, authorPublicKey, dispatchPushNotification);
+}
+
+/** A device's word that the signer's copies are still in step at home (engine/copy-lease.ts), with this node's broadcast. */
+export function confirmCopies(ids: readonly string[], signer: string): string[] {
+    return confirmCopiesEngine(broadcast, ids, signer);
+}
+
+/** One run of the copies' lease (runMarketplaceHygiene step 6b), with this node's broadcast. */
+export function sweepCopyLeases(nowMs = Date.now()): number {
+    return sweepCopyLeasesEngine(broadcast, nowMs);
 }
 
 /** A member's copy takes questions, or stops (engine/event-copy.ts). Null for anything but the signer's own copy. */
@@ -7374,6 +7433,30 @@ export function getPublicCommunityInfo(publicKey?: string): CommunityInfo {
 }
 
 /**
+ * What a reader who is not a member here is told of the community's size, activity and running (security inventory
+ * 17 Nov 2026, risk 10): its exact member, listing and trade counts only with the owners' "Share Member Count" on
+ * (`publishMembers`), and its activity over 7 and 30 days and the host watchdog's report only with "Share Node Health &
+ * Version" on (`publishHealth`). A reader who reads as a member (readsAsMember: a verified signer, not suspended, not a
+ * visitor's row) is told all of it, whatever the switches say. Every public answer that carries one of them asks this:
+ * GET /api/community/info, /api/community/health, /api/node/info and the /ws greeting.
+ */
+export function publicFiguresShownTo(reader: string | null | undefined): { counts: boolean; health: boolean } {
+    if (readsAsMember(reader)) return { counts: true, health: true };
+    const config = getNodeConfig();
+    return { counts: config.publishMembers !== false, health: config.publishHealth !== false };
+}
+
+/** The node-wide counts a CommunityInfo carries, left out where `shown.counts` is false (publicFiguresShownTo). */
+export function communityInfoShown<T extends Partial<CommunityCounts>>(info: T, shown: { counts: boolean }): T {
+    if (shown.counts) return info;
+    const out = { ...info };
+    delete out.memberCount;
+    delete out.postCount;
+    delete out.transactionCount;
+    return out;
+}
+
+/**
  * O(1) count of live, listable posts — the same set getPosts({}) returns (active AND
  * status in active/pending), so it EXCLUDES paused posts. Intentionally narrower than
  * getCommunityInfo().postCount (which counts all active=1, paused included).
@@ -8588,6 +8671,36 @@ export function getPublicCommunityHealth(now = Date.now()): Omit<CommunityHealth
     }
     const { reportCount: _adminsOnly, ...health } = healthBody(publicHealthCache.counts, 0, publicHealthCache.watchdog);
     return health;
+}
+
+/**
+ * The public health as `reader` may read it (publicFiguresShownTo): a member reads it whole. Anyone else reads the
+ * member, listing and trade totals (`tree`, `activity.totalPosts`, `activity.totalTransactions`) only with
+ * `publishMembers` on; the trades over 7 and 30 days and the host watchdog's report (recoveries, the last one's time)
+ * only with `publishHealth` on; and the active and inactive members only with both, because the two add up to the member
+ * count. The name, version, app floors, store versions, currency and the Commons pot are everyone's: the apps read them
+ * before anyone signs in (node-version-gate, force-update).
+ */
+export function getPublicCommunityHealthFor(reader: string | null | undefined, now = Date.now()): Partial<Omit<CommunityHealth, 'flags' | 'reportCount'>> {
+    const health: Partial<Omit<CommunityHealth, 'flags' | 'reportCount'>> = getPublicCommunityHealth(now);
+    const shown = publicFiguresShownTo(reader);
+    if (shown.counts && shown.health) return health;
+    const out = { ...health };
+    const activity: Record<string, unknown> = { ...(health.activity ?? {}) };
+    if (!shown.counts) {
+        delete out.tree;
+        delete activity.totalTransactions;
+        delete activity.totalPosts;
+    }
+    if (!shown.health) {
+        delete out.watchdog;
+        delete activity.last7Days;
+        delete activity.last30Days;
+    }
+    delete activity.activeMemberCount;
+    delete activity.inactiveMemberCount;
+    out.activity = activity;
+    return out;
 }
 
 /**
@@ -10903,7 +11016,7 @@ export function getMemberPreference(publicKey: string, prefKey: string): string 
  * setHolidayMode alone switches it, after its open-trades check. A visitor's row sets these too (visitor-allowlist.ts). The
  * only other preferences a member sets are their Home's (HOME_PREFERENCE_KEYS, engine/home-preferences.ts), a member's alone.
  */
-export const PUSH_PREFERENCE_KEYS: readonly string[] = ['notify_chat', 'notify_marketplace', 'notify_escrow', 'notify_recovery', 'notify_knocks', ASKED_PUSH_PREF, FORUM_PUSH_PREF, 'eventReminderOffsets'];
+export const PUSH_PREFERENCE_KEYS: readonly string[] = ['notify_chat', 'notify_marketplace', 'notify_escrow', 'notify_recovery', 'notify_knocks', ASKED_PUSH_PREF, FORUM_PUSH_PREF, NEW_EVENT_PUSH_PREF, 'eventReminderOffsets'];
 
 /**
  * "Show me as a connection in common" (docs/trust-profile-and-trade-safety.md §2), on unless the member turns it off: off,
@@ -10953,6 +11066,8 @@ export function getMemberPreferences(publicKey: string, reader?: string): Record
         [ASKED_PUSH_PREF]: 'true',
         // The Forum switch (engine/forum-notices.ts, slice F5): its four kinds, on until the member turns it off.
         [FORUM_PUSH_PREF]: 'true',
+        // "When someone posts a new event" (engine/event-new-push.ts, slice NEa): on until the member turns it off.
+        [NEW_EVENT_PUSH_PREF]: 'true',
     };
     for (const r of rows) {
         // The stored reminders key (EVENT_REMINDER_PREF_KEY) isn't one of these either: it is served as eventReminderOffsets below.

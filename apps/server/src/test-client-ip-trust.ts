@@ -5,16 +5,22 @@
  * container on beanpool-shared sits on one of this container's private subnets. client-ip.ts trusted both as "our proxy",
  * so either could name a fresh address per request in CF-Connecting-IP / X-Forwarded-For: past every per-address limit
  * and the admin address allowlist. Now only loopback (cloudflared run inside this container), TRUSTED_PROXIES by address,
- * and with TRUSTED_PROXIES=docker-host the gateway (a tunnel or web server on the host, ports published on 127.0.0.1)
- * are believed; Cloudflare's edge for CF-Connecting-IP only, as before.
+ * and the gateway (a tunnel or web server on the host) once the ports are published on 127.0.0.1, said beside them by
+ * BEANPOOL_PORTS_ON_LOOPBACK=yes in the override that publishes them (or TRUSTED_PROXIES=docker-host from .env), are
+ * believed; Cloudflare's edge for CF-Connecting-IP only, as before.
  *
  *   1. The class, by source: every server file that reads a socket's address or a header that names a client is in
  *      READERS below with the rule it keeps. Everything else reads the address through client-ip.ts (clientIp,
  *      clientLimiterKey). A new reader fails here until it is added, and gets a row in 2 if it decides anything.
  *   2. The table, through the real listeners (the plain listener's test hook gives each accepted socket the remote address
  *      of the row): from the gateway with a forged address, each sink keys on the gateway by default and on the forged
- *      address only with docker-host; a neighbour, a public peer (direct mode) and loopback (the tunnel in this container)
- *      are the same either way.
+ *      address only with the ports on loopback (BEANPOOL_PORTS_ON_LOOPBACK or docker-host); a neighbour, a public peer
+ *      (direct mode) and loopback (the tunnel in this container) are the same every way.
+ *   3. The whole table: each way a request can arrive x each setting (nothing set, TRUSTED_PROXIES=docker-host, the
+ *      ports on loopback, a proxy's own IP, an IP and the ports on loopback) -> the visitor's address the server believes
+ *      and whether it believes the visitor came over https (the plain port's answer, on a server with a certificate of
+ *      its own, through the real listener). Then what keeps BEANPOOL_PORTS_ON_LOOPBACK beside the ports: docker-compose.yml
+ *      never passes it on from .env, and the manual's override sets it in the same file as the 127.0.0.1 ports.
  *
  * The gateway is taken from one of this machine's own private subnets where it has one (as it is in a container), so on
  * code that trusted those subnets the rows fail here as they would on a node.
@@ -32,7 +38,7 @@ import selfsigned from 'selfsigned';
 process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
 const dataDir = fs.mkdtempSync(path.join(process.env.BEANPOOL_DATA_DIR || process.env.TMPDIR || os.tmpdir(), 'client-ip-trust-'));
 process.env.BEANPOOL_DATA_DIR = dataDir;
-for (const k of ['CF_RECORD_NAME', 'CF_API_TOKEN', 'CF_ZONE_ID', 'NODE_ROLE', 'PUBLIC_IP', 'TRUSTED_PROXIES', 'BEANPOOL_ADDRESSES']) delete process.env[k];
+for (const k of ['CF_RECORD_NAME', 'CF_API_TOKEN', 'CF_ZONE_ID', 'NODE_ROLE', 'PUBLIC_IP', 'TRUSTED_PROXIES', 'BEANPOOL_PORTS_ON_LOOPBACK', 'BEANPOOL_ADDRESSES']) delete process.env[k];
 
 let passed = 0, failed = 0;
 function check(name: string, ok: boolean, detail = '') {
@@ -82,9 +88,9 @@ const tlsMod = await import('./services/tls.js');
 const se = await import('./state-engine.js');
 const { startHttpServer, _setPlainConnectionHookForTests } = await import('./http-server.js');
 const { startHttpsServer } = await import('./https-server.js');
-const { updateGatewayConfig, DEFAULT_GATEWAY_CONFIG } = await import('./config/local-config.js');
+const { updateGatewayConfig, DEFAULT_GATEWAY_CONFIG, updateLocalConfig } = await import('./config/local-config.js');
 const { resetGatewayRateLimit } = await import('./gateway-rate-limit.js');
-const { resolveClientIp, isTrustedProxy, standsForMany, setTrustConfigForTests } = await import('./client-ip.js');
+const { resolveClientIp, isTrustedProxy, standsForMany, setTrustConfigForTests, portsOnLoopback } = await import('./client-ip.js');
 const { _setDefaultGatewaysForTests } = await import('./default-gateways.js');
 const { isDirectLanRequest } = await import('./direct-lan.js');
 
@@ -157,10 +163,12 @@ const LIMIT = 5;
 const limited = { ...DEFAULT_GATEWAY_CONFIG, rateLimiting: { enabled: true, maxRequestsPerMinute: LIMIT } };
 const unlimited = { ...DEFAULT_GATEWAY_CONFIG, rateLimiting: { enabled: false, maxRequestsPerMinute: LIMIT } };
 
-/** TRUSTED_PROXIES as an operator sets it; the gateway limiter starts empty. (The name and invite checks have no reset: each
- *  mode's rows use keys no earlier row filled.) */
-function trusting(entries: string | null) {
+/** TRUSTED_PROXIES as an operator sets it, and BEANPOOL_PORTS_ON_LOOPBACK as the override beside 127.0.0.1 ports sets it;
+ *  the gateway limiter starts empty. (The name and invite checks have no reset: in each mode a bucket gets one request at
+ *  most, or the gateway's fills where no later mode reads it.) */
+function trusting(entries: string | null, portsLoopback: string | null = null) {
     if (entries === null) delete process.env.TRUSTED_PROXIES; else process.env.TRUSTED_PROXIES = entries;
+    if (portsLoopback === null) delete process.env.BEANPOOL_PORTS_ON_LOOPBACK; else process.env.BEANPOOL_PORTS_ON_LOOPBACK = portsLoopback;
     setTrustConfigForTests(undefined);
     resetGatewayRateLimit();
 }
@@ -183,10 +191,17 @@ async function statuses(n: number, make: (i: number) => Promise<number>): Promis
     return out;
 }
 
-for (const mode of ['TRUSTED_PROXIES empty (every node as it starts)', 'TRUSTED_PROXIES=docker-host'] as const) {
-    const host = mode.endsWith('docker-host');
-    console.log(`\n— ${mode} —`);
-    trusting(host ? 'docker-host' : null);
+const MODES = [
+    { label: 'nothing set (every node as it starts)', proxies: null, ports: null },
+    { label: 'TRUSTED_PROXIES=docker-host', proxies: 'docker-host', ports: null },
+    { label: 'BEANPOOL_PORTS_ON_LOOPBACK=yes beside 127.0.0.1 ports, no TRUSTED_PROXIES', proxies: null, ports: 'yes' },
+] as const;
+for (const mode of MODES) {
+    const host = mode.proxies === 'docker-host' || mode.ports === 'yes';
+    console.log(`\n— ${mode.label} —`);
+    /** This mode's settings again, with the gateway limiter emptied. */
+    const asMode = () => trusting(mode.proxies, mode.ports);
+    asMode();
 
     // resolver rows: who is believed at all
     check(`resolver: the gateway with a forged CF-Connecting-IP is ${host ? 'believed' : 'its own address'}`,
@@ -203,23 +218,23 @@ for (const mode of ['TRUSTED_PROXIES empty (every node as it starts)', 'TRUSTED_
 
     // gateway limiter (gateway-rate-limit.ts), through both listeners
     updateGatewayConfig(limited);
-    trusting(host ? 'docker-host' : null);
+    asMode();
     {
         const s = await statuses(LIMIT + 1, async (i) => (await get(GATEWAY, '/api/gateway-limit-probe', forged(i))).status);
         check(host ? `gateway limiter: ${LIMIT + 1} forwarded visitors are ${LIMIT + 1} buckets (no 429)` : `gateway limiter: a fresh forged address per request from the gateway still meets 429 on ${LIMIT + 1}`,
             host ? !s.includes(429) : s[LIMIT] === 429, s.join(','));
     }
-    trusting(host ? 'docker-host' : null);
+    asMode();
     {
         const s = await statuses(LIMIT + 1, async (i) => (await get(NEIGHBOUR, '/api/gateway-limit-probe', forged(i))).status);
         check(`gateway limiter: a neighbour's forged addresses meet 429 on ${LIMIT + 1}`, s[LIMIT] === 429, s.join(','));
     }
-    trusting(host ? 'docker-host' : null);
+    asMode();
     {
         const s = await statuses(LIMIT + 1, async () => (await get('192.0.2.44', '/api/gateway-limit-probe')).status);
         check(`gateway limiter, direct mode unchanged: one public address meets 429 on ${LIMIT + 1}`, s.slice(0, LIMIT).every((x) => x !== 429) && s[LIMIT] === 429, s.join(','));
     }
-    trusting(host ? 'docker-host' : null);
+    asMode();
     {
         const s = await statuses(LIMIT + 1, (i) => upgrade(GATEWAY, forged(i)));
         check(host ? 'live-updates sockets: forwarded visitors each have their own bucket' : `live-updates sockets: forged addresses from the gateway meet 429 on ${LIMIT + 1}`,
@@ -228,13 +243,13 @@ for (const mode of ['TRUSTED_PROXIES empty (every node as it starts)', 'TRUSTED_
 
     // auth-attempt limiter (auth-rate-limit.ts, the name check: 15 a minute) and the invite check (30 a minute)
     updateGatewayConfig(unlimited);
-    trusting(host ? 'docker-host' : null);
+    asMode();
     {
         const s = await statuses(16, async (i) => (await get(GATEWAY, `/api/members/callsign-available/nobody${i}`, forged(i))).status);
         check(host ? 'name check: 16 forwarded visitors are not one bucket' : 'name check: forged addresses from the gateway meet 429 on 16',
             host ? !s.includes(429) : s[15] === 429, s.join(','));
     }
-    trusting(host ? 'docker-host' : null);
+    asMode();
     {
         const s = await statuses(31, async (i) => (await get(GATEWAY, `/api/invite/check?code=x${i}`, forged(i))).status);
         check(host ? 'invite check: 31 forwarded visitors are not one bucket' : 'invite check: forged addresses from the gateway meet 429 on 31',
@@ -242,7 +257,7 @@ for (const mode of ['TRUSTED_PROXIES empty (every node as it starts)', 'TRUSTED_
     }
 
     // admin address allowlist (https-server.ts)
-    trusting(host ? 'docker-host' : null);
+    asMode();
     {
         const ADMIN = '/api/local/dashboard';
         updateGatewayConfig({ ...unlimited, adminIpAllowlist: ['203.0.113.1'] });
@@ -259,14 +274,17 @@ for (const mode of ['TRUSTED_PROXIES empty (every node as it starts)', 'TRUSTED_
     }
 
     // the assistant door's metadata (agent/mcp-route.ts): X-Forwarded-Host from no one, a trusted proxy included (Cloudflare
-    // passes a visitor's on through the tunnel: forwarded-host.ts); the host named is the Host header the request carried
-    trusting(host ? 'docker-host' : null);
+    // passes a visitor's on through the tunnel: forwarded-host.ts); the host named is the Host header the request carried.
+    // The door is off until an owner turns it on (#3294: off, it answers 404 to everyone), so the switch is on for this row.
+    asMode();
+    updateLocalConfig({ aiAssistantsAllowed: true });
     {
         const meta = await get(GATEWAY, '/.well-known/oauth-authorization-server', { ...forged(0), 'x-forwarded-host': 'elsewhere.example' });
         const issuer = String(meta.body?.issuer ?? '');
         check(host ? 'assistant metadata: X-Forwarded-Host from the trusted host moves nothing either' : 'assistant metadata: X-Forwarded-Host from the gateway moves nothing',
             meta.status === 200 && !!issuer && !issuer.includes('elsewhere.example'), `${meta.status} ${issuer}`);
     }
+    updateLocalConfig({ aiAssistantsAllowed: false });
 }
 
 // the plain port (plain-http-gate.ts), on a server that holds a certificate of its own
@@ -296,6 +314,85 @@ console.log('\n— the plain port, with a certificate of its own —');
     s = await plain(NEIGHBOUR, TUNNEL_NAME);
     check('with docker-host: a neighbour is still redirected', s === 301, String(s));
     trusting(null);
+}
+
+// ── 3. The whole table: how a request arrives x what the operator set ─────────────────────────────────────────────────
+console.log('\n3. Each way a request arrives x each setting: the visitor\'s address the server believes, and whether it believes https');
+{
+    const OWN = 'beans.example.org'; // the address the section above gave this server, with a certificate of its own
+    const VISITOR = '203.0.113.50'; // the address a proxy writes for its visitor, or a forger claims
+    const PROXY_IP = '192.0.2.10'; // a proxy on another machine, listed by its own address
+    /** Every way a request reaches the server, and when the server may believe what it says: always (loopback), with the
+     *  ports on loopback ('host'), when listed by its address ('ip'), never. Cloudflare's edge is believed for
+     *  CF-Connecting-IP alone, never for X-Forwarded-For or X-Forwarded-Proto. */
+    const ARRIVALS: Array<{ how: string; from: string; believed: 'always' | 'host' | 'ip' | 'never'; cloudflare?: true }> = [
+        { how: 'the tunnel in this container (a .beanpool.org name)', from: '127.0.0.1', believed: 'always' },
+        { how: 'the gateway: a tunnel or web server on this machine, or whoever Docker\'s port proxy hands on', from: GATEWAY, believed: 'host' },
+        { how: 'the gateway written ::ffff:-mapped', from: `::ffff:${GATEWAY}`, believed: 'host' },
+        { how: 'a neighbouring container', from: NEIGHBOUR, believed: 'never' },
+        { how: 'a unique-local IPv6 neighbour', from: 'fd00::7', believed: 'never' },
+        { how: 'a proxy on another machine', from: PROXY_IP, believed: 'ip' },
+        { how: 'a visitor straight over the internet (an IP or own domain, no proxy)', from: '192.0.2.44', believed: 'never' },
+        { how: 'a visitor straight over IPv6', from: '2001:db8::7', believed: 'never' },
+        { how: 'a member on the local network', from: '192.168.1.20', believed: 'never' },
+        { how: 'Cloudflare\'s proxy in front (a proxied A record)', from: '162.158.1.1', believed: 'never', cloudflare: true },
+    ];
+    const SETTINGS: Array<{ label: string; proxies: string | null; ports: string | null; host: boolean; ip: boolean }> = [
+        { label: 'nothing set', proxies: null, ports: null, host: false, ip: false },
+        { label: 'TRUSTED_PROXIES=docker-host', proxies: 'docker-host', ports: null, host: true, ip: false },
+        { label: 'BEANPOOL_PORTS_ON_LOOPBACK=yes', proxies: null, ports: 'yes', host: true, ip: false },
+        { label: 'BEANPOOL_PORTS_ON_LOOPBACK=TRUE', proxies: null, ports: 'TRUE', host: true, ip: false },
+        { label: 'BEANPOOL_PORTS_ON_LOOPBACK=1', proxies: null, ports: '1', host: true, ip: false },
+        { label: `TRUSTED_PROXIES=${PROXY_IP}`, proxies: PROXY_IP, ports: null, host: false, ip: true },
+        { label: `TRUSTED_PROXIES=${PROXY_IP} and BEANPOOL_PORTS_ON_LOOPBACK=yes`, proxies: PROXY_IP, ports: 'yes', host: true, ip: true },
+        { label: `TRUSTED_PROXIES=docker-host,${PROXY_IP}`, proxies: `docker-host,${PROXY_IP}`, ports: null, host: true, ip: true },
+        { label: 'BEANPOOL_PORTS_ON_LOOPBACK=no (only yes, true or 1 say so)', proxies: null, ports: 'no', host: false, ip: false },
+        { label: 'BEANPOOL_PORTS_ON_LOOPBACK empty', proxies: null, ports: '', host: false, ip: false },
+    ];
+    const claims = { 'CF-Connecting-IP': VISITOR, 'X-Forwarded-For': VISITOR, 'X-Forwarded-Proto': 'https' };
+    let cells = 0;
+    for (const set of SETTINGS) {
+        trusting(set.proxies, set.ports);
+        const wrong: string[] = [];
+        for (const a of ARRIVALS) {
+            const believed = a.believed === 'always' || (a.believed === 'host' && set.host) || (a.believed === 'ip' && set.ip);
+            const wantAddress = believed || a.cloudflare ? VISITOR : a.from.replace(/^::ffff:/, '');
+            const gotAddress = resolveClientIp(a.from, { 'cf-connecting-ip': VISITOR, 'x-forwarded-for': VISITOR, 'x-forwarded-proto': 'https' });
+            // The plain port on a server with a certificate of its own: served = it believes the visitor came over https,
+            // 301 = it sends them to https (and a proxy saying https for them round a loop).
+            const status = await rawStatus(a.from, '/api/version', { Host: OWN, ...claims });
+            const gotHttps = status === 200 ? true : status === 301 ? false : null;
+            cells++;
+            if (gotAddress !== wantAddress) wrong.push(`${a.how}: address ${gotAddress}, want ${wantAddress}`);
+            if (gotHttps !== believed) wrong.push(`${a.how}: plain port ${status}, want ${believed ? 200 : 301}`);
+        }
+        // A believed peer that names nobody is its own address: nothing to believe.
+        const bare = resolveClientIp(GATEWAY, {});
+        if (bare !== GATEWAY) wrong.push(`the gateway with no forwarding header: ${bare}`);
+        check(`${set.label}: every way in gives the address and scheme it should (${ARRIVALS.length} rows)`, wrong.length === 0, wrong.join('; '));
+        check(`${set.label}: portsOnLoopback() is ${set.ports !== null && /^(yes|true|1)$/i.test(set.ports)}`,
+            portsOnLoopback() === (set.ports !== null && /^(yes|true|1)$/i.test(set.ports)));
+    }
+    check(`the table covers ${ARRIVALS.length} ways in x ${SETTINGS.length} settings`, cells === ARRIVALS.length * SETTINGS.length, String(cells));
+    trusting(null);
+
+    // What keeps the setting beside the ports it describes.
+    const repo = path.join(HERE, '..', '..', '..');
+    const compose = fs.readFileSync(path.join(repo, 'docker-compose.yml'), 'utf8');
+    const composeCode = compose.split('\n').filter((l) => !/^\s*#/.test(l)).join('\n');
+    check('docker-compose.yml never passes BEANPOOL_PORTS_ON_LOOPBACK on from .env (only an override beside the ports can set it)',
+        !composeCode.includes('BEANPOOL_PORTS_ON_LOOPBACK'));
+    check('… and still passes TRUSTED_PROXIES, empty by default', /^\s*- TRUSTED_PROXIES=\$\{TRUSTED_PROXIES:-\}\s*$/m.test(compose));
+    // The manual's one command for a tunnel or web server on the same machine: the ports on 127.0.0.1 alone and the
+    // setting, in the one override file (operators/server/rate-limits.md; the page, not the bundled JSON).
+    const page = fs.readFileSync(path.join(repo, 'packages', 'beanpool-guide', 'operators', 'server', 'rate-limits.md'), 'utf8');
+    const recipe = /printf '([^']*BEANPOOL_PORTS_ON_LOOPBACK[^']*)' > docker-compose\.override\.yml/.exec(page)?.[1];
+    const yaml = (recipe ?? '').replace(/\\n/g, '\n');
+    const portLines = yaml.split('\n').filter((l) => /^\s*- "[^"]*:\d+:\d+"$/.test(l));
+    check('the manual gives one override that publishes the ports and says so beside them', !!recipe, 'no printf with BEANPOOL_PORTS_ON_LOOPBACK');
+    check('… its ports replace the list (!override) and are all on 127.0.0.1', /ports: !override/.test(yaml) && portLines.length >= 2
+        && portLines.every((l) => /- "127\.0\.0\.1:\d+:\d+"$/.test(l)), portLines.join(' | '));
+    check('… and it sets BEANPOOL_PORTS_ON_LOOPBACK=yes under environment in the same file', /environment:\n\s+- BEANPOOL_PORTS_ON_LOOPBACK=yes/.test(yaml), yaml);
 }
 
 _setPlainConnectionHookForTests(null);

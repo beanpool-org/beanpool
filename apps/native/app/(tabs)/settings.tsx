@@ -35,6 +35,7 @@ import { claimNodeOrigin } from '../../utils/claim-link';
 import { NoOwnerCard, type OwnerlessServer } from '../../components/NoOwnerCard';
 import { fetchMembership } from '../../utils/membership-probe';
 import { remoteOwnTransactionCount } from '../../utils/diagnostics-own-count';
+import { inSyncWith, remoteStatsFrom, type RemoteStats } from '../../utils/shared-figure';
 import * as FileSystem from 'expo-file-system/legacy';
 import * as Location from 'expo-location';
 import { router, useLocalSearchParams, useFocusEffect } from 'expo-router';
@@ -72,7 +73,7 @@ import { copiesRuleForScreen } from '../../utils/copies-rule';
 import { VaultMoveCard } from '../../components/VaultMoveCard';
 import { SSO_PROVIDER_NAMES, type SsoProvider } from '../../utils/sso-providers';
 import { signedPost, anchorUrl as getAnchorUrl } from '../../utils/node-post';
-import { ASKED_PUSH_WORDS, FEEDBACK_LIVE, FORUM_PUSH_WORDS, askedPushOn, forumNoticesOn, forumPublicOn, beanPoolSettingsEntries, CONTACT_VALUE_LIMIT, knockSwitchShown, NAME_BOX_WORDS, notANameIn, PEEK_WORDS, signInsToRefresh, t, word, formatNumber, type QuizResult, showInviterSwitchWords } from '@beanpool/core';
+import { ASKED_PUSH_WORDS, FEEDBACK_LIVE, FORUM_PUSH_WORDS, NEW_EVENT_PUSH_WORDS, askedPushOn, forumNoticesOn, forumPublicOn, newEventPushOn, beanPoolSettingsEntries, CONTACT_VALUE_LIMIT, knockSwitchShown, NAME_BOX_WORDS, notANameIn, PEEK_WORDS, signInsToRefresh, t, word, formatNumber, type QuizResult, showInviterSwitchWords } from '@beanpool/core';
 import { openBeanPoolWebsite } from '../../utils/beanpool-links';
 import { PricingGuideModal } from '../../components/PricingGuideModal';
 import { useNodeProfile } from '../../utils/use-node-profile';
@@ -574,7 +575,7 @@ export default function SettingsScreen() {
     const [dbStats, setDbStats] = useState<{ members: number, posts: number, transactions: number, messages: number, integrity: string } | null>(null);
     const [diagLoading, setDiagLoading] = useState(false);
     const [dbSize, setDbSize] = useState<string>(() => t('{size} MB', { size: formatNumber(0, 1) }));
-    const [remoteStats, setRemoteStats] = useState<{ members: number, posts: number, transactions: number } | null>(null);
+    const [remoteStats, setRemoteStats] = useState<RemoteStats | null>(null);
     const params = useLocalSearchParams<{ section?: string }>();
 
     // Location permission (relocated here from the global header)
@@ -658,6 +659,9 @@ export default function SettingsScreen() {
     // The Forum switch (slice F5; core forumNoticesOn): on until the member turns it off, shown only where the community
     // sends the forum's notices.
     const [notifForum, setNotifForum] = useState(true);
+    // "When someone posts a new event" (notifications NEb; core newEventPushOn): on until the member turns it off, shown only
+    // where the community sends that notice. Saved as `notify_new_events`, its own key alone, as each switch here is.
+    const [notifNewEvents, setNotifNewEvents] = useState(true);
     // "Requests to join" only where it changes something (core knockSwitchShown): not for an owner or admin, who is always
     // told, nor on a Known community, whose members are never told. Asked as the screen opens; a node that gave no answer
     // (offline, a timeout, a 5xx) is a role not known yet, so the switch waits (askNodeRole, never fetchMyNodeRole's "no role").
@@ -964,17 +968,10 @@ export default function SettingsScreen() {
                     const res = await fetch(`${cleanUrl}/api/community/info?_t=${Date.now()}`);
                      if (res.ok) {
                         const data = await res.json();
-                        let remoteTxCount = data.transactionCount || 0;
-                        
                         // The member's own ledger is Beans: never asked where they are a preview (the global node).
                         const ownCount = await remoteOwnTransactionCount(cleanUrl, data, identity?.publicKey);
-                        if (ownCount !== null) remoteTxCount = ownCount;
-
-                        setRemoteStats({
-                            members: data.memberCount || 0,
-                            posts: data.postCount || 0,
-                            transactions: remoteTxCount
-                        });
+                        // A count the node left out stays null and is not compared (utils/shared-figure.ts): never a 0.
+                        setRemoteStats(remoteStatsFrom(data, ownCount));
                     }
                 } catch (err) {
                     console.warn('[Diagnostics] Could not fetch remote stats for comparison:', err);
@@ -1428,6 +1425,10 @@ export default function SettingsScreen() {
             // in use (utils/community-switch.ts).
             const { switchPhoneTo } = await import('../../utils/reconnect');
             await switchPhoneTo(targetUrl);
+            // The root guard reads this community's answer, not the one of the community left, as the sheet's switch asks it
+            // (utils/recognition-afresh.ts): a guest there switching to their own is never held on Welcome's front door.
+            const { askRecognitionAfresh } = await import('../../utils/recognition-afresh');
+            void askRecognitionAfresh(targetUrl);
 
             // Hard bounce the Application State Tree via the Welcome resolver
             router.replace('/welcome');
@@ -1480,22 +1481,25 @@ export default function SettingsScreen() {
                         onPress: () => forgetCommunityPush(identity, anchorUrl, async () => {
                             for (const url of everySpelling) await removeSavedNode(url);
                             setSavedNodes(remainingNodes);
-                            try {
-                                const filename = getDatabaseFilenameForNode(targetUrl);
-                                const paths = getDatabaseFilePaths(filename);
-                                for (const p of paths) {
-                                    await FileSystem.deleteAsync(p, { idempotent: true });
-                                }
-                                // Its cursors go with its copy, so a rejoin reads it whole.
-                                const { syncCursorKeysOf } = await import('../../services/pillar-sync');
-                                await AsyncStorage.multiRemove(syncCursorKeysOf(filename));
-                            } catch(e) {}
-                            
+
                             // Automatically pivot to the next available node
                             await handleSwitchNode(remainingNodes[0].url);
                             // Any read of the list before the phone moved put the community in use back on it
                             // (nodes.ts getSavedNodes), and a community on the list gets the push token.
                             for (const url of everySpelling) await removeSavedNode(url);
+                            // Its copy goes once the phone is off it, never while it is the copy in use (a sync tick
+                            // would open it again under the address still set): with its cursors, held handles closed
+                            // first, the WAL too (utils/community-cache.ts forgetCommunityCopy). A switch that failed
+                            // (it says so) leaves the phone there, and its copy with it.
+                            const now = await AsyncStorage.getItem('beanpool_anchor_url');
+                            if (!now || !sameCommunity(now, targetUrl)) {
+                                try {
+                                    const { forgetCommunityCopy } = await import('../../utils/community-cache');
+                                    await forgetCommunityCopy(targetUrl);
+                                } catch (e) {
+                                    console.warn('[Settings] Could not delete the forgotten community\'s copy', e);
+                                }
+                            }
                         })
                     }
                 ]
@@ -1514,17 +1518,15 @@ export default function SettingsScreen() {
                     onPress: () => forgetCommunityPush(identity, targetUrl, async () => {
                         await removeSavedNode(targetUrl);
                         setSavedNodes(prev => prev.filter(n => n.url !== targetUrl));
-                        // Physically delete the dormant .db file from the OS folder
+                        // Its copy off the phone, with its cursors so a rejoin reads it whole: every held handle closed
+                        // first and none opened until it has gone, the WAL too, in expo-sqlite's own directory
+                        // (utils/community-cache.ts forgetCommunityCopy).
                         try {
-                            const filename = getDatabaseFilenameForNode(targetUrl);
-                            const paths = getDatabaseFilePaths(filename);
-                            for (const p of paths) {
-                                    await FileSystem.deleteAsync(p, { idempotent: true });
-                            }
-                            // Its cursors go with its copy, so a rejoin reads it whole.
-                            const { syncCursorKeysOf } = await import('../../services/pillar-sync');
-                            await AsyncStorage.multiRemove(syncCursorKeysOf(filename));
-                        } catch(e) {}
+                            const { forgetCommunityCopy } = await import('../../utils/community-cache');
+                            await forgetCommunityCopy(targetUrl);
+                        } catch (e) {
+                            console.warn('[Settings] Could not delete the forgotten community\'s copy', e);
+                        }
                     })
                 }
             ]
@@ -2197,6 +2199,7 @@ export default function SettingsScreen() {
                                     setNotifKnocks(prefs.notify_knocks === 'true');
                                     setNotifAsked(prefs.notify_asked !== 'false');
                                     setNotifForum(prefs.notify_forum !== 'false');
+                                    setNotifNewEvents(prefs.notify_new_events !== 'false');
                                 }
                                 if (identity.privateKey) setKnockSwitch(knockSwitchShown(nodeProfile?.features, (await askNodeRole(url, identity))?.role));
                             }
@@ -2792,6 +2795,21 @@ export default function SettingsScreen() {
                                     </Pressable>
                                 </View>
                             )}
+                            {newEventPushOn(nodeProfile?.features) && (
+                                <View style={styles.menuBtn} testID="settings-notify-new-events">
+                                    <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>📅</Text></View>
+                                    <View style={styles.menuTextBesideSwitch}>
+                                        <Text style={styles.menuText}>{t(NEW_EVENT_PUSH_WORDS.switchName)}</Text>
+                                        <Text style={styles.menuSub}>{t(NEW_EVENT_PUSH_WORDS.switchLine)}</Text>
+                                    </View>
+                                    <Pressable style={[styles.toggle, notifNewEvents && styles.toggleOn]} accessibilityRole="button" accessibilityLabel={t(NEW_EVENT_PUSH_WORDS.switchName)} accessibilityState={{ checked: notifNewEvents }} testID="settings-notify-new-events-toggle" onPress={async () => {
+                                        const next = !notifNewEvents; setNotifNewEvents(next);
+                                        try { if (identity?.publicKey) { await signedRequest('/api/members/preferences', { publicKey: identity.publicKey, preferences: { notify_new_events: next } }); } } catch (e) { console.warn('[Prefs]', e); }
+                                    }}>
+                                        <View style={[styles.toggleThumb, notifNewEvents && styles.toggleThumbOn]} />
+                                    </Pressable>
+                                </View>
+                            )}
                             <View style={knockSwitch ? styles.menuBtn : [styles.menuBtn, styles.menuBtnLast]}>
                                 <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>🔒</Text></View>
                                 <View style={styles.menuTextBesideSwitch}>
@@ -3077,9 +3095,7 @@ export default function SettingsScreen() {
                                       <Text style={{ fontWeight: 'bold', color: theme === 'dark' ? colors.text.body : palette.gray700 }}>{t("Database Status:")}</Text>
                                       {(() => {
                                           const hasIntegrityError = dbStats && dbStats.integrity !== 'ok';
-                                          const isSynced = !remoteStats || (dbStats && 
-                                              dbStats.members === remoteStats.members &&
-                                              dbStats.posts === remoteStats.posts);
+                                          const isSynced = inSyncWith(dbStats, remoteStats);
 
                                           let pillBg: string = palette.emerald100;
                                           let pillBorder: string = palette.emerald400;
@@ -3121,7 +3137,7 @@ export default function SettingsScreen() {
                                     <Text style={{ fontSize: 24, marginBottom: 2 }}>👥</Text>
                                     <Text style={{ fontSize: 18, fontWeight: 'bold', color: colors.text.heading }} numberOfLines={1}>{formatNumber(dbStats?.members ?? 0)}</Text>
                                     <Text style={{ fontSize: 12, color: colors.text.muted, fontWeight: '600' }} numberOfLines={2}>{t('Cached Members')}</Text>
-                                    {remoteStats && (
+                                    {remoteStats && remoteStats.members !== null && (
                                         <Text style={{ fontSize: 10, color: dbStats?.members === remoteStats.members ? colors.brand.primary : colors.feedback.warning.fg, fontWeight: 'bold', marginTop: 4 }}>
                                             {dbStats?.members === remoteStats.members ? t('🟢 Node In Sync') : t('⚠️ Node has {n}', { n: remoteStats.members })}
                                         </Text>
@@ -3131,7 +3147,7 @@ export default function SettingsScreen() {
                                     <Text style={{ fontSize: 24, marginBottom: 2 }}>🛒</Text>
                                     <Text style={{ fontSize: 18, fontWeight: 'bold', color: colors.text.heading }} numberOfLines={1}>{formatNumber(dbStats?.posts ?? 0)}</Text>
                                     <Text style={{ fontSize: 12, color: colors.text.muted, fontWeight: '600' }} numberOfLines={2}>{t('Active Posts')}</Text>
-                                    {remoteStats && (
+                                    {remoteStats && remoteStats.posts !== null && (
                                         <Text style={{ fontSize: 10, color: dbStats?.posts === remoteStats.posts ? colors.brand.primary : colors.feedback.warning.fg, fontWeight: 'bold', marginTop: 4 }}>
                                             {dbStats?.posts === remoteStats.posts ? t('🟢 Node In Sync') : t('⚠️ Node has {n}', { n: remoteStats.posts })}
                                         </Text>
@@ -3141,7 +3157,7 @@ export default function SettingsScreen() {
                                     <Text style={{ fontSize: 24, marginBottom: 2 }}>💸</Text>
                                     <Text style={{ fontSize: 18, fontWeight: 'bold', color: colors.text.heading }} numberOfLines={1}>{formatNumber(dbStats?.transactions ?? 0)}</Text>
                                     <Text style={{ fontSize: 12, color: colors.text.muted, fontWeight: '600' }} numberOfLines={2}>{t('Your Ledger Deals')}</Text>
-                                    {remoteStats && (
+                                    {remoteStats && remoteStats.transactions !== null && (
                                         <Text style={{ fontSize: 10, color: colors.brand.primary, fontWeight: 'bold', marginTop: 4 }}>
                                             {t('🟢 Node History ({n})', { n: remoteStats.transactions })}
                                         </Text>

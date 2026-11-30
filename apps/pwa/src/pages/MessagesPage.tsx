@@ -18,12 +18,16 @@ import {
 import { requestsWaitingOnGlobal } from '../lib/show-on-global';
 import { requestModeOf, requestAfterRead, requestAfterOwnLine, requestTakesPhoto, requestPendingRefusal, requestReportNotSentWords, REQUEST_CARDS_SHOWN } from '../lib/dm-requests';
 import { MessageRequestsList, RequestActions, closedPhotoWords, useRequestPreviews } from '../components/MessageRequests';
+import { useNotifyLine, type NotifyLineOffer } from '../components/NotifyLine';
 import { OutsideChatRow, OutsideChatThread, OutsideRequestCard, outsideRoundNow } from '../components/OutsideChats';
 import { GuestChatRow, GuestChatThread, GuestInvitationCard, guestChatAsListed, useGuestChats } from '../components/GuestChats';
 import { guestRowsKnown } from '../lib/guest-chat-live';
-import { guestChatListed } from '@beanpool/core';
+import { guestChatListed, requestsRowCount, requestsPillText } from '@beanpool/core';
+import { notSeenInThread, notSeenWords } from '@beanpool/core';
+import { useRequestsUnseen } from '../lib/requests-seen';
 import { AddressCardPanel } from '../components/AddressCardPanel';
 import { OUTSIDE_CHATS_EVENT, chatsShown, outsideContext } from '../lib/outside-mail';
+import { messageOnWeb, type ListedChats } from '../lib/message-anyone';
 import type { OutsideChat } from '../lib/outside-chat-store';
 import { ChatPhotoViewer } from '../components/ChatPhotoViewer';
 import { ChatImageBubble, ChatPhotoShown } from '../components/ChatImageBubble';
@@ -42,7 +46,7 @@ import { dmKeyContext, dmListedPeer, lockForDm, lineMetadata, payloadForChat, is
 import { chatAboutDrafts, chatAboutOfLine, hasChatAbout, metadataWithAbout, sealChatAbout, type ChatAbout, formatHundredths, isHundredths } from '@beanpool/core';
 import { holdConversation, lockedGroupsOrNull, sendRouteOf, groupIdKey, startedDm, GROUP_HOLD_STARTED_DM_TEXT, GROUP_HOLD_UNREAD_TEXT, GROUP_HOLD_UNREAD_OPEN_TEXT, GROUP_CHAT_IS_DM_TEXT } from '../lib/group-hold';
 import { encodePlaintext } from '../lib/e2e-crypto';
-import { groupKeyring, GroupChatKeyError, GroupKeysRequestError, GROUP_KEY_WAITING_TEXT } from '../lib/group-chat-keys';
+import { groupKeyring, GroupChatKeyError, GroupKeysRequestError, GROUP_KEY_WAITING_TEXT, type GroupKeyring } from '../lib/group-chat-keys';
 import { indexedDbGroupLockStore } from '../lib/group-chat-lock-store';
 import {
     chatIsLocked, groupChatNotice, groupChatSendPlan, heldGroupRefusal, sendSealedGroupLine, editSealedGroupLine, openGroupThread,
@@ -109,6 +113,8 @@ interface GroupChatView {
     error: unknown;
     nodeSaysLocked: boolean;
     seenLocked: boolean;
+    /** Taken for locked only because this browser's record couldn't be read (lib/group-chat-lines.ts groupChatNotice). */
+    lockUnread: boolean;
     thread: OpenedGroupThread | null;
     roster: DisplayRosterRow[];
 }
@@ -291,13 +297,18 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
     // null where the community has requests off (its list has no `requests`).
     const [requests, setRequests] = useState<{ count: number; conversations: DmRequestEntry[] } | null>(null);
     // Requests waiting on the global community for a member who takes questions there (lib/show-on-global.ts): behind the same row.
-    const [onGlobal, setOnGlobal] = useState<{ count: number; href: string } | null>(null);
+    // Undefined until global has answered (or while an ask with nothing heard before goes unanswered): not known, which the
+    // row's red dot leaves out, where a 0 would read as a fall and bring the dot back on every visit (PR #3298 review). Kept
+    // with the account it was asked for, so another account on this page reads not known from its first render, never the
+    // last one's count (the dot's mark is written in that same commit).
+    const [globalHeard, setGlobalHeard] = useState<{ publicKey: string; found: { count: number; href: string } | null } | null>(null);
+    const onGlobal = globalHeard?.publicKey === identity.publicKey ? globalHeard.found : undefined;
     // When global was last asked. The card opens global in a new tab and this page stays up, so what the member answers there is
     // heard when the tab comes back. Going to global lets go of this, or a quick answer would wait out the 5 minutes.
     const askedGlobalAt = useRef(0);
     useEffect(() => {
         let gone = false;
-        let shown: { count: number; href: string } | null = null;
+        let shown: { count: number; href: string } | null | undefined;
         let newest = 0;
         const ask = () => {
             const asking = ++newest;
@@ -305,7 +316,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
             void requestsWaitingOnGlobal(identity, shown).then((found) => {
                 if (gone || asking !== newest) return;
                 shown = found;
-                setOnGlobal(found);
+                setGlobalHeard(found === undefined ? null : { publicKey: identity.publicKey, found });
             });
         };
         const tabBack = () => {
@@ -361,6 +372,12 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
     const [activeTab, setActiveTab] = useState<ConversationTab>('all');
     // Requests turned off while the member is on them: the pill goes, so the list goes back to All, never to no chip.
     useEffect(() => { if (!requests && !onGlobal && !outsideRequests.length && !guestInvites.length && activeTab === 'requests') setActiveTab('all'); }, [requests, onGlobal, outsideRequests.length, guestInvites.length, activeTab]);
+    // The Message requests row's count and red dot (core dm-requests.ts requestsRowCount, lib/requests-seen.ts): every kind
+    // waiting behind the row; the dot goes once the list has been open since the newest came.
+    const requestsWaiting = { here: requests, onGlobal: onGlobal === undefined ? null : onGlobal?.count ?? 0, outside: outsideRequests, guestInvites };
+    const requestsRowTotal = requestsRowCount(requestsWaiting);
+    const requestsUnseenNow = useRequestsUnseen(identity.publicKey, requestsWaiting,
+        activeTab === 'requests' && (!!requests || !!onGlobal || outsideRequests.length > 0 || guestInvites.length > 0));
     // Groups' "New group": the form Commons uses, opened here (the phone's Talk → Groups).
     const [showCreateGroup, setShowCreateGroup] = useState(false);
     // An enterprise holds Beans and its form asks for a goal in Beans: no bridge to Start something on a community with
@@ -663,6 +680,53 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
             id: m.id, authorPubkey: m.authorPubkey, ciphertext: m.ciphertext, nonce: m.nonce, type: m.type, metadata: m.metadata, timestamp: m.timestamp,
         })), ctx ? { myEdPrivHex: ctx.myEdPrivHex, peerEdPubHex: ctx.peerEdPubHex } : null, ctx?.conversationId ?? activeConv.id);
     }, [shownMessages, activeConv, identity, isDmThread]);
+    // "Not seen yet." under my newest line the other person hasn't seen or answered (core notSeenInThread, slice N4), from
+    // the same tick the bubbles draw (the other person's read cursor) and the times only: the same whoever they are. Only
+    // this chat's own lines once they are loaded, never the last chat's. A node's notice, a line shown as nobody's and a
+    // deleted line (nothing left to see) are passed over; a line still on its way is in pendingHere, not here. Never while
+    // the chat is a message request: the sender is told only what the node said, and it withholds the other's cursor until
+    // they accept (engine/dm-requests.ts).
+    const notSeenHere = useMemo(() => {
+        if (!activeConv || activeConv.type !== 'dm' || loadedDmId !== activeConv.id || requestMode !== 'none') return null;
+        const readAt = activeConv.peerLastReadAt ? new Date(activeConv.peerLastReadAt).getTime() : null;
+        const found = notSeenInThread(shownMessages.map(m => ({
+            mine: m.authorPubkey === identity.publicKey,
+            at: m.timestamp,
+            seen: readAt != null && new Date(m.timestamp).getTime() <= readAt,
+            delivered: true,
+            counts: m.type !== 'system' && m.authorPubkey !== 'SYSTEM' && !dmLineIsUnattributed(lineViews?.get(m.id)) && !isDeletedRow(m),
+        })), Date.now());
+        return found ? { id: shownMessages[found.index].id, notSeen: found.notSeen } : null;
+    }, [shownMessages, activeConv, loadedDmId, identity.publicKey, lineViews, requestMode]);
+    // The named line at the member's own moment in a DM (slice N5b, the phone's N2a; core's rule says whether: each kind once
+    // in this browser, one soft ask a day, never after the browser's no): "Hear when {name} answers." under my line just sent,
+    // "Hear when {name} writes again." under their newest line read here (a request accepted included). One per visit: another
+    // chat opened in its place is leaving, and the line goes for good. Never in a request, nor with someone blocked.
+    const [notifyChat, setNotifyChat] = useState<string | null>(null);
+    const notify = useNotifyLine(identity.publicKey, notifyChat === null || notifyChat === activeConv?.id, identity);
+    const namedFor = activeConv?.type === 'dm' && !(activeConv.participants || []).some(p => p !== identity.publicKey && isUserBlocked(p))
+        ? peerNameFor(activeConv) : null;
+    // The chat is kept only once its line is drawn: a line the rule refused leaves no chat behind, so the next chat can offer.
+    const offerNamedLine = (convId: string, offer: NotifyLineOffer) => {
+        void notify.offer(offer).then((ok) => { if (ok) setNotifyChat(convId); });
+    };
+    const namedLineUnder = (align?: 'start' | 'end') => (
+        <div data-testid="chat-notify-line" className={`flex flex-col max-w-[85%] min-w-0 ${align === 'end' ? 'self-end items-end' : 'self-start items-start'}`}>{notify.view}</div>
+    );
+    // The newest line the named line can hang under: a person's, never a node's notice, one shown as nobody's or a deleted one.
+    const newestLine = useMemo(() => {
+        if (!activeConv || activeConv.type !== 'dm' || loadedDmId !== activeConv.id) return null;
+        for (let i = shownMessages.length - 1; i >= 0; i--) {
+            const m = shownMessages[i];
+            if (m.type === 'system' || m.authorPubkey === 'SYSTEM' || dmLineIsUnattributed(lineViews?.get(m.id)) || isDeletedRow(m)) continue;
+            return { id: m.id, mine: m.authorPubkey === identity.publicKey };
+        }
+        return null;
+    }, [shownMessages, activeConv, loadedDmId, identity.publicKey, lineViews]);
+    useEffect(() => {
+        if (!activeConv || !namedFor || !newestLine || newestLine.mine || requestMode !== 'none') return;
+        offerNamedLine(activeConv.id, { kind: 'again', name: namedFor, anchor: newestLine.id });
+    }, [activeConv?.id, namedFor, newestLine?.id, requestMode]);
     // The listing each line is about, opened once per load (core chat-about.ts) and not on every redraw, which the member's
     // every keystroke is: a key derivation and a decrypt a card. Only a line whose words opened (checkDmThread gives a
     // deleted line, one that did not open and one not from this pair no format), and never a deleted one, as the phone's
@@ -1100,35 +1164,45 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
     }
 
     /**
+     * A group's chat answer, and whether this browser keeps the chat a DM. The DM guard's line check runs over its lines
+     * before the group route takes them: a DM this browser knows, or one whose lines are encrypted, stays a DM whatever the
+     * node calls it; a group held locked here still wins (review of #1816, finding 1; lib/group-hold.ts). A locked
+     * answer is kept as seen before anything else is made of it, one that lands after the member left the chat too, by the
+     * keyring as it was asked for (one a Sign Out dropped since writes nothing).
+     */
+    async function readGroupChat(convId: string, limit?: number): Promise<{ answer: GroupChatAnswer | null; error: unknown; isDm: boolean; ring: GroupKeyring }> {
+        const ring = groupRing(convId);
+        let answer: GroupChatAnswer | null = null;
+        let error: unknown = null;
+        try {
+            answer = await (limit === undefined ? getGroupChat(convId) : getGroupChat(convId, limit));
+        } catch (e) {
+            error = e;
+        }
+        const isDm = holdConversation({ id: convId, type: 'group_thread' }, await lockedGroupsOrNull(identity.publicKey), answer?.messages).type === 'dm';
+        if (!isDm && chatIsLocked(answer)) await ring.noteLocked();
+        return { answer, error, isDm, ring };
+    }
+
+    /**
      * A group's chat, read through its own route (GET /api/groups/:id/chat: its lock, the lines from this member's first
      * epoch on), its sealed lines opened and named here, and the roster the screen shows handed to the keyring (only
      * members in it are ever wrapped to). Keys missing for other members are handed over once per page.
      */
     async function loadGroupChat(convId: string, requestId: number): Promise<'dm' | boolean> {
-        let answer: GroupChatAnswer | null = null;
-        let error: unknown = null;
-        try {
-            answer = await getGroupChat(convId);
-        } catch (e) {
-            error = e;
-        }
+        const { answer, error, isDm, ring } = await readGroupChat(convId);
         // Whether the read worked, for the backstop (loadMessages), whatever this screen then makes of it.
         const read = answer !== null;
         if (activeConvIdRef.current !== convId || requestId !== messageRequestIdRef.current) return read;
-        // The DM guard's line check runs over these lines before the group route takes them: a DM this browser knows, or
-        // one whose lines are encrypted, stays a DM whatever the node calls it; a group held locked here still wins
-        // (review of #1816, finding 1; lib/group-hold.ts).
-        const kept = holdConversation({ id: convId, type: 'group_thread' }, await lockedGroupsOrNull(identity.publicKey), answer?.messages);
-        if (activeConvIdRef.current !== convId || requestId !== messageRequestIdRef.current) return read;
-        if (kept.type === 'dm') {
+        if (isDm) {
             setGroupChat(null);
             setActiveConv(prev => (prev && prev.id === convId ? { ...prev, type: 'dm' } : prev));
             return 'dm';
         }
-        const ring = groupRing(convId);
         const nodeSaysLocked = chatIsLocked(answer);
-        if (nodeSaysLocked) await ring.noteLocked();
         const seenLocked = await ring.seenLocked();
+        const lockUnread = seenLocked && !ring.seenLockedInMemory();
+        if (seenLocked && !nodeSaysLocked) await ring.keepMark();
         let roster: DisplayRosterRow[] = [];
         // Guests no longer in the chat that this browser kept a name for: they name their old lines, nothing else.
         let formerGuests: DisplayRosterRow[] = [];
@@ -1167,7 +1241,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
         });
         if (answer) noteReadLines(convId, uniqueMessages);
         setMessages(uniqueMessages);
-        setGroupChat({ id: convId, answer, error, nodeSaysLocked, seenLocked, thread, roster });
+        setGroupChat({ id: convId, answer, error, nodeSaysLocked, seenLocked, lockUnread, thread, roster });
         setChatMute(prev => chatMuteFromAnswer(answer, prev));
         if (answer) {
             await markReadIfNeeded(convId, answer.conversation?.unreadCount);
@@ -1456,17 +1530,17 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
         if (!check) return;
         const { plan, chat, chatErr } = check;
         const text = draft.trim();
-        if (plan === 'readable') {
-            // A node from before locked chats, and a browser that never saw this group locked (§14.3): as it always was.
-            const { ciphertext, nonce } = encodePlaintext(text);
-            await editMessageApi(wasEditing.id, identity.publicKey, ciphertext, nonce);
-        } else {
-            try {
+        try {
+            if (plan === 'readable') {
+                // A node from before locked chats, and a browser that never saw this group locked (§14.3): as it always was.
+                const { ciphertext, nonce } = encodePlaintext(text);
+                await editMessageApi(wasEditing.id, identity.publicKey, ciphertext, nonce, conv.id);
+            } else {
                 await editSealedGroupLine(groupKeysNet, identity, indexedDbGroupLockStore, { groupId: groupIdKey(conv.id), messageId: wasEditing.id, metadata: wasEditing.metadata, text });
-            } catch (e) {
-                if (saidGroupRefusal(e, conv.id, chat, chatErr)) return;
-                throw e;
             }
+        } catch (e) {
+            if (saidGroupRefusal(e, conv.id, chat, chatErr)) return;
+            throw e;
         }
         // The edit went. Its words were never kept as a draft (useKeptDraft keeps nothing while an edit is under way); the box is
         // emptied only while the same opening of this chat shows, never another chat's, nor this one's opened again since.
@@ -1554,19 +1628,28 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
             // The listing it was about, with the words: or a Send from the composer would seal them without it, past repair.
             if (line.about && !chatAboutDrafts.get(conv.id)) chatAboutDrafts.set(conv.id, line.about);
         };
+        // Who the line under it names, taken as it was written (the chat in front then).
+        const named = conv.id === activeConv?.id ? namedFor : null;
         return async () => {
             try {
                 const answer = await sendLineNow(line, conv, mentionCandidates);
                 if (answer === 'refused') wordsBack();
-                else if (activeConvIdRef.current === conv.id) setChatRefusal(null);
+                else if (activeConvIdRef.current === conv.id) {
+                    setChatRefusal(null);
+                    // Taken, and the chat still in front: the moment for "Hear when {name} answers." under it (core's rule decides).
+                    if (named) offerNamedLine(conv.id, { kind: 'answer', name: named, anchor: line.id, align: 'end' });
+                }
                 return answer;
             } catch (err: any) {
-                const refused = isDmNotLocked(err) || nodeSaidNo(err);
+                // Not sent: a readable line the last check stopped as it left (lib/group-hold.ts readableLineTo).
+                const stopped = err instanceof GroupChatKeyError;
+                const refused = stopped || isDmNotLocked(err) || nodeSaidNo(err);
                 if (!refused && await nodeHasLine(line, conv)) return 'taken';
                 // No line here now: its row came, and that is the answer.
                 if (isChatOnScreen(conv.id) && isPendingChatLine(line.id)) {
                     if (refused) wordsBack();
-                    if (isDmNotLocked(err)) setChatRefusal(dmNotLockedLine(peerNameFor(conv)));
+                    if (stopped) setChatRefusal(err.message);
+                    else if (isDmNotLocked(err)) setChatRefusal(dmNotLockedLine(peerNameFor(conv)));
                     else showChatError(err, t('Failed to send message'));
                 }
                 if (!refused) throw err;
@@ -1577,7 +1660,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
 
     /** Whether the node's chat holds this line. No answer: not known, so no. */
     async function nodeHasLine(line: NewChatLine, conv: Conversation): Promise<boolean> {
-        const read = conv.type === 'group_thread' ? getGroupChat(conv.id) : getConversationMessages(conv.id);
+        const read = conv.type === 'group_thread' ? readGroupChat(conv.id).then((r) => r.answer) : getConversationMessages(conv.id);
         const answer = await read.catch(() => null);
         return !!answer?.messages?.some((m: ApiMessage) => m.id === line.id);
     }
@@ -1601,16 +1684,9 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
      * calls a group's chat (the page reopens it as the DM), the plan's refusal, or a chat that takes no new lines.
      */
     async function groupSendCheck(conv: Conversation): Promise<{ plan: 'seal' | 'readable'; chat: GroupChatAnswer | null; chatErr: unknown } | null> {
-        const ring = groupRing(conv.id);
-        let chat: GroupChatAnswer | null = null;
-        let chatErr: unknown = null;
-        try {
-            chat = await getGroupChat(conv.id, 1);
-        } catch (e) {
-            chatErr = e;
-        }
+        const { answer: chat, error: chatErr, isDm, ring } = await readGroupChat(conv.id, 1);
         // A DM the node calls a group's chat (finding 1): nothing leaves by the group route; the page reopens it as the DM.
-        if (holdConversation({ id: conv.id, type: 'group_thread' }, await lockedGroupsOrNull(identity.publicKey), chat?.messages).type === 'dm') {
+        if (isDm) {
             sayRefusal(conv.id, GROUP_CHAT_IS_DM_TEXT);
             await loadMessages(conv.id);
             return null;
@@ -1625,7 +1701,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
     function saidGroupRefusal(e: unknown, convId: string, chat: GroupChatAnswer | null, chatErr: unknown): boolean {
         if (e instanceof GroupChatKeyError) { sayRefusal(convId, e.message); return true; }
         // The node refuses this member the keys (a removal, or a node that won't say): nothing readable went.
-        if (e instanceof GroupKeysRequestError && (e.status === 403 || e.status === 404)) { sayRefusal(convId, heldGroupRefusal(chat, chatErr)); return true; }
+        if (e instanceof GroupKeysRequestError && (e.status === 403 || e.status === 404)) { sayRefusal(convId, heldGroupRefusal(chat, chatErr, groupRing(convId).seenLockedInMemory())); return true; }
         if (e instanceof GroupKeysRequestError) { sayRefusal(convId, e.message); return true; }
         return false;
     }
@@ -1735,7 +1811,8 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                 } : m));
 
                 try {
-                    await editMessageApi(wasEditing.id, identity.publicKey, ciphertext, nonce);
+                    if (isNodeReadableChat(activeConv)) await editMessageApi(wasEditing.id, identity.publicKey, ciphertext, nonce, conv.id);
+                    else await editMessageApi(wasEditing.id, identity.publicKey, ciphertext, nonce);
                     // Emptied only while the same opening of this chat shows (as editInGroup's).
                     if (openingRef.current === opening) {
                         setEditingMessage(null);
@@ -1751,7 +1828,8 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
             } catch (err: any) {
                 // An edit that didn't go keeps its words in the box; why is said only where it was written.
                 if (openingRef.current !== opening) return;
-                if (isDmNotLocked(err)) setChatRefusal(dmNotLockedLine(peerNameFor(conv)));
+                if (err instanceof GroupChatKeyError) setChatRefusal(err.message);
+                else if (isDmNotLocked(err)) setChatRefusal(dmNotLockedLine(peerNameFor(conv)));
                 else showChatError(err, t('Failed to edit message'));
             } finally {
                 setSending(false);
@@ -2245,6 +2323,24 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
         </div>
     ) : null;
 
+    // Message on a contact in another community (slice S5 part 2, lib/message-anyone.ts messageOnWeb): someone blocked is
+    // refused first, an existing chat across included (#3354 review); else a chat with them the list shows opens (here, a
+    // request of theirs too, or across while it can be written in), or one is made from their link. A refusal says why, in
+    // the chat page's own refusal line; never a tap that does nothing. Where whose the link's address is can't be said for
+    // certain nothing opens: the address is handed back, and Contacts stays, with the link to it.
+    const messageAcross = async (links: Array<{ key: string; community: string }>, name: string): Promise<string | null> => {
+        // The list as it stands; asked for, within Message's deadline, when this page has none yet (a tap before its first answer).
+        const listed: ListedChats = conversations.length || requests ? [...conversations, ...(requests?.conversations ?? [])]
+            : () => getConversations(identity.publicKey);
+        const done = await messageOnWeb(links, name, listed);
+        if ('elsewhere' in done) return done.elsewhere;
+        setShowContacts(null);
+        if ('dm' in done) void handleStartDm(done.dm);
+        else if ('across' in done) setOpenOutside(done.across);
+        else setChatRefusal(done.refused);
+        return null;
+    };
+
     if (showContacts) {
         return (
             <ContactsPage
@@ -2252,6 +2348,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                 start={showContacts}
                 onBack={() => setShowContacts(null)}
                 onMessage={(pubkey) => { setShowContacts(null); void handleStartDm(pubkey); }}
+                onMessageAcross={messageAcross}
             />
         );
     }
@@ -3563,7 +3660,15 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                 )}
                             </div>
                         );
-                    })()}</Fragment>)}
+                    })()}{notSeenHere?.id === msg.id && (
+                        // A fact under my own line, in grey at its side: nothing to click (core notSeenWords).
+                        <div data-testid="not-seen-line" style={{
+                            alignSelf: 'flex-end', maxWidth: '85%', margin: '0 0 0.25rem', fontSize: '0.75rem', lineHeight: 1.35,
+                            color: 'var(--text-secondary)', textAlign: 'right', whiteSpace: 'normal', overflowWrap: 'anywhere',
+                        }}>
+                            {notSeenWords(notSeenHere.notSeen, peerNameFor(activeConv))}
+                        </div>
+                    )}{notify.view && notify.line?.anchor === msg.id && namedLineUnder(notify.line.align)}</Fragment>)}
                     {!chatSearch?.trim() && pendingHere.map(line => {
                         const failed = line.state === 'failed';
                         return (
@@ -3624,6 +3729,8 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                         <span aria-hidden="true">◷ </span>{t('Sending…')}
                                     </div>
                                 )}
+                                {/* Taken while still drawn here (its row not yet read back): the named line under it. */}
+                                {notify.view && notify.line?.anchor === line.id && !shownMessages.some(m => m.id === line.id) && namedLineUnder(notify.line.align)}
                             </div>
                         );
                     })}
@@ -3728,7 +3835,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                         padding: '0.4rem 1rem', borderTop: '1px solid var(--border-primary)', background: 'var(--bg-secondary)',
                         fontSize: '0.75rem', color: 'var(--text-muted)', wordBreak: 'break-word',
                     }}>
-                        {groupLocked ? '🔒 ' : ''}{chatLineWords(groupChatNotice({ nodeSaysLocked: openGroup.nodeSaysLocked, seenLocked: openGroup.seenLocked, chatError: openGroup.answer ? null : openGroup.error }))}
+                        {groupLocked && !openGroup.lockUnread ? '🔒 ' : ''}{chatLineWords(groupChatNotice({ nodeSaysLocked: openGroup.nodeSaysLocked, seenLocked: openGroup.seenLocked, lockUnread: openGroup.lockUnread, chatError: openGroup.answer ? null : openGroup.error }))}
                         {openGroup.thread?.waitingForNextKey ? ` ${chatLineWords(GROUP_KEY_WAITING_TEXT)}` : ''}
                     </div>
                 )}
@@ -3834,7 +3941,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                         display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem',
                     }}>
                         <span style={{ flex: '1 1 14rem' }}>
-                            {t('Sent as a request. {name} will see it under Message requests. You can write more once they accept.', { name: getConversationTitle(activeConv) })}
+                            {t('Sent as a message request. {name} will see it under Message requests, without a notification. You can write again once they accept.', { name: getConversationTitle(activeConv) })}
                         </span>
                         <button
                             type="button"
@@ -4097,8 +4204,11 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
         { id: 'direct', label: t('Direct'), count: 0 },
         { id: 'groups', label: t('Groups'), count: groupsUnread },
     ];
-    // Requests (lib/dm-requests.ts): one plain row at the top of Chat, where the community has them on and one is waiting. No
-    // count and no badge until one is accepted (Marty, 1 Nov 2026): every kind of outside request waits behind it.
+    // Requests (lib/dm-requests.ts): one row at the top of Chat, where the community has them on and one is waiting; every
+    // kind of outside request waits behind it (Marty, 1 Nov 2026). Marty, 19 Nov 2026, after Damo's global test ("I thought
+    // that was a heading for the chat not a menu!!!"): it reads as a button, with how many wait and a small red dot until the
+    // list is opened, which replaced his 1 Nov "no count and no badge until one is accepted" for this row alone. Still no push,
+    // and nothing in the tab's badge, the title's count or the unread count: a stranger's line rings nobody.
     const requestCount = requests?.count ?? 0;
     const showingRequests = activeTab === 'requests' && (!!requests || !!onGlobal || outsideRequests.length > 0 || guestInvites.length > 0);
     // Open chats with people in other communities, in All and Direct, above the community's own (kept in this browser only),
@@ -4198,13 +4308,34 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
             </div>
             </>)}
 
-            {(requestCount > 0 || !!onGlobal || outsideRequests.length > 0 || guestInvites.length > 0) && !showingRequests && (
-                <button type="button" data-testid="message-requests-row" onClick={() => setActiveTab('requests')} style={{
-                    display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', minHeight: '48px', padding: '0.5rem 1rem',
-                    marginBottom: '1rem', background: 'var(--bg-card)', border: '1px solid var(--border-primary)', borderRadius: '12px',
-                    color: 'var(--text-primary)', font: 'inherit', fontWeight: 600, cursor: 'pointer', textAlign: 'left',
-                }}>
-                    {t('Message requests')}<span aria-hidden="true">›</span>
+            {requestsRowTotal > 0 && !showingRequests && (
+                <button type="button" data-testid="message-requests-row" onClick={() => setActiveTab('requests')}
+                    aria-label={tn(requestsRowTotal, 'Message requests: {n} waiting', 'Message requests: {n} waiting')}
+                    {...(requestsUnseenNow ? { 'aria-description': t('New since you last looked') } : {})}
+                    className="hover:brightness-95 dark:hover:brightness-110"
+                    style={{
+                        display: 'flex', alignItems: 'center', gap: '0.75rem', width: '100%', minHeight: '52px', padding: '0.5rem 0.875rem',
+                        marginBottom: '1rem', background: 'var(--bg-card)', border: '1px solid var(--border-primary)', borderRadius: '12px',
+                        color: 'var(--text-primary)', font: 'inherit', fontWeight: 700, cursor: 'pointer', textAlign: 'left',
+                        boxShadow: '0 1px 2px rgba(0, 0, 0, 0.06)',
+                    }}>
+                    <span aria-hidden="true" style={{
+                        position: 'relative', flexShrink: 0, width: '36px', height: '36px', borderRadius: '18px', display: 'inline-flex',
+                        alignItems: 'center', justifyContent: 'center', background: 'var(--bg-hover)', fontSize: '1.1rem',
+                    }}>
+                        ✉️
+                        {requestsUnseenNow && <span data-testid="message-requests-dot" style={{
+                            position: 'absolute', top: 0, right: 0, width: '10px', height: '10px', borderRadius: '5px',
+                            background: 'var(--danger)', border: '1.5px solid var(--bg-card)',
+                        }} />}
+                    </span>
+                    <span style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>{t('Message requests')}</span>
+                    <span aria-hidden="true" data-testid="message-requests-count" style={{
+                        flexShrink: 0, minWidth: '26px', height: '22px', padding: '0 7px', borderRadius: '11px', display: 'inline-flex',
+                        alignItems: 'center', justifyContent: 'center', fontSize: '0.8rem', fontWeight: 800,
+                        background: 'var(--bg-hover)', color: 'var(--text-primary)', border: '1px solid var(--border-primary)',
+                    }}>{requestsPillText(requestsRowTotal)}</span>
+                    <span aria-hidden="true" style={{ flexShrink: 0, color: 'var(--text-muted)', fontSize: '1.25rem', lineHeight: 1 }}>›</span>
                 </button>
             )}
 

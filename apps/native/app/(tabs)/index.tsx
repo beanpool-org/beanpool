@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
     View, Text, ScrollView, Pressable, RefreshControl, StyleSheet, Animated, AccessibilityInfo, AppState, BackHandler, DeviceEventEmitter,
     Alert, ActivityIndicator, LayoutAnimation, Platform, useWindowDimensions, type NativeSyntheticEvent, type NativeScrollEvent,
@@ -8,19 +8,27 @@ import * as Location from 'expo-location';
 import {
     ARRANGE_WORDS, TIPS_ALL_SEEN, arrangeMovedLine, reorderIds, tipText, dismissTips, emptyTipsRecord, homeCardHue, homeCardType, localDay, nextTip, normalizeCategory, allTipsSeen, restartTips, tipNow, tipOnLanding,
     tipsCaption, tipsFor, type CardHue, type TipsRecord,
-    endTourLayout, resumeStep, startCardButton, tourRecord, tourSteps, welcomeDrawn, type TourProgress,
+    endTourLayout, resumeStep, startCardButton, tourRecord, tourSteps, welcomeDrawn, welcomeTileLines, WELCOME_TILE_WORDS, type TourProgress,
+    COMMUNITY_WELCOME_DISMISSED_KEY, communityWelcomeAgainLine, communityWelcomeCard, communityWelcomeWords,
     SAVE_SEARCH_NOT_NOW, saveSearchLine, saveSearchState, type HomeAddRefusal, t,
-    starterSheet, type PricingGuideItem, type StarterRow, defaultHomeLayout,
+    starterSheet, type PricingGuideItem, type StarterRow, defaultHomeLayout, notifyOnceWords, notifyHomeWords, notifyLive, type NotifyLive,
 } from '@beanpool/core';
 import { readSaveSearchParam } from '../../utils/market-filters';
 import { twoParagraphs } from '../../utils/alert-words';
-import { notifyStep, readNotificationPermissionRecord, readOsNotificationPermission, turnOnNotifications } from '../../utils/notification-permission';
+import {
+    homeCardAway, notifyStep, offerHomeCard, offerOnceCard, onceCardLater, readNotificationPermissionRecord, readOsNotificationPermission, samePhoneAnswer, turnOnFromHomeCard, turnOnFromOnceCard, turnOnNotifications,
+    type OsNotificationPermission,
+} from '../../utils/notification-permission';
+import { useScreenShowing } from '../../components/NotifyLine';
+import { oneAskAtATime } from '../../utils/one-ask';
 import { closeTour, lendTourHome, readProgress, resendTourRecord, saveTourRecord, startTour, useTour } from '../../utils/tour-store';
 import { resendWordsKept } from '../../utils/words-kept';
 import { useTheme } from '../ThemeContext';
 import { useIdentity } from '../IdentityContext';
 import { PageTitle, useTabRetapScrollTop } from '../../components/PageTitle';
 import { OneWayBackCard } from '../../components/OneWayBackCard';
+import { NotifyAskCard } from '../../components/home/NotifyAskCard';
+import { NotifyHomeCard } from '../../components/home/NotifyHomeCard';
 import { KeyMovedCard } from '../../components/KeyMovedCard';
 import { AddressLine } from '../../components/AddressLine';
 import { CopiesRuleCard } from '../../components/CopiesRuleCard';
@@ -50,17 +58,20 @@ import { ShopHomeBody } from '../../components/shop/ShopHomeBody';
 import { readTypedPlace } from '../../utils/typed-place';
 import {
     BeansBody, CommunityBody, DealsBody, DecideBody, EnterpriseBody, EventsBody, GroupsBody, InterestsBody, InviteBody, JoinedBody,
-    AskedBody, MarketBody, NeedsBody, NoticesBody, PulseBody, SearchBody, SkyBody, StepsBody, TipsBody, WelcomeBody,
+    AskedBody, MarketBody, NeedsBody, NoticesBody, PulseBody, SearchBody, SkyBody, StepsBody, TipsBody,
 } from '../../components/home/HomeCardBodies';
+import { WelcomeTile } from '../../components/home/WelcomeTile';
+import { CommunityWelcomeAgain, CommunityWelcomeCard } from '../../components/home/CommunityWelcomeCard';
+import { loadWelcomePart, markWelcomePart, welcomePartElsewhere, type WelcomePartMark } from '../../utils/welcome-part';
 import { LearnBody } from '../../components/home/LearnBody';
 import { ForumHomeBody } from '../../components/home/ForumHomeBody';
 import { ForumVisitorHomeBody } from '../../components/home/ForumVisitorHomeBody';
 import {
     HOME_DOORBELL_SETTLE_MS, HOME_HINT_LINE, HOME_SAFETY_POLL_MS, NOT_ON_ACCOUNT_LINE, SKY_NO_PLACE_LINE, addCard, addedLine, arrangeCards, listOf, moveCardTo, searchCardFor, askPinned, canMoveCard, canRemoveCard, cardLabelName, cardOnNode, cardRowName,
-    canTailor, cardCaption, cardName, cardOrder, cardsToAsk, cardsToDraw, changeCardSettings, createDoorbellDebounce, dismissSafety, homeCrowdFor, isHomeDoorbellFor,
+    canTailor, cardCaption, cardName, cardOrder, cardsToAsk, cardsToDraw, changeCardSettings, createDoorbellDebounce, dismissCommunityWelcome, dismissSafety, homeCrowdFor, isHomeDoorbellFor,
     effectiveInterests, shownLayout, firstSteps, homeBeansPreview, invitesForReader, localNeeds, marketForward, marketInOrder, mergeNeeds, moveCard,
     ownMarkedSave, pickLayout, pickerGroups, pinnedCards, rememberMarkSent, removeCard, removedLine, resetLayout, safetyWord, sameList, skyOf, starredFirst,
-    welcomeFacts, welcomeUp, LEARN_OPENS, isArrivingCard, keepCard,
+    welcomeFacts, welcomeShapeFor, welcomeUp, LEARN_OPENS, isArrivingCard, keepCard, homeNotifyLive,
     type HomeAnswer, type HomeCardInstance, type HomeLayout, type HomeRole, type LocalNeeds, type MarkSent, type PickerRow, type StepLine,
 } from '../../utils/home-cards';
 import {
@@ -75,7 +86,7 @@ import { homeAccount, stillOnPhone, type HomeAccount } from '../../utils/home-ac
 import { fabClearanceDp, fabStepsAsideAny, type CardActionsAt } from '../../utils/fab-band';
 import { anchorUrl, signedGet, signedPost } from '../../utils/node-post';
 import { cachedNodeRole } from '../../utils/node-admin';
-import { createConversationApi, fetchYourGroups, getConversations, getMarketplaceTransactions, getUnreadByConversation, groupKeyringFor, isKnownDmConversation, judgeHomeChatDmLines } from '../../utils/db';
+import { createConversationApi, fetchYourGroups, getConversations, getMarketplaceTransactions, getMyLinesWaiting, getMyPosts, getUnreadByConversation, groupKeyringFor, isKnownDmConversation, judgeHomeChatDmLines } from '../../utils/db';
 import { ChatBody } from '../../components/home/ChatBody';
 import { chatCardFor, chatPickList, chatsOnHome, type ChatChoice } from '../../utils/home-chat';
 import type { HomeChatOpenDeps } from '../../utils/home-chat-open';
@@ -194,6 +205,8 @@ const globalAsk = (global: boolean) => (global ? { profile: 'global' as const, f
 
 export default function HomeScreen() {
     const { colors, theme } = useTheme();
+    // Whether Home is the screen in front: a named line on a card goes when Home is covered (components/NotifyLine.tsx).
+    const inFront = useScreenShowing();
     const { identity } = useIdentity();
     const lookingAround = useLookingAround();
     const { width: winW, height: winH, fontScale } = useWindowDimensions();
@@ -253,6 +266,11 @@ export default function HomeScreen() {
     const [tourOpen, setTourOpen] = useState(false);
     /** A tour part way on this phone, for "Pick up the tour at step n ›". */
     const [tourProgress, setTourProgress] = useState<TourProgress | null>(null);
+    /**
+     * BeanPool's part of the welcome, once per phone (utils/welcome-part.ts): the community whose Home drew the tile first.
+     * `undefined` until read, and no tile meanwhile, so a second community never flashes it.
+     */
+    const [welcomeMark, setWelcomeMark] = useState<{ pk: string; mark: WelcomePartMark | null } | undefined>(undefined);
     const { run: tourRun } = useTour();
     /** The member's role here, asked only where only admins invite (undefined: not heard, so no invite asked of them). */
     const [role, setRole] = useState<HomeRole>(undefined);
@@ -266,12 +284,76 @@ export default function HomeScreen() {
     const tipsRef = useRef<TipsRecord | null>(null);
     /** First steps' "Hear when someone answers you" from this phone (utils/notification-permission.ts `notifyStep`); null: no such line. */
     const [notify, setNotify] = useState<boolean | null>(null);
+    /** One tap on that line, one ask: a second while the phone's pop-up is out does nothing (utils/one-ask.ts). */
+    const notifyAsk = useRef(oneAskAtATime()).current;
+    /** The phone's own answer at the same reads, for What are you into?'s true note (slice N2b); null: not read yet. */
+    const [phone, setPhone] = useState<OsNotificationPermission | null>(null);
+    /**
+     * Home's once card (slice N1h; DESIGN-notify-and-backup-asks-fable-amend2.md §7), by utils/notification-permission.ts
+     * `offerOnceCard`: `up` while it is drawn; `held` while the way-back card waits for the next landing (never both on one
+     * landing: the once card goes first, amend1 §4.4). null: not decided on this landing yet, and the way-back card waits for
+     * it, so it never shows for a moment and then gives way.
+     */
+    const [once, setOnce] = useState<{ up: boolean; held: boolean } | null>(null);
+    const [onceBusy, setOnceBusy] = useState(false);
+    /** Whether the once card may be drawn now: a member's Home with its answer (set where the answer is read, below). */
+    const onceMay = useRef(false);
+    /** The next decision is a new landing's, the only one that lets the way-back card back. */
+    const freshLanding = useRef(true);
+    const onceCall = useRef(0);
     const readNotify = useCallback(async () => {
+        const call = ++onceCall.current;
+        const may = onceMay.current;
+        const up = may ? await offerOnceCard() : false;
+        if (call === onceCall.current) {
+            if (may) {
+                const fresh = freshLanding.current;
+                freshLanding.current = false;
+                setOnce(o => ({ up, held: up || (!fresh && !!o?.held) }));
+            } else setOnce(o => (o ? { ...o, up: false } : o));
+        }
         const [record, os] = await Promise.all([readNotificationPermissionRecord(), readOsNotificationPermission()]);
-        setNotify(notifyStep(record, os));
+        // First steps' line waits while the once card is up (amend1 §4.2), and is back once it is answered or folds.
+        setNotify(up ? null : notifyStep(record, os));
+        setPhone(os);
+        setNotifyLanding(n => n + 1);
     }, []);
+    /**
+     * Home's card while something of the member's is live (slice N3), in the once card's slot: what is live while it is drawn,
+     * with the account it was decided for and the phone's answer then (`phone`), else null. Never with the once card or the
+     * way-back card: it is decided only once both have said they are not up.
+     */
+    const [homeLive, setHomeLive] = useState<{ key: string; at: string | null; live: NotifyLive; phone: OsNotificationPermission | null } | null>(null);
+    const [homeBusy, setHomeBusy] = useState(false);
+    /**
+     * The landing the way-back card last said it settled on (OneWayBackCard `settleFor`, `onSettled`): its newest read finished
+     * on that landing's own answer of Home, so whether it is up is known. null: it is reading, or has not said so yet.
+     */
+    const [wayBackSettledFor, setWayBackSettledFor] = useState<number | null>(null);
+    /** Counts the reads above (each landing, each return to the app, each answer): each decides the Home card again. */
+    const [notifyLanding, setNotifyLanding] = useState(0);
+    // The Home card's two taps: Turn on is the phone's pop-up through the one door (its answer kept there: a pop-up closed
+    // with no answer is a "Later"); × puts it away for 30 days. Either way the next read decides it again.
+    const homeTurnOn = useCallback(() => {
+        setHomeBusy(true);
+        void turnOnFromHomeCard(identityRef.current?.publicKey).finally(() => { setHomeBusy(false); void readNotify(); });
+    }, [readNotify]);
+    const homeAway = useCallback(() => {
+        setHomeLive(null);
+        void homeCardAway().finally(() => { void readNotify(); });
+    }, [readNotify]);
+    // The once card's two taps: Turn on is the phone's pop-up through the one door; Later puts it away at once (not a no).
+    const onceTurnOn = useCallback(() => {
+        setOnceBusy(true);
+        void turnOnFromOnceCard(identityRef.current?.publicKey).finally(() => { setOnceBusy(false); void readNotify(); });
+    }, [readNotify]);
+    const onceLater = useCallback(() => {
+        setOnce(o => (o ? { up: false, held: true } : o));
+        void onceCardLater().catch(() => undefined).finally(() => { void readNotify(); });
+    }, [readNotify]);
     // Read at each landing and on each return to the app (back from the phone's settings after Turn on).
     useFocusEffect(useCallback(() => {
+        freshLanding.current = true;
         void readNotify();
         const sub = AppState.addEventListener?.('change', next => { if (next === 'active') void readNotify(); });
         return () => sub?.remove?.();
@@ -302,6 +384,8 @@ export default function HomeScreen() {
     const identityRef = useRef(identity);
     identityRef.current = identity;
     const storedRef = useRef<StoredHome | null>(null);
+    /** The role read the last answer sent for (`refresh`), so a landing ends with it (`readLanding`). */
+    const roleRead = useRef<Promise<unknown>>(Promise.resolve());
     const phoneLayout = useRef<HomeLayout | null>(null);
     // The account and community (`key|url`) whose node refused the phone's list as a shape it doesn't know yet (a node from
     // before the frame): the list is sent again once per landing, never at a poll, a bell, a pull or an add's own read.
@@ -372,9 +456,34 @@ export default function HomeScreen() {
     // Arrange opens; the bar's first measure then moves the view down with them, so the card the member was looking at stays
     // where it was on the screen (and is never pushed off the bottom of it).
     const keepPlace = useRef(false);
+    /**
+     * The way-back card as Arrange opens (review of #3343): it has no band on Home and gets one in Arrange, so it is taller there.
+     * Where it stood: above the top of the screen (`aboveTop`), above the card Arrange opened from (`aboveFrom`: the card a hold
+     * carries on). The band's first measure moves the view down by what it adds when the card stood above the place kept. Null:
+     * no way-back card drawn as Arrange opened, or its band already measured.
+     */
+    const wayBackKeep = useRef<{ aboveTop: boolean; aboveFrom: boolean } | null>(null);
+    /** The way-back card's id while it is drawn (it decides whether it is up), set at each render. */
+    const wayBackId = useRef<string | null>(null);
+    /** The scroll last asked for while Arrange opens or closes, until the list says where it is (onScroll). */
+    const askedY = useRef<number | null>(null);
+    /** Moves the view by `dp` with what came or went above the place kept: from the last move asked for, if the list has not yet said. */
+    const moveView = useCallback((dp: number) => {
+        if (!dp) return;
+        const y = Math.max(0, (askedY.current ?? scrollY.current) + dp);
+        askedY.current = y;
+        scrollRef.current?.scrollTo({ y, animated: false });
+    }, []);
     const startArrange = useCallback((from?: string) => {
         arrangeFrom.current = from ?? null;
         keepPlace.current = true;
+        askedY.current = null;
+        const wb = wayBackId.current;
+        const wbY = wb ? cardY.current.get(wb) : undefined;
+        const fromY = from ? cardY.current.get(from) : undefined;
+        wayBackKeep.current = wb && wbY !== undefined
+            ? { aboveTop: listY.current + wbY < scrollY.current, aboveFrom: fromY !== undefined && wbY < fromY }
+            : null;
         setArranging(true);
         AccessibilityInfo.announceForAccessibility(t(ARRANGE_WORDS.openedDrag));
     }, []);
@@ -424,17 +533,35 @@ export default function HomeScreen() {
     }), [bandVersion, updateFab]);
     const onScroll = useCallback((e: NativeSyntheticEvent<NativeScrollEvent>) => {
         scrollY.current = e.nativeEvent.contentOffset.y;
+        askedY.current = null;
         updateFab();
     }, [updateFab]);
+    // Arrange keeps the member's place (§2.1; review of #3343). What it puts above the cards is the bar (above the list) and
+    // the way-back card's band (inside its own frame); the once card stays, quiet, and the way-back card stays held while the
+    // once card holds it, so nothing else comes or goes. Opening, the view moves down by each that lands above the place kept;
+    // leaving, up by each that goes. The place kept: the top of the screen, or the card a hold on Home carries on.
     // The bar's height with its gap, once, when Arrange opens (startArrange): a view scrolled down moves down with the cards.
     // A card the hold on Home lifted stays under the finger even from the top of the list: the view moves with it.
     const carrying = useRef(false);
+    /** The bar's height as last measured, and the way-back card's band's addition: what goes from above the cards at the end. */
+    const barDp = useRef(0);
+    const wayBackBandDp = useRef(0);
     const onArrangeBar = useCallback((dp: number) => {
+        barDp.current = dp;
         if (!keepPlace.current) return;
         keepPlace.current = false;
         // `scrollY` is left to onScroll: where the list can't scroll that far, it says where the list really is.
-        if (scrollY.current > 0 || carrying.current) scrollRef.current?.scrollTo({ y: scrollY.current + dp, animated: false });
-    }, []);
+        if (scrollY.current > 0 || carrying.current) moveView(dp);
+    }, [moveView]);
+    // The band sits in the card's frame over its top padding (`marginTop: -HOME_CARD_PADDING_DP`): the card grows by the rest.
+    const onWayBackBand = useCallback((height: number) => {
+        const dp = Math.max(0, height - HOME_CARD_PADDING_DP);
+        wayBackBandDp.current = dp;
+        const keep = wayBackKeep.current;
+        if (!keep) return;
+        wayBackKeep.current = null;
+        if (carrying.current ? keep.aboveFrom : keep.aboveTop) moveView(dp);
+    }, [moveView]);
 
     // ── The reveal and the hint (§6.2): once per account, never again ──
     const reveal = useRef(new Animated.Value(1)).current;
@@ -678,7 +805,8 @@ export default function HomeScreen() {
             }
             if (member) void maybeReveal(whose);
             if (member && read.stored.answer.features.door === 'admins') {
-                void cachedNodeRole(u, id).then(r => { if (stillOnPhone(whose) && identityRef.current?.publicKey === id.publicKey) setRole(r.role); });
+                // Kept for the landing (`readLanding`): a role is something to lose, for the way-back card's schedule.
+                roleRead.current = cachedNodeRole(u, id).then(r => { if (stillOnPhone(whose) && identityRef.current?.publicKey === id.publicKey) setRole(r.role); }).catch(() => undefined);
             }
             // The knocks this phone sent, on the global node (where a member asks a local community to let them in).
             if (member && read.stored.answer.profile === 'global') {
@@ -714,6 +842,23 @@ export default function HomeScreen() {
     const refreshRef = useRef(refresh);
     refreshRef.current = refresh;
 
+    /**
+     * A landing: Home in front again, the app back while it is, another account. Each counts once (`landing`), and its own
+     * read of Home ends at `answeredLanding === landing`: the node's answer drawn (or none to be had) with the role it sends
+     * for. Home's notifications card is decided only then (slice N3, review of #3348): never on the answer kept from before,
+     * which the way-back card's schedule may read otherwise (first Beans, a new deal or role while away).
+     */
+    const landingRef = useRef(0);
+    const [landing, setLanding] = useState(0);
+    const [answeredLanding, setAnsweredLanding] = useState(-1);
+    const readLanding = useCallback(() => {
+        const seq = ++landingRef.current;
+        setLanding(seq);
+        void refreshRef.current('focus').then(() => roleRead.current).catch(() => undefined)
+            .finally(() => { if (seq === landingRef.current) setAnsweredLanding(seq); });
+    }, []);
+    const answerFresh = answeredLanding === landing;
+
     /** Home is the screen shown (not covered by another one): the Find card asks its communities nothing while it is not. */
     const [homeShown, setHomeShown] = useState(true);
 
@@ -721,7 +866,7 @@ export default function HomeScreen() {
     useFocusEffect(useCallback(() => {
         focused.current = true;
         setHomeShown(true);
-        void refreshRef.current('focus');
+        readLanding();
         const poll = setInterval(() => { if (AppState.currentState === 'active') void refreshRef.current('poll'); }, HOME_SAFETY_POLL_MS);
         return () => {
             focused.current = false;
@@ -736,7 +881,7 @@ export default function HomeScreen() {
             visitCancelled.current = [];
             dropKnocks(gone);
         };
-    }, [dropKnocks]));
+    }, [dropKnocks, readLanding]));
 
     // The app coming back while Home is in front, and the doorbells that matter to Home (one read after a burst): its
     // member's own group invitations among them, which Needs you lists. A bell that reached every phone near it at once
@@ -749,7 +894,7 @@ export default function HomeScreen() {
         }, HOME_DOORBELL_SETTLE_MS, undefined, data => isHomeDoorbellFor(data, meRef.current), homeCrowdFor(() => meRef.current));
         const ws = DeviceEventEmitter.addListener('ws_activity', (data: unknown) => { if (focused.current) bell.ring(data); });
         const app = AppState.addEventListener('change', st => {
-            if (st === 'active' && focused.current) void refreshRef.current('focus');
+            if (st === 'active' && focused.current) readLanding();
             // The app going to the background puts a carried card back, nothing saved (the drag).
             if (st !== 'active') dragCancel.current();
         });
@@ -777,8 +922,8 @@ export default function HomeScreen() {
         tipsRef.current = null;
         setTips(null);
         setStatus('loading');
-        if (focused.current) void refreshRef.current('focus');
-    }, [identity?.publicKey]);
+        if (focused.current) readLanding();
+    }, [identity?.publicKey, readLanding]);
 
     const onPull = useCallback(async () => {
         setRefreshing(true);
@@ -988,10 +1133,10 @@ export default function HomeScreen() {
         else if (step === 'words') router.push({ pathname: '/(tabs)/settings', params: { section: 'protection' } });
         // Hear when someone answers you: the line is the reason, the tap brings the phone's own question (§2.4, §2.5).
         else if (step === 'notify') {
-            void turnOnNotifications(identityRef.current?.publicKey).catch(() => 'declined' as const).then(() => readNotify());
+            void notifyAsk(() => turnOnNotifications(identityRef.current?.publicKey).catch(() => 'declined' as const).then(() => readNotify()));
         }
         else router.push({ pathname: '/(tabs)/people', params: { view: 'invites' } });
-    }, [openTune, readNotify]);
+    }, [openTune, readNotify, notifyAsk]);
 
     // Welcome's "Say hello ›" (DESIGN-home-default-fable.md §2.3): the chat with whoever's invite brought them, as a
     // profile's Message opens it (the first message's notifications ask is made there, once in all).
@@ -1034,6 +1179,12 @@ export default function HomeScreen() {
 
     // ── What to draw ──
     const answer = stored?.answer ?? null;
+    // The community whose answer is drawn: its pictures are paths on it. Not `url`, which a visitor's read moves before its answer lands.
+    const answeredBy = stored?.url ?? null;
+    // The once card is a member's: Home with its answer, and an account (looking around has none to ask for).
+    const onceMayNow = !!answer && !!identity && !lookingAround;
+    onceMay.current = onceMayNow;
+    useEffect(() => { if (onceMayNow) void readNotify(); }, [onceMayNow, readNotify]);
     const now = Date.now();
     const needsEntries = answer ? mergeNeeds(answer.cards.needs?.items, local, now, answer.features) : [];
     const hasOpenKnock = knocks.some(k => !k.cancelledAt && knockStillAnswerable(k, now));
@@ -1042,7 +1193,21 @@ export default function HomeScreen() {
     // Tips: the node's list, from the answer in hand; the card only once the record is read, and never advanced here.
     const tipsList = answer ? tipsFor(answer, role) : [];
     const tipsView = tips && answer?.me ? tipNow(tips, tipsList, localDay()).view : null;
-    const drawn = answer ? cardsToDraw(answer, shown, { interests, tuneOpen, safetyUp, needs: needsEntries.length, role, knocked, hasOpenKnock, hasOpenWatch, now, tipsUp: !!tipsView, place, tourOver, tourOpen, notify }) : [];
+    // The welcome mark read for this account: else no tile yet. Read, it hides BeanPool's part only where another community drew it first.
+    const markRead = !!identity && welcomeMark?.pk === identity.publicKey;
+    const welcomeElsewhere = !markRead || (!!url && welcomePartElsewhere(welcomeMark!.mark, url));
+    const welcomeCtx = { tourOver, tourOpen, now, welcomeElsewhere };
+    const welcomeShape = answer ? welcomeShapeFor(answer, welcomeCtx) : null;
+    const drawn = answer ? cardsToDraw(answer, shown, { interests, tuneOpen, safetyUp, needs: needsEntries.length, role, knocked, hasOpenKnock, hasOpenWatch, now, tipsUp: !!tipsView, place, tourOver, tourOpen, notify, welcomeElsewhere }) : [];
+    const welcomeDrawnHere = drawn.some(c => c.type === 'start');
+    // The tile drawn here: the mark names this community, once, for the first community only.
+    useEffect(() => {
+        const pk = identity?.publicKey;
+        if (!welcomeDrawnHere || !pk || !url || !markRead || welcomeMark?.mark) return;
+        void markWelcomePart(homeAccount(pk), url).then(mark => {
+            if (identityRef.current?.publicKey === pk) setWelcomeMark({ pk, mark });
+        });
+    }, [welcomeDrawnHere, identity?.publicKey, url, markRead, welcomeMark]);
     // Find your community's pin (the global node: a member's first 30 days, then while a knock or watch is open): no "…", no move, at the top.
     const pins = currentPins(answer, now);
     const interestsUp = drawn.some(c => c.type === 'interests');
@@ -1083,6 +1248,11 @@ export default function HomeScreen() {
     // Arrange (DESIGN-home-arrange-in-place-fable.md §2): Home itself. The drawn cards move; the rest of the list that this node
     // can show, with nothing to show now, are the strip's rows and keep their saved places.
     const arrangeOn = arranging && tailor && !!answer;
+    // The way-back card waits while the once card is up, and for the rest of a landing it was up on (amend2 §7). The same in
+    // Arrange, where the once card stays drawn: opening Arrange never brings the way-back card into the list under a card the
+    // member is looking at or carrying (review of #3343). It waits for the next landing, as on Home, and moves then.
+    const wayBackHeld = !once || once.held;
+    useEffect(() => { if (wayBackHeld) { setSafetyUp(false); setWayBackSettledFor(null); } }, [wayBackHeld]);
     const movable = arrangeOn ? drawn.filter(c => canMoveCard(c.type, pins)) : [];
     // What a drag places among (slice A4): the drawn cards that move and stand on the list, the places `moveCardTo` counts.
     // Worked out on Home too, so the hold that opens Arrange can carry its card on at once.
@@ -1132,7 +1302,7 @@ export default function HomeScreen() {
     const idle = arrangeOn && answer ? arrangeCards(ordered, drawn, type => cardOnNode(type, answer, role), pins).filter(c => !drawn.some(d => d.id === c.id) && !isArrivingCard(shown, c.id)) : [];
     const tipsAllSeen = !!tips && !tips.dismissedAt && tipsList.length > 0 && allTipsSeen(tips, tipsList);
     const picker = answer && tailor && addOpen
-        ? pickerGroups(answer, shown, role, pins, tipsAllSeen ? { tips: TIPS_ALL_SEEN } : {}, welcomeUp(answer, { tourOver, tourOpen, now }) ? [] : ['start'])
+        ? pickerGroups(answer, shown, role, pins, tipsAllSeen ? { tips: TIPS_ALL_SEEN } : {}, welcomeUp(answer, welcomeCtx) ? [] : ['start'])
         : null;
 
     // ── The tour's Home side (DESIGN-getting-started-fable.md §2–§3) ──
@@ -1184,6 +1354,12 @@ export default function HomeScreen() {
     useEffect(() => () => lendTourHome(null), []);
     // Another account on the phone: this one's tour words go; a tour part way here is read again whenever the bar closes.
     useEffect(() => { setTourOver(false); setTourOpen(false); }, [identity?.publicKey]);
+    // The welcome mark, read once per account on the phone (utils/welcome-part.ts).
+    useEffect(() => {
+        const pk = identity?.publicKey;
+        if (!pk) return;
+        void loadWelcomePart(pk).then(mark => { if (identityRef.current?.publicKey === pk) setWelcomeMark({ pk, mark }); });
+    }, [identity?.publicKey]);
     useEffect(() => {
         const pk = identity?.publicKey;
         if (!pk || tourRun) return;
@@ -1282,7 +1458,9 @@ export default function HomeScreen() {
                 return frame(<NeedsBody entries={needsEntries} colors={colors} onOpen={openNeeds} />, { accent: hasAccent, hue: hasAccent ? 'amber' : 'sage' });
             }
             case 'safety':
-                // Its own card (the two-doors design's): it says when it is up, and keeps its own ✕ and schedule.
+                // Its own card (the two-doors design's): it says when it is up, and keeps its own ✕ and schedule. Never on one
+                // landing with Home's once card: that goes first, and this takes the next landing (amend2 §7).
+                if (wayBackHeld) return null;
                 return (
                     <OneWayBackCard
                         place="landing"
@@ -1291,9 +1469,15 @@ export default function HomeScreen() {
                         accountDismissedAt={layout?.dismissed.safety ?? null}
                         onDismiss={at => changeLayout(dismissSafety(layoutRef.current, at))}
                         onUp={setSafetyUp}
+                        settleFor={answerFresh ? landing : null}
+                        onSettled={setWayBackSettledFor}
+                        // What there is to lose here, for the card's schedule (core way-back-schedule.ts, slice B1): the
+                        // balance in Home's answer, an open deal, a role in the community. Your Beans and Your deals are
+                        // asked with this card whether or not they are on Home (core WAY_BACK_ASKS; review of #3341).
+                        toLose={{ balance_c: answer.cards.beans?.balance_c ?? null, holds: (answer.cards.deals?.open ?? 0) > 0 || role === 'owner' || role === 'admin' || role === 'moderator' }}
                         onActionsAt={at => band.report('safety:actions', at)}
                         // It has no band on Home; in Arrange it gets one across the top of its own frame, and goes quiet under it.
-                        band={arrange && drawn.some(d => d.id === id) ? <ArrangeBandRow id={id} caption={caption} hue={hue} colors={colors} arrange={arrange} style={{ marginTop: -HOME_CARD_PADDING_DP }} onLift={liftInArrange(id)} /> : undefined}
+                        band={arrange && drawn.some(d => d.id === id) ? <ArrangeBandRow id={id} caption={caption} hue={hue} colors={colors} arrange={arrange} style={{ marginTop: -HOME_CARD_PADDING_DP }} onLift={liftInArrange(id)} onLayout={e => onWayBackBand(e.nativeEvent.layout.height)} /> : undefined}
                     />
                 );
             case 'find': {
@@ -1306,31 +1490,33 @@ export default function HomeScreen() {
             case 'steps': {
                 if (!c.steps) return null;
                 const steps = firstSteps(answer, { interests, role, knocked, notify });
-                return frame(<StepsBody left={steps.left} count={steps.count} note={steps.note} colors={colors} onStep={onStep} />);
+                return frame(<StepsBody lines={steps.lines} left={steps.left} count={steps.count} note={steps.note} colors={colors} onStep={onStep} />);
             }
             case 'start': {
-                // The same rule the tab layout builds the running tour from: the Ledger step is in whenever its tab shows (the showcase included).
+                // The WELCOME TO BEANPOOL! tile (DESIGN-onboarding-home-landing-fable.md §4.1, slice S5): its own look, no card
+                // band, not arrangeable; full for seven days, then one band. The same rule the tab layout builds the running tour
+                // from: the Ledger step is in whenever its tab shows (the showcase included).
+                if (!welcomeShape) return null;
                 const total = tourSteps('phone', { global: answer.profile === 'global', beans: !hiddenTabsFor(answer.features).includes('ledger') }).length;
+                // Whose invite brought them, or "You're the first one here.": the community's welcome card under it (slice S7).
                 const welcome = welcomeFacts(answer);
-                const inviter = welcome.inviter;
-                return frame(
-                    <WelcomeBody
+                return (
+                    <WelcomeTile
+                        shape={welcomeShape}
                         place={welcome.place}
-                        inviter={inviter?.name ?? null}
-                        firstHere={welcome.firstHere}
-                        tourLabel={tourProgress ? startCardButton(tourProgress, total) : t('Take the tour ›')}
+                        lines={welcomeTileLines({ profile: String(answer.profile), beans: showsBeans })}
+                        tourLabel={tourProgress && tourProgress.step > 0 ? startCardButton(tourProgress, total) : t(WELCOME_TILE_WORDS.tour)}
                         colors={colors}
-                        onSayHello={() => { if (inviter) void sayHello(inviter.key); }}
-                        onInvite={invitesForReader(answer.features, role) ? () => router.push({ pathname: '/(tabs)/people', params: { view: 'invites' } }) : undefined}
                         onTour={() => {
                             const pk = identityRef.current?.publicKey;
                             if (pk) startTour(pk, resumeStep(tourProgress, total));
                         }}
-                        onNotNow={() => { closeTour(); void tourEnd('skipped'); }}
-                    />,
+                        // Got it (and the band's ×) writes the tour record 'skipped': the record 1.4.7's Not now writes.
+                        onGotIt={() => { closeTour(); void tourEnd('skipped'); }}
+                    />
                 );
             }
-            case 'interests': return frame(<InterestsBody interests={interests} colors={colors} onToggle={toggleInterest} askedPush={askedPushOn(answer?.features)} />);
+            case 'interests': return frame(<InterestsBody interests={interests} colors={colors} onToggle={toggleInterest} askedPush={askedPushOn(answer?.features)} phone={phone} showing={inFront} />);
             case 'tips': return tipsView ? frame(
                 <TipsBody
                     view={tipsView}
@@ -1348,7 +1534,7 @@ export default function HomeScreen() {
                 <MarketBody
                     items={marketInOrder(c.market.items, interests, profile, normalizeCategory)}
                     examples={!!c.market.examples}
-                    nodeUrl={url}
+                    nodeUrl={answeredBy}
                     showsBeans={showsBeans}
                     colors={colors}
                     onSeeAll={() => router.navigate('/(tabs)/market')}
@@ -1367,7 +1553,7 @@ export default function HomeScreen() {
             case 'asked': return c.asked ? frame(
                 <AskedBody
                     items={starredFirst(c.asked.items, i => i.category, interests, normalizeCategory)}
-                    nodeUrl={url}
+                    nodeUrl={answeredBy}
                     showsBeans={showsBeans}
                     colors={colors}
                     now={now}
@@ -1381,11 +1567,13 @@ export default function HomeScreen() {
                 return frame(
                     <LearnBody
                         lines={lines}
+                        nodeUrl={answeredBy}
                         community={c.community?.name ?? ''}
                         colors={colors}
                         now={now}
                         onOpen={postId => router.push({ pathname: '/post/[id]', params: { id: postId, kind: 'knowledge' } })}
                         onSeeAll={() => router.push('/learn')}
+                        onToCheck={() => router.push('/learn/check')}
                         onAddFirst={() => router.push('/learn/new')}
                         onKeep={tailor && isArrivingCard(shown, id) ? () => changeLayout(keepCard(layoutRef.current, id, Date.now())) : undefined}
                     />,
@@ -1399,7 +1587,7 @@ export default function HomeScreen() {
             case 'decide': return c.decide ? frame(<DecideBody card={c.decide} features={answer.features} colors={colors} now={now} />) : null;
             case 'groups': return c.groups ? frame(<GroupsBody card={c.groups} colors={colors} />) : null;
             case 'joined': return c.joined ? frame(<JoinedBody card={c.joined} profile={profile} colors={colors} />) : null;
-            case 'pulse': return c.pulse ? frame(<PulseBody card={{ items: starredFirst(c.pulse.items, i => i.category, interests, normalizeCategory) }} nodeUrl={url} colors={colors} />) : null;
+            case 'pulse': return c.pulse ? frame(<PulseBody card={{ items: starredFirst(c.pulse.items, i => i.category, interests, normalizeCategory) }} nodeUrl={answeredBy} colors={colors} />) : null;
             case 'beans': return c.beans ? frame(<BeansBody card={c.beans} colors={colors} />) : null;
             case 'notices': return c.notices ? frame(<NoticesBody card={c.notices} colors={colors} onOpen={openNotice} />) : null;
             case 'invite': return frame(<InviteBody colors={colors} />);
@@ -1407,7 +1595,7 @@ export default function HomeScreen() {
                 <SearchBody
                     settings={inst.settings}
                     card={searchCardFor(answer, inst)}
-                    nodeUrl={url}
+                    nodeUrl={answeredBy}
                     showsBeans={showsBeans}
                     colors={colors}
                     onMore={q => router.navigate({ pathname: '/(tabs)/market', params: { q } })}
@@ -1444,6 +1632,7 @@ export default function HomeScreen() {
                     onArrange={tailor ? () => startArrange() : undefined}
                     arrangeRef={arrangeLink}
                     onLearn={() => router.push('/learn')}
+                    welcomeAgain={welcomeAgain}
                 />,
             );
             case 'tools': {
@@ -1471,12 +1660,80 @@ export default function HomeScreen() {
     // Each card in the member's order: the drawn ones, and the "one way back" card while it may be up (it decides).
     const list = ordered.filter(c => drawn.some(d => d.id === c.id) || (c.type === 'safety' && !!answer));
     const firstDrawn = list.find(c => c.type !== 'safety' || safetyUp);
+    wayBackId.current = safetyUp && !wayBackHeld ? list.find(c => c.type === 'safety')?.id ?? null : null;
+    // Home's card while something is live (slice N3), in the once card's slot. Decided only once the once card is decided and
+    // neither up nor holding this landing, this landing's own answer of Home is in (`answerFresh`: never the one kept from
+    // before), and the way-back card (where Home lists it) has finished its newest read on that answer and is not up: one
+    // card at a time, and never one drawn for a moment and then gone (review of #3348). The way-back card wins the slot: it
+    // comes on its own few days, and this card may otherwise stay for weeks. What is live: Home's answer (open deals, events
+    // answered) and the phone's own posts and chats; nothing new is asked of the node.
+    const wayBackListed = list.some(c => c.type === 'safety');
+    // A definite no, which takes the slot at once, from a card already drawn too: the once card up or holding this landing,
+    // the way-back card up, no answer or account to decide on.
+    const homeBlocked = !onceMayNow || !once || once.up || once.held || safetyUp;
+    const homeMay = !homeBlocked && answerFresh && (!wayBackListed || wayBackSettledFor === landing);
+    // A card already drawn stays while a re-read of the same account is out (the app back while Home is in front, Home landed
+    // on again: review of #3348 at 4b9716b3), so the cards under it never jump up and back. It goes only on a definite answer:
+    // the no above, another account, the phone's answer changed (back from its settings with notifications on), or the fresh
+    // read's own decision (nothing live any more). A card not drawn yet still waits for `homeMay`.
+    const homeCardLive = homeLive && !homeBlocked && homeLive.key === identity?.publicKey && homeLive.at === url && (homeMay || samePhoneAnswer(homeLive.phone, phone)) ? homeLive.live : null;
+    const homeLiveAnswer = homeNotifyLive(answer);
+    const homeLiveRef = useRef(homeLiveAnswer);
+    homeLiveRef.current = homeLiveAnswer;
+    const phoneRef = useRef(phone);
+    phoneRef.current = phone;
+    // The community the card was decided for: kept only on that community's Home, never carried to another the same
+    // account switches to (review of #3348 at 9fbee4a5: "You're going to Repair café." on a Home without that event).
+    const urlRef = useRef(url);
+    urlRef.current = url;
+    const homeLiveKey = `${homeLiveAnswer.deals ?? ''}|${(homeLiveAnswer.events ?? []).map(e => `${e.id}:${e.rsvp ?? ''}:${e.endsAt ?? e.startsAt}`).join(',')}`;
+    useEffect(() => {
+        const key = identityRef.current?.publicKey;
+        if (!homeMay) return;
+        if (!key) { setHomeLive(null); return; }
+        let current = true;
+        const decidedAt = urlRef.current;
+        void (async () => {
+            const at = Date.now();
+            const [listings, waitingAt] = await Promise.all([getMyPosts(key).catch(() => []), getMyLinesWaiting(key, at)]);
+            const live = notifyLive({ ...homeLiveRef.current, listings, waitingAt, now: at });
+            // `still`: withdrawn before it is drawn (the way-back card came up, a new landing, a newer decision), it takes no day.
+            const shows = live !== null && current && await offerHomeCard({ live: true, wayBack: false, still: () => current });
+            // The phone's answer it was decided on: any change to it moves `notifyLanding`, so a decision still current had this one.
+            if (current) setHomeLive(shows && live ? { key, at: decidedAt, live, phone: phoneRef.current } : null);
+        })().catch(() => { if (current) setHomeLive(null); });
+        return () => { current = false; };
+    }, [homeMay, notifyLanding, homeLiveKey]);
+    // Gone for good once nothing keeps it: the same answer coming back later never draws it again undecided.
+    const homeKept = homeCardLive !== null;
+    useEffect(() => { if (!homeMay && !homeKept) setHomeLive(null); }, [homeMay, homeKept]);
+    // Leaving Arrange (Done, Back, leaving Home, whatever ends it): the bar goes from above the cards, and the way-back card's
+    // band from its top, so a view scrolled down goes up by each that stood above the top of the screen, and the card the
+    // member was looking at stays where it was (review of #3343). At the top of the list nothing is kept, as on opening. Read
+    // before the list lays out again: the places are still Arrange's.
+    const wasArranging = useRef(false);
+    useLayoutEffect(() => {
+        if (arrangeOn) { wasArranging.current = true; return; }
+        if (!wasArranging.current) return;
+        wasArranging.current = false;
+        keepPlace.current = false;
+        wayBackKeep.current = null;
+        askedY.current = null;
+        const wb = wayBackId.current;
+        const wbY = wb ? cardY.current.get(wb) : undefined;
+        const band = wbY !== undefined && listY.current + wbY < scrollY.current ? wayBackBandDp.current : 0;
+        const bar = barDp.current;
+        barDp.current = 0;
+        wayBackBandDp.current = 0;
+        if (scrollY.current > 0) moveView(-(bar + band));
+    }, [arrangeOn, moveView]);
     // Where Beans are previewed, the Your Beans card (design §1 row 1): no API, the Ledger's example behind its link. It
     // sits under First steps while that is up, else under the first card, and only its own "Hide this card" puts it away:
     // First steps done, removed or out of its days leaves it. While Getting started is up for a tour not yet ended it waits,
     // as the five do: a newcomer's Home is that card alone, and the tour's Ledger step is the example's way in
     // (DESIGN-getting-started-fable.md §0, pick 10).
-    const touring = drawn.some(c => c.type === 'start');
+    // The tile folded to its band (day 8 on) no longer holds the preview back.
+    const touring = drawn.some(c => c.type === 'start') && welcomeShape === 'full';
     const beansPreviewCard = !!answer && !touring && homeBeansPreview(answer);
     const beansCardUnder = beansPreviewCard ? (list.find(c => c.type === 'steps') ?? firstDrawn)?.id ?? null : null;
 
@@ -1501,6 +1758,7 @@ export default function HomeScreen() {
             testID={`home-slot-${c.id}`}
         >
             {card(c)}
+            {c.id === communityWelcomeAfter && communityWelcome}
             {hint && tailor && c.id === firstDrawn?.id && (
                 <View style={[st.hint, { borderColor: colors.accent.border, backgroundColor: colors.accent.tint }]} testID="home-hint">
                     <Text style={[st.hintText, { color: colors.text.body }]}>{t(LINES.hint)}</Text>
@@ -1517,6 +1775,33 @@ export default function HomeScreen() {
     // The list as drawn: in the member's order, or, while a card is carried, with it at the place it would land (the preview
     // is the truth: what is drawn is what a drop saves).
     const listCards = list.filter(c => c.type !== 'community');
+    // The community's own welcome (DESIGN-onboarding-home-landing-fable.md §4.1 item 2, slice S7): under BeanPool's tile, or
+    // where the tile would stand (under Needs you and a pinned Find your community); not arrangeable, it leaves by its ×. Drawn
+    // once this account's once-per-phone mark is read, as the tile is, so it never stands on top and then jumps under the tile.
+    const communityWelcomeAt = shown?.dismissed?.[COMMUNITY_WELCOME_DISMISSED_KEY] ?? null;
+    const communityWelcome = answer && markRead ? (
+        <CommunityWelcomeCard
+            answer={answer}
+            role={role}
+            dismissedAt={communityWelcomeAt}
+            now={now}
+            nodeUrl={url}
+            identity={identity}
+            colors={colors}
+            quiet={arrangeOn}
+            onPutAway={() => changeLayout(dismissCommunityWelcome(layoutRef.current, Date.now()))}
+            onSayHello={key => { void sayHello(key); }}
+            onInvite={invitesForReader(answer.features, role) ? () => router.push({ pathname: '/(tabs)/people', params: { view: 'invites' } }) : undefined}
+        />
+    ) : null;
+    const communityWelcomeAfter = listCards.find(c => c.type === 'start')?.id
+        ?? listCards.find(c => c.type === 'find' && pins.includes('find'))?.id
+        ?? listCards.find(c => c.type === 'needs')?.id
+        ?? null;
+    // "Riverside's welcome ›" on the community card: the owners' words again whenever the welcome card is not drawn (§4.2).
+    const welcomeAgainWords = answer && !communityWelcomeCard(answer, { dismissedAt: communityWelcomeAt, now }) ? communityWelcomeWords(answer) : null;
+    const welcomeAgainLine = welcomeAgainWords && answer ? communityWelcomeAgainLine(answer) : null;
+    const welcomeAgain = welcomeAgainWords && welcomeAgainLine ? <CommunityWelcomeAgain line={welcomeAgainLine} words={welcomeAgainWords} colors={colors} /> : null;
     const drawnCards = drag.lifted ? reorderIds(listCards, dragMovableIds, drag.lifted.id, drag.lifted.to) : listCards;
     const ghostCard = drag.ghost && answer ? list.find(c => c.id === drag.ghost) ?? null : null;
 
@@ -1596,8 +1881,6 @@ export default function HomeScreen() {
                     <AddressLine colors={colors} />
                     {/* The community changed where members' copies go since this account last saw it (vault rethink VR2). */}
                     {!lookingAround && <CopiesRuleCard colors={colors} />}
-                    {/* No notifications card here (DESIGN-home-default-fable.md §2.5): First steps has the line, the first post,
-                        message or ask to join asks once, and the bell's sheet says so while this phone can't buzz. */}
                     {offlineNote && (
                         <Text style={[st.offline, { color: colors.text.secondary }]} accessibilityLiveRegion="polite" testID="home-offline-note">
                             {t("Couldn't reach your community; showing what we had.")}
@@ -1617,12 +1900,40 @@ export default function HomeScreen() {
                         </Text>
                     )}
                     {empty}
+                    {/* Home's once card (slice N1h): the join's ask once, for a member already in or a restore on a new phone, at the
+                        top of Home and above the cards, so their places in the list stay as Arrange measures them. In Arrange it
+                        stays where it is, quiet like every card's inside, so the bar is all that Arrange puts above the cards and
+                        the member's place holds (review of #3343). */}
+                    {onceMayNow && once?.up && answer && (
+                        <NotifyAskCard
+                            words={notifyOnceWords({ global: answer.profile === 'global', community: answer.cards.community?.name })}
+                            colors={colors}
+                            busy={onceBusy}
+                            onTurnOn={onceTurnOn}
+                            onLater={onceLater}
+                            quiet={arrangeOn}
+                        />
+                    )}
+                    {/* Home's card while something of the member's is live (slice N3), in the once card's slot: never with it or with
+                        the way-back card (`homeCardLive`, read again here so a card that comes up hides it in the same frame), and kept
+                        through a re-read. In Arrange it stays, quiet, as the once card does, so the cards under it keep their places. */}
+                    {homeCardLive && answer && (
+                        <NotifyHomeCard
+                            words={notifyHomeWords(homeCardLive)}
+                            colors={colors}
+                            busy={homeBusy}
+                            onTurnOn={homeTurnOn}
+                            onAway={homeAway}
+                            quiet={arrangeOn}
+                        />
+                    )}
                     {/* Above the cards, not among them: the cards' places inside the list (`cardY`) are the same as on Home. */}
                     {arrangeOn && <ArrangeBar colors={colors} notOnAccount={notOnAccount ? t(LINES.notOnAccount) : null} onHeight={onArrangeBar} />}
-                    <Animated.View onLayout={e => { listY.current = e.nativeEvent.layout.y; }} style={{ opacity: reveal, transform: [{ translateY: reveal.interpolate({ inputRange: [0, 1], outputRange: [16, 0] }) }] }}>
+                    <Animated.View onLayout={e => { listY.current = e.nativeEvent.layout.y; }} testID="home-list" style={{ opacity: reveal, transform: [{ translateY: reveal.interpolate({ inputRange: [0, 1], outputRange: [16, 0] }) }] }}>
                         {/* The community card is always last (`FIXED_LAST`), so Home is these cards and then it. Each stays in its own slot of this
                             list in both states: React must not rebuild a card that Arrange only quiets (the bodies of tool cards and of Find your
                             community hold what they have read), so the community card is not moved to another parent when Arrange opens. */}
+                        {communityWelcomeAfter === null && communityWelcome}
                         {drawnCards.map(listed)}
                         {beansPreviewCard && beansCardUnder === null && <YourBeansPreviewCard colors={colors} quiet={arrangeOn} />}
                         {arrangeOn && (

@@ -2,6 +2,7 @@
 //
 // Extracted from apps/server/src/state-engine.ts.
 
+import { photoFocusList, storedPhotoFocus, type PhotoFocus } from '@beanpool/core';
 import { POLL_DAYS_DEFAULT, isLongPollDays, pollDaysAllowed, formatHundredths, isSyntheticAccount, cleanPollOtherWords, pollIsSealed, pollOtherOption, POLL_BALLOT_SEALED, POLL_OTHER_WORDS_MAX, isBeanAmount, isLendablePriceType, POST_ID_TAKEN_CODE, postRulesFor, parseReachPeers, storedFreeTags, storedPostTags, type PostReach, type AudienceScope, type PushNoticeKind, word, wordsFor, FORUM_LIMITS } from '@beanpool/core';
 import { db, writeTombstone, deletePlainRows, afterTransactionCommit, idNamesMoney, memberHasPhoto } from '../db/db.js';
 import { pollLineReportWaitsSql, takeBackPollLine } from './poll-other.js';
@@ -132,7 +133,57 @@ function storedPhotoColumns(postId: string, photos: string[], authorPublicKey?: 
     return columns;
 }
 
+/**
+ * A post's photos become `next`, in that order, stamped `now`: the one way a post's photos change after it is made, for a
+ * listing's edit (updatePost) and for a page of Local knowledge whose owner or admin takes a picture off (engine/knowledge.ts
+ * editKnowledge, DESIGN-learn-web-pictures-fable.md §9 slice 3). Inside the caller's transaction; the columns are stored
+ * already (storedPhotoColumns, or the rows the post holds now).
+ *
+ * Tombstones before caches (storage design §7): the row goes inside the transaction and the object only after it commits, so
+ * the serving route, which reads the row first, can never answer from an object whose row has gone. The keys `next` holds
+ * are excluded: an unchanged photo re-stores to the same content-addressed key (or is the very row kept), and deleting it here
+ * would delete the object the row about to be written points at. deleteStoredObjects also keeps an object any other row names.
+ */
+export function writePostPhotoRows(id: string, next: readonly PhotoColumns[], now: string): void {
+    const keeping = new Set(next.map(c => c.storage_key).filter(Boolean) as string[]);
+    const doomed = (db.prepare(`SELECT storage_key FROM post_photos WHERE post_id = ? AND storage_key IS NOT NULL`).all(id) as any[])
+        .map(r => r.storage_key as string)
+        .filter(k => !keeping.has(k));
+    // A slot the new set doesn't fill is deleted for good, so a standby is told (its import writes only the slots a copy
+    // names): without the tombstone a photo taken off a listing stayed there on the standby, and on the listing after a
+    // take-over. The slots refilled below are written again, stamped after it.
+    const dropped = db.prepare(`SELECT order_num FROM post_photos WHERE post_id = ? AND order_num >= ?`).all(id, next.length) as { order_num: number }[];
+    db.prepare(`DELETE FROM post_photos WHERE post_id = ?`).run(id);
+    for (const d of dropped) writeTombstone('post_photos', `${id}|${d.order_num}`);
+    const insertPhoto = db.prepare(
+        `INSERT INTO post_photos (post_id, photo_data, order_num, updated_at, storage_key, sha256, bytes, mime)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+    );
+    next.forEach((c, idx) => insertPhoto.run(id, c.photo_data, idx, now, c.storage_key, c.sha256, c.bytes, c.mime));
+    if (doomed.length > 0) afterTransactionCommit(() => deleteStoredObjects(db, doomed));
+}
+
 export const POST_PHOTO_FORMAT_ERROR = word('Each photo must be a JPEG, PNG or WebP image');
+
+/**
+ * `posts.photo_focus` after an edit, or `undefined` to leave it as it is. An edit that sends `photoFocus` sets it, for the
+ * photos the post will have (held as on a create). One that changes the photos without it (an app from before focus points)
+ * keeps each photo's focus with that photo: a photo handed back unchanged (`keptFrom`, its old slot) keeps its own, a new one
+ * has none. One that names neither leaves it.
+ */
+export function photoFocusOnEdit(
+    existing: ReadonlyArray<PhotoFocus | null> | null,
+    sent: unknown,
+    keptFrom: ReadonlyArray<number | null> | null,
+    photoCount: number,
+): string | null | undefined {
+    const count = Math.min(photoCount, 5);
+    if (sent !== undefined) return storedPhotoFocus(photoFocusList(sent, count));
+    if (!keptFrom) return undefined;
+    const carried = keptFrom.slice(0, count).map((slot) => (slot === null ? null : existing?.[slot] ?? null));
+    return storedPhotoFocus(carried);
+}
+
 export const POST_ID_TAKEN_ERROR = 'A new post needs an id nothing else has. Send it without one and this community makes one.';
 export const POST_ID_SHAPE_ERROR = 'A post id is up to 128 lowercase letters, digits, dots, dashes and underscores. Send it without one and this community makes one.';
 const HOLIDAY_MODE_ERROR = 'HOLIDAY_MODE: turn off holiday mode in Settings before trading.';
@@ -604,6 +655,11 @@ export function createPost(
         knowledge?: KnowledgeColumns;
         /** The photos were charged to their sender's photo budget already: a Local knowledge suggestion's, at its approval. */
         photosPaidFor?: boolean;
+        /**
+         * Each photo's focus, beside `photos` in the same order, raw: held to two numbers 0 to 1 each, a bad one that photo's
+         * none (@beanpool/core photoFocusList). An app that sends none makes the post as before: every card's own crop.
+         */
+        photoFocus?: unknown;
     },
 ): MarketplacePost | null {
     if ((type === 'knowledge') !== !!options?.knowledge) throw new Error(KNOWLEDGE_ONLY_BY_PUBLISH);
@@ -865,6 +921,8 @@ export function createPost(
     // their enterprise charges the keeper who sent the photos, as its edit and its logo do, never the enterprise.
     // A suggestion's photos, approved as a page's, were charged to their sender when sent (photosPaidFor): never twice.
     const photoColumns = storedPhotoColumns(finalId, (photos || []).slice(0, 5), options?.createdBy ?? authorPublicKey, options?.photosPaidFor ? 0 : undefined);
+    // The part of each photo its cards keep (posts.photo_focus): one per photo kept, none for a poll, which keeps no photo.
+    const photoFocus = storedPhotoFocus(photoFocusList(options?.photoFocus, photoColumns.length));
 
     // A typed tag's week is each listing's own (engine/free-tags.ts): this listing's words start theirs now, and a stamp left
     // under its id that no pass saw go is marked gone first, so it starts again too.
@@ -911,8 +969,8 @@ export function createPost(
             event_repeat, event_repeat_until, event_repeat_skips,
             lendable, lend_max_days, lend_terms, replacement_value, shop_id, created_via, tags, free_tags, shown_from_host, shown_from_post_id, shown_price, shown_takes_questions,
             knowledge_sources, knowledge_place, knowledge_lang, knowledge_checked_at,
-            units_left, lot_price_c, lot_units
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 'active', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).run(
+            units_left, lot_price_c, lot_units, photo_focus
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 'active', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).run(
             finalId, type, category, title, description, price_c, priceType, authorPublicKey, createdAt,
             repeatable ? 1 : 0, lat ?? null, lng ?? null, createdAt, searchKeywords,
             cashAlsoNeeded ? 1 : 0, reach, reachPeers, options?.createdBy ?? null,
@@ -943,6 +1001,7 @@ export function createPost(
             options?.knowledge?.lang ?? null,
             options?.knowledge?.checkedAt ?? null,
             items.units_left, items.lot_price_c, items.lot_units,
+            photoFocus,
         );
 
         if (photoColumns.length > 0) {
@@ -1403,6 +1462,7 @@ export function updatePost(broadcast: BroadcastFn, id: string, authorPublicKey: 
         delete updates.lat;
         delete updates.lng;
         delete updates.photos;
+        delete updates.photoFocus;
         delete updates.category;
         delete updates.priceType;
         delete updates.repeatable;
@@ -1564,6 +1624,8 @@ export function updatePost(broadcast: BroadcastFn, id: string, authorPublicKey: 
     const nextShop = shopOnEdit(existingPost, (updates as { shopId?: unknown }).shopId);
 
     let uploadPhotoBytes: number | undefined;
+    // Each photo of the edit's list: the slot of this post's photo it hands back unchanged (its URL), or null for a new one.
+    let keptFrom: Array<number | null> | null = null;
     if (updates.photos !== undefined && Array.isArray(updates.photos)) {
         if (existingPost.photos && existingPost.photos.length > 0 && updates.photos.length === 0) {
             throw new Error(word('Add a photo first'));
@@ -1594,14 +1656,17 @@ export function updatePost(broadcast: BroadcastFn, id: string, authorPublicKey: 
                     return data ? [[r.order_num, data] as [number, string]] : [];
                 })
         );
+        const slots: Array<number | null> = [];
         updates.photos = updates.photos.map(p => {
             const m = typeof p === 'string' ? p.match(/(?:^|[a-z][a-z0-9+.-]*:\/\/[^/\s]*)\/api\/marketplace\/posts\/([^/]+)\/photos\/(\d+)(?:\?.*)?$/i) : null;
             if (m && m[1] === id) {
                 const data = existingByOrder.get(Number(m[2]));
-                if (data) return data;
+                if (data) { slots.push(Number(m[2])); return data; }
             }
+            slots.push(null);
             return p;
         });
+        keptFrom = slots;
         validatePostPhotos(updates.photos);
     }
 
@@ -1620,7 +1685,7 @@ export function updatePost(broadcast: BroadcastFn, id: string, authorPublicKey: 
     if (updates.category !== undefined) { fields.push('category = ?'); values.push(updates.category); }
     if (updates.price_c !== undefined) { fields.push('price_c = ?'); values.push(updates.price_c); }
     if (updates.priceType !== undefined) { fields.push('price_type = ?'); values.push(updates.priceType); }
-    if (updates.repeatable !== undefined) { fields.push('repeatable = ?'); values.push(updates.repeatable ? 1 : 0); }
+    if (updates.repeatable !== undefined) { fields.push('repeatable = ?'); values.push((updates.repeatable === true || (updates.repeatable as any) === 'true') ? 1 : 0); }
     // The string "false" is truthy, so a stringified payload could never CLEAR the flag.
     // Normalise the same way the create route does.
     if (updates.cashAlsoNeeded !== undefined) { fields.push('cash_also_needed = ?'); values.push((updates.cashAlsoNeeded === true || (updates.cashAlsoNeeded as any) === 'true') ? 1 : 0); }
@@ -1711,6 +1776,9 @@ export function updatePost(broadcast: BroadcastFn, id: string, authorPublicKey: 
     const newKeywords = postSearchKeywords(newTitle, newDesc, newCat, newTags, newFreeTags);
     fields.push('search_keywords = ?');
     values.push(newKeywords);
+    const nextFocus = photoFocusOnEdit(existingPost.photoFocus ?? null, (updates as { photoFocus?: unknown }).photoFocus,
+        keptFrom, Array.isArray(updates.photos) ? updates.photos.length : (existingPost.photos?.length ?? 0));
+    if (nextFocus !== undefined) { fields.push('photo_focus = ?'); values.push(nextFocus); }
 
     values.push(id, authorPublicKey);
 
@@ -1740,29 +1808,7 @@ export function updatePost(broadcast: BroadcastFn, id: string, authorPublicKey: 
         // (Marty, 15 Oct, board card privacy-global-calls; the #1953 review's N1).
         if (hostOpenedChat) openedLine = writeEventOpenedLine(id);
 
-        if (nextPhotoColumns) {
-            // Tombstones before caches (storage design §7): the row goes inside the transaction and the
-            // object only after it commits, so the serving route — which reads the row first — can never
-            // answer from an object whose row has gone. The keys the NEW photos just took are excluded:
-            // an unchanged photo re-stores to the same content-addressed key, and deleting it here would
-            // delete the object the row about to be written points at.
-            const keeping = new Set(nextPhotoColumns.map(c => c.storage_key).filter(Boolean) as string[]);
-            const doomed = (db.prepare(`SELECT storage_key FROM post_photos WHERE post_id = ? AND storage_key IS NOT NULL`).all(id) as any[])
-                .map(r => r.storage_key as string)
-                .filter(k => !keeping.has(k));
-            // A slot the new set doesn't fill is deleted for good, so a standby is told (its import writes only the slots
-            // a copy names): without the tombstone a photo taken off a listing stayed there on the standby, and on the
-            // listing after a take-over. The slots refilled below are written again, stamped after it.
-            const dropped = db.prepare(`SELECT order_num FROM post_photos WHERE post_id = ? AND order_num >= ?`).all(id, nextPhotoColumns.length) as { order_num: number }[];
-            db.prepare(`DELETE FROM post_photos WHERE post_id = ?`).run(id);
-            for (const d of dropped) writeTombstone('post_photos', `${id}|${d.order_num}`);
-            const insertPhoto = db.prepare(
-                `INSERT INTO post_photos (post_id, photo_data, order_num, updated_at, storage_key, sha256, bytes, mime)
-                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
-            );
-            nextPhotoColumns.forEach((c, idx) => insertPhoto.run(id, c.photo_data, idx, now, c.storage_key, c.sha256, c.bytes, c.mime));
-            if (doomed.length > 0) afterTransactionCommit(() => deleteStoredObjects(db, doomed));
-        }
+        if (nextPhotoColumns) writePostPhotoRows(id, nextPhotoColumns, now);
     })();
     if (freeTagsEdited) noteFreeTagsSeen();
     if (openedLine) broadcastEventThreadMessage({ broadcast }, id, openedLine);
@@ -2665,7 +2711,8 @@ type ArchiveRow = CancelledPostRow & { status: string | null };
  *
  * Changed means its row was: an edit (saving it unchanged counts), a pause, being put back up; or a member traded on it,
  * a deal on it asked for, accepted, declined or done inside the window (its marketplace_transactions row moved), which
- * leaves the listing's own row as it was. A message about it doesn't.
+ * leaves the listing's own row as it was. A message about it doesn't. A copy its lease took off (engine/copy-lease.ts) is
+ * the one exception: that pause is no device's word, so it counts from the last one (its lease's `confirmed_at`).
  *
  * The photos go as a listing's photos always go: each row DELETEd with its `post_photos` tombstone, so a standby deletes
  * its copy too, and a pricing guide picture taken from one forgotten. Their objects are then orphans, which the image
@@ -2693,20 +2740,26 @@ export function archiveStaleListings(broadcast: BroadcastFn, push?: PushFn, nowM
     const days = profileLimits().listingArchiveDays;
     if (days === null) return run;
     const cutoff = new Date(nowMs - days * DAY_MS).toISOString();
+    // A copy the lease took off the board (engine/copy-lease.ts, `hidden_at`) counts from the older of its last change and a
+    // device's last word for it: the lease's own pause is a change (phones' sync reads updated_at) but no device's word, so it
+    // restarts nothing, and an untended copy goes 90 days after a device last spoke for it. Every other listing, a copy its
+    // author paused or a device rested among them (a resting copy is not confirmed), counts from its last change, as before.
+    const lastWord = `MIN(COALESCE(p.updated_at, p.created_at), COALESCE(CASE WHEN l.hidden_at IS NOT NULL THEN l.confirmed_at END, p.updated_at, p.created_at))`;
     const due = db.prepare(`
         SELECT p.id, p.type, p.title, p.author_pubkey, p.target_group_id, p.audience_scope, p.target_pubkey, p.assigned_to, p.status
           FROM posts p
+          LEFT JOIN copy_leases l ON l.post_id = p.id
          WHERE (p.type IN ('offer', 'need') OR p.shown_from_host IS NOT NULL)
            AND p.origin_node IS NULL
            AND p.hidden_by_reports_at IS NULL
-           AND COALESCE(p.updated_at, p.created_at) < ?
+           AND ${lastWord} < ?
            AND (COALESCE(p.status, 'active') IN ('active', 'paused')
                 OR (p.status IN ('completed', 'cancelled') AND EXISTS (SELECT 1 FROM post_photos ph WHERE ph.post_id = p.id)))
            AND NOT EXISTS (SELECT 1 FROM marketplace_transactions t WHERE t.post_id = p.id
                             AND (t.status IN ('requested', 'pending') OR COALESCE(t.updated_at, t.completed_at, t.created_at) >= ?))
            AND NOT EXISTS (SELECT 1 FROM abuse_reports r WHERE r.target_post_id = p.id AND r.status = 'pending')
            AND NOT EXISTS (SELECT 1 FROM deferred_wage_claims w WHERE w.post_id = p.id AND w.status = 'pending')
-         ORDER BY COALESCE(p.updated_at, p.created_at), p.id
+         ORDER BY ${lastWord}, p.id
          LIMIT ?`).all(cutoff, cutoff, batch + 1) as ArchiveRow[];
     run.more = due.length > batch;
 

@@ -1,15 +1,18 @@
 /**
- * Front doors S3: notification permission at the tap, never at account creation (Fable design §0, §1.9, §3.9, §7).
+ * Front doors S3: notification permission at the tap, never at account creation (Fable design §0, §1.9, §3.9, §7), as
+ * notifications amendment 2 changes it (DESIGN-notify-and-backup-asks-fable-amend2.md §6, §8, slice N1; Marty 21 Nov 2026).
  *
  * Requirements:
  * - No requestPermissionsAsync in the identity effect (app/_layout.tsx:769-772 removed).
- * - "Turn on notifications?" card at the end of How it Works and on Home until answered.
- * - Words:
- *     Title: "Turn on notifications?"
- *     Body: "So you hear when someone answers you, messages you, or asks to join. Nothing else."
- *     Buttons: "Turn on" · "Not now"
- * - Nothing asked after a restore (lands on Home; card asks only when tapped).
- * - Ask again at the first knock or message if declined, with the app's one-line reason first; never on second knock/message.
+ * - The phone's pop-up only after a tap on one of our asks.
+ * - The record keeps "Later" and the phone's "no" apart, with dates. "Not now" is a "Later": never final. An older
+ *   app's "Not now" ('declined') reads as a "Later", and nothing stored is rewritten.
+ * - First steps' line stays through a "Later" and leaves after the phone's "no".
+ * - No pop-up of ours at the first post, message or ask to join (slice N2a): a named line at the member's own act
+ *   instead (offerNamedLine, by core's rule; its own table is notify-named-lines.test.ts). Nothing after the phone's "no".
+ * - Words of the one line before the phone's settings open: "Turn on notifications?" · "Not now" · "Open Settings";
+ *   "Turn on" on the bell's line.
+ * - Nothing asked by a restore itself (it lands on Home; asks come at a tap).
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import fs from 'node:fs';
@@ -67,16 +70,28 @@ vi.mock('../../services/push-notifications', () => pushServiceMock);
 import {
     NOTIFICATION_CARD_WORDS,
     readNotificationPermissionRecord,
-    shouldShowNotificationCard,
+    writeNotificationPermissionRecord,
+    markNotificationAsk,
     turnOnNotifications,
-    declineNotifications,
-    askNotificationPermissionOnAction,
+    notificationsLater,
+    offerNamedLine,
     NOTIFICATIONS_OFF_IN_SETTINGS,
     registerWhenNotificationsAllowed,
     notificationsOffHere,
     notifyStep,
+    readOsNotificationPermission,
     type NotificationPermissionRecord,
 } from '../notification-permission';
+import { NOTIFICATION_PERMISSION_STORE_KEY } from '../storage-keys';
+import { notifyAsks } from '@beanpool/core';
+
+/** What core's rule says this phone may draw now, from its record and its own state. */
+const asksNow = async (extra: { line?: string; live?: boolean; waited?: boolean } = {}) =>
+    notifyAsks({ record: await readNotificationPermissionRecord(), phone: await readOsNotificationPermission(), now: Date.now(), ...extra });
+/** First steps' line as Home reads it today (`notifyStep`; slice N1h hides it while the once card is up). */
+const stepNow = async () => notifyStep(await readNotificationPermissionRecord(), await readOsNotificationPermission());
+/** Our record as stored, raw. */
+const stored = () => JSON.parse(mem.async.get(NOTIFICATION_PERMISSION_STORE_KEY) ?? 'null');
 
 describe('S3: notification permission at the tap, never at account creation', () => {
     beforeEach(() => {
@@ -100,15 +115,17 @@ describe('S3: notification permission at the tap, never at account creation', ()
     });
 
     describe("the card's state machine", () => {
-        it('starts in unanswered state on a fresh install and shows card until answered', async () => {
+        it('starts in unanswered state on a fresh install, and the rule lets the join or Home ask once', async () => {
             const record = await readNotificationPermissionRecord();
-            expect(record.state).toBe('unanswered');
-            expect(shouldShowNotificationCard(record, false)).toBe(true);
+            expect(record).toEqual({ state: 'unanswered', updatedAt: 0 });
+            expect(await asksNow()).toMatchObject({ join: true, once: true, bell: true });
         });
 
-        it('does not show card if OS permission was already granted', () => {
-            const record: NotificationPermissionRecord = { state: 'unanswered', updatedAt: Date.now() };
-            expect(shouldShowNotificationCard(record, true)).toBe(false);
+        it('asks nothing if OS permission was already granted', async () => {
+            notificationsMock.getPermissionsAsync.mockResolvedValue({ status: 'granted', canAskAgain: true } as any);
+            expect(await asksNow({ line: 'answer', live: true, waited: true })).toEqual({
+                join: false, once: false, line: false, home: false, fact: false, firstSteps: null, bell: false,
+            });
         });
 
         it('tapping Turn on requests permission, records granted state, and registers push token', async () => {
@@ -121,7 +138,8 @@ describe('S3: notification permission at the tap, never at account creation', ()
 
             const updated = await readNotificationPermissionRecord();
             expect(updated.state).toBe('granted');
-            expect(shouldShowNotificationCard(updated, false)).toBe(false);
+            notificationsMock.getPermissionsAsync.mockResolvedValue({ status: 'granted', canAskAgain: true } as any);
+            expect(await asksNow()).toMatchObject({ join: false, once: false, firstSteps: true });
         });
 
         it('tapping Turn on without publicKey falls back to stored identity', async () => {
@@ -133,136 +151,170 @@ describe('S3: notification permission at the tap, never at account creation', ()
             expect(pushServiceMock.registerForPushNotifications).toHaveBeenCalledWith('stored-pubkey');
         });
 
-        it('tapping Turn on when permission is denied records declined state and does not register token', async () => {
+        it("tapping Turn on when the phone says no records the phone's no with its date, and registers no token", async () => {
             notificationsMock.requestPermissionsAsync.mockResolvedValueOnce({ status: 'denied' } as any);
 
+            const before = Date.now();
             const result = await turnOnNotifications('test-pubkey');
             expect(result).toBe('declined');
             expect(notificationsMock.requestPermissionsAsync).toHaveBeenCalledTimes(1);
             expect(pushServiceMock.registerForPushNotifications).not.toHaveBeenCalled();
 
             const updated = await readNotificationPermissionRecord();
-            expect(updated.state).toBe('declined');
-            expect(shouldShowNotificationCard(updated, false)).toBe(false);
+            expect(updated.phoneNoAt).toBeGreaterThanOrEqual(before);
+            expect(updated.laterAt).toBeUndefined();
+            expect(updated.state).toBe('unanswered');
+            // Android can still ask once more (canAskAgain), but nothing of ours asks: only the bell's line and Settings stay.
+            expect(await asksNow({ line: 'answer', live: true })).toMatchObject({ join: false, once: false, line: false, home: false, firstSteps: null, bell: true });
         });
 
-        it('tapping Not now transitions to declined and hides the card', async () => {
-            await declineNotifications();
+        for (const [what, answer] of [['closes with no answer', { status: 'undetermined' }], ['fails', null]] as const) {
+            it(`the phone's pop-up ${what}: a Later, never a no`, async () => {
+                if (answer) notificationsMock.requestPermissionsAsync.mockResolvedValueOnce(answer as any);
+                else notificationsMock.requestPermissionsAsync.mockRejectedValueOnce(new Error('no answer'));
+                expect(await turnOnNotifications('test-pubkey')).toBe('unanswered');
+                const rec = await readNotificationPermissionRecord();
+                expect(rec.phoneNoAt).toBeUndefined();
+                expect(rec.laterAt).toEqual(expect.any(Number));
+                expect(notifyStep(rec, await readOsNotificationPermission())).toBe(false);
+            });
+        }
+
+        it('Later is recorded with its date, not as a no; First steps keeps its line', async () => {
+            const before = Date.now();
+            await notificationsLater();
 
             const record = await readNotificationPermissionRecord();
-            expect(record.state).toBe('declined');
-            expect(shouldShowNotificationCard(record, false)).toBe(false);
+            expect(record.state).toBe('unanswered');
+            expect(record.laterAt).toBeGreaterThanOrEqual(before);
+            expect(record.phoneNoAt).toBeUndefined();
             expect(notificationsMock.requestPermissionsAsync).not.toHaveBeenCalled();
+            expect(await stepNow()).toBe(false);
         });
 
-        it('after restore, nothing is asked automatically; the record is unanswered until a tap or a first action', async () => {
+        it('Later on the once card also puts the card away; the rest of the record is kept', async () => {
+            await writeNotificationPermissionRecord({ state: 'unanswered', updatedAt: 0, lines: ['answer'], onceAt: Date.now() - 1000 });
+            await notificationsLater(undefined, 'once');
+            const rec = await readNotificationPermissionRecord();
+            expect(rec).toMatchObject({ lines: ['answer'], onceClosedAt: rec.laterAt });
+            expect((await asksNow()).once).toBe(false);
+        });
+
+        it('after restore, nothing is asked automatically; the record is unanswered until a tap', async () => {
             // A restored account has no prior local permission record on this phone
             const record = await readNotificationPermissionRecord();
             expect(record.state).toBe('unanswered');
             expect(notificationsMock.requestPermissionsAsync).not.toHaveBeenCalled();
-            // How it Works' card would still show it (Home has none: DESIGN-home-default-fable.md §2.5).
-            expect(shouldShowNotificationCard(record, false)).toBe(true);
+            // The rule's once card is for it (drawn by slice N1h); nothing here asks by itself.
+            expect((await asksNow()).once).toBe(true);
 
-            // A tap on Turn on (How it Works, First steps' line, the bell's line) asks for permission
+            // A tap on Turn on (First steps' line, the bell's line) asks for permission
             await turnOnNotifications('restored-pubkey');
             expect(notificationsMock.requestPermissionsAsync).toHaveBeenCalledTimes(1);
-
-            const after = await readNotificationPermissionRecord();
-            expect(shouldShowNotificationCard(after, false)).toBe(false);
+            expect((await readNotificationPermissionRecord()).state).toBe('granted');
         });
 
-        // DESIGN-home-default-fable.md §2.5 (Marty's pick 3, 13 Nov 2026): after one "Not now", nothing asks again. The
-        // old rule asked once more at the first knock and the first message even after a Not now.
-        for (const action of ['post', 'message', 'knock'] as const) {
-            it(`after Not now nothing asks again: the first ${action} asks nothing`, async () => {
-                await declineNotifications();
-                const promptUser = vi.fn(async () => 'turn_on' as const);
-                const res = await askNotificationPermissionOnAction(action, 'test-pubkey', { promptUser });
-                expect(promptUser).not.toHaveBeenCalled();
+        // Amendment 2 §6 (Marty, 21 Nov 2026) reverses 13 Nov's pick 3: a "Not now" is a "Later", never final. Slice N2a: the
+        // pop-up at the first post, message and ask to join is gone; a named line at the member's own act takes its place.
+        for (const kind of ['answer', 'listing', 'join'] as const) {
+            it(`after a Later yesterday a named line still shows (${kind}), and showing it asks nothing`, async () => {
+                await writeNotificationPermissionRecord({ state: 'unanswered', updatedAt: 0, laterAt: Date.now() - 86_400_000 });
+                expect(await offerNamedLine(kind)).toBe(true);
                 expect(notificationsMock.requestPermissionsAsync).not.toHaveBeenCalled();
-                expect(res).toBe('declined');
+                expect((await import('react-native')).Alert.alert).not.toHaveBeenCalled();
+                expect(await readNotificationPermissionRecord()).toMatchObject({ lines: [kind], askKind: 'line' });
+            });
+
+            it(`after the phone's no nothing of ours asks: no named line (${kind}), nothing shown, nothing written`, async () => {
+                notificationsMock.requestPermissionsAsync.mockResolvedValueOnce({ status: 'denied' } as any);
+                await turnOnNotifications('test-pubkey');
+                notificationsMock.requestPermissionsAsync.mockClear();
+                const before = stored();
+                expect(await offerNamedLine(kind)).toBe(false);
+                expect(notificationsMock.requestPermissionsAsync).not.toHaveBeenCalled();
+                expect((await import('react-native')).Alert.alert).not.toHaveBeenCalled();
+                expect(stored()).toEqual(before);
             });
         }
 
-        // §2.5: the same pop-up at the FIRST of the first post, the first message and the first ask to join. Once in all.
-        for (const [first, ...later] of [['post', 'message', 'knock'], ['message', 'knock', 'post'], ['knock', 'post', 'message']] as const) {
-            it(`unanswered: the first ${first} asks once with the one-line reason; no later post, message or ask to join asks again`, async () => {
-                const promptUser = vi.fn(async () => 'turn_on' as const);
-                expect(await askNotificationPermissionOnAction(first, 'test-pubkey', { promptUser })).toBe('granted');
-                expect(promptUser).toHaveBeenCalledTimes(1);
-                expect(promptUser).toHaveBeenCalledWith('ask');
-                expect(notificationsMock.requestPermissionsAsync).toHaveBeenCalledTimes(1);
-                expect((await readNotificationPermissionRecord()).actionAsked).toBe(true);
-                for (const next of [...later, first]) {
-                    await askNotificationPermissionOnAction(next, 'test-pubkey', { promptUser });
-                }
-                expect(promptUser).toHaveBeenCalledTimes(1);
-            });
+        it('each kind once, and one named line a day: the second kind waits for another day', async () => {
+            expect(await offerNamedLine('answer')).toBe(true);
+            expect(await offerNamedLine('answer')).toBe(false);
+            expect(await offerNamedLine('listing')).toBe(false);
+            const rec = await readNotificationPermissionRecord();
+            await writeNotificationPermissionRecord({ ...rec, askDay: '2026-01-01' });
+            expect(await offerNamedLine('answer')).toBe(false);
+            expect(await offerNamedLine('listing')).toBe(true);
+            expect(notificationsMock.requestPermissionsAsync).not.toHaveBeenCalled();
+        });
 
-            it(`unanswered: Not now at the first ${first} is final, for every kind`, async () => {
-                const promptUser = vi.fn(async () => 'not_now' as const);
-                expect(await askNotificationPermissionOnAction(first, 'test-pubkey', { promptUser })).toBe('declined');
-                expect((await readNotificationPermissionRecord()).state).toBe('declined');
-                for (const next of [...later, first]) {
-                    expect(await askNotificationPermissionOnAction(next, 'test-pubkey', { promptUser })).toBe('declined');
-                }
-                expect(promptUser).toHaveBeenCalledTimes(1);
-                expect(notificationsMock.requestPermissionsAsync).not.toHaveBeenCalled();
-            });
-        }
+        it('two screens offering at once: one decision at a time, so only one takes the day', async () => {
+            const got = await Promise.all([offerNamedLine('answer'), offerNamedLine('join'), offerNamedLine('listing')]);
+            expect(got.filter(Boolean)).toHaveLength(1);
+            expect((await readNotificationPermissionRecord()).lines).toHaveLength(1);
+        });
 
-        it('if already granted, action never prompts user', async () => {
+        it('if already granted, no named line asks', async () => {
             await turnOnNotifications('test-pubkey');
-
-            const promptMock = vi.fn();
-            for (const action of ['post', 'message', 'knock'] as const) {
-                expect(await askNotificationPermissionOnAction(action, 'test-pubkey', { promptUser: promptMock })).toBe('granted');
-            }
-            expect(promptMock).not.toHaveBeenCalled();
+            notificationsMock.getPermissionsAsync.mockResolvedValue({ status: 'granted', canAskAgain: true } as any);
+            notificationsMock.requestPermissionsAsync.mockClear();
+            for (const kind of ['answer', 'again', 'listing', 'offer', 'join'] as const) expect(await offerNamedLine(kind)).toBe(false);
+            expect(notificationsMock.requestPermissionsAsync).not.toHaveBeenCalled();
         });
     });
 
     // #2524 deciding review, finding 2: every Android 8–12 phone, and every member who allowed the old boot prompt, has a
-    // phone that already allows notifications while this record is new (unanswered). They are never asked.
+    // phone that already allows notifications while this record is new (unanswered). They are never asked; the token is
+    // registered at start and on each return (registerWhenNotificationsAllowed, below), not at a first post or message.
     describe('the phone already allows notifications', () => {
         for (const state of ['unanswered', 'declined'] as const) {
-            for (const action of ['post', 'knock', 'message'] as const) {
-                it(`record ${state}, first ${action}: no prompt, the token is registered silently, nothing stored as declined`, async () => {
-                    if (state === 'declined') {
-                        notificationsMock.getPermissionsAsync.mockResolvedValueOnce({ status: 'undetermined' } as any);
-                        await declineNotifications();
-                    }
-                    notificationsMock.getPermissionsAsync.mockResolvedValue({ status: 'granted', canAskAgain: true } as any);
-                    const promptUser = vi.fn(async () => 'not_now' as const);
-
-                    const res = await askNotificationPermissionOnAction(action, 'test-pubkey', { promptUser });
-
-                    expect(promptUser).not.toHaveBeenCalled();
-                    expect(res).toBe('granted');
-                    expect(notificationsMock.requestPermissionsAsync).not.toHaveBeenCalled();
-                    expect(pushServiceMock.registerForPushNotifications).toHaveBeenCalledWith('test-pubkey');
-                    expect((await readNotificationPermissionRecord()).state).toBe(state);
-
-                    // Spent: the next start asks nothing and registers nothing again.
-                    pushServiceMock.registerForPushNotifications.mockClear();
-                    await askNotificationPermissionOnAction(action, 'test-pubkey', { promptUser });
-                    expect(pushServiceMock.registerForPushNotifications).not.toHaveBeenCalled();
-                    expect(promptUser).not.toHaveBeenCalled();
-                });
-            }
+            it(`record ${state}: no named line, nothing asked, the record's state not rewritten`, async () => {
+                // 'declined': an older app's record of its "Not now", as that app stored it.
+                if (state === 'declined') mem.async.set(NOTIFICATION_PERMISSION_STORE_KEY, JSON.stringify({ state: 'declined', updatedAt: 5 }));
+                notificationsMock.getPermissionsAsync.mockResolvedValue({ status: 'granted', canAskAgain: true } as any);
+                for (const kind of ['answer', 'again', 'listing', 'offer', 'join'] as const) expect(await offerNamedLine(kind)).toBe(false);
+                expect(notificationsMock.requestPermissionsAsync).not.toHaveBeenCalled();
+                expect((await readNotificationPermissionRecord()).state).toBe(state);
+            });
         }
 
-        it('Not now on the card stores nothing when the phone already allows notifications', async () => {
-            notificationsMock.getPermissionsAsync.mockResolvedValue({ status: 'granted', canAskAgain: true } as any);
-            await declineNotifications();
-            expect((await readNotificationPermissionRecord()).state).toBe('unanswered');
+        // A Later is never a no: it writes its date and nothing else, whatever the phone says.
+        for (const status of ['granted', 'denied'] as const) {
+            it(`Later stores its date and never 'declined' (phone: ${status})`, async () => {
+                notificationsMock.getPermissionsAsync.mockResolvedValue({ status, canAskAgain: true } as any);
+                await notificationsLater();
+                expect(stored()).toEqual({ state: 'unanswered', updatedAt: 0, laterAt: expect.any(Number) });
+            });
+        }
+    });
+
+    // Slice N1: no conversion code. The record keeps its key and gains fields; an older app's record is read as it is.
+    describe("the phone's record across versions", () => {
+        it("an older app's \"Not now\" reads as a Later: First steps' line comes back, and the once card is for it", async () => {
+            mem.async.set(NOTIFICATION_PERMISSION_STORE_KEY, JSON.stringify({ state: 'declined', actionAsked: false, updatedAt: 1_700_000_000_000 }));
+            const rec = await readNotificationPermissionRecord();
+            expect(rec).toEqual({ state: 'declined', updatedAt: 1_700_000_000_000 });
+            expect(notifyStep(rec, await readOsNotificationPermission())).toBe(false);
+            expect(await asksNow({ line: 'answer' })).toMatchObject({ once: true, join: true, line: true });
+            // Read, never rewritten: the stored text is the older app's.
+            expect(stored()).toEqual({ state: 'declined', actionAsked: false, updatedAt: 1_700_000_000_000 });
         });
 
-        it('Not now on the card stores declined when the phone has not allowed them', async () => {
-            notificationsMock.getPermissionsAsync.mockResolvedValue({ status: 'denied', canAskAgain: true } as any);
-            await declineNotifications();
-            expect((await readNotificationPermissionRecord()).state).toBe('declined');
+        // The old pop-up's once-in-all mark (`actionAsked`, slice N1) is read by nothing since N2a: an event keeps every field
+        // of the record and leaves that one out. Nothing reads it, so nothing moves.
+        it('an event adds its own fields and keeps the record\'s own', async () => {
+            mem.async.set(NOTIFICATION_PERMISSION_STORE_KEY, JSON.stringify({ state: 'declined', actionAsked: true, updatedAt: 5, laterAt: 4, lines: ['join'] }));
+            await markNotificationAsk({ type: 'shown', surface: 'line', line: 'answer' });
+            expect(stored()).toMatchObject({ state: 'declined', updatedAt: 5, laterAt: 4, lines: ['join', 'answer'], askKind: 'line' });
+            expect(stored()).not.toHaveProperty('actionAsked');
         });
+
+        for (const junk of ['not json', '"text"', '42', 'null', '[1,2]', '{"state":"maybe","laterAt":"soon","lines":"answer"}']) {
+            it(`unreadable or odd storage is a new record: ${junk}`, async () => {
+                mem.async.set(NOTIFICATION_PERMISSION_STORE_KEY, junk);
+                expect(await readNotificationPermissionRecord()).toEqual({ state: 'unanswered', updatedAt: 0 });
+            });
+        }
     });
 
     // #2524 deciding review, finding 3: once the phone won't show its dialog again (iOS after Don't Allow, Android 13+
@@ -274,7 +326,7 @@ describe('S3: notification permission at the tap, never at account creation', ()
             notificationsMock.requestPermissionsAsync.mockResolvedValue({ status: 'denied', canAskAgain: false } as any);
         });
 
-        it("Turn on gives the one-line reason, then opens the phone's settings; the card stays", async () => {
+        it("Turn on gives the one-line reason, then opens the phone's settings; nothing is recorded", async () => {
             const confirmSettings = vi.fn(async () => 'turn_on' as const);
             const openSettings = vi.fn(async () => {});
 
@@ -284,9 +336,11 @@ describe('S3: notification permission at the tap, never at account creation', ()
             expect(confirmSettings).toHaveBeenCalledTimes(1);
             expect(openSettings).toHaveBeenCalledTimes(1);
             expect(notificationsMock.requestPermissionsAsync).not.toHaveBeenCalled();
-            const rec = await readNotificationPermissionRecord();
-            expect(rec.state).toBe('unanswered');
-            expect(shouldShowNotificationCard(rec, false)).toBe(true);
+            expect(mem.async.has(NOTIFICATION_PERMISSION_STORE_KEY)).toBe(false);
+            // The phone said no: no ask of ours, First steps' line gone, the bell's line and the fact line stay.
+            expect(await asksNow({ live: true, waited: true })).toEqual({
+                join: false, once: false, line: false, home: false, fact: true, firstSteps: null, bell: true,
+            });
         });
 
         it('the default Turn on shows the reason in an Alert, and its Open Settings opens Linking.openSettings', async () => {
@@ -306,52 +360,48 @@ describe('S3: notification permission at the tap, never at account creation', ()
             expect((await readNotificationPermissionRecord()).state).toBe('unanswered');
         });
 
-        it('Not now at that line stores declined and opens nothing', async () => {
+        it("Not now at that line records nothing and opens nothing: the phone's no already stands", async () => {
             const openSettings = vi.fn(async () => {});
             const res = await turnOnNotifications('test-pubkey', undefined, {
                 confirmSettings: vi.fn(async () => 'not_now' as const), openSettings,
             });
-            expect(res).toBe('declined');
+            expect(res).toBe('unanswered');
             expect(openSettings).not.toHaveBeenCalled();
-            expect((await readNotificationPermissionRecord()).state).toBe('declined');
+            expect(mem.async.has(NOTIFICATION_PERMISSION_STORE_KEY)).toBe(false);
         });
 
-        it('once the phone allows them, the card goes (back from settings)', async () => {
+        it('once the phone allows them, nothing asks (back from settings)', async () => {
             await turnOnNotifications('test-pubkey', undefined, { confirmSettings: async () => 'turn_on', openSettings: async () => {} });
             notificationsMock.getPermissionsAsync.mockResolvedValue({ status: 'granted', canAskAgain: true } as any);
-            const rec = await readNotificationPermissionRecord();
-            expect(shouldShowNotificationCard(rec, true)).toBe(false);
+            expect(await asksNow({ line: 'answer', live: true, waited: true })).toEqual({
+                join: false, once: false, line: false, home: false, fact: false, firstSteps: null, bell: false,
+            });
         });
 
-        // Unanswered here (a Not now is final since DESIGN-home-default-fable.md §2.5, so a declined record is never asked):
-        // the phone's settings say off, as after iOS's Don't Allow.
-        it("first message: one prompt that says they're off in settings; its button opens the settings, with no second dialog", async () => {
-            const promptUser = vi.fn(async (_kind: 'ask' | 'settings') => 'turn_on' as const);
-            const openSettings = vi.fn(async () => {});
+        // Amendment 2 §6: after the phone's no, nothing of ours raises it, and we never put the phone's settings in front of
+        // anyone by ourselves; the bell's line opens them at the member's own tap. The old pop-up used to say "off in settings".
+        it('no named line: nothing shown, no settings opened, nothing written', async () => {
             const rn = await import('react-native');
+            for (const kind of ['answer', 'again', 'listing', 'offer', 'join'] as const) expect(await offerNamedLine(kind)).toBe(false);
+            expect(rn.Alert.alert).not.toHaveBeenCalled();
+            expect(rn.Linking.openSettings).not.toHaveBeenCalled();
+            expect(notificationsMock.requestPermissionsAsync).not.toHaveBeenCalled();
+            expect(mem.async.has(NOTIFICATION_PERMISSION_STORE_KEY)).toBe(false);
+        });
 
-            const res = await askNotificationPermissionOnAction('message', 'test-pubkey', { promptUser, openSettings });
-
-            expect(promptUser).toHaveBeenCalledTimes(1);
-            expect(promptUser).toHaveBeenCalledWith('settings');
-            expect(openSettings).toHaveBeenCalledTimes(1);
+        it("while the phone can still ask, the named line shows, and showing it shows nothing of the phone's", async () => {
+            notificationsMock.getPermissionsAsync.mockResolvedValue({ status: 'undetermined', canAskAgain: true } as any);
+            const rn = await import('react-native');
+            expect(await offerNamedLine('answer')).toBe(true);
             expect(rn.Alert.alert).not.toHaveBeenCalled();
             expect(notificationsMock.requestPermissionsAsync).not.toHaveBeenCalled();
-            // The settings opened; nothing is answered yet, and the one ask is spent.
-            expect(res).toBe('unanswered');
-            expect((await readNotificationPermissionRecord()).actionAsked).toBe(true);
-        });
-
-        it('while the phone can still ask, the first-message prompt is the plain ask', async () => {
-            notificationsMock.getPermissionsAsync.mockResolvedValue({ status: 'undetermined', canAskAgain: true } as any);
-            const promptUser = vi.fn(async (_kind: 'ask' | 'settings') => 'not_now' as const);
-            await askNotificationPermissionOnAction('message', 'test-pubkey', { promptUser });
-            expect(promptUser).toHaveBeenCalledWith('ask');
         });
     });
 
-    // #2524 deciding review, finding 4: the first message's ask lives where every DM start passes, not in each screen.
-    describe('the first-message ask covers every way a DM starts', () => {
+    // #2524 deciding review, finding 4, as slice N2a ends it: every DM start passes createConversationApi, which now asks
+    // nothing; the named line comes under the first message sent, in the chat. No screen or util raises the phone's pop-up
+    // but turnOnNotifications, which only a tap calls.
+    describe('no pop-up of ours at a first post, message or ask to join (slice N2a)', () => {
         const root = path.resolve(__dirname, '../..');
         const walk = (dir: string): string[] => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
             const p = path.join(dir, e.name);
@@ -359,22 +409,22 @@ describe('S3: notification permission at the tap, never at account creation', ()
             return /\.(ts|tsx)$/.test(e.name) ? [p] : [];
         });
         const sources = ['app', 'components', 'utils', 'services', 'tools'].flatMap((d) => walk(path.join(root, d)));
+        const read = (f: string) => fs.readFileSync(f, 'utf8');
 
-        it('createConversationApi is the only place a DM is made, and it asks before it calls the node', () => {
-            const makers = sources.filter((f) => /\/api\/messages\/conversation[`'"]/.test(fs.readFileSync(f, 'utf8')));
+        it('createConversationApi is the only place a DM is made, and it asks nothing about notifications', () => {
+            const makers = sources.filter((f) => /\/api\/messages\/conversation[`'"]/.test(read(f)));
             expect(makers.map((f) => path.relative(root, f))).toEqual(['utils/db.ts']);
-            const db = fs.readFileSync(path.join(root, 'utils/db.ts'), 'utf8');
+            const db = read(path.join(root, 'utils/db.ts'));
             const start = db.indexOf('export async function createConversationApi(');
             const body = db.slice(start, db.indexOf('\n}\n', start));
-            const ask = body.indexOf("askNotificationPermissionOnAction('message'");
-            expect(ask).toBeGreaterThan(-1);
-            expect(ask).toBeLessThan(body.indexOf('/api/messages/conversation'));
-            // Loaded lazily, so db.ts's many importers never load expo-notifications through it.
-            expect(/^import[^\n]*notification-permission/m.test(db)).toBe(false);
+            expect(body.length).toBeGreaterThan(200);
+            expect(body).not.toMatch(/import\(['"]\.\/notification-permission|askNotification|turnOnNotifications|requestPermissionsAsync/);
+            // Nor at a post: db.ts loads nothing of notifications at all.
+            expect(db).not.toMatch(/import[^\n]*notification-permission/);
         });
 
         it('every DM start in the app goes through createConversationApi', () => {
-            const starts = sources.filter((f) => /createConversationApi\('dm'/.test(fs.readFileSync(f, 'utf8')))
+            const starts = sources.filter((f) => /createConversationApi\('dm'/.test(read(f)))
                 .map((f) => path.relative(root, f)).sort();
             // The starts the deciding review counted (post/[id] has six of them).
             expect(starts).toEqual(expect.arrayContaining([
@@ -383,10 +433,27 @@ describe('S3: notification permission at the tap, never at account creation', ()
             ]));
         });
 
-        it('no screen makes its own first-message ask: it is made once, in createConversationApi', () => {
-            const screens = sources.filter((f) => f.includes(`${path.sep}app${path.sep}`)
-                && /askNotificationPermissionOnAction\('message'/.test(fs.readFileSync(f, 'utf8')));
-            expect(screens.map((f) => path.relative(root, f))).toEqual([]);
+        it('the old pop-up and its callers are gone: nothing names it, and an ask to join asks nothing before it goes', () => {
+            expect(sources.filter((f) => /askNotificationPermissionOnAction|defaultAlertPrompt|ActionPromptOptions/.test(read(f))).map((f) => path.relative(root, f))).toEqual([]);
+            for (const screen of ['app/find-community.tsx', 'app/community-card.tsx']) {
+                const src = read(path.join(root, screen));
+                const start = src.indexOf('const send = async');
+                const send = src.slice(start, src.indexOf('sendKnock(', start));
+                expect(send.length, screen).toBeGreaterThan(100);
+                expect(send, screen).not.toMatch(/otification|offer\(/);
+            }
+        });
+
+        it("only turnOnNotifications raises the phone's pop-up for notifications", () => {
+            const src = read(path.join(root, 'utils/notification-permission.ts'));
+            expect(src.match(/requestPermissionsAsync\(/g)).toHaveLength(1);
+            const turnOn = src.slice(src.indexOf('export async function turnOnNotifications('), src.indexOf('export async function notificationsLater('));
+            expect(turnOn).toContain('requestPermissionsAsync(');
+            // Contacts, the camera and the rest have their own asks at their own taps; this is about notifications only.
+            const elsewhere = sources.filter((f) => /\bnotif\w*\??\.requestPermissionsAsync\(/i.test(read(f))
+                && !f.endsWith(`${path.sep}utils${path.sep}notification-permission.ts`)
+                && !f.endsWith(`${path.sep}services${path.sep}push-notifications.ts`));
+            expect(elsewhere.map((f) => path.relative(root, f))).toEqual([]);
         });
     });
 
@@ -398,21 +465,22 @@ describe('S3: notification permission at the tap, never at account creation', ()
         const home = fs.readFileSync(path.join(root, 'app/(tabs)/index.tsx'), 'utf8');
         const bellLine = fs.readFileSync(path.join(root, 'components/NotificationsOffLine.tsx'), 'utf8');
 
-        it("How it Works' card: the title is a header; both buttons are 48 dp, busy-guarded and say so", () => {
-            expect(card).toMatch(/accessibilityRole="header">\{t\('Turn on notifications\?'\)\}/);
-            expect(card).not.toMatch(/minHeight: 4[0-4]\b/);
-            expect(card.match(/minHeight: 48/g)).toHaveLength(2);
-            expect(card.match(/disabled=\{notifBusy\}/g)).toHaveLength(2);
-            expect(card.match(/if \(notifBusy\) return;/g)).toHaveLength(2);
-            expect(card.match(/accessibilityState=\{\{ busy: notifBusy, disabled: notifBusy \}\}/g)).toHaveLength(2);
+        // How it Works left the join in slice S5 (DESIGN-onboarding-home-landing-fable.md §2: "Turn on notifications?" became
+        // First steps' "Hear when someone answers you", asked at that tap), and its card went with it: the join asks nothing.
+        it("How it Works' card left the join with How it Works: no notification card in the join, and nothing asked there", () => {
+            expect(welcome).not.toContain('testID="guide-notification-card"');
+            expect(welcome).not.toContain('setNotifVisible');
+            expect(welcome).not.toMatch(/turnOnNotifications\(|notificationsLater\(|requestPermissionsAsync/);
+            expect(card).toBe('');
         });
 
         // DESIGN-home-default-fable.md §2.5 (Marty's pick 3): no card at the top of Home; the card component is gone.
         it('Home draws no notifications card', () => {
             // No card and no card rule; the phone's own question only at First steps' tap (turnOnNotifications in onStep).
-            expect(home).not.toMatch(/NotificationPermissionCard|shouldShowNotificationCard|declineNotifications/);
+            expect(home).not.toMatch(/NotificationPermissionCard|shouldShowNotificationCard|notificationsLater|markNotificationAsk/);
             expect(home.match(/turnOnNotifications\(/g)).toHaveLength(1);
-            expect(home).toMatch(/else if \(step === 'notify'\) \{\s*void turnOnNotifications\(/);
+            // Through the one-tap guard (utils/one-ask.ts, max re-check of #3340): a double tap is one ask.
+            expect(home).toMatch(/else if \(step === 'notify'\) \{\s*void notifyAsk\(\(\) => turnOnNotifications\(/);
             expect(fs.existsSync(path.join(root, 'components/NotificationPermissionCard.tsx'))).toBe(false);
         });
 
@@ -424,20 +492,32 @@ describe('S3: notification permission at the tap, never at account creation', ()
             expect(notificationsOffHere({ available: false, granted: false, canAskAgain: false })).toBe(false);
         });
 
-        it("How it Works' card doesn't show where expo-notifications cannot load: there is nothing to turn on", () => {
-            expect(welcome).toContain('setNotifVisible(os.available && shouldShowNotificationCard(record, os.granted))');
-        });
 
-        // §2.4: First steps' line "Hear when someone answers you", from this phone alone.
-        it("First steps' notifications line: only on a phone that has to ask, ticked when allowed through it, gone after Not now", () => {
-            const os = (granted: boolean, available = true) => ({ available, granted, canAskAgain: true });
-            const rec = (state: NotificationPermissionRecord['state']): NotificationPermissionRecord => ({ state, updatedAt: 1 });
+        // §2.4: First steps' line "Hear when someone answers you", from this phone alone; amendment 2 §6: it stays through a
+        // Later and leaves after the phone's no.
+        it("First steps' notifications line: on a phone that has to ask, through a Later; ticked when allowed through it; gone after the phone's no", () => {
+            const os = (granted: boolean, available = true, canAskAgain = true) => ({ available, granted, canAskAgain });
+            const rec = (state: NotificationPermissionRecord['state'], more: Partial<NotificationPermissionRecord> = {}): NotificationPermissionRecord => ({ state, updatedAt: 1, ...more });
             expect(notifyStep(rec('unanswered'), os(false))).toBe(false);
             expect(notifyStep(rec('granted'), os(true))).toBe(true);
             // Android 8 to 12: allowed without asking, so no line at all.
             expect(notifyStep(rec('unanswered'), os(true))).toBeNull();
-            expect(notifyStep(rec('declined'), os(false))).toBeNull();
+            // A Later, and an older app's Not now: the line stays.
+            expect(notifyStep(rec('unanswered', { laterAt: 5 }), os(false))).toBe(false);
+            expect(notifyStep(rec('declined'), os(false))).toBe(false);
+            // The phone's no, recorded (Android could still ask once more) or read from the phone (an iPhone's Don't Allow).
+            expect(notifyStep(rec('unanswered', { phoneNoAt: 5 }), os(false))).toBeNull();
+            expect(notifyStep(rec('declined'), os(false, true, false))).toBeNull();
             expect(notifyStep(rec('unanswered'), os(false, false))).toBeNull();
+        });
+
+        // Amendment 2 §8: the file's own words carry the rule's new sentence, word for word, and no longer the old finality.
+        it("the file's header carries the 26 Oct rule and the 21 Nov exception, word for word", () => {
+            const src = fs.readFileSync(path.join(root, 'utils/notification-permission.ts'), 'utf8');
+            const header = src.slice(0, src.indexOf('*/')).replace(/\n \* ?/g, ' ').replace(/\s+/g, ' ');
+            expect(header).toContain('Notifications are the one exception (Marty, 21 Nov 2026). The join\'s last screen may carry one soft ask for notifications: our own screen, with the reason, a "Turn on notifications" button and a "Later" that is not final. The hard ask (the phone\'s pop-up) still comes only after the member taps that button, never by itself. Members who are already in see the same soft ask once on Home. The reason for the exception: a notification takes nothing from the phone, and it is the only way BeanPool can reach a member. This is not a pattern. Photos, camera, location, contacts and every other permission keep the rule above with no exception, and no other permission may be raised in the join.');
+            expect(header).toContain('never at install, sign-up or first launch');
+            expect(src).not.toMatch(/Not now is final|nothing asks again|Never at install, sign-up or right after an account exists/i);
         });
     });
 
@@ -481,13 +561,9 @@ describe('S3: notification permission at the tap, never at account creation', ()
     });
 
     describe('words and copy', () => {
-        it('matches the exact copy decided in design §3.9', () => {
-            expect(NOTIFICATION_CARD_WORDS.title).toBe('Turn on notifications?');
-            expect(NOTIFICATION_CARD_WORDS.body).toBe(
-                'So you hear when someone answers you, messages you, or asks to join. Nothing else.'
-            );
-            expect(NOTIFICATION_CARD_WORDS.turnOn).toBe('Turn on');
-            expect(NOTIFICATION_CARD_WORDS.notNow).toBe('Not now');
+        it("the one line before the phone's settings open, and the bell's Turn on; the pop-up's reason left with the pop-up", () => {
+            expect(NOTIFICATION_CARD_WORDS).toEqual({ title: 'Turn on notifications?', turnOn: 'Turn on', notNow: 'Not now' });
+            expect(fs.readFileSync(path.resolve(__dirname, '../notification-permission.ts'), 'utf8')).not.toContain('So you hear when someone answers you');
         });
     });
 });

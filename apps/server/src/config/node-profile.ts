@@ -52,7 +52,7 @@
  */
 import { db } from '../db/db.js';
 import { prepared, readWhileUnchanged, MAX_POST_PHOTOS } from '@beanpool/engine';
-import { askedPushSent } from '@beanpool/core';
+import { askedPushSent, newEventPushSent } from '@beanpool/core';
 import { noteTakeoverInputsChanged } from '../services/takeover-signal.js';
 import { isPrivatePreview, privatePreviewAtBoot } from './private-preview.js';
 
@@ -451,6 +451,11 @@ export interface NodeFeatures {
      *  so on the What are you into? card and show its switch (`notify_asked`) in Settings → Notifications only here: a
      *  server from before it sends no such push and refuses the key. */
     askedPush?: true;
+    /** Present, and true, only where this community tells its members when someone posts an event for all of them
+     *  (`event.new`, engine/event-new-push.ts; core newEventPushSent: a local community). The apps show its switch
+     *  (`notify_new_events`) in Settings → Notifications only here (slice NEb): a server from before it sends no such push and
+     *  refuses the key. */
+    newEventPush?: true;
     /** Present, and true, only where `knowledge` is on: the apps show Learn, and its routes answer (/api/knowledge/*). Absent
      *  (the global community, or a server from before it): no Learn, which @beanpool/core knowledgeFeatureMode reads as off. */
     knowledge?: true;
@@ -461,6 +466,11 @@ export interface NodeFeatures {
      *  engine/per-item.ts): the create and edit forms offer the unit Each only where it is (@beanpool/core perItemOffered).
      *  Present on every node from 1.4.1 (PER_ITEM_BUILT); absent on an older one, so a phone's forms offer Each only there. */
     perItem?: true;
+    /** Present, and true, only where an enterprise can take up a member's Offer priced for each one by one keeper's tap
+     *  (POST /api/treasury/:treasury/take-up; DESIGN-stall-consignment-fable.md §6, slice 1): enterprises, treasuries, deals
+     *  held in trust and Beans all on. Slice 2's apps show "Buy for {enterprise}" only where it is said. Absent (the global
+     *  community, a community with any of the four off, a server from before it): no such button. Nothing reads it in slice 1. */
+    enterpriseTakeUp?: true;
     /** True on every node of this build: it stores a voice line as one (engine/voice-lines.ts, DESIGN-cross-chat-voice-fable.md
      *  §5.4, slice V2), in a direct chat and in a locked group's. The apps offer the microphone only where it is
      *  (@beanpool/core voiceLinesOn). A node from before V2 says nothing, and stores a voice line as a text line carrying a
@@ -750,10 +760,13 @@ export function getNodeFeatures(): NodeFeatures {
         ...(s.groupGuests && s.outsideMessages ? { groupGuests: true as const } : {}),
         ...(s.shareOutside ? { shareOutside: true as const } : {}),
         ...(askedPushSent(getNodeProfile(), s.beans) ? { askedPush: true as const } : {}),
+        ...(newEventPushSent(getNodeProfile()) ? { newEventPush: true as const } : {}),
         ...(s.knowledge ? { knowledge: true as const } : {}),
         ...(s.bills ? { bills: true as const } : {}),
         // A capability of the build, as pins are: on every node from 1.4.1.
         ...(PER_ITEM_BUILT ? { perItem: true as const } : {}),
+        // And an enterprise's take-up of a member's Offer priced for each one (routes/treasury.ts): only where all it stands on is on.
+        ...(s.enterprises && s.treasuries && s.escrow && s.beans ? { enterpriseTakeUp: true as const } : {}),
         // And voice lines (engine/voice-lines.ts): every profile stores one. The apps offer the microphone only where it is said.
         voiceLines: true,
         ...(s.forum ? { forum: true as const } : {}),

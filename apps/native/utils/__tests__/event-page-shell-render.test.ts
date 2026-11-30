@@ -15,7 +15,7 @@
  * the page box and no grey host line, the counts only above zero, the boxes and buttons on the style box's numbers and the
  * event's library colours, nothing wider than the screen, and none of the old raw violets anywhere.
  */
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 vi.mock('../../components/useKeepCaretVisible', () => ({ useKeepCaretVisible: () => ({ scrollRef: { current: null }, scrollProps: {} }) }));
 import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -28,7 +28,7 @@ const themeIs = vi.hoisted(() => ({ now: 'light' as 'light' | 'dark' }));
 /** Each host's onLayout, by testID, so a case can hand the photo frame the height Yoga gave it. */
 const layouts = vi.hoisted(() => new Map<string, (e: unknown) => void>());
 /** What the page handed the carousel last (the photo opens whole, slice DP4: its onOpen). */
-const carouselSaw = vi.hoisted(() => ({ props: null as null | { photos?: string[]; onOpen?: (index: number, uri: string) => void } }));
+const carouselSaw = vi.hoisted(() => ({ props: null as null | { photos?: string[]; onOpen?: (index: number, uri: string, shown: string[]) => void } }));
 vi.mock('react-native', () => {
     const roles: Record<string, string> = { header: 'heading', button: 'button', link: 'link', checkbox: 'checkbox' };
     const flat = (style: unknown): Record<string, any> => Object.assign({}, ...[style].flat(8).filter((x) => x && typeof x === 'object'));
@@ -135,13 +135,19 @@ vi.mock('../../components/MemberAvatar', async () => {
 // The carousel as the frame hands it: the height it was given, the corners it was given.
 vi.mock('../../components/PhotoCarousel', async () => {
     const { createElement: h } = await import('react');
-    return { PhotoCarousel: (p: { height?: number; borderRadius?: number; photos?: string[]; onOpen?: (index: number, uri: string) => void }) => (carouselSaw.props = p, h('div', { 'data-testid': 'event-carousel', 'data-height': String(p.height), 'data-radius': String(p.borderRadius), 'data-style': JSON.stringify({ height: p.height }) })) };
+    return { PhotoCarousel: (p: { height?: number; borderRadius?: number; photos?: string[]; onOpen?: (index: number, uri: string, shown: string[]) => void }) => (carouselSaw.props = p, h('div', { 'data-testid': 'event-carousel', 'data-height': String(p.height), 'data-radius': String(p.borderRadius), 'data-style': JSON.stringify({ height: p.height }) })) };
 });
 vi.mock('../../components/NewEventModal', () => ({ NewEventModal: () => null }));
 
 import { MARKET_CARD_SHELL, seriesDateLabel } from '@beanpool/core';
 import { EventDetail } from '../../components/EventDetail';
 import { darkColors, lightColors } from '../../constants/colors';
+
+// A fixed clock (22 Nov 2026, a date bomb): the fixture's dates were today + 9 days, so the date lines' length moved with
+// the day and the time zone (CI runs in UTC, this Mac in Sydney time) and one more wrapped line broke the 'stop' rows
+// on 22 Nov in UTC only. 02:00 UTC is the same calendar day in UTC and in Sydney. Set before the fixture below is built.
+vi.useFakeTimers({ toFake: ['Date'], now: Date.parse('2026-11-21T02:00:00.000Z') });
+afterAll(() => { vi.useRealTimers(); });
 
 const DAY = 86_400_000;
 /** The Mullum market (Marty's shot, 4 Nov; §2.9's fixture): a two-line title, the third Saturday, a one-line place, one photo. */
@@ -573,7 +579,7 @@ describe('the photo opens whole', () => {
         await openFrame();
         expect(typeof carouselSaw.props?.onOpen).toBe('function');
         expect(viewer()).toBeNull();
-        await act(async () => { carouselSaw.props!.onOpen!(0, MULLUM.photos[0]); });
+        await act(async () => { carouselSaw.props!.onOpen!(0, MULLUM.photos[0], carouselSaw.props!.photos ?? []); });
         expect(viewed()).toBe('https://mullum.example/uploads/market.webp');
         await act(async () => { buttonNamed('Close photo')!.click(); });
         expect(viewer()).toBeNull();
@@ -581,7 +587,7 @@ describe('the photo opens whole', () => {
 
     it('a tap anywhere on the open photo closes it too', async () => {
         await openFrame();
-        await act(async () => { carouselSaw.props!.onOpen!(0, MULLUM.photos[0]); });
+        await act(async () => { carouselSaw.props!.onOpen!(0, MULLUM.photos[0], carouselSaw.props!.photos ?? []); });
         expect(viewer()).not.toBeNull();
         await act(async () => { buttonNamed('Dismiss full-size photo')!.click(); });
         expect(viewer()).toBeNull();

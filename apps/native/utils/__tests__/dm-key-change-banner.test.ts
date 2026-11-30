@@ -281,9 +281,10 @@ describe('the DM screen: the rule-5 line, the banner\'s name and its height', ()
         // The key check runs BEFORE the thread is read (DESIGN-dm-key-signal-model §7 S1): its resting rule moves a person not
         // marked verified to the new key first, so no frame shows the paused box or the fixed line for them.
         // S2: the header's "Verified ✓" reads the pins between the two (getDmKeyCodeInfo reads only), still before the thread.
-        expect(src).toMatch(/const change = await getDmKeyChange\(id as string\)\.catch\(\(\) => undefined\);\s*(?:\/\/[^\n]*\n\s*)*const codeInfo = await getDmKeyCodeInfo\(id as string\)\.catch\(\(\) => undefined\);\s*let data: any\[\];\s*try \{\s*data = await getMessages\(id as string, \{ limit: msgLimitRef\.current, notices: true \}\);/);
+        // Each names the chat's community (`at`, slice S2: undefined for the community in use, as before).
+        expect(src).toMatch(/const change = await getDmKeyChange\(id as string, at\)\.catch\(\(\) => undefined\);\s*(?:\/\/[^\n]*\n\s*)*const codeInfo = await getDmKeyCodeInfo\(id as string, at\)\.catch\(\(\) => undefined\);\s*let data: any\[\];\s*try \{\s*data = await getMessages\(id as string, \{ limit: msgLimitRef\.current, notices: true, community: at \}\);/);
         expect(src).toMatch(/if \(change !== undefined\) setKeyChange\(change\);/);
-        expect(src).not.toMatch(/getDmKeyChange\(id as string\)\.then\(setKeyChange/);
+        expect(src).not.toMatch(/getDmKeyChange\(id as string(?:, at)?\)\.then\(setKeyChange/);
         expect(src).toMatch(/const keyChangePending = !!keyChange;\s*const unplaced = !!keyChange\?\.unplaced;/);
         expect(src).not.toMatch(/isDmUnplaced/);
         expect(src).toMatch(/disabled=\{keyChangePending\}/);
@@ -351,6 +352,19 @@ describe('the DM screen: the rule-5 line, the banner\'s name and its height', ()
         expect(DM_OFFERED_KEY_LINE).toBe('Sent from the new key. Shown after you continue.');
         expect(dmLineSlotText({ text: 'PUPPET: what is the door code?', fromOfferedKey: true })).toBe(DM_OFFERED_KEY_LINE);
         expect(dmLineSlotText({ text: 'Shall I cancel the order?', fromOfferedKey: false })).toBe('Shall I cancel the order?');
+    });
+    it('rule 5 has one read in db.ts, the one the screen shows: a rule-5 record is tested only inside getDmKeyChange\'s unplacedKeyChange, and no second read of it waits for a caller (triage 23 Nov item 21: isDmUnplaced had none)', async () => {
+        const { readFileSync } = await import('node:fs');
+        const { join } = await import('node:path');
+        const lines = readFileSync(join(process.cwd(), 'utils', 'db.ts'), 'utf8').split('\n');
+        const readers = new Set<string>();
+        lines.forEach((line, i) => {
+            if (!/isUnplacedSight\([^)]*\)\s*(?:&&|\|\|\s*!)\s*dmEntryWaitsForMember\(/.test(line)) return;
+            const fn = lines.slice(0, i).reverse().map((l) => /^(?:export )?(?:async )?function (\w+)/.exec(l)).find(Boolean);
+            readers.add(fn?.[1] ?? '?');
+        });
+        expect([...readers]).toEqual(['unplacedKeyChange']);
+        expect(lines.join('\n')).toMatch(/if \(!ctx\) return unplacedKeyChange\(conversationId, community\);/);
     });
 });
 
@@ -467,26 +481,28 @@ describe('Signal\'s model: the verified card, the thread notice and the key code
         expect(ben.heading).toBe("Ben's key code");
         expect(ben.howTo).toBe('Ask Ben to open Settings, then Account Protection, and read you My key code. Do it in person or on a call. If every digit matches, this chat is really with Ben.');
         expect(ben.mark).toBe('Mark as verified');
-        expect(ben.markNote).toBe('After that, this phone asks you before it sends to a new key for Ben. Kept on this phone only.');
+        expect(ben.markNote).toBe('After that, this phone asks you before it sends to a new key for Ben, in every community on this phone. Kept on this phone only.');
         expect(ben.verified).toBe('Verified ✓');
-        expect(ben.verifiedNote).toBe('This phone asks you before it sends to a new key for Ben. Kept on this phone only.');
+        expect(ben.verifiedNote).toBe('This phone asks you before it sends to a new key for Ben, in every community on this phone. Kept on this phone only.');
         expect(ben.remove).toBe('Remove verification');
         expect(ben.paused).toBe("Ben's key changed. The new code is at the top of the chat.");
         expect(ben.none).toBe('There is no key code to show for this chat yet.');
         expect(ben.moved).toBe("This chat's key changed while you were checking. Look at the new code and check it again.");
         expect(ben.removeConfirmTitle).toBe('Remove verification?');
-        expect(ben.removeConfirmBody).toBe('This phone will stop asking before it sends to a new key for Ben.');
+        expect(ben.removeConfirmBody).toBe('This phone will stop asking before it sends to a new key for Ben, in every community on this phone.');
         expect(dmKeyCodeCopy('Ben', true).removeConfirmBody).toBe("This chat will carry on with Ben's new key, without the check.");
         const nobody = dmKeyCodeCopy(null);
         expect(nobody.heading).toBe("This chat's key code");
         expect(nobody.howTo).toBe('Ask the other person to open Settings, then Account Protection, and read you My key code. Do it in person or on a call. If every digit matches, this chat is really with them.');
-        expect(nobody.markNote).toBe('After that, this phone asks you before it sends to a new key for this person. Kept on this phone only.');
-        expect(nobody.verifiedNote).toBe('This phone asks you before it sends to a new key for this person. Kept on this phone only.');
+        expect(nobody.markNote).toBe('After that, this phone asks you before it sends to a new key for this person, in every community on this phone. Kept on this phone only.');
+        expect(nobody.verifiedNote).toBe('This phone asks you before it sends to a new key for this person, in every community on this phone. Kept on this phone only.');
         expect(nobody.paused).toBe("This chat's key changed. The new code is at the top of the chat.");
-        expect(nobody.removeConfirmBody).toBe('This phone will stop asking before it sends to a new key for this person.');
+        expect(nobody.removeConfirmBody).toBe('This phone will stop asking before it sends to a new key for this person, in every community on this phone.');
         expect(dmKeyCodeCopy(null, true).removeConfirmBody).toBe("This chat will carry on with the other person's new key, without the check.");
         expect(JSON.stringify(dmKeyCodeCopy('Ben'))).not.toMatch(/safety number/i);
-        expect(CHAT_MEMORY_RESET_WORDS.verifiedGo).toBe('People you marked as verified in this community go back to not verified.');
+        // S7c (DESIGN-s7-blocks-verified-everywhere §3.4): the reset no longer costs marks, so its warning lost that sentence.
+        expect(CHAT_MEMORY_RESET_WORDS).not.toHaveProperty('verifiedGo');
+        expect(JSON.stringify(CHAT_MEMORY_RESET_WORDS)).not.toMatch(/verified/);
         // S2: why sending waits while no single key is listed (the S1 deciding review's note), whole with its twin.
         expect(ben.waiting).toBe("This community doesn't list a single key for Ben in this chat, so sending waits.");
         expect(nobody.waiting).toBe("This community doesn't list a single key for the other person in this chat, so sending waits.");
@@ -521,7 +537,7 @@ describe('Signal\'s model: the verified card, the thread notice and the key code
         expect(screen).toMatch(/\{state === 'waiting' && <Text style=\{styles\.keyCodeBody\}>\{copy\.waiting\}<\/Text>\}/);
         const chatSrc = readFileSync(join(process.cwd(), 'app', 'chat', '[id].tsx'), 'utf8');
         // Read after the key check, so it sees the pin as the resting rule left it; the same rule as the screen's.
-        expect(chatSrc).toMatch(/const change = await getDmKeyChange\(id as string\)\.catch\(\(\) => undefined\);\s*\/\/[^\n]*\n\s*const codeInfo = await getDmKeyCodeInfo\(id as string\)\.catch\(\(\) => undefined\);/);
+        expect(chatSrc).toMatch(/const change = await getDmKeyChange\(id as string, at\)\.catch\(\(\) => undefined\);\s*\/\/[^\n]*\n\s*const codeInfo = await getDmKeyCodeInfo\(id as string, at\)\.catch\(\(\) => undefined\);/);
         expect(chatSrc).toMatch(/setPeerVerified\(dmKeyCodeShowsVerified\(codeInfo, keyCodeOf\(codeInfo\?\.peer\)\)\)/);
         expect(chatSrc).toMatch(/\{isEncrypted \? t\('🔒 End-to-end encrypted'\) : t\('Connected via your community'\)\}\s*<\/Text>\s*\{isEncrypted && peerVerified && \(\s*<Text style=\{\[styles\.headerSubtitle, styles\.headerVerified\]\} numberOfLines=\{1\}>\{t\('Verified ✓'\)\}<\/Text>/);
         // "Verified ✓" never gives way at 320 dp; "🔒 End-to-end encrypted" does.
@@ -535,15 +551,18 @@ describe('Signal\'s model: the verified card, the thread notice and the key code
         const chatSrc = readFileSync(join(process.cwd(), 'app', 'chat', '[id].tsx'), 'utf8');
         expect(chatSrc).toMatch(/label: t\('Key code'\),\s*hidden: !isEncrypted,/);
         expect(chatSrc).toMatch(/const renderMessage = \(item: any\) => \{\s*\/\/[^\n]*\n\s*if \(item\.keyChangedNotice\) return <DmKeyChangedNotice peerName=\{peerName\} onPress=\{openKeyCode\} \/>;/);
-        expect(chatSrc).toMatch(/router\.push\(\{ pathname: '\/chat\/key-code', params: \{ id: String\(id\) \} \}\)/);
+        // In place (slice S2) the key code screen gets the chat's community too, and reads and marks that community's pins.
+        expect(chatSrc).toMatch(/router\.push\(\{ pathname: '\/chat\/key-code', params: at \? \{ id: String\(id\), community: at \} : \{ id: String\(id\) \} \}\)/);
         const screen = readFileSync(join(process.cwd(), 'app', 'chat', 'key-code.tsx'), 'utf8');
         expect(screen).not.toMatch(/<Modal\b/);
         expect(screen).not.toMatch(/import \{[^}]*\bModal\b[^}]*\} from 'react-native'/);
         expect(screen).not.toMatch(/numberOfLines/);
         expect(screen).toMatch(/<ScrollView/);
-        expect(screen).toMatch(/markDmPeerVerified\(String\(id\), info\.peer\)/);
-        expect(screen).toMatch(/getDmKeyCodeInfo\(String\(id\)\)/);
+        expect(screen).toMatch(/markDmPeerVerified\(String\(id\), info\.peer, at\)/);
+        expect(screen).toMatch(/getDmKeyCodeInfo\(String\(id\), at\)/);
         const card = readFileSync(join(process.cwd(), 'components', 'ChatMemoryCard.tsx'), 'utf8');
-        expect(card).toMatch(/\{t\(CHAT_MEMORY_COPY\.confirm\)\}<\/Text>\s*<Text style=\{styles\.confirmText\}>\{t\(CHAT_MEMORY_COPY\.verifiedGo\)\}<\/Text>/);
+        // S7c: the confirmation is the reset's own sentence alone; no sentence about verified people follows it.
+        expect(card).toMatch(/\{t\(CHAT_MEMORY_COPY\.confirm\)\}<\/Text>\s*<Pressable style=\{styles\.confirmBtn\}/);
+        expect(card).not.toMatch(/verifiedGo/);
     });
 });

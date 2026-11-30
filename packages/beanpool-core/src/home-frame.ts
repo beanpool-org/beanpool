@@ -27,6 +27,7 @@ import { toolHomeCardTypes } from './tools/index.js';
 import { KNOWLEDGE_PLACE_LINE, LEARN_HOME_WORDS, knowledgeFeatureMode } from './knowledge.js';
 import { FORUM_HOME_WORDS, forumOn } from './forum.js';
 import { t, word, type WordKey } from './words.js';
+import { FIRST_STEPS_DAYS } from './first-steps.js';
 import type { CardHue } from './brand-colours.js';
 
 // ── The shape ─────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -501,10 +502,10 @@ export const HOME_V1_CARD_IDS: readonly string[] = [
  *
  * | Card | Drawn when |
  * |---|---|
- * | `start` (Welcome) | Until the tour is taken or Not now, seven days at most ({@link welcomeDrawn}) |
+ * | `start` (Welcome) | A newcomer's, until the tour is taken or Got it (1.4.7's Not now): full for seven days, one band to day 30, then never ({@link welcomeShape}) |
  * | `safety` (Your way back in) | On its schedule only, for an account with no second way back (the node's `me.wayBack`), on any node, its 12-words door shut or not (the web since D3, the phone since D2 and D2b, both reading core's gate with `me`) |
- * | `market` (New in the Market) | A listing exists, or the community's examples |
  * | `steps` (First steps) | A line is left, in the first 30 days (first-steps.ts `FIRST_STEPS_DAYS`) |
+ * | `market` (New in the Market) | A listing exists, or the community's examples |
  * | `interests` (What are you into?) | Until the first star |
  * | `events` (Coming up) | An event is coming |
  * | `pulse` (The Pulse) | A neighbour shared something in the last seven days (routes/home-answer.ts `PULSE_DAYS`) |
@@ -519,11 +520,14 @@ export const HOME_V1_CARD_IDS: readonly string[] = [
  * | `tips` (Tips) | One a day until all are seen |
  * | `sky` (Sun and moon) | The community has a place |
  *
+ * First steps stands above the Market (scratch/fable-design/DESIGN-onboarding-home-landing-fable.md §4.1 item 6, Marty's
+ * pick of 21 Nov 2026, slice S5): on a Home never arranged only, since no saved Home is touched.
+ *
  * Needs you stays fixed first and the community card fixed last; on the worldwide community Find your community stays
  * pinned under Needs you, and the cards it has no feature for (Your Beans, Your deals, Decide) are never asked for.
  */
 export const HOME_DEFAULT_LIST: readonly string[] = [
-    'start', 'safety', 'market', 'steps', 'interests', 'events', 'pulse', 'beans', 'asked', 'learn', 'deals', 'groups', 'decide', 'notices',
+    'start', 'safety', 'steps', 'market', 'interests', 'events', 'pulse', 'beans', 'asked', 'learn', 'deals', 'groups', 'decide', 'notices',
     'joined', 'tips', 'sky',
 ];
 
@@ -544,18 +548,42 @@ export function defaultCards(_profile: 'local' | 'global' | string = 'local'): H
     return HOME_DEFAULT_LIST.map((id) => ({ id, type: id }));
 }
 
-/** How long Welcome stays at most, in days after joining (§2.3 "It leaves"). */
+/** How long Welcome stays full, in days after joining; a band after (DESIGN-onboarding-home-landing-fable.md §4.2). */
 export const WELCOME_DAYS = 7;
 
+/** How Welcome is drawn: full, one band, or not at all ({@link welcomeShape}). */
+export type WelcomeShape = 'full' | 'band' | null;
+
 /**
- * Whether Welcome is drawn (§2.3): until the tour is done, Not now (a skip), or seven days after joining, whichever comes
- * first. `tourOver` is the account's record saying done or skipped (tour.ts `tourEnded`); a join date the node didn't send
- * or can't be read leaves the card to the tour alone, never hides it.
+ * How long Welcome is drawn at all, in days after joining: the newcomer's window, the same 30 days First steps keeps
+ * (first-steps.ts `FIRST_STEPS_DAYS`). After it the member is no newcomer, and their Home is unchanged by the welcome
+ * (DESIGN-onboarding-home-landing-fable.md §3.3 "A returning member", §4.2 "Day 30": no band).
+ */
+export const WELCOME_BAND_DAYS = FIRST_STEPS_DAYS;
+
+/**
+ * How Welcome is drawn (DESIGN-onboarding-home-landing-fable.md §3.3, §4.2-§4.3, slice S5): `full` for seven days after
+ * joining, then `band`, one line with its ×, up to day 30 ({@link WELCOME_BAND_DAYS}), then `null`: a newcomer's only, so a
+ * member who joined months ago and never ended the tour meets no welcome on a new app. Inside those days, `null` once the
+ * tour is done or Got it (a skip, the record 1.4.7's Not now writes too); it never leaves without the member's tap, and
+ * never stays a screen tall for a month. `tourOver` is the account's record saying done or skipped (tour.ts `tourEnded`);
+ * a join date the node didn't send or can't be read keeps it full, never hides it.
+ */
+export function welcomeShape(tourOver: boolean, joinedAt: string | null | undefined, now: number = Date.now()): WelcomeShape {
+    if (tourOver) return null;
+    const joined = typeof joinedAt === 'string' ? Date.parse(joinedAt) : NaN;
+    if (!Number.isFinite(joined)) return 'full';
+    const age = now - joined;
+    if (age < WELCOME_DAYS * 86_400_000) return 'full';
+    return age < WELCOME_BAND_DAYS * 86_400_000 ? 'band' : null;
+}
+
+/**
+ * Whether Welcome is drawn full ({@link welcomeShape} `full`): the web's Welcome card, which has no band yet (slice W2), and
+ * "Take the tour again", which puts the card back on a Home only inside the first seven days.
  */
 export function welcomeDrawn(tourOver: boolean, joinedAt: string | null | undefined, now: number = Date.now()): boolean {
-    if (tourOver) return false;
-    const joined = typeof joinedAt === 'string' ? Date.parse(joinedAt) : NaN;
-    return !Number.isFinite(joined) || now - joined < WELCOME_DAYS * 86_400_000;
+    return welcomeShape(tourOver, joinedAt, now) === 'full';
 }
 
 /**
@@ -915,23 +943,37 @@ export function compareForAsk(a: Pick<HomeCardInstance, 'id' | 'type'>, b: Pick<
 }
 
 /**
+ * What "Your way back in" goes by besides its own word (way-back-schedule.ts): the balance, from Your Beans, and an open
+ * deal, from Your deals. Both can be taken off Home, so they are asked with it whether the list holds them or not (review
+ * of #3341): the node builds a card asked by its type's id whatever the saved list says (apps/server routes/home-answer.ts
+ * `BUILT_WHEN_ASKED`), and the apps draw only the list, so the card comes back on the same days on the phone and the web
+ * whatever the member keeps on Home.
+ */
+export const WAY_BACK_ASKS: readonly string[] = ['beans', 'deals'];
+
+/**
  * The instance ids to ask the node for (`cards=`), in catalogue order then id, so the same set is the same address
  * whatever the member's order and a repeat read can be a 304: the fixed two, every instance in the list whose type this
  * build knows and the node builds (`asks: 'node'`) and whose settings give it something to build (`asksWith`: a chat
  * card with no chat picked is not), and any `pinned` type (asked for whatever the list says). An unknown type is never
  * asked: this build couldn't draw its body. A card that arrives ({@link arrivingCards}) is asked as one in the list is.
+ * Where "Your way back in" is asked, so are the cards it goes by ({@link WAY_BACK_ASKS}), on the list or not.
+ *
+ * `shows`: whether the app asks a type at all (one it draws, on a node that shows it); a type it says no to is never asked,
+ * and "Your way back in" left out that way brings nothing with it.
  */
-export function cardsToAsk(layout: HomeLayoutV2 | null, pinned: readonly string[] = []): string[] {
+export function cardsToAsk(layout: HomeLayoutV2 | null, pinned: readonly string[] = [], shows: (type: string) => boolean = () => true): string[] {
     const cards = homeCardsWithArrivals(layout);
     const want = new Map<string, Pick<HomeCardInstance, 'id' | 'type'>>();
     const add = (c: Pick<HomeCardInstance, 'id' | 'type' | 'settings'>) => {
         const t = TYPES.get(c.type);
-        if (t?.asks !== 'node' || want.has(c.id)) return;
+        if (t?.asks !== 'node' || want.has(c.id) || !shows(c.type)) return;
         if (t.asksWith && !t.asksWith(t.readSettings ? t.readSettings(c.settings) : {})) return;
         want.set(c.id, c);
     };
     for (const id of HOME_FIXED_TYPES) add({ id, type: id });
     for (const id of pinned) add({ id, type: id });
     for (const c of cards) add(c);
+    if ([...want.values()].some((c) => c.type === 'safety')) for (const id of WAY_BACK_ASKS) add({ id, type: id });
     return [...want.values()].sort(compareForAsk).map((c) => c.id);
 }

@@ -235,10 +235,11 @@ vi.mock('../knock-key', () => ({
         return identity;
     },
 }));
-vi.mock('../notification-permission', async (importOriginal) => {
-    const real = await importOriginal<typeof import('../notification-permission')>();
-    return { ...real, askNotificationPermissionOnAction: async () => {} };
-});
+// No named line on these screens here (slice N2a draws it in its own suites): the rule answers no.
+vi.mock('../notification-permission', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('../notification-permission')>()),
+    offerNamedLine: vi.fn(async () => false),
+}));
 const door = vi.hoisted(() => ({
     check: { ok: true, profile: { features: {} } } as any,
     answer: null as any,
@@ -473,20 +474,8 @@ async function mount(): Promise<void> {
         root!.render(createElement(LanguageProvider as any, { deviceTags: ['en-US'], initial: 'en' }, createElement(WelcomeScreen, { key: 'welcome' })) as any);
     });
     await settle();
-    await answerNewHere();
 }
 
-/**
- * A phone with no account is asked "Used BeanPool before?" first (components/welcome/UsedBefore.tsx, utils/first-question.ts).
- * These are a new person's screens: when the question is up, they answer I'm New Here, as a new person does, and the doors
- * are drawn. A screen that opens elsewhere (an invite, a waiting account) never shows the question, and nothing is pressed.
- */
-async function answerNewHere(): Promise<void> {
-    const isNew = host!.querySelector('[data-testid="used-before-new"]') as HTMLElement | null;
-    if (!isNew) return;
-    await act(async () => { isNew.click(); });
-    await settle();
-}
 const all = (sel: string) => Array.from(host!.querySelectorAll(sel)) as HTMLElement[];
 const byId = (id: string) => host!.querySelector(`[data-testid="${id}"]`) as HTMLElement | null;
 function button(name: string): HTMLElement {
@@ -546,12 +535,14 @@ describe('1. the waiting mode', () => {
         expect(byId('welcome-waiting')).toBeNull();
     });
 
-    it('with no account at all, the first screen as before, with the quiet row to ask a community', async () => {
+    it('with no account at all, the front door, with "Ask a community to join" in its More ways in sheet', async () => {
         phone.stored = null;
         await mount();
         expect(byId('welcome-waiting')).toBeNull();
-        button('Explore BeanPool worldwide');
-        await press('Know a community near you? Ask to join it');
+        expect(byId('front-door')).toBeTruthy();
+        button('No invite? Look around');
+        await press('More ways in ›');
+        await press('Ask a community to join');
         expect(nav.pushed).toEqual(['/find-community']);
     });
 });
@@ -563,7 +554,7 @@ describe('2. a yes, joined with one tap', () => {
         expect(host!.textContent).toContain('Riverside said yes. Join now.');
         await press('Join Riverside');
         // Your Photo, the wizard's second step.
-        expect(host!.textContent).toContain('Your Photo');
+        expect(host!.textContent).toContain('Choose your look');
         expect(byId('welcome-waiting')).toBeNull();
         expect(store.map.get('beanpool_anchor_url')).toBe(RIVERSIDE);
         const last = phone.records.at(-1);
@@ -622,16 +613,19 @@ describe('5. Restore over the waiting key', () => {
 describe('6. an invite link on a waiting phone, handed here by the root layout', () => {
     const field = (label: string) => all('input').find((i) => i.getAttribute('aria-label') === label) as HTMLInputElement | undefined;
 
-    it('the invite step, filled; Next joins with this key and lands on Your Photo; the words are new; the mark and the request go', async () => {
+    it('the invite step, filled; Join joins with this key and lands on Your Photo; the words are new; the mark and the request go', async () => {
         params.now = { invite: 'INV-ABCD-EFGH', server: RIVERSIDE, t: '1' };
         await mount();
         expect(byId('welcome-waiting')).toBeNull();
-        expect(field('Invite link or code')?.value).toBe('INV-ABCD-EFGH');
-        expect(field('Community name or node address')?.value).toBe(RIVERSIDE);
+        // A found invite skips the box (onboarding §3.1 B): the name screen, greeted, with no invite box on it.
+        expect(byId('invite-greeting')).toBeTruthy();
+        expect(field('Invite link or code')).toBeUndefined();
+        // Nor the address: the link named it (walk 148). Join goes there, below.
+        expect(field('Community name or node address')).toBeUndefined();
         // The account's name, as Join with an invite fills it.
         expect(field('Your name or nickname')?.value).toBe('River Kid');
-        await press('Next');
-        expect(host!.textContent).toContain('Your Photo');
+        await press('Join');
+        expect(host!.textContent).toContain('Choose your look');
         expect(store.map.get('beanpool_anchor_url')).toBe(RIVERSIDE);
         expect(phone.records.at(-1)).toMatchObject({ step: 'profileSetup', inviteCode: 'INV-ABCD-EFGH', anchorUrl: RIVERSIDE, callsign: 'River Kid', redeemed: true, newKey: KNOCKER.publicKey });
         expect(knocking.mark).toBeNull();
@@ -642,7 +636,7 @@ describe('6. an invite link on a waiting phone, handed here by the root layout',
         params.now = { invite: 'INV-ABCD-EFGH', server: RIVERSIDE, t: '1' };
         phone.redeemFails = 'This invite has expired.';
         await mount();
-        await press('Next');
+        await press('Join');
         expect(host!.textContent).toContain('This invite has expired.');
         expect(store.map.has('beanpool_anchor_url')).toBe(false);
         expect(phone.records.some((r) => r.step === 'profileSetup')).toBe(false);
@@ -880,7 +874,7 @@ describe('9. a visitor with no account, from a copy of a listing on global: the 
         expect(host!.textContent).toContain('Riverside said yes. Join now.');
         expect(await takeListingAfterJoin(RIVERSIDE)).toBeNull();
         await press('Join Riverside');
-        expect(host!.textContent).toContain('Your Photo');
+        expect(host!.textContent).toContain('Choose your look');
         expect(store.map.get('beanpool_anchor_url')).toBe(RIVERSIDE);
         expect(kept()).toEqual({ 'riverside.example.org': { id: POST, at: expect.any(Number), joined: true } });
 
@@ -896,7 +890,7 @@ describe('9. a visitor with no account, from a copy of a listing on global: the 
         const { handKnockYesToWelcome } = await import('../waiting-to-join');
         handKnockYesToWelcome({ url: RIVERSIDE, invite: 'INV-ABCD-EFGH', name: 'Riverside' }, ids.VISITOR.publicKey);
         await mount();
-        expect(host!.textContent).toContain('Your Photo');
+        expect(host!.textContent).toContain('Choose your look');
         expect(await takeListingAfterJoin(RIVERSIDE)).toBe(`/post/${POST}?cameFor=1`);
     });
 
@@ -909,8 +903,8 @@ describe('9. a visitor with no account, from a copy of a listing on global: the 
         // A friend's invite link, which the root layout hands to welcome's invite step.
         params.now = { invite: 'INV-WXYZ-0001', server: RIVERSIDE, t: '1' };
         await mount();
-        await press('Next');
-        expect(host!.textContent).toContain('Your Photo');
+        await press('Join');
+        expect(host!.textContent).toContain('Choose your look');
         expect(store.map.get('beanpool_anchor_url')).toBe(RIVERSIDE);
         expect(kept()).toEqual({ 'riverside.example.org': { id: POST, at: expect.any(Number) } });
         expect(await takeListingAfterJoin(RIVERSIDE)).toBeNull();

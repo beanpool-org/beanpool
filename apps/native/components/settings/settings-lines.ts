@@ -192,21 +192,36 @@ export function keepsKeyWords(plan: Extract<DeletePlan, { kind: 'this-one' }>, h
     return unasked ? t('{sentence} {next}', { sentence: both, next: unasked }) : both;
 }
 
-/** delete-here.ts lastCommunityLine: the last community on the phone; `withVault` is the build's hasVault(). */
+/**
+ * delete-here.ts lastCommunityLine: the last community on the phone; `withVault` is the build's hasVault(). The vault's line
+ * is delete-here.ts vaultCopyGoesLine, by the plan's `vaultSignIn`: every copy goes, the admins' half too.
+ */
 export function lastCommunityWords(plan: Extract<DeletePlan, { kind: 'last' }>, hasWords: boolean, withVault: boolean): string {
     const line = hasWords
         ? t("{here} is the last community on this phone where you are a member, so this phone's key and 12 words go too. Only go ahead if you have written your 12 words down: they are the way back into any other community you belong to.", { here: plan.hereName })
         : t("{here} is the last community on this phone where you are a member, so this phone's key goes too.", { here: plan.hereName });
     if (!withVault) return line;
-    return t('{sentence} {next}', { sentence: line, next: t("If BeanPool's key vault keeps a locked copy of your key, from a sign-in you linked, it is removed first.") });
+    const vault = plan.vaultSignIn
+        ? t("If BeanPool's key vault keeps a locked copy of your key, from a sign-in you linked, it is removed first, and so is any half kept for your community's admins.")
+        : t("If BeanPool's key vault keeps half of a locked copy of your key for your community's admins, or a copy from a sign-in you linked, it is removed first.");
+    return t('{sentence} {next}', { sentence: line, next: vault });
 }
 
-/** delete-here.ts vaultCopyStaysLine: the account is deleted, the vault kept its copy, the key is still on the phone. */
+/**
+ * delete-here.ts vaultCopyStaysLine: the account is deleted, the vault kept its copy, the key is still on the phone. A
+ * sign-in's copy, known or not, is followed by the admins' half that may stay beside it (delete-here.ts ADMINS_HALF_STAYS_TOO).
+ * Every copy is removed at delete-here.ts VAULT_COPIES_REMOVE_PATH, each step in the screen's own words.
+ */
 export function vaultCopyStaysWords(hereName: string, outcome: Extract<DeleteOutcome, { kind: 'vault-copy-stays' }>): string {
     const values = { here: hereName, reason: settingsLineWords(outcome.reason) };
-    return outcome.copyKnown
-        ? t("Your account at {here} was deleted, but BeanPool's key vault still keeps a locked copy of your key, from a sign-in you linked: it couldn't be removed ({reason}). Only your key can remove it, and your key is still on this phone, so you can try again.\n\nDelete Anyway takes your key off this phone and leaves that copy at the vault, locked to your sign-in. To remove it later, you would need your key back (with your 12 words or that sign-in) and a community that has you, to reach Settings → Account Protection → Disconnect.", values)
-        : t("Your account at {here} was deleted, but BeanPool's key vault may keep a locked copy of your key, if you linked Google, Apple or Facebook: it couldn't be removed ({reason}). Only your key can remove it, and your key is still on this phone, so you can try again.\n\nDelete Anyway takes your key off this phone and leaves that copy at the vault, locked to your sign-in. To remove it later, you would need your key back (with your 12 words or that sign-in) and a community that has you, to reach Settings → Account Protection → Disconnect.", values);
+    if (outcome.copyKnown && outcome.communityOnly) {
+        return t("Your account at {here} was deleted, but BeanPool's key vault still keeps half of a locked copy of your key, the half for your community's admins: it couldn't be removed ({reason}). Only your key can remove it, and your key is still on this phone, so you can try again.\n\nDelete Anyway takes your key off this phone and leaves that half at the vault. To remove it later, you would need your key back and a community that has you, to reach Settings → Account Protection → Where your account can be brought back from → Remove.", values);
+    }
+    const signIn = outcome.copyKnown
+        ? t("Your account at {here} was deleted, but BeanPool's key vault still keeps a locked copy of your key, from a sign-in you linked: it couldn't be removed ({reason}). Only your key can remove it, and your key is still on this phone, so you can try again.\n\nDelete Anyway takes your key off this phone and leaves that copy at the vault, locked to your sign-in. To remove it later, you would need your key back (with your 12 words or that sign-in) and a community that has you, to reach Settings → Account Protection → Where your account can be brought back from → Remove.", values)
+        : t("Your account at {here} was deleted, but BeanPool's key vault may keep a locked copy of your key, if you linked Google, Apple or Facebook: it couldn't be removed ({reason}). Only your key can remove it, and your key is still on this phone, so you can try again.\n\nDelete Anyway takes your key off this phone and leaves that copy at the vault, locked to your sign-in. To remove it later, you would need your key back (with your 12 words or that sign-in) and a community that has you, to reach Settings → Account Protection → Where your account can be brought back from → Remove.", values);
+    const half = t("If the vault also keeps half of a locked copy of your key for your community's admins, that half stays too. It is removed on the same screen.");
+    return t('{sentence} {next}', { sentence: signIn, next: half });
 }
 
 /** delete-here.ts deletedButLine: the node deleted the account, the phone could not finish. */

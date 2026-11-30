@@ -22,7 +22,7 @@ import {
     HOME_CARD_GROUPS, HOME_CARD_TYPES, HOME_FRAME_LIMITS, addCard as frameAddCard, cardsToAsk as frameCardsToAsk, defaultHomeLayout,
     homeCardType, readHomeLayout as frameReadHomeLayout, readSearchSettings, removeCard as frameRemoveCard, resetHomeLayout, starterCards, t, word,
     newInstanceId, readChatSettings,
-    knockStillAnswerable, reorderIds, arrivingCards, keepArrivedCard, type LearnHomeOpens,
+    knockStillAnswerable, reorderIds, arrivingCards, keepArrivedCard, COMMUNITY_WELCOME_DISMISSED_KEY, type LearnHomeOpens,
     type HomeAddRefusal, type HomeCardGroup, type HomeCardInstance, type HomeLayoutV2,
 } from '@beanpool/core';
 import { drawnToolCardTypes } from '../tools/cards';
@@ -429,6 +429,17 @@ export function dismissSafety(layout: HomeLayoutV2 | null, now: number): HomeLay
     return { ...l, dismissed: { ...l.dismissed, safety: at }, updatedAt: at };
 }
 
+/**
+ * The community's welcome was put away by its × (DESIGN-onboarding-home-landing-fable.md §4.3, slice W2): when, in the same
+ * `dismissed` map, under core's {@link COMMUNITY_WELCOME_DISMISSED_KEY} (the phone's key, slice S7, so every device of the
+ * account follows), dated as every edit here is. A Home never saved keeps the default list it was drawing.
+ */
+export function dismissWelcomeFrom(layout: HomeLayoutV2 | null, now: number): HomeLayoutV2 {
+    const l = layout ?? defaultHomeLayout();
+    const at = iso(editAt(layout, now));
+    return { ...l, dismissed: { ...l.dismissed, [COMMUNITY_WELCOME_DISMISSED_KEY]: at }, updatedAt: at };
+}
+
 /** These two are word() keys: Home shows them through t(). */
 /** The one-time hint (§1.3), as the web says it: its cards can be dragged (DESIGN-home-arrange-in-place-fable.md §2.9). The phone's own line says "hold a card to arrange" until its drag lands. */
 export const HOME_HINT_LINE = word('This is your Home. Add a card at the bottom. Hold a card to drag it, or use the arrows.');
@@ -517,7 +528,9 @@ export const removedLine = (name: string) => t('{card} removed. Add a card bring
  * address and a repeat read can be a 304; the fixed two, every instance in the list the node builds, and a pinned card
  * whatever the list says. A type this build doesn't know is never asked. With an answer in hand, a type this node
  * doesn't show ({@link cardOnNode}) is never asked either (review of #1699, finding 5); Find your community is asked as
- * before, so a local member's address stays what their first read's was.
+ * before, so a local member's address stays what their first read's was. Where "Your way back in" is asked, Your Beans and
+ * Your deals are too, on the list or not (core `WAY_BACK_ASKS`): its schedule goes by the balance and an open deal, so it
+ * keeps the phone's days whatever the member keeps on Home (review of #3341). Home draws only the list.
  */
 export function cardsToAsk(
     layout: HomeLayoutV2 | null, pinned: readonly string[] = [], answer?: Pick<FrameAnswer, 'profile' | 'features' | 'cards' | 'me'> | null,
@@ -525,11 +538,7 @@ export function cardsToAsk(
     // A Home never saved is the default list (DESIGN-home-default-fable.md §2.2), asked in the one first read. Before the node
     // has answered, the app can't tell which of them it shows: the node builds none it doesn't (routes/home-answer.ts
     // `shownHere`), and once an answer is in hand only those it shows are asked (review of #1699, finding 5).
-    const base = layout ?? defaultHomeLayout();
-    return frameCardsToAsk(base, pinned).filter(id => {
-        const type = base.cards.find(l => l.id === id)?.type ?? id;
-        return HOME_DRAWN.has(type) && (!answer || type === 'find' || cardOnNode(type, answer));
-    });
+    return frameCardsToAsk(layout ?? defaultHomeLayout(), pinned, type => HOME_DRAWN.has(type) && (!answer || type === 'find' || cardOnNode(type, answer)));
 }
 
 // ── The columns on a wide screen (DESIGN-home-wide-and-content-fable.md D1, slice W2) ─────────────────────────────

@@ -3,7 +3,8 @@
  * bridge gateway: the address Docker's port proxy hands a connection on from, whether it came from a program on the host
  * (a host-level cloudflared or web server dialling localhost:<published port>) or from anyone who reached a published
  * port over IPv6. So it is never trusted on its own: direct-lan.ts leaves it out of the local network, and client-ip.ts
- * trusts it only when the operator says the ports are published on the host's loopback (TRUSTED_PROXIES=docker-host).
+ * trusts it only when the file that publishes the ports says they are on the host's loopback (BEANPOOL_PORTS_ON_LOOPBACK,
+ * or TRUSTED_PROXIES=docker-host).
  */
 import fs from 'node:fs';
 

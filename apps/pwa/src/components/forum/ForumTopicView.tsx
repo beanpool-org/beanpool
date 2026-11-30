@@ -16,10 +16,14 @@
  * - **Links** (slice F9, components/forum/ForumLinks.tsx): the chips under the opening words, exactly as the node answered this
  *   reader. The ⋯ holds Link (the writer adds; the writer, an owner or an admin takes one off) and, for the writer, Make this
  *   a Need: the Market's Need form filled with the title and words (`onMakeNeed`), linked to the topic once posted.
+ * - **Where no reply goes** (review of #3339): the topic's own read says whether this member may reply now (`canReply`: the
+ *   topic open, its section not archived, theirs to write in). Where not, there is no reply box, no Reply and no offer to hear
+ *   of replies, and one line says why: closed (a closed topic, an archived section), or only the group's convenors and
+ *   members write here.
  */
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { FORUM_LIMITS, currentLanguage, forumSectionName, forumWriterLine, t, timeAgo, word } from '@beanpool/core';
+import { FORUM_LIMITS, currentLanguage, forumSectionName, forumWriterLine, t, timeAgo, word, type ForumFollow } from '@beanpool/core';
 import {
     closeForumTopic, followForumTopic, forgetForumTopic, getForumTopic, keptTopic, linkForumThing, markForumTold, readForumTopic, removeForumPost, replyInForum,
     reportForumPost, type ForumFront, type ForumPost, type ForumTopicPage, type ForumWriter,
@@ -29,9 +33,11 @@ import { useCoversScreen } from '../../lib/screen-cover';
 import { useGrowingComposer } from '../../lib/use-growing-composer';
 import { draftKey, draftSent, useKeptDraft } from '../../lib/chat-drafts';
 import { ReportModal } from '../ReportModal';
+import { useNotifyLine } from '../NotifyLine';
 import { ForumPhotoAttach, ForumPhotos, ForumToldSheet, ForumWords } from './ForumBits';
 import { ForumLinkChips, ForumLinkSheet, LINK_WORDS, linkDoor, linksTaken, needDraftOf, type LinkPick } from './ForumLinks';
 import type { ComposerDraft } from '../../tools/builder';
+import { afterBlockWords } from '../../lib/blocked-here';
 
 export const TOPIC_WORDS = {
     back: word('Back to the forum'),
@@ -41,6 +47,7 @@ export const TOPIC_WORDS = {
     hidden: word('Hidden while moderators look'),
     edited: word('edited'),
     closed: word('This topic is closed, so it takes no new replies.'),
+    readsOnly: word('Only this group’s convenors and members write here. You can read it.'),
     writeReply: word('Write a reply…'),
     send: word('Send'),
     replyingTo: word('Replying to {name}: {words}'),
@@ -109,6 +116,10 @@ export function ForumTopicView({ topicId, at, front, me, staff = false, onBack, 
     // Whether this topic is still the one on screen: an answer that lands after the member left it changes nothing there
     // (a late "not here any more" for it never takes them out of the topic they opened next).
     const shown = useRef(true);
+    // A topic followed may bring one named line under the bell, "Hear when someone replies here." [Tell me] (slice N5b, the
+    // phone's N2b; core's rule decides, once in this browser). Leaving the topic, another opened in its place, is its no.
+    const [followedOn, setFollowedOn] = useState<string | null>(null);
+    const notify = useNotifyLine(me, followedOn === null || followedOn === topicId);
 
     /**
      * Reads the posts after number `from` afresh, on through post `upTo` (or the topic's end), 30 a read: posts drawn up to
@@ -156,6 +167,14 @@ export function ForumTopicView({ topicId, at, front, me, staff = false, onBack, 
     const replies = page?.posts.filter((p) => p.number > 1) ?? [];
     const section = front?.sections.find((s) => s.id === topic?.sectionId);
     const open = !!topic && !topic.closed;
+    // Whether this member may reply here now: open, and the node's own word in the topic's read (its section not archived,
+    // theirs to write in: a group's observers, owners and moderators read only; review of #3339), as the phone's
+    // app/forum/[id].tsx. The reply box, Reply, the line that says why there is none and the offer to hear of replies all
+    // follow it. Archived is the topic read's word alone, never the front's section list (review of #3345).
+    const archived = !!topic?.sectionArchived;
+    const canReply = open && !archived && topic?.canReply !== false;
+    // Why no reply goes: the topic is closed or its section archived (the closed line), or this member only reads here.
+    const readsOnly = open && !archived && !canReply;
     const writer = !!topic && topic.writer.publicKey === me;
     // What the node showed this member of the topic's links (a placeholder has no id, so nothing of it can be taken off).
     const shownLinks: LinkPick[] = (topic?.links ?? []).flatMap((l) => (l.shown ? [{ kind: l.kind, id: l.id, title: l.title }] : []));
@@ -196,7 +215,7 @@ export function ForumTopicView({ topicId, at, front, me, staff = false, onBack, 
     }
 
     /** One of the member's own ⋯ actions, then every post they had drawn read again. `goneWords`: if it takes the topic away. */
-    async function act(fn: () => Promise<unknown>, goneWords?: string) {
+    async function act(fn: () => Promise<unknown>, goneWords?: string | (() => string)) {
         setMenu(null);
         setError(null);
         try {
@@ -205,7 +224,17 @@ export function ForumTopicView({ topicId, at, front, me, staff = false, onBack, 
             setError((e as Error)?.message || t('Couldn’t save this in the forum.'));
             return;
         }
-        await readThrough(0, lastOf(page), goneWords);
+        await readThrough(0, lastOf(page), typeof goneWords === 'function' ? goneWords() : goneWords);
+    }
+
+    /**
+     * The member's follow saved (the bell, Mute), drawn from the save's own answer at once: the read again after it may
+     * fail, and the bell must never then show the topic as it was before the save (N2b notes, #3348).
+     */
+    async function saveFollow(id: string, to: ForumFollow | null): Promise<ForumFollow | null> {
+        const saved = await followForumTopic(id, to);
+        if (shown.current) setPage((p) => (p && p.topic.id === id ? { ...p, topic: { ...p.topic, follow: saved } } : p));
+        return saved;
     }
 
     const quoted = (n: number | null) => (n ? page?.posts.find((p) => p.number === n) ?? null : null);
@@ -245,13 +274,28 @@ export function ForumTopicView({ topicId, at, front, me, staff = false, onBack, 
                 {topic && (
                     <button type="button" data-testid="forum-follow" aria-pressed={topic.follow === 'following'}
                         aria-label={topic.follow === 'following' ? t(TOPIC_WORDS.following) : t(TOPIC_WORDS.follow)} title={topic.follow === 'following' ? t(TOPIC_WORDS.following) : t(TOPIC_WORDS.follow)}
-                        onClick={() => void act(() => followForumTopic(topic.id, topic.follow === 'following' ? null : 'following'))}
+                        onClick={() => {
+                            const next = topic.follow === 'following' ? null : 'following';
+                            void act(async () => {
+                                await saveFollow(topic.id, next);
+                                // Followed: the member's own act, the moment for "Hear when someone replies here." Never where
+                                // no reply can go (a closed topic, an archived section, a section this member only reads): the
+                                // node refuses them (forum.ts), so none can be heard.
+                                // The topic is kept only once its line is drawn: a refused offer leaves none behind.
+                                if (next && canReply) {
+                                    const on = topic.id;
+                                    void notify.offer({ kind: 'follow', align: 'end' }).then((ok) => { if (ok) setFollowedOn(on); });
+                                }
+                            });
+                        }}
                         className="min-w-[44px] min-h-[44px] text-lg" style={{ opacity: topic.follow === 'following' ? 1 : 0.55 }}>
                         <span aria-hidden="true">{topic.follow === 'muted' ? '🔕' : '🔔'}</span>
                     </button>
                 )}
                 {topic && <button type="button" onClick={() => setMenu({ kind: 'topic' })} aria-label={t(TOPIC_WORDS.topicMenu)} data-testid="forum-topic-menu" className="min-w-[44px] min-h-[44px] text-lg" style={{ color: 'var(--text-muted)' }}>⋯</button>}
             </div>
+            {/* Under the bell, while the topic is still followed. */}
+            {topic?.follow === 'following' && notify.view && <div data-testid="forum-follow-line" className="flex flex-col -mt-2">{notify.view}</div>}
 
             {failed && !page && (
                 <div className="flex flex-col items-start gap-2">
@@ -293,8 +337,11 @@ export function ForumTopicView({ topicId, at, front, me, staff = false, onBack, 
 
             {error && <p role="alert" className="m-0 text-sm" style={{ color: 'var(--bp-ink-danger)' }}>{error}</p>}
 
-            {topic && !open && <p data-testid="forum-closed" className="m-0 text-sm italic" style={{ color: 'var(--text-muted)' }}>{t(TOPIC_WORDS.closed)}</p>}
-            {topic && open && (
+            {/* With no reply box (a closed topic, an archived section, one this member only reads), the line that says why. */}
+            {topic && !canReply && (readsOnly
+                ? <p data-testid="forum-reads-only" className="m-0 text-sm italic" style={{ color: 'var(--text-muted)' }}>{t(TOPIC_WORDS.readsOnly)}</p>
+                : <p data-testid="forum-closed" className="m-0 text-sm italic" style={{ color: 'var(--text-muted)' }}>{t(TOPIC_WORDS.closed)}</p>)}
+            {topic && canReply && (
                 // In the flow at the topic's end, after the last post: a reply follows what it answers, and nothing sits over a post.
                 <div data-testid="forum-reply" className="flex flex-col gap-2 pt-3" style={{ borderTop: '1px solid var(--border-primary)' }}>
                     {quote && (
@@ -359,7 +406,7 @@ export function ForumTopicView({ topicId, at, front, me, staff = false, onBack, 
             if (!topic) return [];
             const items: MenuItem[] = [[
                 topic.follow === 'muted' ? t(TOPIC_WORDS.unmute) : t(TOPIC_WORDS.mute),
-                () => void act(() => followForumTopic(topic.id, topic.follow === 'muted' ? null : 'muted')),
+                () => void act(() => saveFollow(topic.id, topic.follow === 'muted' ? null : 'muted')),
             ]];
             if (open && (topic.writer.publicKey === me || front?.moderator)) items.push([t(TOPIC_WORDS.close), () => void act(() => closeForumTopic(topic.id))]);
             // Links (slice F9): the writer adds them; the writer, an owner or an admin takes one off. Not on a removed topic.
@@ -377,7 +424,12 @@ export function ForumTopicView({ topicId, at, front, me, staff = false, onBack, 
             return [
                 [t(TOPIC_WORDS.blockSure, { name: name(post) }), null],
                 // Blocking the topic's own writer takes their topic away for this member: the list says why.
-                [t(TOPIC_WORDS.block, { name: name(post) }), () => void act(() => blockUser(post.writer.publicKey), t(TOPIC_WORDS.goneBlocked, { name: name(post) })), true],
+                // A web block holds in this community only: the confirmation says so (design S7 section 3.4, slice S7b).
+                [t(TOPIC_WORDS.block, { name: name(post) }), () => {
+                    // The block first, as on a profile: the sentence (which reads the community's card) only after it.
+                    let words = t(TOPIC_WORDS.goneBlocked, { name: name(post) });
+                    void act(async () => { await blockUser(post.writer.publicKey); words = await afterBlockWords(words); }, () => words);
+                }, true],
                 [t(TOPIC_WORDS.cancel), () => setMenu(null)],
             ];
         }
@@ -389,7 +441,7 @@ export function ForumTopicView({ topicId, at, front, me, staff = false, onBack, 
             ];
         }
         const items: MenuItem[] = [];
-        if (open && !post.removed && post.words) items.push([t(TOPIC_WORDS.reply), () => { setQuote(post); setMenu(null); box.current?.focus(); }]);
+        if (canReply && !post.removed && post.words) items.push([t(TOPIC_WORDS.reply), () => { setQuote(post); setMenu(null); box.current?.focus(); }]);
         if (post.words) items.push([t(TOPIC_WORDS.copy), () => { void navigator.clipboard?.writeText(post.words).catch(() => {}); setMenu(null); }]);
         if (!mine && !post.removed) items.push([t(TOPIC_WORDS.report), () => { setReporting(post); setMenu(null); }]);
         if (!mine) items.push([t(TOPIC_WORDS.block, { name: name(post) }), () => setMenu({ ...m, confirm: 'block' }), true]);

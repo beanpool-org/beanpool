@@ -1,11 +1,17 @@
 import React, { useState, useRef } from 'react';
-import { View, Text, StyleSheet, FlatList, Animated, Pressable, Platform, Image, TextInput, DeviceEventEmitter, RefreshControl } from 'react-native';
+import { View, Text, StyleSheet, FlatList, Animated, Pressable, Platform, Image, TextInput, DeviceEventEmitter, RefreshControl, AppState, useWindowDimensions } from 'react-native';
+import { wordsThatFit } from '../../utils/words-that-fit';
 import { useFocusEffect, router } from 'expo-router';
 import { setHelpContext } from '../../utils/tour-store';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useIdentity } from '../IdentityContext';
 import { getConversations, getActionableDeals, createConversationApi, syncMessages, getFriendsLocal, getMessageRequests } from '../../utils/db';
-import { openGlobalRequests, requestsWaitingOnGlobal } from '../../utils/global-requests';
+import { heldChatInPlaceParams, heldChatOpensInPlace, heldChatShares, heldChatsFilledIn, heldChatsInView, heldChatsShown, heldOutsideChatsShown, outsideChatHref, refreshHeldWhereRose, HELD_QUIET_REFRESH_MS, type HeldChatRow as HeldChat, type HeldOutsideChat, type HeldRowFill } from '../../utils/held-chats';
+import { onNoticeCounts } from '../../utils/notice-counts';
+import { HeldChatRow } from '../../components/HeldChatRow';
+import { requestsWaitingOnGlobal } from '../../utils/global-requests';
+import { elsewhereCounts, requestsElsewhere, useHeldRequests } from '../../utils/requests-elsewhere';
+import { placesThatMoveElsewhere, useRequestsInPlace } from '../../utils/requests-in-place';
 import { useNodeStatus } from '../NodeStatusContext';
 import { getBlockedUsers, BLOCKLIST_UPDATED_EVENT } from '../../utils/blocklist';
 import { talkShowsChat } from '../../utils/dm-blocked';
@@ -27,8 +33,11 @@ import { chatPreviewWords } from '../../utils/chat-line-words';
 import { listingStatusWords } from '../../utils/listing-status-words';
 import { YourGroupsRows, YourGroupsEmpty, YourGroupsLoading, YourGroupsError, NewGroupButton, FindGroupsButton, useCreateGroupFlow } from '../../components/YourGroupsPane';
 import { MessageRequestsPane } from '../../components/MessageRequestsPane';
+import { MessageRequestsRow } from '../../components/MessageRequestsRow';
+import { useRequestsUnseen } from '../../utils/requests-seen';
 import { findGroupsInTalk, FIND_GROUPS_HREF } from '../../utils/commons-sections';
 import { useYourGroups } from '../../components/useYourGroups';
+import { groupsListed, heldGroupShares, heldGroups, noticesBesideHeldChats, useHeldGroups } from '../../utils/held-groups';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { openNoticeIn } from '../../utils/push-notice-switch';
 import { CHAT_MESSAGES_ROUTE } from '../../utils/push-notice-check';
@@ -36,10 +45,11 @@ import { switchCommunity, communitySwitchUnderWay } from '../../utils/use-commun
 import { getPendingOnboarding } from '../../utils/onboarding-state';
 import { useOtherCommunitiesNotices } from '../../utils/use-notice-counts';
 import { OtherCommunityNotices } from '../../components/OtherCommunityNotices';
-import { chatSides, chatSideShown, formatHundredths, homeTail, t, tn, word, type ChatSide, type WordKey } from '@beanpool/core';
+import { chatSides, chatSideShown, formatHundredths, homeTail, requestsRowCount, t, tn, word, type ChatSide, type WordKey } from '@beanpool/core';
 import { ListPhoto } from '../../components/ListPhoto';
 import { ChatFrameSwitch } from '../../components/ChatFrameSwitch';
-import { OUTSIDE_CHATS_UPDATED, outsideContext, syncOutsideMailNow } from '../../utils/outside-chat-live';
+import { unbreakable } from '../../utils/unbreakable';
+import { OUTSIDE_CHATS_UPDATED, outsideContext, syncHeldMailNow, syncOutsideMailNow } from '../../utils/outside-chat-live';
 import { chatsShown } from '../../utils/outside-mail';
 import type { OutsideChat } from '../../utils/outside-chat-store';
 import { GUEST_CHATS_UPDATED, loadGuestChats, syncGuestMailNow } from '../../utils/guest-chat-live';
@@ -55,6 +65,9 @@ const TALK_PANES: ReadonlyArray<{ id: TalkView; label: WordKey }> = [
     { id: 'groups', label: word('Groups', 'talk pane') },
     { id: 'people', label: word('People', 'talk pane') },
 ];
+
+/** The search box's text size, which its placeholder is fitted to. */
+const SEARCH_FONT_SP = 15;
 
 export default function ChatsScreen() {
     const { theme, colors } = useTheme();
@@ -104,9 +117,21 @@ export default function ChatsScreen() {
     const yourGroupsLive = useYourGroups(identity?.publicKey);
     const yourGroups = yourGroupsLive.items;
     // A muted chat keeps its own grey count but does not add to the switch's total (WhatsApp's rule).
-    const groupsUnread = React.useMemo(() => groupsUnreadTotal(yourGroups), [yourGroups]);
+    // The groups and events of every other community this phone holds (slice S6, utils/held-groups.ts): listed with them, each
+    // with its community's name and own count, in the same total.
+    const groupsHeld = useHeldGroups(identity?.publicKey);
+    const groupsShown = React.useMemo(() => groupsListed(yourGroups ?? [], groupsHeld, yourGroupsLive.movedAt), [yourGroups, groupsHeld, yourGroupsLive.movedAt]);
+    /** The pull (and Try again): every list drawn here, the held communities' too. */
+    const refreshGroups = () => {
+        void yourGroupsLive.refresh();
+        if (identity?.publicKey) void heldGroups.refresh(identity.publicKey).catch(() => {});
+    };
+    const groupsUnread = React.useMemo(() => groupsUnreadTotal(groupsShown), [groupsShown]);
     const [deals, setDeals] = useState<any[]>([]);
     const [searchQuery, setSearchQuery] = useState('');
+    // The search box's own width once laid out (0 until then: the short placeholder), for its placeholder on one line.
+    const [searchRoom, setSearchRoom] = useState(0);
+    const { fontScale } = useWindowDimensions();
     // The member's private contacts (DESIGN-private-contacts-fable.md §3.1): the button in the search row, its one-time line
     // (kept per account: gone once used or closed), the ⓘ, and "Your contacts are back" once a community's copy came in.
     // Only the record beside the list is read here, never the list itself (it is costly to open on an old phone).
@@ -144,27 +169,69 @@ export default function ChatsScreen() {
     // (requests off on the node, a community not synced yet, or after Sign Out or Replace).
     const [requests, setRequests] = useState<{ count: number; conversations: any[] } | null | undefined>(undefined);
     const [messagesFilter, setMessagesFilter] = useState<'all' | 'requests'>('all');
-    // Requests waiting on the global community for a member who takes questions there (utils/global-requests.ts): behind the same row.
-    const [onGlobal, setOnGlobal] = useState(0);
+    // Requests waiting on the global community for a member who takes questions there (utils/global-requests.ts): behind the same row,
+    // as global's card among the other communities' (utils/requests-elsewhere.ts). Null until global has answered (or while an ask
+    // with nothing heard before goes unanswered, or with no door ticked on this phone): not known, which the row's red dot leaves
+    // out (PR #3298 review). A 0 is global's own answer: a fall the dot follows (PR #3301 review).
+    const [onGlobal, setOnGlobal] = useState<number | null>(null);
     // Chats with people in other communities, on this phone only; a request among them waits behind the same row.
     const [outsideChats, setOutsideChats] = useState<OutsideChat[]>([]);
-    const outsideRequests = React.useMemo(() => outsideChats.filter((c) => c.state === 'request'), [outsideChats]);
+    // The same, kept in the file of another community this phone holds (slice S4, utils/held-chats.ts): listed whatever
+    // community the phone is set to, each opened in its own community's file.
+    const [heldOutside, setHeldOutside] = useState<HeldOutsideChat[]>([]);
+    const outsideRequests = React.useMemo(
+        () => [...outsideChats, ...heldOutside].filter((c) => c.state === 'request'),
+        [outsideChats, heldOutside],
+    );
     // Group chats hosted by other communities, as a guest, on this phone only (G2); an invitation waits behind the same row.
     const [guestChats, setGuestChats] = useState<GuestChat[]>([]);
     const guestInvites = React.useMemo(() => guestChats.filter((c) => c.state === 'invited'), [guestChats]);
-    const { recheck } = useNodeStatus();
-    const otherNotices = useOtherCommunitiesNotices();
-    const requestsHere = requests ?? (onGlobal > 0 || outsideRequests.length > 0 || guestInvites.length > 0 ? { count: 0, conversations: [] } : null);
+    const { recheck, nodeUrl: communityUrl } = useNodeStatus();
+    // Chats in the other communities this phone holds (slice S1, utils/held-chats.ts): each read from that community's own
+    // copy, its name in grey; a tap moves there and opens the chat (openHeldChat).
+    const [heldChats, setHeldChats] = useState<HeldChat[]>([]);
+    // Each held row's own unread count and its newest line's preview (slice S2b), by its key: read after the rows show.
+    const [heldFilled, setHeldFilled] = useState<Map<string, HeldRowFill>>(() => new Map());
+    // Less the lines of every chat there with a row of its own here, which opens in place with no switch: its direct chats
+    // (slice S2) and its groups and events under Groups (S6). Only what can't be opened here is left on the "· Switch" line.
+    const noticesElsewhere = useOtherCommunitiesNotices();
+    const inPlaceShares = React.useMemo(() => [...heldChatShares(heldChats, heldFilled), ...heldGroupShares(groupsHeld)], [heldChats, heldFilled, groupsHeld]);
+    const otherNotices = React.useMemo(() => noticesBesideHeldChats(noticesElsewhere, inPlaceShares), [noticesElsewhere, inPlaceShares]);
+    // Requests waiting in every other community this phone holds, global's door count among them (Marty, 19 Nov 2026,
+    // decision 4 of DESIGN-no-switch-messaging-fable.md, S0; utils/requests-elsewhere.ts): in the row's count and dot, and a
+    // card "In {community}" each. Null until read; never a push, a badge or the unread count.
+    const [heldRequests, readHeldAgain] = useHeldRequests();
+    const placesElsewhere = React.useMemo(() => requestsElsewhere(heldRequests, onGlobal), [heldRequests, onGlobal]);
+    const waitingElsewhere = React.useMemo(() => (placesElsewhere ?? []).filter((p) => p.count > 0), [placesElsewhere]);
+    const requestsHere = requests ?? (waitingElsewhere.length > 0 || outsideRequests.length > 0 || guestInvites.length > 0 ? { count: 0, conversations: [] } : null);
+    // The row's count and red dot (core dm-requests.ts requestsRowCount, utils/requests-seen.ts): every kind behind the row.
+    // Global's count is one of the other communities' here (onGlobal null: the phone keeps none of its own for it).
+    const requestsWaitingNow = React.useMemo(
+        () => ({ here: requestsHere, onGlobal: null, outside: outsideRequests, guestInvites, elsewhere: elsewhereCounts(placesElsewhere) }),
+        [requestsHere, outsideRequests, guestInvites, placesElsewhere],
+    );
+    const requestsCount = requestsRowCount(requestsWaitingNow);
+    // The other communities' requests, read and answered there in place while Message requests shows (slice S3,
+    // utils/requests-in-place.ts); a place that can't be read in place keeps its card that moves the phone there (S0).
+    const [requestsInPlace, readInPlaceAgain] = useRequestsInPlace(identity?.publicKey, waitingElsewhere, messagesFilter === 'requests');
+    const movesElsewhere = React.useMemo(
+        () => placesThatMoveElsewhere(waitingElsewhere, requestsInPlace),
+        [waitingElsewhere, requestsInPlace],
+    );
+    const openRequestInPlace = (entry: any, place: { url: string; name: string }) =>
+        router.push({ pathname: '/chat/[id]', params: heldChatInPlaceParams({ id: String(entry.id), community: place.url, communityName: place.name }) });
+    const requestsUnseenNow = useRequestsUnseen(identity?.publicKey, communityUrl, requestsWaitingNow, messagesFilter === 'requests' && !!requestsHere);
     const [switchingCommunity, setSwitchingCommunity] = useState(false);
     // A tap that moved nothing says so: a join or a switch under way (held), or a switch that failed.
     const [switchNote, setSwitchNote] = useState<string | null>(null);
 
-    const openOtherCommunity = async (url: string) => {
+    const openOtherCommunity = async (url: string, what: 'messages' | 'requests' = 'messages') => {
         if (!identity?.publicKey || switchingCommunity) return;
         setSwitchNote(null);
         setSwitchingCommunity(true);
         try {
-            const result = await openNoticeIn(url, null, async () => CHAT_MESSAGES_ROUTE, {
+            // A card about message requests there lands on that community's Message requests, as a tapped notice lands.
+            const result = await openNoticeIn(url, null, async () => (what === 'requests' ? '/(tabs)/chats?filter=requests' : CHAT_MESSAGES_ROUTE), {
                 storage: AsyncStorage,
                 publicKey: identity.publicKey,
                 joinUnderWay: () => getPendingOnboarding().then((p) => !!p, () => true),
@@ -177,11 +244,109 @@ export default function ChatsScreen() {
             setSwitchingCommunity(false);
         }
     };
+    // A held community's chat. A direct one opens in place (slice S2, utils/held-chats.ts heldChatOpensInPlace): read and
+    // answered there, nothing switches. Any other (a group's, a deal's or an event's chat in place is slice S6): the phone
+    // moves there through the one switch and lands in that chat, as a tapped notice does (S1).
+    const openHeldChat = async (chat: HeldChat) => {
+        if (!identity?.publicKey || switchingCommunity) return;
+        if (heldChatOpensInPlace(chat)) {
+            router.push({ pathname: '/chat/[id]', params: heldChatInPlaceParams(chat) });
+            return;
+        }
+        setSwitchNote(null);
+        setSwitchingCommunity(true);
+        try {
+            const result = await openNoticeIn(chat.community, null, async () => `/chat/${chat.id}` as const, {
+                storage: AsyncStorage,
+                publicKey: identity.publicKey,
+                joinUnderWay: () => getPendingOnboarding().then((p) => !!p, () => true),
+                switchUnderWay: communitySwitchUnderWay,
+                switchTo: switchCommunity,
+                recheck,
+            });
+            if (result !== 'switched') setSwitchNote(t("Something went wrong. Try again in a moment."));
+        } finally {
+            setSwitchingCommunity(false);
+        }
+    };
+    // Read as Chat opens, when the phone moves to another community and when a block changes: a held copy changes only
+    // while the member is there, so a sync tick here never reads them again. Closed as Chat is left.
+    useFocusEffect(React.useCallback(() => {
+        // Chat in view (utils/held-chats.ts): every held handle closes as it is left, one a list on its way opened after that too.
+        const view = heldChatsInView();
+        let rows: HeldChat[] = [];
+        const loadHeld = async () => {
+            if (!identity?.publicKey) {
+                if (view.inView()) setHeldChats([]);
+                return;
+            }
+            try {
+                // A DM with someone the member blocked, under any key that chat names them by there, is not listed.
+                const shown = await heldChatsShown(identity.publicKey, view);
+                rows = shown;
+                if (view.inView()) setHeldChats((prev) => (JSON.stringify(prev) === JSON.stringify(shown) ? prev : shown));
+                // Slice S2b: each row's own count and the newest ones' previews, read once the rows are set, so Chat's
+                // first paint waits for none of it.
+                const filled = await heldChatsFilledIn(identity.publicKey, shown, view);
+                if (view.inView()) setHeldFilled((prev) => (JSON.stringify([...prev]) === JSON.stringify([...filled]) ? prev : filled));
+            } catch (e) {
+                console.warn('[Held] Could not list the chats of the other communities', e);
+                if (view.inView()) setHeldChats([]);
+            }
+        };
+        // Across chats and their requests kept in those files (slice S4), none with someone the account blocked: read side by
+        // side with the held rows above, so neither list, nor S2b's counts, previews and refresh, waits for the other.
+        const loadAcross = async () => {
+            if (!identity?.publicKey) {
+                if (view.inView()) setHeldOutside([]);
+                return;
+            }
+            try {
+                const across = await heldOutsideChatsShown(identity.publicKey, view);
+                if (view.inView()) setHeldOutside((prev) => (JSON.stringify(prev) === JSON.stringify(across) ? prev : across));
+            } catch (e) {
+                console.warn('[Held] Could not list the chats across of the other communities', e);
+                if (view.inView()) setHeldOutside([]);
+            }
+        };
+        // Slice S2b: a held community where something may wait (its number above 0 as Chat opens, then each rise: a round's
+        // count, or its push) brings its newest lines into its own copy, and its rows are read again; no second socket.
+        const freshen = async () => {
+            if (!identity?.publicKey || !view.inView()) return;
+            if ((await refreshHeldWhereRose(identity.publicKey, rows, view)).length > 0 && view.inView()) await loadHeld();
+        };
+        // The held communities' groups (slice S6): asked as Chat opens and at each change of the counts, no poll.
+        const loadGroups = () => { if (identity?.publicKey) void heldGroups.refresh(identity.publicKey).catch(() => {}); };
+        void loadHeld().then(freshen);
+        void loadAcross();
+        loadGroups();
+        // Their across mail fetched into their own files (slice S4): every held community, whatever its server last said, side
+        // by side; the list read again after a round that changed anything.
+        if (identity?.publicKey) void syncHeldMailNow().catch(() => 0);
+        const blockSub = DeviceEventEmitter.addListener(BLOCKLIST_UPDATED_EVENT, () => { void loadHeld(); void loadAcross(); });
+        const acrossSub = DeviceEventEmitter.addListener(OUTSIDE_CHATS_UPDATED, () => { void loadAcross(); });
+        const countsSub = onNoticeCounts(() => { void freshen(); loadGroups(); });
+        // The beat while Chat stays in view and the app is in front (#3312 review F1): a held community with its alerts off
+        // (no number to rise) refreshes on it, and a list read that failed is asked again. One pass at a time, no loop.
+        let beating = false;
+        const beat = setInterval(() => {
+            if (beating || AppState.currentState !== 'active') return;
+            beating = true;
+            void freshen().finally(() => { beating = false; });
+        }, HELD_QUIET_REFRESH_MS);
+        return () => {
+            blockSub.remove();
+            acrossSub.remove();
+            countsSub();
+            clearInterval(beat);
+            void view.leave();
+        };
+    }, [identity, communityUrl]));
     // Requests with no list kept here: the pills go, so the list goes back to All, never to an empty Requests with no way
     // back (the web's MessagesPage; PR #2540 review 4395541801). Not before the list is read, so a push tap still opens it.
     React.useEffect(() => {
-        if (requests === null && onGlobal === 0 && outsideRequests.length === 0 && guestInvites.length === 0 && messagesFilter === 'requests') setMessagesFilter('all');
-    }, [requests, onGlobal, outsideRequests.length, guestInvites.length, messagesFilter]);
+        if (requests === null && waitingElsewhere.length === 0 && outsideRequests.length === 0 && guestInvites.length === 0 && messagesFilter === 'requests') setMessagesFilter('all');
+    }, [requests, waitingElsewhere.length, outsideRequests.length, guestInvites.length, messagesFilter]);
     // The header's message and group icons land here with view=messages&filter=unread, when there is more
     // than one chat to show. Both are cleared after use: the filter stays the member's own choice from then on,
     // and a leftover view=messages would reach People (mounted inside Talk, reading this route's params).
@@ -330,7 +495,7 @@ export default function ChatsScreen() {
         searchBarRow: { flexDirection: 'row', paddingHorizontal: 16, paddingBottom: 10, gap: 10, alignItems: 'center' },
         searchContainer: { flex: 1, flexDirection: 'row', backgroundColor: colors.surface.subtle, borderRadius: 12, alignItems: 'center', paddingHorizontal: 10, height: 42 },
         searchIcon: { marginRight: 6 },
-        searchInput: { flex: 1, fontSize: 15, color: colors.text.body, height: '100%', paddingVertical: 0 },
+        searchInput: { flex: 1, fontSize: SEARCH_FONT_SP, color: colors.text.body, height: '100%', paddingVertical: 0 },
         clearBtn: { padding: 4 },
         optionsToggleBtn: { width: 42, height: 42, borderRadius: 12, backgroundColor: colors.surface.subtle, justifyContent: 'center', alignItems: 'center' },
         optionsToggleBtnActive: { backgroundColor: colors.accent.fill },
@@ -349,21 +514,6 @@ export default function ChatsScreen() {
         resetBtnText: { color: colors.feedback.danger.fg, fontSize: 14, fontWeight: '700' },
         closeBtn: { paddingVertical: 6, paddingHorizontal: 12, borderRadius: 8, backgroundColor: colors.border.default },
         closeBtnText: { color: colors.text.secondary, fontSize: 13, fontWeight: '700' },
-        requestsRow: {
-            flexDirection: 'row',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            minHeight: 48,
-            paddingHorizontal: 16,
-            borderBottomWidth: 1,
-            borderBottomColor: colors.border.default,
-        },
-        requestsRowText: {
-            flex: 1,
-            fontSize: 15,
-            fontWeight: '600',
-            color: colors.text.body,
-        },
         contactsLine: { marginHorizontal: 16, marginBottom: 10, padding: 12, borderRadius: 12, backgroundColor: colors.surface.card, borderWidth: 1, borderColor: colors.border.default },
         contactsLineText: { fontSize: 14, lineHeight: 20, color: colors.text.body },
         contactsLineBold: { fontWeight: '800' },
@@ -376,8 +526,10 @@ export default function ChatsScreen() {
     // Partition conversations into "Action Required" and regular
     const { actionRequired, regularConversations } = React.useMemo(() => {
         // A chat with someone in another community sits among the others, by its newest line; a request stays behind the row.
-        let list = [...conversations, ...outsideChats.filter((c) => c.state === 'open').map((c) => ({
-            id: c.id, outside: true, peer: c.peerName ?? '', peerPubkey: c.peerKey, outsideHome: c.peerHome,
+        let list = [...conversations, ...[...outsideChats, ...heldOutside].filter((c) => c.state === 'open').map((c) => ({
+            id: 'key' in c ? c.key : c.id, outside: true, peer: c.peerName ?? '', peerPubkey: c.peerKey, outsideHome: c.peerHome,
+            // Kept in another community's file (slice S4): opened there, with no switch.
+            href: outsideChatHref(c),
             lastMessage: c.lastText ?? '', rawTimestamp: new Date(c.lastAt ?? c.updatedAt).toISOString(), unread: 0,
         })), ...guestChats.filter(guestChatListed).map((c) => {
             const last = c.lines[c.lines.length - 1];
@@ -385,6 +537,11 @@ export default function ChatsScreen() {
                 id: c.id, outside: true, guest: true, peer: c.name, peerPubkey: c.id, outsideHome: c.host,
                 lastMessage: last?.text ?? '', rawTimestamp: new Date(last?.at ?? c.updatedAt).toISOString(), unread: 0,
             };
+        }), ...heldChats.map((c) => {
+            // Slice S2b: its own count and preview once read (the Unread filter and the search read them as any row's).
+            const fill = heldFilled.get(c.key);
+            const heldChat: HeldChat = fill ? { ...c, ...fill } : c;
+            return { ...heldChat, id: c.key, heldChat, lastMessage: fill?.lastMessage ?? '', unread: fill?.unread ?? 0 };
         })];
 
         // 1. Text Search Filter
@@ -450,7 +607,7 @@ export default function ChatsScreen() {
         regular = orderTalkRows(regular, sortBy);
 
         return { actionRequired, regularConversations: regular };
-    }, [conversations, outsideChats, guestChats, deals, searchQuery, sortBy, readFilter, peopleFilter, friendPubkeys]);
+    }, [conversations, outsideChats, heldOutside, guestChats, heldChats, heldFilled, deals, searchQuery, sortBy, readFilter, peopleFilter, friendPubkeys]);
 
     const resetFilters = () => {
         setSearchQuery('');
@@ -505,6 +662,7 @@ export default function ChatsScreen() {
                     requestsWaitingOnGlobal(identity)
                         .then(count => { if (active) setOnGlobal(count); })
                         .catch(console.error);
+                    readHeldAgain();
                     getFriendsLocal(identity.publicKey)
                         .then(res => {
                             if (active) setFriendPubkeys(prev => {
@@ -605,6 +763,8 @@ export default function ChatsScreen() {
     );
 
     const renderItem = ({ item }: { item: any }) => {
+        // A chat in another community this phone holds (slice S1): that community's name in grey, and a tap moves there.
+        if (item.heldChat) return <HeldChatRow item={item.heldChat} busy={switchingCommunity} onOpen={(c) => void openHeldChat(c)} />;
         if (item.outside) {
             // Someone in another community: their community always shows (joint design §2.6), the chat is this phone's own. The
             // name is the sender's own choice (up to 60 characters, new with each line), so the community never shares its line:
@@ -613,7 +773,7 @@ export default function ChatsScreen() {
             const outsideName = item.peer || (item.guest ? t('Group chat') : t('Someone in another community'));
             return (
                 <Pressable accessibilityRole="button" style={styles.chatRow} testID={item.guest ? 'guest-chat-row' : 'outside-chat-row'}
-                    onPress={() => router.push(item.guest ? `/guest-chat/${encodeURIComponent(item.id)}` : `/outside-chat/${item.id}`)}>
+                    onPress={() => router.push(item.guest ? `/guest-chat/${encodeURIComponent(item.id)}` : item.href)}>
                     <View style={styles.avatarWrapper}>
                         <MemberAvatar avatarUrl={null} pubkey={item.peerPubkey || ''} callsign={item.peer} size={44} />
                     </View>
@@ -810,9 +970,11 @@ export default function ChatsScreen() {
                         accessibilityState={{ selected: active }}
                         accessibilityLabel={count ? tn(count, '{label}, {n} unread', '{label}, {n} unread', { label }) : label}
                     >
-                        {/* A third of the bar each: a longer name in another language shrinks to fit rather than being cut. */}
+                        {/* A third of the bar each: a longer name in another language shrinks to fit rather than being cut. Drawn
+                            with no-break spaces (utils/unbreakable.ts): Filipino's "Mga Mensahe" or Vietnamese's "Tin nhắn" is never
+                            broken at its space, its first word alone on the line and the rest cut. */}
                         <Text style={[styles.talkTabText, active && styles.talkTabTextActive]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>
-                            {label}
+                            {unbreakable(label)}
                         </Text>
                         {/* On the tab's corner, not beside the label: at 320dp and 1.3x text a badge in the row
                             squeezed "Groups" to "Grou…". */}
@@ -965,14 +1127,14 @@ export default function ChatsScreen() {
 
     if (talkView === 'groups') {
         const paneState = yourGroupsPaneState(yourGroups, yourGroupsLive.error);
-        const hasAny = paneState === 'list';
+        const hasAny = paneState === 'list' || groupsHeld.length > 0;
         return (
             <View style={styles.safeArea}>
                 {/* Keyed on empty/non-empty so flipping between them starts from the top. */}
                 <Animated.ScrollView
                     key={hasAny ? 'list' : 'empty'}
                     contentContainerStyle={{ paddingBottom: 100 }}
-                    refreshControl={<RefreshControl refreshing={false} onRefresh={yourGroupsLive.refresh} tintColor={colors.brand.primary} colors={[colors.brand.primary]} />}
+                    refreshControl={<RefreshControl refreshing={false} onRefresh={refreshGroups} tintColor={colors.brand.primary} colors={[colors.brand.primary]} />}
                 >
                     {tabTop()}
                     {talkSwitch}
@@ -984,9 +1146,9 @@ export default function ChatsScreen() {
                         </View>
                     )}
                     {paneState === 'loading' && <YourGroupsLoading />}
-                    {paneState === 'error' && <YourGroupsError message={yourGroupsLive.error || t('Could not load your groups.')} onRetry={yourGroupsLive.refresh} />}
-                    {paneState === 'list' && <YourGroupsRows items={yourGroups || []} myPubkey={identity?.publicKey} showUnread />}
-                    {paneState === 'empty' && <YourGroupsEmpty onNew={createGroup.open} onFindGroups={() => router.push(FIND_GROUPS_HREF)} />}
+                    {paneState === 'error' && <YourGroupsError message={yourGroupsLive.error || t('Could not load your groups.')} onRetry={refreshGroups} />}
+                    {hasAny && <YourGroupsRows items={groupsShown} myPubkey={identity?.publicKey} showUnread />}
+                    {paneState === 'empty' && !hasAny && <YourGroupsEmpty onNew={createGroup.open} onFindGroups={() => router.push(FIND_GROUPS_HREF)} />}
                 </Animated.ScrollView>
                 {createGroup.modal}
             </View>
@@ -1018,7 +1180,9 @@ export default function ChatsScreen() {
                     <TextInput
                         accessibilityLabel={t('Search chats, posts, partners')}
                         style={styles.searchInput}
-                        placeholder={t('Search chats, posts, partners...')}
+                        // On its one line: the long words only where the box is wide enough for them (walk-s6: "Search ch").
+                        onLayout={(e) => { const w = Math.floor(e.nativeEvent.layout.width); setSearchRoom((prev) => (prev === w ? prev : w)); }}
+                        placeholder={wordsThatFit([t('Search chats, posts, partners...'), t('Search')], searchRoom, SEARCH_FONT_SP, fontScale)}
                         placeholderTextColor={colors.text.muted}
                         value={searchQuery}
                         onChangeText={setSearchQuery}
@@ -1091,28 +1255,31 @@ export default function ChatsScreen() {
             {messagesFilter !== 'requests' && (
                 <OtherCommunityNotices notices={otherNotices} busy={switchingCommunity} onOpen={(url) => void openOtherCommunity(url)} note={switchNote} />
             )}
-            {/* One row for every kind of outside request (Marty, 1 Nov 2026), plain: no count and no badge until one is accepted. */}
-            {requestsHere && requestsHere.count + onGlobal + outsideRequests.length + guestInvites.length > 0 && messagesFilter !== 'requests' && (
-                <Pressable
-                    accessibilityRole="button"
-                    accessibilityLabel={t('Message requests')}
-                    testID="message-requests-row"
-                    style={styles.requestsRow}
-                    onPress={() => setMessagesFilter('requests')}
-                >
-                    <Text style={styles.requestsRowText}>{t('Message requests')}</Text>
-                    <MaterialCommunityIcons name="chevron-right" size={22} color={colors.text.muted} />
-                </Pressable>
+            {/* One row for every kind of outside request (Marty, 1 Nov 2026). Marty, 19 Nov 2026, after Damo's global test ("I
+                thought that was a heading for the chat not a menu!!!"): it shows how many wait and a small red dot until the list
+                is opened, which replaced his 1 Nov "no count and no badge until one is accepted" for this row alone. Still no
+                push, and nothing in the app-icon badge, the tab's badge or the unread count: a stranger's line must not ring a
+                phone set to another community (components/MessageRequestsRow.tsx). */}
+            {requestsHere && messagesFilter !== 'requests' && (
+                <MessageRequestsRow count={requestsCount} unseen={requestsUnseenNow} onPress={() => setMessagesFilter('requests')} />
             )}
             </QuickReturnBlock>
             {messagesFilter === 'requests' && requestsHere ? (
                 <MessageRequestsPane
                     entries={requestsHere.conversations}
                     count={requestsHere.count}
-                    onGlobal={onGlobal}
-                    onOpenGlobal={() => void openGlobalRequests(identity?.publicKey, recheck)}
+                    elsewhere={movesElsewhere}
+                    onOpenElsewhere={(place) => void openOtherCommunity(place.url, 'requests')}
+                    inPlace={requestsInPlace}
+                    onOpenInPlace={openRequestInPlace}
+                    onAcceptedInPlace={(entry, place) => {
+                        setMessagesFilter('all');
+                        openRequestInPlace(entry, place);
+                    }}
+                    elsewhereBusy={switchingCommunity}
+                    elsewhereNote={switchNote}
                     outside={outsideRequests}
-                    onOpenOutside={(c) => router.push(`/outside-chat/${c.id}`)}
+                    onOpenOutside={(c) => router.push(outsideChatHref(c))}
                     guestInvites={guestInvites}
                     onOpenGuest={(c) => router.push(`/guest-chat/${encodeURIComponent(c.id)}`)}
                     identity={identity}
@@ -1125,6 +1292,7 @@ export default function ChatsScreen() {
                     }}
                     onChanged={() => {
                         if (identity?.publicKey) void syncMessages(identity.publicKey);
+                        readInPlaceAgain();
                     }}
                     onBack={() => setMessagesFilter('all')}
                 />

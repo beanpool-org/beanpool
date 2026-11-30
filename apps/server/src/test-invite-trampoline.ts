@@ -338,10 +338,10 @@ async function main() {
         // into text/uri-list or smuggle an unvalidated &post= query parameter.
         const crafted = 'INV-0000-0000\r\nhttps://attacker.example/&post=injected';
         const craftedQ = `?invite=${encodeURIComponent(crafted)}`;
-        const expectedCraftedLink = `https://mullum.beanpool.org/?invite=${encodeURIComponent(crafted)}`;
-        const craftedEv = runTrampoline(craftedQ, IPHONE, 'https://mullum.beanpool.org', { exec: 'yes' });
+        const expectedCraftedLink = `https://riverside.example/?invite=${encodeURIComponent(crafted)}`;
+        const craftedEv = runTrampoline(craftedQ, IPHONE, 'https://riverside.example', { exec: 'yes' });
         craftedEv.click('iosStore');
-        const craftedClip = runTrampoline(craftedQ, IPHONE, 'https://mullum.beanpool.org', { exec: 'no', clipboard: 'item' });
+        const craftedClip = runTrampoline(craftedQ, IPHONE, 'https://riverside.example', { exec: 'no', clipboard: 'item' });
         craftedClip.click('iosStore');
         await settle();
         assert(craftedEv.writes[0]?.types['text/plain'] === expectedCraftedLink

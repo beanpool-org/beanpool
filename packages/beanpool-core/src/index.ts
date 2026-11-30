@@ -33,6 +33,8 @@ export * from './protocol.js';
 export * from './vouch-presets.js';
 export * from './pairing-crypto.js';
 export * from './pricing-catalog.js';
+// Star-able interests (17 Market categories + 5 tag-matched themes) and the one matching rule (#3408, slice I1).
+export * from './interests.js';
 export * from './archetypes.js';
 export * from './synonyms.js';
 export * from './search-terms.js';

@@ -187,6 +187,7 @@ async function main() {
     // Escrow
     const escrowRoutes: Array<[string, Record<string, unknown>]> = [
         ['/api/marketplace/posts/accept', { postId: freeId, buyerPublicKey: bob.pubKeyHex }],
+        ['/api/marketplace/posts/pay-now', { postId: freeId }],
         ['/api/marketplace/posts/request', { postId: freeId, buyerPublicKey: bob.pubKeyHex }],
         ['/api/marketplace/transactions/approve', { transactionId: 'x', authorPublicKey: alice.pubKeyHex }],
         ['/api/marketplace/transactions/reject', { transactionId: 'x', authorPublicKey: alice.pubKeyHex }],

@@ -108,6 +108,7 @@ const TABLE: Record<string, Entry[]> = {
     'apps/pwa/src/components/forum/ForumBits.tsx': [['other', 'a forum post\'s photo'], ['other', 'a forum post\'s photo being added']],
     'apps/pwa/src/pages/HandoffPage.tsx': [['other', 'a member\'s photo']],
     'apps/pwa/src/pages/LearnPage.tsx': [['other', 'a page of Local knowledge']],
+    'apps/pwa/src/pages/LedgerPage.tsx': [['other', 'an enterprise\'s logo beside its name, as Send\'s recipient']],
     'apps/pwa/src/pages/PeoplePage.tsx': [['other', 'a member\'s avatar']],
     'apps/pwa/src/pages/ProjectsPage.tsx': [['other', 'a project\'s avatar'], ['other', 'a member\'s avatar'], ['other', 'a project\'s avatar being added']],
     'apps/pwa/src/pages/WelcomePage.tsx': [['other', 'the new member\'s avatar'], ['other', 'avatar presets']],

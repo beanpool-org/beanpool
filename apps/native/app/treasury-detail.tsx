@@ -20,7 +20,8 @@ import {
     seasonBanner, LEDGER_PERIODS, ledgerSince, ledgerLineLabels, signedBeans, plSummaryText, type LedgerPeriod
 } from '../utils/enterprise-season';
 import { approvedApplicantText } from '../utils/keeper-governance';
-import { deadlineDaysRemaining, formatDate, formatHundredths, formatNumber, groupKindLine, inCapitalsOf, isHundredths, keeperWords, t, tn, isSampleId, parseHundredths, amountRefusalWords, isAmbiguousAmount } from '@beanpool/core';
+import { deadlineDaysRemaining, formatDate, formatHundredths, formatNumber, groupKindLine, inCapitalsOf, isHundredths, keeperWords, t, tn, isSampleId, parseHundredths, amountRefusalWords, isAmbiguousAmount, enterpriseSendOffered } from '@beanpool/core';
+import { handOverSend } from '../utils/send-handoff';
 import { loadIdentity } from '../utils/identity';
 import { MemberAvatar } from '../components/MemberAvatar';
 import { ReportReasonBox } from '../components/ReportReasonBox';
@@ -35,7 +36,7 @@ import { LocalCommunityMark, LocalCommunitySheet, ExampleHeader } from '../compo
 import { useReaderFeatures } from '../utils/use-reader-features';
 import { showcaseMode } from '../utils/node-profile';
 import {
-    ShopfrontFeatured, ShopfrontHeader, ShopfrontKeepers, ShopfrontMessage, ShopfrontMoney, ShopfrontPaused, ShopfrontSections, ShopfrontText,
+    ShopfrontFeatured, ShopfrontHeader, ShopfrontKeepers, ShopfrontMessage, ShopfrontSendBeans, ShopfrontMoney, ShopfrontPaused, ShopfrontSections, ShopfrontText,
     ShopfrontTogether, ShopfrontVisitorNote, categorySinceLine, openListing,
 } from '../components/shopfront/Shopfront';
 import {
@@ -540,6 +541,17 @@ export default function TreasuryDetailScreen() {
     const shopfrontKeepers = readKeepers(detail?.keepers);
     const leadKeeper = leadKeeperOf(shopfrontKeepers);
     const memberView = isEffectivePreview || readsAsMember(detail);
+    // Send Beans (stall slice 3): a member of this community, where Beans are live, on a real enterprise the node would take a
+    // send to (core enterpriseSendOffered). A keeper of it too. The Ledger opens on it, named from the node's read by key.
+    const offersSend = !!treasuryKey && enterpriseSendOffered({
+        signedIn: !!myPubkey, memberView: readsAsMember(detail), beansLive: showcaseMode('beans', reader.node, reader.reader) === 'live',
+        sample: isEffectivePreview, enterprise: detail, me: myPubkey,
+    });
+    const sendBeansHere = () => {
+        if (!treasuryKey) return;
+        handOverSend({ to: treasuryKey, note: '', enterprise: true });
+        router.push('/(tabs)/ledger');
+    };
     const shopListings: ShopfrontListing[] = ownListings ?? listingsFromDetailPosts(detail?.posts);
     const openListingHere = (id: string) => { if (!isEffectivePreview) openListing(id); };
     const handleMessageLead = async () => {
@@ -894,6 +906,9 @@ export default function TreasuryDetailScreen() {
                         {!isEffectivePreview && leadKeeper && leadKeeper.publicKey !== myPubkey && !!myPubkey && (
                             <ShopfrontMessage label={messageLabel(leadKeeper.callsign, project ? 'project' : 'enterprise')} busy={messagingLead} onPress={handleMessageLead} />
                         )}
+
+                        {/* Send Beans (stall slice 3): the member's own Send, this enterprise already chosen. */}
+                        {offersSend && <ShopfrontSendBeans onPress={sendBeansHere} />}
 
                         {/* Ask to Join as a Keeper (for non-keepers when enterprise is not completed) */}
                         {isEffectivePreview ? (

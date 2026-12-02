@@ -40,7 +40,7 @@ import { visitorsSeeListings, keepLinkedPost, takeKeptLinkedPost, takeAskParam, 
 import { setAccountHint } from './lib/community-card';
 import { MarketplacePage } from './pages/MarketplacePage';
 import type { PostType } from './lib/marketplace';
-import { LedgerPage } from './pages/LedgerPage';
+import { LedgerPage, type LedgerSendStart } from './pages/LedgerPage';
 import { readsOwn, useCommunityInfo, useFeatureMode } from './lib/features';
 import { onlyAdminsInvite, readInviteRole, roleReadRefused, mayInviteHere, takesKnocks, type InviteRole } from './lib/node-invites';
 import { SettingsPage } from './pages/SettingsPage';
@@ -59,7 +59,7 @@ import { ChatTabPage } from './pages/ChatTabPage';
 import { onConversationRead } from './lib/conversation-read';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { PulsePage } from './pages/PulsePage';
-import { LearnPage, type LearnTarget, type LearnThank } from './pages/LearnPage';
+import { LearnPage, type LearnTarget } from './pages/LearnPage';
 import { HomePage } from './pages/HomePage';
 import { MobileHeader, SidebarStatus } from './components/AppHeader';
 import { KNOWLEDGE_NAMES, dealsNeedingMe, forumDoorOfSearch, helpSheetFor, t, tourStepForTab, tourSteps, webHelpKey, word, type Guide, type HomeSearchSettings, type WordKey } from '@beanpool/core';
@@ -324,8 +324,9 @@ export function App() {
     // with the flag, as openForumTopic is (ChatTabPage keeps it only while that Forum stays picked).
     const [forumDoor, setForumDoor] = useState<ForumDoor | null>(null);
     useEffect(() => { if (activeTab !== 'messages') { setOpenChatForum(false); setOpenForumTopic(null); setForumDoor(null); } }, [activeTab]);
-    // Learn's "🫘 Thank {name}" (K8): the Ledger's Send form opens with the writer and the note filled in, taken once.
-    const [ledgerSend, setLedgerSend] = useState<LearnThank | null>(null);
+    // Learn's "🫘 Thank {name}" (K8), and an enterprise's Send Beans (stall slice 3): the Ledger's Send form opens with the
+    // recipient and the note filled in, taken once.
+    const [ledgerSend, setLedgerSend] = useState<LedgerSendStart | null>(null);
     const clearLedgerSend = useCallback(() => setLedgerSend(null), []);
     const [openMarketPostId, setOpenMarketPostId] = useState<string | null>(null);
     // The deal a door named with its listing (Home, the header's needs-you icons): the listing opens at that deal (deals S4).
@@ -1746,6 +1747,11 @@ export function App() {
                                 closePagesOver();
                                 navigateToTab('messages', pubkey);
                             }}
+                            onSendBeans={beansMode === 'live' ? (key) => {
+                                closePagesOver();
+                                setLedgerSend({ to: key, note: '', enterprise: true });
+                                setActiveTab('ledger');
+                            } : undefined}
                         />
                     )}
                     {/* Public Profile Overlay — after the enterprise page: both stack at z-[110], so document order puts a

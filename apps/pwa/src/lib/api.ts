@@ -2592,6 +2592,15 @@ export async function getEventZones(): Promise<{ zones: EventZone[] }> {
  * Take up an Offer. A listing priced for each one (DESIGN-per-item-price-fable.md §3) is taken up for `hours` of them, or all of
  * them, with the total the box showed (`item`: core itemTakeUpBox's send); the node refuses any other figure, and holds nothing.
  */
+export async function acceptMarketplacePost(
+    postId: string, buyerPublicKey: string, hours?: number, standing?: StandingStartBody,
+    item?: { itemOption: 'each' | 'lot'; expect_c: number },
+): Promise<{ success: boolean; transaction: MarketplaceTransaction }> {
+    return request('POST', '/api/marketplace/posts/accept', standing ? { postId, buyerPublicKey, standing }
+        : item ? { postId, buyerPublicKey, hours, itemOption: item.itemOption, expect_c: item.expect_c }
+        : { postId, buyerPublicKey, hours });
+}
+
 /**
  * "Pay now" (stall slice 6): a member takes up an Offer priced for each one and pays its seller at once (POST
  * /api/marketplace/posts/pay-now, #3420). The body is core takeUpBody: the accept route's own fields and a retry id, no key
@@ -2600,14 +2609,6 @@ export async function getEventZones(): Promise<{ zones: EventZone[] }> {
  */
 export async function payNowMarketplacePost(body: TakeUpBody): Promise<{ success: boolean; released: boolean; replay?: boolean; error?: string }> {
     return request('POST', '/api/marketplace/posts/pay-now', body);
-}
-export async function acceptMarketplacePost(
-    postId: string, buyerPublicKey: string, hours?: number, standing?: StandingStartBody,
-    item?: { itemOption: 'each' | 'lot'; expect_c: number },
-): Promise<{ success: boolean; transaction: MarketplaceTransaction }> {
-    return request('POST', '/api/marketplace/posts/accept', standing ? { postId, buyerPublicKey, standing }
-        : item ? { postId, buyerPublicKey, hours, itemOption: item.itemOption, expect_c: item.expect_c }
-        : { postId, buyerPublicKey, hours });
 }
 
 /**

@@ -93,6 +93,9 @@ const makeStyles = ({ colors }: { colors: AppColors }) => StyleSheet.create({
 
     button: { minHeight: TARGET_DP, borderRadius: 12, paddingHorizontal: 16, paddingVertical: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.brand.fill },
     buttonText: { fontSize: 15, fontWeight: '800', color: colors.text.onBrand, textAlign: 'center' },
+    // Send Beans (stall slice 3): beside Message, outlined so the page keeps one filled action.
+    sendButton: { minHeight: TARGET_DP, borderRadius: 12, paddingHorizontal: 16, paddingVertical: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surface.card, borderWidth: 2, borderColor: colors.brand.fill },
+    sendButtonText: { fontSize: 15, fontWeight: '800', color: colors.text.heading, textAlign: 'center' },
 
     money: { backgroundColor: colors.surface.card, borderRadius: 16, padding: 14, borderWidth: 1, borderColor: colors.border.default },
     moneyLine: { fontSize: 16, lineHeight: 22, fontWeight: '800', color: colors.text.heading },
@@ -407,6 +410,22 @@ export function ShopfrontMessage({ label, busy, onPress }: { label: string; busy
                 testID="shopfront-message"
             >
                 {busy ? <ActivityIndicator color={colors.text.onBrand} /> : <Text style={s.buttonText}>{label}</Text>}
+            </Pressable>
+        </View>
+    );
+}
+
+/**
+ * "Send Beans" (stall slice 3; Marty, 26 Nov 2026: "A plain 'Send Beans' button on every enterprise's page, and nothing more"):
+ * opens the member's existing Send with the enterprise as the recipient. Who sees it is core enterpriseSendOffered's to say.
+ */
+export function ShopfrontSendBeans({ onPress }: { onPress: () => void }) {
+    const s = useStyles(makeStyles);
+    const label = t('Send Beans');
+    return (
+        <View style={s.block}>
+            <Pressable style={s.sendButton} onPress={onPress} accessibilityRole="button" accessibilityLabel={label} testID="enterprise-send-beans">
+                <Text style={s.sendButtonText}>{label}</Text>
             </Pressable>
         </View>
     );

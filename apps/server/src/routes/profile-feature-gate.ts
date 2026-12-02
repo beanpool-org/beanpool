@@ -47,7 +47,8 @@ export const PROFILE_GATED_ROUTES: readonly GatedRoutes[] = [
     {
         needs: ['escrow'],
         paths: [
-            /^\/api\/marketplace\/posts\/(accept|request)\/?$/,
+            // Pay now holds Beans in trust as the accept does, and releases them in the same request (routes/marketplace.ts).
+            /^\/api\/marketplace\/posts\/(accept|request|pay-now)\/?$/,
             /^\/api\/marketplace\/transactions\/(approve|reject|cancel-request|complete|cancel)\/?$/,
             /^\/api\/local\/admin\/(disputes|stranded-escrows)(\/|$)/,
             // An enterprise's take-up of a member's offer holds Beans in trust as the accept above does (routes/treasury.ts),

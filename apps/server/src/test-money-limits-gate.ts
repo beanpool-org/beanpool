@@ -9,6 +9,7 @@ import { initTls } from './services/tls.js';
 import { initStateEngine, reconcileLedgerFromDb, createTreasury, adminAssignTreasuryOperator, createPost as rawCreatePost } from './state-engine.js';
 import { wrapCreatePost } from './post-test-helper.js';
 import { TAKE_UP_ROUTE } from './routes/treasury.js';
+import { PAY_NOW_ROUTE } from './routes/marketplace.js';
 import { moneyRequestOf, recordAnswer } from './engine/money-requests.js';
 import { startHttpsServer } from './https-server.js';
 import {
@@ -232,6 +233,40 @@ async function main() {
         assert(
             moneyPlanFor('POST', path, keeper.pub, { ...fields, requestId: 'unit-take-up-0002' }) !== null,
             'and a new request id counts again'
+        );
+    }
+
+    // Unit test: Pay now (POST /api/marketplace/posts/pay-now) counts what the accept counts, against the buyer; a retry whose
+    // request id is already answered counts nothing.
+    {
+        const createPost = wrapCreatePost(rawCreatePost);
+        const buyer = makeIdentity();
+        const seller = makeIdentity();
+        insertMember(buyer, 'paynow_buyer_unit');
+        insertMember(seller, 'paynow_seller_unit');
+        const postId = createPost('offer', 'produce', 'Quinces', 'Quinces, priced for each one', 300, 'each', seller.pub,
+            undefined, undefined, undefined, undefined, undefined, undefined, { unitsLeft: 5 })!.id;
+        const path = '/api/marketplace/posts/pay-now';
+        const fields = { postId, hours: 1, itemOption: 'each', expect_c: 300 };
+        const plan = moneyPlanFor('POST', path, buyer.pub, fields);
+        assert(
+            plan !== null && plan.account === buyer.pub && plan.keeper === undefined && plan.acts.length === 2
+                && plan.acts[0].kind === 'payment' && plan.acts[0].recipient === seller.pub && plan.acts[1].kind === 'request',
+            `moneyPlanFor counts Pay now as a payment to the seller and a request, against the buyer (${JSON.stringify(plan)})`
+        );
+        assert(
+            MONEY_ROUTES.some((r) => r.path.test(path) && r.ids?.includes('postId')),
+            'the Pay now row reads postId as an id (sent as text, or refused before anything is counted)'
+        );
+        recordAnswer(moneyRequestOf(buyer.pub, PAY_NOW_ROUTE, 'unit-pay-now-0001', fields)!, { transactionId: 'unit-deal' });
+        assert(
+            moneyPlanFor('POST', path, buyer.pub, { ...fields, requestId: 'unit-pay-now-0001' }) === null,
+            'moneyPlanFor counts nothing for Pay now retried with a request id already answered'
+        );
+        assert(
+            moneyPlanFor('POST', path, buyer.pub, { ...fields, requestId: 'unit-pay-now-0002' }) !== null
+                && moneyPlanFor('POST', path, seller.pub, { ...fields, requestId: 'unit-pay-now-0001' }) !== null,
+            'and a new request id counts again, as does the same id from another member (ids are each payer\'s own)'
         );
     }
 

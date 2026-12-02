@@ -9,11 +9,13 @@ import { ENTERPRISE_WOUND_UP, enterpriseSendOffered, enterpriseSendRecipient, ty
 const STALL = 'a'.repeat(64);
 const KIM = 'b'.repeat(64);
 const member: EnterpriseSendReader = { signedIn: true, memberView: true, beansLive: true, sample: false, enterprise: { publicKey: STALL, status: 'active' }, me: KIM };
+// The node's read of a paused enterprise, whole: its status stays 'active' and `paused` is set (routes/treasury.ts detail).
+const PAUSED_READ = { publicKey: STALL, status: 'active', paused: true, pausedAt: '2026-11-30T00:00:00.000Z' };
 
 describe('who is offered "Send Beans" on an enterprise\'s page', () => {
     const rows: Array<[string, Partial<EnterpriseSendReader>, boolean]> = [
         ['a signed-in member, Beans live, an active enterprise', {}, true],
-        ['a paused enterprise (the node takes the send)', { enterprise: { publicKey: STALL, status: 'active' } }, true],
+        ['a paused enterprise (the node takes the send)', { enterprise: PAUSED_READ }, true],
         ['an enterprise winding up (the node takes the send)', { enterprise: { publicKey: STALL, status: 'winding_up' } }, true],
         ['a wound-up enterprise (the node refuses the send)', { enterprise: { publicKey: STALL, status: ENTERPRISE_WOUND_UP } }, false],
         ['a guest: no key', { signedIn: false }, false],

@@ -409,3 +409,93 @@ describe('Send opened by Learn\'s Thank (K8)', () => {
         expect(alerts.said).toEqual([]);
     });
 });
+
+describe('Send opened by an enterprise\'s page (stall slice 3)', () => {
+    const STALL = 'c'.repeat(64);
+    const LOGO = 'https://riverside.example/api/members/stall/avatar';
+    const STALL_READ = { publicKey: STALL, name: 'Riverside stall', avatar: LOGO, status: 'active' };
+    const ASK = { to: STALL, note: '', enterprise: true };
+    let reads: unknown[][];
+    const answerTreasury = (read: unknown) => {
+        reads = [];
+        const base = net.answer!;
+        net.answer = (name, args) => {
+            if (name === 'getTreasuryDetail') { reads.push(args); return read instanceof Error ? Promise.reject(read) : Promise.resolve(read); }
+            return base(name, args);
+        };
+    };
+    const stallRow = () => Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').includes('Riverside stall')) ?? null;
+
+    it('opens the Beans form on the enterprise, named and with its logo as the node reads it by key, never its key; no Credit line tab', async () => {
+        answerTreasury(STALL_READ);
+        handOverSend(ASK);
+        await render();
+        // Red if the Ledger names the enterprise from anything but the node's read of it by key (the directory never lists one).
+        expect(reads).toEqual([[STALL]]);
+        expect(formOpen()).toBe(true);
+        expect(stallRow()).toBeTruthy();
+        expect(byTestId('send-recipient-logo')).toBeTruthy();
+        expect(text()).not.toContain(STALL.slice(0, 12));
+        expect((byLabel('Amount to send') as HTMLInputElement | null)?.value).toBe('');
+        // Red if the Credit line tab shows with an enterprise chosen, though the node offers one for a member: a tap that always fails.
+        expect(byTestId('send-kind-tabs')).toBeNull();
+        expect(byTestId('send-kind-credit')).toBeNull();
+        expect(alerts.said).toEqual([]);
+    });
+
+    it('sends what the form shows through the ordinary send, and the node\'s refusal is shown as it comes', async () => {
+        answerTreasury(STALL_READ);
+        handOverSend(ASK);
+        await render();
+        await type(byLabel('Amount to send'), '8');
+        await click(confirm(), 'Confirm');
+        // Red if a send to an enterprise goes anywhere but the member's own send (POST /api/ledger/transfer), or changes the figure.
+        expect(node.sends).toEqual([[me.identity.publicKey, STALL, 800, '']]);
+    });
+
+    it('more than the member holds is refused before anything is sent, in today\'s words: never the credit line', async () => {
+        answerTreasury(STALL_READ);
+        handOverSend(ASK);
+        await render();
+        await type(byLabel('Amount to send'), '121');
+        await click(confirm(), 'Confirm');
+        // Red if a send to an enterprise may reach into the credit line (floor −150 here): only the 120 held may go.
+        expect(node.sends).toEqual([]);
+        expect(text()).toContain('You can only send beans you hold — your balance is 120B.');
+    });
+
+    it.each([['first trade required'], ['positive balance required']] as const)('%s: today\'s alert, word for word, and no form', async (reader) => {
+        node.balance = { ...HOLDER, ...FIGURES[reader] };
+        answerTreasury(STALL_READ);
+        handOverSend(ASK);
+        await render();
+        // Red if the enterprise send skips the locks every send has, or words them anew.
+        expect(alerts.said).toEqual(reader === 'first trade required'
+            ? ['First trade required', 'Direct sends are unlocked after your first completed trade on the Marketplace, and require a positive balance.', 'OK']
+            : ['Positive balance required', 'You can only send beans you currently hold — direct sends require a positive balance.', 'OK']);
+        expect(formOpen()).toBe(false);
+        expect(node.sends).toEqual([]);
+    });
+
+    it.each([
+        ['the node reads another key', { ...STALL_READ, publicKey: ADA }],
+        ['the enterprise has wound up', { ...STALL_READ, status: 'completed' }],
+        ['the read fails', new Error('offline')],
+    ] as const)('%s: no form, and nothing named', async (_label, read) => {
+        answerTreasury(read);
+        handOverSend(ASK);
+        await render();
+        // Red if the form opens on a name the node did not give for that key, or on an enterprise it would refuse.
+        expect(formOpen()).toBe(false);
+        expect(text()).not.toContain('Riverside stall');
+        expect(alerts.said).toEqual([]);
+    });
+
+    it('the member list is never asked to name an enterprise, and a member\'s key handed over as an enterprise opens nothing', async () => {
+        answerTreasury(null);
+        handOverSend({ to: ADA, note: '', enterprise: true });
+        await render();
+        expect(cards.asked).toEqual([]);
+        expect(formOpen()).toBe(false);
+    });
+});

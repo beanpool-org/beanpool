@@ -19,7 +19,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import * as FileSystem from 'expo-file-system/legacy';
 import * as Sharing from 'expo-sharing';
 import { useIdentity } from '../IdentityContext';
-import { getBalance, getTransactions, getAllCommunityMembers, sendTransfer, getPledgeHistory, getEscrowTotal, signedRequest, refreshBalanceFromServer } from '../../utils/db';
+import { getBalance, getTransactions, getAllCommunityMembers, sendTransfer, getPledgeHistory, getEscrowTotal, signedRequest, refreshBalanceFromServer, getTreasuryDetail } from '../../utils/db';
 import { useOwnProfile } from '../../utils/use-own-profile';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { hapticSuccess, hapticWarning } from '../../utils/haptics';
@@ -58,7 +58,7 @@ import { signedRequestWords } from '../../components/signed-request-lines';
 import { getCreditGiftOffer, giveCreditLine, type CreditGiftOffer } from '../../utils/credit-gift';
 import { CreditSeenByGivers } from '../../components/CreditSeenByGivers';
 import { fetchCardByKey } from '../../utils/members-lookup';
-import { sendPrefill, takeSendRequest, type SendPrefill, type SendRequest } from '../../utils/send-handoff';
+import { enterprisePrefill, sendPrefill, takeSendRequest, type SendPrefill, type SendRequest } from '../../utils/send-handoff';
 
 // ── Trust model constants (from @beanpool/core) ──
 // Earned trust is a SATURATING CURVE over qualified, diversity-capped trade VALUE (V):
@@ -247,6 +247,9 @@ export default function LedgerScreen() {
     // Send asked for by another page of this app (Learn's "Thank {name}", K8): handed over in memory (utils/send-handoff.ts),
     // never read from the route, which a link from outside the app can fill. Taken at focus; opened once the figures are read.
     const [sendAsk, setSendAsk] = useState<SendRequest | null>(null);
+    // The enterprise an enterprise's page asked Send for (stall slice 3), as the node's read of it named it: shown on the form
+    // while it is the recipient, with its logo; never the Credit line tab beside it.
+    const [sendEnterprise, setSendEnterprise] = useState<{ publicKey: string; name: string; avatarUrl: string | null } | null>(null);
     // Whether the member's own figures have been read (getBalance answered), so Send's gate reads them, not the empty start.
     const [balanceRead, setBalanceRead] = useState(false);
     // The Credit line tab beside Beans on Send (slice G1, utils/credit-gift.ts): the node's answer at each load, never a
@@ -659,8 +662,9 @@ export default function LedgerScreen() {
      * read from the node by key): a key the list doesn't hold opens no form. A member who can't send Beans yet reads today's
      * words and no form. Nothing else about sending changes.
      */
-    const openSendFor = ({ to, note }: SendPrefill) => {
+    const openSendFor = ({ to, note, name, avatarUrl, enterprise }: SendPrefill) => {
         if (!canSend) { sayCantSendYet(); return; }
+        setSendEnterprise(enterprise ? { publicKey: to, name, avatarUrl: avatarUrl ?? null } : null);
         setSendTo(to);
         setSendMemo(note);
         setSendAmount('');
@@ -683,13 +687,18 @@ export default function LedgerScreen() {
         if (prefill) setMembers(held.filter(m => m.publicKey !== me));
         return prefill;
     };
+    /** An enterprise's request (stall slice 3), as the node's own read of that enterprise names it, by key; null for nobody. */
+    const fromEnterprise = async (ask: SendRequest): Promise<SendPrefill | null> => {
+        const detail = await getTreasuryDetail(ask.to).catch(() => null);
+        return enterprisePrefill(ask, detail, identity?.publicKey);
+    };
     React.useEffect(() => {
         if (!sendAsk || beansMode === undefined || (!preview && !balanceRead)) return;
         const ask = sendAsk;
         setSendAsk(null);
         if (preview) { setSheetOpen(true); return; }
         if (!identity?.publicKey || ask.to === identity.publicKey) return;
-        fromMemberList(ask).then((prefill) => { if (prefill) openSendFor(prefill); }).catch(() => {});
+        (ask.enterprise ? fromEnterprise(ask) : fromMemberList(ask)).then((prefill) => { if (prefill) openSendFor(prefill); }).catch(() => {});
     }, [sendAsk, beansMode, preview, balanceRead]);
 
     // Trust calculations (value-based)
@@ -707,7 +716,9 @@ export default function LedgerScreen() {
     const canSend = balanceState.balance_c > 0 && earned > 0; // gate: positive balance AND at least 1 completed trade (earnedCredit > 0)
     // The Credit line tab is there when the node offers it (0 in the owner's setting: never), and opens Send on its own
     // when the node says part of the line can be given now.
-    const giftTab = !preview && giftOffer?.offered === true;
+    // Send to an enterprise is Beans held only: no Credit line tab beside it (the node refuses a credit line to one, 409).
+    const toEnterprise = !!sendEnterprise && sendEnterprise.publicKey === sendTo;
+    const giftTab = !preview && giftOffer?.offered === true && !toEnterprise;
     const giftOpen = giftTab && (giftOffer?.canGive ?? 0) > 0;
     // The Wallet's Send: locked only when neither Beans nor part of the credit line can go, and never while the form is
     // open, so a member who has just given all they could closes it with Cancel (round 2 of #2912, as on the web).
@@ -745,6 +756,8 @@ export default function LedgerScreen() {
     // ⚡ Bolt: Pre-compute Map to convert O(M) member lookups on render cycles into O(1) constant-time retrievals
     const membersMap = useMemo(() => new Map(members.map(m => [m.publicKey, m])), [members]);
     const selectedMember = sendTo ? membersMap.get(sendTo) : undefined;
+    // The name the form shows: the member list's, or the enterprise's as the node's read named it (stall slice 3).
+    const recipientName = selectedMember?.callsign ?? (toEnterprise ? sendEnterprise?.name : undefined);
     const filteredMembers = members.filter(m => m.callsign.toLowerCase().includes(memberSearch.toLowerCase()));
 
     // Credit position is now the reusable <CreditBar> component (zero-centred, anchored scale).
@@ -1149,7 +1162,12 @@ export default function LedgerScreen() {
                             </View>
                         )}
                         <Pressable style={styles.recipientRow} accessibilityRole="button" onPress={() => setShowMemberPicker(!showMemberPicker)}>
-                            <Text style={[styles.recipientText, !selectedMember && { color: colors.text.muted }, { flexShrink: 1 }]}>{selectedMember?.callsign || t('Select recipient...')}</Text>
+                            {toEnterprise && !!sendEnterprise?.avatarUrl && (
+                                <View style={{ marginRight: 8 }} testID="send-recipient-logo">
+                                    <MemberAvatar avatarUrl={sendEnterprise.avatarUrl} pubkey={sendEnterprise.publicKey} callsign={sendEnterprise.name} size={24} />
+                                </View>
+                            )}
+                            <Text style={[styles.recipientText, !recipientName && { color: colors.text.muted }, { flexShrink: 1, flexGrow: 1 }]}>{recipientName || t('Select recipient...')}</Text>
                             <MaterialCommunityIcons name={showMemberPicker ? 'chevron-up' : 'chevron-down'} size={20} color={colors.text.secondary} />
                         </Pressable>
                         {showMemberPicker && (

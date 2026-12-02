@@ -68,7 +68,7 @@ describe('no money screen takes a recipient, an amount or a name from the addres
         expect(ledger).toMatch(/export interface LedgerSendStart \{ to: string; note: string; enterprise\?: boolean \}/);
         expect(ledger).not.toMatch(/sendStart\.name|ask\.name/);
         // A member from the member list, by key; an enterprise (stall slice 3) from the node's own read of it, by key (core
-        // enterpriseSendRecipient: nobody for a read of another key or a wound-up one). The directory never lists an enterprise.
+        // enterpriseSendRecipient: nobody for a read of another key or one not open for trade). The directory never lists an enterprise.
         expect(ledger).toMatch(/getTreasury\(ask\.to\)[\s\S]{0,200}enterpriseSendRecipient\(ask\.to, detail\)/);
         expect(read('pages/LearnPage.tsx')).toMatch(/export interface LearnThank \{ to: string; note: string \}/);
     });

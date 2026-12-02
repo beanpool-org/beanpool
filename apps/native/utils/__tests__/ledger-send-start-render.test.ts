@@ -413,7 +413,8 @@ describe('Send opened by Learn\'s Thank (K8)', () => {
 describe('Send opened by an enterprise\'s page (stall slice 3)', () => {
     const STALL = 'c'.repeat(64);
     const LOGO = 'https://riverside.example/api/members/stall/avatar';
-    const STALL_READ = { publicKey: STALL, name: 'Riverside stall', avatar: LOGO, status: 'active' };
+    // The node's read of an enterprise open for trade (GET /api/treasury/:t): what core enterpriseTakesSend reads, by those names.
+    const STALL_READ = { publicKey: STALL, name: 'Riverside stall', avatar: LOGO, status: 'active', paused: false, lifecycle: 'ongoing', goalAmount_c: null };
     const ASK = { to: STALL, note: '', enterprise: true };
     let reads: unknown[][];
     const answerTreasury = (read: unknown) => {
@@ -502,7 +503,11 @@ describe('Send opened by an enterprise\'s page (stall slice 3)', () => {
 
     it.each([
         ['the node reads another key', { ...STALL_READ, publicKey: ADA }],
+        // Only an enterprise open for trade (Marty, 3 Dec 2026: "active enterprises only"; the node refuses the rest).
         ['the enterprise has wound up', { ...STALL_READ, status: 'completed' }],
+        ['the enterprise is winding up', { ...STALL_READ, status: 'winding_up' }],
+        ['the enterprise is paused', { ...STALL_READ, paused: true }],
+        ['it is a project', { ...STALL_READ, lifecycle: 'bounded', goalAmount_c: 50_000 }],
         ['the read fails', new Error('offline')],
     ] as const)('%s: no form, and nothing named', async (_label, read) => {
         answerTreasury(read);

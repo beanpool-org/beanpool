@@ -3,8 +3,8 @@
  * "Send Beans" on an enterprise's page, phone (stall slice 3; DESIGN-stall-consignment-fable.md §6; Marty, 26 Nov 2026,
  * question 3: "A plain 'Send Beans' button on every enterprise's page, and nothing more"): app/treasury-detail.tsx rendered for
  * real, its stand-ins copied from treasury-detail-keeper-pause.test.ts. One table over the reader and the enterprise: a member
- * and a keeper see it; a visitor (the node gave a visitor's page), nobody signed in, Beans off, and a wound-up enterprise (the
- * node refuses the send) don't. A tap hands the enterprise's key over in memory (utils/send-handoff.ts, `enterprise`, no name)
+ * and a keeper see it; a visitor (the node gave a visitor's page), nobody signed in, Beans off, and an enterprise not open for
+ * trade (paused, winding up, wound up, a project: Marty, 3 Dec 2026, "active enterprises only"; the node refuses the send) don't. A tap hands the enterprise's key over in memory (utils/send-handoff.ts, `enterprise`, no name)
  * and opens the Ledger, which names it from the node's read (ledger-send-start-render.test.ts). 320 dp at 1.3x, light and dark.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -134,7 +134,7 @@ const keepers = [
 
 function enterpriseDetail(over: Record<string, unknown> = {}) {
     return {
-        publicKey: ENT, name: NAME, purpose: 'A market stall for members\' goods.', lifecycle: 'ongoing', status: 'active', paused: false,
+        publicKey: ENT, name: NAME, purpose: 'A market stall for members\' goods.', lifecycle: 'ongoing', status: 'active', paused: false, goalAmount_c: null,
         balance: 12, creditLine: 50, liveOffers: 1, earnedSurplus: 4, workingCapitalCeiling: null,
         isLeadOrSoleKeeperOrAdmin: true, availableToBack: 0,
         about: 'Saturdays by the river.', since: '2026-09-03T10:00:00.000Z', offerCategories: ['food'],
@@ -219,20 +219,24 @@ import { takeSendRequest } from '../send-handoff';
 describe('Send Beans on an enterprise\'s page (phone)', () => {
     beforeEach(() => { takeSendRequest(); });
     type Reader = 'a member' | 'a keeper of it' | 'a visitor (a visitor\'s page)' | 'nobody signed in';
-    type Enterprise = 'active' | 'paused' | 'winding up' | 'wound up';
+    type Enterprise = 'active' | 'paused' | 'winding up' | 'wound up' | 'a project';
     const ENTERPRISES: Record<Enterprise, Record<string, unknown>> = {
         active: {},
         paused: { paused: true, pausedAt: '2026-11-30T00:00:00.000Z' },
         'winding up': { status: 'winding_up', windUpInitiatedAt: '2026-11-30T00:00:00.000Z' },
         'wound up': { status: 'completed' },
+        'a project': { lifecycle: 'bounded', goalAmount_c: 50_000, deadlineAt: '2027-01-01T00:00:00.000Z' },
     };
-    // (reader) x (enterprise) x (Beans on) -> the button. The node takes a send to a paused enterprise and to one winding up,
-    // and refuses one to a wound-up enterprise (test-enterprise-take-up.ts §16).
+    // (reader) x (enterprise) x (Beans on) -> the button. Only an enterprise open for trade (Marty, 3 Dec 2026: "active
+    // enterprises only"): the node refuses a send to a paused one, one winding up or wound up, and a project
+    // (test-enterprise-take-up.ts §16).
     const TABLE: Array<[Reader, Enterprise, boolean, boolean]> = [
         ['a member', 'active', true, true],
-        ['a member', 'paused', true, true],
-        ['a member', 'winding up', true, true],
+        ['a member', 'paused', true, false],
+        ['a member', 'winding up', true, false],
         ['a member', 'wound up', true, false],
+        ['a member', 'a project', true, false],
+        ['a keeper of it', 'paused', true, false],
         ['a member', 'active', false, false],
         ['a keeper of it', 'active', true, true],
         ['a visitor (a visitor\'s page)', 'active', true, false],

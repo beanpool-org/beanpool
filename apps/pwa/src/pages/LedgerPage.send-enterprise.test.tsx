@@ -48,7 +48,8 @@ const identity: BeanPoolIdentity = { publicKey: 'viewer-pubkey', privateKey: 'vi
 const STALL = 'c'.repeat(64);
 const DANA = 'd'.repeat(64);
 const LOGO = '/api/members/stall/avatar';
-const STALL_READ = { publicKey: STALL, name: 'Riverside stall', avatar: LOGO, status: 'active' };
+// The node's read of an enterprise open for trade (GET /api/treasury/:t): what core enterpriseTakesSend reads, by those names.
+const STALL_READ = { publicKey: STALL, name: 'Riverside stall', avatar: LOGO, status: 'active', paused: false, lifecycle: 'ongoing', goalAmount_c: null };
 const ASK: LedgerSendStart = { to: STALL, note: '', enterprise: true };
 const FIGURES = {
     'can send': { balance_c: 12000, earnedCredit_c: 300 },
@@ -171,7 +172,11 @@ describe('Send opened by an enterprise\'s page (stall slice 3)', () => {
 
     const NONE: Array<[string, unknown]> = [
         ['the node reads another key', { ...STALL_READ, publicKey: DANA }],
+        // Only an enterprise open for trade (Marty, 3 Dec 2026: "active enterprises only"; the node refuses the rest).
         ['the enterprise has wound up', { ...STALL_READ, status: 'completed' }],
+        ['the enterprise is winding up', { ...STALL_READ, status: 'winding_up' }],
+        ['the enterprise is paused', { ...STALL_READ, paused: true }],
+        ['it is a project', { ...STALL_READ, lifecycle: 'bounded', goalAmount_c: 50_000 }],
         ['the read fails', new Error('offline')],
     ];
     it.each(NONE)('%s: no form, and nothing named', async (_label, read) => {

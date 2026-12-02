@@ -421,7 +421,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
         setError(null);
         try {
             await sendTransfer(myKey, sendTo, amount, sendMemo);
-            setShowSend(false);
+            closeSend();
             setSendTo('');
             setSendAmount('');
             setSendMemo('');
@@ -540,6 +540,13 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
     // The Wallet's Send: locked when neither can go, never while the form is open (round 2 of #2912: after giving all
     // they could, a member with no Beans had a lock where Cancel was, and no way to close the form).
     const sendLocked = !canSend && !giftOpen && !showSend;
+    /** Closes Send. An enterprise chosen as the recipient goes with it (review of #3419): left behind, it keeps the Credit line
+     *  away after the form is gone, so a member with no Beans held but credit to give read a locked Send until they left. */
+    function closeSend() {
+        setShowSend(false);
+        setGiftNote(null);
+        if (toEnterprise) { setSendTo(''); setPickedCard(null); }
+    }
     const ts = balanceInfo?.trustStats;
     const uniquePartners = ts?.uniquePartners ?? 0;
 
@@ -1020,7 +1027,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                             </div>
                         )}
                         <button
-                            onClick={() => { if (showSend) { setShowSend(false); setGiftNote(null); } else if (!sendLocked) openSend(); }}
+                            onClick={() => { if (showSend) closeSend(); else if (!sendLocked) openSend(); }}
                             disabled={sendLocked}
                             className={`w-full p-4 rounded-xl text-sm sm:text-[15px] break-words font-bold border-none cursor-pointer transition-all shadow-md ${
                                 sendLocked ? 'bg-nature-100 dark:bg-nature-800 text-nature-500 cursor-not-allowed opacity-60' :

@@ -139,6 +139,26 @@ describe('Send opened by an enterprise\'s page (stall slice 3)', () => {
         expect(amount()).toBeNull();
     });
 
+    it('closing the form lets the enterprise go: a member with no Beans held gets "Give part of your credit line" back, on the Credit line tab', async () => {
+        balance('positive balance required');
+        await open();
+        expect(formOpen()).toBe(true);
+        fireEvent.click(screen.getByRole('button', { name: '✕ Cancel' }));
+        await settle();
+        // Red if the enterprise stays the recipient once the form is gone (review of #3419): it keeps the Credit line away, so the
+        // Wallet's Send reads "🔒 Send Beans (needs positive balance)", disabled, until the member leaves the tab.
+        expect(formOpen()).toBe(false);
+        expect(screen.queryByText('🔒 Send Beans (needs positive balance)')).toBeNull();
+        const give = screen.getByRole('button', { name: 'Give part of your credit line' });
+        expect(give).toBeEnabled();
+        fireEvent.click(give);
+        await settle();
+        // As before the enterprise asked: the form on the Credit line tab, nobody chosen, no logo.
+        expect(screen.getByTestId('send-kind-credit')).toHaveAttribute('aria-selected', 'true');
+        expect(screen.queryByTestId('send-recipient-logo')).toBeNull();
+        expect(document.body.textContent).not.toContain('Riverside stall');
+    });
+
     it('more than the member holds is refused before anything is sent, in today\'s words: never the credit line', async () => {
         balance('can send');
         await open();

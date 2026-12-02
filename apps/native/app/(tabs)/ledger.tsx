@@ -590,7 +590,7 @@ export default function LedgerScreen() {
             await sendTransfer(identity.publicKey, sendTo, amount_c, sendMemo || '');
             hapticSuccess();
             setSendSuccess(true);
-            setSendTo(''); setSendAmount(''); setSendMemo(''); setMemberSearch('');
+            setSendTo(''); setSendEnterprise(null); setSendAmount(''); setSendMemo(''); setMemberSearch('');
             loadData();
         } catch (e: any) {
             hapticWarning();
@@ -726,6 +726,13 @@ export default function LedgerScreen() {
     const sendLabel = showSend ? t('Cancel')
         : sendLocked ? (earned <= 0 ? t('Send Beans (needs 1 completed trade)') : t('Send Beans (needs positive balance)'))
         : canSend ? t('Send Beans') : t('Give part of your credit line');
+    // Closes Send. An enterprise chosen as the recipient goes with it (review of #3419): left behind, it keeps the Credit line
+    // away after the form is gone, so a member whose Beans held ran out read a locked Send for the rest of the session.
+    const closeSend = () => {
+        setShowSend(false); setSendError(null); setSendSuccess(false);
+        if (toEnterprise) setSendTo('');
+        setSendEnterprise(null);
+    };
     const ts = balanceState.trustStats;
     const uniquePartners = ts?.uniquePartners || 0;
 
@@ -1131,7 +1138,7 @@ export default function LedgerScreen() {
                     style={[styles.sendBtn, showSend && styles.sendBtnOpen, sendLocked && styles.sendBtnLocked]}
                     accessibilityRole="button"
                     accessibilityLabel={sendLocked ? undefined : sendLabel}
-                    onPress={showSend ? () => { setShowSend(false); setSendError(null); setSendSuccess(false); } : openSend}
+                    onPress={showSend ? closeSend : openSend}
                 >
                     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
                         <MaterialCommunityIcons

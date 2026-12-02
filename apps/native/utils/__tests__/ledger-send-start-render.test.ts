@@ -453,6 +453,29 @@ describe('Send opened by an enterprise\'s page (stall slice 3)', () => {
         expect(node.sends).toEqual([[me.identity.publicKey, STALL, 800, '']]);
     });
 
+    it('closing the form lets the enterprise go: once the Beans held run out, the Wallet\'s Send gives part of the credit line as before', async () => {
+        answerTreasury(STALL_READ);
+        handOverSend(ASK);
+        await render();
+        expect(formOpen()).toBe(true);
+        await click(byLabel('Cancel'), 'Cancel');
+        expect(formOpen()).toBe(false);
+        // Later the member spends all they hold (a Market deal): the node's figures land with the sync's event.
+        node.balance = { ...HOLDER, ...FIGURES['positive balance required'] };
+        await act(async () => { for (const [name, fn] of events.on.slice()) if (name === 'sync_data_updated') fn(); });
+        await settle();
+        // Red if the enterprise stays the recipient once the form is gone (review of #3419): it keeps the Credit line away for the
+        // session, so Send reads "Send Beans (needs positive balance)" and a tap alerts "Positive balance required".
+        expect(text()).not.toContain('Send Beans (needs positive balance)');
+        await click(byLabel('Give part of your credit line'), 'Give part of your credit line');
+        // As before the enterprise asked: the form on the Credit line tab, nobody chosen, no logo.
+        expect(alerts.said).toEqual([]);
+        expect(byTestId('send-kind-credit')).toBeTruthy();
+        expect(byLabel('Credit line to give')).toBeTruthy();
+        expect(stallRow()).toBeNull();
+        expect(byTestId('send-recipient-logo')).toBeNull();
+    });
+
     it('more than the member holds is refused before anything is sent, in today\'s words: never the credit line', async () => {
         answerTreasury(STALL_READ);
         handOverSend(ASK);

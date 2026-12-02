@@ -2,7 +2,8 @@
  * "Send Beans" on an enterprise's page, web (stall slice 3; DESIGN-stall-consignment-fable.md §6; Marty, 26 Nov 2026, question 3:
  * "A plain 'Send Beans' button on every enterprise's page, and nothing more"). One table over the reader and the enterprise:
  * a signed-in member and a keeper see it; a visitor (the node gave a visitor's page), a guest, a page where Beans aren't live
- * (App gives no onSendBeans) and a wound-up enterprise (the node refuses the send) don't. A tap hands the enterprise's key to App,
+ * (App gives no onSendBeans) and an enterprise not open for trade (paused, winding up, wound up, a project: Marty, 3 Dec 2026, "active
+ * enterprises only"; the node refuses the send) don't. A tap hands the enterprise's key to App,
  * which opens the member's existing Send (LedgerPage.send-enterprise.test.tsx). Each check names the change that turns it red.
  */
 import { render, screen, waitFor, fireEvent } from '@testing-library/react';
@@ -44,6 +45,7 @@ function detail(over: Record<string, unknown> = {}) {
         status: 'active',
         paused: false,
         lifecycle: 'ongoing',
+        goalAmount_c: null,
         balance_c: 0,
         keepers: [{ publicKey: KEEPER, callsign: 'Kim', role: 'keeper' }],
         shop: { id: 'shop-riverside', category: 'food', howToDeal: 'Pay at the table' },
@@ -66,7 +68,7 @@ describe('Send Beans on an enterprise\'s page (web)', () => {
     afterEach(() => { vi.restoreAllMocks(); });
 
     type Reader = 'a member' | 'a keeper of it' | 'a visitor (a visitor\'s page)' | 'a guest (no member here)' | 'nobody signed in';
-    type Enterprise = 'active' | 'paused' | 'winding up' | 'wound up';
+    type Enterprise = 'active' | 'paused' | 'winding up' | 'wound up' | 'a project';
     const READERS: Record<Reader, { identity: BeanPoolIdentity | null; isMember: boolean; over: Record<string, unknown>; keeperOf: string[] }> = {
         'a member': { identity: who(MEMBER, 'Ada'), isMember: true, over: {}, keeperOf: [] },
         'a keeper of it': { identity: who(KEEPER, 'Kim'), isMember: true, over: {}, keeperOf: [ENT] },
@@ -80,14 +82,18 @@ describe('Send Beans on an enterprise\'s page (web)', () => {
         paused: { paused: true, pausedAt: '2026-11-30T00:00:00.000Z' },
         'winding up': { status: 'winding_up', windUpInitiatedAt: '2026-11-30T00:00:00.000Z' },
         'wound up': { status: 'completed' },
+        'a project': { lifecycle: 'bounded', goalAmount_c: 50_000, deadlineAt: '2027-01-01T00:00:00.000Z' },
     };
-    // (reader) x (enterprise) x (Beans live: App gives onSendBeans) -> the button. The node takes a send to a paused enterprise
-    // and to one winding up, and refuses one to a wound-up enterprise (test-enterprise-take-up.ts §16).
+    // (reader) x (enterprise) x (Beans live: App gives onSendBeans) -> the button. Only an enterprise open for trade (Marty,
+    // 3 Dec 2026: "active enterprises only"): the node refuses a send to a paused one, one winding up or wound up, and a project
+    // (test-enterprise-take-up.ts §16).
     const TABLE: Array<[Reader, Enterprise, boolean, boolean]> = [
         ['a member', 'active', true, true],
-        ['a member', 'paused', true, true],
-        ['a member', 'winding up', true, true],
+        ['a member', 'paused', true, false],
+        ['a member', 'winding up', true, false],
         ['a member', 'wound up', true, false],
+        ['a member', 'a project', true, false],
+        ['a keeper of it', 'paused', true, false],
         ['a member', 'active', false, false],
         ['a keeper of it', 'active', true, true],
         ['a keeper of it', 'active', false, false],

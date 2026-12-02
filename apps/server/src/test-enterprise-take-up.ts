@@ -29,6 +29,9 @@
  *  15. The apps' retry ids against the node's memory: the apps send an unanswered take-up again for TAKE_UP_RESEND_HOURS,
  *      strictly inside REQUEST_ID_KEPT_DAYS, checked through the node's own prune; and the class table of every door that
  *      takes a retry id against every store in the apps that keeps one.
+ *  16. Send Beans from an enterprise's page: a member's send to an enterprise, its locks, fee 0, the book; and which
+ *      enterprises take one (Marty, 3 Dec 2026: "active enterprises only"): paused, winding up, wound up, a project, a
+ *      proposed or cancelled one and every other status refused in words, while the node's own transfer() is unchanged.
  *
  * Run: via scripts/run-server-suites.mjs (SERVER_SUITES_ONLY=test-enterprise-take-up)
  */
@@ -41,12 +44,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { initTls } from './services/tls.js';
-import { db } from './db/db.js';
+import { db, createCrowdfundProject, deleteCrowdfundProject } from './db/db.js';
 import { wrapCreatePost } from './post-test-helper.js';
 import {
     initStateEngine, transfer, createPost as rawCreatePost, runLedgerAudit, getCommonsBalanceExact, registerPushToken,
     createTreasury, adminAssignTreasuryOperator, acceptPost, getBalance, getMemberTrustProfile, pauseEnterprise, resumeEnterprise,
-    initiateWindUp, finaliseWindUp, sweepEnterpriseCeiling, runWashTradingAnalysis, clearWashTradingCache, createGroup,
+    initiateWindUp, finaliseWindUp, sweepEnterpriseCeiling, runWashTradingAnalysis, clearWashTradingCache, createGroup, createProject,
 } from './state-engine.js';
 import { startHttpsServer } from './https-server.js';
 import { resetGatewayRateLimit } from './gateway-rate-limit.js';
@@ -848,27 +851,67 @@ async function main(): Promise<void> {
     const halOwn = (halBook.body?.entries ?? []).find((e: any) => e.direction === 'income' && e.amount_c === hc(10));
     assert(halBook.status === 200 && halOwn?.counterparty === hal.pk && halOwn?.memo === 'zq-note-hal-7',
         `Hal reads his own line in full (${JSON.stringify(halOwn)?.slice(0, 200)})`);
-    // Paused, winding up, wound up: which the node takes. The apps show the button where it does, and nowhere it doesn't.
+    // Which enterprises take a member's send (Marty, 3 Dec 2026: "active enterprises only"): one open for trade, by the rule
+    // the apps offer the button by (core enterpriseSendRefusal). Paused and winding up took a send until this; now refused,
+    // 403 in words, nothing moved. Red if the route takes a send the button would not offer, or refuses one it would.
+    const NOT_OPEN = { status: 403, error: "This enterprise isn't open for trade, so it can't be sent Beans." };
+    const A_PROJECT = { status: 403, error: 'A project takes Beans as pledges: use Pledge on its page.' };
     const restful = await makeStall('Restful stall', [kim], [], 1);
     pauseEnterprise(restful, kim.pk);
-    const toPaused = await sendOf(bob, restful, 1);
-    assert(toPaused.status === 200 && bal(restful) === hc(1), `a paused enterprise is sent 1 Bean: taken, as the node takes it today (${brief(toPaused)})`);
+    const toPaused = await sendRefused('a paused enterprise is sent 1 Bean', bob, restful, 1, NOT_OPEN);
+    assert(toPaused.body?.code === 'enterprise_not_open', `and the refusal says why in its code (${toPaused.body?.code})`);
+    // A keeper too: Kim keeps Restful stall, and gives her own Beans to it only while it is open for trade.
+    transfer('genesis', kim.pk, hc(2), 'seed Kim for her paused send', 'direct', true);
+    await sendRefused('Kim, its keeper, sends her own paused enterprise 1 Bean', kim, restful, 1, NOT_OPEN);
+    // Only the member's own Send is held: the node's own moves (transfer(), as escrow, settlements and pledges call it) still
+    // reach a paused enterprise. Red if the gate went into transfer() and stopped the node's own work.
+    const restfulHeld = bal(restful);
+    const nodeMove = transfer(bob.pk, restful, hc(1), 'the node\'s own move', 'direct', true);
+    assert(!!nodeMove && bal(restful) === restfulHeld + hc(1), `transfer() itself, the node's own move, still reaches a paused enterprise (${bal(restful) - restfulHeld})`);
+    conserved('the node\'s own move to a paused enterprise');
     resumeEnterprise(restful, kim.pk);
+    const toResumed = await sendOf(bob, restful, 1);
+    assert(toResumed.status === 200 && bal(restful) === restfulHeld + hc(2), `resumed, it is open for trade again: Bob's 1 Bean is taken (${brief(toResumed)})`);
     const closing = await makeStall('Closing stall', [kim], [], 1);
     initiateWindUp(closing, kim.pk);
-    const toClosing = await sendOf(bob, closing, 1);
-    assert(toClosing.status === 200 && bal(closing) === hc(1), `an enterprise winding up is sent 1 Bean: taken, as the node takes it today (${brief(toClosing)})`);
+    await sendRefused('an enterprise winding up is sent 1 Bean', bob, closing, 1, NOT_OPEN);
     const shut = await makeStall('Shut stall', [kim], [], 1);
     initiateWindUp(shut, kim.pk);
     db.prepare('UPDATE members SET wind_up_initiated_at = ? WHERE public_key = ?').run(new Date(Date.now() - 8 * DAY).toISOString(), shut);
     finaliseWindUp(shut, kim.pk);
     const shutStatus = (db.prepare('SELECT status FROM members WHERE public_key = ?').get(shut) as { status: string }).status;
-    const shutBefore = moneyPrint();
-    const toShut = await sendOf(bob, shut, 1);
-    // Red if a wound-up enterprise starts taking Beans: the apps hide Send Beans on its page because the node refuses it.
-    assert(shutStatus === 'completed' && toShut.status !== 200 && moneyPrint() === shutBefore,
-        `a wound-up enterprise (status ${shutStatus}) is sent 1 Bean: refused, nothing moved (${brief(toShut)})`);
-    conserved('the sends to paused, closing and wound-up enterprises');
+    assert(shutStatus === 'completed', `Shut stall has wound up (status ${shutStatus})`);
+    // Until this the refusal came out of transfer() as a server fault; now the route says it first, in words.
+    await sendRefused(`a wound-up enterprise (status ${shutStatus}) is sent 1 Bean`, bob, shut, 1, NOT_OPEN);
+    // A project: a gift there would not count toward its goal, would not go back on a missed goal, and would block its Cancel
+    // until swept (db.ts deleteCrowdfundProject). Pledge is how a member gives to one. A goal, or only an end date.
+    const garden = crypto.randomBytes(32).toString('hex');
+    createCrowdfundProject(garden, kim.pk, 'Garden beds project', 'Raised beds for the hall', [], hc(500), null);
+    const toProject = await sendRefused('a project with a goal is sent 1 Bean', bob, garden, 1, A_PROJECT);
+    assert(toProject.body?.code === 'enterprise_project', `and the refusal says it is a project (${toProject.body?.code})`);
+    const datedProject = await makeStall('Working bee project', [kim], [], 0, { lifecycle: 'bounded', deadlineAt: new Date(Date.now() + 30 * DAY).toISOString() });
+    await sendRefused('a project with only an end date is sent 1 Bean', bob, datedProject, 1, A_PROJECT);
+    // A Commons project still waiting for the community's approval (status 'proposed').
+    const proposal = createProject(kim.pk, 'Shared tool shed', 'A shed for the tool library', hc(300));
+    const proposedStatus = proposal ? (db.prepare('SELECT status FROM members WHERE public_key = ?').get(proposal.id) as { status: string } | undefined)?.status : undefined;
+    assert(proposedStatus === 'proposed', `a Commons project proposal is an enterprise waiting for approval (status ${proposedStatus})`);
+    if (proposal) await sendRefused('a Commons project still proposed is sent 1 Bean', bob, proposal.id, 1, NOT_OPEN);
+    // A cancelled project: its maker cancels it, and its row is pruned.
+    deleteCrowdfundProject(garden, kim.pk);
+    const cancelledStatus = (db.prepare('SELECT status FROM members WHERE public_key = ?').get(garden) as { status: string }).status;
+    await sendRefused(`a cancelled project (status ${cancelledStatus}) is sent 1 Bean`, bob, garden, 1, NOT_OPEN);
+    // Every other status the node writes on an enterprise's row, and the decision's 'pending' and 'cancelled' (never written)
+    // and one nobody has written yet: members.status has no CHECK, so the route allows 'active' alone.
+    const everyOther = await makeStall('Every status stall', [kim], [], 1);
+    for (const status of ['funded', 'rejected', 'suspended', 'disabled', 'pruned', 'deleted', 'pending', 'cancelled', 'some_new_status']) {
+        db.prepare('UPDATE members SET status = ? WHERE public_key = ?').run(status, everyOther);
+        await sendRefused(`an enterprise with status ${status} is sent 1 Bean`, bob, everyOther, 1, NOT_OPEN);
+    }
+    db.prepare("UPDATE members SET status = 'active' WHERE public_key = ?").run(everyOther);
+    const everyOtherHeld = bal(everyOther);
+    const toActiveAgain = await sendOf(bob, everyOther, 1);
+    assert(toActiveAgain.status === 200 && bal(everyOther) === everyOtherHeld + hc(1), `the same enterprise, active again, takes Bob's 1 Bean (${brief(toActiveAgain)})`);
+    conserved('the sends to enterprises open and not open for trade');
 
     console.log(`\n${passed}/${run} passed`);
     process.exit(passed === run && process.exitCode !== 1 ? 0 : 1);

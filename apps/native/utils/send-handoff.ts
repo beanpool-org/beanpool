@@ -53,7 +53,7 @@ export function sendPrefill(
 /**
  * What an enterprise's request opens (stall slice 3): the Beans form on the enterprise, named and with its logo as the node's
  * own read of it by key says (core enterpriseSendRecipient). Nothing for a member's request, for oneself, for a read of another
- * key, or for an enterprise the node would refuse a send to (wound up).
+ * key, or for an enterprise not open for trade, which the node would refuse a send to (core enterpriseTakesSend).
  */
 export function enterprisePrefill(
     request: SendRequest | null,

@@ -52,7 +52,8 @@ describe('what a request opens (sendPrefill)', () => {
 
 describe('an enterprise\'s page hands over its key (stall slice 3)', () => {
     const STALL = 'c'.repeat(64);
-    const READ = { publicKey: STALL, name: 'Riverside stall', avatar: '/api/members/stall/avatar', status: 'active' };
+    // The node's read of an enterprise open for trade (GET /api/treasury/:t): what core enterpriseTakesSend reads, by those names.
+    const READ = { publicKey: STALL, name: 'Riverside stall', avatar: '/api/members/stall/avatar', status: 'active', paused: false, lifecycle: 'ongoing', goalAmount_c: null };
     it('the flag rides with the key, and no name is handed over', () => {
         handOverSend({ to: STALL, note: '', enterprise: true }, T0);
         expect(takeSendRequest(T0 + 1)).toEqual({ to: STALL, note: '', enterprise: true });
@@ -66,7 +67,11 @@ describe('an enterprise\'s page hands over its key (stall slice 3)', () => {
     it.each([
         ['the node\'s read of that key', { to: STALL, note: '', enterprise: true }, READ, { to: STALL, name: 'Riverside stall', note: '', avatarUrl: '/api/members/stall/avatar', enterprise: true }],
         ['a read of another key', { to: STALL, note: '', enterprise: true }, { ...READ, publicKey: ADA }, null],
+        // Only an enterprise open for trade (Marty, 3 Dec 2026: "active enterprises only"; the node refuses the rest).
         ['a wound-up enterprise', { to: STALL, note: '', enterprise: true }, { ...READ, status: 'completed' }, null],
+        ['an enterprise winding up', { to: STALL, note: '', enterprise: true }, { ...READ, status: 'winding_up' }, null],
+        ['a paused enterprise', { to: STALL, note: '', enterprise: true }, { ...READ, paused: true }, null],
+        ['a project', { to: STALL, note: '', enterprise: true }, { ...READ, lifecycle: 'bounded', goalAmount_c: 50_000 }, null],
         ['no read', { to: STALL, note: '', enterprise: true }, null, null],
         ['a member\'s request', { to: STALL, note: '' }, READ, null],
         ['the member themselves', { to: ME, note: '', enterprise: true }, { ...READ, publicKey: ME }, null],

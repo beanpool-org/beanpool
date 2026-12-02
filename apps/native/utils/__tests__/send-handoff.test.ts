@@ -3,7 +3,7 @@
  * minute; and what it opens: the member list's name for the key, or nothing (review of #3243).
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import { SEND_REQUEST_MS, handOverSend, sendPrefill, takeSendRequest } from '../send-handoff';
+import { SEND_REQUEST_MS, enterprisePrefill, handOverSend, sendPrefill, takeSendRequest } from '../send-handoff';
 
 const ADA = 'ada'.padEnd(64, '0');
 const ME = 'me'.padEnd(64, '0');
@@ -47,5 +47,31 @@ describe('what a request opens (sendPrefill)', () => {
         ['no request', null, null],
     ] as const)('%s -> %j', (_, request, opens) => {
         expect(sendPrefill(request, LIST, ME)).toEqual(opens);
+    });
+});
+
+describe('an enterprise\'s page hands over its key (stall slice 3)', () => {
+    const STALL = 'c'.repeat(64);
+    const READ = { publicKey: STALL, name: 'Riverside stall', avatar: '/api/members/stall/avatar', status: 'active' };
+    it('the flag rides with the key, and no name is handed over', () => {
+        handOverSend({ to: STALL, note: '', enterprise: true }, T0);
+        expect(takeSendRequest(T0 + 1)).toEqual({ to: STALL, note: '', enterprise: true });
+        // A member's request carries no flag.
+        handOverSend({ to: ADA, note: 'n' }, T0);
+        expect(takeSendRequest(T0 + 1)).toStrictEqual({ to: ADA, note: 'n' });
+    });
+    it('the member list never names an enterprise\'s request', () => {
+        expect(sendPrefill({ to: ADA, note: '', enterprise: true }, [{ publicKey: ADA, callsign: 'Ada' }], ME)).toBeNull();
+    });
+    it.each([
+        ['the node\'s read of that key', { to: STALL, note: '', enterprise: true }, READ, { to: STALL, name: 'Riverside stall', note: '', avatarUrl: '/api/members/stall/avatar', enterprise: true }],
+        ['a read of another key', { to: STALL, note: '', enterprise: true }, { ...READ, publicKey: ADA }, null],
+        ['a wound-up enterprise', { to: STALL, note: '', enterprise: true }, { ...READ, status: 'completed' }, null],
+        ['no read', { to: STALL, note: '', enterprise: true }, null, null],
+        ['a member\'s request', { to: STALL, note: '' }, READ, null],
+        ['the member themselves', { to: ME, note: '', enterprise: true }, { ...READ, publicKey: ME }, null],
+    ] as const)('enterprisePrefill: %s -> %j', (_, request, read, opens) => {
+        // Red if the form could open on a name the node did not give for that key, or on an enterprise it would refuse.
+        expect(enterprisePrefill(request, read, ME)).toEqual(opens);
     });
 });

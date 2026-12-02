@@ -30,7 +30,7 @@ import { pledgeClosedLine, pledgeReturnLine } from '../lib/enterprise-pledge';
 import {
     deadlineDaysRemaining, formatDate, formatHundredths, formatNumber, groupKindLine, isSampleId, keeperWords, parseHundredths, t, tn, word, amountRefusalWords, ANY_DECIMALS,
     isAmbiguousAmount, parseAmount, type PriceUnit, type WordKey, BANNER_PICTURE, releaseAsksHours,
-    carryTotalToEach, perItemCreateFields, perItemLines, priceUnitsOffered, upperCase, type PerItemField,
+    carryTotalToEach, perItemCreateFields, perItemLines, priceUnitsOffered, upperCase, type PerItemField, enterpriseSendOffered,
 } from '@beanpool/core';
 import { usePictureCrop } from '../components/PictureCropDialog';
 import { ReportModal } from '../components/ReportModal';
@@ -131,6 +131,12 @@ interface Props extends LocalCommunityWays {
     /** Opens a direct message with a member: Message the lead keeper (round 3 §0 row 10). Without it, no Message button. */
     onMessage?: (pubkey: string) => void;
     /**
+     * Opens the member's existing Send with this enterprise as the recipient (stall slice 3; Marty, 26 Nov 2026: "A plain
+     * 'Send Beans' button on every enterprise's page, and nothing more"). Given only where Beans are live for this reader;
+     * without it, no Send Beans button. Who else sees it: core enterpriseSendOffered.
+     */
+    onSendBeans?: (enterpriseKey: string) => void;
+    /**
      * Enterprises are a preview here for this reader (the worldwide community): no real one exists, so a real key (a
      * stale link, a notice) is not asked for and the page says why.
      */
@@ -139,7 +145,7 @@ interface Props extends LocalCommunityWays {
     initialTab?: 'page' | 'manage';
 }
 
-export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, isMember, onOpenProfile, onMessage, enterprisesPreview, initialTab, ...ways }: Props) {
+export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, isMember, onOpenProfile, onMessage, onSendBeans, enterprisesPreview, initialTab, ...ways }: Props) {
     // Example Valley's enterprise or project (a sample id: the Commons preview's cards): drawn from the sample, every
     // control a marker, nothing asked of the node. Only a sample id: any other key is a real one.
     const isEffectivePreview = isSampleId(pubkey);
@@ -2402,6 +2408,21 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                 {/* Message: a DM to the lead keeper, named (round 3 §0 row 10). Not to themselves, and none in a preview. */}
                                 {!isEffectivePreview && viewerIsMember && !!onMessage && leadKeeper && leadKeeper.publicKey !== myPubkey && (
                                     <ShopfrontMessage label={messageLabel(leadKeeper.callsign, project ? 'project' : 'enterprise')} onClick={() => onMessage(leadKeeper.publicKey)} />
+                                )}
+
+                                {/* Send Beans (stall slice 3): the member's own Send, this enterprise already chosen. A keeper of it too. */}
+                                {!!onSendBeans && enterpriseSendOffered({
+                                    signedIn: !!identity, memberView: viewerIsMember && readsAsMember(detail), beansLive: true,
+                                    sample: isEffectivePreview, enterprise: detail, me: myPubkey,
+                                }) && (
+                                    <button
+                                        type="button"
+                                        data-testid="enterprise-send-beans"
+                                        onClick={() => onSendBeans(pubkey)}
+                                        className="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-white dark:bg-nature-900 border-2 border-bp-commit-fill text-nature-900 dark:text-white font-extrabold text-base shadow-sm transition-colors break-words cursor-pointer hover:bg-nature-50 dark:hover:bg-nature-800"
+                                    >
+                                        {t('Send Beans')}
+                                    </button>
                                 )}
 
                                 {feedbackAt('join') && feedbackAlert}

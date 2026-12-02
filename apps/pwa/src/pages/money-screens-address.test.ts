@@ -1,7 +1,7 @@
 /**
  * No money screen on the web takes a recipient, an amount or a name from the address (review of #3243, Learn K8 round 2).
  * A link from outside fills the query string and the fragment; a prefilled Send inside the app goes by App's state
- * (`ledgerSend`), which only Learn's Thank tap sets.
+ * (`ledgerSend`), which only Learn's Thank tap and an enterprise's Send Beans tap (stall slice 3) set.
  *
  * One table over the web's money screens (the Ledger's Send, an enterprise's pledge, standing deals, the member's deals, the
  * Market, Pay the Commons) x where a prefill can come from (App's state; the address) -> what each may take, read from each
@@ -50,20 +50,26 @@ describe('no money screen takes a recipient, an amount or a name from the addres
         if (s.address.length) expect(s.why, s.file).toBeTruthy();
     });
 
-    // (money screen) x (App's state): only the Ledger's Send takes a prefill, and only Learn's Thank sets it.
-    it('App\'s state: only Learn\'s Thank sets the Ledger\'s request, and the Ledger takes nothing else from App for it', () => {
+    // (money screen) x (App's state): only the Ledger's Send takes a prefill, and only Learn's Thank and an enterprise's Send Beans set it.
+    it('App\'s state: only Learn\'s Thank and an enterprise\'s Send Beans set the Ledger\'s request, and the Ledger takes nothing else from App for it', () => {
         const app = read('App.tsx');
         const sets = [...app.matchAll(/setLedgerSend\(([^)]*)\)/g)].map((m) => m[1]).sort();
-        // One from the Thank tap (LearnPage's onThank, where Beans are live), one clearing it once the Ledger took it.
-        expect(sets).toEqual(['null', 'send']);
+        // One from the Thank tap (LearnPage's onThank, where Beans are live), one from an enterprise page's Send Beans (stall
+        // slice 3, where Beans are live: its key only, no name, no amount), one clearing it once the Ledger took it.
+        expect(sets).toEqual(['null', 'send', "{ to: key, note: '', enterprise: true }"]);
         expect(app).toMatch(/onThank=\{beansMode === 'live' \? \(send\) => \{ setLedgerSend\(send\); setActiveTab\('ledger'\); \} : undefined\}/);
+        expect(app).toMatch(/onSendBeans=\{beansMode === 'live' \? \(key\) => \{\s*closePagesOver\(\);\s*setLedgerSend\(\{ to: key, note: '', enterprise: true \}\);\s*setActiveTab\('ledger'\);\s*\} : undefined\}/);
         expect(app).toMatch(/sendStart=\{ledgerSend\} onSendStartTaken=\{clearLedgerSend\}/);
     });
 
-    it('the Ledger names the recipient only from the member list, by key: the request carries no name', () => {
+    it('the Ledger names the recipient only by key, from the node: the request carries no name', () => {
         const ledger = read('pages/LedgerPage.tsx');
-        expect(ledger).toMatch(/sendStart\?: \{ to: string; note: string \} \| null;/);
+        expect(ledger).toMatch(/sendStart\?: LedgerSendStart \| null;/);
+        expect(ledger).toMatch(/export interface LedgerSendStart \{ to: string; note: string; enterprise\?: boolean \}/);
         expect(ledger).not.toMatch(/sendStart\.name|ask\.name/);
+        // A member from the member list, by key; an enterprise (stall slice 3) from the node's own read of it, by key (core
+        // enterpriseSendRecipient: nobody for a read of another key or a wound-up one). The directory never lists an enterprise.
+        expect(ledger).toMatch(/getTreasury\(ask\.to\)[\s\S]{0,200}enterpriseSendRecipient\(ask\.to, detail\)/);
         expect(read('pages/LearnPage.tsx')).toMatch(/export interface LearnThank \{ to: string; note: string \}/);
     });
 });

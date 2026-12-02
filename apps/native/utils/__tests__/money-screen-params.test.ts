@@ -2,7 +2,8 @@
  * No money screen on the phone takes a recipient, an amount or a name from the route (review of #3243, Learn K8 round 2).
  * Route params also come from outside the app: app/+native-intent.ts hands any path it doesn't know to Expo Router as it is,
  * and beanpool:// is registered, so `beanpool://ledger?sendTo=…&sendName=Ada` reaches the Ledger's params. A prefilled Send
- * inside the app goes by the in-memory hand-over (utils/send-handoff.ts), which only a tap in the app can write.
+ * inside the app goes by the in-memory hand-over (utils/send-handoff.ts), which only a tap in the app can write: Learn's Thank,
+ * and an enterprise page's Send Beans (stall slice 3).
  *
  * One table over every money screen (Send, Pay the Commons, an enterprise's pledge and console, a listing's buy and its deal,
  * Bills, Show credit, a shop) x where a prefill can come from (the in-app hand-over; a deep link's route params) -> what each
@@ -103,17 +104,23 @@ describe('no money screen takes a recipient, an amount or a name from the route 
         expect(read(s.file).includes('takeSendRequest('), s.file).toBe(s.handOver);
     });
 
-    it('the hand-over is taken only by the Ledger and written only by a tap on Learn\'s Thank', () => {
+    it('the hand-over is taken only by the Ledger and written only by a tap on Learn\'s Thank or an enterprise page\'s Send Beans', () => {
         const sources = appSources();
         const using = (call: string) => sources.filter((f) => f !== path.join('utils', 'send-handoff.ts') && read(f).includes(call)).sort();
         expect(using('takeSendRequest(')).toEqual([path.join('app', '(tabs)', 'ledger.tsx')]);
-        expect(using('handOverSend(')).toEqual([path.join('components', 'learn', 'KnowledgeDetail.tsx')]);
+        expect(using('handOverSend(')).toEqual([path.join('app', 'treasury-detail.tsx'), path.join('components', 'learn', 'KnowledgeDetail.tsx')].sort());
+        // The enterprise page hands over its key from the route only as the enterprise it shows, flagged, with no name or amount;
+        // the Ledger then names it from the node's read of that key (enterprisePrefill), never from the route or the hand-over.
+        expect(read('app/treasury-detail.tsx')).toContain("handOverSend({ to: treasuryKey, note: '', enterprise: true });");
     });
 
-    it('the Ledger holds no name of its own for the recipient: it shows the member list\'s (membersMap, by key), nothing else', () => {
+    it('the Ledger holds no name of its own for the recipient: the member list\'s (membersMap, by key), or an enterprise\'s from the node', () => {
         const ledger = read('app/(tabs)/ledger.tsx');
         expect(ledger).toContain('const selectedMember = sendTo ? membersMap.get(sendTo) : undefined;');
         expect(ledger).not.toMatch(/sendToName|sendName/);
+        // An enterprise (stall slice 3) only as the node's read of its key names it: getTreasuryDetail, then enterprisePrefill.
+        expect(ledger).toMatch(/const detail = await getTreasuryDetail\(ask\.to\)[^\n]*\n\s*return enterprisePrefill\(ask, detail, identity\?\.publicKey\);/);
+        expect(ledger).toContain('const recipientName = selectedMember?.callsign ?? (toEnterprise ? sendEnterprise?.name : undefined);');
     });
 
     it('the deep links still reach the router as they are (so this table is the guard that matters)', () => {

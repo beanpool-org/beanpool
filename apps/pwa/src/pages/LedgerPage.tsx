@@ -17,7 +17,7 @@
 import { Fragment, useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { type BeanPoolIdentity } from '../lib/identity';
 import {
-    getBalance, getTransactions, sendTransfer, request, saveHomePreferences, getMyVouching,
+    getBalance, getTransactions, sendTransfer, request, saveHomePreferences, getMyVouching, getTreasury,
     type BalanceInfo, type TierInfo, type Transaction, type Member, type MarketplaceTransaction, type MyVouching
 } from '../lib/api';
 import { resolveAvatarUrl } from '../lib/avatar';
@@ -36,7 +36,7 @@ import { useMembersOnDemand, useMemberSearch, getMembersWhole, membersByKeys, ME
 import { creditLineCard, knownFrozenPartNote, frozenDebitLine, KNOWN_FROZEN } from '../lib/credit-line-card';
 import { LocalCommunityAction, LocalCommunityStrip, type LocalCommunityWays } from '../components/LocalCommunityMark';
 import { SampleHeader, sampleLedger, type LedgerRowView } from '../components/ShowcasePreviews';
-import { t, tn, word, splitBold, monthlyCirculation, CIRCULATION_FREE_BEANS, formatDate, formatNumber, formatHundredths, amountRefusalWords, isAmbiguousAmount, parseHundredths, type WordKey } from '@beanpool/core';
+import { t, tn, word, splitBold, monthlyCirculation, CIRCULATION_FREE_BEANS, formatDate, formatNumber, formatHundredths, amountRefusalWords, isAmbiguousAmount, parseHundredths, enterpriseSendRecipient, type WordKey } from '@beanpool/core';
 import { useReadsOwn, resetReaderFeaturesOnce } from '../lib/features';
 import { getCreditGiftOffer, giveCreditLine, type CreditGiftOffer } from '../lib/credit-gift';
 import { resetCommunityInfoOnce } from '../lib/visitor-lobby-gate';
@@ -62,11 +62,15 @@ interface Props extends LocalCommunityWays {
      * Send opened by another page of this app (Learn's "🫘 Thank {name}", K8; DESIGN-local-knowledge-fable.md §3.7): the
      * recipient's key and a note, each changeable in the form, held in App's state (never read from the address: a link from
      * outside can fill that; review of #3243). No name: the form names the recipient from this community's member list, by key.
-     * Taken once the member's figures are read (`onSendStartTaken`).
+     * Taken once the member's figures are read (`onSendStartTaken`). `enterprise`: an enterprise's page asked (stall slice 3);
+     * the form names it, with its logo, from the node's own read of that enterprise by key (core enterpriseSendRecipient).
      */
-    sendStart?: { to: string; note: string } | null;
+    sendStart?: LedgerSendStart | null;
     onSendStartTaken?: () => void;
 }
+
+/** What another page of this app hands Send: the recipient's key and a note; `enterprise` when it is an enterprise's page. */
+export interface LedgerSendStart { to: string; note: string; enterprise?: boolean }
 
 const ESCROW_ACCOUNT = 'escrow_';
 const LISTING_ID = /[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/;
@@ -215,7 +219,8 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
     const membersOnDemandRef = useRef<boolean | null>(null);
     membersOnDemandRef.current = membersOnDemand;
     const pickerSearch = useMemberSearch(memberSearch, membersOnDemand === true && showMemberPicker);
-    const [pickedCard, setPickedCard] = useState<{ publicKey: string; callsign: string } | null>(null);
+    // `enterprise`: an enterprise named by the node's read of it (stall slice 3), shown with its logo; never on the Credit line tab.
+    const [pickedCard, setPickedCard] = useState<{ publicKey: string; callsign: string; avatarUrl?: string | null; enterprise?: boolean } | null>(null);
     const [showCommonsInfo, setShowCommonsInfo] = useState(false);
     // Beans from someone this member has blocked show BLOCKED_BEANS_NOTE in place of their note (@beanpool/core
     // ledgerLineNote): one the community kept from them already comes so, and this covers the rest.
@@ -416,7 +421,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
         setError(null);
         try {
             await sendTransfer(myKey, sendTo, amount, sendMemo);
-            setShowSend(false);
+            closeSend();
             setSendTo('');
             setSendAmount('');
             setSendMemo('');
@@ -466,20 +471,35 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
         onSendStartTaken?.();
         const ask = sendStart;
         if (!ask.to || ask.to === myKey) return;
+        const open = (card: { publicKey: string; callsign: string; avatarUrl?: string | null; enterprise?: boolean }) => {
+            setSendTo(card.publicKey);
+            setPickedCard(card);
+            setSendMemo(ask.note);
+            setSendAmount('');
+            setActiveTab('financials');
+            setSendKind('beans');
+            setGiftNote(null);
+            setShowSend(true);
+        };
+        // An enterprise's page (stall slice 3): named as the node's own read of it says, by its key; nobody if it isn't one the
+        // node would take a send to. The directory never lists an enterprise, so the member list below can't name it.
+        if (ask.enterprise) {
+            getTreasury(ask.to)
+                .then((detail) => {
+                    const named = enterpriseSendRecipient(ask.to, detail);
+                    if (!named || !isMountedRef.current) return;
+                    open({ publicKey: named.publicKey, callsign: named.name, avatarUrl: named.avatarUrl, enterprise: true });
+                })
+                .catch(() => { /* not read: no form, as for a key the list doesn't hold */ });
+            return;
+        }
         const listed = members.find(m => m.publicKey === ask.to);
         const named: Promise<Array<{ publicKey: string; callsign: string }>> = listed ? Promise.resolve([listed]) : membersByKeys([ask.to]);
         named
             .then((cards) => {
                 const card = cards.find(c => c.publicKey === ask.to);
                 if (!card || !isMountedRef.current) return;
-                setSendTo(card.publicKey);
-                setPickedCard({ publicKey: card.publicKey, callsign: card.callsign });
-                setSendMemo(ask.note);
-                setSendAmount('');
-                setActiveTab('financials');
-                setSendKind('beans');
-                setGiftNote(null);
-                setShowSend(true);
+                open({ publicKey: card.publicKey, callsign: card.callsign });
             })
             .catch(() => { /* not read: no form, as for a key the list doesn't hold */ });
     }, [sendStart, ownBalanceInfo, preview, viewerIsMember]);
@@ -513,11 +533,20 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
     const canSend = balance > 0 && earned > 0;          // gate: positive balance AND at least 1 completed trade (earnedCredit > 0)
     // The Credit line tab is there when the node offers it (0 in the owner's setting: never), and opens Send on its own
     // when the node says part of the line can be given now.
-    const giftTab = !preview && giftOffer?.offered === true;
+    // Send to an enterprise is Beans held only: no Credit line tab beside it (the node refuses a credit line to one, 409).
+    const toEnterprise = !!pickedCard?.enterprise && pickedCard.publicKey === sendTo;
+    const giftTab = !preview && giftOffer?.offered === true && !toEnterprise;
     const giftOpen = giftTab && (giftOffer?.canGive ?? 0) > 0;
     // The Wallet's Send: locked when neither can go, never while the form is open (round 2 of #2912: after giving all
     // they could, a member with no Beans had a lock where Cancel was, and no way to close the form).
     const sendLocked = !canSend && !giftOpen && !showSend;
+    /** Closes Send. An enterprise chosen as the recipient goes with it (review of #3419): left behind, it keeps the Credit line
+     *  away after the form is gone, so a member with no Beans held but credit to give read a locked Send until they left. */
+    function closeSend() {
+        setShowSend(false);
+        setGiftNote(null);
+        if (toEnterprise) { setSendTo(''); setPickedCard(null); }
+    }
     const ts = balanceInfo?.trustStats;
     const uniquePartners = ts?.uniquePartners ?? 0;
 
@@ -998,7 +1027,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                             </div>
                         )}
                         <button
-                            onClick={() => { if (showSend) { setShowSend(false); setGiftNote(null); } else if (!sendLocked) openSend(); }}
+                            onClick={() => { if (showSend) closeSend(); else if (!sendLocked) openSend(); }}
                             disabled={sendLocked}
                             className={`w-full p-4 rounded-xl text-sm sm:text-[15px] break-words font-bold border-none cursor-pointer transition-all shadow-md ${
                                 sendLocked ? 'bg-nature-100 dark:bg-nature-800 text-nature-500 cursor-not-allowed opacity-60' :
@@ -1039,7 +1068,12 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                         onClick={() => setShowMemberPicker(!showMemberPicker)}
                                         className="w-full p-3.5 rounded-xl border border-nature-200 dark:border-nature-800 bg-white dark:bg-nature-950 text-nature-900 dark:text-white text-[15px] font-medium text-left flex justify-between items-center shadow-sm cursor-pointer"
                                     >
-                                        <span>{selectedMember?.callsign || t('Select recipient...')}</span>
+                                        <span className="flex items-center gap-2 min-w-0">
+                                            {toEnterprise && pickedCard?.avatarUrl && (
+                                                <img src={resolveAvatarUrl(pickedCard.avatarUrl) ?? undefined} alt="" data-testid="send-recipient-logo" className="w-6 h-6 rounded-full object-cover shrink-0" />
+                                            )}
+                                            <span className="break-words min-w-0">{selectedMember?.callsign || t('Select recipient...')}</span>
+                                        </span>
                                         <span className="text-nature-600 dark:text-nature-400 text-xs" aria-hidden="true">▼</span>
                                     </button>
 

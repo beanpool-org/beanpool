@@ -408,6 +408,10 @@ export interface CommunityInfo {
          *  tap (POST /api/treasury/:treasury/take-up; core enterpriseTakeUpOffered): the item page shows "Buy for {enterprise}"
          *  only then (stall slice 2). Absent (the global community, any of its four switches off, an older node): no such button. */
         enterpriseTakeUp?: true;
+        /** Present, and true, only where a member can take up an Offer priced for each one and pay its seller in one tap (POST
+         *  /api/marketplace/posts/pay-now; core payNowShown): the item page shows "Pay now" only then (stall slice 6). Absent
+         *  (deals or Beans off, an older node): no such button. */
+        payNow?: true;
         /** Present, and true, when this node accepts `yearly` (per year) and `per_kg` (per kilo) price units (core kgYearPriceUnitsOffered). */
         priceUnitsKgYear?: true;
         /** Present, and true, only where this community has a forum (core forumOn): the Chat tab's top is then Chats · Forum
@@ -2588,6 +2592,15 @@ export async function getEventZones(): Promise<{ zones: EventZone[] }> {
  * Take up an Offer. A listing priced for each one (DESIGN-per-item-price-fable.md §3) is taken up for `hours` of them, or all of
  * them, with the total the box showed (`item`: core itemTakeUpBox's send); the node refuses any other figure, and holds nothing.
  */
+/**
+ * "Pay now" (stall slice 6): a member takes up an Offer priced for each one and pays its seller at once (POST
+ * /api/marketplace/posts/pay-now, #3420). The body is core takeUpBody: the accept route's own fields and a retry id, no key
+ * (the member is the signer). Always 200 once Beans are held, `released` saying whether it was paid (core payNowAnswerOf);
+ * a refusal throws with its code.
+ */
+export async function payNowMarketplacePost(body: TakeUpBody): Promise<{ success: boolean; released: boolean; replay?: boolean; error?: string }> {
+    return request('POST', '/api/marketplace/posts/pay-now', body);
+}
 export async function acceptMarketplacePost(
     postId: string, buyerPublicKey: string, hours?: number, standing?: StandingStartBody,
     item?: { itemOption: 'each' | 'lot'; expect_c: number },

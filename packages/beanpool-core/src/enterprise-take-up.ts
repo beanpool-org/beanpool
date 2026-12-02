@@ -9,7 +9,7 @@
  *
  * Pure: no I/O, no Node built-ins (the barrel is bundled for the phone).
  */
-import { t, word } from './words.js';
+import { t, word, type WordKey } from './words.js';
 import { feeOf, formatHundredths, isHundredths, type Hundredths } from './hundredths.js';
 import { EACH, ITEM_TAKE_UP_REFUSALS, sellerReceives } from './per-item.js';
 import { priceUnitTakesQuantity } from './price-units.js';
@@ -353,19 +353,25 @@ function nodeWords(e: unknown): string | null {
 }
 
 /**
- * What the sheet says when the door refused (either app's request error: its `code`, `unitsLeft` and `message`): the line
- * for its code (TAKE_UP_REFUSALS), else the node's own sentence, else the node's fallback. Nothing was paid on any of them.
+ * What a money door's sheet says when the door refused (either app's request error: its `code`, `unitsLeft` and `message`):
+ * the line for its code in the door's own table (TAKE_UP_REFUSALS, pay-now.ts PAY_NOW_REFUSALS), else the node's own
+ * sentence, else `fallback`. Nothing was paid on any of them.
  */
-export function takeUpRefusalText(e: unknown): string {
+export function moneyDoorRefusalText(table: Readonly<Record<string, { line: WordKey } | 'count' | 'node'>>, e: unknown, fallback: string): string {
     const code = (e as { code?: unknown } | null | undefined)?.code;
-    const entry = typeof code === 'string' && Object.prototype.hasOwnProperty.call(TAKE_UP_REFUSALS, code) ? TAKE_UP_REFUSALS[code] : null;
+    const entry = typeof code === 'string' && Object.prototype.hasOwnProperty.call(table, code) ? table[code] : null;
     if (entry === 'count') {
         const r = itemTakeUpRefusalIn(e);
         if (r) return r.text;
     } else if (entry && entry !== 'node') {
         return t(entry.line);
     }
-    return nodeWords(e) ?? t(W.fallback);
+    return nodeWords(e) ?? fallback;
+}
+
+/** The take-up sheet's refusal: moneyDoorRefusalText over TAKE_UP_REFUSALS, the node's fallback last. */
+export function takeUpRefusalText(e: unknown): string {
+    return moneyDoorRefusalText(TAKE_UP_REFUSALS, e, t(W.fallback));
 }
 
 /** Whether the refusal means the listing moved on (a count, the price for all, a price, gone): the app reads it again. */
@@ -381,12 +387,15 @@ export interface TakeUpAnswer {
     held: string | null;
 }
 
-/** The door's answer read: released only when the node says so; a held deal says why, in the node's words. Never a false success. */
-export function takeUpAnswerOf(body: unknown): TakeUpAnswer {
+/**
+ * The door's answer read: released only when the node says so; a held deal says why, in the node's words, else `fallback`
+ * (the take-up's own unless a door hands its own: pay-now.ts payNowAnswerOf). Never a false success.
+ */
+export function takeUpAnswerOf(body: unknown, fallback: string = t(W.fallback)): TakeUpAnswer {
     const b = body as { released?: unknown; error?: unknown } | null | undefined;
     if (b?.released === true) return { released: true, held: null };
     const said = typeof b?.error === 'string' && b.error.trim() !== '' ? b.error.trim() : null;
-    return { released: false, held: said ?? t(W.fallback) };
+    return { released: false, held: said ?? fallback };
 }
 
 /**

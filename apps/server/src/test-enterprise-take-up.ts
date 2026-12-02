@@ -785,6 +785,83 @@ async function main(): Promise<void> {
     assert(TAKE_UP_RESEND_HOURS === MONEY_RESEND_HOURS && has('packages/beanpool-core/src/enterprise-take-up.ts', 'moneyResendable(sale.sentAt, now())'),
         `the take-up book and Pay the Commons keep one rule: ${TAKE_UP_RESEND_HOURS} h = ${MONEY_RESEND_HOURS} h, through core moneyResendable`);
 
+    // ── 16. Send Beans from an enterprise's page (slice 3) ─────────────────────────────────────────────────────────────
+    // The apps' new button opens the existing send (POST /api/ledger/transfer) with the enterprise as the recipient. What the
+    // node does with that, unchanged by slice 3, pinned here: the same locks as a send to a member, fee 0, never the credit
+    // line, and who may and may not be sent to (the apps show the button only where the node takes the send).
+    console.log('\n— 16. Send Beans from an enterprise\'s page');
+    const sendStall = await makeStall('Send stall', [kim], [], 1);
+    const sendOf = (from: Id, to: string, beans: number, memo = '') => post(from, '/api/ledger/transfer', { to, amount_c: hc(beans), memo });
+    /** A send that must be refused: 4xx, and no balance, deal or count moved. */
+    const sendRefused = async (label: string, from: Id, to: string, beans: number, want: { status?: number; error?: string | RegExp } = {}) => {
+        const before = moneyPrint();
+        const r = await sendOf(from, to, beans);
+        const wordsOk = want.error === undefined ? true : typeof want.error === 'string' ? r.body?.error === want.error : want.error.test(String(r.body?.error ?? ''));
+        assert((want.status === undefined ? r.status >= 400 && r.status < 500 : r.status === want.status) && wordsOk && moneyPrint() === before,
+            `${label}: refused${want.status ? ` ${want.status}` : ' (4xx)'}, nothing moved (${brief(r)})`);
+        return r;
+    };
+    // The one-finished-trade lock, as for a member: red if a send to an enterprise skips transfer()'s send gate.
+    const nia = makeMember('Nia', 40);
+    await sendRefused('Nia, with 40 Beans and no finished trade, sends Send stall 10', nia, sendStall, 10,
+        { status: 400, error: 'Send failed — you can only send beans you currently hold, and only after your first completed trade.' });
+    // Beans held only, never the credit line: Hal has a finished trade (so credit to trade with) and holds 10.
+    const hal = makeMember('Hal', 10);
+    finishedTrade(hal.pk, alice.pk, 50);
+    clearWashTradingCache();
+    const halRoom = getBalance(hal.pk).usableFloor_c;
+    assert(getMemberTrustProfile(hal.pk).earnedCredit > 0 && halRoom < -hc(5),
+        `Hal has finished a trade and has credit to trade with below 0 (earned ${getMemberTrustProfile(hal.pk).earnedCredit}, usable floor ${halRoom})`);
+    // Red if a send to an enterprise is read as a marketplace spend (usableFloor) instead of a gift at floor 0.
+    await sendRefused('Hal sends Send stall 15 with 10 held and credit to spare', hal, sendStall, 15,
+        { status: 400, error: 'Send failed — you can only send beans you currently hold, and only after your first completed trade.' });
+    assert(bal(hal.pk) === hc(10), `and Hal still holds 10, never below 0 (${bal(hal.pk)})`);
+    const commonsBeforeHal = commons();
+    const halSends = await sendOf(hal, sendStall, 10, 'zq-note-hal-7');
+    // Red if a send to an enterprise carries the 1.5% fee: the stall would get 9.85 for 10.
+    assert(halSends.status === 200 && halSends.body?.transaction?.fee_c === 0 && bal(hal.pk) === 0 && bal(sendStall) === hc(10) && commons() === commonsBeforeHal,
+        `Hal sends all he holds, 10: fee 0, the stall +10.00 exactly, the Commons unchanged (${brief(halSends)})`);
+    conserved('Hal\'s send');
+    // A keeper gives their own Beans to the enterprise they keep: the node takes it as any member's send (slice 3 keeps that).
+    transfer('genesis', kim.pk, hc(5), 'seed Kim for her own send', 'direct', true);
+    const kimHeld = bal(kim.pk);
+    const kimSends = await sendOf(kim, sendStall, 5);
+    assert(kimSends.status === 200 && kimSends.body?.transaction?.fee_c === 0 && bal(kim.pk) === kimHeld - hc(5) && bal(sendStall) === hc(15),
+        `Kim, its keeper, sends Send stall 5 of her own: taken, fee 0 (${brief(kimSends)})`);
+    conserved('the keeper\'s send');
+    // The enterprise's book, read by another member: "A member" and the amount, never Hal's name, key or note (§7 test 5).
+    const sendBook = await call('GET', `/api/treasury/${sendStall}/ledger`, nell);
+    const halLine = (sendBook.body?.entries ?? []).find((e: any) => e.direction === 'income' && e.amount_c === hc(10));
+    // Red if ledgerForReader names the member on the other side of a send to anyone but them and the keepers.
+    assert(sendBook.status === 200 && halLine?.counterpartyName === 'A member' && halLine?.counterparty === '' && halLine?.memo === '' && halLine?.fee_c === 0
+        && !sendBook.text.includes(hal.pk) && !sendBook.text.includes('Hal') && !sendBook.text.includes('zq-note-hal-7'),
+        `Nell reads Send stall's book: "A member" and 10.00, never Hal's name, key or note (${sendBook.status}, ${JSON.stringify(halLine)?.slice(0, 200)})`);
+    const halBook = await call('GET', `/api/treasury/${sendStall}/ledger`, hal);
+    const halOwn = (halBook.body?.entries ?? []).find((e: any) => e.direction === 'income' && e.amount_c === hc(10));
+    assert(halBook.status === 200 && halOwn?.counterparty === hal.pk && halOwn?.memo === 'zq-note-hal-7',
+        `Hal reads his own line in full (${JSON.stringify(halOwn)?.slice(0, 200)})`);
+    // Paused, winding up, wound up: which the node takes. The apps show the button where it does, and nowhere it doesn't.
+    const restful = await makeStall('Restful stall', [kim], [], 1);
+    pauseEnterprise(restful, kim.pk);
+    const toPaused = await sendOf(bob, restful, 1);
+    assert(toPaused.status === 200 && bal(restful) === hc(1), `a paused enterprise is sent 1 Bean: taken, as the node takes it today (${brief(toPaused)})`);
+    resumeEnterprise(restful, kim.pk);
+    const closing = await makeStall('Closing stall', [kim], [], 1);
+    initiateWindUp(closing, kim.pk);
+    const toClosing = await sendOf(bob, closing, 1);
+    assert(toClosing.status === 200 && bal(closing) === hc(1), `an enterprise winding up is sent 1 Bean: taken, as the node takes it today (${brief(toClosing)})`);
+    const shut = await makeStall('Shut stall', [kim], [], 1);
+    initiateWindUp(shut, kim.pk);
+    db.prepare('UPDATE members SET wind_up_initiated_at = ? WHERE public_key = ?').run(new Date(Date.now() - 8 * DAY).toISOString(), shut);
+    finaliseWindUp(shut, kim.pk);
+    const shutStatus = (db.prepare('SELECT status FROM members WHERE public_key = ?').get(shut) as { status: string }).status;
+    const shutBefore = moneyPrint();
+    const toShut = await sendOf(bob, shut, 1);
+    // Red if a wound-up enterprise starts taking Beans: the apps hide Send Beans on its page because the node refuses it.
+    assert(shutStatus === 'completed' && toShut.status !== 200 && moneyPrint() === shutBefore,
+        `a wound-up enterprise (status ${shutStatus}) is sent 1 Bean: refused, nothing moved (${brief(toShut)})`);
+    conserved('the sends to paused, closing and wound-up enterprises');
+
     console.log(`\n${passed}/${run} passed`);
     process.exit(passed === run && process.exitCode !== 1 ? 0 : 1);
 }

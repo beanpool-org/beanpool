@@ -41,6 +41,8 @@ import { COPY_CONFIRM_MOST } from '../engine/copy-lease.js';
 import { standbyWritesNothing } from '../config/node-role.js';
 import { respondItemRefusal } from './item-refusal.js';
 import { respondCopyNoDeal, respondDealOpen, respondItemTakeUpRefusal } from './deal-refusals.js';
+import { takeUpAndRelease } from './take-up-and-release.js';
+import { moneyRequestOf } from '../engine/money-requests.js';
 import { directoryStamp } from '../engine/directory-cache.js';
 import type { EventTimeOut } from '../engine/posts.js';
 import { EVENT_CHAT_HIDDEN, EVENT_CHAT_WAITING, EVENT_CHAT_WAITING_CODE } from '../engine/event-thread.js';
@@ -75,6 +77,13 @@ import { memberErrorText } from './member-error-text.js';
 import { AMOUNT_C_REQUIRED, AMOUNT_C_REQUIRED_TEXT } from '../money-body.js';
 import { setReadCaching, PHOTO_EDGE_MAX_S } from '../guest-cache.js';
 import { FREE_TAGS_MAX, POST_ID_TAKEN_CODE, SEARCH_TAGS_MAX, TAG_ID_PATTERN, freeTagRefusal, freeTagStored, word } from '@beanpool/core';
+
+/** A member's Pay now at the table (POST /api/marketplace/posts/pay-now): the route its request ids are kept under. */
+export const PAY_NOW_ROUTE = 'POST /api/marketplace/posts/pay-now';
+/** Pay now on anything but an Offer priced for each one, refused before the engine is called. */
+export const PAY_NOW_EACH_ONLY_CODE = 'pay_now_each_only';
+/** A retry of Pay now whose deal its seller has since cancelled: nothing more moves on that request id. */
+export const PAY_NOW_CANCELLED_CODE = 'pay_now_cancelled';
 
 export function createMarketplaceRoutes(deps: RouteDeps): Router {
     const router = new Router();
@@ -1642,6 +1651,36 @@ router.post('/api/marketplace/posts/accept', async (ctx) => {
         // #102: the escrow engine refuses a visitor's draw — surface it as 503 + code, not a 400.
         respondSettlementAware(ctx, err, 'Failed to accept post');
     }
+});
+
+// Pay now at the table: a member standing at a stall with the goods in hand takes up an Offer priced for each one and
+// releases it in one tap (DESIGN-stall-consignment-fable.md §5.2 row a, §6 slice 6; Marty, 26 Nov 2026, question 7). The
+// accept above and the complete below, in one request, with every check of both kept: buyer the member, seller the
+// Offer's author, one fee at the release. Cash never enters BeanPool, so nothing here speaks of it.
+//
+// The body is the accept route's own: `postId`, `hours` how many, `itemOption` 'each' or 'lot', `expect_c` the total the
+// buyer's screen showed, each passed to the engine unread; and an optional `requestId` (engine/money-requests.ts). It
+// names no key: the buyer is the signer, so the signature middleware refuses a body naming anyone else before this runs.
+// Only an Offer priced for each one (a stall's goods are): a one-off deal keeps its hold so the buyer can check before
+// releasing. The flow is one copy with an enterprise's take-up (routes/take-up-and-release.ts).
+router.post('/api/marketplace/posts/pay-now', async (ctx) => {
+    const actor = ctx.state?.actor as string | undefined;
+    if (!actor) { ctx.status = 401; ctx.body = { error: word('Authentication required') }; return; }
+    const raw = (ctx as any).requestBody;
+    const b = raw !== null && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+    // One sale, paid and released now; never a standing deal, which pays its periods later with no further tap.
+    if ('standing' in b) { ctx.status = 400; ctx.body = { error: word('Pay now pays for one sale; it can’t start a standing deal.') }; return; }
+    const { postId, hours, itemOption, expect_c, requestId } = b;
+    if (typeof postId !== 'string' || postId === '') { ctx.status = 400; ctx.body = { error: word('Say which Offer to pay for (postId, as text).') }; return; }
+    takeUpAndRelease(ctx, {
+        payer: actor, signer: actor, postId, hours, itemOption, expect_c,
+        requestOf: () => moneyRequestOf(actor, PAY_NOW_ROUTE, requestId, { postId, hours, itemOption, expect_c }),
+        eachOnly: { error: word('Pay now is only for an Offer priced for each one. Take this one up and release it once you have what you paid for.'), code: PAY_NOW_EACH_ONLY_CODE },
+        cancelled: { error: word('That sale was cancelled, so nothing more was paid.'), code: PAY_NOW_CANCELLED_CODE },
+        heldText: word('Your Beans are held for this, but they aren’t released yet. Release them from Your deals.'),
+        refusedText: word('Failed to accept post'),
+        logTag: 'Pay now',
+    });
 });
 
 router.post('/api/marketplace/posts/request', async (ctx) => {

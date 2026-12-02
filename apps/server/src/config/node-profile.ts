@@ -478,6 +478,12 @@ export interface NodeFeatures {
      *  held in trust and Beans all on. Slice 2's apps show "Buy for {enterprise}" only where it is said. Absent (the global
      *  community, a community with any of the four off, a server from before it): no such button. Nothing reads it in slice 1. */
     enterpriseTakeUp?: true;
+    /** Present, and true, only where a member can Pay now: take up an Offer priced for each one and release it in one tap
+     *  (POST /api/marketplace/posts/pay-now; DESIGN-stall-consignment-fable.md §6, slice 6), for a buyer standing at a stall
+     *  with the goods in hand: deals held in trust and Beans on, on a build that prices for each one (PER_ITEM_BUILT). The
+     *  apps show "Pay now" only where it is said. Absent (the global community, a community with either off, a server from
+     *  before it): no such button, and the take-up and its later release are the only way. */
+    payNow?: true;
     /** Present, and true, once both app stores carry the mobile build with `yearly` (per year) and `per_kg` (per kilo)
      *  labels and `priceUnitTakesQuantity` (PRICE_UNITS_KG_YEAR_BUILT): the forms offer both units only where it is
      *  (@beanpool/core kgYearPriceUnitsOffered). Absent until then, and absent on an older node that refuses them. */
@@ -787,6 +793,8 @@ export function getNodeFeatures(): NodeFeatures {
         ...(PER_ITEM_BUILT ? { perItem: true as const } : {}),
         // And an enterprise's take-up of a member's Offer priced for each one (routes/treasury.ts): only where all it stands on is on.
         ...(s.enterprises && s.treasuries && s.escrow && s.beans ? { enterpriseTakeUp: true as const } : {}),
+        // And Pay now, a member's take-up and release in one tap (routes/marketplace.ts): only where what it stands on is on.
+        ...(PER_ITEM_BUILT && s.escrow && s.beans ? { payNow: true as const } : {}),
         // Per year (`yearly`) and per kilo (`per_kg`) price units on Needs and Offers (core kgYearPriceUnitsOffered).
         // Held off by PRICE_UNITS_KG_YEAR_BUILT until both stores carry the mobile build and DEFAULT_MIN_APP_VERSION is raised.
         ...(PRICE_UNITS_KG_YEAR_BUILT ? { priceUnitsKgYear: true as const } : {}),

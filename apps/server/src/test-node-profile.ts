@@ -105,6 +105,7 @@ async function getSigned(path: string, id: Id): Promise<{ status: number; body: 
 // §6): a capability of the build, on every profile from 1.4.1 (config/node-profile.ts PER_ITEM_BUILT; test-per-item-listings).
 // An enterprise's take-up of a member's Offer priced for each one (DESIGN-stall-consignment-fable.md §6, slice 1): said only
 // where enterprises, treasuries, deals held in trust and Beans are all on, so a local community only (test-enterprise-take-up).
+// A member's Pay now (slice 6): said where deals held in trust and Beans are on, so a local community only (test-pay-now).
 // Voice lines (DESIGN-cross-chat-voice-fable.md §5.4, V2): a capability of the build, on every profile, said outright so a
 // phone offers its microphone only where the node stores a voice line as one (test-voice-line; a live community, 14 Nov).
 // The forum (DESIGN-forums-fable.md §4, F1): on for every kind until its owners switch it off, public on the global community
@@ -115,7 +116,7 @@ async function getSigned(path: string, id: Id): Promise<{ status: number; body: 
 // member can star (#3408, slice I2): core's one list, a capability of the build on every profile, said outright as pins are
 // (test-interests-table holds it to core's list for a member and a visitor).
 const BUILT_TODAY = {
-    local: { beans: true, escrow: true, enterprises: true, openJoin: false, knocks: true, distanceSearch: true, onlineEvents: true, pins: true, interestIds: INTEREST_IDS, inviteAsks: true, probation: false, autoHideReports: false, autoMute: false, guestListingsOnly: false, exampleListings: false, decisions: true, invites: true, wordsDoor: false, outsideMessages: true, groupGuests: true, shareOutside: true, askedPush: true, newEventPush: true, knowledge: true, bills: true, perItem: true, enterpriseTakeUp: true, voiceLines: true, forum: true, forumNotices: true, contacts: true, door: 'members' },
+    local: { beans: true, escrow: true, enterprises: true, openJoin: false, knocks: true, distanceSearch: true, onlineEvents: true, pins: true, interestIds: INTEREST_IDS, inviteAsks: true, probation: false, autoHideReports: false, autoMute: false, guestListingsOnly: false, exampleListings: false, decisions: true, invites: true, wordsDoor: false, outsideMessages: true, groupGuests: true, shareOutside: true, askedPush: true, newEventPush: true, knowledge: true, bills: true, perItem: true, enterpriseTakeUp: true, payNow: true, voiceLines: true, forum: true, forumNotices: true, contacts: true, door: 'members' },
     global: { beans: false, escrow: false, enterprises: false, openJoin: true, knocks: false, distanceSearch: true, onlineEvents: true, pins: true, interestIds: INTEREST_IDS, inviteAsks: false, probation: true, autoHideReports: true, autoMute: true, guestListingsOnly: true, exampleListings: true, decisions: false, invites: false, wordsDoor: true, nearbyListings: { radiusKm: 250, max: 500 }, membersOnDemand: true, showcase: true, openMembership: true, dmRequests: true, outsideMessages: true, groupGuests: true, perItem: true, voiceLines: true, forum: true, forumPublic: true, forumNotices: true, contacts: true, door: 'open' },
 };
 

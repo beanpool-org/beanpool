@@ -238,6 +238,7 @@ async function main(): Promise<void> {
         ['GET', '/api/marketplace/posts?id={E}'],
         ['POST', '/api/marketplace/posts/request', { postId: '{P}', buyerPublicKey: '{ME}' }],
         ['POST', '/api/marketplace/posts/accept', { postId: '{P}', buyerPublicKey: '{ME}' }],
+        ['POST', '/api/marketplace/posts/pay-now', { postId: '{P}', hours: 1, itemOption: 'each', expect_c: 500 }],
         ['POST', '/api/marketplace/posts/remove', { id: '{P}', authorPublicKey: '{ME}' }],
         ['POST', '/api/marketplace/posts/remove', { id: '{E}', authorPublicKey: '{ME}' }],
         ['POST', '/api/marketplace/posts/update', { id: '{P}', authorPublicKey: '{ME}', title: 'mine now' }],
@@ -261,6 +262,7 @@ async function main(): Promise<void> {
         // A direct post and poll to someone else.
         ['POST', '/api/marketplace/posts/request', { postId: '{D}', buyerPublicKey: '{ME}' }],
         ['POST', '/api/marketplace/posts/accept', { postId: '{D}', buyerPublicKey: '{ME}' }],
+        ['POST', '/api/marketplace/posts/pay-now', { postId: '{D}', hours: 1, itemOption: 'each', expect_c: 500 }],
         ['POST', '/api/marketplace/posts/remove', { id: '{D}', authorPublicKey: '{ME}' }],
         ['POST', '/api/marketplace/posts/{DQ}/vote', { optionId: 'a' }],
         ['POST', '/api/marketplace/posts/{DQ}/close', {}],

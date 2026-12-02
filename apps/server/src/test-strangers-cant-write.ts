@@ -253,7 +253,7 @@ const STRANGER_REFUSED = new Set<string>([
     'POST /api/marketplace/posts/:id/chat/remove', 'POST /api/marketplace/posts/:id/close', 'POST /api/marketplace/posts/:id/let-in',
     'POST /api/marketplace/posts/:id/other-answers/:answerId/remove', 'POST /api/marketplace/posts/:id/other-answers/:answerId/report',
     'POST /api/marketplace/posts/:id/pin', 'POST /api/marketplace/posts/:id/rsvp', 'POST /api/marketplace/posts/:id/unpin',
-    'POST /api/marketplace/posts/:id/vote', 'POST /api/marketplace/posts/accept', 'POST /api/marketplace/posts/pause',
+    'POST /api/marketplace/posts/:id/vote', 'POST /api/marketplace/posts/accept', 'POST /api/marketplace/posts/pay-now', 'POST /api/marketplace/posts/pause',
     'POST /api/marketplace/posts/remove', 'POST /api/marketplace/posts/request', 'POST /api/marketplace/posts/resume',
     'POST /api/marketplace/posts/takes-questions', 'POST /api/marketplace/posts/update', 'POST /api/marketplace/standing/:id/extend',
     'POST /api/marketplace/standing/:id/lower', 'POST /api/marketplace/standing/:id/lower/:changeId/answer',

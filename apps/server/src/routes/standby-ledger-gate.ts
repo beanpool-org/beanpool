@@ -22,8 +22,9 @@ export const STANDBY_LEDGER_ROUTES: readonly RegExp[] = [
     // A member's send.
     /^\/api\/ledger\/transfer\/?$/,
     // Every step of a trade: buying, asking, approving (the Beans go into escrow), completing or cancelling (they come
-    // out), and turning a request down; and an enterprise's, taken by a keeper.
-    /^\/api\/marketplace\/posts\/(accept|request)\/?$/,
+    // out), and turning a request down; Pay now (the hold and its release in one request); and an enterprise's, taken by a
+    // keeper.
+    /^\/api\/marketplace\/posts\/(accept|request|pay-now)\/?$/,
     /^\/api\/marketplace\/transactions\/(approve|reject|cancel-request|complete|cancel)\/?$/,
     // A standing deal's Stop and Extend (engine/standing-deals.ts): each writes the arrangement that bounds the node's
     // payments.

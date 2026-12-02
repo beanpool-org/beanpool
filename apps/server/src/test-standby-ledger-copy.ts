@@ -1220,7 +1220,8 @@ async function main(): Promise<void> {
 
         // Every route that moves Beans or steps a trade answers the same, before its handler; a read still answers.
         const moneyRoutes: [Id | 'admin', string][] = [
-            [yan2, '/api/marketplace/posts/accept'], [yan2, '/api/marketplace/transactions/complete'], [yan2, '/api/marketplace/transactions/cancel'],
+            [yan2, '/api/marketplace/posts/accept'], [yan2, '/api/marketplace/posts/pay-now'], [yan2, '/api/marketplace/transactions/complete'],
+            [yan2, '/api/marketplace/transactions/cancel'],
             [gwen0, '/api/marketplace/transactions/reject'], [yan2, '/api/marketplace/transactions/cancel-request'],
             [yan2, `/api/crowdfund/projects/${figs.id}/pledge`], [yan2, '/api/crowdfund/projects/delete'], [yan2, `/api/treasury/${gwen0.pk}/pledge`],
             [yan2, `/api/enterprise/${gwen0.pk}/sweep`], [yan2, '/api/commons/decisions'], [yan2, '/api/member/re-enroll'],

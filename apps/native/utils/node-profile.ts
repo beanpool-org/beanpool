@@ -174,6 +174,11 @@ export interface NodeFeatures {
      */
     enterpriseTakeUp?: boolean;
     /**
+     * This node lets a member Pay now: take up an Offer priced for each one and release it in one tap
+     * (POST /api/marketplace/posts/pay-now, the market-stall slice 6). Absent from an older node: no "Pay now".
+     */
+    payNow?: boolean;
+    /**
      * This node accepts `yearly` (per year) and `per_kg` (per kilo) price units on Needs and Offers (core kgYearPriceUnitsOffered).
      * Absent on older nodes, which refuse them on create and edit: forms hide both units there.
      */
@@ -226,7 +231,7 @@ const FEATURE_KEYS: ReadonlyArray<Exclude<keyof NodeFeatures, 'door' | 'nearbyLi
     'beans', 'escrow', 'enterprises', 'openJoin', 'knocks', 'distanceSearch',
     'probation', 'autoHideReports', 'autoMute', 'guestListingsOnly', 'exampleListings', 'decisions', 'invites', 'wordsDoor',
     'privatePreview', 'showcase', 'membersOnDemand', 'onlineEvents', 'inviteAsks', 'openMembership', 'dmRequests', 'shareOutside',
-    'askedPush', 'newEventPush', 'knowledge', 'perItem', 'enterpriseTakeUp', 'priceUnitsKgYear', 'voiceLines', 'forum', 'forumPublic', 'forumNotices', 'outsideMessages', 'bills',
+    'askedPush', 'newEventPush', 'knowledge', 'perItem', 'enterpriseTakeUp', 'payNow', 'priceUnitsKgYear', 'voiceLines', 'forum', 'forumPublic', 'forumNotices', 'outsideMessages', 'bills',
     'groupGuests', 'contacts',
 ];
 

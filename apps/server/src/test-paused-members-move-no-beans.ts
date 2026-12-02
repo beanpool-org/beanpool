@@ -189,6 +189,16 @@ async function main() {
             setup: (m) => ({ method: 'POST', path: '/api/marketplace/posts/accept', body: { postId: offerFor(m, 'Jam').postId, buyerPublicKey: m.pk } }),
         },
         {
+            // Pay now (routes/marketplace.ts): the take-up and its release in one request, on an Offer priced for each one.
+            name: 'pay now for an offer priced for each one (POST /api/marketplace/posts/pay-now)',
+            setup: (m) => {
+                const s = member(`Sela${++sellers}`);
+                const postId = createPost('offer', 'misc', `Honey for ${m.callsign}`, 'Honey jars, priced for each one', hc(10), 'each', s.pk,
+                    undefined, undefined, undefined, undefined, undefined, undefined, { unitsLeft: 5 })!.id;
+                return { method: 'POST', path: '/api/marketplace/posts/pay-now', body: { postId, hours: 1, itemOption: 'each', expect_c: hc(10) } };
+            },
+        },
+        {
             name: 'the seller says yes to what the member asked before (POST /api/marketplace/transactions/approve)',
             setup: (m) => {
                 const { seller, postId } = offerFor(m, 'Bread');

@@ -14,6 +14,10 @@
  * What each counts (P payment, with who it pays; R marketplace request; L pledge change):
  *   POST /api/ledger/transfer                               P to `to`                       the sender
  *   POST /api/marketplace/posts/accept                      P to the seller, R              the buyer (a one-step buy of an offer)
+ *   POST /api/marketplace/posts/pay-now                     P to the seller, R              the buyer (Pay now: a one-step buy
+ *                                                                                           of an offer priced for each one,
+ *                                                                                           released at once); nothing for a
+ *                                                                                           retry whose request id is answered
  *   POST /api/marketplace/posts/request                     P to the seller on an offer, R  the one asking: on an offer the
  *                                                                                           buyer, whose Beans go into escrow
  *                                                                                           when the seller says yes (the
@@ -74,6 +78,7 @@ import { db } from '../db/db.js';
 import { getNodeRole } from '../config/node-role.js';
 import { admitMoneyActs, assertMoneyActsAllowed, MoneyLimitError, type MoneyAct, type MoneyActHold, type MoneyActsCheck } from '../engine/money-limits.js';
 import { pledgeDispatchKind, TAKE_UP_ROUTE } from './treasury.js';
+import { PAY_NOW_ROUTE } from './marketplace.js';
 import { positiveHundredthsOf } from '../money-body.js';
 
 /** The account whose acts they are, and `keeper` when that is an enterprise the signer keeps (their enterprise work). */
@@ -151,6 +156,15 @@ export const MONEY_ROUTES: readonly MoneyRoute[] = [
     {
         method: 'POST', path: /^\/api\/marketplace\/posts\/accept\/?$/, ids: ['postId'],
         plan: (actor, _m, b) => ({ account: actor, acts: [{ kind: 'payment', recipient: listing(b.postId)?.author ?? null }, { kind: 'request' }] }),
+    },
+    {
+        // Pay now (routes/marketplace.ts): what the accept above counts, against the buyer. A retry whose request id is
+        // already answered pays nothing more (the route answers the first sale), so it counts nothing, as the take-up's doesn't.
+        method: 'POST', path: /^\/api\/marketplace\/posts\/pay-now\/?$/, ids: ['postId'],
+        plan: (actor, _m, b) => {
+            if (typeof b.requestId === 'string' && db.prepare('SELECT 1 FROM money_requests WHERE payer_pubkey = ? AND request_id = ? AND route = ?').get(actor, b.requestId, PAY_NOW_ROUTE)) return null;
+            return { account: actor, acts: [{ kind: 'payment', recipient: listing(b.postId)?.author ?? null }, { kind: 'request' }] };
+        },
     },
     {
         method: 'POST', path: /^\/api\/marketplace\/posts\/request\/?$/, ids: ['postId'],

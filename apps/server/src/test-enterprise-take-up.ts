@@ -730,6 +730,11 @@ async function main(): Promise<void> {
                 ['apps/native/components/EnterpriseTakeUp.tsx', 'const UNANSWERED = takeUpUnansweredBook();'],
                 ['apps/pwa/src/components/EnterpriseTakeUp.tsx', 'const UNANSWERED = takeUpUnansweredBook();']],
         },
+        PAY_NOW_ROUTE: {
+            // A member's Pay now (stall slice 6): the node's door only, so far. No app keeps or sends its id yet (the apps'
+            // "Pay now" split off from the node's slice); the store that sends it again goes here with them.
+            door: 'POST /api/marketplace/posts/pay-now', keptMs: 0, stores: [],
+        },
         PAY_ROUTE: {
             // Held while the bill's sheet is open, with no age; once the id is gone the bill itself is no longer 'sent'.
             door: 'POST /api/bills/:id/pay', keptMs: Infinity,

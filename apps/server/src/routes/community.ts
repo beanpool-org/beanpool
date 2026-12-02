@@ -97,7 +97,7 @@ import { clientLimiterKey } from '../client-ip.js';
 import { doorRateLimit, rekeyStatusRateLimit } from '../auth-rate-limit.js';
 import { noteSecurityEvent, OWNER_ALERT_WORDS } from '../services/security-signal.js';
 import { requireAdminRole, type AdminRole } from '../admin-auth.js';
-import { avatarUrlOf, postRulesFor, word, CALLSIGN_LINK_CODE, notANameIn, notANameWords } from '@beanpool/core';
+import { avatarUrlOf, postRulesFor, word, CALLSIGN_LINK_CODE, notANameIn, notANameWords, enterpriseSendRefusal, type EnterpriseSendRefusal } from '@beanpool/core';
 import { isPausedMember, revokeInvite, InviteRevokeError } from '../engine/invites.js';
 import { tellOwedWatcher } from '../services/directory-mirror.js';
 import { communityNameSaved } from '../services/directory-publisher.js';
@@ -1747,6 +1747,28 @@ const OWN_LEDGER_CODE = 'own_only';
 const isTreasuryAccount = (pk: string): boolean =>
     !!(db.prepare("SELECT is_treasury FROM members WHERE public_key = ? AND is_treasury = 1").get(pk) as { is_treasury: number } | undefined);
 
+// A member's own send to an enterprise: only one open for trade (Marty, 3 Dec 2026: "active enterprises only"), by the rule
+// both apps offer "Send Beans" by (core enterpriseSendRefusal), so the node never takes what the button would not offer.
+const ENTERPRISE_SEND_NOT_OPEN_TEXT = word("This enterprise isn't open for trade, so it can't be sent Beans.");
+const ENTERPRISE_SEND_PROJECT_TEXT = word('A project takes Beans as pledges: use Pledge on its page.');
+
+/**
+ * Why `to` takes no member's send, as the apps read it: null for a key that is no enterprise (a member's send, unchanged)
+ * and for an enterprise open for trade. Its row read as GET /api/treasury/:t gives it (routes/treasury.ts), so the page and
+ * this route see the same read; a status that page never shows (pruned, deleted, none) is not open.
+ */
+function enterpriseSendRefusalFor(to: string): EnterpriseSendRefusal | null {
+    const row = db.prepare('SELECT status, paused, lifecycle, goal_amount_c FROM members WHERE public_key = ? AND is_treasury = 1')
+        .get(to) as { status: string | null; paused: number | null; lifecycle: string | null; goal_amount_c: number | null } | undefined;
+    if (!row) return null;
+    return enterpriseSendRefusal({
+        status: row.status,
+        paused: !!row.paused,
+        lifecycle: row.lifecycle ?? 'ongoing',
+        goalAmount_c: row.goal_amount_c != null ? Number(row.goal_amount_c) : null,
+    });
+}
+
 /** The verified reader of a ledger read, or undefined once it has answered 401. */
 function ledgerReader(ctx: any): string | undefined {
     const actor = ctx.state.actor as string | undefined;
@@ -1903,6 +1925,17 @@ router.post('/api/ledger/transfer', async (ctx) => {
     if (!isNameableAccount(to)) {
         ctx.status = 400;
         ctx.body = { error: BAD_KEY_ERROR, code: BAD_KEY_CODE };
+        return;
+    }
+    // An enterprise takes a member's send only while it is open for trade (Marty, 3 Dec 2026: "active enterprises only"):
+    // never paused, winding up, wound up, proposed, suspended, or a project (Pledge is how a member gives to one). This
+    // route only: transfer()'s other callers (escrow, settlements, take-up, pledges, payouts, sweeps) are the node's own moves.
+    const enterpriseRefusal = enterpriseSendRefusalFor(to);
+    if (enterpriseRefusal) {
+        ctx.status = 403;
+        ctx.body = enterpriseRefusal === 'project'
+            ? { error: ENTERPRISE_SEND_PROJECT_TEXT, code: 'enterprise_project' }
+            : { error: ENTERPRISE_SEND_NOT_OPEN_TEXT, code: 'enterprise_not_open' };
         return;
     }
     // G3: the note rides to the recipient with the Beans (their history and live feed), so it is a message. A

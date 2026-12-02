@@ -257,6 +257,7 @@ export * from './per-item-form.js';
 export * from './per-item-deal.js';
 // "Buy for {enterprise}": a keeper takes up a member's Offer priced for each one for the enterprise (stall slice 2).
 export * from './enterprise-take-up.js';
+export * from './pay-now.js';
 // "Send Beans" on an enterprise's page: who is offered it, and the recipient as the node names it (stall slice 3).
 export * from './enterprise-send.js';
 // Private contacts (scratch/fable-design/DESIGN-private-contacts-fable.md slice C0): the lock, the list, contacts files.

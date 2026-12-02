@@ -731,9 +731,12 @@ async function main(): Promise<void> {
                 ['apps/pwa/src/components/EnterpriseTakeUp.tsx', 'const UNANSWERED = takeUpUnansweredBook();']],
         },
         PAY_NOW_ROUTE: {
-            // A member's Pay now (stall slice 6): the node's door only, so far. No app keeps or sends its id yet (the apps'
-            // "Pay now" split off from the node's slice); the store that sends it again goes here with them.
-            door: 'POST /api/marketplace/posts/pay-now', keptMs: 0, stores: [],
+            // A member's Pay now (stall slice 6): kept in the same book as the take-up (core takeUpUnansweredBook, keyed by the
+            // member's own key), one per app, so sent again for TAKE_UP_RESEND_HOURS from its first sending, never after.
+            door: 'POST /api/marketplace/posts/pay-now', keptMs: resendMs,
+            stores: [['packages/beanpool-core/src/enterprise-take-up.ts', 'export function takeUpUnansweredBook('],
+                ['apps/native/components/PayNow.tsx', 'const UNANSWERED = takeUpUnansweredBook();'],
+                ['apps/pwa/src/components/PayNow.tsx', 'const UNANSWERED = takeUpUnansweredBook();']],
         },
         PAY_ROUTE: {
             // Held while the bill's sheet is open, with no age; once the id is gone the bill itself is no longer 'sent'.

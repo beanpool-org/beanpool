@@ -4417,6 +4417,15 @@ export async function treasuryTakeUp(treasury: string, body: TakeUpBody) {
     return _signedRequest(`/api/treasury/${encodeURIComponent(treasury)}/take-up`, body);
 }
 /**
+ * "Pay now" (stall slice 6): a member takes up an Offer priced for each one and pays its seller at once (POST
+ * /api/marketplace/posts/pay-now, #3420). The body is core takeUpBody: the accept route's own fields and a retry id, no key
+ * (the member is the signer). Always 200 once Beans are held, `released` saying whether it was paid (core payNowAnswerOf);
+ * a refusal throws with its code.
+ */
+export async function payNowMarketplacePost(body: TakeUpBody) {
+    return _signedRequest('/api/marketplace/posts/pay-now', body);
+}
+/**
  * Every enterprise here by name and state (GET /api/enterprises/statuses: no balances, no keepers), for "Buy for
  * {enterprise}" on a listing. Empty when it can't be read: then no such button, never one without its name.
  */

@@ -16,7 +16,7 @@ import {
     requestMarketplacePost, approveMarketplaceRequest, rejectMarketplaceRequest, cancelMarketplaceRequest,
     acceptMarketplacePost, completeMarketplaceTransaction, cancelMarketplaceTransaction,
     submitRating, reportAbuse, getDb, getMemberRatings, createConversationApi, insertMessage, getUnreadCountForPost, getBalance, refreshBalanceFromServer,
-    treasuryApprove, treasuryComplete, treasuryReject, getMarketplaceTransactions, getDealsFor, treasuryTakeUp, getEnterpriseStatuses,
+    treasuryApprove, treasuryComplete, treasuryReject, getMarketplaceTransactions, getDealsFor, treasuryTakeUp, payNowMarketplacePost, getEnterpriseStatuses,
     fetchGroupDetails, deleteGroupPostApi, unpinPostOnNode, signStandingStart, stopStandingDeal, getListingItems, refreshPost,
     lowerStandingPeriod, answerStandingAsk, withdrawStandingAsk, getReachablePeers,
 } from '../../utils/db';
@@ -29,7 +29,8 @@ import { chatMoment, noteNotifyMoment, useScreenShowing } from '../../components
 import { PerItemTakeUp } from '../../components/PerItemTakeUp';
 // "Buy for {enterprise}": a keeper takes up a member's Offer priced for each one for the enterprise (stall slice 2).
 import { EnterpriseTakeUp } from '../../components/EnterpriseTakeUp';
-import { enterpriseTakeUpOffered, takeUpButtons, TAKE_UP_WORDS, type TakeUpAnswer, type TakeUpButton, type TakeUpEnterprise } from '@beanpool/core';
+import { enterpriseTakeUpOffered, takeUpButtons, TAKE_UP_WORDS, PAY_NOW_WORDS, payNowShown, type TakeUpAnswer, type TakeUpButton, type TakeUpEnterprise } from '@beanpool/core';
+import { PayNow } from '../../components/PayNow';
 import {
     carryTotalToEach, itemsHeldIn, perItemAfterUnitsChanged, perItemEditFields, perItemEditStart, perItemHeldNote, perItemLines,
     perItemLotForOtherLine, perItemRefusalText, priceUnitTakesQuantity, priceUnitsOffered, type ItemLot, type PerItemField,
@@ -1196,6 +1197,35 @@ function PostDetailModal() {
         Alert.alert(t('Release Payment'), answer.held ?? t(TAKE_UP_WORDS.fallback), [
             { text: t('OK'), style: 'cancel' },
             { text: t('Release Payment'), onPress: () => router.push({ pathname: '/treasury-manage', params: { publicKey: b.enterprise, name: b.name } }) },
+        ]);
+    };
+    // "Pay now" (stall slice 6): beside the member's own take-up, drawn only where that is, by core's one rule (the web's too).
+    const payNowHere = escrowOn && payNowShown({ features: nodeProfile?.features, listing: post, me, member: !!identity });
+    // Pay now asks what the member's own take-up asks before its box opens: a name and a photo, and a member able to trade.
+    const payNowGate = async () => {
+        const status = await getProfileStatus(identity);
+        if (!status.complete) {
+            Alert.alert(t('Finish your profile first'), acceptNeedsProfileLine(status), [
+                { text: t('Not now'), style: 'cancel' },
+                { text: t('Set up profile'), onPress: () => router.push('/profile-setup') },
+            ]);
+            return false;
+        }
+        if (blockedFromTrading) { setShowContributionRequired(true); return false; }
+        return true;
+    };
+    // The node answered a Pay now: paid, or held with the node's words saying where (Your deals), and a way there.
+    const afterPayNow = (answer: TakeUpAnswer) => {
+        readListingAgain();
+        if (answer.released) {
+            hapticSuccess();
+            Alert.alert(t('Payment Released ✅'), t('The beans have been paid to the member.'));
+            return;
+        }
+        hapticWarning();
+        Alert.alert(t('Your deals'), answer.held ?? t(PAY_NOW_WORDS.held), [
+            { text: t('OK'), style: 'cancel' },
+            { text: t('Your deals'), onPress: () => router.replace({ pathname: '/(tabs)/market', params: { tab: 'deals', dealsTab: 'pending' } }) },
         ]);
     };
     // Release where the reader pays, as themselves or, a keeper, at the enterprise's own door (routes/treasury.ts).
@@ -2531,6 +2561,7 @@ function PostDetailModal() {
                             // None can be taken just now (all held in deals under way): the listing says so, and there is nothing to accept.
                             <Text testID="each-all-taken" style={{ color: colors.text.secondary, fontSize: 14, textAlign: 'center', marginTop: 12 }}>{eachBox.stock}</Text>
                         ) : (
+                            <>
                             <Pressable accessibilityRole="button" testID="post-take-up" style={[styles.acceptBtn, isOffer ? styles.acceptBtnOffer : styles.acceptBtnNeed, (accepting || post.status === 'pending') && { opacity: 0.6 }]} disabled={accepting || post.status === 'pending'} onPress={async () => {
                                 // A name AND a photo are required before you can accept or fulfil — routed to the setup wizard.
                                 const status = await getProfileStatus(identity);
@@ -2560,6 +2591,12 @@ function PostDetailModal() {
                                     {accepting ? t('Processing...') : (post.status === 'pending' ? t('⏳ Pending Confirmation') : (isLoan ? t('📦 Ask to borrow') : isOffer ? t('🤝 Accept Offer') : t(NEED_ANSWER_WORDS.button)))}
                                 </Text>
                             </Pressable>
+                            {/* "Pay now" (stall slice 6): beside the take-up, only where it is drawn; the take-up stays as it is. */}
+                            {payNowHere && !!identity && (
+                                <PayNow listing={post} postId={post.id} me={identity.publicKey} sellerName={post.author_callsign || t('Peer')}
+                                    disabled={accepting} beforeOpen={payNowGate} send={payNowMarketplacePost} onListingMoved={readListingAgain} onDone={afterPayNow} />
+                            )}
+                            </>
                         )}
                     </View>
                 )}

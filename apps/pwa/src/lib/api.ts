@@ -408,6 +408,10 @@ export interface CommunityInfo {
          *  tap (POST /api/treasury/:treasury/take-up; core enterpriseTakeUpOffered): the item page shows "Buy for {enterprise}"
          *  only then (stall slice 2). Absent (the global community, any of its four switches off, an older node): no such button. */
         enterpriseTakeUp?: true;
+        /** Present, and true, only where a member can take up an Offer priced for each one and pay its seller in one tap (POST
+         *  /api/marketplace/posts/pay-now; core payNowShown): the item page shows "Pay now" only then (stall slice 6). Absent
+         *  (deals or Beans off, an older node): no such button. */
+        payNow?: true;
         /** Present, and true, when this node accepts `yearly` (per year) and `per_kg` (per kilo) price units (core kgYearPriceUnitsOffered). */
         priceUnitsKgYear?: true;
         /** Present, and true, only where this community has a forum (core forumOn): the Chat tab's top is then Chats · Forum
@@ -2595,6 +2599,16 @@ export async function acceptMarketplacePost(
     return request('POST', '/api/marketplace/posts/accept', standing ? { postId, buyerPublicKey, standing }
         : item ? { postId, buyerPublicKey, hours, itemOption: item.itemOption, expect_c: item.expect_c }
         : { postId, buyerPublicKey, hours });
+}
+
+/**
+ * "Pay now" (stall slice 6): a member takes up an Offer priced for each one and pays its seller at once (POST
+ * /api/marketplace/posts/pay-now, #3420). The body is core takeUpBody: the accept route's own fields and a retry id, no key
+ * (the member is the signer). Always 200 once Beans are held, `released` saying whether it was paid (core payNowAnswerOf);
+ * a refusal throws with its code.
+ */
+export async function payNowMarketplacePost(body: TakeUpBody): Promise<{ success: boolean; released: boolean; replay?: boolean; error?: string }> {
+    return request('POST', '/api/marketplace/posts/pay-now', body);
 }
 
 /**

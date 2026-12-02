@@ -89,8 +89,9 @@ import {
 } from '@beanpool/core';
 import { PerItemTakeUp } from '../components/PerItemTakeUp';
 // "Buy for {enterprise}": a keeper takes up a member's Offer priced for each one for the enterprise (stall slice 2).
-import { takeUpButtons, type TakeUpAnswer, type TakeUpButton } from '@beanpool/core';
+import { PAY_NOW_WORDS, payNowShown, takeUpButtons, type TakeUpAnswer, type TakeUpButton } from '@beanpool/core';
 import { EnterpriseTakeUp } from '../components/EnterpriseTakeUp';
+import { PayNow } from '../components/PayNow';
 import {
     getMarketplacePosts, removeMarketplacePost, updateMarketplacePost, pauseMarketplacePost, resumeMarketplacePost,
     myNodeRoleOnce,
@@ -102,7 +103,7 @@ import {
     requestMarketplacePost, approveMarketplaceRequest, rejectMarketplaceRequest, cancelMarketplaceRequest, openDealIn,
     treasuryApprove, treasuryReject, treasuryComplete,
     signStandingStart, stopStandingDeal, lowerStandingPeriod, answerStandingAsk, withdrawStandingAsk,
-    getMembers, getTreasury, getEnterpriseStatuses, treasuryTakeUp, type EnterpriseStatus,
+    getMembers, getTreasury, getEnterpriseStatuses, treasuryTakeUp, payNowMarketplacePost, type EnterpriseStatus,
     getCommissionCapacity, commissionListing, getCommunityMe,
     getGroups, deleteGroupPost, getReachablePeers, type Group, type PostReach, type ReachablePeer,
     type MarketplacePost, type MemberProfile, type NodeInfo, type MarketplaceTransaction, type NodeConfig,
@@ -1815,6 +1816,8 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
         // "Buy for {enterprise}" (stall slice 2): one per enterprise the reader keeps, by core's one rule (the phone's too), which
         // also keeps it off another community's listing (`_remoteNode`, `originNode`): the door takes up a listing here only.
         const takeUps = takeUpButtons({ features: communityInfo?.features, listing: selectedPost, me: identity?.publicKey, keeperOf, enterprises: enterpriseNames });
+        // "Pay now" (stall slice 6): beside the member's own take-up, drawn only where that is, by core's one rule (the phone's too).
+        const payNowHere = payNowShown({ features: communityInfo?.features, listing: selectedPost, me: identity?.publicKey, member: !isVisitor && isMember !== false && isMember !== null });
         const keepsAuthor = !!identity && !isOwnPost && !isRemotePost && keeperOf.includes(selectedPost.authorPublicKey)
             && (selectedPost.audienceScope ?? 'public') === 'public' && !selectedPost.targetGroupId && !selectedPost.targetPubkey;
 
@@ -2063,6 +2066,19 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                 .then(rows => { if (rows[0]) setSelectedPost(prev => (prev?.id === id ? rows[0] : prev)); })
                 .catch(() => {});
             refresh();
+        };
+        // Pay now asks what the member's own take-up asks before its box opens: a name and a photo, and a member able to trade.
+        const payNowGate = async () => {
+            const status = await getProfileStatus(identity);
+            if (!status.complete) { setProfileGateMsg(profileGateSentence(status)); return false; }
+            if (blockedFromTrading) { setShowContributionRequired(true); return false; }
+            return true;
+        };
+        // The node answered a Pay now: paid, or held with the node's words saying where (Your deals; the listing shows it too).
+        const afterPayNow = (answer: TakeUpAnswer) => {
+            afterDealStep();
+            if (answer.released) { alert(t('Payment released successfully!')); return; }
+            alert(answer.held ?? t(PAY_NOW_WORDS.held));
         };
         // The node answered a take-up for an enterprise: paid, or held with where to find it (the enterprise's page, its deals).
         const afterTakeUp = (b: TakeUpButton, answer: TakeUpAnswer) => {
@@ -3101,6 +3117,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                             // None can be taken just now (all held in deals under way): the listing says so, and there is nothing to accept.
                             <p data-testid="each-all-taken" className="text-sm text-center text-nature-600 dark:text-nature-400">{perItemCard(selectedPost)!.stock}</p>
                         ) : (
+                            <>
                             <button
                                 onClick={async () => {
                                     // A name AND a photo are required before you can accept or fulfil.
@@ -3128,6 +3145,12 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                             >
                                  {accepting ? t('Processing...') : (isLoan ? t('📦 Ask to borrow') : selectedPost.type === 'offer' ? t('🤝 Accept Offer') : t(NEED_ANSWER_WORDS.button))}
                             </button>
+                            {/* "Pay now" (stall slice 6): beside the take-up, only where it is drawn; the take-up stays as it is. */}
+                            {payNowHere && identity && (
+                                <PayNow listing={selectedPost} postId={selectedPost.id} me={identity.publicKey} sellerName={selectedPost.authorCallsign}
+                                    disabled={accepting} beforeOpen={payNowGate} send={payNowMarketplacePost} onListingMoved={readListingAgain} onDone={afterPayNow} />
+                            )}
+                            </>
                         );
                         })()}
                         

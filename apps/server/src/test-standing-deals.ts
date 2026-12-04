@@ -321,7 +321,7 @@ async function main(): Promise<void> {
         `month 4 can't be paid at its start: short since the day it was due, no row made (${JSON.stringify(s1)}, ${shortRow.phase} ${shortRow.short_since})`);
     assert(Date.parse(shortRow.next_due_at) === end3 + 1000 + HOUR, `tried again in an hour (${shortRow.next_due_at})`);
     assert(keptKinds(marty.pk, a1.id).includes('standing_short') && keptKinds(rob.pk, a1.id).includes('standing_short'), 'both are told at the due time');
-    assert(pushesTo(rob.pk, 'Vehicle Storage').some(p => p.body.startsWith("Marty's 50 Beans for this month of Vehicle Storage couldn't be paid today.")) && pushesTo(rob.pk, 'Vehicle Storage').every(p => !/short|20/.test(p.body)),
+    assert(pushesTo(rob.pk, 'Vehicle Storage').some(p => p.body.startsWith("Marty's 50 Beans for this month of Vehicle Storage couldn't be paid today.")) && pushesTo(rob.pk, 'Vehicle Storage').every(p => !/short|\b(?:20|30) Beans\b/.test(p.body)),
         "the payee's push says it couldn't be paid, never the payer's balance or shortfall");
     assert(chatLines("couldn't be paid when due").some(l => l.includes('Vehicle Storage')), 'the deal\'s chat records it');
     const pushesBeforeRetry = pushes.length;

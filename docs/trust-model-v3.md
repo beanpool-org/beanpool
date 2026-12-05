@@ -230,11 +230,15 @@ is always exact:
 ```
 
 - 0 offers, going negative into earned credit → *"Credit you earned by trading is open while you have an Offer
-  up. Post one, and {n} Beans of it are yours to use."* (5 Dec 2026; {n} is the part one Offer opens).
+  up. Post one, and {n} Beans of it are yours to use."* (5 Dec 2026; {n} is the part one Offer opens). An enterprise
+  (its line is its keepers' pledges, never earned credit) → *"{name}'s credit line opens while it has an Offer up.
+  Post one for {name}, and {n} Beans of it are ready to use."*, the same prefix and fields.
 - Gifted credit waiting on a first Offer → `GIFT_WAITING: Your {n} Beans from {name} are waiting. Share one thing
   you could offer, and they're yours to use.` (two givers, three or more, or the community name the same way). The
-  Need door says the sentence alone, with `code: GIFT_WAITING` and `gift` beside it (§1a). Paying a bill answers
-  409 `bill_gift_waiting`; buying from another community, `gift_waiting`.
+  Need door says the sentence alone, with `code: GIFT_WAITING` and `gift` beside it (§1a). At a spending door the
+  answer carries `code: GIFT_WAITING` and the payer's `gift` beside the sentence; anyone else reads the can't-pay
+  sentence with `code: payer_cant_pay` and no gift. Paying a bill answers 409 `bill_gift_waiting` with `gift`;
+  buying from another community, `reason: gift_waiting` with `code` and `gift`.
 - N offers, too deep → *"Your {N} active offers unlock {unlocksAt}. Post 1 more to reach {next}."*
 
 ### 7.3 Warn-on-toggle

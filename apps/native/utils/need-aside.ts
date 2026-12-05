@@ -92,18 +92,21 @@ export const NEED_ASIDE_READ_MS = 3_000;
 /**
  * {@link needAsideTakenNow} from the node's balance answer for `publicKey`, read now (utils/db.ts refreshBalanceFromServer,
  * loaded when asked so this file stays light for the tool doors). False when it can't be read within
- * {@link NEED_ASIDE_READ_MS}: offline, the Need simply waits on.
+ * {@link NEED_ASIDE_READ_MS}: offline, the Need simply waits on. An answer in time stops the wait's timer.
  */
 export async function needAsideComesBack(aside: NeedAside, publicKey: string | null | undefined): Promise<boolean> {
     if (!publicKey) return false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
     try {
         const { refreshBalanceFromServer } = await import('./db');
         const read = await Promise.race([
             refreshBalanceFromServer(publicKey),
-            new Promise<null>((resolve) => setTimeout(() => resolve(null), NEED_ASIDE_READ_MS)),
+            new Promise<null>((resolve) => { timer = setTimeout(() => resolve(null), NEED_ASIDE_READ_MS); }),
         ]);
         return needAsideTakenNow(aside, read);
     } catch {
         return false;
+    } finally {
+        clearTimeout(timer);
     }
 }

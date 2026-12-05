@@ -463,8 +463,12 @@ describe('the Need set aside is kept on the phone', () => {
         const row = giftIdeasSheet({ beans: true, guide: null, gift: null }).rows[0];
         store.map.set('beanpool_offer_draft', JSON.stringify(starterOfferDraft(row.opening, NODE, Date.now())));
 
+        net.calls.length = 0;
         await reopen('offer');
         expect(alerts.said, 'the idea opens without asking').not.toContain('Unfinished post');
+        // Review of #3435: the idea's own post opens first whatever the node would say of the Need, so the form waits for no
+        // balance answer (up to 3 s) before it opens.
+        expect(net.calls).not.toContain('db.refreshBalanceFromServer');
         expect(titleBox()?.value).toBe(row.opening.title);
         // A door's draft has no pin (tools/doors.ts composerDraft): the member drops one, as on any idea from Home.
         await dropPin();

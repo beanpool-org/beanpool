@@ -9,14 +9,15 @@
  *   No copy kept: the line the node's balance answer gives stays true ("Post an Offer to open your credit line…").
  * - **A Pay the node refuses** with `bill_gift_waiting` (its gift beside it) draws core's giftSpendSheet, never a red line.
  * - **"Post my Offer"** (from that sheet or the bill's own button) opens the ideas. A row closes Your deals first, as every
- *   way out of Bills does (`leave`), then opens the Offer form filled in, which comes back here after Post (`back`).
+ *   way out of Bills does (`leave`), then opens the Offer form filled in, which comes back here after Post (`back`). "Not
+ *   sure? Ask {name} ›" closes it too, once the chat with the giver is made, so the chat opens on top (as Bills' Message).
  */
 import React, { useEffect, useState } from 'react';
 import { router } from 'expo-router';
 import { giftSpendSheet, type GiftSpendSheet } from '@beanpool/core';
 import { useTheme } from '../app/ThemeContext';
 import { BillsTab } from './Bills';
-import { GiftSpendSheetView, useCommunityHere, useGiftIdeas } from './GiftSheets';
+import { chatWithGiver, GiftSpendSheetView, useCommunityHere, useGiftIdeas } from './GiftSheets';
 import { anchorUrl } from '../utils/node-post';
 import { readStoredHome } from '../utils/home-store';
 import { beansOn } from '../utils/node-profile';
@@ -44,6 +45,7 @@ export function BillsGiftTab({ me, openBillId, onBillOpened, leave }: { me: stri
         gift: refusedGift ?? homeGift, beans, colors, me,
         pick: (row) => { leave(); void import('../tools/doors').then((doors) => doors.openStarterOffer(row.opening, { back: true })).catch(() => undefined); },
         other: () => { leave(); router.push({ pathname: '/new-listing', params: { newPost: 'offer', after: 'back' } }); },
+        ask: (key) => { void chatWithGiver(me, key, leave).catch(() => undefined); },
     });
     return (
         <>

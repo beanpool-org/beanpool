@@ -176,10 +176,15 @@ export function GiftThanksSheetView({ card, colors, onSee, onDone }: {
  */
 export const GIFT_THANKED_EVENT = 'beanpool:gift-thanked';
 
-/** A chat with whoever gave the credit ("Not sure? Ask Marty ›"), through the door the welcome's "Say hello" uses. */
-export async function chatWithGiver(me: string | null | undefined, key: string): Promise<void> {
+/**
+ * A chat with whoever gave the credit ("Not sure? Ask Marty ›"), through the door the welcome's "Say hello" uses.
+ * `beforePush`: run once the chat is made, just before it opens, as Bills' own Message does (components/Bills.tsx BillsTab):
+ * a screen drawn inside a Modal (Your deals) closes it there, so the chat opens on top and not behind it. No chat, no close.
+ */
+export async function chatWithGiver(me: string | null | undefined, key: string, beforePush?: () => void): Promise<void> {
     if (!me || !key || me === key) return;
     const conv = await createConversationApi('dm', [me, key], me);
+    beforePush?.();
     router.push(`/chat/${conv.id}`);
 }
 
@@ -187,9 +192,10 @@ export async function chatWithGiver(me: string | null | undefined, key: string):
  * The ideas sheet, as a door any screen can open (§2.6): the rows are core's giftIdeasSheet, made as it opens with the
  * community's price guide (read then) and the member's stars. `back`: opened in the middle of something (the spending
  * sheet on a listing), so after Post the composer goes back there instead of on to Your deals. `pick` and `other`: a screen
- * that is itself the composer (the Need door) fills its own form instead of opening another.
+ * that is itself the composer (the Need door) fills its own form instead of opening another. `ask`: a screen drawn inside a
+ * Modal (Bills in Your deals) opens the chat with the giver itself, closing that Modal first (chatWithGiver's `beforePush`).
  */
-export function useGiftIdeas({ gift, beans, stars, colors, me, back, pick, other }: {
+export function useGiftIdeas({ gift, beans, stars, colors, me, back, pick, other, ask }: {
     /** The gift from any answer that carries it (Home's me.gift, a refusal's gift): for "Not sure? Ask {name} ›". */
     gift: unknown;
     beans: boolean;
@@ -200,6 +206,7 @@ export function useGiftIdeas({ gift, beans, stars, colors, me, back, pick, other
     back?: boolean;
     pick?: (row: StarterRow) => void;
     other?: () => void;
+    ask?: (key: string) => void;
 }): { open: () => void; sheet: React.ReactNode } {
     const [open, setOpen] = useState(false);
     const [guide, setGuide] = useState<PricingGuideItem[] | null>(null);
@@ -227,8 +234,9 @@ export function useGiftIdeas({ gift, beans, stars, colors, me, back, pick, other
     }, [back, other]);
     const onAsk = useCallback((key: string) => {
         setOpen(false);
+        if (ask) { ask(key); return; }
         void chatWithGiver(me, key).catch(() => undefined);
-    }, [me]);
+    }, [me, ask]);
     return {
         open: useCallback(() => setOpen(true), []),
         sheet: <StarterOffersSheet visible={open} sheet={sheet} colors={colors} onPick={onPick} onOther={onOther} onAsk={onAsk} onClose={() => setOpen(false)} />,

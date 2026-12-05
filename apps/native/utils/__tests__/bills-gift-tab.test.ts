@@ -26,11 +26,12 @@ vi.mock('expo-router', () => ({ router: nav }));
 const tab = vi.hoisted(() => ({ props: null as null | Record<string, any> }));
 vi.mock('../../components/Bills', () => ({ BillsTab: (props: Record<string, any>) => { tab.props = props; return null; } }));
 // The gift's sheets, as stand-ins: the spending sheet draws its title and Post my Offer; the ideas door is captured.
-const ideas = vi.hoisted(() => ({ args: null as null | Record<string, any>, open: vi.fn() }));
+const ideas = vi.hoisted(() => ({ args: null as null | Record<string, any>, open: vi.fn(), chat: vi.fn(async () => undefined) }));
 vi.mock('../../components/GiftSheets', async () => {
     const { createElement: h } = await import('react');
     return {
         useCommunityHere: () => 'Riverside',
+        chatWithGiver: ideas.chat,
         useGiftIdeas: (args: Record<string, any>) => { ideas.args = args; return { open: ideas.open, sheet: null }; },
         GiftSpendSheetView: ({ sheet, onPost, onClose }: { sheet: { title: string | null } | null; onPost: () => void; onClose: () => void }) => (sheet
             ? h('div', { 'data-testid': 'gift-spend-sheet' }, h('h2', null, sheet.title), h('button', { 'data-testid': 'gift-spend-post', onClick: onPost }), h('button', { 'data-testid': 'gift-spend-not-now', onClick: onClose }))
@@ -61,6 +62,7 @@ beforeEach(() => {
     tab.props = null;
     ideas.args = null;
     ideas.open.mockReset();
+    ideas.chat.mockClear();
     nav.push.mockReset();
     doors.openStarterOffer.mockClear();
     home.stored = { answer: { me: { gift: HOME_GIFT } } };
@@ -121,5 +123,9 @@ describe('Bills with credit someone gave the payer', () => {
         await act(async () => { ideas.args!.other(); });
         expect(leave).toHaveBeenCalledTimes(2);
         expect(nav.push).toHaveBeenCalledWith({ pathname: '/new-listing', params: { newPost: 'offer', after: 'back' } });
+        // "Not sure? Ask {name} ›": the chat with the giver, closing Your deals once it is made (bills-gift-ask-render.test.ts
+        // draws it with the real sheet and chat).
+        await act(async () => { ideas.args!.ask(MARTY.pubkey); });
+        expect(ideas.chat).toHaveBeenCalledWith(KIM, MARTY.pubkey, leave);
     });
 });

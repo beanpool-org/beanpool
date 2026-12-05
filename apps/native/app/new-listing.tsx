@@ -523,9 +523,6 @@ export default function NewListingScreen() {
             // A Need set aside at the Need door and not yet back in the form (§2.7): the form was closed, or the app shut,
             // while its Offer was being written (utils/need-aside.ts).
             const aside = await readNeedAside(anchorUrl);
-            // The node takes that Need by now (an Offer of theirs posted elsewhere, a group's form or the web, or Beans that cover
-            // it: utils/need-aside.ts needAsideComesBack, from the node's balance answer): it waits no longer.
-            const takenNow = aside ? await needAsideComesBack(aside, identity?.publicKey) : false;
             const d = raw ? JSON.parse(raw) : null;
             const decision = d ? decideDraftOpen(d, anchorUrl) : 'start-fresh';
             if (decision === 'open-tool') {
@@ -544,8 +541,11 @@ export default function NewListingScreen() {
             // their own photo, words and price): Continue brings that Offer back, and the Need waits on until it posts, as
             // an idea opened later does (the node refuses the Need until an Offer is posted). Only with no such Offer does
             // Continue bring the Need straight back, with its photos, their focus and its topic. Start fresh lets both go. Once the
-            // node takes the Need by now ({@link takenNow}), it comes straight back too: the Offer was only its way there.
-            const offerFirst = !!aside && !takenNow && decision !== 'start-fresh' && d?.postType !== 'need';
+            // node takes the Need by now (an Offer of theirs posted elsewhere, a group's form or the web, or Beans that cover it:
+            // utils/need-aside.ts needAsideComesBack, the node's balance answer), it comes straight back too: the Offer was only
+            // its way there. Read only when it decides something: never for a tool's draft (above), nor with no Offer to weigh.
+            const offerFirst = !!aside && decision !== 'start-fresh' && d?.postType !== 'need'
+                && !(await needAsideComesBack(aside, identity?.publicKey));
             if (aside || decision === 'ask-unfinished') {
                 Alert.alert(
                     t('Unfinished post'),

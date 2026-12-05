@@ -129,7 +129,7 @@ async function main() {
     // 2. The node's money routes.
     const { MONEY_ROUTES } = await import('./routes/money-limits-gate.js');
     const keyOf = (r: { method: string; path: RegExp }) => `${r.method} ${r.path.source}`;
-    for (const r of MONEY_ROUTES as Array<{ method: string; path: RegExp }>) {
+    for (const r of MONEY_ROUTES as ReadonlyArray<{ method: string; path: RegExp }>) {
         const k = keyOf(r);
         const door = MONEY_ROUTE_DOORS[k];
         assert(!!door, `money route ${k} (${r.path.source}) is named in this guard with its table row`);

@@ -3282,7 +3282,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             expect(again.photos).toHaveLength(1);
         }
 
-        it('an idea: the Offer on the same pin, then back on the Need with its words; See my Offer closes onto it', async () => {
+        it('an idea: the Offer on the same pin, then back on the Need with its words; See my Offer opens that Offer, the Need kept', async () => {
             const { panel, create, navigate, needAt } = await needRefusedForTheGift();
             await act(async () => { fireEvent.click(within(screen.getByRole('dialog', { name: 'What could you offer?' })).getByText('An hour in the garden')); });
             expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('An hour in the garden');
@@ -3296,9 +3296,14 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             // Not sent off to Your deals: the thank-you, over the Need.
             expect(navigate).not.toHaveBeenCalledWith('marketplace', 'deals_active');
             const thanks = await screen.findByRole('dialog', { name: 'Thank you, Alice' });
+            // The follow-up the FO3 and FO4 reviews named: "See my Offer" opens the Offer just posted, by the id the node gave it
+            // (it used to close onto the Need). The Need, back in the composer, is kept in this browser as it was put back
+            // (lib/composer-draft.ts), so leaving the Map for the Offer loses nothing: it is there to post on the way back.
+            await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+            expect(JSON.parse(localStorage.getItem('beanpool_composer_draft')!).post).toEqual(expect.objectContaining({ type: 'need', title: 'Help moving a couch', description: 'Saturday morning', credits: '5' }));
             await act(async () => { fireEvent.click(within(thanks).getByText('See my Offer')); });
             expect(screen.queryByRole('dialog')).toBeNull();
-            expect(navigate).not.toHaveBeenCalledWith('marketplace', expect.anything());
+            expect(navigate).toHaveBeenCalledWith('marketplace', 'o1');
             await backOnTheNeed(panel, create, needAt);
             // The Need posted the usual way: on to Your deals.
             await waitFor(() => expect(navigate).toHaveBeenCalledWith('marketplace', 'deals_active'));
@@ -3343,6 +3348,86 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             await act(async () => { fireEvent.click(within(again).getByRole('button', { name: 'Post Offer' })); });
             await waitFor(() => expect(navigate).toHaveBeenCalledWith('marketplace', 'deals_active'));
             expect(screen.queryByTestId('map-new-post-panel')).toBeNull();
+        });
+    });
+
+    /*
+     * The wider kept draft (DESIGN-credit-unlock-offer-fable.md §2.6; FO4 left it out; the phone keeps one): leaving the Map
+     * tab unmounts this page, and what was typed in the composer used to go with it.
+     */
+    describe('an unfinished Offer or Need is kept when the member leaves the Map, and offered back', () => {
+        async function startAnOffer() {
+            vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(true) as any);
+            vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0 } as any);
+            const create = vi.spyOn(api, 'createMarketplacePost').mockResolvedValue({ success: true, post: { id: 'k1' } } as any);
+            const view = render(<MapPage identity={mockIdentity} openNewPost onNavigate={vi.fn()} />);
+            const panel = await view.findByTestId('map-new-post-panel');
+            await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🟢 Offer' })); });
+            fireEvent.change(within(panel).getByPlaceholderText('What do you need/offer?'), { target: { value: 'Spare jars' } });
+            fireEvent.change(within(panel).getByPlaceholderText('Describe what you need/offer...'), { target: { value: 'A box of them' } });
+            fireEvent.change(within(panel).getByPlaceholderText('B'), { target: { value: '3' } });
+            await pickPhoto(panel);
+            expect(within(panel).queryByTestId('composer-resumed'), 'a post begun now is not an unfinished one').toBeNull();
+            return { view, create };
+        }
+        /** Back on the Map (a new page), and the composer opened by its + . */
+        async function comeBack(identity = mockIdentity) {
+            const again = render(<MapPage identity={identity} onNavigate={vi.fn()} />);
+            await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+            await act(async () => { fireEvent.click(again.getByRole('button', { name: 'New Post' })); });
+            const panel = await again.findByTestId('map-new-post-panel');
+            await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+            return { again, panel };
+        }
+
+        it('left at once (the page unmounts mid-word): the words, price and photo are in the composer again, under "Unfinished post"', async () => {
+            const { view } = await startAnOffer();
+            view.unmount();
+            const { panel } = await comeBack();
+            expect(within(panel).getByTestId('composer-resumed')).toHaveTextContent('Unfinished post');
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Spare jars');
+            expect(within(panel).getByPlaceholderText('Describe what you need/offer...')).toHaveValue('A box of them');
+            expect(within(panel).getByPlaceholderText('B')).toHaveValue('3');
+            expect(within(panel).getByAltText(/photo 1/i)).toBeInTheDocument();
+            expect(within(panel).getByRole('button', { name: /Post Offer|Drop a pin/ })).toBeInTheDocument();
+        });
+
+        it('Start fresh empties the composer and lets the kept post go', async () => {
+            const { view } = await startAnOffer();
+            view.unmount();
+            const { again, panel } = await comeBack();
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Start fresh' })); });
+            expect(within(panel).queryByTestId('composer-resumed')).toBeNull();
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('');
+            expect(within(panel).queryByAltText(/photo 1/i)).toBeNull();
+            expect(localStorage.getItem('beanpool_composer_draft')).toBeNull();
+            again.unmount();
+            const { panel: third } = await comeBack();
+            expect(within(third).queryByTestId('composer-resumed')).toBeNull();
+            expect(within(third).getByPlaceholderText('What do you need/offer?')).toHaveValue('');
+        });
+
+        it('once it is posted nothing is kept; another account in this browser never sees it', async () => {
+            const { view, create } = await startAnOffer();
+            await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+            expect(localStorage.getItem('beanpool_composer_draft')).not.toBeNull();
+            view.unmount();
+            const other = { ...mockIdentity, publicKey: 'f'.repeat(64) };
+            const { again: theirs, panel: theirPanel } = await comeBack(other as typeof mockIdentity);
+            expect(within(theirPanel).queryByTestId('composer-resumed')).toBeNull();
+            expect(within(theirPanel).getByPlaceholderText('What do you need/offer?')).toHaveValue('');
+            theirs.unmount();
+            const { panel } = await comeBack();
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Drop a pin/ })); });
+            const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
+            const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
+            await act(async () => { clicks.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /^Post Offer/ })); });
+            await waitFor(() => expect(create).toHaveBeenCalledTimes(1));
+            expect(create.mock.calls[0][0]).toEqual(expect.objectContaining({ type: 'offer', title: 'Spare jars', description: 'A box of them', price_c: 300 }));
+            await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+            expect(localStorage.getItem('beanpool_composer_draft')).toBeNull();
         });
     });
 

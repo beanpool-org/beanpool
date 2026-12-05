@@ -41,6 +41,7 @@ import { ESCROW_FLOOR, feeOf } from '@beanpool/core';
 import { db } from './db/db.js';
 import { ledger } from './engine/ledger.js';
 import { completePostTransaction as completePostTransactionEngine } from './engine/escrow.js';
+import { assertCanSpend } from './engine/credit-unlock.js';
 import { runLedgerAudit } from './engine/audit.js';
 import { setMemberPhoto } from '@beanpool/engine';
 import {
@@ -444,8 +445,8 @@ function escrowCallbacks(intercept: (from: string, to: string, amount: number) =
         injectSystemMessage: () => null,
         dispatchPushNotification: () => { },
         getBalance,
-        floorLockedError: (publicKey: string, postBalance: number) =>
-            new Error(`Floor locked for ${publicKey.slice(0, 8)} at ${postBalance}`),
+        // The one credit rule's check, as the node passes it (engine/credit-unlock.ts; FO0 replaced floorLockedError here).
+        assertCanSpend,
         SystemMessageType: new Proxy({}, { get: (_t, k) => String(k) }),
         canOperateTreasury: () => false,
         conservingTransaction,

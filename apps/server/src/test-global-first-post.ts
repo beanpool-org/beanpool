@@ -7,11 +7,12 @@
  * there is none, so neither applies there. Over REAL HTTPS, through the signature middleware, with signed members:
  *
  *   1. A local community (Beans on), fresh: a member with no photo is refused an Offer and a poll with the photo
- *      sentence; with a photo, a Need is 400 CONTRIBUTION_REQUIRED and their balance says isBlockedFromTrading; once
- *      they list an Offer, the Need goes through. Unchanged.
+ *      sentence; with a photo and no Offer, a Need priced above the Beans they hold is 400 "Share one thing you could offer
+ *      first." (OFFER_FIRST), a Need the Beans they hold cover goes through, and no balance says isBlockedFromTrading (the
+ *      old "Offer first" block went: Marty, 5 Dec 2026, D1); once they list an Offer, the priced Need goes through.
  *   2. The same database as the global profile (Beans off, the ledger never moved): a brand-new member with no photo
- *      posts a Need (200), another a poll, another an event; the member refused in 1 posts a Need with no Offer; nobody's
- *      balance says isBlockedFromTrading. A display name is still needed.
+ *      posts a Need (200), another a poll, another an event; the member refused in 1 posts a priced Need with no Offer;
+ *      nobody's balance says isBlockedFromTrading. A display name is still needed.
  *
  * Run: BEANPOOL_DATA_DIR=$(mktemp -d) node --import tsx src/test-global-first-post.ts
  */
@@ -59,7 +60,6 @@ async function call(method: 'GET' | 'POST', path: string, body: unknown, id: Id 
 async function main() {
     const { db, initSchema } = await import('./db/db.js');
     const { mirrorNodeProfileAtBoot, getNodeFeatures } = await import('./config/node-profile.js');
-    const { CONTRIBUTION_REQUIRED_ERROR } = await import('@beanpool/engine');
 
     initSchema();
     const se = await import('./state-engine.js');
@@ -82,7 +82,7 @@ async function main() {
     };
     const post = (who: Id, body: Record<string, unknown>) =>
         call('POST', '/api/marketplace/posts', { category: 'general', description: 'Anything helps', photos: [AVATAR], ...body, authorPublicKey: who.pubKeyHex }, who);
-    const need = (who: Id) => post(who, { type: 'need', title: 'Help moving a couch' });
+    const need = (who: Id, price_c = 0) => post(who, { type: 'need', title: 'Help moving a couch', price_c });
     const poll = (who: Id) => post(who, {
         type: 'poll', title: 'Which day suits?', description: 'Pick one',
         pollOptions: [{ id: 'sat', text: 'Saturday' }, { id: 'sun', text: 'Sunday' }], durationDays: 7,
@@ -91,7 +91,8 @@ async function main() {
         type: 'event', title: 'Seed swap', lat: -28.5, lng: 153.5,
         eventStartAt: new Date(Date.now() + 30 * 3600_000).toISOString(),
     });
-    const blocked = async (who: Id) => (await call('GET', `/api/ledger/balance/${who.pubKeyHex}`, null, who)).body?.isBlockedFromTrading;
+    // No balance says isBlockedFromTrading any more (D1): an app in the stores reads it missing as "not blocked".
+    const blocked = async (who: Id) => !!(await call('GET', `/api/ledger/balance/${who.pubKeyHex}`, null, who)).body?.isBlockedFromTrading;
 
     // ── 1. A local community: Beans on ──
     console.log('── 1. a local community (Beans on) ──');
@@ -105,17 +106,21 @@ async function main() {
     assert(anaEvent.status === 400 && anaEvent.body?.error === PHOTO_ERROR, `no photo: an event is refused too (${anaEvent.status} ${JSON.stringify(anaEvent.body)})`);
 
     const ben = member('Ben', true);
-    const benNeed = await need(ben);
-    assert(benNeed.status === 400 && benNeed.body?.error === CONTRIBUTION_REQUIRED_ERROR,
-        `a photo, no Offer: a Need is 400 CONTRIBUTION_REQUIRED (${benNeed.status} ${JSON.stringify(benNeed.body)})`);
-    assert(await blocked(ben) === true, 'and Ben\'s balance says isBlockedFromTrading');
+    // D1 (Marty, 5 Dec 2026): a Need is a promise to pay. With no Offer and no gift, one priced above the Beans he holds is
+    // the invitation, the sentence alone with its code beside it; one the Beans he holds cover (0 for 0) goes through.
+    const benNeed = await need(ben, 1000);
+    assert(benNeed.status === 400 && benNeed.body?.error === 'Share one thing you could offer first. Then ask for anything.' && benNeed.body?.code === 'OFFER_FIRST',
+        `a photo, no Offer: a Need he can't cover is 400 OFFER_FIRST (${benNeed.status} ${JSON.stringify(benNeed.body)})`);
+    assert(await blocked(ben) === false, 'and Ben\'s balance does not say isBlockedFromTrading (D1)');
+    const benFree = await need(ben);
+    assert(benFree.status === 200, `a Need the Beans he holds cover goes through (${benFree.status} ${JSON.stringify(benFree.body?.error ?? '')})`);
     const benOffer = await post(ben, { type: 'offer', title: 'Spare jars' });
     assert(benOffer.status === 200, `Ben lists an Offer (${benOffer.status} ${JSON.stringify(benOffer.body)})`);
-    const benNeed2 = await need(ben);
-    assert(benNeed2.status === 200, `then his Need goes through (${benNeed2.status} ${JSON.stringify(benNeed2.body)})`);
-    assert(await blocked(ben) === false, 'and he is no longer blocked');
+    const benNeed2 = await need(ben, 1000);
+    assert(benNeed2.status === 200, `then his priced Need goes through (${benNeed2.status} ${JSON.stringify(benNeed2.body)})`);
+    assert(await blocked(ben) === false, 'and he is not blocked');
     const cat = member('Cat', true);
-    assert(await blocked(cat) === true, 'a member with no Offer is still blocked, as before');
+    assert(await blocked(cat) === false, 'a member with no Offer is not blocked either: the node decides each Need (D1)');
 
     // ── 2. The global profile: Beans off ──
     console.log('\n── 2. NODE_PROFILE=global (Beans off) ──');
@@ -141,7 +146,7 @@ async function main() {
     assert(gusOffer.status === 200, `another, no photo, lists an Offer → 200 (${gusOffer.status} ${JSON.stringify(gusOffer.body?.error ?? '')})`);
 
     const catNeed = await need(cat);
-    assert(catNeed.status === 200, `Cat, blocked in 1, posts a Need with no Offer (${catNeed.status} ${JSON.stringify(catNeed.body?.error ?? '')})`);
+    assert(catNeed.status === 200, `Cat, with no Offer, posts a Need: no check where Beans are off (${catNeed.status} ${JSON.stringify(catNeed.body?.error ?? '')})`);
     assert(await blocked(cat) === false, 'and her balance no longer says isBlockedFromTrading');
 
     const nameless = member('');

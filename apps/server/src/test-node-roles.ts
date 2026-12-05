@@ -29,7 +29,7 @@ import {
     grantNodeRole,
     revokeNodeRole,
     getBalance,
-    hasListedOffer,
+    sharedOffer,
     hasLiveOffer,
     canOperate,
     canOperateTreasury,
@@ -322,7 +322,7 @@ async function main() {
 
     // ── 7. Overrides: Former getAdminPubkey() call sites ──
     // Owner (Alice): has overrides
-    assert(hasListedOffer('gen_alice') === true, 'Owner hasListedOffer override');
+    assert(sharedOffer('gen_alice') === true, 'Owner sharedOffer override');
     assert(hasLiveOffer('gen_alice') === true, 'Owner hasLiveOffer override');
     assert(canOperate('gen_alice') === true, 'Owner canOperate override');
     assert(canAdministerTreasury('gen_alice', tPub) === true, 'Owner canAdministerTreasury override');
@@ -330,7 +330,7 @@ async function main() {
     assert(keeperOf('gen_alice').length === 0, 'Owner keeperOf is empty with no explicit binding (#774)');
 
     // Admin (Dave): also has overrides
-    assert(hasListedOffer('dave') === true, 'Admin hasListedOffer override');
+    assert(sharedOffer('dave') === true, 'Admin sharedOffer override');
     assert(hasLiveOffer('dave') === true, 'Admin hasLiveOffer override');
     assert(canOperate('dave') === true, 'Admin canOperate override');
     assert(canAdministerTreasury('dave', tPub) === true, 'Admin canAdministerTreasury override');
@@ -338,7 +338,7 @@ async function main() {
     assert(keeperOf('dave').length === 0, 'Admin keeperOf is empty with no explicit binding (#774)');
 
     // Plain user: no overrides
-    assert(hasListedOffer('plain_user') === false, 'Plain member does NOT have hasListedOffer override');
+    assert(sharedOffer('plain_user') === false, 'Plain member does NOT have sharedOffer override');
     assert(hasLiveOffer('plain_user') === false, 'Plain member does NOT have hasLiveOffer override');
     assert(canOperate('plain_user') === false, 'Plain member does NOT have canOperate override');
     assert(canAdministerTreasury('plain_user', tPub) === false, 'Plain member does NOT have canAdministerTreasury override');
@@ -346,7 +346,7 @@ async function main() {
     assert(keeperOf('plain_user').length === 0, 'Plain member keeperOf is empty');
 
     // SYSTEM: no overrides
-    assert(hasListedOffer('SYSTEM') === false, 'SYSTEM does NOT have hasListedOffer override');
+    assert(sharedOffer('SYSTEM') === false, 'SYSTEM does NOT have sharedOffer override');
     assert(hasLiveOffer('SYSTEM') === false, 'SYSTEM does NOT have hasLiveOffer override');
     assert(canOperate('SYSTEM') === false, 'SYSTEM does NOT have canOperate override');
     assert(canAdministerTreasury('SYSTEM', tPub) === false, 'SYSTEM does NOT have canAdministerTreasury override');

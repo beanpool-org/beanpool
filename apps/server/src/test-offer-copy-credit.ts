@@ -137,11 +137,14 @@ async function main() {
     /** What the node says of a member's Offers, the part both apps read (the usable floor in whole hundredths). */
     const offerFacts = async (who: Id) => {
         const b = await bal(who);
-        return { usableFloor_c: b?.usableFloor_c, liveOffers: b?.liveOffers, hasListedOffer: b?.hasListedOffer, hasLiveOffer: b?.hasLiveOffer, isBlockedFromTrading: b?.isBlockedFromTrading };
+        // (Marty, 5 Dec 2026, D1: the old "Offer first" block went; the balance answer carries gift.open, not hasListedOffer or isBlockedFromTrading.)
+        return { usableFloor_c: b?.usableFloor_c, liveOffers: b?.liveOffers, hasLiveOffer: b?.hasLiveOffer, shared: b?.gift?.open, blockedSaid: 'isBlockedFromTrading' in (b ?? {}) };
     };
     const show = (v: unknown) => JSON.stringify(v);
     const same = (a: unknown, b: unknown) => show(a) === show(b);
-    const NO_OFFER = { usableFloor_c: 0, liveOffers: 0, hasListedOffer: false, hasLiveOffer: false, isBlockedFromTrading: true };
+    const NO_OFFER = { usableFloor_c: 0, liveOffers: 0, hasLiveOffer: false, shared: false, blockedSaid: false };
+    /** A Need priced above the Beans the member holds: the Need door's check (D1) reads only whether an Offer is shared. */
+    const NEED_PRICE = { price_c: hc(20) };
 
     // ── 1. Beans off ── First: a node that has opened an escrow keeps its money on for good.
     console.log('── 1. Beans off, as global runs ──');
@@ -153,7 +156,7 @@ async function main() {
     assert((await post(fern, 'need', 'A Need beside a copy', copyFields())).status === 200, 'Beans off: a copy of a Need goes up too');
     assert((await post(fern, 'need', 'A plain Need beside a copy')).status === 200, 'Beans off: so does a plain Need');
     const fernSays = await bal(fern);
-    assert(fernSays?.isBlockedFromTrading === false && fernSays?.frozen === false && fernSays?.balance_c === 0, `Beans off: nobody is blocked, frozen or moved (${show([fernSays?.isBlockedFromTrading, fernSays?.frozen, fernSays?.balance_c])})`);
+    assert(!fernSays?.isBlockedFromTrading && fernSays?.frozen === false && fernSays?.balance_c === 0, `Beans off: nobody is blocked, frozen or moved (${show([fernSays?.isBlockedFromTrading, fernSays?.frozen, fernSays?.balance_c])})`);
     const fernHome = await call('GET', '/api/home?cards=steps', fern);
     assert(fernHome.status === 200 && fernHome.body?.cards?.steps?.firstPost === true, `Beans off: a copy still ticks "Post something", as it did: the member did post here (${fernHome.status})`);
 
@@ -164,7 +167,7 @@ async function main() {
     console.log('\n── 2. Copies alone leave the floor where it was ──');
     const control = member('ControlNoPosts', EARNED);
     const noOffer = await offerFacts(control);
-    assert(same(noOffer, NO_OFFER), `the control, an earned limit of ${EARNED} and no post: floor 0, nothing listed, blocked (${show(noOffer)})`);
+    assert(same(noOffer, NO_OFFER), `the control, an earned limit of ${EARNED} and no post: floor 0, nothing shared (${show(noOffer)})`);
     const billboard = member('OnlyCopies', EARNED);
     for (const band of BAND_FLOORS.keys()) {
         await postCopy(billboard, `Copy ${band + 1}`);
@@ -174,12 +177,16 @@ async function main() {
 
     // ── 3. The Need gate ──
     console.log('\n── 3. The Need refused with no Offer ──');
-    const refused = await post(control, 'need', 'The control asks');
-    assert(refused.status === 400 && /^CONTRIBUTION_REQUIRED/.test(refused.body?.error ?? ''), `the control's Need is refused (${refused.status} ${refused.text.slice(0, 100)})`);
-    const needWithCopies = await post(billboard, 'need', 'A Need beside only copies');
+    // (Marty, 5 Dec 2026, D1: the old "Offer first" block went; the balance answer carries gift.open, not hasListedOffer or isBlockedFromTrading: a Need priced above the Beans held waits for a shared Offer, and gets the invitation, no code in front.)
+    const refused = await post(control, 'need', 'The control asks', NEED_PRICE);
+    assert(refused.status === 400 && refused.body?.error === 'Share one thing you could offer first. Then ask for anything.' && refused.body?.code === 'OFFER_FIRST', `the control's Need is refused (${refused.status} ${refused.text.slice(0, 100)})`);
+    const needWithCopies = await post(billboard, 'need', 'A Need beside only copies', NEED_PRICE);
     assert(needWithCopies.status === refused.status && needWithCopies.body?.error === refused.body?.error, `with only copies, the same refusal (${needWithCopies.status} ${needWithCopies.text.slice(0, 100)})`);
+    // A copy of a Need carries no Beans price here (its price is its home's, shownPrice), so the Beans held (0) cover it and
+    // it goes up (D1: the Need door asks a shared Offer only of a Need priced above the Beans held). It opens nothing.
     const copyOfNeed = await post(billboard, 'need', 'A copy of a Need beside only copies', copyFields());
-    assert(copyOfNeed.status === refused.status && copyOfNeed.body?.error === refused.body?.error, `a copy of a Need too: it asks the same gate (${copyOfNeed.status} ${copyOfNeed.text.slice(0, 100)})`);
+    assert(copyOfNeed.status === 200 && copyOfNeed.body?.post?.shownCopy === true, `a copy of a Need, priced 0 here, goes up (${copyOfNeed.status} ${copyOfNeed.text.slice(0, 100)})`);
+    assert((await offerFacts(billboard)).shared === false, 'and the copies still share no Offer');
 
     // ── 4. Every kind of copy ──
     console.log('\n── 4. Every kind of copy ──');
@@ -219,16 +226,16 @@ async function main() {
         realIds.push(await postReal(beside, `Real ${band}`));
         const plainFacts = await offerFacts(plainMember);
         const besideFacts = await offerFacts(beside);
-        assert(plainFacts.liveOffers === band + 1 && plainFacts.usableFloor_c === hc(BAND_FLOORS[band]) && plainFacts.hasListedOffer && plainFacts.hasLiveOffer && !plainFacts.isBlockedFromTrading,
+        assert(plainFacts.liveOffers === band + 1 && plainFacts.usableFloor_c === hc(BAND_FLOORS[band]) && plainFacts.shared === true && plainFacts.hasLiveOffer && !plainFacts.blockedSaid,
             `${band + 1} real ${band ? 'Offers' : 'Offer'}: ${BAND_FLOORS[band]}, as ever (${show(plainFacts)})`);
         assert(same(besideFacts, plainFacts), `${band + 1} real ${band ? 'Offers' : 'Offer'} beside 3 copies: the same answer, each counted once (${show(besideFacts)})`);
     }
-    assert((await post(beside, 'need', 'A Need beside a real Offer')).status === 200, 'a real Offer opens the Need, copies or none');
+    assert((await post(beside, 'need', 'A Need beside a real Offer', NEED_PRICE)).status === 200, 'a real Offer opens the Need, copies or none');
     for (const id of realIds) await removePost(beside, id);
     const offersGone = await offerFacts(beside);
     assert(offersGone.liveOffers === 0 && offersGone.usableFloor_c === 0 && offersGone.hasLiveOffer === false, `the real Offers gone, the copies hold no line (${show(offersGone)})`);
-    assert(offersGone.hasListedOffer === true && offersGone.isBlockedFromTrading === false, `and a real Offer listed once, ever, still counts as listed (${show(offersGone)})`);
-    assert((await post(beside, 'need', 'A Need after the Offers went')).status === 200, 'so its Need still goes up');
+    assert(offersGone.shared === true && offersGone.blockedSaid === false, `and a real Offer shared once, ever, still counts as shared (${show(offersGone)})`);
+    assert((await post(beside, 'need', 'A Need after the Offers went', NEED_PRICE)).status === 200, 'so its Need still goes up');
 
     // ── 6. Escrow's two doors ──
     console.log('\n── 6. Escrow refuses at both doors with only copies ──');
@@ -240,7 +247,8 @@ async function main() {
     for (const [what, path] of doors) {
         const ask = (who: Id) => call('POST', path, who, { postId: forSale, buyerPublicKey: who.pubKeyHex });
         const none = await ask(control);
-        assert(none.status === 400 && /^CONTRIBUTION_REQUIRED/.test(none.body?.error ?? ''), `the control can't ${what} with no Offer (${none.status} ${none.text.slice(0, 100)})`);
+        // (Marty, 5 Dec 2026, D1: the old "Offer first" block went; the balance answer carries gift.open, not hasListedOffer or isBlockedFromTrading: no Rule A; the earned line waits for a live Offer, FLOOR_LOCKED, as the copies leave it.)
+        assert(none.status === 400 && /^FLOOR_LOCKED/.test(none.body?.error ?? ''), `the control can't ${what} with no Offer (${none.status} ${none.text.slice(0, 100)})`);
         const copies = await ask(billboard);
         assert(copies.status === none.status && copies.body?.error === none.body?.error, `with only copies, the same refusal at ${path} (${copies.status} ${copies.text.slice(0, 100)})`);
     }
@@ -300,7 +308,7 @@ async function main() {
     const more = member('MoreForSale', EARNED);
     const moreForSale = await postReal(more, 'More to buy', 5);
     const noMore = await call('POST', '/api/marketplace/posts/accept', spender, { postId: moreForSale, buyerPublicKey: spender.pubKeyHex });
-    assert(noMore.status === 400 && /^CONTRIBUTION_REQUIRED/.test(noMore.body?.error ?? '') && (await bal(spender))?.balance_c === spentBalance, `spending more is refused, and refusing moves nothing (${noMore.status} ${noMore.text.slice(0, 100)})`);
+    assert(noMore.status === 400 && /^FLOOR_LOCKED/.test(noMore.body?.error ?? '') && (await bal(spender))?.balance_c === spentBalance, `spending more is refused, and refusing moves nothing (${noMore.status} ${noMore.text.slice(0, 100)})`);
     const dealId = spent.body?.transaction?.id ?? spent.body?.transactionId;
     const released = await call('POST', '/api/marketplace/transactions/complete', spender, { transactionId: dealId, confirmerPublicKey: spender.pubKeyHex });
     assert(released.status === 200, `the deal already held in trust still pays its seller: the Beans went when it was made (${released.status} ${released.text.slice(0, 120)})`);

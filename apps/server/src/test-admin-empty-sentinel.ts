@@ -3,7 +3,7 @@
  * Refuse admin privileges when getAdminPubkey() is empty string sentinel.
  *
  * Verifies that when no genesis member exists (getAdminPubkey() returns ''):
- * 1. hasListedOffer('') is false (not exempt).
+ * 1. sharedOffer('') is false (not exempt).
  * 2. hasLiveOffer('') is false.
  * 3. liveOfferCount('') is 0 (not granted max band).
  * 5. canOperate('') is false (cannot operate treasuries).
@@ -18,7 +18,7 @@ import crypto from 'node:crypto';
 import { db } from './db/db.js';
 import { setMemberPhoto } from '@beanpool/engine';
 import {
-    initStateEngine, getAdminPubkey, hasListedOffer, hasLiveOffer, liveOfferCount,
+    initStateEngine, getAdminPubkey, sharedOffer, hasLiveOffer, liveOfferCount,
     canOperate, canAdministerTreasury,
     adminSendMessage, resolveVouchedInBy, createTreasury, seedGenesisMember,
     transfer
@@ -61,7 +61,7 @@ async function runTests() {
     const alice = makeMember('alice');
 
     // ── 1. Empty string identity does not get offer exemptions or max bands ──
-    check(hasListedOffer('') === false, "hasListedOffer('') is false");
+    check(sharedOffer('') === false, "sharedOffer('') is false");
     check(hasLiveOffer('') === false, "hasLiveOffer('') is false");
     check(liveOfferCount('') === 0, "liveOfferCount('') is 0");
 
@@ -89,14 +89,14 @@ async function runTests() {
     check(getAdminPubkey() === adminPubkey, 'getAdminPubkey() returns seeded admin pubkey');
 
     // Admin has privileges:
-    check(hasListedOffer(adminPubkey) === true, 'Admin has listed offer exemption');
+    check(sharedOffer(adminPubkey) === true, 'Admin has listed offer exemption');
     check(hasLiveOffer(adminPubkey) === true, 'Admin has live offer exemption');
     check(liveOfferCount(adminPubkey) > 0, 'Admin has max offer count');
     check(canOperate(adminPubkey) === true, 'Admin coarse canOperate is true');
     check(canAdministerTreasury(adminPubkey, treasury) === true, 'Admin can administer treasury');
 
     // Empty string is STILL rejected:
-    check(hasListedOffer('') === false, "hasListedOffer('') remains false even when admin exists");
+    check(sharedOffer('') === false, "sharedOffer('') remains false even when admin exists");
     check(hasLiveOffer('') === false, "hasLiveOffer('') remains false even when admin exists");
     check(canOperate('') === false, "canOperate('') remains false even when admin exists");
     check(canAdministerTreasury('', treasury) === false, "canAdministerTreasury('', treasury) remains false even when admin exists");

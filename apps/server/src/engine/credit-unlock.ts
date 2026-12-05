@@ -48,7 +48,7 @@ const NO_GIFT: Gift = { held_c: 0, open: false, from: [], community: false };
 export function giftOf(member: string, read?: BalanceRead): Gift {
     const b = read && read.knownGrant_c !== undefined && read.roomHeld_c !== undefined ? read : getBalance(member);
     const held = Math.min(creditCap(db), Math.max(0, Number(b.knownGrant_c) || 0) + Math.max(0, Number(b.roomHeld_c) || 0));
-    if (held <= 0) return NO_GIFT;
+    if (held <= 0) return { ...NO_GIFT, open: sharedOffer(member) };
     const rows = db.prepare(`SELECT g.from_pubkey AS pubkey, SUM(g.amount_c) AS amount_c FROM room_gifts g
         JOIN members m ON m.public_key = g.from_pubkey AND m.status = 'active'
         WHERE g.to_pubkey = ? AND g.from_pubkey != g.to_pubkey GROUP BY g.from_pubkey ORDER BY amount_c DESC, MIN(g.at) ASC LIMIT 20`)

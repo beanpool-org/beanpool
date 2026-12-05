@@ -39,7 +39,7 @@ import {
 } from './state-engine.js';
 import {
     liveOfferCount,
-    hasListedOffer,
+    sharedOffer,
     setMemberPhoto,
 } from '@beanpool/engine';
 
@@ -157,7 +157,8 @@ async function main() {
 
     // Offer counting & credit covenant isolation
     assert(liveOfferCount(db, 'pub-alice') === 0, 'liveOfferCount does NOT count polls');
-    assert(hasListedOffer(db, 'pub-alice') === false, 'hasListedOffer is false (poll is not an offer)');
+    // The one definition of a shared Offer (engine posts.ts sharedOffer) replaced hasListedOffer (Marty, 5 Dec 2026, D1).
+    assert(sharedOffer(db, 'pub-alice').shared === false, 'sharedOffer is false (a poll is not an Offer)');
     assert(usableFloor('pub-alice') === 0, 'usableFloor is not widened by polls');
 
     // Need covenant check: Alice cannot post a Need without an Offer

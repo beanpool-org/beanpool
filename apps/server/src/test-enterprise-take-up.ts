@@ -464,8 +464,9 @@ async function main(): Promise<void> {
     // Pledges without an Offer of its own: the pledge is refused or counts nothing; either way it has no room.
     await post(kay, `/api/enterprise/${orchard}/backing`, { amount_c: hc(50) });
     assert(getBalance(orchard).usableFloor_c === 0, `Orchard stall, with no Offer of its own, has no room (${getBalance(orchard).usableFloor_c})`);
-    // The engine asks for an Offer of its own first (CONTRIBUTION_REQUIRED), before its room.
-    await refused('Orchard stall, with no Offer of its own and no room, takes up a bag', kim, orchard, each(plums, 1, 20), { status: 400, error: /CONTRIBUTION_REQUIRED/ });
+    // No "Offer first" block any more (Marty, 5 Dec 2026, D1): its own live Offers open an enterprise's line, as before, so
+    // the refusal is the line's (FLOOR_LOCKED), and nothing moves.
+    await refused('Orchard stall, with no Offer of its own and no room, takes up a bag', kim, orchard, each(plums, 1, 20), { status: 400, error: /^FLOOR_LOCKED:0:/ });
     pauseEnterprise(hilltop, kim.pk);
     await refused('a paused stall takes up a bag', kim, hilltop, each(plums, 1, 20), { status: 400, error: 'Enterprise is paused — cannot transact while paused' });
     resumeEnterprise(hilltop, kim.pk);

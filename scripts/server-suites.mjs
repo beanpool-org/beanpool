@@ -564,6 +564,7 @@ export const SUITES = [
     'test-offer-copy-credit',
     'test-credit-unlock',
     'test-credit-unlock-guard',
+    'test-credit-unlock-tell',
     'test-enterprise-event-http',
     'test-enterprise-post-edit-http',
     'test-enterprise-post-pause-http',

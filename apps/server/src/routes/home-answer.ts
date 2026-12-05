@@ -96,6 +96,7 @@ import { getNodeProfile, getProfileSwitches, type NodeFeatures, type NodeProfile
 import { getDoor, type Door } from '../config/door.js';
 import { getLocalConfig } from '../config/local-config.js';
 import { readCommunityWelcome } from '../config/community-welcome.js';
+import { homeGift, type HomeGift } from '../engine/credit-unlock-tell.js';
 import { nodeRoleOf } from '../engine/node-roles.js';
 import { getAdminQueue, type AdminQueueItem, type AdminSettingsSection } from '../engine/admin-queue.js';
 import { actionableKnockCount, actionableKnocksWaitingDays } from '../engine/knocks.js';
@@ -290,6 +291,14 @@ export interface HomeMe {
      * that card's days or its last line (review of #3114, finding 2).
      */
     wordsKept: boolean;
+    /**
+     * Credit someone gave them (engine/credit-unlock-tell.ts homeGift; DESIGN-credit-unlock-offer-fable.md §2.11): `waiting`
+     * while no Offer of theirs counts, `opened` for 7 days after the Offer that opened it; the amount, up to three people who
+     * gave it (key and name, biggest first) and how many in all, whether the community gave part, when the latest piece
+     * arrived, whether it waits again after a final removal, and when it opened. The reader's own, never anyone else's.
+     * Absent with no gift, a frozen line, Beans off, or an opening more than 7 days old. The apps' card is FO3/FO4.
+     */
+    gift?: HomeGift;
 }
 
 export interface MarketItem {
@@ -1854,6 +1863,13 @@ export function buildHome(reader: HomeReader): HomeBuilt {
             wayBack: wayBackFor(c),
             wordsKept: hasKeptWords(me!),
         };
+        // Its own read: a gift that can't be read leaves `gift` out, never the whole Home (nothing on Home blocks the app).
+        try {
+            const gift = homeGift(me!, now);
+            if (gift) meBlock.gift = gift;
+        } catch (e) {
+            console.warn('[Home] the gift could not be read:', (e as Error)?.message || e);
+        }
     }
     const removalRule = removalDeciderFor(me);
     const body: HomeAnswer = {

@@ -13,7 +13,7 @@
  *   spendCheck(payer, amount)   ok · gift_waiting · offers_needed · short          (a read)
  *   assertCanSpend(…, reader)   throws that refusal; a reader who is not the payer reads only "{name} can't pay …"
  *   needCheck(author, price)    ok · gift_waiting · offer_first                    (the Need door)
- *   giftOf(member)              what they were given, whether it is open, who gave it
+ *   giftOf(member)              what they were given, whether it is open, who gave it (up to three, and how many in all)
  */
 
 import { formatHundredths, word, wordsFor } from '@beanpool/core';
@@ -32,42 +32,58 @@ export type NeedCode = 'ok' | 'gift_waiting' | 'offer_first';
 /** One person who gave part of the gift, by the name the app shows. A giver who has left is not named. */
 export interface Giver { pubkey: string; name: string }
 
-/** What a member was given (DESIGN §2.2 giftOf): the amount, whether it is open, the people (biggest first), the community's part. */
-export interface Gift { held_c: number; open: boolean; from: Giver[]; community: boolean }
+/** The most people a gift names (DESIGN §2.8, §2.11): `me.gift`, `giftOpened`, a refusal's `gift`, the giver's notice. */
+export const GIVERS_NAMED = 3;
+
+/**
+ * What a member was given (DESIGN §2.2 giftOf): the amount, whether it is open, up to GIVERS_NAMED people (biggest first),
+ * how many people gave in all (`people`, which `from` may be shorter than), and the community's part. Every answer that
+ * carries it (a refusal's `gift`, Home's `me.gift`, the Post's `giftOpened`) names the same people and the same count.
+ */
+export interface Gift { held_c: number; open: boolean; from: Giver[]; people: number; community: boolean }
 
 /** The balance read a door already holds (state-engine.ts BalanceAnswer), so a check never reads it twice. */
 export interface BalanceRead { balance_c: number; floor_c: number; usableFloor_c: number; knownGrant_c?: number; roomHeld_c?: number }
 
-const NO_GIFT: Gift = { held_c: 0, open: false, from: [], community: false };
+/** The two parts of a member's line that are gifts, as a balance read or the trust profile gives them. */
+export type GiftParts = Pick<BalanceRead, 'knownGrant_c' | 'roomHeld_c'>;
+
+const NO_GIFT: Gift = { held_c: 0, open: false, from: [], people: 0, community: false };
 
 /**
  * The gift: the known grant and the room people gave them, as the trust profile reads them (so a frozen line, a keeper's
  * known pledges and the cap all count: DESIGN §9 item 2), within the community's cap. `open` is the node's sharedOffer.
  * An enterprise holds none (its line is its keepers' pledges).
  */
-export function giftOf(member: string, read?: BalanceRead): Gift {
+export function giftOf(member: string, read?: GiftParts): Gift {
     const b = read && read.knownGrant_c !== undefined && read.roomHeld_c !== undefined ? read : getBalance(member);
     const held = Math.min(creditCap(db), Math.max(0, Number(b.knownGrant_c) || 0) + Math.max(0, Number(b.roomHeld_c) || 0));
     if (held <= 0) return { ...NO_GIFT, open: sharedOffer(member) };
-    const rows = db.prepare(`SELECT g.from_pubkey AS pubkey, SUM(g.amount_c) AS amount_c FROM room_gifts g
+    // Every giver, so `people` is the true count; names only for the first GIVERS_NAMED. A giver with no name is neither
+    // named nor counted.
+    const rows = db.prepare(`SELECT g.from_pubkey AS pubkey, m.callsign AS callsign, SUM(g.amount_c) AS amount_c FROM room_gifts g
         JOIN members m ON m.public_key = g.from_pubkey AND m.status = 'active'
-        WHERE g.to_pubkey = ? AND g.from_pubkey != g.to_pubkey GROUP BY g.from_pubkey ORDER BY amount_c DESC, MIN(g.at) ASC LIMIT 20`)
-        .all(member) as Array<{ pubkey: string; amount_c: number }>;
-    const from = rows.map(r => ({ pubkey: r.pubkey, name: getMember(db, r.pubkey)?.callsign?.trim() ?? '' })).filter(g => g.name.length > 0);
-    return { held_c: held, open: sharedOffer(member), from, community: Math.max(0, Number(b.knownGrant_c) || 0) > 0 };
+        WHERE g.to_pubkey = ? AND g.from_pubkey != g.to_pubkey GROUP BY g.from_pubkey ORDER BY amount_c DESC, MIN(g.at) ASC`)
+        .all(member) as Array<{ pubkey: string; callsign: string | null; amount_c: number }>;
+    const named = rows.map(r => ({ pubkey: r.pubkey, name: typeof r.callsign === 'string' ? r.callsign.trim() : '' })).filter(g => g.name.length > 0);
+    const community = Math.max(0, Number(b.knownGrant_c) || 0) > 0;
+    return { held_c: held, open: sharedOffer(member), from: named.slice(0, GIVERS_NAMED), people: named.length, community };
 }
 
 /**
  * The spending sentence while a gift waits (DESIGN §2.4, N): the people first, then the community. One sentence for one
- * giver or the community alone, one for two, one for three or more.
+ * giver or the community alone, one for two, one for three or more: "{name} and {n} others", where {n} counts every other
+ * giver (`people`, the community as one), so it says what `me.gift` says ("{name} and {count} others gave you").
  */
 export function giftWaitingLine(g: Gift): string {
     const n = formatHundredths(g.held_c, 'en');
     const names = g.from.map(p => p.name);
-    if (g.community || names.length === 0) names.push(directoryName());
-    if (names.length === 1) return tr("Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.", { n, name: names[0] });
-    if (names.length === 2) return tr("Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.", { n, name: names[0], other: names[1] });
-    return trn(names.length - 1,
+    const withCommunity = g.community || g.people === 0;
+    if (withCommunity) names.push(directoryName());
+    const givers = g.people + (withCommunity ? 1 : 0);
+    if (givers === 1) return tr("Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.", { n, name: names[0] });
+    if (givers === 2) return tr("Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.", { n, name: names[0], other: names[1] });
+    return trn(givers - 1,
         "Your {beans} Beans from {name} and {n} other are waiting. Share one thing you could offer, and they're yours to use.",
         "Your {beans} Beans from {name} and {n} others are waiting. Share one thing you could offer, and they're yours to use.",
         { beans: n, name: names[0] });

@@ -73,6 +73,7 @@ import { getNodeRole, assertPlainTablesWritable } from '../config/node-role.js';
 import { assertBeansOn, getProfileSwitches, getNodeProfile } from '../config/node-profile.js';
 import { isNodeOwner, isNodeAdmin, heldPrivilegedRole, NODE_ROLE_ACTS } from './node-roles.js';
 import { keepNotice, keptNoticeDetails, markKeptNoticesSeen, type KeptNoticePushOptions } from './kept-notices.js';
+import { gaveYouNotice } from './credit-unlock-tell.js';
 import { markPushNoticesSeenWhere } from './push-notices.js';
 import { ownCoreLockRow } from '../config/core-settings.js';
 
@@ -927,7 +928,7 @@ const holdActor = (voucher: string, owner: boolean) => (owner ? OWNER_VOUCH_ACTO
  * most 100 (an owner's: 500). Every vouch for one person comes to 300 at most, or 500 once an owner vouched for them or is
  * vouching now (Marty, 9 Nov). The three-vouchers rule never refuses an owner's vouch: theirs may top a person up to 500.
  */
-export function vouchFromProfile(voucher: string, body: { memberPubkey?: unknown; vouchAmount?: unknown; raiseTo?: unknown }) {
+export function vouchFromProfile(voucher: string, body: { memberPubkey?: unknown; vouchAmount?: unknown; raiseTo?: unknown }, tell?: TellVoucher) {
     const person = memberKey(body.memberPubkey);
     const raise = body.raiseTo !== undefined;
     if (raise && body.vouchAmount !== undefined) throw new VoucherError(400, 'bad_body', VOUCHER_WORDS.vouchOrRaise);
@@ -938,6 +939,7 @@ export function vouchFromProfile(voucher: string, body: { memberPubkey?: unknown
     if (!m || m.status !== 'active' || isVisitorKey(db, person) || m.isTreasury) throw new VoucherError(404, 'not_member', VOUCHER_WORDS.notMember);
     let id = '';
     let amount = asked as number;
+    let notice: VoucherNotice | undefined;
     db.transaction(() => {
         returnLapsedHolds(voucher);
         const { owner } = assertMayVouch(voucher, asked, raise);
@@ -965,7 +967,11 @@ export function vouchFromProfile(voucher: string, body: { memberPubkey?: unknown
         }
         id = addVouchRow(voucher, person, amount, null);
         addLine(voucher, 'hold', -amount, holdActor(voucher, owner), id);
+        // The member is told, by name (DESIGN-credit-unlock-offer-fable.md §2.8: before this a vouch told nobody): what this
+        // vouch gave (a raise: what it added), then the ask, or "They're yours to use." once an Offer of theirs counts.
+        notice = gaveYouNotice(person, getMember(db, voucher)?.callsign?.trim() ?? '', amount, { kind: 'credit_vouch', amount, from: voucher });
     })();
+    if (notice) tell?.(notice);
     return { id, memberPubkey: person, amount, total: pairOf(voucher, person).total, budget: budgetOf(voucher) };
 }
 

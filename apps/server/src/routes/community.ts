@@ -1167,7 +1167,8 @@ router.post('/api/vouch', async (ctx) => {
     }
     ctx.set('Cache-Control', 'no-store');
     try {
-        ctx.body = vouchFromProfile(actor, (ctx as any).requestBody || {});
+        // The member vouched for is told, once the vouch has committed (engine/credit-unlock-tell.ts gaveYouNotice).
+        ctx.body = vouchFromProfile(actor, (ctx as any).requestBody || {}, (notice) => tellVoucherNotice(notice, { broadcast, dispatchPushNotification }));
     } catch (e) {
         if (respondVoucherRefusal(ctx, e) || respondProfileRefusal(ctx, e)) return;
         throw e;

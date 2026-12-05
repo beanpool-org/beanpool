@@ -7,12 +7,11 @@
  *
  *   doors    take up an Offer (Pay now runs this same engine call: routes/take-up-and-release.ts)
  *            · ask and the seller says yes · answer a Need and the asker says yes · post a Need
- *            · the top-up at the end of an hourly deal · a later period of a standing deal (the node's own tick)
+ *            · the top-up at the end of an hourly deal · the first period of a standing deal (the take-up, under the
+ *            authorisation the payer signs) · a later period of a standing deal (the node's own tick)
  *            · pay a first bill (held Beans only) · pay a later bill (bill_gift_waiting, run) · buy from another community
  *            (the settlement's escrow, gift_waiting run) · buy for an enterprise (the keeper's own gift never moves)
- *            · Send Beans (held Beans only, never credit). A standing deal's FIRST period is paid by the take-up's own
- *            hold (escrow.ts offerHoldChecks, the "take up an Offer" row's checks) under a signed authorisation: its own
- *            row is owed to FO1 (test-credit-unlock-guard.ts names it)
+ *            · Send Beans (held Beans only, never credit)
  *   states   the 20 of DESIGN §2.3, the two edge cases of §1.5 named as their own rows
  *   amounts  zero · within the Beans they hold · needs part of the gift · more than the gift would cover
  *
@@ -141,8 +140,8 @@ async function main() {
     const longAgo = new Date(Date.now() - 400 * 86400000).toISOString();
     let seq = 0;
     const named = new Set<string>();
-    const mkMember = (wanted: string, extra: { earned?: number; frozen?: boolean; treasury?: boolean } = {}): string => {
-        const pk = crypto.randomBytes(32).toString('hex');
+    const mkMember = (wanted: string, extra: { earned?: number; frozen?: boolean; treasury?: boolean; pk?: string } = {}): string => {
+        const pk = extra.pk ?? crypto.randomBytes(32).toString('hex');
         const name = named.has(wanted) ? `${wanted} ${seq++}` : wanted;
         named.add(name);
         db.prepare(`INSERT INTO members (public_key, callsign, status, joined_at, invited_by, invite_code, is_treasury, earned_credit_c, credit_frozen, updated_at)
@@ -174,9 +173,9 @@ async function main() {
         se.reconcileLedgerFromDb();
     };
     const held = (pk: string) => se.getBalance(pk).balance_c as number;
-    /** A member in state `s`, holding `beans` (hundredths). */
-    const memberIn = (s: State, beans: number, label: string): string => {
-        const m = mkMember(`M${seq++}`, { earned: s.earned ? EARNED : 0, frozen: s.frozen });
+    /** A member in state `s`, holding `beans` (hundredths); `pk`: a key of their own, for a row where they sign. */
+    const memberIn = (s: State, beans: number, label: string, pk?: string): string => {
+        const m = mkMember(`M${seq++}`, { earned: s.earned ? EARNED : 0, frozen: s.frozen, pk });
         if (s.gift) {
             db.prepare(`INSERT INTO room_gifts (id, from_pubkey, to_pubkey, root_pubkey, kind, amount_c) VALUES (?, ?, ?, ?, 'vouch', ?)`)
                 .run(crypto.randomUUID(), giver, m, giver, GIFT);
@@ -217,6 +216,8 @@ async function main() {
     }
 
     // ── The doors ──
+    /** The first-period row's own tally: its cells both start deals and refuse them (else it proves nothing). */
+    const standingStarts = { started: 0, refused: 0 };
     type Door = { name: string; spends: boolean; run: (s: State, a: typeof AMOUNTS[number]) => void };
     const counter = () => mkMember(`C${seq++}`);
     const sellerOffer = (price: number, extra: Record<string, unknown> = {}) => {
@@ -331,6 +332,33 @@ async function main() {
                 const before = held(m);
                 const r = attempt(() => se.completePostTransaction(deal.value.id, m, 2));
                 checkSpend('the top-up at the end of an hourly deal', s, a, m, r, { before, earnedExtra });
+            },
+        },
+        {
+            name: 'the first period of a standing deal', spends: true,
+            run: (s, a) => {
+                // A take-up of a listing priced per week under the authorisation the payer signs (DESIGN-standing-deals-upfront-fable
+                // §1): the first period is paid now, through the take-up's own checks, or refused with nothing moved and no deal.
+                if (a.price === 0) return; // a period of nothing moves nothing
+                const key = crypto.generateKeyPairSync('ed25519');
+                const m = memberIn(s, a.held, 'standing start', (key.publicKey.export({ type: 'spki', format: 'der' }) as Buffer).subarray(-32).toString('hex'));
+                const { seller, id } = sellerOffer(a.price, { price_type: 'weekly' });
+                const sdId = crypto.randomUUID();
+                const startsAt = new Date().toISOString();
+                const payload = standingAuthorisationText({ host: 'riverside.example', standingId: sdId, listingId: id, payee: seller, beansPerPeriod_c: a.price,
+                    unit: 'week', maxPeriods: null, startsAt, nonce: crypto.randomBytes(8).toString('hex') });
+                // Signed as every member statement is: 0xFF, then the text's UTF-8 bytes (engine/standing-deals.ts signedBy).
+                const signature = crypto.sign(null, Buffer.concat([Buffer.from([0xff]), Buffer.from(payload, 'utf-8')]), key.privateKey).toString('base64');
+                const before = held(m);
+                const r = attempt(() => se.acceptPost(id, m, undefined, {
+                    authSigner: m, standing: { authorisation: { payload, signature }, untilStopped: true, startsAt, requestHost: 'riverside.example' },
+                }));
+                checkSpend('the first period of a standing deal', s, a, m, r, { before });
+                const cell = `the first period of a standing deal · ${s.name} · ${a.name}`;
+                const row = db.prepare('SELECT phase, periods_done FROM standing_deals WHERE id = ?').get(sdId) as { phase: string; periods_done: number } | undefined;
+                if (r.ok) assert(row?.phase === 'paid' && row.periods_done === 1 && held(m) === before - a.price, `${cell}: the deal starts, its first period paid [${row?.phase} ${row?.periods_done}, ${before} → ${held(m)}]`);
+                else assert(!row, `${cell}: no standing deal is written on a refusal`);
+                standingStarts[r.ok ? 'started' : 'refused']++;
             },
         },
         {
@@ -492,6 +520,8 @@ async function main() {
     ];
 
     for (const door of DOORS) for (const s of STATES) for (const a of AMOUNTS) door.run(s, a);
+    console.log(`the first period of a standing deal: ${standingStarts.started} started, ${standingStarts.refused} refused`);
+    assert(standingStarts.started > 0 && standingStarts.refused > 0, `the first-period row both starts deals and refuses them (${standingStarts.started} · ${standingStarts.refused})`);
 
     // ── A member with Beans and no Offer spends them, and posts a Need they cover (D1) ──
     {

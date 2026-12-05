@@ -63,7 +63,7 @@ vi.mock('../nodes', async (importOriginal) => ({
     addSavedNode: vi.fn(),
 }));
 // The shared library, loaded once for the file: every `startApp()` resets the app's modules, and without this each reset
-// also ran all of @beanpool/core again, its 25 languages' words included: about 43 ms a time, 12 of the 14.5 s the 288
+// also ran all of @beanpool/core again (the whole library, 10 MB built): about 43 ms a time, 12 of the 14.5 s the 288
 // app runs of the "every order" table spent starting, so under a nightly full run's load it passed its 120 s and failed
 // every night of 1-6 Dec 2026. Every app module (blocklist, identity, nodes, db ...) still starts fresh at each
 // `startApp()`; core is a library whose state (its language, picture keyers, caches) nothing the block code runs sets.
@@ -117,9 +117,9 @@ async function startApp() {
  *
  * It and `mem` are shared by every test, and each long table resets both at every pass. A test that times out is not
  * stopped: vitest moves on to the next while the table's loop runs on, and its resets land in that next test (1-6 Dec
- * 2026: each night the "every order" table timed out, "a community that never answers" failed after it, its requests
- * wiped from `net.sent` and `net.hung` mid-test). So every long table checks its test's own `signal` at each pass and
- * stops there once its time is up: a timeout is that test's one failure, never the next test's as well.
+ * 2026: on five of those nights the "every order" table timed out and "a community that never answers" failed after it,
+ * its requests wiped from `net.sent` and `net.hung` mid-test). So every long table checks its test's own `signal` at
+ * each pass and stops there once its time is up: a timeout is that test's one failure, never the next test's as well.
  */
 const net = {
     up: true,

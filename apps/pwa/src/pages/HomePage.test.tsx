@@ -6077,6 +6077,9 @@ describe('What could you offer? (cold start O2): the dialog First steps opens, t
         expect(composer).toHaveBeenCalledWith({
             type: 'offer', title: 'An hour of help', description: 'An extra pair of hands for jobs around the house or yard. Tell me what and when.',
             category: 'labour', credits: 25, priceType: 'hourly', repeatable: false, cashAlsoNeeded: false, shop: false,
+            // The photo box's helping line rides with every starter (core starter-sheet, D5 of the credit-unlock design):
+            // words for the box, never a photo.
+            photoHint: 'Add one photo: you, your garden, your tools, anything that shows it.',
         });
         expect(nav).not.toHaveBeenCalled();
     });

@@ -156,8 +156,9 @@ function FullCard({ card, titleId, wide, ideas, onPick, onOther, onAsk, onMore, 
                     <p data-testid="home-gift-sub" className="m-0 mt-1 text-sm leading-snug break-words" style={AMBER_INK}>{card.sub}</p>
                 </div>
             </div>
-            <p data-testid="home-gift-ask" className="m-0 px-3.5 pt-3 pb-1 text-sm leading-snug text-text-primary break-words">{card.ask}</p>
-            {wide && card.more && <p data-testid="home-gift-more" className="m-0 px-3.5 pb-1 text-sm leading-snug text-text-secondary break-words">{card.more}</p>}
+            {/* A full row on a wide window: the words keep a reading width (the mockup's 65ch), the chips take the row. */}
+            <p data-testid="home-gift-ask" className="m-0 px-3.5 pt-3 pb-1 text-sm leading-snug text-text-primary break-words max-w-[65ch]">{card.ask}</p>
+            {wide && card.more && <p data-testid="home-gift-more" className="m-0 px-3.5 pb-1 text-sm leading-snug text-text-secondary break-words max-w-[65ch]">{card.more}</p>}
             {wide ? (
                 <div className="flex flex-wrap gap-2 px-3.5 pt-1.5 pb-1">
                     {card.rows.map((row) => <Chip key={row.id} emoji={row.emoji} title={row.title} label={row.label} testId={`home-gift-idea-${row.id}`} onClick={() => onPick(row)} />)}
@@ -178,9 +179,10 @@ function FullCard({ card, titleId, wide, ideas, onPick, onOther, onAsk, onMore, 
     );
 }
 
-function Thanks({ card, titleId, onSeeOffer, onDone, testId }: { card: GiftCardThanks; titleId: string; onSeeOffer: () => void; onDone: () => void; testId: string }) {
+/** The thank-you: Home's card, or (`inSheet`) the sheet's own body, with no second card drawn inside the sheet. */
+function Thanks({ card, titleId, onSeeOffer, onDone, testId, inSheet = false }: { card: GiftCardThanks; titleId: string; onSeeOffer: () => void; onDone: () => void; testId: string; inSheet?: boolean }) {
     return (
-        <section data-testid={testId} data-shape="thanks" aria-labelledby={titleId} className="min-w-0 rounded-2xl border border-border-primary bg-bg-card shadow-sm p-4 flex flex-col gap-2.5">
+        <section data-testid={testId} data-shape="thanks" aria-labelledby={titleId} className={`min-w-0 flex flex-col gap-2.5 ${inSheet ? '' : 'rounded-2xl border border-border-primary bg-bg-card shadow-sm p-4'}`}>
             <h2 id={titleId} tabIndex={-1} className="m-0 text-lg font-extrabold text-text-primary break-words focus:outline-none">{card.title}</h2>
             <div className="rounded-xl p-3" style={{ backgroundColor: 'var(--bp-card-green-tint)' }}>
                 {card.lines.map((line) => <p key={line} className="m-0 text-sm font-semibold break-words" style={{ color: 'var(--bp-card-green-ink)' }}>{line}</p>)}
@@ -253,7 +255,7 @@ export function GiftThanksDialog({ card, onSeeOffer, onDone }: { card: GiftCardT
     const titleId = useId();
     return (
         <Sheet testId="gift-thanks-sheet" titleId={titleId} onClose={onDone}>
-            <Thanks card={card} titleId={titleId} onSeeOffer={onSeeOffer} onDone={onDone} testId="gift-thanks" />
+            <Thanks card={card} titleId={titleId} onSeeOffer={onSeeOffer} onDone={onDone} testId="gift-thanks" inSheet />
         </Sheet>
     );
 }

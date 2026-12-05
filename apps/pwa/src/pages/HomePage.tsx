@@ -240,9 +240,10 @@ const FULL_ROW: React.CSSProperties = { gridColumn: '1 / -1' };
 /**
  * Needs you and the community card are full rows of the grid; so is the welcome's row (BeanPool's tile and the community's
  * welcome, DESIGN-onboarding-home-landing-fable.md §5: "the tile takes a whole row of the packed grid"); every other card
- * is one cell (D1, D3).
+ * is one cell (D1, D3). Credit someone gave the member stands under the welcome as a whole row too: the web's wide card,
+ * Marty's whole sentence and the five ideas in one line of chips (DESIGN-credit-unlock-offer-fable.md §2.5, the mockup's web card).
  */
-const spansRow = (type: string) => type === FIXED_FIRST || type === FIXED_LAST || type === 'start' || type === WELCOME_ALONE;
+const spansRow = (type: string) => type === FIXED_FIRST || type === FIXED_LAST || type === 'start' || type === WELCOME_ALONE || type === GIFT_ROW;
 /** The one-time hint, when it stands in the grid, packed as a full row of it. */
 const NOTE_HINT = 'note-hint';
 /** Arrange's + Add a card tile, packed as a full row under the strip. */

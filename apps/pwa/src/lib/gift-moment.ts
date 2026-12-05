@@ -29,6 +29,11 @@ export function showGiftMoment(moment: GiftMoment | null): void {
     tell();
 }
 
+/** What is up now, read once (a screen's test, or code outside React). */
+export function peekGiftMoment(): GiftMoment | null {
+    return current;
+}
+
 export function useGiftMoment(): GiftMoment | null {
     return useSyncExternalStore((l) => { listeners.add(l); return () => { listeners.delete(l); }; }, () => current, () => null);
 }

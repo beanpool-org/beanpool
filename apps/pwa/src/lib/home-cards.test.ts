@@ -889,3 +889,33 @@ describe('the chat card', () => {
         expect(ids).toEqual(expect.arrayContaining(['chat-1', 'chat-2']));
     });
 });
+
+/*
+ * Credit someone gave them (scratch/fable-design/DESIGN-credit-unlock-offer-fable.md §2.5, slice FO4): Home's card stands
+ * under the welcome's row while a newcomer has it, otherwise straight under Needs you; it is never on the member's list; and
+ * while it asks for the first Offer, First steps does not ask too.
+ */
+describe('the gift card\'s place, and First steps beside it (credit unlock §2.5)', () => {
+    const needs = { items: [{ kind: 'deal', id: 'd1' }] } as unknown as HomeCards['needs'];
+    it('under Needs you when no welcome is drawn; under the welcome row when it is', () => {
+        const a = answer({ needs, steps, market, community }, { me: me({ joinedAt: daysAgo(40) }) });
+        expect(shown(a, { now: NOW, giftCard: true, tourOver: true }).slice(0, 2)).toEqual(['needs', 'gift-card']);
+        expect(shown(a, { now: NOW, tourOver: true })).not.toContain('gift-card');
+        const welcomed = shown(a, { now: NOW, giftCard: true, tourOver: true, communityWelcome: true });
+        expect(welcomed.indexOf('gift-card')).toBe(welcomed.indexOf('welcome-from') + 1);
+        const newcomer = answer({ needs, steps, market, community }, { me: me({ joinedAt: daysAgo(2), tour: { state: 'open' } }) });
+        const tile = shown(newcomer, { now: NOW, giftCard: true }, { ...every(), cards: [{ id: 'start', type: 'start' }, ...every().cards] });
+        expect(tile.indexOf('gift-card')).toBe(tile.indexOf('start') + 1);
+    });
+
+    it('First steps drops "Post your first Offer" while the card asks it (one ask, not two), and keeps its other lines', () => {
+        const a = answer({ steps, community });
+        expect(stepLines(a, []).map(l => l.key)).toContain('firstOffer');
+        expect(stepLines(a, [], false, true).map(l => l.key)).not.toContain('firstOffer');
+        expect(stepLines(a, [], false, true).map(l => l.key)).toEqual(['photo', 'interests']);
+        // A card whose only line left was the first Offer is not drawn beside the gift card.
+        const onlyOffer = answer({ steps: { ...steps, photo: true, interests: true } }, { me: me({ interests: ['food'] }) });
+        expect(stepsSaySomething(onlyOffer, ['food'], NOW)).toBe(true);
+        expect(stepsSaySomething(onlyOffer, ['food'], NOW, false, true)).toBe(false);
+    });
+});

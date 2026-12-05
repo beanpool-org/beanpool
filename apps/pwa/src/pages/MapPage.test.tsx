@@ -13,6 +13,7 @@ import { loadEnabledPeers } from '../lib/peer-prefs';
 import { routeLivePostChange, resetLivePostsForTest } from '../lib/live-posts';
 import { resetCommunityInfoOnce } from '../lib/visitor-lobby-gate';
 import { getProfileStatus } from '../lib/profile-status';
+import { peekGiftMoment, showGiftMoment } from '../lib/gift-moment';
 
 vi.mock('leaflet.markercluster', () => ({}));
 // Make this a Need (forum slice F9): the Need the composer posts is linked to its topic through lib/forum.
@@ -3196,12 +3197,23 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
         });
     });
 
-    it('Beans on: a member the node calls blocked is asked for an Offer first, and nothing is sent', async () => {
+    it('Beans on: an older node\'s blocked flag holds nothing back (D1); the node decides, and its OFFER_FIRST opens the gift\'s sheet', async () => {
+        // The old "Offer first" block went everywhere (DESIGN-credit-unlock-offer-fable.md D1, Marty 5 Dec 2026): the screen
+        // no longer guesses from the balance answer. The photo rule still holds the button (D5); with the photo the Need goes
+        // to the node, and a refusal for the gift is the one sheet, never a browser alert. The composer stays open behind it.
+        showGiftMoment(null);
         const { panel, create } = await fillNeed(true, true);
-        const send = within(panel).getByRole('button', { name: '🟢 List an Offer first to post Needs' });
-        expect(send).toBeDisabled();
-        await act(async () => { fireEvent.click(send); });
-        expect(create).not.toHaveBeenCalled();
+        expect(within(panel).queryByText(/List an Offer first/)).toBeNull();
+        expect(within(panel).getByRole('button', { name: '📷 Add a photo' })).toBeDisabled();
+        create.mockRejectedValueOnce(Object.assign(new Error('Share one thing you could offer first. Then ask for anything.'), { code: 'OFFER_FIRST' }));
+        window.alert = vi.fn();
+        await pickPhoto(panel);
+        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Need' })); });
+        await waitFor(() => expect(create).toHaveBeenCalledTimes(1));
+        await waitFor(() => expect(peekGiftMoment()).toEqual(expect.objectContaining({ kind: 'spend' })));
+        expect(window.alert).not.toHaveBeenCalled();
+        expect(screen.getByTestId('map-new-post-panel')).toBeInTheDocument();
+        showGiftMoment(null);
     });
 
     it('Beans on: a Need with a price and no photo stays disabled until a photo is added', async () => {

@@ -40,7 +40,7 @@ These are the rules your community's server keeps for every bill.
 
 - Paying moves the Beans at once and for good. It can't be undone.
 - The 1.5% community fee comes off what the sender receives, as in any deal. A bill of 60 Beans gives the sender 59.10, and 0.90 goes to your community's Commons.
-- **A first bill uses Beans you hold.** If you and the sender have finished a deal on a listing (either of you paying), or have a standing deal running, you can pay their bill from your credit line, as far as your live Offers open it (see "Your credit line"). Otherwise, a bill from them can only be paid with Beans you hold: it can never take you below zero.
+- **A first bill uses Beans you hold.** If you and the sender have finished a deal on a listing (either of you paying), or have a standing deal running, you can pay their bill from your credit line, as far as it is open (see "Your credit line"). Otherwise, a bill from them can only be paid with Beans you hold: it can never take you below zero.
 - Saying no is quiet. The sender is not told: their bill reads "not paid" until it expires.
 - A bill waits 30 days from reaching you, then expires. Until it is paid, the sender can withdraw it.
 - The app never reminds you about a bill. A bill from someone you have never added, written to or traded with makes no alert and adds nothing to any count.

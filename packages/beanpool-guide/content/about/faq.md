@@ -23,7 +23,7 @@ A gift needs two things. You must have completed a trade in the market, however 
 
 ## Why can't I spend below zero?
 
-Two things set how far below zero you can go. Your trust from trading sets the most you could ever go. Your live Offers set how much of that you may use right now. With no live Offers, you cannot go below zero at all. Most people start by selling: post an Offer, and when someone takes it up, you earn beans and your first trust.
+Two things set how far below zero you can go. Your credit line sets the most you could ever go: the trust you earned from trading, and any credit someone gave you. Your Offers set how much of that you may use right now: your first Offer opens credit someone gave you, for good, and your live Offers open what you earned. Until you share your first Offer, you cannot go below zero at all. Most people start by selling: post an Offer, and when someone takes it up, you earn beans and your first trust.
 
 ## My badge says Steward. Why can I spend so little?
 

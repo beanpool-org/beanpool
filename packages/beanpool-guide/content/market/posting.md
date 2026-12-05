@@ -5,9 +5,9 @@ summary: Put up something you'll give or do for others, or something you are loo
 related: a-deal-step-by-step, my-deals, standing-deals, selling-more-than-one, map-pins, credit-line
 ---
 
-## Offer first
+## Your first Offer
 
-In a community with Beans, you must have posted at least one **Offer** before you can post a **Need** or take up someone's Offer. Everyone brings something. How many Offers you have up also decides how far below zero you can go. See "Your credit line".
+In a community with Beans, the Beans you hold are yours to spend: you can take up someone's Offer with them, and post a **Need** they cover. A Need they don't cover waits until you have shared your first **Offer**. Everyone brings something. If someone gave you credit, your first Offer opens it too: see "Credit someone gave you". How many Offers you have up decides how much of the credit you earned by trading you can use. See "Your credit line".
 
 Where there are no Beans, as on the global community, your first post can be a Need.
 

@@ -21,7 +21,7 @@ A **Need** is something you're looking for.
 
 Either can be free. Free is a price of 0, not a third kind of post, so it reads **Free** wherever the price is shown.
 
-In a community with Beans, before you can post a Need, or ask for someone else's Offer, you must have posted at least one Offer of your own. Everyone brings something. Where there are no Beans, as on the global community, your first post can be a Need.
+In a community with Beans, the Beans you hold are yours to spend: you can ask for someone's Offer with them, and post a Need they cover. A Need they don't cover waits until you have shared your first Offer. Everyone brings something. Where there are no Beans, as on the global community, your first post can be a Need.
 
 ## How a trade works
 
@@ -56,14 +56,14 @@ Your credit line grows with your **trust**:
 
 ## Your Offers unlock your credit
 
-You can only use as much of your credit line as your live Offers open. With no live Offer, none of it is open.
+How much of your credit line you can use depends on your Offers.
 
-- One live Offer opens everything people stand behind for you (a vouch, a credit-line gift, the known floor) and the first 200 you earned.
-- What you earned by trading opens in steps: 2 Offers open 500 of it, 3 open 1,000, 4 open 1,500 and 5 open 2,000.
+- Your first Offer opens everything people stand behind for you (a vouch, a credit-line gift, the known floor), and it stays open: taking that Offer down later doesn't close it. See "Credit someone gave you".
+- What you earned by trading opens with your live Offers, in steps: 1 live Offer opens the first 200 of it, 2 open 500, 3 open 1,000, 4 open 1,500 and 5 open 2,000. With no live Offer, none of it is open.
 
-If you take Offers down while you are below zero, you may owe more than your Offers now cover. Then you cannot spend more until you are back within your limit. You can still earn beans, and nothing is taken from you.
+If you take Offers down while you are below zero, the credit you earned may cover less than you owe. Then you cannot spend more until you are back within your limit. You can still earn beans, and nothing is taken from you.
 
-Some communities confirm who their members are. There, a confirmed member gets a credit line straight away: 1,000 beans, unless the community chose another amount. One live Offer unlocks all of it. The deepest line there can be up to 5,000. See "Your credit line".
+Some communities confirm who their members are. There, a confirmed member gets a credit line straight away: 1,000 beans, unless the community chose another amount. Their first Offer opens all of it, for good. The deepest line there can be up to 5,000. See "Your credit line".
 
 ## Trust badges
 

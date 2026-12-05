@@ -361,6 +361,24 @@ function assertWeightGiven(priceType: PriceUnit, hours: number | undefined): voi
     if (priceType === 'per_kg' && hours == null) throw new Error(WEIGHT_REQUIRED_ERROR);
 }
 
+/**
+ * A suspended member's ask (on an Offer or a Need): refused in the words the one-step buy, Pay now and a seller's yes give a
+ * suspended member (state-engine assertMemberActive, at the hold), as the 400 they answer.
+ */
+export const SUSPENDED_ASK_ERROR = word('Account is suspended or disabled');
+
+/**
+ * A member whose account is 'suspended' (a report's suspension from before reports paused, which a re-key keeps:
+ * engine/member-wizards.ts) asks for nothing (Marty, 5 Dec 2026). The ask moves no Bean, but the deal it asks
+ * for must not happen: on an Offer the seller's yes would hold the asker's Beans, which the hold refuses, leaving the seller a
+ * request they can never accept; on a Need the author's yes would hold Beans for a suspended helper. Only the ask: this module's
+ * assertMemberActive lets 'suspended' through on purpose, so a suspended member still closes their own trades.
+ */
+function assertMayAsk(publicKey: string): void {
+    const row = db.prepare('SELECT status FROM members WHERE public_key = ?').get(publicKey) as { status?: string } | undefined;
+    if (row?.status === 'suspended') throw new Error(SUSPENDED_ASK_ERROR);
+}
+
 export function requestPost(
     cb: EscrowCallbacks,
     postId: string,
@@ -374,6 +392,8 @@ export function requestPost(
     // The module's own test above passes the old key of a member being re-keyed (a lost or stolen phone): its row
     // is 'suspended', which that test lets trade. assertNodeMember refuses the invalidated key.
     assertNodeMember(requesterPublicKey);
+    // After assertNodeMember, so that old key keeps its own answer; before anything of the listing is read.
+    assertMayAsk(requesterPublicKey);
     assertProfileComplete(requesterPublicKey);
     assertNotOnHoliday(requesterPublicKey);
     const post = db.prepare(`SELECT * FROM posts WHERE id=?`).get(postId) as any;

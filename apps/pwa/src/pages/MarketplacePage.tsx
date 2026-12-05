@@ -761,6 +761,9 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
              onPostOpened?.();
              onNavigate?.(openPostId === 'new-poll' ? 'map-post-poll' : 'map-post-event');
         } else if (openPostId && !loading) {
+            // A listing named by id is shown with nothing over it, as every door out of Your deals does (closeDeals): the
+            // thank-you's "See my Offer" comes right after a Post opened Your deals (round 2 of #3431, finding 2).
+            closeDeals();
             // Once the first read has settled, not once it holds something: where the node reads by area the list
             // can be empty (nothing near), and the link must still open its listing (DESIGN-global-sync-by-area §5).
             const found = posts.find(p => p.id === openPostId);

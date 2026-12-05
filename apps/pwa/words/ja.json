@@ -4680,5 +4680,6 @@
   "Start fresh": "最初から作成",
   "Replace your unfinished post?": "作成途中の投稿を置き換えますか？",
   "You have an unfinished post on the map. Going on replaces it.": "マップ上に作成途中の投稿があります。進むと置き換えられます。",
-  "Go on": "進む"
+  "Go on": "進む",
+  "You started a post earlier. Continue it, or start fresh?": "以前作成途中の投稿があります。再開しますか、最初から作成しますか？"
 }

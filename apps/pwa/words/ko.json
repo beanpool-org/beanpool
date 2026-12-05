@@ -4680,5 +4680,6 @@
   "Start fresh": "새로 작성",
   "Replace your unfinished post?": "작성 중인 게시글을 바꿀까요?",
   "You have an unfinished post on the map. Going on replaces it.": "지도에 작성 중인 게시글이 있어요. 계속 진행하면 기존 글이 바뀌어요.",
-  "Go on": "계속 진행"
+  "Go on": "계속 진행",
+  "You started a post earlier. Continue it, or start fresh?": "이전에 작성하던 게시물이 있어요. 이어서 쓸까요, 아니면 새로 쓸까요?"
 }

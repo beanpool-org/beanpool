@@ -3647,6 +3647,10 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
          *     poll never takes its words.
          *  B. A Need from a forum topic is linked there once it posts, whichever door it came back by.
          * (C, the Offer from the ideas never linked: the Need door's forum-topic test above.)
+         *  D (round 3, the director's call on phone-web parity): a door that asks for the other of Offer and Need asks as the
+         *     phone does ("Unfinished post"): the form holds the kept post under the question; Continue keeps it.
+         * Round 3's review: an event's Copy, its Edit and the calendar's Start an event are doors too. A Copy closed unused
+         * left the event's words in the form, so the next + kept the kept post out and a Need or an Offer wrote them over it.
          */
         describe('the kept post x every door that opens the composer', () => {
             const KEY = 'beanpool_composer_draft';
@@ -3657,7 +3661,16 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
                 'a Need from a forum topic': { ...base, type: 'need', title: 'Seed swap ideas', description: 'Who has beans to swap?', credits: '', topic: 'ft-7' },
                 'nothing': null,
             };
-            type Door = { name: string; tab?: string; kind?: 'offer' | 'need' | 'event' | 'poll'; group?: string };
+            type Door = { name: string; tab?: string; kind?: 'offer' | 'need' | 'event' | 'poll'; group?: string; copy?: true; edit?: true; calendar?: true };
+            // The event a Copy or an Edit opens: the host's view (its going list), ending in 2030, so it can still be edited.
+            const eventStart = new Date(2030, 8, 28, 9, 0);
+            const EVENT: any = {
+                id: 'ev-door', type: 'event', category: 'community', title: 'Working bee at the hall', description: 'Clearing the back garden',
+                price_c: 0, priceType: 'fixed', authorPublicKey: mockIdentity.publicKey, authorCallsign: 'Me', createdAt: '2026-09-01T00:00:00.000Z',
+                active: true, status: 'active', repeatable: false, lat: -28.55, lng: 153.5, eventStartAt: eventStart.toISOString(),
+                eventEndAt: new Date(eventStart.getTime() + 3 * 3600_000).toISOString(), eventPlaceName: 'The hall', eventPrivateNote: 'Side gate',
+                eventState: 'scheduled', audienceScope: 'public', eventRsvps: [],
+            };
             const DOORS: Door[] = [
                 { name: "the Map's own New Post (+)" },
                 { name: "map-post (the Market's + ADD POST, Home's first post and first Offer)", tab: 'map-post' },
@@ -3668,15 +3681,39 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
                 // MarketplacePage's onPostOffer: closeDeals, then map-post-offer; the same props reach the page.
                 { name: "a bill's Post an Offer (map-post-offer)", tab: 'map-post-offer', kind: 'offer' },
                 { name: "a group's post here (map-post with the group)", tab: 'map-post', group: 'g1' },
+                { name: "an event's Copy to a new date", kind: 'event', copy: true },
+                { name: "an event's Edit", kind: 'event', edit: true },
+                { name: "the calendar's Start an event", kind: 'event', calendar: true },
             ];
             const TYPE_BUTTON = { offer: '🟢 Offer', need: '🟠 Need', poll: '🗳️ Poll', event: 'Event' } as const;
             function AppDoor({ door, onNavigate }: { door: Door; onNavigate: (tab: string, id?: string) => void }) {
                 const [open, setOpen] = React.useState(!!door.tab);
                 return (
                     <MapPage identity={mockIdentity} onNavigate={onNavigate} openNewPost={open} initialPostType={open ? door.kind : undefined}
-                        initialGroupId={open ? door.group : undefined} onOpenNewPostHandled={() => setOpen(false)} />
+                        initialGroupId={open ? door.group : undefined} onOpenNewPostHandled={() => setOpen(false)}
+                        copyEventPostId={door.copy ? EVENT.id : undefined} onCopyEventHandled={() => {}}
+                        editEventPostId={door.edit ? EVENT.id : undefined} onEditEventHandled={() => {}} />
                 );
             }
+            /** The door, as the member meets it: App's tab, a Copy or an Edit as the page mounts, the calendar's link, or the +. */
+            async function throughDoor(door: Door, navigate: (tab: string, id?: string) => void) {
+                vi.spyOn(api, 'getMarketplacePosts').mockImplementation(async (filter?: any) => (filter?.id === EVENT.id ? [EVENT] : []) as any);
+                let view: ReturnType<typeof render> | undefined;
+                await act(async () => { view = render(<AppDoor door={door} onNavigate={navigate} />); });
+                await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+                if (door.calendar) {
+                    await act(async () => { fireEvent.click(view!.getByTestId('map-calendar-button')); });
+                    await act(async () => { fireEvent.click(view!.getByTestId('calendar-start-one-link')); });
+                } else if (!door.tab && !door.copy && !door.edit) {
+                    await act(async () => { fireEvent.click(view!.getByRole('button', { name: 'New Post' })); });
+                }
+                const panel = await view!.findByTestId('map-new-post-panel');
+                await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+                if (door.copy || door.edit) expect(within(panel).getByLabelText(/What's happening/i), 'the event is in the form').toHaveValue(EVENT.title);
+                return { view: view!, panel };
+            }
+            const ASKS = (door: Door, kept: KeptPost | null): kept is KeptPost =>
+                !!kept && !door.group && (door.kind === 'offer' || door.kind === 'need') && door.kind !== kept.type;
             const keptNow = () => { const raw = localStorage.getItem(KEY); return raw ? JSON.parse(raw).post : null; };
             const CASES = DOORS.flatMap((door) => Object.entries(KEPT).map(([keptName, kept]) => [door.name, keptName, door, kept] as const));
             it.each(CASES)('%s x kept: %s', async (_door, _kept, door, kept) => {
@@ -3688,15 +3725,24 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
                 if (kept) keepComposerPost(mockIdentity.publicKey, kept);
                 const before = keptNow();
                 const navigate = vi.fn();
-                let view: ReturnType<typeof render> | undefined;
-                await act(async () => { view = render(<AppDoor door={door} onNavigate={navigate} />); });
-                await act(async () => { await new Promise(r => setTimeout(r, 30)); });
-                if (!door.tab) await act(async () => { fireEvent.click(view!.getByRole('button', { name: 'New Post' })); });
-                const panel = await view!.findByTestId('map-new-post-panel');
-                await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+                const { view, panel } = await throughDoor(door, navigate);
+                const asks = ASKS(door, kept);
                 const takes = !!kept && !door.group && (!door.kind || door.kind === kept.type);
-                if (door.kind) expect(within(panel).getByRole('button', { name: TYPE_BUTTON[door.kind] }), "the door's own kind").toHaveAttribute('aria-pressed', 'true');
-                if (takes) {
+                if (door.kind && !asks && !door.edit) expect(within(panel).getByRole('button', { name: TYPE_BUTTON[door.kind] }), "the door's own kind").toHaveAttribute('aria-pressed', 'true');
+                if (asks) {
+                    // D: the phone's question, over the kept post on its own kind; Continue keeps it as it is.
+                    const ask = within(panel).getByTestId('composer-kind-ask');
+                    expect(ask).toHaveTextContent('Unfinished post');
+                    expect(ask).toHaveTextContent('You started a post earlier. Continue it, or start fresh?');
+                    expect(within(panel).getByRole('button', { name: TYPE_BUTTON[kept.type] })).toHaveAttribute('aria-pressed', 'true');
+                    expect(within(panel).getByRole('button', { name: TYPE_BUTTON[door.kind!] })).toHaveAttribute('aria-pressed', 'false');
+                    expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue(kept.title);
+                    expect(within(panel).queryByTestId('composer-resumed'), 'one question at a time').toBeNull();
+                    await act(async () => { fireEvent.click(within(ask).getByRole('button', { name: 'Continue' })); });
+                } else {
+                    expect(within(panel).queryByTestId('composer-kind-ask'), 'no question here').toBeNull();
+                }
+                if (takes || asks) {
                     expect(within(panel).getByRole('button', { name: TYPE_BUTTON[kept!.type] })).toHaveAttribute('aria-pressed', 'true');
                     expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue(kept!.title);
                     expect(within(panel).getByPlaceholderText('Describe what you need/offer...')).toHaveValue(kept!.description);
@@ -3711,10 +3757,10 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
                 // The kept post afterwards: as it was where the door left it out; written again as it stands where it went in.
                 await act(async () => { await new Promise(r => setTimeout(r, 350)); });
                 if (!kept) expect(keptNow()).toBeNull();
-                else if (!takes) expect(keptNow(), 'left out: unchanged').toEqual(before);
+                else if (!takes && !asks) expect(keptNow(), 'left out: unchanged').toEqual(before);
                 else expect(keptNow()).toEqual(expect.objectContaining({ type: kept.type, title: kept.title, description: kept.description, credits: kept.credits, topic: kept.topic }));
                 let form = panel;
-                if (kept && !takes) {
+                if (kept && !takes && !asks) {
                     // Closed unused, it is still as it was (its topic too); the next plain + brings it back.
                     await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Close new post' })); });
                     expect(keptNow(), 'closed unused: unchanged').toEqual(before);
@@ -3725,6 +3771,9 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
                     expect(within(form).getByRole('button', { name: TYPE_BUTTON[kept.type] })).toHaveAttribute('aria-pressed', 'true');
                     expect(within(form).getByPlaceholderText('What do you need/offer?')).toHaveValue(kept.title);
                     expect(within(form).getByPlaceholderText('Describe what you need/offer...')).toHaveValue(kept.description);
+                    // And nothing of the door's (a Copy's or an Edit's event) is written over it.
+                    await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                    expect(keptNow()).toEqual(expect.objectContaining({ type: kept.type, title: kept.title, description: kept.description, topic: kept.topic }));
                 }
                 if (kept?.topic) {
                     // B: the Need from the topic, posted, is linked there and the member is back on the topic.
@@ -3745,7 +3794,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             });
 
             // The same rule on a page already open (a door can fire with the Map up: the ideas' Something else is map-post-offer).
-            it('on a page already open: left out by an event, a kept Offer stays out for a Need door and comes back for an Offer door', async () => {
+            it('on a page already open: left out by an event, a kept Offer is asked about at a Need door (closed unanswered, it waits as it was) and comes back for an Offer door', async () => {
                 vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(false) as any);
                 vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
                 keepComposerPost(mockIdentity.publicKey, KEPT['an Offer']!);
@@ -3768,17 +3817,104 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
                 expect(within(panel).getByRole('button', { name: 'Event' })).toHaveAttribute('aria-pressed', 'true');
                 expect(within(panel).queryByDisplayValue('Spare jars')).toBeNull();
                 await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Close new post' })); });
+                expect(keptNow(), 'left out: unchanged').toEqual(before);
+                // D (round 3): the Need door asks, the Offer in the form under the question, as the phone's "Unfinished post".
                 panel = await through('need');
-                expect(within(panel).getByRole('button', { name: '🟠 Need' })).toHaveAttribute('aria-pressed', 'true');
-                expect(within(panel).queryByDisplayValue('Spare jars')).toBeNull();
+                expect(within(panel).getByTestId('composer-kind-ask')).toHaveTextContent('You started a post earlier. Continue it, or start fresh?');
+                expect(within(panel).getByRole('button', { name: '🟢 Offer' })).toHaveAttribute('aria-pressed', 'true');
+                expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Spare jars');
                 expect(within(panel).queryByTestId('composer-resumed')).toBeNull();
                 await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Close new post' })); });
                 await act(async () => { await new Promise(r => setTimeout(r, 350)); });
-                expect(keptNow(), 'left out twice: unchanged').toEqual(before);
+                expect(keptNow(), 'asked and closed unanswered: still the Offer').toEqual(expect.objectContaining({ type: 'offer', title: 'Spare jars', description: 'A box of them', credits: '3', topic: null }));
                 panel = await through('offer');
                 expect(within(panel).getByRole('button', { name: '🟢 Offer' })).toHaveAttribute('aria-pressed', 'true');
                 expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Spare jars');
                 expect(within(panel).getByTestId('composer-resumed')).toHaveTextContent('Unfinished post');
+            });
+
+            /*
+             * D, the other answers (round 3, the director's call): each door that asks for a kind x a kept post of the other
+             * kind (Continue is in the table above). Start fresh honours the door's kind, and only then does the kept post go.
+             * Typed into before a choice, it is still the kept post (its kind, its topic); closed with the question open, it
+             * waits as it was typed, and the next + brings it back. Nothing the member didn't choose drops it.
+             */
+            const ASK_CASES = DOORS.flatMap((door) => Object.entries(KEPT).flatMap(([keptName, kept]) => (ASKS(door, kept)
+                ? (['Start fresh', 'typed into first, then closed'] as const).map((answer) => [door.name, keptName, answer, door, kept] as const)
+                : [])));
+            it.each(ASK_CASES)('%s x kept: %s, %s', async (_door, _kept, answer, door, kept) => {
+                vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(false) as any);
+                vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+                keepComposerPost(mockIdentity.publicKey, kept);
+                const { view, panel } = await throughDoor(door, vi.fn());
+                const ask = within(panel).getByTestId('composer-kind-ask');
+                const title = () => within(panel).getByPlaceholderText('What do you need/offer?');
+                const words = () => within(panel).getByPlaceholderText('Describe what you need/offer...');
+                await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                expect(keptNow(), 'asked: still kept').toEqual(expect.objectContaining({ type: kept.type, title: kept.title, description: kept.description, topic: kept.topic }));
+                if (answer === 'Start fresh') {
+                    await act(async () => { fireEvent.click(within(ask).getByRole('button', { name: 'Start fresh' })); });
+                    expect(within(panel).queryByTestId('composer-kind-ask')).toBeNull();
+                    expect(within(panel).queryByTestId('composer-resumed')).toBeNull();
+                    expect(within(panel).getByRole('button', { name: TYPE_BUTTON[door.kind!] }), "the door's kind").toHaveAttribute('aria-pressed', 'true');
+                    expect(title()).toHaveValue('');
+                    expect(words()).toHaveValue('');
+                    expect(keptNow(), 'only now does it go').toBeNull();
+                    // What they write now is the one kept post, of the door's kind, linked to no topic.
+                    fireEvent.change(title(), { target: { value: 'Fresh words' } });
+                    await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                    expect(keptNow()).toEqual(expect.objectContaining({ type: door.kind, title: 'Fresh words', topic: null }));
+                } else {
+                    const typed = `${kept.description}, and more`;
+                    fireEvent.change(words(), { target: { value: typed } });
+                    await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                    expect(keptNow(), 'typed into before a choice: still the kept post').toEqual(expect.objectContaining({ type: kept.type, title: kept.title, description: typed, topic: kept.topic }));
+                    expect(within(panel).getByTestId('composer-kind-ask'), 'the question waits for an answer').toBeInTheDocument();
+                    await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Close new post' })); });
+                    await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                    expect(keptNow(), 'closed unanswered: as it was typed').toEqual(expect.objectContaining({ type: kept.type, title: kept.title, description: typed, topic: kept.topic }));
+                    await act(async () => { fireEvent.click(view.getByRole('button', { name: 'New Post' })); });
+                    const form = await view.findByTestId('map-new-post-panel');
+                    await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+                    expect(within(form).getByTestId('composer-resumed')).toHaveTextContent('Unfinished post');
+                    expect(within(form).queryByTestId('composer-kind-ask')).toBeNull();
+                    expect(within(form).getByRole('button', { name: TYPE_BUTTON[kept.type] })).toHaveAttribute('aria-pressed', 'true');
+                    expect(within(form).getByPlaceholderText('Describe what you need/offer...')).toHaveValue(typed);
+                    await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                    expect(keptNow()).toEqual(expect.objectContaining({ type: kept.type, description: typed, topic: kept.topic }));
+                }
+            });
+
+            // D for the form's own Offer and Need buttons, over a blank form a door left the kept post out of: they are doors
+            // that ask for a kind. A Copy's words are the event's, not the member's: they never keep the kept post out.
+            const eventDoor = DOORS.find((d) => d.tab === 'map-post-event')!;
+            const copyDoor = DOORS.find((d) => d.copy)!;
+            it.each([
+                ['an event door, kept an Offer, then Need: asks over the Offer', eventDoor, 'an Offer', 'need'],
+                ['an event door, kept a Need, then Need: the Need comes back', eventDoor, 'a Need', 'need'],
+                ["a Copy, kept a Need from a forum topic, then Need: the Need comes back, not the event's words", copyDoor, 'a Need from a forum topic', 'need'],
+                ['a Copy, kept a Need, then Offer: asks over the Need', copyDoor, 'a Need', 'offer'],
+            ] as const)('%s', async (_name, door, keptName, pick) => {
+                vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(false) as any);
+                vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+                const kept = KEPT[keptName]!;
+                keepComposerPost(mockIdentity.publicKey, kept);
+                const { panel } = await throughDoor(door, vi.fn());
+                expect(within(panel).queryByDisplayValue(kept.title)).toBeNull();
+                await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: TYPE_BUTTON[pick] })); });
+                await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+                expect(within(panel).getByRole('button', { name: TYPE_BUTTON[kept.type] })).toHaveAttribute('aria-pressed', 'true');
+                expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue(kept.title);
+                expect(within(panel).getByPlaceholderText('Describe what you need/offer...')).toHaveValue(kept.description);
+                if (pick !== kept.type) {
+                    expect(within(panel).getByTestId('composer-kind-ask')).toHaveTextContent('Unfinished post');
+                    expect(within(panel).queryByTestId('composer-resumed')).toBeNull();
+                } else {
+                    expect(within(panel).queryByTestId('composer-kind-ask')).toBeNull();
+                    expect(within(panel).getByTestId('composer-resumed')).toHaveTextContent('Unfinished post');
+                }
+                await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                expect(keptNow()).toEqual(expect.objectContaining({ type: kept.type, title: kept.title, description: kept.description, topic: kept.topic }));
             });
         });
     });

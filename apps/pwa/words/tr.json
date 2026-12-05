@@ -4854,5 +4854,6 @@
   "Start fresh": "Baştan başla",
   "Replace your unfinished post?": "Yarım kalan ilanın değiştirilsin mi?",
   "You have an unfinished post on the map. Going on replaces it.": "Haritada yarım kalmış bir ilanın var. Devam etmek bunun yerine geçer.",
-  "Go on": "Devam et"
+  "Go on": "Devam et",
+  "You started a post earlier. Continue it, or start fresh?": "Daha önce bir gönderi başlattınız. Devam mı edeceksiniz, yoksa baştan mı başlayacaksınız?"
 }

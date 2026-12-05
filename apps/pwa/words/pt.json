@@ -4855,5 +4855,6 @@
   "Start fresh": "Começar do zero",
   "Replace your unfinished post?": "Substituir sua publicação não finalizada?",
   "You have an unfinished post on the map. Going on replaces it.": "Você tem uma publicação não finalizada no mapa. Continuar irá substituí-la.",
-  "Go on": "Continuar"
+  "Go on": "Continuar",
+  "You started a post earlier. Continue it, or start fresh?": "Você começou uma publicação antes. Quer continuar ou começar do zero?"
 }

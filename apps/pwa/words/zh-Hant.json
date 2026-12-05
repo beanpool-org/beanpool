@@ -4680,5 +4680,6 @@
   "Start fresh": "重新開始",
   "Replace your unfinished post?": "要替換未完成的發文嗎？",
   "You have an unfinished post on the map. Going on replaces it.": "你在地圖上有未完成的發文。繼續操作將會替換它。",
-  "Go on": "繼續"
+  "Go on": "繼續",
+  "You started a post earlier. Continue it, or start fresh?": "你先前有一則未完成的刊登。要繼續編輯，還是重新開始？"
 }

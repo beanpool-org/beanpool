@@ -4854,5 +4854,6 @@
   "Start fresh": "Έναρξη από την αρχή",
   "Replace your unfinished post?": "Αντικατάσταση της ημιτελούς δημοσίευσής σου;",
   "You have an unfinished post on the map. Going on replaces it.": "Έχεις μια ημιτελή δημοσίευση στον χάρτη. Αν συνεχίσεις, θα αντικατασταθεί.",
-  "Go on": "Συνέχεια"
+  "Go on": "Συνέχεια",
+  "You started a post earlier. Continue it, or start fresh?": "Ξεκίνησες μια ανάρτηση νωρίτερα. Θέλεις να τη συνεχίσεις ή να ξεκινήσεις από την αρχή;"
 }

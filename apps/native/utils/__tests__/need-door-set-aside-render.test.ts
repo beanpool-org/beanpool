@@ -100,6 +100,10 @@ vi.mock('../../components/PhotoFocusAdjust', () => ({
 }));
 // The starter door's module (tools/doors.ts, which the form loads when an idea is picked) keeps a tool's photos in files: not here.
 vi.mock('../../tools/photos', () => ({ keepToolPhoto: async () => null, toolPhotoDataUri: async () => null }));
+// The form loads that module (import()) only when an idea is picked, and on a busy runner its first load takes real time: CI
+// failed here twice when the title was read a fixed number of ticks after the pick. Here its first load always takes a while,
+// so a case that reads the form before the idea is in it fails every run, not one run in many.
+vi.mock('../../tools/doors', async (importOriginal) => { await new Promise((r) => setTimeout(r, 60)); return importOriginal(); });
 vi.mock('@react-native-picker/picker', () => ({ Picker: Object.assign(() => null, { Item: () => null }) }));
 vi.mock('@expo/vector-icons', () => ({ MaterialCommunityIcons: ({ name }: { name: string }) => createElement('i', { 'data-icon': name }) }));
 vi.mock('expo-image', () => ({ Image: () => createElement('img') }));
@@ -196,6 +200,11 @@ beforeEach(() => {
 afterEach(() => { act(() => root.unmount()); host.remove(); });
 
 const settle = async (n = 8) => { for (let i = 0; i < n; i++) await act(async () => { await new Promise((r) => setTimeout(r, 0)); }); };
+/** Ticks (each inside act, as settle's) until `ready()` holds, for at most `ms`: for a wait on a real load, not a count of ticks. */
+const settleUntil = async (ready: () => boolean, ms = 10_000) => {
+    const end = Date.now() + ms;
+    while (!ready() && Date.now() < end) await settle(1);
+};
 const click = async (el: Element | null | undefined, what: string) => {
     expect(el, what).toBeTruthy();
     await act(async () => { (el as HTMLElement).click(); });
@@ -282,6 +291,8 @@ async function toTheIdeasOffer(pick: 'idea' | 'something-else' = 'idea') {
     }
     const idea = Array.from(host.querySelectorAll('[data-testid^="starter-offer-"]')).find((b) => b.getAttribute('data-testid') !== 'starter-offer-other');
     await click(idea, 'the first idea');
+    // The form fills from the idea once its module (tools/doors.ts) has loaded: wait for that, then for what follows it.
+    await settleUntil(() => (titleBox()?.value ?? NEED_TITLE) !== NEED_TITLE);
     await settle(6);
     expect(titleBox()?.value, 'the form holds the idea now').not.toBe(NEED_TITLE);
     expect(titleBox()?.value).not.toBe('');

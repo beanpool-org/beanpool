@@ -5,9 +5,14 @@
  * One table: every member state × every door × every amount, each cell checked against the decided rule (an oracle written
  * here from the decision, never from the helper), against the helper's spendCheck, and against what actually moved:
  *
- *   doors    take up an Offer (Pay now and Buy for an enterprise run this same engine call: routes/take-up-and-release.ts)
+ *   doors    take up an Offer (Pay now runs this same engine call: routes/take-up-and-release.ts)
  *            · ask and the seller says yes · answer a Need and the asker says yes · post a Need
- *            · the top-up at the end of an hourly deal · Send Beans (held Beans only, never credit)
+ *            · the top-up at the end of an hourly deal · a later period of a standing deal (the node's own tick)
+ *            · pay a first bill (held Beans only) · pay a later bill (bill_gift_waiting, run) · buy from another community
+ *            (the settlement's escrow, gift_waiting run) · buy for an enterprise (the keeper's own gift never moves)
+ *            · Send Beans (held Beans only, never credit). A standing deal's FIRST period is paid by the take-up's own
+ *            hold (escrow.ts offerHoldChecks, the "take up an Offer" row's checks) under a signed authorisation: its own
+ *            row is owed to FO1 (test-credit-unlock-guard.ts names it)
  *   states   the 20 of DESIGN §2.3, the two edge cases of §1.5 named as their own rows
  *   amounts  zero · within the Beans they hold · needs part of the gift · more than the gift would cover
  *
@@ -121,6 +126,9 @@ const giftSentence = /^Your 100 Beans from Ana are waiting\. Share one thing you
 async function main() {
     console.log('Credit someone gave you opens with your first Offer: the table...\n');
     const se: any = await import('./state-engine.js');
+    const xc: any = await import('./federation-settlement-exchange.js');
+    const fields: any = await import('./federation-settlement.js');
+    const { standingAuthorisationText } = await import('@beanpool/core');
     const { db } = await import('./db/db.js');
     const { setMemberPhoto } = await import('@beanpool/engine');
     const cu: any = await import('./engine/credit-unlock.js').catch(() => null);
@@ -235,6 +243,9 @@ async function main() {
         const msg = String(r.error?.message ?? r.error);
         if (opts.reader === 'other') {
             assert(/can't pay for this just now\.$/.test(msg) && !/GIFT_WAITING|FLOOR_LOCKED|Insufficient/.test(msg), `${cell}: the other party reads only "{name} can't pay for this just now." [${msg.slice(0, 90)}]`);
+            // What the route sends beside it (federation-settlement.ts creditRefusalFields): the code, never the payer's gift.
+            const sent = fields.creditRefusalFields(r.error);
+            assert(sent.code === 'payer_cant_pay' && !('gift' in sent) && r.error?.gift === undefined, `${cell}: the answer carries code payer_cant_pay and no gift [${JSON.stringify(sent)}]`);
         } else {
             assert(codeOf(r.error) === want, `${cell}: code ${want} [${msg.slice(0, 90)}]`);
             if (want === 'gift_waiting') assert(giftSentence.test(msg.replace(/^GIFT_WAITING: /, '')), `${cell}: the gift's own sentence [${msg.slice(0, 120)}]`);
@@ -320,6 +331,143 @@ async function main() {
                 const before = held(m);
                 const r = attempt(() => se.completePostTransaction(deal.value.id, m, 2));
                 checkSpend('the top-up at the end of an hourly deal', s, a, m, r, { before, earnedExtra });
+            },
+        },
+        {
+            name: 'a later period of a standing deal', spends: true,
+            run: (s, a) => {
+                // A deal already running (its first period paid), its next period due now: the node's own tick pays it, or marks
+                // it short with no Bean moved. The tick has no reader to tell: the payer's own short notice says what is owed.
+                if (a.price === 0) return; // a period of nothing moves nothing
+                const m = memberIn(s, a.held, 'standing');
+                const { seller, id } = sellerOffer(a.price);
+                const now = Date.now();
+                const sdId = `sd-period-${seq++}`;
+                const startsAt = new Date(now - 7 * 86_400_000 - 60_000).toISOString();
+                // The text the payer signed, as the row must match it (standing-deals.ts boundsRow); the tick never re-checks the signature.
+                const payload = standingAuthorisationText({ host: 'riverside.example', standingId: sdId, listingId: id, payee: seller, beansPerPeriod_c: a.price,
+                    unit: 'week', maxPeriods: null, startsAt, nonce: crypto.randomBytes(8).toString('hex') });
+                db.prepare(`INSERT INTO standing_deals (id, post_id, payer_pubkey, payee_pubkey, beans_per_period_c, period_unit, starts_at, max_periods, phase,
+                    periods_done, next_due_at, auth_signer, auth_signature, auth_payload) VALUES (?, ?, ?, ?, ?, 'week', ?, NULL, 'paid', 1, ?, ?, 'sig', ?)`)
+                    .run(sdId, id, m, seller, a.price, startsAt, new Date(now - 60_000).toISOString(), m, payload);
+                const want = oracle(s, a.held, a.price).code;
+                const cell = `a later period of a standing deal · ${s.name} · ${a.name}`;
+                if (cu && want !== 'ok') assert(cu.spendCheck(m, a.price).code === want, `${cell}: spendCheck says ${want} [${cu.spendCheck(m, a.price).code}]`);
+                const before = held(m);
+                se.runStandingDeals(now);
+                const row = db.prepare('SELECT phase, periods_done FROM standing_deals WHERE id = ?').get(sdId) as { phase: string; periods_done: number };
+                if (want === 'ok') {
+                    assert(row.phase === 'paid' && row.periods_done === 2 && held(m) === before - a.price, `${cell}: paid [${row.phase} ${row.periods_done}, ${before} → ${held(m)}]`);
+                } else {
+                    assert(row.phase === 'short' && row.periods_done === 1, `${cell}: short (${want}) [${row.phase} ${row.periods_done}]`);
+                    assert(held(m) === before, `${cell}: no Bean moves on a refusal`);
+                }
+            },
+        },
+        {
+            name: 'pay a first bill', spends: true,
+            run: (s, a) => {
+                // A bill from someone they never dealt with is paid from Beans held only, in every state (DESIGN-bills §4.2):
+                // never credit, so a waiting gift never comes into it.
+                if (a.price === 0) return; // a bill is for one Bean or more
+                const m = memberIn(s, a.held, 'first bill');
+                const biller = counter();
+                const billId = `bill-first-${seq++}-${crypto.randomBytes(4).toString('hex')}`;
+                se.sendBill(biller, { id: billId, to: m, amount_c: a.price, whatFor: 'Mowing the verge' });
+                const before = held(m);
+                const r = attempt(() => se.payBill(m, billId));
+                const cell = `pay a first bill · ${s.name} · ${a.name}`;
+                const okWant = a.held >= a.price;
+                assert(r.ok === okWant, `${cell}: ${okWant ? 'paid from Beans held' : 'refused: never credit'} [${r.ok ? 'paid' : String((r as any).error?.message).slice(0, 90)}]`);
+                if (!r.ok) {
+                    assert(/^bill_(first_bill|nothing)$/.test(String((r as any).error?.code)), `${cell}: the first bill's own refusal [${(r as any).error?.code}]`);
+                    assert(held(m) === before, `${cell}: no Bean moves on a refusal`);
+                }
+            },
+        },
+        {
+            name: 'pay a later bill', spends: true,
+            run: (s, a) => {
+                // A bill from someone they have dealt with may go on credit: the one rule, its gift_waiting as the bill's own
+                // code (bill_gift_waiting) with the same sentence and the gift beside it, run here, not read from the source.
+                if (a.price === 0) return;
+                const m = memberIn(s, a.held, 'later bill');
+                const biller = counter();
+                db.prepare(`INSERT INTO marketplace_transactions (id, post_id, buyer_pubkey, seller_pubkey, amount_c, status, created_at, completed_at)
+                            VALUES (?, ?, ?, ?, ?, 'completed', strftime('%Y-%m-%dT%H:%M:%fZ','now'), strftime('%Y-%m-%dT%H:%M:%fZ','now'))`)
+                    .run(crypto.randomUUID(), makers.post(biller, 'offer'), m, biller, hc(10));
+                const billId = `bill-later-${seq++}-${crypto.randomBytes(4).toString('hex')}`;
+                se.sendBill(biller, { id: billId, to: m, amount_c: a.price, whatFor: 'Mowing the verge' });
+                const want = oracle(s, a.held, a.price).code;
+                const cell = `pay a later bill · ${s.name} · ${a.name}`;
+                if (cu && want !== 'ok') assert(cu.spendCheck(m, a.price).code === want, `${cell}: spendCheck says ${want} [${cu.spendCheck(m, a.price).code}]`);
+                const before = held(m);
+                const r = attempt(() => se.payBill(m, billId));
+                if (want === 'ok') { assert(r.ok, `${cell}: paid [${r.ok ? 'ok' : String((r as any).error?.message).slice(0, 90)}]`); return; }
+                assert(!r.ok, `${cell}: refused (${want})`);
+                if (r.ok) return;
+                const e = (r as any).error;
+                if (want === 'gift_waiting') {
+                    assert(e?.code === 'bill_gift_waiting' && giftSentence.test(String(e?.message)) && e?.gift?.held_c === GIFT && e?.gift?.open === false,
+                        `${cell}: bill_gift_waiting, the gift's sentence, the gift beside it [${e?.code} ${String(e?.message).slice(0, 90)}]`);
+                } else {
+                    assert(/^bill_(open_line|nothing)$/.test(String(e?.code)), `${cell}: the bill's own refusal for ${want} [${e?.code}]`);
+                }
+                assert(held(m) === before, `${cell}: no Bean moves on a refusal`);
+            },
+        },
+        {
+            name: 'buy from another community', spends: true,
+            run: (s, a) => {
+                // The member's own escrow for a purchase on a linked community (step 1 of the settlement): the price and the
+                // cross-community fee, held to the one rule; its gift_waiting carries the gift beside the sentence.
+                if (a.price === 0) return; // a purchase of nothing is no purchase
+                const m = memberIn(s, a.held, 'cross-community');
+                const total = a.price + xc.crossNodeFee(a.price);
+                const want = oracle(s, a.held, total).code;
+                const cell = `buy from another community · ${s.name} · ${a.name}`;
+                if (cu && want !== 'ok') assert(cu.spendCheck(m, total).code === want, `${cell}: spendCheck says ${want} [${cu.spendCheck(m, total).code}]`);
+                const before = held(m);
+                const r = attempt(() => xc.beginOutboundSettlement({ key: `xn-${crypto.randomUUID()}`, peerId: 'peer-riverside', buyerPublicKey: m, sellerPublicKey: 'riverside-seller', amount_c: a.price }));
+                if (want === 'ok') {
+                    assert(r.ok && held(m) === before - total, `${cell}: held in escrow, price and fee [${r.ok ? `${before} → ${held(m)}` : String((r as any).error?.message).slice(0, 90)}]`);
+                    return;
+                }
+                assert(!r.ok, `${cell}: refused (${want})`);
+                if (r.ok) return;
+                const e = (r as any).error;
+                if (want === 'gift_waiting') {
+                    assert(e?.reason === 'gift_waiting' && giftSentence.test(String(e?.message)) && e?.gift?.held_c === GIFT, `${cell}: gift_waiting, the gift's sentence, the gift beside it [${e?.reason} ${String(e?.message).slice(0, 90)}]`);
+                } else {
+                    assert(e?.reason === 'insufficient_credit', `${cell}: not enough credit (${want}) [${e?.reason}]`);
+                }
+                assert(held(m) === before, `${cell}: no Bean moves on a refusal`);
+            },
+        },
+        {
+            name: 'buy for an enterprise', spends: true,
+            run: (s, a) => {
+                // A keeper in any state buys for an enterprise they keep: the enterprise pays, and the keeper's own Beans and
+                // gift never move (DESIGN §2.3). An enterprise with nothing held and no Offer of its own is refused by its own
+                // line, and still nothing of the keeper's moves.
+                const keeper = memberIn(s, a.held, 'keeper');
+                const { publicKey: ent } = se.createTreasury(`Stall ${seq++}`, 'data:image/png;base64,iVBORw0KGgo=', 0);
+                se.adminAssignTreasuryOperator(ent, keeper);
+                const cell = `buy for an enterprise · ${s.name} · ${a.name}`;
+                const keeperBefore = held(keeper);
+                setHeld(ent, hc(200));
+                const { id } = sellerOffer(a.price);
+                const r = attempt(() => se.acceptPost(id, ent, undefined, { authSigner: keeper }));
+                assert(r.ok && held(ent) === hc(200) - a.price, `${cell}: the enterprise pays from what it holds [${r.ok ? held(ent) : String((r as any).error?.message).slice(0, 90)}]`);
+                assert(held(keeper) === keeperBefore, `${cell}: the keeper's own Beans and gift never move [${keeperBefore} → ${held(keeper)}]`);
+                if (a.price === 0) return;
+                setHeld(ent, 0);
+                const { id: again } = sellerOffer(a.price);
+                const no = attempt(() => se.acceptPost(again, ent, undefined, { authSigner: keeper }));
+                const said = no.ok ? 'went' : String((no as any).error?.message);
+                assert(!no.ok && !/GIFT_WAITING|are waiting|earned by trading/.test(said),
+                    `${cell}: with nothing held and no line, the enterprise's own refusal, never the keeper's gift [${said.slice(0, 90)}]`);
+                assert(held(keeper) === keeperBefore && held(ent) === 0, `${cell}: and nothing of the keeper's moves`);
             },
         },
         {

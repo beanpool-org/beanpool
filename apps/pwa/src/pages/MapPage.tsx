@@ -496,7 +496,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     //     not for a group. Otherwise it stays kept, untouched (words, photos, topic), outside the form (`keptAside`), and
     //     comes back on the next plain + or the next visit. An event or a poll never takes its words. Only if the member
     //     writes an Offer or a Need of their own in that form does it take the kept post's place (one kept post, as the
-    //     phone keeps one draft: there Start fresh honours the type just chosen, new-listing.tsx:551-552; the web doesn't ask).
+    //     phone keeps one draft: there Start fresh honours the type just chosen, new-listing.tsx:555-556; the web doesn't ask).
     //  B. When the kept post does go back in, its topic stays with it through every door: a door lets a topic go only when
     //     the form doesn't hold the kept post (`formKept`).
     //  C. The Offer posted from the gift's ideas over a Need set aside is never linked to the topic: the topic goes with the
@@ -545,17 +545,21 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         blankOverNeed();
         setNewPostPhotoHint(null);
     }
-    /** A plain door (the page's +, `map-post`): a kept post waiting outside the form comes back, unless the form holds words. */
-    function keptBack() {
-        if (!keptAside.current || !identity?.publicKey) return;
+    /**
+     * A door that would take it (A: no kind or its own, no group) on a page already open: a kept post waiting outside the form
+     * comes back, as it would as the page mounts, unless the form holds words of the member's.
+     */
+    function keptBack(kind?: string, group?: string) {
+        if (!keptAside.current || !identity?.publicKey || group) return;
         if (keptPostHasWords({ title: newPostTitle, description: newPostDescription, photos: newPostPhotos })) return;
         const kept = readComposerPost(identity.publicKey);
+        if (kept && kind && kind !== kept.type) return;
         keptAside.current = false;
         if (kept) putKeptIn(kept);
     }
     /** A door opens the composer, asking for `kind` (or none) and for `group` (or none): A and B above. */
     function doorMeetsKeptPost(kind?: 'offer' | 'need' | 'event' | 'poll', group?: string) {
-        if (!kind && !group) keptBack();
+        keptBack(kind, group);
         const held = formKept.current;
         if (held && (group || (kind && kind !== held))) setKeptAside();
         if (!formKept.current) draftTopicRef.current = null;

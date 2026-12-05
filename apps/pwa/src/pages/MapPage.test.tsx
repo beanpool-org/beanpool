@@ -3743,6 +3743,43 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
                 }
                 forumLinks.link = null;
             });
+
+            // The same rule on a page already open (a door can fire with the Map up: the ideas' Something else is map-post-offer).
+            it('on a page already open: left out by an event, a kept Offer stays out for a Need door and comes back for an Offer door', async () => {
+                vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(false) as any);
+                vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+                keepComposerPost(mockIdentity.publicKey, KEPT['an Offer']!);
+                const before = keptNow();
+                let openDoor: (kind: 'offer' | 'need' | 'event') => void = () => {};
+                function OpenPage() {
+                    const [kind, setKind] = React.useState<'offer' | 'need' | 'event' | null>('event');
+                    openDoor = setKind;
+                    return <MapPage identity={mockIdentity} onNavigate={vi.fn()} openNewPost={!!kind} initialPostType={kind ?? undefined} onOpenNewPostHandled={() => setKind(null)} />;
+                }
+                let view: ReturnType<typeof render> | undefined;
+                await act(async () => { view = render(<OpenPage />); });
+                const through = async (kind: 'offer' | 'need' | null) => {
+                    if (kind) await act(async () => { openDoor(kind); });
+                    const panel = await view!.findByTestId('map-new-post-panel');
+                    await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+                    return panel;
+                };
+                let panel = await through(null);
+                expect(within(panel).getByRole('button', { name: 'Event' })).toHaveAttribute('aria-pressed', 'true');
+                expect(within(panel).queryByDisplayValue('Spare jars')).toBeNull();
+                await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Close new post' })); });
+                panel = await through('need');
+                expect(within(panel).getByRole('button', { name: '🟠 Need' })).toHaveAttribute('aria-pressed', 'true');
+                expect(within(panel).queryByDisplayValue('Spare jars')).toBeNull();
+                expect(within(panel).queryByTestId('composer-resumed')).toBeNull();
+                await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Close new post' })); });
+                await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                expect(keptNow(), 'left out twice: unchanged').toEqual(before);
+                panel = await through('offer');
+                expect(within(panel).getByRole('button', { name: '🟢 Offer' })).toHaveAttribute('aria-pressed', 'true');
+                expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Spare jars');
+                expect(within(panel).getByTestId('composer-resumed')).toHaveTextContent('Unfinished post');
+            });
         });
     });
 

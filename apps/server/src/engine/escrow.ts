@@ -394,33 +394,13 @@ export const PAYEE_CANT_TAKE_ON_ERROR = word('This member can’t take this on r
  * code holds their key, or a report's suspension from before the pause), and not paused ('disabled') or removed ('pruned').
  * Before, a helper who asked while active and was suspended or paused after had Beans held for them by the author's yes
  * (requestHoldChecks asked about the author and the payer, never the payee), and a suspended seller's Offer could be taken up.
- * Only a new deal: a release and a ruling still pay them, as they close what was agreed before; a standing deal's next period
- * asks assertScheduledPayee instead.
+ * Only a new deal: a release and a ruling still pay them, as they close what was agreed before. A standing deal's next
+ * period still pays a suspended one (today the old key a re-key code holds, which the key move then carries on with), and
+ * ends for a paused or removed one (assertAccountOpen, the same check on an Offer and on a Need: requestHoldChecks).
  */
 function assertPayeeMayTakeOn(payee: string): void {
     const row = db.prepare('SELECT status FROM members WHERE public_key = ?').get(payee) as { status?: string } | undefined;
     if (row?.status === 'suspended' || row?.status === 'disabled' || row?.status === 'pruned') throw new Error(PAYEE_CANT_TAKE_ON_ERROR);
-}
-
-/**
- * A standing deal's next period, at its payee: the one check, on an Offer and on a Need alike (requestHoldChecks and
- * offerHoldChecks, `scheduled`; Marty, 6 Dec 2026, from the #3427 review). Before, a Need's period read no payee status at
- * all, so a helper paused or removed after the first period was paid every period after; an Offer's ended at
- * assertAccountOpen. Now a period holds and pays nothing to a payee whose account is paused ('disabled'), removed
- * ('pruned') or wound up, on either side, and the refusal ends the standing deal (standing-deals.ts endReasonOf:
- * 'account_closed', the same notice to both). A 'suspended' payee (a report's suspension from before the pause, or the old
- * key a re-key code holds) is passed over for this period only (isPayeeAwayRefusal): nothing moves, and the deal carries
- * on to its next period, as #3427 refused them a new deal and left them their old ones.
- */
-function assertScheduledPayee(payee: string): void {
-    assertAccountOpen(payee);
-    const row = db.prepare('SELECT status FROM members WHERE public_key = ?').get(payee) as { status?: string } | undefined;
-    if (row?.status === 'suspended') throw Object.assign(new Error(PAYEE_CANT_TAKE_ON_ERROR), { payeeAway: true });
-}
-
-/** A scheduled period refused because its payee is suspended (assertScheduledPayee): passed over, the deal carries on. */
-export function isPayeeAwayRefusal(e: unknown): boolean {
-    return !!(e && typeof e === 'object' && (e as any).payeeAway === true);
 }
 
 export function requestPost(
@@ -904,9 +884,13 @@ export function requestHoldChecks(
         throw Object.assign(new Error(standingLines.keeperPayee()), { status: 403, statusCode: 403, code: 'standing_keeper' });
     }
     const parties: HoldParties = { payer: row.buyer_pubkey, payee: row.seller_pubkey, isEnterprisePayer, isPayeeKeeper };
-    // A standing deal's next period, at its payee (the helper): after every refusal that means it can't go on, before the
-    // funding, so a period passed over for a suspended helper never reads as the payer being short.
-    if (opts.scheduled) assertScheduledPayee(parties.payee);
+    // A standing deal's next period, at its payee (the helper), as an Offer's seller is checked at the top of offerHoldChecks
+    // (6 Dec 2026, from the #3427 deciding review): it holds and pays nothing to a helper whose account is paused ('disabled'),
+    // removed ('pruned') or wound up, and the refusal ends the deal 'account_closed' with the Offer's notice
+    // (standing-deals.ts payNext, endReasonOf). Before, a Need's period read no payee status at all, so a helper paused or
+    // removed after the first period was paid every period after. Before the funding, so a payer who is short as well never
+    // reads as short: the deal can't go on either way. A suspended helper is paid, as before.
+    if (opts.scheduled) assertAccountOpen(parties.payee);
 
     // A standing deal's period lowered to 0 (DESIGN-getting-paid-fable §5) moves nothing, so there is nothing to fund.
     if (!(opts.scheduled && row.amount_c === 0)) {
@@ -1117,7 +1101,7 @@ export function offerHoldChecks(
     if (post.lendable) throw lendAskFirst();
     assertAccountOpen(post.authorPublicKey);
     // A take-up (the one-step buy, Pay now, an enterprise's take-up, a standing deal's start) is the buyer's yes: it holds or
-    // pays nothing for a suspended seller. A standing deal's next period is not a new yes: assertScheduledPayee, below.
+    // pays nothing for a suspended seller. A standing deal's next period is not a new yes, and pays them as agreed.
     if (!opts.scheduled) assertPayeeMayTakeOn(post.authorPublicKey);
     const authorMember = db.prepare('SELECT is_treasury, paused, status FROM members WHERE public_key=?').get(post.authorPublicKey) as any;
     if (authorMember?.is_treasury) {
@@ -1210,8 +1194,6 @@ export function offerHoldChecks(
         throw Object.assign(new Error(standingLines.keeperPayee()), { status: 403, statusCode: 403, code: 'standing_keeper' });
     }
     const parties: HoldParties = { payer: buyerPublicKey, payee: post.authorPublicKey, isEnterprisePayer, isPayeeKeeper };
-    // A standing deal's next period, at its payee (the seller), as on a Need: the same place, the same check.
-    if (opts.scheduled) assertScheduledPayee(parties.payee);
 
     // A standing deal's period lowered to 0 (DESIGN-getting-paid-fable §5) moves nothing, so there is nothing to fund.
     if (!(opts.scheduled && finalCredits === 0)) {

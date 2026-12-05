@@ -3,23 +3,24 @@
  *
  * THE RULE, one invariant on both sides: a scheduled period never holds or pays Beans to a payee whose account is paused
  * ('disabled') or removed ('pruned'); the standing deal ends, 'account_closed', with the same notice on a Need as on an
- * Offer. A 'suspended' payee is passed over for that period only: nothing moves, the deal carries on, and its next period
- * pays them once they are no longer suspended. The payer's own status is checked as it was, and stays so: paused or removed
- * ends it; a 'suspended' payer's period is refused by the transfer itself (state-engine assertMemberActive, "Account is
- * suspended or disabled"), rolled back with nothing moved, and tried again on the next tick.
+ * Offer. A 'suspended' payee is paid as agreed, as before: today only a re-key code writes 'suspended' (the old key it holds
+ * while an admin helps a member back in), and the key move then carries the account and the deal on to the new key. The
+ * payer's own status is checked as it was, and stays so: paused or removed ends it; a 'suspended' payer's period is refused
+ * by the transfer itself (state-engine assertMemberActive, "Account is suspended or disabled"), rolled back with nothing
+ * moved, and tried again on the next tick.
  *
  * Before: a Need's period read no payee status at all (escrow.ts requestHoldChecks skipped the payee when `scheduled`), so a
  * helper paused or removed after the first week was paid every week after; on an Offer the same case already ended the deal
- * 'account_closed'. A suspended payee was paid on both sides.
+ * 'account_closed'.
  *
  * THE TABLE: payer state × payee state (active, suspended, disabled, pruned) × side (Offer, Need), 32 standing deals, each
  * started with both active, its first week paid, then the states set and the tick run at the second week's start. Each
  * asserts whether the week was paid (its row, both balances), the phase and the end code, the notices both get, that an
  * ended Need's notices are word for word an ended Offer's, and that the ledger audit stays at 0 drift with the node's total 0.
- * A passed-over week is then followed by the third, paid once the payee is active again.
  *
  * Then the reviewer's case as it happens: a Need's standing deal, the helper paused through the real pause after week 1;
- * week 2 holds nothing and the deal ends 'account_closed'.
+ * week 2 holds nothing and the deal ends 'account_closed'. And a payee whose old key a re-key code holds, on each side:
+ * week 2 is paid to the held key, the key move carries the Beans and the deal to the new key, and week 3 is paid there.
  *
  * Over real HTTP with real signatures for the starts; the node's minute tick as the main server runs it, with a pinned `now`.
  *
@@ -160,11 +161,10 @@ async function startDeal(side: Side, payer: Id, payee: Id, title: string): Promi
 }
 
 const closed = (s: State) => s === 'disabled' || s === 'pruned';
-type Outcome = 'paid' | 'passed over' | 'ended account_closed' | 'payer refused';
-/** The rule: what a week does for these two states. */
+type Outcome = 'paid' | 'ended account_closed' | 'payer refused';
+/** The rule: what a week does for these two states. A suspended payee is paid, as before. */
 function expected(payerState: State, payeeState: State): Outcome {
     if (closed(payerState) || closed(payeeState)) return 'ended account_closed';
-    if (payeeState === 'suspended') return 'passed over';
     // As before this change: the transfer refuses a suspended payer, nothing moves, and the next tick tries again.
     if (payerState === 'suspended') return 'payer refused';
     return 'paid';
@@ -208,6 +208,8 @@ async function main(): Promise<void> {
                     assert(sd.phase === 'paid' && sd.ended_reason === null && rows.length === 2 && rows[1].period_no === 2 && moved.pays === 1
                         && moved.payer === -hc(WEEK_BEANS) && moved.payee === share && moved.commons === feeOf(hc(WEEK_BEANS)),
                         `${cell}: week 2 is paid, as agreed ${at}`);
+                    const ends = [...keptAbout(payer.pk, deal.id), ...keptAbout(payee.pk, deal.id)].filter(n => n.startsWith('standing_ended/'));
+                    assert(ends.length === 0, `${cell}: nothing ends, and nobody is told it did (${JSON.stringify(ends)})`);
                 } else {
                     assert(rows.length === 1 && moved.pays === 0 && moved.payer === 0 && moved.payee === 0 && moved.commons === 0,
                         `${cell}: week 2 holds and pays nothing ${at}`);
@@ -223,26 +225,6 @@ async function main(): Promise<void> {
                 }
                 if (want === 'payer refused') {
                     assert(sd.phase === 'paid' && sd.ended_reason === null && sd.periods_done === 1, `${cell}: the payer's week is refused and tried again, as before ${at}`);
-                }
-                if (want === 'passed over') {
-                    assert(sd.phase === 'paid' && sd.ended_reason === null && sd.periods_done === 2 && sd.short_since === null && sd.next_due_at === periodEnd(deal.startsAt, 'week', 2),
-                        `${cell}: week 2 is passed over and the deal carries on, the next due at week 3's start ${at}`);
-                    assert(keptAbout(payer.pk, deal.id).length === 0 && keptAbout(payee.pk, deal.id).length === 0, `${cell}: nobody is told of a week passed over (nothing moved)`);
-                    // Only that week: the payee is active again, and week 3 is as it would be with them active (paid, or the
-                    // suspended payer's refusal as before).
-                    db.prepare(`UPDATE members SET status = 'active' WHERE public_key = ?`).run(payee.pk);
-                    const payeeBefore3 = bal(payee.pk);
-                    tick(Date.parse(periodEnd(deal.startsAt, 'week', 2)) + 1000);
-                    const sd3 = standingRow(deal.id);
-                    const rows3 = periodRows(deal.id);
-                    const at3 = `(${sd3.phase}, ${sd3.periods_done} done, rows ${rows3.map(r => r.period_no).join(',')}, +${bal(payee.pk) - payeeBefore3})`;
-                    if (expected(payerState, 'active') === 'paid') {
-                        assert(sd3.phase === 'paid' && sd3.periods_done === 3 && rows3.length === 2 && rows3[1].period_no === 3 && bal(payee.pk) - payeeBefore3 === share,
-                            `${cell}: once active again the payee is paid week 3 ${at3}`);
-                    } else {
-                        assert(sd3.phase === 'paid' && sd3.ended_reason === null && sd3.periods_done === 2 && rows3.length === 1 && bal(payee.pk) === payeeBefore3,
-                            `${cell}: week 3 meets the suspended payer's refusal, as before; the deal still runs ${at3}`);
-                    }
                 }
                 assertConserved(cell);
             }
@@ -284,6 +266,40 @@ async function main(): Promise<void> {
         tick(Date.parse(periodEnd(deal.startsAt, 'week', 2)) + 1000);
         assert(periodRows(deal.id).length === 1 && bal(nan.pk) === nanBefore && bal(hal.pk) === halBefore, 'week 3 moves nothing either: the deal has ended');
         assertConserved('after the paused helper');
+    }
+
+    // ── A payee whose old key a re-key code holds (the one way 'suspended' is written today) ──────────────────────────────
+    console.log('── A payee re-keying after a lost phone ──');
+    const { issueRekeyCode, completeRekey } = await import('./engine/member-wizards.js');
+    for (const side of ['Offer', 'Need'] as Side[]) {
+        const payer = makeMember('Ivy', 200);
+        const payee = makeMember('Joe', 0);
+        const kd = await startDeal(side, payer, payee, `Weekly Mending ${side}`);
+        assert(!!kd && periodRows(kd.id).length === 1 && bal(payee.pk) === share, `${side}, re-key: week 1 is paid to the payee`);
+        if (!kd) continue;
+        // An admin makes the payee a re-key code: the old key is held 'suspended' until the new phone claims it.
+        const code = issueRekeyCode(payee.pk, 'owner:password').code;
+        const held = (db.prepare('SELECT status FROM members WHERE public_key = ?').get(payee.pk) as { status: string }).status;
+        assert(held === 'suspended', `${side}, re-key: the code holds the old key 'suspended' (${held})`);
+        const payerBefore = bal(payer.pk);
+        tick(Date.parse(periodEnd(kd.startsAt, 'week', 1)) + 1000);
+        const sd2 = standingRow(kd.id);
+        const rows2 = periodRows(kd.id);
+        assert(sd2.phase === 'paid' && sd2.ended_reason === null && rows2.length === 2 && rows2[1].period_no === 2 && bal(payee.pk) === 2 * share
+            && payerBefore - bal(payer.pk) === hc(WEEK_BEANS),
+            `${side}, re-key: week 2 is paid to the held key, as agreed (${sd2.phase}/${sd2.ended_reason ?? '-'}, ${rows2.length} rows, payee ${bal(payee.pk)})`);
+        // The new phone claims the code: the account and the standing deal move to the new key.
+        const fresh = crypto.generateKeyPairSync('ed25519');
+        const freshPk = (fresh.publicKey.export({ type: 'spki', format: 'der' }) as Buffer).subarray(-32).toString('hex');
+        completeRekey(payee.pk, freshPk, code, 'owner:password');
+        assert(standingRow(kd.id).payee_pubkey === freshPk && bal(freshPk) === 2 * share,
+            `${side}, re-key: the Beans and the standing deal move to the new key (${bal(freshPk)})`);
+        tick(Date.parse(periodEnd(kd.startsAt, 'week', 2)) + 1000);
+        const sd3 = standingRow(kd.id);
+        const rows3 = periodRows(kd.id);
+        assert(sd3.phase === 'paid' && sd3.periods_done === 3 && rows3.length === 3 && rows3[2].seller_pubkey === freshPk && bal(freshPk) === 3 * share,
+            `${side}, re-key: week 3 is paid to the new key (${sd3.phase}, ${sd3.periods_done} done, ${bal(freshPk)})`);
+        assertConserved(`${side}, after the re-key`);
     }
 
     assertConserved('at the end');

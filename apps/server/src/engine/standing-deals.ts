@@ -56,7 +56,7 @@ import { marketplacePostOutOfSight } from './post-sight.js';
 import { audienceRefusal } from './member-signature.js';
 import { audienceStanding, isLocalNetworkHost, normalizeAddress } from './own-addresses.js';
 import {
-    afterRelease, afterZeroPeriod, assertBuyerMayTrade, isPayeeAwayRefusal, isShortRefusal, offerHoldChecks, payStandingPeriod, requestHoldChecks, type EscrowCallbacks,
+    afterRelease, afterZeroPeriod, assertBuyerMayTrade, isShortRefusal, offerHoldChecks, payStandingPeriod, requestHoldChecks, type EscrowCallbacks,
     type HoldParties,
 } from './escrow.js';
 
@@ -575,7 +575,6 @@ function payNext(hooks: StandingHooks, sd: StandingRow, now: number, via: 'tick'
     } catch (e: any) {
         if (via === 'hook') return 'skipped';
         if (isShortRefusal(e)) return markShort(hooks, sd, now);
-        if (isPayeeAwayRefusal(e)) return passOver(sd, now);
         console.warn(`[Standing] Standing deal ${sd.id} can't carry on: ${e?.message || e}`);
         return endFromTick(hooks, sd, endReasonOf(sd), standingLines.cantRun);
     }
@@ -637,30 +636,6 @@ function payNext(hooks: StandingHooks, sd: StandingRow, now: number, via: 'tick'
     if (covered && amount > 0) chatLine(hooks, sd, standingLines.chatCovered(sd.period_unit, nameOf(sd.payer_pubkey), amount, title, nameOf(sd.payee_pubkey)));
     tellStanding(hooks, told);
     return 'paid';
-}
-
-/**
- * The payee is suspended at this period's start (escrow isPayeeAwayRefusal; Marty, 6 Dec 2026): this period is passed over.
- * Nothing is held, paid or owed for it, no row is made, and the standing deal carries on: its next period is paid at its
- * start as ever, to the payee once they are no longer suspended. The period counts as one of those the payer signed for, so
- * the deal never runs past the count or the dates its payer signed (periods_done counts the periods passed, paid or passed
- * over). A short one is short no more: nothing is due for this period. An ask still open about it lapses with it. Nobody is
- * told: no Beans moved, and the next period says the rest.
- */
-function passOver(sd: StandingRow, now: number): 'skipped' {
-    const due = duePeriodOf(sd);
-    const at = new Date(now).toISOString();
-    let passed = false;
-    db.transaction(() => {
-        const moved = db.prepare(`UPDATE standing_deals SET phase = 'paid', periods_done = periods_done + 1, short_since = NULL, next_due_at = ?
-                                  WHERE id = ? AND phase = ? AND periods_done = ?`).run(due.periodEndsAt, sd.id, sd.phase, sd.periods_done);
-        if (moved.changes !== 1) return;
-        passed = true;
-        db.prepare(`UPDATE standing_period_changes SET state = 'lapsed', answered_at = ? WHERE standing_id = ? AND period_no = ? AND state = 'asked'`)
-            .run(at, sd.id, due.n);
-    })();
-    if (passed) console.warn(`[Standing] Standing deal ${sd.id}: its payee is suspended, so period ${due.n} is passed over and nothing moves`);
-    return 'skipped';
 }
 
 /**

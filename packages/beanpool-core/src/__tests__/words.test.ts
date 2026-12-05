@@ -9,8 +9,10 @@
  * WHICH CLDR (Marty, 5 Dec 2026: "skip where they differ"). The tables were checked against CHECKED_CLDR below, the CLDR of
  * the Node that CI runs. A Node with another CLDR (a newer Homebrew Node on a Mac: Node 26.14 carries CLDR 49, which first
  * differs from these tables in vi's plural for 0, fa's month name before a year and hi's comma in a date) SKIPS the ICU
- * comparisons and prints one note saying so; every hand-written pin still runs, and so do the capitals checks (they
- * compare with ICU's casing, not CLDR's tables).
+ * comparisons and prints one note saying so. A test made only of ICU comparisons (itICU) skips whole, with the two
+ * checks inside its loops (PLURAL_CATEGORIES holds each language's forms; digits stay null); in a test that also holds
+ * hand-written pins only the ICU loop skips and the pins still run. The capitals checks run on any Node (they compare
+ * with ICU's casing, not CLDR's tables).
  * CI never skips: there the ICU comparisons run whatever its Node's CLDR is, so they keep failing on purpose if a new
  * CI Node disagrees with the tables, as they always have.
  *

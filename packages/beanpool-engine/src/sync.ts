@@ -572,6 +572,8 @@ export interface SyncCommunitySettings {
         contact_copies?: string | null;
         /** The owners' welcome for new members, plain text, or null for none, the default (apps/server config/community-welcome.ts). */
         community_welcome?: string | null;
+        /** The owners' last reminder about credit waiting on a first Offer, `{ at, by, count }` as JSON text, or null for none (apps/server engine/gift-reminder.ts). */
+        gift_reminder?: string | null;
     };
     /** Fields of the `node_config` row's object: the service area and the directory's switches. */
     directory: {

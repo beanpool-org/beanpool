@@ -26,6 +26,8 @@ import { listingFields, publicListingFields, setPromiseTicks } from '../engine/d
 import { getConfiguredSwitches } from '../config/node-profile.js';
 import { getDoor } from '../config/door.js';
 import { HealthError, healthSummary, readHealthAccessLog, setHealthSettings } from '../engine/community-health.js';
+import { GiftReminderError, remindGiftWaiting } from '../engine/gift-reminder.js';
+import { StandbyLedgerError } from '../config/node-role.js';
 import { KnownFloorError, knownFloorSettings, knownFloorExceptions, readKnownFloorLog, setKnownFloorException, knownFloorForMember } from '../config/known-floor.js';
 import { isDirectoryPushInterval, MAX_DIRECTORY_PUSH_INTERVAL_HOURS } from '../config/community-settings.js';
 import { readShape } from '../config/community-shape.js';
@@ -362,6 +364,32 @@ router.get('/api/local/admin/community-health', async (ctx) => {
     if (!requireAdminRole(ctx, ['owner', 'admin'], 'Only an owner or admin of this community can open Community health.')) return;
     ctx.set('Cache-Control', 'no-store');
     ctx.body = { ...healthSummary(), log: readHealthAccessLog(100, 'balance'), tradeLog: readHealthAccessLog(100, 'trades') };
+});
+
+// The owners' reminder about credit waiting on a first Offer (engine/gift-reminder.ts; credit unlock FO5, D4): one notice to
+// each member whose gift waits and wasn't given in the last 30 days, at most once in 30 days for the whole community. An
+// owner's own key session only: requireAdminRole(['owner']) refuses an admin, a moderator and every automation token (an AI
+// assistant's never reaches here), a phone hand-off asks its unlock again, and the engine refuses any key that is not an
+// owner's now. Counts only come back. Told live and as a push once its transaction has committed.
+router.post('/api/local/admin/community-health/remind', async (ctx) => {
+    if (!(await checkAdminAuth(ctx as any))) return;
+    if (!requireAdminRole(ctx, ['owner'], 'Only an owner of this community can send this reminder.')) return;
+    const actor = ownKeySessionActor(ctx);
+    if (!actor) {
+        ctx.status = 403;
+        ctx.body = { error: 'Sign in with your own key to send this reminder.', code: 'key_session_only' };
+        return;
+    }
+    ctx.set('Cache-Control', 'no-store');
+    try {
+        const { answer, notices } = remindGiftWaiting(actor);
+        for (const n of notices) tellVoucherNotice(n, { broadcast, dispatchPushNotification });
+        ctx.body = answer;
+    } catch (e) {
+        if (!(e instanceof GiftReminderError) && !(e instanceof StandbyLedgerError)) throw e;
+        ctx.status = e.status;
+        ctx.body = { error: e.message, code: e.code, ...(e instanceof GiftReminderError ? e.extra : {}) };
+    }
 });
 
 // Where the 🏘️ Local community sheet's Start a community leads (config/start-community.ts). Owner only: it is the

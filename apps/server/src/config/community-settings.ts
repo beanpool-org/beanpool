@@ -13,7 +13,7 @@
  *   over, it could lock the owners out of the Settings they need right then.
  * - node_config rows: the accepted audit baseline and its note, the pricing guide's source and seasonality, the snapshot
  *   schedule, the door (who may invite, config/door.ts), whether a confirmation against the names list needs two
- *   admins (engine/names-list.ts), the listing promise's ticked lines and closing day (engine/directory-promise.ts), where members' copies go (config/recovery-copies.ts), when the rule on what the admins can see starts (config/balance-rule.ts), and the owners' welcome for new members (config/community-welcome.ts). The baseline travels only where the main server has one (every main server writes one at its first
+ *   admins (engine/names-list.ts), the listing promise's ticked lines and closing day (engine/directory-promise.ts), where members' copies go (config/recovery-copies.ts), when the rule on what the admins can see starts (config/balance-rule.ts), the owners' welcome for new members (config/community-welcome.ts), and when an owner last reminded members whose credit waits on a first Offer (engine/gift-reminder.ts: a standby that takes over allows no second reminder inside the 30 days). The baseline travels only where the main server has one (every main server writes one at its first
  *   boot): installing "none" would make the next audit accept whatever the ledger sums to, and hide a drift.
  * - The `node_config` row's object: the service area and the town or area its card names, the four directory switches and
  *   how often the directory is told.
@@ -52,6 +52,7 @@ import { upgradeLegacyShape, type ShapeUpgrade } from './community-shape-upgrade
 import { readRuleInstant } from './balance-rule.js';
 import { parseCoreLockRow } from './core-settings.js';
 import { isBudgetLevel, isMemberGiftSetting, isKeptCommunityWelcome } from '@beanpool/core';
+import { parseGiftReminder } from '../engine/gift-reminder.js';
 
 export type { SyncCommunitySettings };
 
@@ -67,6 +68,7 @@ export const COMMUNITY_NODE_CONFIG_KEYS = [
     'ledger_audit_baseline', 'ledger_audit_rebaseline_note', 'pricing_data_source', 'pricing_show_seasonality', 'autosnapshot_config', 'door',
     'names_two_admins', 'confirmation', 'known_floor', 'credit_cap', 'voucher_budget', 'member_gift', 'health_debt_line_pct', 'health_quiet_days', 'startCommunityUrl',
     'directory_promise', 'recovery_copies', 'balance_rule_from', 'removal_decider', 'core_settings_lock', 'contact_copies', 'community_welcome',
+    'gift_reminder',
 ] as const;
 
 /** Fields of the `node_config` row's object that are the community's. */
@@ -271,6 +273,9 @@ const NODE_CONFIG_CHECKS: Record<(typeof COMMUNITY_NODE_CONFIG_KEYS)[number], Ch
     // The owners' welcome for new members (config/community-welcome.ts): taken only as the main server keeps one, text core's
     // rule leaves as it is; anything else is left out, and this server keeps its own.
     community_welcome: orNull((v) => (isKeptCommunityWelcome(v) ? v : BAD)),
+    // The owners' last reminder about credit waiting on a first Offer (engine/gift-reminder.ts): `{ at, by, count }` as JSON
+    // text, or null for none. A take-over keeps it, so no second reminder goes inside the 30 days.
+    gift_reminder: orNull((v) => (parseGiftReminder(v) ? v as string : BAD)),
 };
 
 /**

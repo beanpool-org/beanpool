@@ -13,7 +13,7 @@ import {
     getCommunityInfo, getPublicCommunityInfo,
     generateInvite, redeemInvite, redeemOfflineTicket, checkInvite, getInviteTree, getInvitesByMember,
     adminGenerateInvite, getMemberTrustProfile, getTrustProfileForViewer,
-    hasListedOffer, hasLiveOffer, nodeRoleOf, listNodeRoles,
+    hasLiveOffer, nodeRoleOf, listNodeRoles,
     updateProfile, getProfile, getAllProfiles, isCallsignAvailable,
     getPublicCommunityHealthFor, publicFiguresShownTo, communityInfoShown,
     seedGenesisMember,
@@ -97,7 +97,8 @@ import { clientLimiterKey } from '../client-ip.js';
 import { doorRateLimit, rekeyStatusRateLimit } from '../auth-rate-limit.js';
 import { noteSecurityEvent, OWNER_ALERT_WORDS } from '../services/security-signal.js';
 import { requireAdminRole, type AdminRole } from '../admin-auth.js';
-import { avatarUrlOf, postRulesFor, word, CALLSIGN_LINK_CODE, notANameIn, notANameWords, enterpriseSendRefusal, type EnterpriseSendRefusal } from '@beanpool/core';
+import { avatarUrlOf, word, CALLSIGN_LINK_CODE, notANameIn, notANameWords, enterpriseSendRefusal, type EnterpriseSendRefusal } from '@beanpool/core';
+import { giftOf } from '../engine/credit-unlock.js';
 import { isPausedMember, revokeInvite, InviteRevokeError } from '../engine/invites.js';
 import { tellOwedWatcher } from '../services/directory-mirror.js';
 import { communityNameSaved } from '../services/directory-publisher.js';
@@ -1802,21 +1803,21 @@ router.get('/api/ledger/balance/:publicKey', async (ctx) => {
         return;
     }
     const trust = getMemberTrustProfile(publicKey);
-    const listedOffer = hasListedOffer(publicKey);
-    // Gate 1 holds only where Beans are on (engine/posts.ts createPost): a node without them blocks no Need.
-    const { offerFirst } = postRulesFor(getProfileSwitches().beans);
+    const balance = getBalance(publicKey);
+    const gift = giftOf(publicKey, balance);
     ctx.body = {
-        ...getBalance(publicKey),
+        ...balance,
         callsign: member.callsign,
         trustStats: trust.stats, // tradeCount, uniquePartners, ageDays
         grantedCredit: trust.grantedCredit,   // genesis/admin grants (separate lane, no vote weight)
         qualifiedValue: trust.qualifiedValue, // diversity-capped trade value behind the earned score
         avgRating: trust.avgRating,           // reputation multiplier inputs
         reviewCount: trust.reviewCount,
-        hasListedOffer: listedOffer,
-        // Gate 1: blocked from posting Needs / accepting Offers until an Offer is listed.
-        isBlockedFromTrading: offerFirst && !listedOffer,
-        // Gate 2 (offer covenant): must keep a LIVE Offer to spend into a negative balance.
+        // Credit someone gave them, and whether it is open (engine/credit-unlock.ts: one Offer shared, ever). No
+        // hasListedOffer or isBlockedFromTrading: the old "Offer first" block went (Marty, 5 Dec 2026, D1); an app in the
+        // stores reads a missing isBlockedFromTrading as "not blocked" and lets the node decide.
+        gift: { held_c: gift.held_c, open: gift.open },
+        // Earned credit (offer covenant): a LIVE Offer opens it, by the bands (D7).
         hasLiveOffer: hasLiveOffer(publicKey),
         // Who vouched for them and how much (engine/vouchers.ts; amend2 §6 `vouchedBy`): their own Ledger only, never a profile.
         vouchedBy: myVouching(publicKey).vouchedBy,

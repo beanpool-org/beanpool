@@ -117,15 +117,16 @@ export interface PostFormState {
 
 /**
  * What a post on the map's form needs first, from the node's Beans switch (@beanpool/core postRulesFor, as the node
- * decides it): every Offer and Need carries at least one photo. Where Beans are off (the global node) a Need waits for no Offer, and
- * no post waits for a profile photo. A node that says nothing yet: the local rules.
+ * decides it): every Offer and Need carries at least one photo. Where Beans are off (the global node) no post waits for a
+ * profile photo. A node that says nothing yet: the local rules. `blockedFromTrading` is an older node's
+ * isBlockedFromTrading: a node with the one credit rule sends none and decides a Need itself (Marty, 5 Dec 2026, D1).
  */
 export function postFormRules(
     features: NodeFeatures | null | undefined, postType: 'offer' | 'need', blockedFromTrading: boolean,
 ): { needBlocked: boolean; photoRequired: boolean; profilePhoto: boolean } {
     const rules = postRulesFor(beansOn(features));
     return {
-        needBlocked: rules.offerFirst && blockedFromTrading && postType === 'need',
+        needBlocked: beansOn(features) && blockedFromTrading && postType === 'need',
         photoRequired: postType !== 'need' || rules.needPhoto,
         profilePhoto: rules.profilePhoto,
     };

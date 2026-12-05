@@ -62,6 +62,7 @@ import { hasBlocked } from './member-blocks.js';
 import { requestNeeded } from './dm-requests.js';
 import { assertBuyerMayTrade, type EscrowCallbacks } from './escrow.js';
 import { moneyRequestOf, priorAnswer, recordAnswer } from './money-requests.js';
+import { giftWaitingLine, spendCheck, type BalanceRead } from './credit-unlock.js';
 
 const DAY_MS = 86_400_000;
 const iso = (ms: number) => new Date(ms).toISOString();
@@ -520,6 +521,12 @@ export function payBill(hooks: BillHooks, payer: string, billId: string, request
 
     const creditOpen = dealtWith(payer, bill.biller_pubkey);
     const read = hooks.getBalance(payer) as ReturnType<BillHooks['getBalance']> & { liveOffers?: number };
+    // The one credit rule (engine/credit-unlock.ts): where the credit line may pay this bill and sharing a first Offer
+    // would make it payable, the gift's own line (DESIGN-credit-unlock-offer-fable.md §2.2, §2.7).
+    if (creditOpen) {
+        const check = spendCheck(payer, bill.amount_c, read as BalanceRead);
+        if (check.code === 'gift_waiting') throw Object.assign(refuse(409, 'bill_gift_waiting', giftWaitingLine(check.gift)), { gift: check.gift });
+    }
     const until = new Date(Date.parse(bill.expires_at!)).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
     const line = billMoneyLine(bill.amount_c, { balance_c: read.balance_c, usableFloor_c: read.usableFloor_c, floor_c: read.floor_c, liveOffers: read.liveOffers ?? 0 },
         creditOpen, until);

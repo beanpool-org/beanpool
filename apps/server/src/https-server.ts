@@ -59,7 +59,7 @@ import {
     getCommunityInfo, addWsClient, removeWsClient, broadcast,
     generateInvite, redeemInvite, redeemOfflineTicket, checkInvite, getInviteTree, getInvitesByMember,
     adminGenerateInvite, getMemberTrustProfile, getTrustProfileForViewer,
-    hasListedOffer, hasLiveOffer,
+    hasLiveOffer,
     updateProfile, getProfile, getAllProfiles,
     createConversation, sendMessage, editMessage, getConversationsByMember, toggleMessageReaction,
     getConversationMessages,

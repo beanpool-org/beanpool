@@ -137,8 +137,8 @@ describe('the constants are hundredths (Q3: credit room too)', () => {
         expect(PROTOCOL_CONSTANTS.PER_COUNTERPARTY_VOLUME_CAP).toBe(50000);
         expect(KNOWN_FLOOR_DEFAULT).toBe(100000);
         expect(CREDIT_CAP_MAX).toBe(500000);
-        // T3: a vouch of 2,500 with one live offer is usable whole.
-        expect(usableAllowance({ knownGrant: 0, roomHeld: 2500, otherAllowance: 0, cap: 200000, liveOffers: 1 })).toBe(2500);
+        // T3: a vouch of 2,500 with one live offer (so one shared) is usable whole.
+        expect(usableAllowance({ knownGrant: 0, roomHeld: 2500, otherAllowance: 0, cap: 200000, liveOffers: 1, shared: true })).toBe(2500);
     });
 });
 

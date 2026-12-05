@@ -956,7 +956,12 @@ router.post('/api/marketplace/posts', async (ctx) => {
         if (respondShopRefusal(ctx, e)) return;
         if (respondItemRefusal(ctx, e, word('Failed to create post'))) return;
         ctx.status = 400;
-        ctx.body = { error: memberErrorText(e, word('Failed to create post')), ...(e?.code === POST_ID_TAKEN_CODE ? { code: POST_ID_TAKEN_CODE } : {}) };
+        ctx.body = {
+            error: memberErrorText(e, word('Failed to create post')),
+            ...(e?.code === POST_ID_TAKEN_CODE ? { code: POST_ID_TAKEN_CODE } : {}),
+            // The Need door's refusal (engine/credit-unlock.ts assertNeedAllowed): its code and the member's own gift beside it.
+            ...(e?.code === 'GIFT_WAITING' || e?.code === 'OFFER_FIRST' ? { code: e.code, gift: e.gift } : {}),
+        };
     }
 });
 

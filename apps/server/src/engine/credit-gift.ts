@@ -37,9 +37,9 @@
  * conservingTransaction. One plain db.transaction; its one read of a balance is the giver's own, for their debt.
  */
 import crypto from 'node:crypto';
-import { formatHundredths, isHundredths, HUNDREDTHS_PER_BEAN, word, wordsFor, usableAllowance, offerCapForCount } from '@beanpool/core';
+import { formatHundredths, isHundredths, HUNDREDTHS_PER_BEAN, word, wordsFor, usableAllowance } from '@beanpool/core';
 import { db } from '../db/db.js';
-import { getMember, isVisitorKey, getBalance, getMemberTrustProfile } from '../state-engine.js';
+import { getMember, isVisitorKey, getBalance, getMemberTrustProfile, sharedOffer } from '../state-engine.js';
 import { creditCap } from '@beanpool/engine';
 import { assertPlainTablesWritable } from '../config/node-role.js';
 import { assertBeansOn, getProfileSwitches } from '../config/node-profile.js';
@@ -139,9 +139,13 @@ function freeRoom(giver: string, p: ReturnType<typeof getMemberTrustProfile>, ro
     const b = getBalance(giver);
     const debt = Math.max(0, -b.balance_c);
     const cap = creditCap(db);
-    const usableAfter = (g: number) => usableAllowance({ knownGrant: p.knownGrant, roomHeld: p.roomHeld - g, otherAllowance: p.otherAllowance, cap, liveOffers: b.liveOffers });
-    const most = b.liveOffers >= 1
-        ? wholeBeansDown(p.knownGrant + p.roomHeld + Math.min(p.otherAllowance, offerCapForCount(b.liveOffers)) - debt)
+    // The gift opens with one Offer shared, ever; earned credit by live Offers (engine/credit-unlock.ts, D7). One copy of
+    // the formula: core usableAllowance.
+    const shared = sharedOffer(giver);
+    const usableAfter = (g: number) => usableAllowance({ knownGrant: p.knownGrant, roomHeld: p.roomHeld - g, otherAllowance: p.otherAllowance, cap, liveOffers: b.liveOffers, shared });
+    // The most, read past the cap (room above it covers nothing, so it may go); the check below reads the line whole.
+    const most = shared
+        ? wholeBeansDown(usableAllowance({ knownGrant: p.knownGrant, roomHeld: p.roomHeld, otherAllowance: p.otherAllowance, cap: Number.POSITIVE_INFINITY, liveOffers: b.liveOffers, shared }) - debt)
         : (debt > 0 ? 0 : room);
     const free = wholeBeansDown(Math.max(0, Math.min(room, most)));
     // Past the cap no part of the room covers anything more: the same line, read whole, must still cover the debt.

@@ -104,11 +104,13 @@ describe('room held: the credit line people gave a member', () => {
         expect(vouchesFor(db, 'sam')).toEqual([]);
     });
 
-    it('one live offer unlocks room whole, as the known grant; none unlocks none; the rest keeps the bands', () => {
-        expect(usableAllowance({ knownGrant: 0, roomHeld: 10000, otherAllowance: 0, cap: 200000, liveOffers: 0 })).toBe(0);
-        expect(usableAllowance({ knownGrant: 0, roomHeld: 30000, otherAllowance: 0, cap: 200000, liveOffers: 1 })).toBe(30000);
-        expect(usableAllowance({ knownGrant: 100000, roomHeld: 30000, otherAllowance: 90000, cap: 200000, liveOffers: 1 })).toBe(150000);
-        expect(usableAllowance({ knownGrant: 0, otherAllowance: 90000, cap: 200000, liveOffers: 1 })).toBe(20000);
+    it('one shared Offer opens room whole, as the known grant; none opens none; the rest keeps the live-Offer bands', () => {
+        expect(usableAllowance({ knownGrant: 0, roomHeld: 10000, otherAllowance: 0, cap: 200000, liveOffers: 0, shared: false })).toBe(0);
+        expect(usableAllowance({ knownGrant: 0, roomHeld: 30000, otherAllowance: 0, cap: 200000, liveOffers: 1, shared: true })).toBe(30000);
+        expect(usableAllowance({ knownGrant: 100000, roomHeld: 30000, otherAllowance: 90000, cap: 200000, liveOffers: 1, shared: true })).toBe(150000);
+        expect(usableAllowance({ knownGrant: 0, otherAllowance: 90000, cap: 200000, liveOffers: 1, shared: true })).toBe(20000);
+        // Shared once, none live now (Marty, 5 Dec 2026, D7): the room stays open, the earned part waits for a live Offer.
+        expect(usableAllowance({ knownGrant: 0, roomHeld: 30000, otherAllowance: 90000, cap: 200000, liveOffers: 0, shared: true })).toBe(30000);
         expect(creditAllowance({ earned: 10000, granted: 0, knownGrant: 0, roomHeld: 250000, cap: 200000 })).toBe(200000);
     });
 

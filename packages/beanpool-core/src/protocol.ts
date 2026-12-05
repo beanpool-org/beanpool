@@ -211,7 +211,7 @@ export function offersRequiredForDepth(magnitude: number): number {
 // list) holds a known grant: the community's knownFloor, or that member's exception. The floor becomes
 //   floor = -min(creditCap, knownGrant + roomHeld + earned + granted)
 // where roomHeld is the credit line a voucher's vouch or a member's gift gave them (vouch-presets.ts), received less
-// passed on, unlocked like the known grant by one live offer.
+// passed on. The known grant and roomHeld together are the gift: usable once the member has shared one Offer, ever.
 // where creditCap is the community's cap (default CREDIT_FLOOR_CAP, owner-settable up to CREDIT_CAP_MAX). With the dial
 // off, or for an unconfirmed member, knownGrant is 0 and the cap is today's: nothing changes.
 
@@ -240,14 +240,15 @@ export function creditAllowance(o: { earned: number; granted: number; knownGrant
 }
 
 /**
- * How much of the allowance a member may use. The known part and the room someone gave them (`roomHeld`) have one band:
- * any live offer unlocks all of it, none unlocks none (a confirmed person, or one a voucher stood behind, with an offer has
- * answered "is this person really here?"). The rest (earned, granted) keeps the offer bands. The sum stays within the cap.
- * With knownGrant and roomHeld 0 this is min(other, offerCapForCount).
+ * How much of the allowance a member may use. The gift (the known part and the room someone gave them, `roomHeld`) opens
+ * whole once they have SHARED one Offer, ever (`shared`: the node's sharedOffer, engine posts.ts), and waits until then
+ * (Marty, 4 and 5 Dec 2026: DESIGN-credit-unlock-offer-fable.md §2.1). The rest (earned, granted) keeps the offer bands on
+ * LIVE Offers, as before (D7). The sum stays within the cap. `shared` has no default, so every caller says it. With
+ * knownGrant and roomHeld 0 this is min(other, offerCapForCount).
  */
-export function usableAllowance(o: { knownGrant: number; roomHeld?: number; otherAllowance: number; cap: number; liveOffers: number }): number {
-    const known = (o.liveOffers || 0) >= 1 ? o.knownGrant + Math.max(0, o.roomHeld ?? 0) : 0;
-    return Math.min(o.cap, known + Math.min(o.otherAllowance, offerCapForCount(o.liveOffers)));
+export function usableAllowance(o: { knownGrant: number; roomHeld?: number; otherAllowance: number; cap: number; liveOffers: number; shared: boolean }): number {
+    const gift = o.shared ? o.knownGrant + Math.max(0, o.roomHeld ?? 0) : 0;
+    return Math.min(o.cap, gift + Math.min(o.otherAllowance, offerCapForCount(o.liveOffers)));
 }
 
 /**

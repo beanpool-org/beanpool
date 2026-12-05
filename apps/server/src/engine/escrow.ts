@@ -24,9 +24,7 @@ import {
     getMember,
     getPosts,
     isVisitorKey,
-    hasListedOffer,
     getMarketplaceTransaction,
-    CONTRIBUTION_REQUIRED_ERROR,
     type MarketplaceTransaction,
     unauthorized,
 } from '@beanpool/engine';
@@ -49,7 +47,11 @@ export interface EscrowCallbacks {
     dispatchPushNotification: PushFn;
     /** The balance answer (state-engine.ts BalanceAnswer): every money field whole hundredths, `*_c`. */
     getBalance: (publicKey: string) => { balance_c: number; floor_c: number; usableFloor_c: number };
-    floorLockedError: (publicKey: string, postBalance: number) => Error;
+    /**
+     * The one credit rule's check before a hold (engine/credit-unlock.ts assertCanSpend): throws GIFT_WAITING, FLOOR_LOCKED
+     * or the door's own "not enough" sentence to the payer, and only "{name} can't pay for this just now." to anyone else.
+     */
+    assertCanSpend: (payer: string, amount: number, reader: string, opts: { insufficient: string; read?: { balance_c: number; floor_c: number; usableFloor_c: number } }) => void;
     SystemMessageType: any;
     canOperateTreasury: (operator: string, treasury: string) => boolean;
     conservingTransaction: <T>(fn: () => T) => T;
@@ -446,9 +448,6 @@ export function requestPost(
     // A standing deal between the two still running on it, between its periods too (engine/standing-deals.ts).
     const standingUnderWay = liveStandingOn(post.id, isOffer ? requesterPublicKey : post.author_pubkey, isOffer ? post.author_pubkey : requesterPublicKey);
     if (standingUnderWay) throw dealOpen(standingUnderWay);
-    if (isOffer) {
-        if (!hasListedOffer(db, requesterPublicKey)) throw new Error(CONTRIBUTION_REQUIRED_ERROR);
-    }
 
     const priceType = post.price_type || 'fixed';
     if (!isPriceUnit(priceType)) throw new Error(`Unknown price type: ${priceType}`);
@@ -480,9 +479,9 @@ export function requestPost(
     // #143 step 4 fallout: a PULLED listing is on this board but belongs to a peer. Raw row here, so the
     // column name rather than the mapped field. The payee is the other side of the same swap as the payer.
     assertTradableHere({ originNode: post.origin_node }, isOffer ? post.author_pubkey : requesterPublicKey);
-    const { balance_c: balance, floor_c: floor, usableFloor_c: uFloor } = cb.getBalance(payerPubkey);
-    if (balance - finalCredits < floor) throw new Error(word('Insufficient balance to request this post.'));
-    if (balance - finalCredits < uFloor) throw cb.floorLockedError(payerPubkey, balance - finalCredits);
+    // The one credit rule (engine/credit-unlock.ts): on a Need the helper asking is not the payer, so they read only
+    // "{name} can't pay for this just now.", never the asker's reason (DESIGN-credit-unlock-offer-fable.md §1.3).
+    cb.assertCanSpend(payerPubkey, finalCredits, requesterPublicKey, { insufficient: word('Insufficient balance to request this post.') });
 
     const buyerPublicKey = isOffer ? requesterPublicKey : post.author_pubkey;
     const sellerPublicKey = isOffer ? post.author_pubkey : requesterPublicKey;
@@ -557,6 +556,8 @@ function assertHoldFunded(cb: EscrowCallbacks, p: HoldParties, amount: number, o
     payerName: string;
     insufficient: string;
     claim: { postId: string; transactionId?: string } | null;
+    /** Who reads a refusal: the payer (or a keeper for the paying enterprise) reads the reason; anyone else does not. */
+    reader: string;
 }): void {
     const { balance_c: balance, floor_c: floor, usableFloor_c: uFloor } = cb.getBalance(p.payer);
     if (p.isPayeeKeeper) {
@@ -591,8 +592,11 @@ function assertHoldFunded(cb: EscrowCallbacks, p: HoldParties, amount: number, o
             throw short(err);
         }
     } else {
-        if (balance - amount < floor) throw short(new Error(opts.insufficient));
-        if (balance - amount < uFloor) throw short(cb.floorLockedError(p.payer, balance - amount));
+        try {
+            cb.assertCanSpend(p.payer, amount, opts.reader, { insufficient: opts.insufficient, read: { balance_c: balance, floor_c: floor, usableFloor_c: uFloor } });
+        } catch (e) {
+            throw short(e as Error);
+        }
     }
 }
 
@@ -839,6 +843,9 @@ export function requestHoldChecks(
             payerName: buyerMember?.callsign || 'This enterprise',
             insufficient: word('Buyer has insufficient balance to cover escrow'),
             claim: opts.scheduled ? null : { postId: row.post_id, transactionId: row.id },
+            // The post's author says yes: on an Offer that is the seller, who never reads the buyer's reason; on a Need it
+            // is the payer. A scheduled period's refusal goes to the payer.
+            reader: opts.scheduled ? row.buyer_pubkey : authorPublicKey,
         });
     }
 
@@ -1097,8 +1104,6 @@ export function offerHoldChecks(
         if (live) throw dealOpen(live);
     }
 
-    if (!hasListedOffer(db, buyerPublicKey)) throw new Error(CONTRIBUTION_REQUIRED_ERROR);
-
     const finalCredits = price();
     assertDealAmount(finalCredits);
 
@@ -1141,6 +1146,8 @@ export function offerHoldChecks(
             // unfunded against its count). A claim is paid later with no further step (state-engine.ts
             // processDeferredWageClaims), for items the count never gave up: another buyer could take and pay for them too.
             claim: opts.scheduled || isPerItem(post) ? null : { postId: post.id },
+            // The buyer takes it up, or a keeper for the buying enterprise: both read the payer's own reason.
+            reader: buyerPublicKey,
         });
     }
     return { ...parties, amount_c: finalCredits, buyerCallsign: buyerMember?.callsign };
@@ -1632,8 +1639,8 @@ export function completePostTransaction(
                             if (!toppedUp) throw new Error(word('Failed to top up escrow for the extra hours'));
                         }
                     } else {
-                        if (balance - diff < floor) throw new Error(word('Insufficient balance to cover extra hours'));
-                        if (balance - diff < uFloor) throw cb.floorLockedError(row.buyer_pubkey, balance - diff);
+                        cb.assertCanSpend(row.buyer_pubkey, diff, confirmerPublicKey === row.seller_pubkey ? row.seller_pubkey : row.buyer_pubkey,
+                            { insufficient: word('Insufficient balance to cover extra hours'), read: { balance_c: balance, floor_c: floor, usableFloor_c: uFloor } });
                         // Same reasoning as the keeper branch above: an ignored failure here pays the seller out
                         // of an escrow that never received the top-up. The floor checks on the two lines above
                         // are a pre-flight, not the authority — `transfer()` re-checks and can still refuse.

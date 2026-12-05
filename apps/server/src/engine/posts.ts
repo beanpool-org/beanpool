@@ -32,6 +32,7 @@ import { itemColumnsOnCreate, itemColumnsOnEdit, writeItemCount } from './per-it
 import { ownerAdminLimit } from './owner-admin-limit.js';
 import { isNodeAdmin } from './node-roles.js';
 import { assertPollStartRoom } from './poll-week.js';
+import { assertNeedAllowed } from './credit-unlock.js';
 import { forumHeldPollSql, forumPollSection, forumSectionOpenPolls } from './forum-sections.js';
 import { copyRsvpRefusal, type CopyColumns } from './event-copy.js';
 import { postSearchKeywords } from './search-keywords.js';
@@ -50,13 +51,11 @@ import {
     isVisitorKey,
     withoutPollVoters,
     validatePostPhotos,
-    hasListedOffer,
     isEventHost,
     convenorHostPaused,
     CONVENOR_POWERS_PAUSED,
     EVENT_READABLE_AFTER_END_MS,
     publicBroadcastPost,
-    CONTRIBUTION_REQUIRED_ERROR,
     type MarketplacePost,
     type PollOption,
     type EventRsvpStatus,
@@ -905,9 +904,10 @@ export function createPost(
 
     if (type !== 'event' && type !== 'knowledge' && (lat == null || lng == null)) ({ lat, lng } = placelessListingArea(authorPublicKey) ?? { lat, lng });
 
-    // Offer first keeps a community's credit pool healthy; where Beans are off there is no credit to protect, so a newcomer's
-    // first post may be a Need (M2/B4, 14 Oct).
-    if (type === 'need' && postRulesFor(getProfileSwitches().beans).offerFirst && !hasListedOffer(db, authorPublicKey)) throw new Error(CONTRIBUTION_REQUIRED_ERROR);
+    // A Need is a promise to pay (Marty, 5 Dec 2026, D1; engine/credit-unlock.ts needCheck): fine once the author has shared
+    // an Offer, or when the Beans they hold cover its price (one unit's, by the hour or the kilo); where Beans are off there
+    // is no check. Otherwise the invitation, with no code in front of the sentence (an older phone prints it as it comes).
+    if (type === 'need') assertNeedAllowed(authorPublicKey, price_c);
     options?.beforeWrite?.();
 
     const finalId = id || crypto.randomUUID();

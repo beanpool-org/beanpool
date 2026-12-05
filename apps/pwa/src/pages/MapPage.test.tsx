@@ -3712,7 +3712,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
                 if (door.copy || door.edit) expect(within(panel).getByLabelText(/What's happening/i), 'the event is in the form').toHaveValue(EVENT.title);
                 return { view: view!, panel };
             }
-            const ASKS = (door: Door, kept: KeptPost | null): kept is KeptPost =>
+            const ASKS = (door: Door, kept: KeptPost | null): boolean =>
                 !!kept && !door.group && (door.kind === 'offer' || door.kind === 'need') && door.kind !== kept.type;
             const keptNow = () => { const raw = localStorage.getItem(KEY); return raw ? JSON.parse(raw).post : null; };
             const CASES = DOORS.flatMap((door) => Object.entries(KEPT).map(([keptName, kept]) => [door.name, keptName, door, kept] as const));
@@ -3734,9 +3734,9 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
                     const ask = within(panel).getByTestId('composer-kind-ask');
                     expect(ask).toHaveTextContent('Unfinished post');
                     expect(ask).toHaveTextContent('You started a post earlier. Continue it, or start fresh?');
-                    expect(within(panel).getByRole('button', { name: TYPE_BUTTON[kept.type] })).toHaveAttribute('aria-pressed', 'true');
+                    expect(within(panel).getByRole('button', { name: TYPE_BUTTON[kept!.type] })).toHaveAttribute('aria-pressed', 'true');
                     expect(within(panel).getByRole('button', { name: TYPE_BUTTON[door.kind!] })).toHaveAttribute('aria-pressed', 'false');
-                    expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue(kept.title);
+                    expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue(kept!.title);
                     expect(within(panel).queryByTestId('composer-resumed'), 'one question at a time').toBeNull();
                     await act(async () => { fireEvent.click(within(ask).getByRole('button', { name: 'Continue' })); });
                 } else {
@@ -3840,7 +3840,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
              * waits as it was typed, and the next + brings it back. Nothing the member didn't choose drops it.
              */
             const ASK_CASES = DOORS.flatMap((door) => Object.entries(KEPT).flatMap(([keptName, kept]) => (ASKS(door, kept)
-                ? (['Start fresh', 'typed into first, then closed'] as const).map((answer) => [door.name, keptName, answer, door, kept] as const)
+                ? (['Start fresh', 'typed into first, then closed'] as const).map((answer) => [door.name, keptName, answer, door, kept as KeptPost] as const)
                 : [])));
             it.each(ASK_CASES)('%s x kept: %s, %s', async (_door, _kept, answer, door, kept) => {
                 vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(false) as any);

@@ -5,8 +5,9 @@
  *      are what main gives, 0, and a marketplace spend past it is refused
  *   2. only an owner sets the dial, the known floor and the cap; an admin is refused; a known floor above the cap, a cap
  *      above 5,000 or below 2,000 is refused and nothing is written; every change is a line in the log
- *   3. the dial on: a confirmed member with one live offer may spend to -1,000 and no further; with no live offer, none;
- *      an unconfirmed member's floor is unchanged
+ *   3. the dial on: a confirmed member with one live offer may spend to -1,000 and no further; with her Offer paused, still
+ *      -1,000 (the known floor is a gift, open for good once an Offer is shared: decided 4 Dec 2026); with no Offer that
+ *      counts (a person removed it, D6), none; an unconfirmed member's floor is unchanged
  *   4. an admin's exception: lowering is logged and never deducts (the member is spend-frozen); a raise only up to the
  *      cap; an admin can't set their own; a member who is no admin is refused
  *   5. the dial off again: the known grant stops applying, nothing is deducted, the member is spend-frozen
@@ -225,12 +226,31 @@ async function main(): Promise<void> {
     const b400 = await buy(kim, samSells(400));
     assert(b400.status === 200, `a 400-Bean one, to exactly -1,000, is not (${show(b400)})`);
     assert(getBalance(kim.pk).balance_c === -hc(1000), `Kim's balance is -1,000 (${getBalance(kim.pk).balance_c} hundredths)`);
-    // No live offer: Kim's offer is taken off the market, and no part of the known floor is usable.
+    // No live offer: Kim pauses her only Offer. The known floor is the community's gift to her, and a gift opens with one
+    // Offer shared, ever, for good: a paused one still counts (Marty, 4 Dec 2026, "One Offer ever posted opens it for good";
+    // DESIGN-credit-unlock-offer-fable.md §2.1, §2.3 "paused"). Before that rule, none of it was usable here.
     db.prepare("UPDATE posts SET status = 'paused' WHERE id = ?").run(kimOffer.id);
     const noOffer = await balanceOf(kim);
-    assert(noOffer.body?.usableFloor_c === 0 && noOffer.body?.floor_c === -hc(1000),
-        `with no live offer the known floor is still Kim's limit but none of it is usable (${show(noOffer)})`);
-    db.prepare("UPDATE posts SET status = 'active' WHERE id = ?").run(kimOffer.id);
+    assert(noOffer.body?.liveOffers === 0 && noOffer.body?.usableFloor_c === -hc(1000) && noOffer.body?.floor_c === -hc(1000),
+        `with no live offer, Kim's known floor stays usable: she shared an Offer once, and a gift opens for good (decided 4 Dec 2026) (${show(noOffer)})`);
+    // No Offer that counts: a person removed her only one (final at once). Then the gift waits again and none of the known
+    // floor is usable, though it is still her limit (Marty, 5 Dec 2026, D6: "the gift waits again only when the takedown is
+    // final"). Nothing is taken back.
+    db.prepare("UPDATE posts SET active = 0, removed_by_moderator_at = strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id = ?").run(kimOffer.id);
+    const removed = await balanceOf(kim);
+    assert(removed.body?.usableFloor_c === 0 && removed.body?.floor_c === -hc(1000) && removed.body?.balance_c === -hc(1000),
+        `with her only Offer removed by a person, the known floor is still Kim's limit but none of it is usable, and nothing is taken back (D6) (${show(removed)})`);
+    db.prepare("UPDATE posts SET status = 'active', active = 1, removed_by_moderator_at = NULL WHERE id = ?").run(kimOffer.id);
+    // A confirmed member who never shared an Offer buys on the gift: refused with the gift's own sentence after the code,
+    // and `code` and `gift` beside it in the answer, so an app draws its sheet from the node's answer, never from the
+    // sentence (DESIGN-credit-unlock-offer-fable.md §2.7, §2.11; review of #3424). Only the payer reads it; nothing moves.
+    const liv = makeMember('Liv');
+    confirm(liv, ada);
+    const livBuy = await buy(liv, samSells(100));
+    assert(livBuy.status === 400 && /^GIFT_WAITING: Your 1,000 Beans from .+ are waiting\. Share one thing you could offer, and they're yours to use\.$/.test(String(livBuy.body?.error))
+        && livBuy.body?.code === 'GIFT_WAITING' && livBuy.body?.gift?.held_c === hc(1000) && livBuy.body?.gift?.open === false && livBuy.body?.gift?.community === true,
+        `a gift waiting on a first Offer: the door answers GIFT_WAITING with code and gift beside the sentence (${show(livBuy)})`);
+    assert(getBalance(liv.pk).balance_c === 0, `and no Bean moved (${getBalance(liv.pk).balance_c})`);
 
     // ── 4. an admin's exception ────────────────────────────────────────────────────────────────
     console.log('── 4. exceptions ──');

@@ -277,7 +277,10 @@ export function createFederationPurchaseRoutes(_deps: RouteDeps): Router {
             if (answerPotPaused(ctx, e)) return;
             if (e instanceof SettlementError) {
                 ctx.status = 400;
-                ctx.body = { error: e.message, reason: e.reason, key };
+                // A gift waiting on a first Offer: its code and the buyer's own gift beside the sentence (DESIGN-credit-unlock-
+                // offer-fable.md §2.11). This route is the buyer's own: nobody else reads it.
+                const gift = e.reason === 'gift_waiting' ? (e as SettlementError & { gift?: unknown }).gift : undefined;
+                ctx.body = { error: e.message, reason: e.reason, key, ...(gift ? { code: 'GIFT_WAITING', gift } : {}) };
                 return;
             }
             console.error(`[Federation] Cross-node purchase ${key} failed:`, e?.message || e);

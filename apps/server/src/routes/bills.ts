@@ -27,7 +27,10 @@ import type { RouteDeps } from './types.js';
 export function respondBillRefusal(ctx: Context, e: any): void {
     if (e instanceof BillRefusal) {
         ctx.status = e.status;
-        ctx.body = { error: e.message, code: e.code, ...(e.resetsAt ? { resetsAt: e.resetsAt } : {}) };
+        // bill_gift_waiting carries the payer's own gift beside it (engine/bills.ts payBill; DESIGN-credit-unlock-offer-fable.md
+        // §2.11): only the payer pays a bill, so nobody else reads it.
+        const gift = e.code === 'bill_gift_waiting' ? (e as BillRefusal & { gift?: unknown }).gift : undefined;
+        ctx.body = { error: e.message, code: e.code, ...(e.resetsAt ? { resetsAt: e.resetsAt } : {}), ...(gift ? { gift } : {}) };
         if (e.resetsAt) ctx.set('Retry-After', String(Math.max(1, Math.ceil((Date.parse(e.resetsAt) - Date.now()) / 1000))));
         return;
     }

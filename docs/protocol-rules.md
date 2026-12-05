@@ -139,6 +139,20 @@ where:
 
 The credit floor represents **the community's trust in you**, measured by your history. You cannot buy trust. You cannot fake it with a single trading partner. You earn it through sustained, diverse, organic participation.
 
+### Credit someone gave you opens with your first Offer (decided 5 Dec 2026)
+
+> DECISION (Marty, 4 Dec + 5 Dec 2026, "yes to all credit unlock picks, go"): a member's GIFTED credit can be spent only after they have shared their first Offer.
+
+Credit someone gave you (a vouch, a member's credit-line gift, the known floor an admin confirms) is yours to use once you have shared one Offer. One Offer, once, for good: selling it, pausing it or letting it end does not close it again; only a final takedown does. Beans you hold are always yours to spend, Offer or not. Credit you earned by trading still follows your live Offers (none up, none usable; one, 200; five, 2,000).
+
+```
+gift    = knownGrant + roomHeld
+shared  = has an Offer that counts (own, on this community; not a copy from elsewhere, not to one named person)
+usable  = min(cap, (shared ? gift : 0) + min(earned + granted, band(liveOffers)))
+```
+
+A Need is a promise to pay: it can be posted with a shared Offer, or when the Beans you hold cover its price. The full rule, its exceptions and the node's refusals are in [trust-model-v3.md §1a](./trust-model-v3.md).
+
 ---
 
 ## 7. Identity Tiers

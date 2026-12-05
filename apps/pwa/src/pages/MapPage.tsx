@@ -402,7 +402,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     // Beans are off (the global node) a Need needs no Offer first and no photo, and no post waits for a profile photo.
     // Until the node's info arrives, the local rules stand.
     const nodeInfo = useCommunityInfo(!visitor);
-    const postRules = postRulesFor((nodeInfo?.features as { beans?: unknown } | undefined)?.beans !== false);
+    const beansHere = (nodeInfo?.features as { beans?: unknown } | undefined)?.beans !== false;
+    const postRules = postRulesFor(beansHere);
     const openMembership = hostLetsInDefault(nodeInfo?.features as { openMembership?: boolean } | undefined);
     // Read by the map's tap handler, which is bound once per pin-drop mode.
     const openMembershipRef = useRef(openMembership);
@@ -592,7 +593,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         return () => { cancelled = true; };
     }, [identity?.publicKey, canLoadBalance, readsBalance, readsKeeperOf]);
 
-    const needBlocked = postRules.offerFirst && blockedFromTrading && newPostType === 'need';
+    // An older node's isBlockedFromTrading; a node with the one credit rule sends none and decides a Need itself (D1).
+    const needBlocked = beansHere && blockedFromTrading && newPostType === 'need';
     const photoRequired = newPostType !== 'need' || postRules.needPhoto;
 
     // Names for the "Post as" choices, fetched only when a keeper opens the event form.

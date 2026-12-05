@@ -54,6 +54,7 @@ import { noteRemovedNewcomer } from './engine/door-signal.js';
 import { admitByAddress } from './db/writes-by-address.js';
 import { pruneAgedOut } from './engine/plain-tables.js';
 import { pruneOldLooks } from './engine/credit-looks.js';
+import { assertCanSpend } from './engine/credit-unlock.js';
 import { noteFreeTagsSeen } from './engine/free-tags.js';
 import { avatarValueRefusal, photoValueRefusal, photoRefusalError, AVATAR_FORMAT_ERROR, getAvatarService } from './engine/avatar.js';
 import { assertMayStorePhotoBytes, incomingPhotoBytes, recordStoredPhotoBytes } from './engine/photo-upload-budget.js';
@@ -339,10 +340,9 @@ import {
     withoutTradeParty,
     isTradeParty,
     getActivePostCount as getActivePostCountEngine,
-    hasListedOffer as hasListedOfferEngine,
+    sharedOffer as sharedOfferEngine,
     hasLiveOffer as hasLiveOfferEngine,
     liveOfferCount as liveOfferCountEngine,
-    CONTRIBUTION_REQUIRED_ERROR,
     COVENANT_REQUIRED_ERROR,
     type MarketplacePost,
     type PostFilter,
@@ -3043,10 +3043,10 @@ export function getBalance(publicKey: string): BalanceAnswer {
         balance_c: balance,
         floor_c: effectiveFloor,
         usableFloor_c: uFloor,
-        // The known floor's part of the limit (community modes slice 4): one live offer unlocks all of it. 0 elsewhere.
+        // The known floor's part of the limit (community modes slice 4): a first shared Offer opens all of it. 0 elsewhere.
         knownGrant_c: isTreasury ? 0 : knownGrant,
         // The credit line a voucher's vouch or a member's gift gave them (amend2 §6): like the known grant, one live offer
-        // unlocks all of it (core usableAllowance). 0 elsewhere.
+        // opens all of it once shared (core usableAllowance `shared`, Marty 5 Dec 2026). 0 elsewhere.
         roomHeld_c: isTreasury ? 0 : roomHeld,
         liveOffers,
         frozen: balance < uFloor,
@@ -3770,16 +3770,16 @@ function validatePostPhotos(photos: string[] | undefined): void {
     }
 }
 
-// Contribution-first gate (Gate 1). Stable prefix so clients can detect this
-// specific rejection and show the "list an Offer" prompt instead of a raw error.
-export { CONTRIBUTION_REQUIRED_ERROR, COVENANT_REQUIRED_ERROR };
+export { COVENANT_REQUIRED_ERROR };
 
-// Offer covenant — BANDED (Trust Model v3). How deep you may spend on credit scales with how many
-// LIVE offers you keep posted (see docs/trust-model-v3.md §3-4). Superset of the flat covenant
-// above: 0 offers → no credit; 1→−200, 2→−500, 3→−1000, 4→−1500, 5→−2000. Stable prefix so clients
-// can detect it and show the ladder / "post another Offer" prompt with the exact numbers.
+// Offer covenant — BANDED (Trust Model v3). How deep you may spend on credit EARNED by trading scales with how many
+// LIVE offers you keep posted (see docs/trust-model-v3.md §3-4): 0 offers → none of it; 1→−200, 2→−500, 3→−1000,
+// 4→−1500, 5→−2000. Credit someone gave them opens with one Offer shared, ever (engine/credit-unlock.ts). Stable prefix
+// and four fields so clients can detect it and show the ladder with the exact numbers: apps in the stores parse
+// `FLOOR_LOCKED:<live>:<need>:<unlockedAt>:<wouldReach>:` byte for byte. Spoken by engine/credit-unlock.ts
+// assertCanSpend as its `offers_needed` refusal.
 export const FLOOR_LOCKED_PREFIX = 'FLOOR_LOCKED';
-function floorLockedError(publicKey: string, postBalance: number): Error {
+export function floorLockedError(publicKey: string, postBalance: number): Error {
     const live = liveOfferCount(publicKey);
     const need = offersRequiredForDepth(Math.abs(postBalance));
     const more = Math.max(1, need - live);
@@ -3789,20 +3789,22 @@ function floorLockedError(publicKey: string, postBalance: number): Error {
     // on the way out, the prefix as it is).
     const unlocked = trn(live, 'Your {n} active Offer unlock a −{unlockedAt} credit line.', 'Your {n} active Offers unlock a −{unlockedAt} credit line.', { unlockedAt });
     const toReach = trn(more, 'Post {n} more Offer to spend down to −{wouldReach}.', 'Post {n} more Offers to spend down to −{wouldReach}.', { wouldReach });
-    const said = live === 0 ? word('Post an Offer to open your credit line — your first Offer lets you spend down to −200.') : `${unlocked} ${toReach}`;
+    // None up: the part of their earned credit one Offer would open (DESIGN-credit-unlock-offer-fable.md §2.4: never the
+    // whole earned figure, and the gift is not in it: it follows a shared Offer, not a live one). An enterprise's line is
+    // its keepers' pledges, never credit earned by trading (§1.1, §2.1 "An enterprise is unchanged"), so its keeper, who
+    // reads the enterprise's own reason (§2.2), reads its own sentence: its line, named, opens with an Offer of its own.
+    const said = live === 0 ? noneUpSentence(publicKey) : `${unlocked} ${toReach}`;
     return new Error(`${FLOOR_LOCKED_PREFIX}:${live}:${need}:${unlockedAt}:${wouldReach}: ${said}`);
 }
 
 /**
- * Has this member ever listed an Offer? Founding members must contribute an
- * Offer of their own before they can post Needs or accept/request Offers.
- * Live-derived (mirrors the authorFoundingNeeded style); removePost soft-deletes,
- * so a once-listed Offer's row persists and still counts ("listed once, ever").
- * The system admin is exempt — it acts at the system level, not as a participant.
+ * Has this member shared an Offer, ever (engine posts.ts sharedOffer: their own or, for a keeper, an enterprise's they
+ * posted; never one a person removed)? It opens the credit someone gave them, for good (Marty, 4 and 5 Dec 2026). The
+ * system admin is exempt: it acts at the system level, not as a participant, as in the two reads below.
  */
-export function hasListedOffer(publicKey: string): boolean {
+export function sharedOffer(publicKey: string): boolean {
     if (isAdminPubkey(publicKey)) return true;
-    return hasListedOfferEngine(db, publicKey);
+    return sharedOfferEngine(db, publicKey).shared;
 }
 
 export function hasLiveOffer(publicKey: string): boolean {
@@ -3900,18 +3902,46 @@ export function usableFloor(publicKey: string): number {
 }
 
 /**
+ * The usable floor as if this member had one Offer up and counting (shared, and at least one live): what sharing a first
+ * Offer would open, read by the same function as the floor itself, never worked out from the gift's parts by hand (the
+ * cap, a keeper's known pledges and a freeze all change it: DESIGN-credit-unlock-offer-fable.md §9 item 2). An
+ * enterprise's floor ignores it (its line is its keepers' pledges).
+ */
+export function usableFloorIfShared(publicKey: string): number {
+    return usableFloorWithKnownPledge(publicKey, 0, true);
+}
+
+/**
+ * FLOOR_LOCKED's sentence with no Offer up: what one live Offer would open now. A member's is the part of the credit they
+ * earned by trading; an enterprise's is the part of its own line (its keepers' pledges or its opening line), with its name.
+ */
+function noneUpSentence(publicKey: string): string {
+    const m = db.prepare('SELECT is_treasury, callsign FROM members WHERE public_key = ?').get(publicKey) as { is_treasury?: number; callsign?: string } | undefined;
+    if (m?.is_treasury) {
+        const n = formatHundredths(Math.min(Math.abs(getEnterpriseUnderlyingFloor(publicKey).floor), offerCapForCount(1)), 'en');
+        return tr("{name}'s credit line opens while it has an Offer up. Post one for {name}, and {n} Beans of it are ready to use.", { name: m.callsign?.trim() ?? '', n });
+    }
+    const { otherAllowance } = engine.getMemberTrustProfile(db, publicKey, 0);
+    const n = formatHundredths(Math.min(engine.creditCap(db), Math.max(0, otherAllowance), offerCapForCount(1)), 'en');
+    return tr('Credit you earned by trading is open while you have an Offer up. Post one, and {n} Beans of it are yours to use.', { n });
+}
+
+/**
  * A member's usable floor with `extraKnownPledged` more of their known grant pledged than is written: the floor binding
  * them with that pledge would leave (applicantCanBackPledge), read without writing it. An enterprise's own floor never
- * counts what it pledges as a keeper, so it ignores the extra.
+ * counts what it pledges as a keeper, so it ignores the extra. `ifShared`: as if one Offer were up and counting
+ * (usableFloorIfShared).
  */
-function usableFloorWithKnownPledge(publicKey: string, extraKnownPledged: number): number {
+function usableFloorWithKnownPledge(publicKey: string, extraKnownPledged: number, ifShared = false): number {
     const m = db.prepare("SELECT is_treasury, paused, paused_at, paused_floor_snapshot_c, status FROM members WHERE public_key = ?").get(publicKey) as any;
     if (!m?.is_treasury) {
         const { floor, knownGrant, roomHeld, otherAllowance } = engine.getMemberTrustProfile(db, publicKey, extraKnownPledged);
-        if (knownGrant <= 0 && roomHeld <= 0) return Math.max(floor, -offerCapForCount(liveOfferCount(publicKey)));
-        // A confirmed member in a known community, or one a voucher or a member gave a credit line: one band for the known
-        // grant and that room together, the bands for the rest (slice 4; amend2 §6).
-        const usable = usableAllowance({ knownGrant, roomHeld, otherAllowance, cap: engine.creditCap(db), liveOffers: liveOfferCount(publicKey) });
+        const liveOffers = ifShared ? Math.max(1, liveOfferCount(publicKey)) : liveOfferCount(publicKey);
+        if (knownGrant <= 0 && roomHeld <= 0) return Math.max(floor, -offerCapForCount(liveOffers));
+        // A confirmed member in a known community, or one a voucher or a member gave a credit line: that gift opens whole
+        // once they have shared one Offer, ever; the bands on live Offers meter the rest (D7).
+        const shared = ifShared || sharedOffer(publicKey);
+        const usable = usableAllowance({ knownGrant, roomHeld, otherAllowance, cap: engine.creditCap(db), liveOffers, shared });
         return Math.max(floor, -usable);
     }
 
@@ -6987,7 +7017,7 @@ function getEscrowCb() {
         injectSystemMessage,
         dispatchPushNotification,
         getBalance,
-        floorLockedError,
+        assertCanSpend,
         SystemMessageType,
         canOperateTreasury,
         conservingTransaction,

@@ -38,6 +38,7 @@ import {
     type EscrowCallbacks,
 } from './engine/escrow.js';
 import { startHttpsServer } from './https-server.js';
+import { assertCanSpend } from './engine/credit-unlock.js';
 import { db, createCrowdfundProject, initSchema } from './db/db.js';
 import { getPricingGuideItems, savePricingGuideItem } from './db/pricing-guide-db.js';
 import { ensureFederationLink } from './federation-link.js';
@@ -176,7 +177,7 @@ async function main() {
         const stop = () => { throw new Error(REACHED); };
         const cb = {
             broadcast: () => {}, transfer: stop, ensureTransactionConversation: stop, injectSystemMessage: stop,
-            dispatchPushNotification: () => {}, getBalance, floorLockedError: () => new Error('floor'), SystemMessageType: {},
+            dispatchPushNotification: () => {}, getBalance, assertCanSpend, SystemMessageType: {},
             conservingTransaction: stop,
         } as any;
         setUserStatusRow(keeperB.pub, 'disabled');

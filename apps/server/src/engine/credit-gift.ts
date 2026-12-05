@@ -37,9 +37,9 @@
  * conservingTransaction. One plain db.transaction; its one read of a balance is the giver's own, for their debt.
  */
 import crypto from 'node:crypto';
-import { formatHundredths, isHundredths, HUNDREDTHS_PER_BEAN, word, wordsFor, usableAllowance, offerCapForCount } from '@beanpool/core';
+import { formatHundredths, isHundredths, HUNDREDTHS_PER_BEAN, word, wordsFor, usableAllowance } from '@beanpool/core';
 import { db } from '../db/db.js';
-import { getMember, isVisitorKey, getBalance, getMemberTrustProfile } from '../state-engine.js';
+import { getMember, isVisitorKey, getBalance, getMemberTrustProfile, sharedOffer } from '../state-engine.js';
 import { creditCap } from '@beanpool/engine';
 import { assertPlainTablesWritable } from '../config/node-role.js';
 import { assertBeansOn, getProfileSwitches } from '../config/node-profile.js';
@@ -128,9 +128,10 @@ function giverState(giver: string): GiverState {
 /**
  * The room the giver isn't using: the most they may give so that the line their live offers unlock still covers what they
  * owe, so a gift never pauses their spending (DESIGN-invites-and-names-list-fable.md: "so a gift never freezes the giver").
- * The line is the one the spending gate reads (state-engine usableFloor, core usableAllowance), never the whole floor: one
- * live offer unlocks the known grant and the room whole, the offer bands meter earned and granted credit (one offer: 200).
- * With no live offer the line unlocks nothing, so only a giver who owes nothing gives (it changes no spend of theirs).
+ * The line is the one the spending gate reads (state-engine usableFloor, core usableAllowance), never the whole floor: a
+ * first shared Offer opens the known grant and the room whole, the offer bands meter earned and granted credit (one live
+ * offer: 200). With no Offer ever shared the line opens nothing, so only a giver who owes nothing gives (it changes no
+ * spend of theirs).
  * Whole Beans (a gift is one, planGift): the figures are hundredths, so the most is floored to a multiple of 100. Round 2
  * of #2912: the floor counted earned and granted credit past the band, and a gift the tab offered left the giver owing more
  * than their offers unlock, "Spending paused".
@@ -139,9 +140,13 @@ function freeRoom(giver: string, p: ReturnType<typeof getMemberTrustProfile>, ro
     const b = getBalance(giver);
     const debt = Math.max(0, -b.balance_c);
     const cap = creditCap(db);
-    const usableAfter = (g: number) => usableAllowance({ knownGrant: p.knownGrant, roomHeld: p.roomHeld - g, otherAllowance: p.otherAllowance, cap, liveOffers: b.liveOffers });
-    const most = b.liveOffers >= 1
-        ? wholeBeansDown(p.knownGrant + p.roomHeld + Math.min(p.otherAllowance, offerCapForCount(b.liveOffers)) - debt)
+    // The gift opens with one Offer shared, ever; earned credit by live Offers (engine/credit-unlock.ts, D7). One copy of
+    // the formula: core usableAllowance.
+    const shared = sharedOffer(giver);
+    const usableAfter = (g: number) => usableAllowance({ knownGrant: p.knownGrant, roomHeld: p.roomHeld - g, otherAllowance: p.otherAllowance, cap, liveOffers: b.liveOffers, shared });
+    // The most, read past the cap (room above it covers nothing, so it may go); the check below reads the line whole.
+    const most = shared
+        ? wholeBeansDown(usableAllowance({ knownGrant: p.knownGrant, roomHeld: p.roomHeld, otherAllowance: p.otherAllowance, cap: Number.POSITIVE_INFINITY, liveOffers: b.liveOffers, shared }) - debt)
         : (debt > 0 ? 0 : room);
     const free = wholeBeansDown(Math.max(0, Math.min(room, most)));
     // Past the cap no part of the room covers anything more: the same line, read whole, must still cover the debt.

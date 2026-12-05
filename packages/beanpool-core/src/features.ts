@@ -126,14 +126,13 @@ export const START_COMMUNITY_URL_DEFAULT = 'https://beanpool.org/start';
 
 /**
  * What a member must have before they post, by whether the node has Beans on (its `features.beans`, server
- * getProfileSwitches().beans). The Offer-first rule and the profile photo guard a community's credit: where Beans are
- * off (the global node) there is none, so a newcomer's first post may be a Need, with no profile photo (rehearsal
- * 2026-10-14 B4; global review M2, S6). Every new Offer, Need and event carries a photo (Marty, 26 Oct: market-photo-required).
- * The node and both apps read this one rule.
+ * getProfileSwitches().beans). The profile photo guards a community's credit: where Beans are off (the global node) there
+ * is none, so a newcomer's first post needs no profile photo (rehearsal 2026-10-14 B4; global review M2, S6). Every new
+ * Offer, Need and event carries a photo (Marty, 26 Oct: market-photo-required). The node and both apps read this one rule.
+ * There is no "Offer first" switch: the node's one credit rule decides a Need (server engine/credit-unlock.ts needCheck;
+ * Marty, 5 Dec 2026, D1).
  */
 export type PostRules = {
-    /** A Need waits until the member has listed an Offer (CONTRIBUTION_REQUIRED). */
-    offerFirst: boolean;
     /** A post, poll or event waits until the member has a profile photo. */
     profilePhoto: boolean;
     /** A Need carries at least one photo (every Offer, Need and event always does). */
@@ -141,7 +140,7 @@ export type PostRules = {
 };
 
 export function postRulesFor(beansOn: boolean): PostRules {
-    return { offerFirst: beansOn, profilePhoto: beansOn, needPhoto: true };
+    return { profilePhoto: beansOn, needPhoto: true };
 }
 
 /**

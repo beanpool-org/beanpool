@@ -464,8 +464,14 @@ async function main(): Promise<void> {
     // Pledges without an Offer of its own: the pledge is refused or counts nothing; either way it has no room.
     await post(kay, `/api/enterprise/${orchard}/backing`, { amount_c: hc(50) });
     assert(getBalance(orchard).usableFloor_c === 0, `Orchard stall, with no Offer of its own, has no room (${getBalance(orchard).usableFloor_c})`);
-    // The engine asks for an Offer of its own first (CONTRIBUTION_REQUIRED), before its room.
-    await refused('Orchard stall, with no Offer of its own and no room, takes up a bag', kim, orchard, each(plums, 1, 20), { status: 400, error: /CONTRIBUTION_REQUIRED/ });
+    // No "Offer first" block any more (Marty, 5 Dec 2026, D1): its own live Offers open an enterprise's line, as before, so
+    // the refusal is the line's (FLOOR_LOCKED, its prefix and four fields as apps in the stores read them), and nothing
+    // moves. The keeper reads the enterprise's own sentence: its line is its keepers' pledges, never credit earned by
+    // trading (DESIGN-credit-unlock-offer-fable.md §1.1, §2.1; review of #3424).
+    const orchardWords = await refused('Orchard stall, with no Offer of its own and no room, takes up a bag', kim, orchard, each(plums, 1, 20), {
+        status: 400, error: /^FLOOR_LOCKED:0:\d+:0:\d+: Orchard stall's credit line opens while it has an Offer up\. Post one for Orchard stall, and [\d,.]+ Beans of it are ready to use\.$/,
+    });
+    assert(!/earned by trading/.test(String(orchardWords.body?.error)), `an enterprise never reads the sentence about credit earned by trading (${orchardWords.body?.error})`);
     pauseEnterprise(hilltop, kim.pk);
     await refused('a paused stall takes up a bag', kim, hilltop, each(plums, 1, 20), { status: 400, error: 'Enterprise is paused — cannot transact while paused' });
     resumeEnterprise(hilltop, kim.pk);

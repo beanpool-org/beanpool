@@ -40,24 +40,29 @@ describe('the known floor (community modes slice 4)', () => {
         expect(knownGrantFor({ dialOn: false, confirmed: true, knownFloor: 1000, cap: 2000, exception: { amount: 1800 } })).toBe(0);
     });
 
-    it('one band for the known part: any live offer unlocks all of it, none unlocks none; the earned part keeps its bands', () => {
+    it('the gift (known part) opens whole once an Offer is shared, none before; the earned part keeps its live-Offer bands', () => {
         // nothing known: identical to today's covenant
         for (let n = 0; n <= 6; n++) {
             for (const other of [0, 15000, 70000, 192000, 200000]) {
-                expect(usableAllowance({ knownGrant: 0, otherAllowance: other, cap: 200000, liveOffers: n }))
+                expect(usableAllowance({ knownGrant: 0, otherAllowance: other, cap: 200000, liveOffers: n, shared: n >= 1 }))
                     .toBe(Math.min(other, offerCapForCount(n)));
             }
         }
-        expect(usableAllowance({ knownGrant: 100000, otherAllowance: 0, cap: 200000, liveOffers: 0 })).toBe(0);
-        expect(usableAllowance({ knownGrant: 100000, otherAllowance: 0, cap: 200000, liveOffers: 1 })).toBe(100000);
+        expect(usableAllowance({ knownGrant: 100000, otherAllowance: 0, cap: 200000, liveOffers: 0, shared: false })).toBe(0);
+        expect(usableAllowance({ knownGrant: 100000, otherAllowance: 0, cap: 200000, liveOffers: 1, shared: true })).toBe(100000);
         // 1 offer: all 1,000 known + the 200 band of the earned 700
-        expect(usableAllowance({ knownGrant: 100000, otherAllowance: 70000, cap: 200000, liveOffers: 1 })).toBe(120000);
+        expect(usableAllowance({ knownGrant: 100000, otherAllowance: 70000, cap: 200000, liveOffers: 1, shared: true })).toBe(120000);
         // 3 offers: 1,000 known + 700 earned (band 1,000), within the 2,000 cap
-        expect(usableAllowance({ knownGrant: 100000, otherAllowance: 70000, cap: 200000, liveOffers: 3 })).toBe(170000);
+        expect(usableAllowance({ knownGrant: 100000, otherAllowance: 70000, cap: 200000, liveOffers: 3, shared: true })).toBe(170000);
         // the cap bounds the sum
-        expect(usableAllowance({ knownGrant: 150000, otherAllowance: 192000, cap: 200000, liveOffers: 5 })).toBe(200000);
+        expect(usableAllowance({ knownGrant: 150000, otherAllowance: 192000, cap: 200000, liveOffers: 5, shared: true })).toBe(200000);
         // 0 offers with earned trust: only the earned band (0)
-        expect(usableAllowance({ knownGrant: 100000, otherAllowance: 70000, cap: 200000, liveOffers: 0 })).toBe(0);
+        expect(usableAllowance({ knownGrant: 100000, otherAllowance: 70000, cap: 200000, liveOffers: 0, shared: false })).toBe(0);
+        // The gift follows `shared`, never the live count (Marty, 5 Dec 2026, DESIGN-credit-unlock-offer-fable.md §2.1, D7):
+        // shared once and none live now: all 1,000 known, nothing of the earned 700 (its band at 0 live)
+        expect(usableAllowance({ knownGrant: 100000, otherAllowance: 70000, cap: 200000, liveOffers: 0, shared: true })).toBe(100000);
+        // a live Offer that does not count as shared (an Offer to one named person): the earned band only, the gift waits
+        expect(usableAllowance({ knownGrant: 100000, otherAllowance: 70000, cap: 200000, liveOffers: 1, shared: false })).toBe(20000);
     });
 
     it('an enterprise counts half of each confirmed keeper\'s known grant', () => {

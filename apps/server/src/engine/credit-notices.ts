@@ -22,7 +22,7 @@ import { word, wordsFor, formatHundredths } from '@beanpool/core';
 import { getMember, memberKnownGrant, confirmationDialOn, isConfirmed } from '@beanpool/engine';
 import { db } from '../db/db.js';
 import { keepNotice } from './kept-notices.js';
-import { liveOfferCount } from '../state-engine.js';
+import { sharedOffer } from '../state-engine.js';
 import type { VoucherNotice } from './vouchers.js';
 
 // A sentence with values in it, in English as a template literal wrote it, marked for the words layer (member-words.ts).
@@ -70,7 +70,7 @@ export function confirmationNotice(member: string, by: string, workOffConfirmati
     const parts = [confirmed(name)];
     if (grant > 0) {
         parts.push(spendUpTo(grant));
-        if (liveOfferCount(member) < 1) parts.push(CREDIT_NOTICE_WORDS.noOffer);
+        if (!sharedOffer(member)) parts.push(CREDIT_NOTICE_WORDS.noOffer);
     }
     return keep(member, 'credit_confirmed', by, parts, { amount: grant });
 }
@@ -105,7 +105,7 @@ export function exceptionNotice(member: string, by: string, change: ExceptionCha
     if (after < before || change === 'frozen') parts.push(CREDIT_NOTICE_WORDS.notTakenBack);
     else if (after > 0) {
         parts.push(spendUpTo(after));
-        if (liveOfferCount(member) < 1) parts.push(CREDIT_NOTICE_WORDS.noOffer);
+        if (!sharedOffer(member)) parts.push(CREDIT_NOTICE_WORDS.noOffer);
     }
     return keep(member, 'credit_known_floor', by, parts, { change, amount: after });
 }

@@ -183,7 +183,9 @@ async function main(): Promise<void> {
         return { posted: need.status === 200, ok: approved?.status === 200, why: stop ? show(stop) : '', moved: before - getBalance(co).balance_c };
     };
     type Spend = Awaited<ReturnType<typeof spendAs>>;
-    const refused = (s: Spend) => s.posted && !s.ok && /Insufficient balance to request this post/.test(s.why) && s.moved === 0;
+    // The helper asking (sink) is not the payer, so they read only "{name} can't pay for this just now.", never the
+    // enterprise's reason (Marty, 5 Dec 2026: DESIGN-credit-unlock-offer-fable.md §1.3, §2.2, the one credit rule).
+    const refused = (s: Spend) => s.posted && !s.ok && /can't pay for this just now\./.test(s.why) && s.moved === 0;
     const spent = (s: Spend, beans: number) => s.posted && s.ok && s.moved === hc(beans);
     const said = (s: Spend) => `${s.posted ? '' : 'NOT POSTED '}${s.ok ? 'approved' : s.why}, moved ${beansOf(s.moved)}`;
     const pledge = (keeper: Id, co: string, amount: number) => call('POST', keeper, `/api/enterprise/${co}/backing`, { amount_c: hc(amount) });

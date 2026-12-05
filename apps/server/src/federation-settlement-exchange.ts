@@ -35,6 +35,7 @@ import crypto from 'node:crypto';
 import { db, idNamesMoney } from './db/db.js';
 import { feeOf, formatHundredths, isHundredths } from '@beanpool/core';
 import { isMemberKeySpelling } from './engine/member-key.js';
+import { giftWaitingLine, spendCheck } from './engine/credit-unlock.js';
 import {
     transfer, registerVisitor, getMember, moveToCommons, payFromCommons,
     conservingTransaction, getNodeRole,
@@ -260,6 +261,12 @@ export function beginOutboundSettlement(input: {
 
         db.prepare(`INSERT OR IGNORE INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 0, 0)`)
             .run(escrowAccount);
+
+        // The one credit rule (engine/credit-unlock.ts): a gift that waits on a first Offer says so, by the buyer's own
+        // figures, with the gift beside it for the buyer's own answer (routes/federation-purchase.ts); transfer() below stays
+        // the backstop for every other case.
+        const check = spendCheck(input.buyerPublicKey, amount + fee);
+        if (check.code === 'gift_waiting') throw Object.assign(new SettlementError(giftWaitingLine(check.gift), 'gift_waiting'), { gift: check.gift });
 
         // 'escrow' method, not 'direct': that is what bounds the debit by the member's offer-banded
         // usableFloor rather than by a positive balance, which is the whole point of a credit line.

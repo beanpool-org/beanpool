@@ -82,7 +82,7 @@ import { db } from '../db/db.js';
 import {
     getMember, getPosts, getBalance, getMarketplaceTransactions, getMarketplaceTransaction, getConversationsByMember, getListedUnreadCounts,
     listYourChats, keeperOf, isVisitorKey, readsAsMember, passesReadGate, getPublicCommunityInfo, getTransactions,
-    getEnterpriseLedger, treasuryKeepers, getConversation, getConversationMessages, type EnterpriseLedgerEntry,
+    getEnterpriseLedger, treasuryKeepers, getConversation, getConversationMessages, sharedOffer, type EnterpriseLedgerEntry,
 } from '../state-engine.js';
 import { LOCKED_PREVIEW, type YourChatLastMessage } from '../engine/your-groups.js';
 import { heldFromUnread } from '../engine/dm-requests.js';
@@ -902,10 +902,13 @@ function findCard(c: Ctx): HomeCards['find'] | undefined {
     return landingCardFor(c.me ?? undefined, c.askedPoint, !c.member);
 }
 
-/** Whether the signer has posted an Offer here (any status: a first Offer since taken down still counts), read once per answer. */
+/**
+ * Whether the signer has shared an Offer here, read once per answer: the node's one definition (engine posts.ts
+ * sharedOffer: any status, a first Offer since taken down still counts; never one a person removed, a copy, a pulled
+ * listing or one to a single person; a keeper's Offer for their enterprise counts for them).
+ */
 function firstOfferOf(c: Ctx): boolean {
-    return c.firstOffer ??= !!(db.prepare("SELECT EXISTS(SELECT 1 FROM posts WHERE author_pubkey = ? AND type = 'offer' AND origin_node IS NULL) AS offer")
-        .get(c.me!) as { offer: number }).offer;
+    return c.firstOffer ??= sharedOffer(c.me!);
 }
 
 /** Whether the signer has posted a Need here (any status, as `firstOffer` counts an Offer; a copy from another community is not theirs here). */

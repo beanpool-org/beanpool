@@ -707,7 +707,6 @@ export function convenorHostPaused(
 export const MAX_POST_PHOTOS = 5;
 export const MAX_PHOTO_BASE64_CHARS = 600_000;
 
-export const CONTRIBUTION_REQUIRED_ERROR = 'CONTRIBUTION_REQUIRED: list at least one Offer before you can post Needs or accept Offers.';
 export const COVENANT_REQUIRED_ERROR = 'COVENANT_REQUIRED: keep at least one active Offer posted to spend on community credit (a negative balance).';
 
 /**
@@ -1336,17 +1335,47 @@ export function postsResentTo(db: Db, viewer: string, cursor: string): string[] 
 }
 
 /**
- * An Offer of this member's, as the Offer-first gate and the offer covenant count one: never their copy of a listing from
- * home (apps/server engine/event-copy.ts). A copy is an `offer` row nobody can take (engine/escrow.ts assertNoDealOnCopy),
- * so it puts nothing on offer here: copies alone took a usable floor 0 → −1500 and passed the Need gate (review of #2718).
- * The column holds for every state of a copy: NULL on every other row, and a host or '' on a copy for good, so one whose
- * host has gone from the directory, or that kept nothing of where it came from (engine/post-scrub.ts), is still one.
+ * An Offer of this member's, as the offer covenant counts a LIVE one: never their copy of a listing from home (apps/server
+ * engine/event-copy.ts). A copy is an `offer` row nobody can take (engine/escrow.ts assertNoDealOnCopy), so it puts
+ * nothing on offer here: copies alone took a usable floor 0 → −1500 (review of #2718). The column holds for every state
+ * of a copy: NULL on every other row, and a host or '' on a copy for good, so one whose host has gone from the directory,
+ * or that kept nothing of where it came from (engine/post-scrub.ts), is still one. The live count stays on this, as it
+ * was (Marty, 5 Dec 2026, D7: credit earned by trading follows live Offers exactly as before).
  */
 const OWN_OFFER_WHERE = "author_pubkey = ? AND type = 'offer' AND shown_from_host IS NULL";
 
-export function hasListedOffer(db: Db, publicKey: string): boolean {
-    const row = db.prepare(`SELECT 1 FROM posts WHERE ${OWN_OFFER_WHERE} LIMIT 1`).get(publicKey);
-    return !!row;
+/**
+ * An Offer that counts as SHARED, the one base definition (DESIGN-credit-unlock-offer-fable.md §1.4, §1.5): an Offer made
+ * here (never a listing pulled from a linked community, `origin_node`), never a copy of one from another community
+ * (`shown_from_host`), and seen by more than one named person (never `audience_scope = 'direct'`). The schema says
+ * `NOT NULL DEFAULT 'public'`; older rows are guarded the way the rest of the node guards them.
+ */
+export const SHARED_OFFER_BASE = "type = 'offer' AND origin_node IS NULL AND shown_from_host IS NULL AND COALESCE(audience_scope, 'public') != 'direct'";
+
+/**
+ * Not taken away by a person: a person's "Remove now", or an owner's assistant's takedown gone final, sets the removal
+ * stamp AND takes the row off the board. A takedown still inside its 7 days is `active = 1` with both stamps
+ * (apps/server engine/agent-takedowns.ts), so it still counts (D6); a put-back clears the stamp. Never shorten this to
+ * `removed_by_moderator_at IS NULL`. A post its author took down first keeps counting after a moderator's removal: the
+ * stamp is only written on a post that was still up (accepted, §4 risk 2).
+ */
+const NOT_REMOVED_BY_A_PERSON = 'NOT (removed_by_moderator_at IS NOT NULL AND active = 0)';
+
+/**
+ * Whether this member has SHARED an Offer, ever, and when the earliest that counts was posted (Marty, 4 and 5 Dec 2026:
+ * gifted credit opens with a first Offer, for good). Their own Offer in any state (up, paused, out on loan, sold, taken
+ * down by them, hidden by reports, on hold) or an enterprise's Offer this keeper posted (`created_by`, D2), never one a
+ * person removed. Two lookups on their own indexes (idx_posts_author_created_local; idx_posts_created_by), not one OR.
+ * The keeper's half opens their gift only: it is never added to their live count (D7). No system-admin exemption here:
+ * that is the node's wrapper (apps/server state-engine.ts sharedOffer).
+ */
+export function sharedOffer(db: Db, publicKey: string): { shared: boolean; firstAt: string | null } {
+    const own = db.prepare(`SELECT MIN(created_at) AS at FROM posts WHERE author_pubkey = ? AND ${SHARED_OFFER_BASE} AND ${NOT_REMOVED_BY_A_PERSON}`)
+        .get(publicKey) as { at: string | null } | undefined;
+    const kept = db.prepare(`SELECT MIN(created_at) AS at FROM posts WHERE created_by = ? AND ${SHARED_OFFER_BASE} AND ${NOT_REMOVED_BY_A_PERSON}`)
+        .get(publicKey) as { at: string | null } | undefined;
+    const times = [own?.at, kept?.at].filter((t): t is string => typeof t === 'string' && t.length > 0).sort();
+    return { shared: times.length > 0, firstAt: times[0] ?? null };
 }
 
 /**

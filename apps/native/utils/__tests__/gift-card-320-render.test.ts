@@ -124,7 +124,7 @@ function fitsTheFloor(layout: Layout, scope: Element, screen: Element): void {
     }
 }
 
-const SETS: Array<[string, AppColors]> = [['light', lightColors], ['dark', darkColors]];
+const SETS: Array<[string, AppColors]> = [['light', lightColors], ['dark', darkColors as unknown as AppColors]];
 
 beforeEach(() => { setLanguage('en'); calls.profile.mockClear(); calls.chat.mockClear(); });
 afterEach(async () => {

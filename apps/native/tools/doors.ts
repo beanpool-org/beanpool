@@ -156,6 +156,22 @@ async function unopenedStarterDraft(): Promise<boolean> {
 export const STARTER_DRAFT_SOURCE = 'starter-offers';
 
 /**
+ * The composer's draft for a starter opening (an idea): the guide's whole Beans as the price box's text, an empty box where
+ * the guide has no figure, and the photo box's helping line (D5). The Need door fills its own form from it in place
+ * (app/new-listing.tsx), so the figure becomes the box's text in this one place.
+ */
+export function starterOfferDraft(opening: StarterOpening, anchorUrl: string | null, now: number): Record<string, unknown> {
+    const draft = composerDraft(
+        'offer', { title: opening.title, description: opening.description, category: opening.category, credits: opening.credits ?? 0, priceType: opening.priceType },
+        anchorUrl, [], null, now, STARTER_DRAFT_SOURCE,
+    );
+    // A paid draft the guide has no figure for: the price box starts empty, so the composer asks for one (Post stays off until the member sets a price or taps FREE).
+    if (opening.credits === null) draft.postCredits = '';
+    if (opening.photoHint) draft.postPhotoHint = opening.photoHint;
+    return draft;
+}
+
+/**
  * The "What could you offer?" sheet's door (components/home/StarterOffersSheet.tsx, slice O2): the Offer composer, opened
  * with one starter draft filled in (core `starterRows`' `opening`: the category, the title, the words, the price type and
  * the community guide's figure, or the price left empty for the member). Nothing is posted until the member taps Post, and
@@ -171,14 +187,7 @@ export const STARTER_DRAFT_SOURCE = 'starter-offers';
  */
 export async function openStarterOffer(opening: StarterOpening, opts: { back?: boolean } = {}): Promise<boolean> {
     if (await unfinishedPostHere() && !await unopenedStarterDraft() && !await replaceUnfinishedPost()) return false;
-    const anchorUrl = await AsyncStorage.getItem('beanpool_anchor_url');
-    const draft = composerDraft(
-        'offer', { title: opening.title, description: opening.description, category: opening.category, credits: opening.credits ?? 0, priceType: opening.priceType },
-        anchorUrl, [], null, Date.now(), STARTER_DRAFT_SOURCE,
-    );
-    // A paid draft the guide has no figure for: the price box starts empty, so the composer asks for one (Post stays off until the member sets a price or taps FREE).
-    if (opening.credits === null) draft.postCredits = '';
-    if (opening.photoHint) draft.postPhotoHint = opening.photoHint;
+    const draft = starterOfferDraft(opening, await AsyncStorage.getItem('beanpool_anchor_url'), Date.now());
     await AsyncStorage.setItem(OFFER_DRAFT_KEY, JSON.stringify(draft));
     await clearShopChoice();
     if (opts.back) router.push({ pathname: '/new-listing', params: { newPost: 'offer', after: 'back' } });

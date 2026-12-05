@@ -814,16 +814,15 @@ export default function NewListingScreen() {
      * The Need door's ideas (§2.7): the Offer is made in this same form, filled from the idea (or blank for Something else),
      * with the Need set aside until the Offer posts. The pin stays: it is the member's place.
      */
-    const offerHere = (row: StarterRow | null) => {
+    const offerHere = async (row: StarterRow | null) => {
         if (!needAside.current) needAside.current = formNow();
-        const o = row?.opening;
-        setPostType('offer'); setPostCategory(o?.category ?? ''); setPostTags([]); setPostFreeTags([]);
-        setPostTitle(o?.title ?? ''); setPostDescription(o?.description ?? '');
-        setPostCredits(o ? (o.credits === null ? '' : String(o.credits)) : ''); setPickedPriceType(o?.priceType ?? 'fixed');
-        setPostItemCount(''); setPostItemLot(''); setItemRefusal(null); setPostRepeatable(false); setPostCashAlsoNeeded(false);
-        setPostPhotos([]); photoFocus.resetFrom([]); setPhotoHint(o?.photoHint ?? ''); setValidationErrors(new Set());
+        // The idea's draft as its own door writes it (tools/doors.ts starterOfferDraft, loaded when asked, as Home loads it),
+        // or a blank Offer for Something else.
+        const draft = row ? (await import('../tools/doors')).starterOfferDraft(row.opening, null, Date.now()) : { postType: 'offer' };
+        restoreDraft({ ...draft, postLat, postLng, postReach, postReachPeers });
+        setItemRefusal(null); photoFocus.resetFrom([]); setValidationErrors(new Set());
     };
-    const ideas = useGiftIdeas({ gift: doorGift, beans: showsBeans, colors, me: identity?.publicKey, pick: (row) => offerHere(row), other: () => offerHere(null) });
+    const ideas = useGiftIdeas({ gift: doorGift, beans: showsBeans, colors, me: identity?.publicKey, pick: (row) => { void offerHere(row); }, other: () => { void offerHere(null); } });
 
     const fieldBorder = (field: string) => validationErrors.has(field) ? { borderColor: colors.feedback.danger.fg, borderWidth: 2, shadowColor: colors.feedback.danger.fg, shadowOpacity: 0.3, shadowRadius: 6 } : {};
 

@@ -26,7 +26,7 @@ import { useDialogFocus } from './dialog-focus';
 
 const AMBER: CSSProperties = { backgroundColor: 'var(--bp-card-amber-tint)' };
 const AMBER_INK: CSSProperties = { color: 'var(--bp-card-amber-ink)' };
-const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500';
+const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-accent-fill';
 const LINK = `min-h-[48px] px-2 bg-transparent border-0 rounded-lg text-sm font-bold cursor-pointer text-left break-words ${FOCUS}`;
 const PRIMARY = `w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border-0 text-base font-extrabold cursor-pointer break-words bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on ${FOCUS}`;
 const SECOND = `w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border border-border-primary bg-transparent text-sm font-bold cursor-pointer break-words text-text-primary hover:bg-bg-hover ${FOCUS}`;
@@ -171,8 +171,8 @@ function FullCard({ card, titleId, wide, ideas, onPick, onOther, onAsk, onMore, 
             )}
             <div className="mx-2 mt-1 px-1.5 pb-1 flex flex-wrap items-center justify-between gap-x-3 border-t border-border-primary">
                 {wide
-                    ? (ideas?.ask ? <button type="button" data-testid="home-gift-ask-giver" onClick={() => onAsk(ideas.ask!.giver)} className={`${LINK} text-emerald-800 dark:text-emerald-300`}>{ideas.ask.text}</button> : <span />)
-                    : <button type="button" data-testid="home-gift-more-ideas" onClick={onMore} className={`${LINK} text-emerald-800 dark:text-emerald-300`}>{card.moreIdeas}</button>}
+                    ? (ideas?.ask ? <button type="button" data-testid="home-gift-ask-giver" onClick={() => onAsk(ideas.ask!.giver)} className={`${LINK} text-link`}>{ideas.ask.text}</button> : <span />)
+                    : <button type="button" data-testid="home-gift-more-ideas" onClick={onMore} className={`${LINK} text-link`}>{card.moreIdeas}</button>}
                 <button type="button" data-testid="home-gift-not-now" onClick={onNotNow} className={`${LINK} font-medium text-text-secondary`}>{card.notNow}</button>
             </div>
         </section>
@@ -246,7 +246,7 @@ export function GiftIdeasDialog({ sheet, onPick, onOther, onAsk, onClose }: {
                 {sheet.rows.map((row) => <IdeaRow key={row.id} emoji={row.emoji} title={row.title} price={row.price} label={row.label} testId={`gift-idea-${row.id}`} onClick={() => onPick(row)} />)}
                 <IdeaRow emoji="✏️" title={sheet.other.title} label={sheet.other.label} testId="gift-idea-other" onClick={onOther} />
             </ul>
-            {sheet.ask && <button type="button" data-testid="gift-ideas-ask" onClick={() => onAsk(sheet.ask!.giver)} className={`${LINK} self-start text-emerald-800 dark:text-emerald-300`}>{sheet.ask.text}</button>}
+            {sheet.ask && <button type="button" data-testid="gift-ideas-ask" onClick={() => onAsk(sheet.ask!.giver)} className={`${LINK} self-start text-link`}>{sheet.ask.text}</button>}
         </Sheet>
     );
 }

@@ -106,8 +106,8 @@ import { defaultHomeLayout, firstStepsCount, firstStepsLeft, readerMayInvite, we
 import { COMMUNITY_WELCOME_DISMISSED_KEY, communityWelcomeAgainLine, communityWelcomeCard, communityWelcomeWords } from '@beanpool/core';
 import { CommunityWelcomeAgain, HomeWelcomeRow, type CommunityWelcomeProps } from '../components/HomeWelcome';
 import { HomeGiftCard, ideaDraft, useIdeasGuide } from '../components/GiftCard';
-import { noteGiftContext, peekGiftThanked, showGiftMoment, takeGiftThanked } from '../lib/gift-moment';
-import { GIFT_THANKED_KEY, giftCard, giftIdeasSheet } from '@beanpool/core';
+import { noteGiftContext, offerThatOpened, peekGiftThanked, showGiftMoment, takeGiftThanked } from '../lib/gift-moment';
+import { GIFT_THANKED_KEY, giftCard, giftFactsOf, giftIdeasSheet } from '@beanpool/core';
 import {
     keepPendingTourRecord, lendTourHome, offerTour, pendingTourRecord, readProgress, startTour, takePendingEnd, takeTourAgain, tourRecordRefused, useTour,
 } from '../lib/tour-store';
@@ -3226,7 +3226,12 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
                 const putAway = () => {
                     setGiftExpand(false);
                     if (changeLayout(current => dismissGift(current, gift.dismiss.key, Date.now()))) {
-                        setTimeout(() => gridRef.current?.querySelector<HTMLElement>('h2[tabindex="-1"]')?.focus(), 0);
+                        // "Not now" leaves the card's one line where it stood: focus stays on it. "Done" takes the card away:
+                        // the first heading left, as the welcome's × (never <body>).
+                        setTimeout(() => {
+                            const grid = gridRef.current;
+                            (grid?.querySelector<HTMLElement>('[data-testid="home-gift-band"]') ?? grid?.querySelector<HTMLElement>('h2[tabindex="-1"]'))?.focus();
+                        }, 0);
                     }
                 };
                 return (
@@ -3237,8 +3242,12 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
                         onMore={() => showGiftMoment({ kind: 'ideas', gift: a.me?.gift })}
                         onPutAway={putAway}
                         onExpand={() => setGiftExpand(true)}
-                        // Home holds no id for the Offer that opened it: Your deals lists it.
-                        onSeeOffer={() => { putAway(); onNavigate('marketplace', 'deals_active'); }} />
+                        // Home's answer says when the Offer that opened it was posted, not which: that Offer, read by its time.
+                        onSeeOffer={() => {
+                            putAway();
+                            void offerThatOpened(identity?.publicKey ?? '', giftFactsOf(a.me?.gift)?.openedAt ?? null)
+                                .then((postId) => onNavigate('marketplace', postId ?? undefined));
+                        }} />
                 );
             }
             case 'tips': {

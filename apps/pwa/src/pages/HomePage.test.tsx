@@ -31,6 +31,8 @@ vi.mock('../lib/api', () => ({
     groupKeysNet: { get: vi.fn(async () => { throw new Error('the chat card never reads keys'); }), post: vi.fn(async () => { throw new Error('the chat card never reads keys'); }) },
     // Home's let-go of a done request (lib/web-push stopTellingMeAtHome): no network here (#3290, HomePage.find.test.tsx).
     sendSignedAt: vi.fn(async () => { throw new TypeError('Failed to fetch'); }),
+    // The gift card's "See my Offer" reads the member's own Offers (lib/gift-moment.ts offerThatOpened); none by default.
+    getMarketplacePosts: vi.fn(async () => []),
 }));
 // The shared town search (components/AddressSearch.tsx over @beanpool/core createAddressLookup), stood in for by one
 // match: what is tested here is where a picked town goes, never OpenStreetMap.
@@ -6293,5 +6295,38 @@ describe("Home's Market card as picture tiles (slice S8, DESIGN-onboarding-home-
             expect(classes).not.toMatch(/\b(?:text|bg|border)-(?:orange|blue|red|green|emerald|amber|gray|slate|zinc|neutral|stone|white|black)(?:-\d+)?\b/);
             expect(classes).not.toMatch(/#[0-9a-f]{3,8}\b/i);
         }
+    });
+});
+
+describe('credit someone gave them: Home\'s card (DESIGN-credit-unlock-offer-fable.md §2.5, slice FO4)', () => {
+    const GIVER = { key: 'b'.repeat(64), name: 'Marty' };
+    const WAITING = { state: 'waiting', amount_c: 10000, from: [GIVER], community: false, latestAt: '2026-12-01T00:00:00.000Z', again: false, openedAt: null };
+    const withGift = (gift: unknown) => answer({ me: { ...answer().me!, gift } as never });
+
+    it('"Not now" folds it to its one line, kept on the account, and focus stays on that line', async () => {
+        vi.mocked(api.getHome).mockResolvedValue(fresh(withGift(WAITING)));
+        render(<HomePage identity={ME} onNavigate={vi.fn()} />);
+        expect(await screen.findByTestId('home-gift-card')).toHaveAttribute('data-shape', 'card');
+        fireEvent.click(screen.getByTestId('home-gift-not-now'));
+        await waitFor(() => expect(screen.getByTestId('home-gift-band')).toHaveFocus());
+        const saved = vi.mocked(api.saveHomePreferences).mock.calls.at(-1)!;
+        expect(saved[0]).toBe(ME.publicKey);
+        expect((saved[1]['home.layout'] as unknown as { dismissed: Record<string, string> }).dismissed['gift-not-now']).toEqual(expect.any(String));
+    });
+
+    it('the thank-you: "See my Offer" opens the Offer posted when it opened (me.gift.openedAt), read by its time', async () => {
+        vi.mocked(api.getHome).mockResolvedValue(fresh(withGift({ ...WAITING, state: 'opened', openedAt: '2026-12-02T10:00:00.000Z' })));
+        vi.mocked(api.getMarketplacePosts).mockResolvedValueOnce([
+            { id: 'later', type: 'offer', authorPublicKey: ME.publicKey, createdAt: '2026-12-04T09:00:00.000Z' },
+            { id: 'opened-it', type: 'offer', authorPublicKey: ME.publicKey, createdAt: '2026-12-02T10:00:00.000Z' },
+        ] as never);
+        const nav = vi.fn();
+        render(<HomePage identity={ME} onNavigate={nav} />);
+        expect(await screen.findByTestId('home-gift-card')).toHaveAttribute('data-shape', 'thanks');
+        fireEvent.click(screen.getByText('See my Offer'));
+        await waitFor(() => expect(nav).toHaveBeenCalledWith('marketplace', 'opened-it'));
+        expect(vi.mocked(api.getMarketplacePosts)).toHaveBeenCalledWith({ author: ME.publicKey, type: 'offer' });
+        // Thanked: kept on the account, and the card leaves Home.
+        await waitFor(() => expect(screen.queryByTestId('home-gift-card')).toBeNull());
     });
 });

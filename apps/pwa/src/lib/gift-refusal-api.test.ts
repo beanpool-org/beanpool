@@ -4,7 +4,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 vi.mock('./identity', () => ({ loadIdentity: vi.fn(async () => null) }));
 
 import { acceptMarketplacePost, createMarketplacePost, payBill } from './api';
-import { giftSheetFor, showGiftMoment } from './gift-moment';
+import { giftSheetFor, offerThatOpened, showGiftMoment } from './gift-moment';
 
 /**
  * Credit someone gave them waits for a first Offer (scratch/fable-design/DESIGN-credit-unlock-offer-fable.md §2.7, §2.11,
@@ -56,5 +56,35 @@ describe('the gift rides on the refusal', () => {
         expect(giftSheetFor({ code: 'GIFT_WAITING' })).toBe(false);
         expect(giftSheetFor(new Error('Network down'))).toBe(false);
         expect(giftSheetFor(null)).toBe(false);
+    });
+});
+
+describe('See my Offer on Home\'s thank-you: the Offer that opened it', () => {
+    const ME = 'pk-me';
+    const post = (id: string, createdAt: string, more: Record<string, unknown> = {}) => ({ id, type: 'offer', authorPublicKey: ME, createdAt, ...more });
+
+    it('reads their own Offers and opens the one posted when it opened (me.gift.openedAt), not the newest', async () => {
+        fetchMock.mockResolvedValueOnce(reply(200, [
+            post('later', '2026-12-04T09:00:00.000Z'),
+            post('opened-it', '2026-12-02T10:00:00.000Z'),
+            post('someone-else', '2026-12-02T10:00:00.000Z', { authorPublicKey: 'pk-other' }),
+            post('a-need', '2026-12-02T10:00:00.000Z', { type: 'need' }),
+        ]));
+        expect(await offerThatOpened(ME, '2026-12-02T10:00:00.000Z')).toBe('opened-it');
+        const url = String(fetchMock.mock.calls[0][0]);
+        expect(url).toContain('author=pk-me');
+        expect(url).toContain('type=offer');
+    });
+
+    it('no time known: the newest; nothing read, or no key: null, and the Market opens as it is', async () => {
+        fetchMock.mockResolvedValueOnce(reply(200, [post('old', '2026-11-01T00:00:00.000Z'), post('new', '2026-12-01T00:00:00.000Z')]));
+        expect(await offerThatOpened(ME, null)).toBe('new');
+        fetchMock.mockResolvedValueOnce(reply(500, { error: 'down' }));
+        expect(await offerThatOpened(ME, '2026-12-02T10:00:00.000Z')).toBeNull();
+        fetchMock.mockResolvedValueOnce(reply(200, []));
+        expect(await offerThatOpened(ME, '2026-12-02T10:00:00.000Z')).toBeNull();
+        const calls = fetchMock.mock.calls.length;
+        expect(await offerThatOpened('', '2026-12-02T10:00:00.000Z')).toBeNull();
+        expect(fetchMock.mock.calls.length).toBe(calls);
     });
 });

@@ -6,6 +6,7 @@
  */
 import { useSyncExternalStore } from 'react';
 import { giftFactsOf, giftSpendSheet } from '@beanpool/core';
+import { getMarketplacePosts } from './api';
 
 export type GiftMoment =
     /** The node refused a spend (or a Need) for the gift: its refusal, `code` and `gift` beside the sentence. */
@@ -84,4 +85,28 @@ export function takeGiftThanked(): string | null {
 
 export function peekGiftThanked(): string | null {
     return thankedAt;
+}
+
+/**
+ * Home's thank-you names no Offer: the node's `me.gift` says when the Offer that opened it was posted (`openedAt`, the earliest
+ * of theirs that counts, server state-engine.ts sharedOfferAt), not which. "See my Offer" reads their own Offers and opens the
+ * one posted then (the nearest to it; the newest when no time is known). null when none is read: the Market opens as it is.
+ */
+export async function offerThatOpened(author: string, openedAt: string | null): Promise<string | null> {
+    if (!author) return null;
+    const at = openedAt ? Date.parse(openedAt) : NaN;
+    try {
+        const posts = await getMarketplacePosts({ author, type: 'offer' });
+        let best: { id: string; off: number } | null = null;
+        for (const p of Array.isArray(posts) ? posts : []) {
+            if (p?.authorPublicKey !== author || p.type !== 'offer' || typeof p.id !== 'string') continue;
+            const made = Date.parse(p.createdAt);
+            if (!Number.isFinite(made)) continue;
+            const off = Number.isFinite(at) ? Math.abs(made - at) : -made;
+            if (!best || off < best.off) best = { id: p.id, off };
+        }
+        return best?.id ?? null;
+    } catch {
+        return null;
+    }
 }

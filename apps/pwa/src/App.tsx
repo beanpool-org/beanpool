@@ -2039,7 +2039,9 @@ export function App() {
             )}
 
             {/* Credit someone gave them, over any screen (DESIGN-credit-unlock-offer-fable.md §2.6-§2.8): the spending sheet, the
-                ideas it opens, and the thank-you after the Post that opened it (lib/gift-moment.ts). */}
+                ideas it opens, and the thank-you after the Post that opened it (lib/gift-moment.ts). `beans`: every one of those
+                moments comes from a node that runs Beans (a gift, a Need refused OFFER_FIRST, a bill's gift), so the ideas keep
+                their prices. */}
             {identity && (
                 <GiftMomentHost community={communityHealth?.nodeName ?? ''} me={identity.callsign ?? ''} beans
                     onComposer={openComposerFromTool} onNavigate={(tab, ctxId) => navigateToTab(tab, ctxId)} />

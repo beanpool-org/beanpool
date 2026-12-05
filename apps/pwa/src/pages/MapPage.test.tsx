@@ -13,6 +13,9 @@ import { loadEnabledPeers } from '../lib/peer-prefs';
 import { routeLivePostChange, resetLivePostsForTest } from '../lib/live-posts';
 import { resetCommunityInfoOnce } from '../lib/visitor-lobby-gate';
 import { getProfileStatus } from '../lib/profile-status';
+import { peekGiftMoment, showGiftMoment } from '../lib/gift-moment';
+import { GiftMomentHost } from '../components/GiftCard';
+import type { ComposerDraft } from '../tools/builder';
 
 vi.mock('leaflet.markercluster', () => ({}));
 // Make this a Need (forum slice F9): the Need the composer posts is linked to its topic through lib/forum.
@@ -2816,8 +2819,9 @@ describe('MapPage: where the pins are read from (S5)', () => {
 
 /*
  * A newcomer's first post where Beans are off (rehearsal 2026-10-14 B4; global review M2): no "Contributions First"
- * notice, no "List an Offer first" button, and a Need's photo is optional. A local community keeps all three, even when
- * an older node still says the member is blocked.
+ * notice, no "List an Offer first" button. The old "Offer first" block went everywhere (D1, Marty 5 Dec 2026): a local
+ * community draws neither either, even when an older node still says the member is blocked; the node decides a Need, and
+ * its refusal opens the gift's sheet. The photo rule stays (D5).
  */
 describe('a Need where Beans are off (B4/M2)', () => {
     const info = (beans: boolean) => ({ memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance_c: 0, profile: beans ? 'local' : 'global', features: { openJoin: !beans, guestListingsOnly: !beans, beans } });
@@ -2856,10 +2860,10 @@ describe('a Need where Beans are off (B4/M2)', () => {
         expect(within(panel).getByText(/0\/5 photos/)).toHaveTextContent('(at least 1 required)');
     });
 
-    it('Beans on (a local community): the notice, the button and the photo rule stay', async () => {
+    it('Beans on (a local community): no notice and no "List an Offer first" (D1); the photo rule stays (D5)', async () => {
         const panel = await openNeed(true);
-        expect(within(panel).getByText(/Contributions First/)).toBeInTheDocument();
-        expect(within(panel).getByText(/List an Offer first to post Needs/)).toBeInTheDocument();
+        expect(within(panel).queryByText(/Contributions First/)).toBeNull();
+        expect(within(panel).queryByText(/List an Offer first/)).toBeNull();
         expect(within(panel).getByText(/0\/5 photos/)).toHaveTextContent('(at least 1 required)');
     });
 });
@@ -3195,12 +3199,151 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
         });
     });
 
-    it('Beans on: a member the node calls blocked is asked for an Offer first, and nothing is sent', async () => {
+    it('Beans on: an older node\'s blocked flag holds nothing back (D1); the node decides, and its OFFER_FIRST opens the gift\'s sheet', async () => {
+        // The old "Offer first" block went everywhere (DESIGN-credit-unlock-offer-fable.md D1, Marty 5 Dec 2026): the screen
+        // no longer guesses from the balance answer. The photo rule still holds the button (D5); with the photo the Need goes
+        // to the node, and a refusal for the gift is the one sheet, never a browser alert. The composer stays open behind it.
+        showGiftMoment(null);
         const { panel, create } = await fillNeed(true, true);
-        const send = within(panel).getByRole('button', { name: '🟢 List an Offer first to post Needs' });
-        expect(send).toBeDisabled();
-        await act(async () => { fireEvent.click(send); });
-        expect(create).not.toHaveBeenCalled();
+        expect(within(panel).queryByText(/List an Offer first/)).toBeNull();
+        expect(within(panel).getByRole('button', { name: '📷 Add a photo' })).toBeDisabled();
+        create.mockRejectedValueOnce(Object.assign(new Error('Share one thing you could offer first. Then ask for anything.'), { code: 'OFFER_FIRST' }));
+        window.alert = vi.fn();
+        await pickPhoto(panel);
+        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Need' })); });
+        await waitFor(() => expect(create).toHaveBeenCalledTimes(1));
+        await waitFor(() => expect(peekGiftMoment()).toEqual(expect.objectContaining({ kind: 'spend' })));
+        expect(window.alert).not.toHaveBeenCalled();
+        expect(screen.getByTestId('map-new-post-panel')).toBeInTheDocument();
+        showGiftMoment(null);
+    });
+
+    /*
+     * Round 2 of #3431, item 3 (§2.7, "What they typed is kept"; the phone's FO3 the same): at the Need door, "Post my Offer"
+     * and an idea (or "Something else") write the Offer in the same composer, on the member's pin, with the Need set aside;
+     * once the Offer posts the member is back on their Need with its words. App's part is the wrapper: the host's idea sets
+     * the composer's draft (openComposerFromTool), "Something else" opens it on an Offer (navigateToTab 'map-post-offer').
+     */
+    describe('the Need door keeps the Need while an Offer is written in its place', () => {
+        const COMMUNITY_GIFT = { held_c: 5000, open: false, from: [], people: 0, community: true };
+        afterEach(() => { showGiftMoment(null); vi.unstubAllGlobals(); });
+
+        async function needRefusedForTheGift() {
+            // Nothing here reaches a node: the host's own reads (the price guide) get a plain "not found".
+            vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 404, json: async () => ({}), text: async () => '' })));
+            vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(true) as any);
+            vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+            const create = vi.spyOn(api, 'createMarketplacePost');
+            const navigate = vi.fn();
+            function AppLike() {
+                const [draft, setDraft] = React.useState<ComposerDraft | null>(null);
+                const [open, setOpen] = React.useState<{ type?: 'offer' } | null>({});
+                const go = (tab: string, id?: string) => { navigate(tab, id); if (tab === 'map-post-offer') setOpen({ type: 'offer' }); };
+                return (
+                    <>
+                        <MapPage identity={mockIdentity} openNewPost={!!open} initialPostType={open?.type} onOpenNewPostHandled={() => setOpen(null)}
+                            openDraft={draft} onDraftOpened={() => setDraft(null)} onNavigate={go} />
+                        <GiftMomentHost community="Riverside" me="Alice" beans onComposer={setDraft} onNavigate={go} />
+                    </>
+                );
+            }
+            await act(async () => { render(<AppLike />); });
+            const panel = await screen.findByTestId('map-new-post-panel');
+            await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🟠 Need' })); });
+            fireEvent.change(within(panel).getByPlaceholderText('What do you need/offer?'), { target: { value: 'Help moving a couch' } });
+            fireEvent.change(within(panel).getByPlaceholderText('Describe what you need/offer...'), { target: { value: 'Saturday morning' } });
+            fireEvent.change(within(panel).getByPlaceholderText('B'), { target: { value: '5' } });
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Drop a pin/ })); });
+            const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
+            const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
+            await act(async () => { clicks.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+            const approx = within(panel).queryByRole('button', { name: 'Approximate (~100m)' });
+            if (approx) await act(async () => { fireEvent.click(approx); });
+            await pickPhoto(panel);
+            create.mockRejectedValueOnce(Object.assign(new Error('GIFT_WAITING: Your 50 Beans from Riverside are waiting.'), { code: 'GIFT_WAITING', gift: COMMUNITY_GIFT }));
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Need' })); });
+            const sheet = await screen.findByRole('dialog', { name: 'Your 50 Beans from Riverside are waiting' });
+            await act(async () => { fireEvent.click(within(sheet).getByText('Post my Offer')); });
+            return { panel, create, navigate, needAt: create.mock.calls[0][0] as any };
+        }
+
+        /** The Need is back in the open composer, as it was typed: its words, price, photo and pin. */
+        async function backOnTheNeed(panel: HTMLElement, create: { mock: { calls: any[][] }; mockResolvedValueOnce: (v: any) => unknown }, needAt: any) {
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Help moving a couch');
+            expect(within(panel).getByPlaceholderText('Describe what you need/offer...')).toHaveValue('Saturday morning');
+            expect(within(panel).getByPlaceholderText('B')).toHaveValue('5');
+            expect(within(panel).getByAltText(/photo 1/i)).toBeInTheDocument();
+            create.mockResolvedValueOnce({ success: true, post: { id: 'n1' } });
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Need' })); });
+            await waitFor(() => expect(create.mock.calls).toHaveLength(3));
+            const again = create.mock.calls[2][0];
+            expect(again).toEqual(expect.objectContaining({ type: 'need', title: 'Help moving a couch', description: 'Saturday morning', price_c: 500, lat: needAt.lat, lng: needAt.lng }));
+            expect(again.photos).toHaveLength(1);
+        }
+
+        it('an idea: the Offer on the same pin, then back on the Need with its words; See my Offer closes onto it', async () => {
+            const { panel, create, navigate, needAt } = await needRefusedForTheGift();
+            await act(async () => { fireEvent.click(within(screen.getByRole('dialog', { name: 'What could you offer?' })).getByText('An hour in the garden')); });
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('An hour in the garden');
+            expect(within(panel).queryByDisplayValue('Help moving a couch')).toBeNull();
+            await pickPhoto(panel);
+            create.mockResolvedValueOnce({ success: true, post: { id: 'o1' }, giftOpened: { amount_c: 5000, from: [], community: true } } as any);
+            // No new pin asked for: the member's place stays.
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Offer' })); });
+            await waitFor(() => expect(create).toHaveBeenCalledTimes(2));
+            expect(create.mock.calls[1][0]).toEqual(expect.objectContaining({ type: 'offer', title: 'An hour in the garden', lat: needAt.lat, lng: needAt.lng }));
+            // Not sent off to Your deals: the thank-you, over the Need.
+            expect(navigate).not.toHaveBeenCalledWith('marketplace', 'deals_active');
+            const thanks = await screen.findByRole('dialog', { name: 'Thank you, Alice' });
+            await act(async () => { fireEvent.click(within(thanks).getByText('See my Offer')); });
+            expect(screen.queryByRole('dialog')).toBeNull();
+            expect(navigate).not.toHaveBeenCalledWith('marketplace', expect.anything());
+            await backOnTheNeed(panel, create, needAt);
+            // The Need posted the usual way: on to Your deals.
+            await waitFor(() => expect(navigate).toHaveBeenCalledWith('marketplace', 'deals_active'));
+        });
+
+        it('Something else: a blank Offer on the same pin, then back on the Need', async () => {
+            const { panel, create, needAt } = await needRefusedForTheGift();
+            await act(async () => { fireEvent.click(within(screen.getByRole('dialog', { name: 'What could you offer?' })).getByText('Something else')); });
+            await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('');
+            expect(within(panel).getByPlaceholderText('Describe what you need/offer...')).toHaveValue('');
+            expect(within(panel).queryByAltText(/photo 1/i)).toBeNull();
+            fireEvent.change(within(panel).getByPlaceholderText('What do you need/offer?'), { target: { value: 'Mending' } });
+            fireEvent.change(within(panel).getByPlaceholderText('Describe what you need/offer...'), { target: { value: 'Hems and buttons' } });
+            fireEvent.change(within(panel).getByPlaceholderText('B'), { target: { value: '10' } });
+            await pickPhoto(panel);
+            create.mockResolvedValueOnce({ success: true, post: { id: 'o2' } } as any);
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Offer' })); });
+            await waitFor(() => expect(create).toHaveBeenCalledTimes(2));
+            expect(create.mock.calls[1][0]).toEqual(expect.objectContaining({ type: 'offer', title: 'Mending', lat: needAt.lat, lng: needAt.lng }));
+            await backOnTheNeed(panel, create, needAt);
+        });
+
+        it('Cancel, then the composer closed: nothing is held, and a later Offer brings no Need back', async () => {
+            const { panel, create, navigate } = await needRefusedForTheGift();
+            await act(async () => { fireEvent.click(within(screen.getByRole('dialog', { name: 'What could you offer?' })).getByText('Cancel')); });
+            // The composer behind still holds the Need as typed.
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Help moving a couch');
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Close new post' })); });
+            expect(screen.queryByTestId('map-new-post-panel')).toBeNull();
+            // An idea opened later, after the composer closed: an Offer like any other, and on to Your deals once posted.
+            await act(async () => { showGiftMoment({ kind: 'ideas', gift: COMMUNITY_GIFT }); });
+            await act(async () => { fireEvent.click(within(screen.getByRole('dialog', { name: 'What could you offer?' })).getByText('An hour in the garden')); });
+            const again = await screen.findByTestId('map-new-post-panel');
+            await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+            await act(async () => { fireEvent.click(within(again).getByRole('button', { name: /Drop a pin/ })); });
+            const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
+            const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
+            await act(async () => { clicks.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+            await pickPhoto(again);
+            create.mockResolvedValueOnce({ success: true, post: { id: 'o3' } } as any);
+            await act(async () => { fireEvent.click(within(again).getByRole('button', { name: 'Post Offer' })); });
+            await waitFor(() => expect(navigate).toHaveBeenCalledWith('marketplace', 'deals_active'));
+            expect(screen.queryByTestId('map-new-post-panel')).toBeNull();
+        });
     });
 
     it('Beans on: a Need with a price and no photo stays disabled until a photo is added', async () => {

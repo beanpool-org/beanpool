@@ -6,8 +6,11 @@
  * MarketplacePage.pulse-door.test.tsx); Your deals is a stub that hands back the page's own props.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, cleanup, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { useState } from 'react';
 import { MarketplacePage } from './MarketplacePage';
+import { GiftMomentHost } from '../components/GiftCard';
+import { giftThanksFor, showGiftMoment } from '../lib/gift-moment';
 import type { BeanPoolIdentity } from '../lib/identity';
 import * as api from '../lib/api';
 
@@ -152,5 +155,42 @@ describe('a bill\'s "About: <listing> ›" opens the listing by id, and leaves n
             expect(deals.props!.initialTab, String(leave)).toBe('pending');
             cleanup();
         }
+    });
+});
+
+/*
+ * Round 2 of #3431, finding 2: right after the Post that opened credit someone gave them, the Map opens the Market on Your deals
+ * (onNavigate('marketplace', 'deals_active')) and the thank-you comes up over it. Its "See my Offer" names the Offer by id, and
+ * the listing opened by id must not stay under Your deals (a fixed overlay the listing's page draws too).
+ */
+describe('the thank-you after a Post: "See my Offer" lands on the Offer, Your deals closed', () => {
+    afterEach(() => { showGiftMoment(null); });
+
+    it('Your deals open from the Post, the thank-you over it; See my Offer opens the Offer with nothing over it', async () => {
+        node.feed = [listing('l1', 'Eggs'), { ...listing('mine-1', 'Lemons from my tree'), authorPublicKey: ME, authorCallsign: 'Kim' }];
+        // App's part (App.tsx): a door sets the Market's openPostId, and the Market clears it once opened (onPostOpened).
+        function AppLike() {
+            const [open, setOpen] = useState<string | null>('deals_active');
+            return (
+                <>
+                    <MarketplacePage identity={identity} isMember={true} transactions={[]} onNavigate={vi.fn()} openPostId={open} onPostOpened={() => setOpen(null)} />
+                    <GiftMomentHost community="Riverside" me="Kim" beans onComposer={vi.fn()} onNavigate={(tab, id) => { if (tab === 'marketplace' && id) setOpen(id); }} />
+                </>
+            );
+        }
+        render(<AppLike />);
+        await wait(60);
+        expect(screen.getByTestId('deals-stub')).toBeInTheDocument();
+        // The Post's answer said it opened the gift (MapPage giftThanksFor, after its onNavigate).
+        await act(async () => { giftThanksFor({ giftOpened: { amount_c: 10000, from: [{ key: 'pk-giver', name: 'Marty' }], community: false }, post: { id: 'mine-1' } }); });
+        expect(screen.getByRole('dialog', { name: 'Thank you, Kim' })).toBeInTheDocument();
+        await act(async () => { fireEvent.click(screen.getByText('See my Offer')); });
+        await wait(30);
+        expect(screen.queryByRole('dialog')).toBeNull();
+        expect(screen.queryByTestId('deals-stub')).toBeNull();
+        expect(deals.props!.visible).toBe(false);
+        // The Offer's own page, not the list.
+        expect(screen.getAllByText('Lemons from my tree').length).toBeGreaterThan(0);
+        expect(screen.queryByTestId('card-stub')).toBeNull();
     });
 });

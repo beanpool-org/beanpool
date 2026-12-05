@@ -440,6 +440,19 @@ export function dismissWelcomeFrom(layout: HomeLayoutV2 | null, now: number): Ho
     return { ...l, dismissed: { ...l.dismissed, [COMMUNITY_WELCOME_DISMISSED_KEY]: at }, updatedAt: at };
 }
 
+/**
+ * Credit someone gave them: "Not now" or the thank-you's Done (core gift-card.ts GIFT_NOT_NOW_KEY, GIFT_THANKED_KEY, the
+ * phone's keys, so every device of the account follows), stamped with the moment it was pressed, in the same `dismissed` map.
+ * `at`: a thank-you closed away from Home (lib/gift-moment.ts), kept when it is newer than what the map holds.
+ */
+export function dismissGift(layout: HomeLayoutV2 | null, key: string, now: number, at?: string): HomeLayoutV2 {
+    const l = layout ?? defaultHomeLayout();
+    const edit = iso(editAt(layout, now));
+    const was = Date.parse(l.dismissed[key] ?? '');
+    const when = at !== undefined && Number.isFinite(Date.parse(at)) ? (Number.isFinite(was) && was >= Date.parse(at) ? l.dismissed[key]! : at) : edit;
+    return { ...l, dismissed: { ...l.dismissed, [key]: when }, updatedAt: edit };
+}
+
 /** These two are word() keys: Home shows them through t(). */
 /** The one-time hint (§1.3), as the web says it: its cards can be dragged (DESIGN-home-arrange-in-place-fable.md §2.9). The phone's own line says "hold a card to arrange" until its drag lands. */
 export const HOME_HINT_LINE = word('This is your Home. Add a card at the bottom. Hold a card to drag it, or use the arrows.');

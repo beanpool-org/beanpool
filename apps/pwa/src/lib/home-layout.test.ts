@@ -861,3 +861,19 @@ describe('Arrange with a card that arrives among the moving ones (slice K7, revi
         expect(dropped.dismissed).toEqual({});
     });
 });
+
+describe('the gift card\'s Not now and thank-you, kept on the account (credit unlock §2.5)', () => {
+    it('stamps the key with when it was pressed, never earlier than the layout\'s last edit, and keeps the rest', async () => {
+        const { dismissGift } = await import('./home-layout');
+        const before = { v: 2 as const, cards: [], dismissed: { safety: '2026-12-01T00:00:00.000Z' }, updatedAt: '2026-12-04T00:00:00.000Z' };
+        const now = Date.parse('2026-12-05T10:00:00.000Z');
+        const after = dismissGift(before, 'gift-not-now', now);
+        expect(after.dismissed).toEqual({ safety: '2026-12-01T00:00:00.000Z', 'gift-not-now': '2026-12-05T10:00:00.000Z' });
+        expect(after.updatedAt).toBe('2026-12-05T10:00:00.000Z');
+        // A thank-you closed over another screen keeps its own moment; an older one never replaces a newer stamp.
+        const away = dismissGift(after, 'gift-thanked', now + 1000, '2026-12-05T09:00:00.000Z');
+        expect(away.dismissed['gift-thanked']).toBe('2026-12-05T09:00:00.000Z');
+        expect(dismissGift(away, 'gift-thanked', now + 2000, '2026-12-01T00:00:00.000Z').dismissed['gift-thanked']).toBe('2026-12-05T09:00:00.000Z');
+        expect(dismissGift(null, 'gift-not-now', now).dismissed['gift-not-now']).toBe('2026-12-05T10:00:00.000Z');
+    });
+});

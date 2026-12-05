@@ -452,23 +452,6 @@ describe('the Market in the pseudo-locale', () => {
         }
     });
 
-    it('an Offer to accept before listing one: the contribution card', async () => {
-        stubNode([offer]);
-        vi.mocked(api.getBalance).mockResolvedValue({ balance_c: 0, isBlockedFromTrading: true } as any);
-        await showIn('xx');
-        render(<MarketplacePage identity={identity} isMember={true} openPostId="offer-1" onPostOpened={() => {}} />);
-        await screen.findByRole('heading', { name: /Bicycle Repair/ });
-        await waitFor(() => expect(api.getBalance).toHaveBeenCalled());
-        await settle();
-        fireEvent.click(screen.getByText(xx('🤝 Accept Offer')));
-        await waitFor(() => expect(getProfileStatus).toHaveBeenCalled());
-        await settle();
-        // Drawn by the list (as it has been): it shows once the listing is left.
-        fireEvent.click(screen.getByText(xx('Back to Market')));
-        expect(await screen.findByText(xx('Contribution Required'))).toBeInTheDocument();
-        allThroughT(10);
-    });
-
     it('a partner community\'s listing: what can\'t be bought here, and the keeper\'s commission panel', async () => {
         const remote = { ...offer, priceType: 'fixed', originNode: 'https://byron.example.test', audienceScope: 'public', targetGroupId: undefined, targetGroupName: undefined };
         const link = { peerId: 'p', treasuryPubkey: 't', name: 'Byron Link', originNode: 'https://byron.example.test', energyBalance: -120, ceiling: 500, allowance: 620, redeemable: 120, treasuryBalance: 0, commonsBalance: 1000 };

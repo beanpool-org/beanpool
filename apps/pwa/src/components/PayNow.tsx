@@ -21,6 +21,7 @@ import {
     type ItemBoxState, type TakeUpAnswer, type TakeUpBody, type TakeUpRequest, type TakeUpUnansweredBook,
 } from '@beanpool/core';
 import { PerItemTakeUp } from './PerItemTakeUp';
+import { giftSheetFor } from '../lib/gift-moment';
 
 /** Every Pay now sent whose answer hasn't come back, for as long as the page runs: a closed sheet or listing keeps them. */
 const UNANSWERED = takeUpUnansweredBook();
@@ -95,6 +96,8 @@ export function PayNow({ listing, postId, me, sellerName, disabled = false, befo
         } catch (e) {
             const outcome = takeUpOutcomeOf(e);
             takeUpSettle(unanswered, go, outcome);
+            // Credit someone gave them waits for a first Offer: the one sheet (DESIGN-credit-unlock-offer-fable.md §2.7), not a line.
+            if (outcome === 'refused' && giftSheetFor(e)) { close(); return; }
             // A lost answer is never shown as a refusal: the kept sale's line says it may have gone through (drawn below).
             setRefusal(outcome === 'lost' ? null : payNowRefusalText(e));
             const dealOpen = (e as { code?: unknown } | null)?.code === 'deal_open';

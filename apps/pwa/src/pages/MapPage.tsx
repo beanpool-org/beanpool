@@ -3177,6 +3177,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                 setValidationErrors(new Set());
                                 // A kept post waiting outside a blank form (A): its Offer or Need is a door that asks for that kind (D).
                                 if (keptAside.current && audienceScope !== 'group' && (tName === 'offer' || tName === 'need') && doorMeetsKeptPost(tName)) return;
+                                // The member picked a kind themselves: the door's question is answered (never left over another form).
+                                if (kindAskRef.current) setKindAsk(null);
                                 setNewPostType(tName); if (tName !== 'event') setEventIsCopy(false);
                             }}
                             className={`w-full py-3 rounded-xl border text-[15px] font-bold capitalize transition-all shadow-sm ${

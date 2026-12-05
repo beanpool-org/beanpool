@@ -65,7 +65,7 @@ import {
     NOTICES_SEEN_EVENT, beansAmount, beansLines, cardTitle, closesIn, closesWords, communityFacts, communityLine, communityName, dealStatusLine, dealTitleLine,
     askedFacts, dealsLine, decideLine, distanceText, enterpriseLatestLine, findBody, findListed, findOffersStart, frameOf, groupLastLine, homeEventRepeats, homeEventWhen, homeEventWhere, isHomeCardId,
     joinedLine, monthSummaryLine, nearbyLine, notAnsweringLine, probationSentence, promiseLine, pulseByLine, searchCardFor, shownFrame, shownLayout, skyOf,
-    pinnedFirst, starredFirst, stepLines, tierWords, toggleInterest, tourOverFor, usePhoneAppCardDue, wayBackOf, SKY_NO_PLACE_LINE, WELCOME_ALONE,
+    pinnedFirst, starredFirst, stepLines, tierWords, toggleInterest, tourOverFor, usePhoneAppCardDue, wayBackOf, SKY_NO_PLACE_LINE, WELCOME_ALONE, GIFT_ROW,
     CHAT_CARD_WORDS, chatCardFor, chatLineText, chatLinesShown, type ChatOpeners,
     type HomeAnswer, type HomeCardId, type HomeCards, type HomeMarketItem, type HomeNeedItem, type NeedsItem, type StepLine,
     type HomeFind,
@@ -74,7 +74,7 @@ import {
     FIXED_FIRST, FIXED_LAST, HOME_COLUMN_GAP, HOME_COLUMN_MAX, HOME_HINT_LINE, HOME_PACK_ROW_HEIGHT, SEARCH_OFFLINE_LINE, addCard, addedLine, arrangeCards, askPinned, canMoveCard, moveCardTo, reorderIds,
     canRemoveCard, cardLabelName, cardName, cardOnNode, columnsFor, gridWidth, searchEmptyLine, searchFirstLine, cardOrder, cardsToAsk, changeCardSettings,
     listOf, moveCard, packHome, pickLayout, pickerGroups, placeLifted, pinnedCards, readLayout, removeCard, removedLine, LEARN_OPENS, isArrivingCard, keepCard,
-    resetLayout, undoResetLayout, RESET_DONE_LINE, sameList, settleHeights, dismissSafety, dismissWelcomeFrom, type FrameAnswer, type HomeCardInstance, type HomeLayoutV2, type PackHeight, type PackableCard,
+    resetLayout, undoResetLayout, RESET_DONE_LINE, sameList, settleHeights, dismissSafety, dismissWelcomeFrom, dismissGift, type FrameAnswer, type HomeCardInstance, type HomeLayoutV2, type PackHeight, type PackableCard,
 } from '../lib/home-layout';
 import { useArrangeDrag, type HeldPress } from '../lib/arrange-drag';
 import { homeCacheKey, readCachedHome, writeCachedHome } from '../lib/home-cache';
@@ -105,6 +105,9 @@ import {
 import { defaultHomeLayout, firstStepsCount, firstStepsLeft, readerMayInvite, welcomeDrawn, welcomeFacts, welcomeShape, welcomeTileLines, WELCOME_TILE_WORDS } from '@beanpool/core';
 import { COMMUNITY_WELCOME_DISMISSED_KEY, communityWelcomeAgainLine, communityWelcomeCard, communityWelcomeWords } from '@beanpool/core';
 import { CommunityWelcomeAgain, HomeWelcomeRow, type CommunityWelcomeProps } from '../components/HomeWelcome';
+import { HomeGiftCard, ideaDraft, useIdeasGuide } from '../components/GiftCard';
+import { noteGiftContext, peekGiftThanked, showGiftMoment, takeGiftThanked } from '../lib/gift-moment';
+import { GIFT_THANKED_KEY, giftCard, giftIdeasSheet } from '@beanpool/core';
 import {
     keepPendingTourRecord, lendTourHome, offerTour, pendingTourRecord, readProgress, startTour, takePendingEnd, takeTourAgain, tourRecordRefused, useTour,
 } from '../lib/tour-store';
@@ -125,7 +128,7 @@ import { LearnHomeBody } from '../components/LearnHomeBody';
 import { ArrangeStrip, type StripRow } from '../components/ArrangeStrip';
 import { AddCardDialog, CardSettingsDialog } from '../components/AddCardDialog';
 import { StarterOffersDialog } from '../components/StarterOffersDialog';
-import { composerDraft, type ComposerDraft } from '../tools/builder';
+import { type ComposerDraft } from '../tools/builder';
 import { readPricingGuide } from '../lib/starter-offers';
 import { CommunityShapeModal } from '../components/CommunityShapeModal';
 import { OneWayBackCard } from '../components/OneWayBack';
@@ -1358,6 +1361,8 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
     const [pickerOpen, setPickerOpen] = useState(false);
     // "What could you offer?" (slice O2): First steps' Post your first Offer opens it; the community's price guide is read as it opens.
     const [starterOpen, setStarterOpen] = useState(false);
+    // The gift card's band was tapped: the full card for this visit (core giftCard `expand`); nothing is written.
+    const [giftExpand, setGiftExpand] = useState(false);
     const [starterGuide, setStarterGuide] = useState<PricingGuideItem[] | null>(null);
     const starterBeans = answer?.features.beans !== false;
     const starterStars = interests ?? answer?.me?.interests ?? null;
@@ -2081,7 +2086,26 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
     const welcomeAgainWords = answer && welcomeMember && !welcomeCard ? communityWelcomeWords(answer) : null;
     const welcomeAgainLine = welcomeAgainWords && answer ? communityWelcomeAgainLine(answer) : null;
     const welcomeAgain = welcomeAgainWords && welcomeAgainLine ? <CommunityWelcomeAgain line={welcomeAgainLine} words={welcomeAgainWords} /> : null;
-    const shown = answer ? shownFrame(answer, layout, { now, interests: myInterests, interestsOpen, tipsUp: !!tipsView, tourOver, hasOpenKnock, knocks, wordsKeptHere, communityWelcome: !!communityWelcome }) : [];
+    // Credit someone gave them (core giftCard, DESIGN-credit-unlock-offer-fable.md §2.5, slice FO4; the phone's FO3): the full
+    // card, its one-line band after "Not now" (kept on the account, GIFT_NOT_NOW_KEY), or the thank-you once it opened. A
+    // member's own, never a visitor's or a suspended member's; none where Beans are off. A thank-you closed over another
+    // screen (lib/gift-moment.ts) counts at once and is kept on the account below.
+    const giftCommunityName = typeof answer?.cards.community?.name === 'string' ? answer.cards.community.name : '';
+    useEffect(() => { noteGiftContext({ community: giftCommunityName, stars: starterStars, gift: answer?.me?.gift ?? null }); }, [giftCommunityName, starterStars, answer?.me?.gift]);
+    const giftGuide = useIdeasGuide(!!answer?.me?.gift);
+    const thankedAway = peekGiftThanked();
+    const giftDismissed = thankedAway ? { ...(layout?.dismissed ?? {}), [GIFT_THANKED_KEY]: thankedAway } : layout?.dismissed ?? null;
+    const gift = answer && welcomeMember ? giftCard({
+        gift: answer.me?.gift, community: giftCommunityName, me: identity?.callsign ?? '', dismissed: giftDismissed,
+        beans: answer.features.beans !== false, guide: giftGuide, wide: cols > 1, expand: giftExpand,
+    }) : null;
+    // Kept on the account once Home has landed (dismissGift keeps the later stamp); until then it counts here as it is.
+    useEffect(() => {
+        const at = peekGiftThanked();
+        if (at && answer?.me && changeLayout(current => dismissGift(current, GIFT_THANKED_KEY, Date.now(), at))) takeGiftThanked();
+    }, [answer]);
+    const giftIdeas = gift?.kind === 'card' && cols > 1 ? giftIdeasSheet({ stars: starterStars, beans: answer?.features.beans !== false, guide: giftGuide, gift: answer?.me?.gift }) : null;
+    const shown = answer ? shownFrame(answer, layout, { now, interests: myInterests, interestsOpen, tipsUp: !!tipsView, tourOver, hasOpenKnock, knocks, wordsKeptHere, communityWelcome: !!communityWelcome, giftCard: !!gift }) : [];
     /** The layout edits start from: the one drawn, or the starter set for a Home never saved once the tour has ended. */
     const drawnBase = () => shownLayout(answerRef.current, drawnRef.current, { tourOver: tourOverRef.current });
     const startUp = shown.some(c => c.type === 'start');
@@ -3154,7 +3178,7 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
                 // what the member starred; a step already done goes to the blank composer as it always did.
                 const firstPostOpens = (key: StepLine['key'], done: boolean) => (key === 'firstOffer' || key === 'firstPost') && !done;
                 // Only what is left is drawn, under one quiet line of progress (DESIGN-home-default-fable.md §2.4).
-                const all = stepLines(a, myInterests, wordsKeptHere);
+                const all = stepLines(a, myInterests, wordsKeptHere, !!gift);
                 const lines = firstStepsLeft(all).map(l => ({ ...l, go: firstPostOpens(l.key, l.done) ? () => setStarterOpen(true) : goes[l.key] }));
                 const limits = probationSentence(a.me?.probation);
                 return (
@@ -3194,6 +3218,26 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
                 return (
                     <HomeWelcomeRow key={id} id={card.id} tile={tile} community={communityWelcome} side={cols > 1}
                         quiet={inArrange} style={common.style} onHeight={common.onHeight} />
+                );
+            }
+            case GIFT_ROW: {
+                if (!gift || !a.me) return null;
+                const putAway = () => {
+                    setGiftExpand(false);
+                    if (changeLayout(current => dismissGift(current, gift.dismiss.key, Date.now()))) {
+                        setTimeout(() => gridRef.current?.querySelector<HTMLElement>('h2[tabindex="-1"]')?.focus(), 0);
+                    }
+                };
+                return (
+                    <HomeGiftCard key={id} id={card.id} card={gift} wide={cols > 1} ideas={giftIdeas} quiet={inArrange} style={common.style} onHeight={common.onHeight}
+                        onPick={(row) => { if (onComposer) onComposer(ideaDraft(row)); else onNavigate('map-post'); }}
+                        onOther={() => onNavigate('map-post-offer')}
+                        onAsk={(giver) => { if (giver.pubkey) onNavigate('messages', giver.pubkey); }}
+                        onMore={() => showGiftMoment({ kind: 'ideas', gift: a.me?.gift })}
+                        onPutAway={putAway}
+                        onExpand={() => setGiftExpand(true)}
+                        // Home holds no id for the Offer that opened it: Your deals lists it.
+                        onSeeOffer={() => { putAway(); onNavigate('marketplace', 'deals_active'); }} />
                 );
             }
             case 'tips': {
@@ -3761,11 +3805,10 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
                         // A row: the composer with that Offer filled in (nothing is posted); "Something else": the blank one, as this step always opened.
                         onPick={(row: StarterRow) => {
                             setStarterOpen(false);
-                            const o = row.opening;
                             // shop: false, as the phone's openStarterOffer: a newcomer's first Offer never opens a shop by itself (MapPage ticks
-                            // "Put this in your shop" for a draft that says nothing, and a member with no shop would get one on Post).
-                            const draft = composerDraft('offer', { title: o.title, description: o.description, category: o.category, credits: o.credits ?? undefined, priceType: o.priceType, shop: false });
-                            if (onComposer) onComposer(draft); else onNavigate('map-post');
+                            // "Put this in your shop" for a draft that says nothing, and a member with no shop would get one on Post). With
+                            // the photo box's helping line (D5, components/GiftCard.tsx ideaDraft).
+                            if (onComposer) onComposer(ideaDraft(row)); else onNavigate('map-post');
                         }}
                         onOther={() => { setStarterOpen(false); onNavigate('map-post'); }}
                         onClose={() => setStarterOpen(false)}

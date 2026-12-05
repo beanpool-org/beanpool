@@ -2816,8 +2816,9 @@ describe('MapPage: where the pins are read from (S5)', () => {
 
 /*
  * A newcomer's first post where Beans are off (rehearsal 2026-10-14 B4; global review M2): no "Contributions First"
- * notice, no "List an Offer first" button, and a Need's photo is optional. A local community keeps all three, even when
- * an older node still says the member is blocked.
+ * notice, no "List an Offer first" button. The old "Offer first" block went everywhere (D1, Marty 5 Dec 2026): a local
+ * community draws neither either, even when an older node still says the member is blocked; the node decides a Need, and
+ * its refusal opens the gift's sheet. The photo rule stays (D5).
  */
 describe('a Need where Beans are off (B4/M2)', () => {
     const info = (beans: boolean) => ({ memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance_c: 0, profile: beans ? 'local' : 'global', features: { openJoin: !beans, guestListingsOnly: !beans, beans } });
@@ -2856,10 +2857,10 @@ describe('a Need where Beans are off (B4/M2)', () => {
         expect(within(panel).getByText(/0\/5 photos/)).toHaveTextContent('(at least 1 required)');
     });
 
-    it('Beans on (a local community): the notice, the button and the photo rule stay', async () => {
+    it('Beans on (a local community): no notice and no "List an Offer first" (D1); the photo rule stays (D5)', async () => {
         const panel = await openNeed(true);
-        expect(within(panel).getByText(/Contributions First/)).toBeInTheDocument();
-        expect(within(panel).getByText(/List an Offer first to post Needs/)).toBeInTheDocument();
+        expect(within(panel).queryByText(/Contributions First/)).toBeNull();
+        expect(within(panel).queryByText(/List an Offer first/)).toBeNull();
         expect(within(panel).getByText(/0\/5 photos/)).toHaveTextContent('(at least 1 required)');
     });
 });

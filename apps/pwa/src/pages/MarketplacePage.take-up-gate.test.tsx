@@ -6,8 +6,9 @@
  *    offered Accept there on core's canTakeUp alone, and its gate then asked for a photo the profile wizard rightly doesn't
  *    wait for on such a community: a loop. Deals count as on until the node's info says otherwise, as the phone counts an
  *    unknown switch.
- * 2. The gates Accept opens ("Finish your profile first", with Set up profile; "Contribution Required") show on the open
- *    listing, where Accept is tapped. Before, only the Market's list drew them, so a tap with no photo showed nothing.
+ * 2. The gate Accept opens ("Finish your profile first", with Set up profile) shows on the open listing, where Accept is
+ *    tapped. Before, only the Market's list drew it, so a tap with no photo showed nothing. ("Contribution Required" went
+ *    with the old "Offer first" block, D1, 5 Dec 2026.)
  *
  * The listing's own blocks only: the cards, sheets and modals it draws are stubbed, as in MarketplacePage.deal-open.test.tsx,
  * except the profile gate, which is the real one, so its words and its Set up profile action are judged.
@@ -145,12 +146,13 @@ describe('the gates Accept opens show on the open listing', () => {
         expect(screen.queryByRole('dialog', { name: 'Finish your profile first' })).toBeNull();
     });
 
-    it('an Offer while trading waits for one of the member\'s own: "Contribution Required" on the listing', async () => {
+    // D1 (Marty, 5 Dec 2026): the old "Offer first" block went. Even an older node's isBlockedFromTrading gates nothing here: the
+    // node decides at the take-up, and a gift waiting for a first Offer answers GIFT_WAITING, which opens the gift's sheet.
+    it('an older node\'s "blocked from trading" no longer stops Accept: the confirm box opens (D1)', async () => {
         stubNode([lift], { blocked: true });
         await openListing('offer-lift', /Lift to the hall/);
         fireEvent.click(screen.getByText(ACCEPT));
-        expect(await screen.findByText('Contribution Required')).toBeInTheDocument();
-        expect(screen.getByText('➕ Create an Offer')).toBeInTheDocument();
-        expect(screen.queryByText('Accept this Offer?')).toBeNull();
+        expect(await screen.findByText('Accept this Offer?')).toBeInTheDocument();
+        expect(screen.queryByText('Contribution Required')).toBeNull();
     });
 });

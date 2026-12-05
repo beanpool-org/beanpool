@@ -278,6 +278,9 @@ async function refusalError(res: Response): Promise<Error> {
     // So does the node's own code (a new account's limit, a moderation pause): a form shows those in place,
     // in the node's words (lib/node-refusal.ts).
     if (typeof err.code === 'string') (error as Error & { code?: string }).code = err.code;
+    // And the member's own gift beside GIFT_WAITING / OFFER_FIRST / bill_gift_waiting, so the spending sheet is drawn from
+    // the node's answer, never guessed (DESIGN-credit-unlock-offer-fable.md §2.7, §2.11; components/GiftCard.tsx).
+    if (err.gift && typeof err.gift === 'object') (error as Error & { gift?: unknown }).gift = err.gift;
     // And the switch a 404 `feature_off` names: a bill's (`bills`) is never read as invites being off (lib/node-invites.ts).
     if (typeof err.feature === 'string') (error as Error & { feature?: string }).feature = err.feature;
     // And the number a limit refusal names (a place watch's `watch_limit`), for the screen's own sentence.
@@ -1752,10 +1755,8 @@ export interface BalanceInfo {
         uniquePartners: number;
         ageDays: number;
     };
-    /** True once the member has ever listed an Offer (Gate 1 cleared). */
-    hasListedOffer?: boolean;
-    /** True while the member still needs to list an Offer before posting Needs / accepting Offers. */
-    isBlockedFromTrading?: boolean;
+    /** Credit someone gave them (a vouch, a member's gift) and whether their first Offer has opened it (DESIGN-credit-unlock §2.11). */
+    gift?: { held_c: number; open: boolean };
     /** True once the member has a credit line at all (earned, granted or confirmed known). None → false. */
     activated?: boolean;
     /**
@@ -2104,7 +2105,8 @@ export async function createMarketplacePost(post: {
     /** How it repeats (the pattern only; the node adds the clock and length) and its last date; null = a one-off. */
     eventRepeat?: RepeatPattern | null;
     eventRepeatUntil?: string | null;
-}): Promise<{ success: boolean; post: MarketplacePost; eventTimeAdjusted?: EventTimeAdjusted }> {
+}): Promise<{ success: boolean; post: MarketplacePost; eventTimeAdjusted?: EventTimeAdjusted; giftOpened?: unknown }> {
+    // `giftOpened`: this Post opened credit someone gave the member (DESIGN-credit-unlock-offer-fable.md §2.8): the thank-you.
     return request('POST', '/api/marketplace/posts', post);
 }
 

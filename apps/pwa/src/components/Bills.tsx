@@ -18,6 +18,7 @@ import {
 } from '@beanpool/core';
 import { declineBill, getBalance, getBills, payBill, reportBill, withdrawBill } from '../lib/api';
 import { blockUser } from '../lib/blocklist';
+import { giftContext, giftSheetFor, showGiftMoment } from '../lib/gift-moment';
 import { ReportModal } from './ReportModal';
 
 const day = (iso: string) => formatDate(new Date(iso), 'day-month');
@@ -178,8 +179,12 @@ export function BillSheet({ bill, me, onDone, onRefused, onClose, onMessage, onO
         return () => { alive = false; };
     }, [me, readNo]);
 
-    const s = billPaySheet(bill, me, balance, Date.now(), day);
+    // Who gave the credit that waits, as Home's answer names them (lib/gift-moment.ts): the bill's line says their name.
+    const gift = giftContext();
+    const s = billPaySheet(bill, me, balance, Date.now(), day, { gift: gift.gift, community: gift.community });
     if (!s) return null;
+    // "Post my Offer" while a gift waits opens the ideas, as the spending sheet's does (DESIGN-credit-unlock-offer-fable.md §2.7).
+    const postOffer = s.money?.postMine ? () => showGiftMoment({ kind: 'ideas', gift: gift.gift }) : onPostOffer;
     const act = async (go: () => Promise<unknown>, said: string, lost: string) => {
         if (busy) return;
         setBusy(true);
@@ -188,6 +193,9 @@ export function BillSheet({ bill, me, onDone, onRefused, onClose, onMessage, onO
             await go();
             onDone(said);
         } catch (e) {
+            // Credit someone gave them waits for a first Offer (bill_gift_waiting, with the gift beside it): the one sheet over
+            // the bill (DESIGN-credit-unlock-offer-fable.md §2.7), and the bill stays as it is, to pay once it opens.
+            if (giftSheetFor(e)) return;
             const words = failureWords(e, lost);
             setError(words);
             // The node refused in its words: read again, so a bill paid, withdrawn or changed meanwhile closes the sheet (its
@@ -245,8 +253,8 @@ export function BillSheet({ bill, me, onDone, onRefused, onClose, onMessage, onO
                     )}
                 </div>
             )}
-            {s.postOffer && onPostOffer && (
-                <button type="button" data-testid="bill-post-offer" className={`${QUIET} self-start flex-none px-4`} onClick={onPostOffer}>{s.postOffer}</button>
+            {s.postOffer && postOffer && (
+                <button type="button" data-testid="bill-post-offer" className={`${QUIET} self-start flex-none px-4`} onClick={postOffer}>{s.postOffer}</button>
             )}
             {error && <p data-testid="bill-refusal" role="alert" className={REFUSAL}>{error}</p>}
             {confirming ? (

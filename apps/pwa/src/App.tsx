@@ -88,6 +88,7 @@ import { forgetKeptPeek, keepPeek, peekAtLoad, takePeekParam } from './lib/peek'
 import { YourShopPage } from './pages/YourShopPage';
 import { ShopDetailPage } from './pages/ShopDetailPage';
 import { takeShopParam } from './lib/shop';
+import { GiftMomentHost } from './components/GiftCard';
 
 // `pulse` and `learn` are pages with no entry in the nav: a card on Home, a line in the Market and a door open them.
 type Tab = 'home' | 'map' | 'marketplace' | 'pulse' | 'learn' | 'messages' | 'people' | 'ledger' | 'projects';
@@ -2035,6 +2036,13 @@ export function App() {
                         askTourAgain(identity.publicKey);
                     }}
                 />
+            )}
+
+            {/* Credit someone gave them, over any screen (DESIGN-credit-unlock-offer-fable.md §2.6-§2.8): the spending sheet, the
+                ideas it opens, and the thank-you after the Post that opened it (lib/gift-moment.ts). */}
+            {identity && (
+                <GiftMomentHost community={communityHealth?.nodeName ?? ''} me={identity.callsign ?? ''} beans
+                    onComposer={openComposerFromTool} onNavigate={(tab, ctxId) => navigateToTab(tab, ctxId)} />
             )}
 
             {/* PWA Install Banner */}

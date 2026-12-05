@@ -97,6 +97,7 @@ import { bundledGroupEmblem, dealMoves, dealStep, dealsNeedingMe, formatDate, it
 import { systemLineColours } from '../lib/systemLineColours';
 import { readsOwn, useCommunityInfo } from '../lib/features';
 import { useGrowingComposer } from '../lib/use-growing-composer';
+import { giftSheetFor } from '../lib/gift-moment';
 import { draftKey, draftSent, keepDraft, useKeptDraft } from '../lib/chat-drafts';
 
 const ALLOWED_REACTIONS = ['👍', '❤️', '😂', '😮', '😢', '🙏', '😁'];
@@ -994,7 +995,8 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
             await loadConversations();
             if (activeConv) await loadMessages(activeConv.id);
         } catch (e: any) {
-            alert(e?.message || t('Could not release the Beans.'));
+            // A top-up the payer's waiting gift would cover: the one sheet (DESIGN-credit-unlock-offer-fable.md §2.7).
+            if (!giftSheetFor(e)) alert(e?.message || t('Could not release the Beans.'));
         } finally {
             setActionLoading(false);
         }

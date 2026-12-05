@@ -338,9 +338,13 @@ describe('the Market\'s post buttons open its own chooser: no listing screen is 
         expect(nav.pushed, `${what} pushes no listing screen`).toEqual([]);
     }
 
-    it('"➕ Post your first Offer" (a member who has listed nothing yet)', async () => {
+    // "➕ Post your first Offer" went with the Market's "One step to unlock trading" banner (D1, Marty 5 Dec 2026): credit
+    // someone gave a member waits for a first Offer, and Home's gift card asks (DESIGN-credit-unlock-offer-fable.md §2.5).
+    it('"+ ADD POST", and no "One step to unlock trading" banner for a member who has listed nothing yet', async () => {
         await renderIn('en');
-        await opensTheChooser('Post your first Offer', () => buttonHolding('Post your first Offer'));
+        expect(host.textContent).not.toContain('One step to unlock trading');
+        expect(buttonHolding('Post your first Offer')).toBeNull();
+        await opensTheChooser('ADD POST', () => buttonHolding('ADD POST'));
         // A pick hands its own type to the listing screen, as the + does: Need is a Need, not an Offer.
         await click(host.querySelector('[data-modal] [aria-label^="Need:"]'), 'Need in the chooser');
         expect(nav.pushed).toEqual([{ pathname: '/new-listing', params: { newPost: 'need' } }]);
@@ -363,7 +367,7 @@ describe('the Market\'s post buttons open its own chooser: no listing screen is 
 
     it('Poll and Event in that chooser open the Market\'s own forms, as the + does: no listing screen at all', async () => {
         await renderIn('en');
-        await click(buttonHolding('Post your first Offer'), 'Post your first Offer');
+        await click(buttonHolding('ADD POST'), 'ADD POST');
         await click(host.querySelector('[data-modal] [aria-label^="Community Poll:"]'), 'Poll in the chooser');
         expect(nav.pushed).toEqual([]);
         expect(chooser()).toBeNull();
@@ -379,7 +383,7 @@ describe('the Market\'s post buttons open its own chooser: no listing screen is 
     describe('iOS: a Poll or Event pick opens its form once the chooser has finished closing, and can be opened again', () => {
         const form = (type: 'poll' | 'event') => host.querySelector(`[data-testid="${type}-form"]`);
         const dismissalEnds = async () => { await act(async () => { modalControl.finishClosing(); }); await settle(); };
-        const chooserOpenedBy = async () => { await click(buttonHolding('Post your first Offer'), 'Post your first Offer'); };
+        const chooserOpenedBy = async () => { await click(buttonHolding('ADD POST'), 'ADD POST'); };
         const pick = (label: string) => click(host.querySelector(`[data-modal] [aria-label^="${label}:"]`), `${label} in the chooser`);
 
         for (const [type, label] of [['poll', 'Community Poll'], ['event', 'Event']] as const) {
@@ -576,7 +580,7 @@ describe('the Market in the pseudo-locale: every word on it came through t() (wo
         expect(bracketed()).toBe(0);
         expect(host.textContent).toContain('Your deals');
         expect(host.textContent).toContain('🔒 Only Garden club can see this');
-        expect(host.textContent).toContain('🫘 Welcome, Ana! One step to unlock trading');
+        expect(host.textContent).not.toContain('One step to unlock trading');
         expect(host.textContent).toContain('1 fresh listing posted today!');
         expect(host.textContent).toContain('📊 4 total votes cast');
         expect(host.textContent).toContain('2 going · 1 interested');

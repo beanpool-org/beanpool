@@ -1,0 +1,64 @@
+/**
+ * utils/need-aside.ts: the Need set aside at the Need door, kept on the phone (review of #3432). Read back only for the community
+ * it was written on, only whole (a form object), its focus a list or nothing, its topic only in the shape a topic seed has.
+ */
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+const store = vi.hoisted(() => ({ map: new Map<string, string>() }));
+vi.mock('@react-native-async-storage/async-storage', () => ({
+    default: {
+        getItem: vi.fn(async (k: string) => store.map.get(k) ?? null),
+        setItem: vi.fn(async (k: string, v: string) => { store.map.set(k, v); }),
+        removeItem: vi.fn(async (k: string) => { store.map.delete(k); }),
+    },
+}));
+
+import { NEED_ASIDE_KEY, dropNeedAside, keepNeedAside, needAsideFrom, readNeedAside, type NeedAside } from '../need-aside';
+
+const NODE = 'https://riverside.example';
+const NEED: NeedAside = {
+    form: { postType: 'need', postTitle: 'Borrow a long ladder', postDescription: 'Two days', postPhotos: ['data:image/jpeg;base64,abc'] },
+    focus: [{ x: 0.2, y: 0.8 }],
+    seed: { topicId: 't1', title: 'Borrow a long ladder', words: 'Two days' },
+};
+
+beforeEach(() => {
+    store.map.clear();
+    store.map.set('beanpool_anchor_url', NODE);
+});
+
+describe('the Need set aside, kept and read back', () => {
+    it('kept for the community it was written on, read back whole, and gone once dropped', async () => {
+        await keepNeedAside(NEED);
+        const raw = JSON.parse(store.map.get(NEED_ASIDE_KEY)!);
+        expect(raw.anchorUrl).toBe(NODE);
+        expect(typeof raw.savedAt).toBe('number');
+        expect(await readNeedAside(NODE)).toEqual(NEED);
+        await dropNeedAside();
+        expect(store.map.has(NEED_ASIDE_KEY)).toBe(false);
+        expect(await readNeedAside(NODE)).toBeNull();
+    });
+
+    it('another community finds nothing, and what it holds stays for its own', async () => {
+        await keepNeedAside(NEED);
+        expect(await readNeedAside('https://hillside.example')).toBeNull();
+        expect(store.map.has(NEED_ASIDE_KEY)).toBe(true);
+    });
+
+    it.each<[string, string | null]>([
+        ['nothing kept', null],
+        ['not JSON', '{not json'],
+        ['no form', JSON.stringify({ anchorUrl: NODE, focus: null, seed: null })],
+        ['a form that is a list', JSON.stringify({ anchorUrl: NODE, form: [], focus: null, seed: null })],
+        ['no community named', JSON.stringify({ form: NEED.form, focus: null, seed: null })],
+    ])('%s: null', (_what, raw) => {
+        expect(needAsideFrom(raw, NODE)).toBeNull();
+    });
+
+    it('a focus that is not a list is none; a topic that is not a seed is none; the Need itself still comes back', () => {
+        const back = needAsideFrom(JSON.stringify({ anchorUrl: NODE, form: NEED.form, focus: 'x', seed: { topicId: '', title: 'a', words: 'b' } }), NODE);
+        expect(back).toEqual({ form: NEED.form, focus: null, seed: null });
+        const noWords = needAsideFrom(JSON.stringify({ anchorUrl: NODE, form: NEED.form, focus: null, seed: { topicId: 't1', title: 'a' } }), NODE);
+        expect(noWords?.seed).toBeNull();
+    });
+});

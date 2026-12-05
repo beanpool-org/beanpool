@@ -311,8 +311,9 @@ export async function planBring(offer: BringOffer, identity: BeanPoolIdentity, d
     const bring = mine.filter(isUp).filter((p) => !held.has(broughtId(p.id, offer.to)))
         .sort((a, b) => typeOrder(a) - typeOrder(b) || String(a.createdAt ?? '').localeCompare(String(b.createdAt ?? '')));
     const gone = mine.filter((p) => !isUp(p) && (!!p.hiddenByReportsAt || (p.status === 'cancelled' && hasNoPhoto(p)))).map((p) => p.title);
-    // Offers sort first, so a Need at the head means none is left to bring. Any Offer of theirs there, in any state, is
-    // the rule the node applies (engine/posts.ts hasListedOffer), and a copy of one from home is no Offer to that rule.
+    // Offers sort first, so a Need at the head means none is left to bring. An Offer of theirs shared there opens the Need
+    // door for good (engine/credit-unlock.ts, DESIGN-credit-unlock-offer-fable.md §2.1), and a copy of one from home is no
+    // Offer to that rule.
     if (offer.waitsForOffer && bring[0]?.type === 'need' && !there.some((p) => p.type === 'offer' && !p.shownCopy)) return 'waiting';
     return { bring, gone };
 }
@@ -341,7 +342,7 @@ function postBody(post: OwnListing, id: string, publicKey: string, photos: strin
     };
 }
 
-type Sent = 'ok' | 'later' | { refused: string };
+type Sent = 'ok' | 'later' | { refused: string; code?: string };
 
 async function send(offer: BringOffer, body: Record<string, unknown>, identity: BeanPoolIdentity, deps: BringDeps): Promise<Sent> {
     let res: Response;
@@ -355,13 +356,19 @@ async function send(offer: BringOffer, body: Record<string, unknown>, identity: 
     if (res.ok) return answer?.success === true ? 'ok' : 'later';
     if (res.status === 401 || res.status === 408 || res.status === 429 || res.status >= 500) return 'later';
     // Its refusals carry words. A status with none is a page from something in front of the community: nothing is known.
-    return typeof answer?.error === 'string' && answer.error ? { refused: answer.error } : 'later';
+    return typeof answer?.error === 'string' && answer.error
+        ? { refused: answer.error, ...(typeof answer.code === 'string' ? { code: answer.code } : {}) }
+        : 'later';
 }
 
 /** The node's words for a member with no profile photo (engine/posts.ts assertProfileComplete), read as utils/db.ts reads them. */
 const isProfilePhotoRefusal = (reason: string) => /set a profile photo/i.test(reason);
-/** The node's stable prefix (engine/posts.ts CONTRIBUTION_REQUIRED_ERROR), read as app/post/[id].tsx reads it. Its sentence is English in every language, so it is never shown. */
-const isOfferFirstRefusal = (reason: string) => reason.startsWith('CONTRIBUTION_REQUIRED');
+/**
+ * The Need door's refusal (the node's engine/credit-unlock.ts assertNeedAllowed): a Need the Beans they hold here do not
+ * cover waits for a first Offer, with or without credit someone gave them. Read by its `code` beside the sentence, never by
+ * the sentence (it is in the member's language).
+ */
+const isOfferFirstRefusal = (sent: { code?: string }) => sent.code === 'OFFER_FIRST' || sent.code === 'GIFT_WAITING';
 
 /**
  * Brings the plan's listings. `onStep` hears how many are done. Stops at the first sign the new community isn't answering:
@@ -407,10 +414,10 @@ export async function runBring(
         }
         // Each stops the run with the question to come back, so nothing here is left for a later run, and no community was
         // out of reach. After an Offer-first refusal only Needs are left, and each would hear the same.
-        if (isProfilePhotoRefusal(sent.refused) || isOfferFirstRefusal(sent.refused)) {
+        if (isProfilePhotoRefusal(sent.refused) || isOfferFirstRefusal(sent)) {
             result.held = true;
             result.kept = false;
-            result.lines.push(isOfferFirstRefusal(sent.refused) ? { kind: 'needs-offer' } : { kind: 'held', reason: sent.refused });
+            result.lines.push(isOfferFirstRefusal(sent) ? { kind: 'needs-offer' } : { kind: 'held', reason: sent.refused });
             break;
         }
         const noneSent = photos.length === 0;

@@ -19,6 +19,7 @@ import { t, type ShopCategory, type StarterOpening, type ToolNeedDraft, type Too
 import { keepToolPhoto, toolPhotoDataUri } from './photos';
 import { communityKey } from './community';
 import { clearShopChoice, rememberShopChoice } from '../utils/shop-choice';
+import { readNeedAside } from '../utils/need-aside';
 
 /** The Offer composer's draft key (app/new-listing.tsx `OFFER_DRAFT_KEY`, read there and never changed here). */
 export const OFFER_DRAFT_KEY = 'beanpool_offer_draft';
@@ -74,6 +75,8 @@ export function composerDraft(
         postLng: null,
         postReach: 'local',
         postReachPeers: [],
+        // The photo box's helping line (D5): empty here; the Offer an idea opens sets it (openStarterOffer).
+        postPhotoHint: '',
         savedAt: now,
         ...(tool ? { source: 'tool', tool } : {}),
     };
@@ -125,11 +128,23 @@ function replaceUnfinishedPost(): Promise<boolean> {
 }
 
 /**
+ * Said, and nothing opened, when a Need already waits aside for the member's first Offer (utils/need-aside.ts, the Need door
+ * of DESIGN-credit-unlock-offer-fable.md §2.7). The phone keeps one Need aside and one draft, so a second Need in the form
+ * would push one of them out at the next refusal or Continue; and the node refuses this one too until an Offer is posted.
+ */
+function needAlreadyWaiting(): void {
+    Alert.alert(t('A Need is already waiting'), t('Post your first Offer, and the Need you started comes back to you. Then you can post this one.'), [{ text: t('OK') }]);
+}
+
+/**
  * `needDoor`: the Need composer, prefilled. Nothing is posted until the member taps Post. It has no sheet, so an
  * unfinished post on the map that it would replace is asked about first, as the List sheet says it for an Offer. The
- * composer keeps one draft, so a List sheet's "Put this in your shop" goes with the Offer this replaces.
+ * composer keeps one draft, so a List sheet's "Put this in your shop" goes with the Offer this replaces. With a Need set
+ * aside at the Need door on this community, it says so plainly and opens nothing ({@link needAlreadyWaiting}): the draft (the
+ * Offer on its way) and the Need both stay as they were.
  */
 export async function openNeedComposer(owner: string, tool: string, draft: ToolNeedDraft): Promise<void> {
+    if (await readNeedAside(await AsyncStorage.getItem('beanpool_anchor_url'))) { needAlreadyWaiting(); return; }
     if (await unfinishedPostHere() && !await replaceUnfinishedPost()) return;
     await writeDraft('need', owner, tool, draft, null);
     await clearShopChoice();
@@ -154,6 +169,22 @@ async function unopenedStarterDraft(): Promise<boolean> {
 export const STARTER_DRAFT_SOURCE = 'starter-offers';
 
 /**
+ * The composer's draft for a starter opening (an idea): the guide's whole Beans as the price box's text, an empty box where
+ * the guide has no figure, and the photo box's helping line (D5). The Need door fills its own form from it in place
+ * (app/new-listing.tsx), so the figure becomes the box's text in this one place.
+ */
+export function starterOfferDraft(opening: StarterOpening, anchorUrl: string | null, now: number): Record<string, unknown> {
+    const draft = composerDraft(
+        'offer', { title: opening.title, description: opening.description, category: opening.category, credits: opening.credits ?? 0, priceType: opening.priceType },
+        anchorUrl, [], null, now, STARTER_DRAFT_SOURCE,
+    );
+    // A paid draft the guide has no figure for: the price box starts empty, so the composer asks for one (Post stays off until the member sets a price or taps FREE).
+    if (opening.credits === null) draft.postCredits = '';
+    if (opening.photoHint) draft.postPhotoHint = opening.photoHint;
+    return draft;
+}
+
+/**
  * The "What could you offer?" sheet's door (components/home/StarterOffersSheet.tsx, slice O2): the Offer composer, opened
  * with one starter draft filled in (core `starterRows`' `opening`: the category, the title, the words, the price type and
  * the community guide's figure, or the price left empty for the member). Nothing is posted until the member taps Post, and
@@ -162,18 +193,17 @@ export const STARTER_DRAFT_SOURCE = 'starter-offers';
  * An unfinished post on the map that this would replace is asked about first, as {@link openNeedComposer} does, and a
  * refusal leaves everything as it was. A "Put this in your shop" choice from an earlier List sheet is forgotten: this is
  * not that Offer. Returns false when the member chose to keep their unfinished post.
+ *
+ * The draft carries the photo box's helping line (`postPhotoHint`, D5 of DESIGN-credit-unlock-offer-fable.md §2.6): the
+ * composer shows it until a photo is in. `back`: opened from the middle of something (the spending sheet on a listing, the
+ * Need door), so after Post the composer goes back there (`after=back`), not on to Your deals (§2.7).
  */
-export async function openStarterOffer(opening: StarterOpening): Promise<boolean> {
+export async function openStarterOffer(opening: StarterOpening, opts: { back?: boolean } = {}): Promise<boolean> {
     if (await unfinishedPostHere() && !await unopenedStarterDraft() && !await replaceUnfinishedPost()) return false;
-    const anchorUrl = await AsyncStorage.getItem('beanpool_anchor_url');
-    const draft = composerDraft(
-        'offer', { title: opening.title, description: opening.description, category: opening.category, credits: opening.credits ?? 0, priceType: opening.priceType },
-        anchorUrl, [], null, Date.now(), STARTER_DRAFT_SOURCE,
-    );
-    // A paid draft the guide has no figure for: the price box starts empty, so the composer asks for one (Post stays off until the member sets a price or taps FREE).
-    if (opening.credits === null) draft.postCredits = '';
+    const draft = starterOfferDraft(opening, await AsyncStorage.getItem('beanpool_anchor_url'), Date.now());
     await AsyncStorage.setItem(OFFER_DRAFT_KEY, JSON.stringify(draft));
     await clearShopChoice();
-    router.push('/new-listing?newPost=offer');
+    if (opts.back) router.push({ pathname: '/new-listing', params: { newPost: 'offer', after: 'back' } });
+    else router.push('/new-listing?newPost=offer');
     return true;
 }

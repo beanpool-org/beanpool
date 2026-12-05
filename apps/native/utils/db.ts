@@ -3088,7 +3088,6 @@ export async function refreshBalanceFromServer(pubkey: string): Promise<NodeBala
                 avgRating: balData.avgRating ?? 0,
                 reviewCount: balData.reviewCount ?? 0,
                 trustStats: balData.trustStats ?? null,
-                isBlockedFromTrading: !!balData.isBlockedFromTrading,
                 canOperate: !!balData.canOperate,
                 keeperOf: Array.isArray(balData.keeperOf) ? balData.keeperOf : [],
                 isTreasury: !!balData.isTreasury,
@@ -3140,7 +3139,6 @@ export async function getBalance(pubkey: string) {
     let qualifiedValue_c = 0;
     let avgRating = 0;
     let reviewCount = 0;
-    let isBlockedFromTrading = false;
     let canOperate = false;    // this member keeps SOMETHING — shows the keeper layer at all
     let keeperOf: string[] = []; // #106: the specific enterprises they may drive — gate per-card on this
     let isTreasury = false;    // this account IS a community treasury, not a person
@@ -3176,7 +3174,6 @@ export async function getBalance(pubkey: string) {
             avgRating = parsed.avgRating ?? 0;
             reviewCount = parsed.reviewCount ?? 0;
             trustStats = parsed.trustStats ?? null;
-            isBlockedFromTrading = !!parsed.isBlockedFromTrading;
             canOperate = !!parsed.canOperate;
             keeperOf = Array.isArray(parsed.keeperOf) ? parsed.keeperOf : [];
             isTreasury = !!parsed.isTreasury;
@@ -3207,7 +3204,6 @@ export async function getBalance(pubkey: string) {
         reviewCount,
         trustStats,
         commons_c: hundredthsOrNull(commons?.balance_c) ?? 0,
-        isBlockedFromTrading,
         canOperate,
         keeperOf,
         isTreasury,
@@ -3673,9 +3669,13 @@ export async function createPost(post: any) {
         if (!res.ok) {
             const txt = await res.text();
             let errMsg = 'Network request failed or server rejected the post.';
+            // The Need door's refusal carries its code and the member's own gift beside the sentence (GIFT_WAITING,
+            // OFFER_FIRST): kept on the error, so the form draws the spending sheet from the node's answer (core giftSpendSheet).
+            let refusal: { code?: string; gift?: unknown } = {};
             try {
                 const json = JSON.parse(txt);
                 if (json.error) errMsg = json.error;
+                refusal = { ...(typeof json.code === 'string' ? { code: json.code } : {}), ...(json.gift && typeof json.gift === 'object' ? { gift: json.gift } : {}) };
             } catch (e) {
                 if (txt) errMsg = refusalTextOf(res.status, txt, errMsg);
             }
@@ -3701,12 +3701,15 @@ export async function createPost(post: any) {
                     throw new Error(errMsg);
                 }
             } else {
-                throw new Error(errMsg);
+                throw Object.assign(new Error(errMsg), refusal);
             }
         }
     } catch (e: any) {
         // If it fails (e.g., no internet or server error), bubble it up to the UI so we DON'T lose the drafted post!
-        throw new Error(e.message || 'Network request failed. You must be connected to a node to post.');
+        const err: any = new Error(e.message || 'Network request failed. You must be connected to a node to post.');
+        if (typeof e?.code === 'string') err.code = e.code;
+        if (e?.gift && typeof e.gift === 'object') err.gift = e.gift;
+        throw err;
     }
     // In the shop: the sheet's choice has had its Offer. Up outside it while the choice waited here: the member is told, now
     // that it is up, and the choice is forgotten (the composer's one draft has gone with this post).
@@ -3741,7 +3744,8 @@ export async function createPost(post: any) {
     refreshBalanceFromServer(post.author_pubkey).catch(() => null);
     // No notifications ask here (slice N2a): a first listing's named line is on Your deals, where the post lands
     // (app/new-listing.tsx, components/NotifyLine.tsx).
-    return { eventTimeAdjusted: answer?.eventTimeAdjusted ?? null, post: answer?.post ?? null };
+    // `giftOpened`: this Post opened credit someone gave them (DESIGN-credit-unlock-offer-fable.md §2.8): the thank-you.
+    return { eventTimeAdjusted: answer?.eventTimeAdjusted ?? null, post: answer?.post ?? null, giftOpened: answer?.giftOpened ?? null };
 }
 
 export async function votePoll(postId: string, optionId: string, otherWords?: string) {
@@ -10337,6 +10341,8 @@ async function _signedRequest(endpoint: string, payload: any, to?: string | null
         let nodeCode: string | undefined;
         // How many are left now, beside `units_changed` (a take-up landed while the seller edited, §2.5).
         let nodeUnitsLeft: number | undefined;
+        // The member's own gift beside a credit refusal (GIFT_WAITING): the spending sheet is drawn from it (core giftSpendSheet).
+        let nodeGift: unknown;
         // What the body was, for telling a busy network's answer from the node's own: the JSON when it parsed, else its text.
         let errBody: unknown;
         let errText = '';
@@ -10348,6 +10354,7 @@ async function _signedRequest(endpoint: string, payload: any, to?: string | null
             if (errJson.error) { errorMsg = errJson.error; nodeAnswered = true; }
             if (typeof errJson.message === 'string' && errJson.message.trim()) nodeMessage = errJson.message.trim();
             if (typeof errJson.code === 'string') nodeCode = errJson.code;
+            if (errJson.gift && typeof errJson.gift === 'object') nodeGift = errJson.gift;
             if (typeof errJson.unitsLeft === 'number') nodeUnitsLeft = errJson.unitsLeft;
         } catch {
             try {
@@ -10390,6 +10397,7 @@ async function _signedRequest(endpoint: string, payload: any, to?: string | null
         err.nodeAnswered = nodeAnswered;
         err.nodeMessage = nodeMessage;
         if (nodeCode) err.code = nodeCode;
+        if (nodeGift !== undefined) err.gift = nodeGift;
         if (nodeUnitsLeft !== undefined) err.unitsLeft = nodeUnitsLeft;
         throw err;
     }

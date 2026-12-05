@@ -102,7 +102,6 @@ export function postFormPriceInvalid(field: string, features: NodeFeatures | nul
 
 export interface PostFormState {
     posting: boolean;
-    needBlocked: boolean;
     postType: 'offer' | 'need';
     category: string;
     hasLocation: boolean;
@@ -118,15 +117,14 @@ export interface PostFormState {
 /**
  * What a post on the map's form needs first, from the node's Beans switch (@beanpool/core postRulesFor, as the node
  * decides it): every Offer and Need carries at least one photo. Where Beans are off (the global node) no post waits for a
- * profile photo. A node that says nothing yet: the local rules. `blockedFromTrading` is an older node's
- * isBlockedFromTrading: a node with the one credit rule sends none and decides a Need itself (Marty, 5 Dec 2026, D1).
+ * profile photo. A node that says nothing yet: the local rules. No Need waits on the form for an Offer: the node decides a
+ * Need itself (Marty, 5 Dec 2026, D1), and its refusal is the gift's sheet (app/new-listing.tsx, slice FO3).
  */
 export function postFormRules(
-    features: NodeFeatures | null | undefined, postType: 'offer' | 'need', blockedFromTrading: boolean,
-): { needBlocked: boolean; photoRequired: boolean; profilePhoto: boolean } {
+    features: NodeFeatures | null | undefined, postType: 'offer' | 'need',
+): { photoRequired: boolean; profilePhoto: boolean } {
     const rules = postRulesFor(beansOn(features));
     return {
-        needBlocked: beansOn(features) && blockedFromTrading && postType === 'need',
         photoRequired: postType !== 'need' || rules.needPhoto,
         profilePhoto: rules.profilePhoto,
     };
@@ -143,13 +141,12 @@ export async function composerNeedsProfilePhoto(
     features: NodeFeatures | null | undefined, readCached: () => Promise<NodeProfile | null>,
 ): Promise<boolean> {
     const known = features ?? (await Promise.resolve().then(readCached).catch(() => null))?.features;
-    return postFormRules(known, 'offer', false).profilePhoto;
+    return postFormRules(known, 'offer').profilePhoto;
 }
 
 /** The submit button's words, in the member's language: the next thing missing, or Post Offer / Post Need. */
 export function postFormSubmitLabel(s: PostFormState, features: NodeFeatures | null | undefined): string {
     return s.posting ? t('Posting...')
-        : s.needBlocked ? t('🟢 List an Offer first to post Needs')
         : (!s.category) ? t('📂 Select a category')
         : (!s.hasLocation) ? t('📍 Set a location')
         : (s.photoRequired !== false && s.photoCount < 1) ? t('📷 Add a photo')

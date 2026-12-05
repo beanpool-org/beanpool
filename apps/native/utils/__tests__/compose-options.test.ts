@@ -214,6 +214,8 @@ describe('saved draft decisions for openComposer (tool-draft-composer)', () => {
             // where the node does not take Each); the count and the price for all of them go with it, empty for a door's draft.
             PostCredits: '5', PickedPriceType: 'daily', PostItemCount: '', PostItemLot: '', PostRepeatable: false, PostCashAlsoNeeded: false, PostPhotos: ['data:image/jpeg;base64,abc'],
             PostLat: null, PostLng: null, PostReach: 'local', PostReachPeers: [],
+            // The photo box's helping line (D5, DESIGN-credit-unlock-offer-fable.md §2.6): only an idea's draft carries one.
+            PhotoHint: '',
         });
     });
 

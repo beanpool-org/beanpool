@@ -1312,7 +1312,10 @@ export function mockResponse(method, pathname, searchParams, bodyText) {
                     last90Days: { joined: 1234, firstListing: 412, firstTrade: 95, daysToFirstListing: 3, daysFromListingToTrade: null },
                     allTime: { joined: 12340, firstListing: 9412, firstTrade: 7295, daysToFirstListing: 11, daysFromListingToTrade: 142 },
                 },
+                // Credit someone gave members (credit unlock FO5): the four counts, long, and a reminder that would reach fewer.
+                gifts: { holding: 12340, shared: 9412, waiting: 2928, openedNoOfferUp: 1234 },
             },
+            giftReminder: { days: 30, toRemind: 2801, last: null, nextAt: null },
             settings: { debtLinePct: 50, quietDays: 60 }, known: true,
             log: [
                 { id: 'hl1', actor: pubkey('admin-ada'), actorCallsign: 'Ada_Lovelace_With_A_Long_Name', action: 'exceptions_opened', at: '2026-10-04T06:00:00.000Z' },

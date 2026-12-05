@@ -28,6 +28,7 @@ import { getBalance, getCommonsBalance, getMember, isVisitorKey } from '../state
 import { listDebts } from './names-debts.js';
 import { firstTradeFunnel } from './time-to-first-trade.js';
 import { needsThisMonth } from './needs-this-month.js';
+import { giftCounts, giftReminderState, giftTally, type GiftTally } from './gift-reminder.js';
 import { stepBack } from './names-list.js';
 import { getNodeProfile } from '../config/node-profile.js';
 import { assertPlainTablesWritable } from '../config/node-role.js';
@@ -163,12 +164,25 @@ export function setHealthSettings(actor: string, body: { debtLinePct?: unknown; 
     return healthSettings();
 }
 
+/** The gift counts, or null when they can't be read: the panel and the assistant's totals still answer without them. */
+function readGiftTally(now: number): GiftTally | null {
+    try {
+        return giftTally(now);
+    } catch (e) {
+        console.warn('[Health] The counts of credit waiting on a first Offer could not be read:', (e as Error)?.message || e);
+        return null;
+    }
+}
+
 /**
- * The community's totals: public by rule. Members and enterprises; the Commons pot on its own line. `newMembers` and `needs`
- * are not public, and go only where this does, to owners and admins: how far new members get (engine/time-to-first-trade.ts)
- * and how many Needs were asked this month and answered within a week (engine/needs-this-month.ts).
+ * The community's totals: public by rule. Members and enterprises; the Commons pot on its own line. `newMembers`, `needs` and
+ * `gifts` are not public, and go only where this does, to owners and admins: how far new members get
+ * (engine/time-to-first-trade.ts), how many Needs were asked this month and answered within a week
+ * (engine/needs-this-month.ts), and the four counts of credit someone gave members, waiting on a first Offer or opened by one
+ * (engine/gift-reminder.ts; null where Beans are off). `tally`: the gift counts already read, so a caller that needs them
+ * twice reads them once.
  */
-export function communityTotals(now = new Date()) {
+export function communityTotals(now = new Date(), tally: GiftTally | null = readGiftTally(now.getTime())) {
     const t = db.prepare(`SELECT
             COALESCE(SUM(CASE WHEN a.balance_c > 0 THEN a.balance_c ELSE 0 END), 0) AS credit,
             COALESCE(SUM(CASE WHEN a.balance_c < 0 THEN -a.balance_c ELSE 0 END), 0) AS debt,
@@ -192,12 +206,19 @@ export function communityTotals(now = new Date()) {
         monthStart,
         newMembers: firstTradeFunnel(now),
         needs: needsThisMonth(now),
+        gifts: giftCounts(tally),
     };
 }
 
-/** What the panel opens with: the totals, the settings, whether this community has exceptions at all, and the rule's dates. */
+/**
+ * What the panel opens with: the totals, the settings, whether this community has exceptions at all, the rule's dates, and
+ * the owners' reminder about credit waiting on a first Offer (engine/gift-reminder.ts: how many it would reach, the last
+ * one's date and count, never who; null where Beans are off).
+ */
 export function healthSummary() {
-    return { totals: communityTotals(), settings: healthSettings(), known: isKnownCommunity(), rule: ruleNow() };
+    const now = new Date();
+    const tally = readGiftTally(now.getTime());
+    return { totals: communityTotals(now, tally), settings: healthSettings(), known: isKnownCommunity(), rule: ruleNow(), giftReminder: giftReminderState(tally, now.getTime()) };
 }
 
 export interface HealthException {

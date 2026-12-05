@@ -27,10 +27,11 @@ describe('the starter sheet: the rows for a member with nothing starred (design 
             ['🛠️', 'Lend a tool', 'Free'],
             ['🌻', 'Extra from the garden', '6 Beans'],
         ]);
+        // "yours to borrow" (DESIGN-credit-unlock-offer-fable.md §2.4: never "free"); the photo box's helping line (D5, 5 Dec 2026).
         expect(rows.map((r) => r.opening)).toEqual([
-            { title: 'An hour of help', description: 'An extra pair of hands for jobs around the house or yard. Tell me what and when.', category: 'labour', credits: 25, priceType: 'hourly' },
-            { title: 'Lend a tool', description: 'A tool from my shed, free to borrow. Message me to say which one and for how long.', category: 'tools', credits: 0, priceType: 'fixed' },
-            { title: 'Extra from the garden', description: 'Spare seedlings, cuttings and produce from my garden. Message me to arrange pickup.', category: 'garden', credits: 6, priceType: 'fixed' },
+            { title: 'An hour of help', description: 'An extra pair of hands for jobs around the house or yard. Tell me what and when.', category: 'labour', credits: 25, priceType: 'hourly', photoHint: 'Add one photo: you, your garden, your tools, anything that shows it.' },
+            { title: 'Lend a tool', description: 'A tool from my shed, yours to borrow. Message me to say which one and for how long.', category: 'tools', credits: 0, priceType: 'fixed', photoHint: 'Add one photo: you, your garden, your tools, anything that shows it.' },
+            { title: 'Extra from the garden', description: 'Spare seedlings, cuttings and produce from my garden. Message me to arrange pickup.', category: 'garden', credits: 6, priceType: 'fixed', photoHint: 'Add one photo: you, your garden, your tools, anything that shows it.' },
         ]);
     });
 
@@ -49,14 +50,17 @@ describe('the starter sheet: the rows for a member with nothing starred (design 
 });
 
 describe('the starter sheet: the price is the community\'s guide, or it is left for the member', () => {
-    it('with no guide (not reached, or a node with none) a paid draft opens with the price blank, and a free one stays free', () => {
+    it('with no guide (not reached, or a node with none) a one-price draft opens with the price blank, an hour opens at 40, and a free one stays free', () => {
+        // Decided 5 Dec 2026 (DESIGN-credit-unlock-offer-fable.md §2.6, §7): a draft by the hour with no guide figure opens at
+        // the protocol's reference rate, 40 Beans, so the price box is never empty for an hour of someone's time. Before it,
+        // the hour opened blank like a one-price draft.
         for (const guide of [undefined, null, [] as PricingGuideItem[]]) {
             const [hour, lend, extra] = starterRows([], { beans: true, guide });
-            expect([hour.price, lend.price, extra.price], String(guide)).toEqual([null, 'Free', null]);
-            expect([hour.opening.credits, lend.opening.credits, extra.opening.credits], String(guide)).toEqual([null, 0, null]);
-            // The price type stays the draft's own, so a blank per-hour price is still asked per hour.
+            expect([hour.price, lend.price, extra.price], String(guide)).toEqual(['40 Beans an hour', 'Free', null]);
+            expect([hour.opening.credits, lend.opening.credits, extra.opening.credits], String(guide)).toEqual([40, 0, null]);
+            // The price type stays the draft's own, so a blank one-price draft is still asked as one price.
             expect([hour.opening.priceType, extra.opening.priceType]).toEqual(['hourly', 'fixed']);
-            expect(hour.label).toBe('An hour of help. Opens a new Offer with this filled in.');
+            expect(hour.label).toBe('An hour of help, 40 Beans an hour. Opens a new Offer with this filled in.');
         }
     });
 
@@ -141,7 +145,8 @@ describe('the starter sheet: what the composer is opened with (design §3.3: not
                     expect([...o.title].length, at).toBeLessThanOrEqual(120);
                     expect([...o.description].length, at).toBeLessThanOrEqual(2000);
                     expect(['fixed', 'hourly'], at).toContain(o.priceType);
-                    expect(Object.keys(o).sort(), `${at}: the opening carries words and a price only`).toEqual(['category', 'credits', 'description', 'priceType', 'title']);
+                    // Words, a price and the photo box's helping line (D5, 5 Dec 2026): never a photo or a place.
+                    expect(Object.keys(o).sort(), `${at}: the opening carries words and a price only`).toEqual(['category', 'credits', 'description', 'photoHint', 'priceType', 'title']);
                     if (!beans) expect(o.credits, at).toBe(0);
                 }
             });

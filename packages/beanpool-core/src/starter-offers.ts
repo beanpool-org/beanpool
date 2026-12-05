@@ -90,7 +90,8 @@ export const STARTER_OFFERS: Readonly<Record<PricingCategory, readonly StarterOf
         { title: word('House sitting'), description: word('I can mind your home for a night: plants, pets and the mail. Message me for dates.'), priceType: 'fixed', guide: 'House Property Sitting' },
     ],
     tools: [
-        { title: word('Lend a tool'), description: word('A tool from my shed, free to borrow. Message me to say which one and for how long.'), priceType: 'free', lendable: true },
+        // "yours to borrow", not "free to borrow" (DESIGN-credit-unlock-offer-fable.md §2.4, §2.6: idea 5 of the first Offer).
+        { title: word('Lend a tool'), description: word('A tool from my shed, yours to borrow. Message me to say which one and for how long.'), priceType: 'free', lendable: true },
         { title: word('Hire out a ladder'), description: word('A sturdy ladder to hire for the day. Message me to arrange pickup and return.'), priceType: 'fixed', guide: 'Extension Ladder Hire' },
         { title: word('Power tool hire'), description: word('Power tools to hire for the day, charged and ready. Message me for what I have.'), priceType: 'fixed', guide: 'Cordless Circular Saw' },
     ],
@@ -183,12 +184,14 @@ function draftOf(category: PricingCategory, position: number): StarterDraft {
  *
  * Pure and deterministic: the same stars give the same drafts. Nothing is read from the node, the clock or the language.
  */
-export function starterOffersFor(interests: readonly unknown[] | null | undefined): StarterDraft[] {
+export function starterOffersFor(interests: readonly unknown[] | null | undefined, opts: { fallback?: boolean } = {}): StarterDraft[] {
     const starred: PricingCategory[] = [];
     for (const raw of Array.isArray(interests) ? interests : []) {
         if (typeof raw === 'string' && CATEGORY_IDS.has(raw) && !starred.includes(raw as PricingCategory)) starred.push(raw as PricingCategory);
     }
-    if (starred.length === 0) return STARTER_FALLBACK_CATEGORIES.map((category) => draftOf(category, 0));
+    // `fallback: false`: only what the member starred (the first-Offer ideas sheet adds "up to three from what the member
+    // starred", DESIGN-credit-unlock-offer-fable.md §2.6), so nothing starred adds nothing.
+    if (starred.length === 0) return opts.fallback === false ? [] : STARTER_FALLBACK_CATEGORIES.map((category) => draftOf(category, 0));
     const out: StarterDraft[] = [];
     for (let round = 0; out.length < STARTER_OFFER_COUNT && round < STARTER_OFFERS[starred[0]].length; round++) {
         for (const category of starred) {
@@ -198,3 +201,47 @@ export function starterOffersFor(interests: readonly unknown[] | null | undefine
     }
     return out;
 }
+
+// ── The five ideas for a first Offer (DESIGN-credit-unlock-offer-fable.md §2.6, slice FO2) ─────────────────────────
+
+/** One of the five ideas: a starter draft with its own row picture (the card draws 🚗 🍋 🌱, not the category's chip). */
+export interface GiftIdea extends StarterDraft {
+    emoji: string;
+}
+
+/**
+ * Marty's five ideas for a first Offer, in his order: a lift into town, lemons from my tree, an hour in the garden, teach
+ * something, lend a tool (Marty, 4 Dec 2026). The card shows the first three on a narrow screen and all five on a wide one;
+ * "More ideas" opens the sheet with all five, then up to three from what the member starred, then "Something else".
+ *
+ * Two are the table's own drafts (the same entry, so a starred category never shows the same idea twice): "A lift into
+ * town" and "Lend a tool" (reworded "yours to borrow"). The other three are new. Each reads as a whole listing as it stands
+ * and opens the composer through the same door as every starter draft; nothing posts until the member taps Post.
+ *
+ * Prices (§2.6): the community's own guide where it prices this thing in the unit the words name; an hour of someone's
+ * time with no guide figure opens at the protocol's reference rate (40 Beans, decided 5 Dec 2026: starter-sheet.ts
+ * starterOpeningFor); lemons have no guide item in the unit the words name (the guide's is a 5 kg box), so the price box
+ * opens empty and the composer asks; lending a tool is 0 Beans.
+ */
+export const GIFT_IDEAS: readonly GiftIdea[] = Object.freeze([
+    { ...STARTER_OFFERS.transport[0]!, category: 'transport', id: 'idea.1', emoji: '🚗' },
+    {
+        title: word('Lemons from my tree'),
+        description: word('Lemons from my tree, picked when you ask. Message me to arrange a pickup.'),
+        priceType: 'fixed', category: 'food', id: 'idea.2', emoji: '🍋',
+    },
+    {
+        title: word('An hour in the garden'),
+        description: word('An hour of weeding, planting or watering in your garden. Tell me what needs doing and when.'),
+        priceType: 'hourly', guide: 'Garden Weeding Mulching', category: 'labour', id: 'idea.3', emoji: '🌱',
+    },
+    {
+        title: word('Teach something I know'),
+        description: word('An hour of teaching in something I know well. Message me what you would like to learn.'),
+        priceType: 'hourly', category: 'education', id: 'idea.4', emoji: '📚',
+    },
+    { ...STARTER_OFFERS.tools[0]!, category: 'tools', id: 'idea.5', emoji: '🛠️' },
+] satisfies GiftIdea[]);
+
+/** How many ideas the card shows on a narrow screen (§2.5: three rows on a small phone; a wide card shows all five). */
+export const GIFT_IDEAS_NARROW = 3;

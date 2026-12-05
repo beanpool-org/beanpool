@@ -20,6 +20,8 @@ import { t, tn } from './words.js';
 import { feeOf, formatHundredths, isHundredths, parseHundredths, type Hundredths } from './hundredths.js';
 import { BUSY_CODE, busyWords } from './busy-answer.js';
 import { standingChangeId } from './standing-deal.js';
+import { offerLadder } from './credit-standing.js';
+import { GIFT_WORDS, giftFactsOf, giftWaitingLine } from './gift-words.js';
 
 /** Where a bill is (the node's `bills.state`). The sender reads a declined bill as `sent` until it expires. */
 export type BillState = 'sent' | 'paid' | 'declined' | 'withdrawn' | 'expired';
@@ -224,6 +226,11 @@ export interface BillBalanceRead {
     /** Their allowance's floor (≤ 0): what enough live Offers would unlock. */
     floor_c: Hundredths;
     liveOffers: number;
+    /**
+     * Credit someone gave them and whether it is open (the balance answer's `gift`, since #3424): one Offer shared, ever,
+     * opens it. Absent from an older node, and from the node's own call (it asks credit-unlock.ts spendCheck first).
+     */
+    gift?: { held_c: Hundredths; open: boolean } | null;
 }
 
 /**
@@ -236,19 +243,21 @@ export function billBalanceOf(answer: unknown): BillBalanceRead | null {
     const a = answer && typeof answer === 'object' ? (answer as Record<string, unknown>) : null;
     if (!a || !isHundredths(a.balance_c)) return null;
     const offers = typeof a.liveOffers === 'number' && Number.isFinite(a.liveOffers) && a.liveOffers > 0 ? Math.floor(a.liveOffers) : 0;
+    const g = a.gift && typeof a.gift === 'object' ? (a.gift as Record<string, unknown>) : null;
     return {
         balance_c: a.balance_c,
         usableFloor_c: isHundredths(a.usableFloor_c) ? a.usableFloor_c : 0,
         floor_c: isHundredths(a.floor_c) ? a.floor_c : 0,
         liveOffers: offers,
+        ...(g && isHundredths(g.held_c) && g.held_c > 0 ? { gift: { held_c: g.held_c, open: g.open === true } } : {}),
     };
 }
 
 /** Where a sheet's balance read is: the node's figures, still being read (null too), or failed. */
 export type BillBalanceState = BillBalanceRead | 'reading' | 'failed' | null;
 
-/** Which of the five cases a payer is in (design §4.3). */
-export type BillPayCase = 'holds' | 'credit' | 'open_line' | 'first_bill' | 'nothing';
+/** Which case a payer is in: the five of the design (§4.3), and the gift that waits for a first Offer (credit unlock §2.2). */
+export type BillPayCase = 'holds' | 'credit' | 'gift_waiting' | 'open_line' | 'first_bill' | 'nothing';
 
 export interface BillMoneyLine {
     case: BillPayCase;
@@ -256,27 +265,48 @@ export interface BillMoneyLine {
     line: string;
     /** Pay is on only where the node pays it: never a button that fails. */
     canPay: boolean;
-    /** "Post an Offer" beside the line. */
+    /** "Post an Offer" beside the line ("Post my Offer" while a gift waits: `postMine`). */
     postOffer: boolean;
+    /** The button reads "Post my Offer": the gift's own sheet's button (DESIGN-credit-unlock-offer-fable.md §2.7). */
+    postMine?: boolean;
 }
 
 /**
- * The one money line for a bill of `amount_c`, from the payer's balance read: the five cases of the design (§4.3), the same
- * function the node pays by (engine/bills.ts), so Pay is never on where the node refuses.
+ * The floor the payer would have with a first Offer shared and one up (≤ 0): the node's usableFloorIfShared, from the same
+ * balance answer, by the one ladder (credit-standing offerLadder). Only while their gift waits.
+ */
+function floorIfShared(read: BillBalanceRead): number {
+    const line = Math.abs(Math.min(0, isHundredths(read.floor_c) ? read.floor_c : 0));
+    return -offerLadder(line, read.gift?.held_c ?? 0, true).openAt(Math.max(1, Number(read.liveOffers) || 0));
+}
+
+/**
+ * The one money line for a bill of `amount_c`, from the payer's balance read: the five cases of the design (§4.3) and the
+ * waiting gift, the same function the node pays by (engine/bills.ts), so Pay is never on where the node refuses.
  *  - holds: they hold enough. Pay.
  *  - credit: the credit line may pay it (`creditOpen`) and has room. Pay.
+ *  - gift_waiting: the line may pay it, credit someone gave them waits for a first Offer, and sharing one would make this
+ *    payable (the node's spendCheck `gift_waiting`, which it answers first: bill_gift_waiting). The gift's own line, with
+ *    who gave it when `gift` (Home's `me.gift` or a refusal's `gift`) names them, else "Post an Offer to open your credit
+ *    line…", which stays true. Post my Offer.
  *  - open_line: the line may pay it and their allowance would cover it, but no Offer is live. Post an Offer.
  *  - first_bill: a first bill, and they hold some Beans but too few. Post an Offer.
  *  - nothing: anything else. Post an Offer.
- * `until` is the day the bill waits until, written as the app writes a date.
+ * `until` is the day the bill waits until, written as the app writes a date. `who`: the gift as an answer names its givers,
+ * and the community's own name.
  */
-export function billMoneyLine(amount_c: Hundredths, read: BillBalanceRead, creditOpen: boolean, until: string): BillMoneyLine {
+export function billMoneyLine(amount_c: Hundredths, read: BillBalanceRead, creditOpen: boolean, until: string, who?: { gift: unknown; community: string }): BillMoneyLine {
     const balance = isHundredths(read.balance_c) ? read.balance_c : 0;
     const usable = isHundredths(read.usableFloor_c) ? Math.min(0, read.usableFloor_c) : 0;
     const allowance = isHundredths(read.floor_c) ? Math.min(0, read.floor_c) : 0;
     const after = balance - amount_c;
     if (after >= 0) return { case: 'holds', line: billLines.holds(balance, after), canPay: true, postOffer: false };
     if (creditOpen && after >= usable) return { case: 'credit', line: billLines.onCredit(-after, -usable), canPay: true, postOffer: false };
+    if (creditOpen && read.gift && read.gift.held_c > 0 && !read.gift.open && after >= floorIfShared(read)) {
+        const facts = who ? giftFactsOf(who.gift) : null;
+        const named = facts && !facts.open ? giftWaitingLine(facts, who?.community) : null;
+        return { case: 'gift_waiting', line: named ?? billLines.openLine(), canPay: false, postOffer: true, postMine: true };
+    }
     if (creditOpen && (Number(read.liveOffers) || 0) === 0 && after >= allowance) {
         return { case: 'open_line', line: billLines.openLine(), canPay: false, postOffer: true };
     }
@@ -360,12 +390,12 @@ export interface BillPaySheet {
  * until it lands, 'failed' when it couldn't be read: Pay is on only from the node's figures, never a cached copy's; `day`
  * writes a date as the app does.
  */
-export function billPaySheet(b: BillView, me: string, read: BillBalanceState, now: number, day: (iso: string) => string): BillPaySheet | null {
+export function billPaySheet(b: BillView, me: string, read: BillBalanceState, now: number, day: (iso: string) => string, who?: { gift: unknown; community: string }): BillPaySheet | null {
     if (!billWaitsOn(b, me, now)) return null;
     const name = b.billerName || t('A member');
     const until = day(b.expiresAt);
     const figures = read && typeof read === 'object' ? read : null;
-    const money = figures ? billMoneyLine(b.amount_c, figures, b.creditOpen === true, until) : null;
+    const money = figures ? billMoneyLine(b.amount_c, figures, b.creditOpen === true, until, who) : null;
     const stranger = b.known !== true;
     return {
         billId: b.id,
@@ -385,7 +415,7 @@ export function billPaySheet(b: BillView, me: string, read: BillBalanceState, no
         message: billLines.message(name),
         block: stranger ? billLines.block() : null,
         report: stranger ? billLines.report() : null,
-        postOffer: money?.postOffer ? billLines.postOffer() : null,
+        postOffer: money?.postMine ? t(GIFT_WORDS.post) : money?.postOffer ? billLines.postOffer() : null,
         confirmTitle: billLines.payConfirmTitle(name, b.amount_c),
         confirmBody: billLines.payConfirmBody(),
         confirmYes: billLines.payConfirmYes(),

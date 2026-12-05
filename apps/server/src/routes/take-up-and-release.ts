@@ -15,7 +15,7 @@ import { LEND_ASK_FIRST_CODE, POST_GONE_CODE } from '../engine/escrow.js';
 import { marketplacePostOutOfSight } from '../engine/post-sight.js';
 import { priorAnswer, recordAnswer, type MoneyRequest } from '../engine/money-requests.js';
 import { answerPotPaused } from '../engine/audit.js';
-import { respondSettlementAware, SETTLEMENT_REFUSED_CODE } from '../federation-settlement.js';
+import { creditRefusalFields, respondSettlementAware, SETTLEMENT_REFUSED_CODE } from '../federation-settlement.js';
 import { respondCopyNoDeal, respondDealOpen, respondItemTakeUpRefusal } from './deal-refusals.js';
 import { isServerFault, memberErrorText, SERVER_FAULT_TEXT } from './member-error-text.js';
 import { isPerItem, word } from '@beanpool/core';
@@ -96,7 +96,8 @@ function respondTakeUpRefusal(ctx: any, err: any, fallback: string): void {
     const fault = isServerFault(err);
     const s = err?.status ?? err?.statusCode;
     ctx.status = fault ? 500 : typeof s === 'number' && Number.isInteger(s) && s >= 400 && s <= 599 ? s : 400;
-    ctx.body = { error: memberErrorText(err, fault ? SERVER_FAULT_TEXT : fallback), ...(!fault && typeof err?.code === 'string' ? { code: err.code } : {}) };
+    // The credit rule's refusal carries its gift beside the code, for the payer only (federation-settlement.ts creditRefusalFields).
+    ctx.body = { error: memberErrorText(err, fault ? SERVER_FAULT_TEXT : fallback), ...(!fault && typeof err?.code === 'string' ? { code: err.code } : {}), ...(!fault ? creditRefusalFields(err) : {}) };
 }
 
 /** The door's flow: its retry first, then the listing, then the hold, its id, and the release. */

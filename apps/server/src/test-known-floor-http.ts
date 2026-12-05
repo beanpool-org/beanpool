@@ -241,6 +241,16 @@ async function main(): Promise<void> {
     assert(removed.body?.usableFloor_c === 0 && removed.body?.floor_c === -hc(1000) && removed.body?.balance_c === -hc(1000),
         `with her only Offer removed by a person, the known floor is still Kim's limit but none of it is usable, and nothing is taken back (D6) (${show(removed)})`);
     db.prepare("UPDATE posts SET status = 'active', active = 1, removed_by_moderator_at = NULL WHERE id = ?").run(kimOffer.id);
+    // A confirmed member who never shared an Offer buys on the gift: refused with the gift's own sentence after the code,
+    // and `code` and `gift` beside it in the answer, so an app draws its sheet from the node's answer, never from the
+    // sentence (DESIGN-credit-unlock-offer-fable.md §2.7, §2.11; review of #3424). Only the payer reads it; nothing moves.
+    const liv = makeMember('Liv');
+    confirm(liv, ada);
+    const livBuy = await buy(liv, samSells(100));
+    assert(livBuy.status === 400 && /^GIFT_WAITING: Your 1,000 Beans from .+ are waiting\. Share one thing you could offer, and they're yours to use\.$/.test(String(livBuy.body?.error))
+        && livBuy.body?.code === 'GIFT_WAITING' && livBuy.body?.gift?.held_c === hc(1000) && livBuy.body?.gift?.open === false && livBuy.body?.gift?.community === true,
+        `a gift waiting on a first Offer: the door answers GIFT_WAITING with code and gift beside the sentence (${show(livBuy)})`);
+    assert(getBalance(liv.pk).balance_c === 0, `and no Bean moved (${getBalance(liv.pk).balance_c})`);
 
     // ── 4. an admin's exception ────────────────────────────────────────────────────────────────
     console.log('── 4. exceptions ──');

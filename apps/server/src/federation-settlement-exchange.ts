@@ -263,9 +263,10 @@ export function beginOutboundSettlement(input: {
             .run(escrowAccount);
 
         // The one credit rule (engine/credit-unlock.ts): a gift that waits on a first Offer says so, by the buyer's own
-        // figures; transfer() below stays the backstop for every other case.
+        // figures, with the gift beside it for the buyer's own answer (routes/federation-purchase.ts); transfer() below stays
+        // the backstop for every other case.
         const check = spendCheck(input.buyerPublicKey, amount + fee);
-        if (check.code === 'gift_waiting') throw new SettlementError(giftWaitingLine(check.gift), 'gift_waiting');
+        if (check.code === 'gift_waiting') throw Object.assign(new SettlementError(giftWaitingLine(check.gift), 'gift_waiting'), { gift: check.gift });
 
         // 'escrow' method, not 'direct': that is what bounds the debit by the member's offer-banded
         // usableFloor rather than by a positive balance, which is the whole point of a credit line.

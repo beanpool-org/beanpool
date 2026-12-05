@@ -1448,7 +1448,7 @@ export default function MarketScreen() {
             )}
             {/* The worldwide community's way out to a local one (design §3.1) is a Home card since H4, and "Your account
                 has one way back" lives on Home, the landing screen, since H2: neither is drawn here. */}
-            {/* No "One step to unlock trading" banner (removed, DESIGN-credit-unlock-offer-fable.md §2.5, slice FO3): credit
+            {/* No first-Offer banner on the Market (removed, DESIGN-credit-unlock-offer-fable.md §2.5, slice FO3): credit
                 someone gave a member waits for a first Offer, and Home's own card says so with the giver's name and ideas. */}
             {/* Interests Tag Cloud when in For You mode */}
             {filter === 'for-you' && !categoryPanel.open && (

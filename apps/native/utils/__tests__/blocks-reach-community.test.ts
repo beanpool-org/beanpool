@@ -21,7 +21,8 @@
  *   - only ever the account's own: another account on the phone neither sends nor signs them
  *   - a sync that is cut off has its record, not a second copy: what reached the community is never sent again
  *
- * Real blocklist, identity, Sign Out and restore code over in-memory storage; each `startApp()` is a fresh app run. The
+ * Real blocklist, identity, Sign Out and restore code over in-memory storage; each `startApp()` is a fresh app run (its
+ * modules start again; the shared library @beanpool/core stays loaded, see its mock below). The
  * community is a stand-in that answers as routes/blocks.ts does; utils/__tests__/blocks-reach-community-e2e.test.ts sends
  * the same requests to a real node on this machine.
  */
@@ -61,6 +62,12 @@ vi.mock('../nodes', async (importOriginal) => ({
     getDatabaseFilenameForNode: vi.fn(),
     addSavedNode: vi.fn(),
 }));
+// The shared library, loaded once for the file: every `startApp()` resets the app's modules, and without this each reset
+// also ran all of @beanpool/core again (the whole library, 10 MB built): about 43 ms a time, 12 of the 14.5 s the 288
+// app runs of the "every order" table spent starting, so under a nightly full run's load it passed its 120 s and failed
+// every night of 1-6 Dec 2026. Every app module (blocklist, identity, nodes, db ...) still starts fresh at each
+// `startApp()`; core is a library whose state (its language, picture keyers, caches) nothing the block code runs sets.
+vi.mock('@beanpool/core', async (importOriginal) => importOriginal());
 vi.mock('../canonical-profile', () => ({ getCanonicalProfile: vi.fn(async () => null), saveCanonicalProfile: vi.fn() }));
 vi.mock('../community-cache', () => ({ removeCommunityCaches: vi.fn(async () => {}) }));
 vi.mock('../db', async (importOriginal) => ({
@@ -107,6 +114,12 @@ async function startApp() {
  * The communities, as far as these tests go: each keeps a block list per signer, as routes/blocks.ts does (a single key
  * of any spelling-correct key, a list only of the keys it has a row for), and answers with that list. One can be made
  * unreachable, have no block list at all (an older node), or take a request and lose its answer on the way back.
+ *
+ * It and `mem` are shared by every test, and each long table resets both at every pass. A test that times out is not
+ * stopped: vitest moves on to the next while the table's loop runs on, and its resets land in that next test (1-6 Dec
+ * 2026: on five of those nights the "every order" table timed out and "a community that never answers" failed after it,
+ * its requests wiped from `net.sent` and `net.hung` mid-test). So every long table checks its test's own `signal` at
+ * each pass and stops there once its time is up: a timeout is that test's one failure, never the next test's as well.
  */
 const net = {
     up: true,
@@ -1241,7 +1254,7 @@ describe('a block is of a person: any order of block, unblock, re-key, follow an
         return out;
     }
 
-    it('every order of up to 5 steps, then the app coming back (follow + sync): the DM, every key of theirs, Settings, the community and the web say the same', async () => {
+    it('every order of up to 5 steps, then the app coming back (follow + sync): the DM, every key of theirs, Settings, the community and the web say the same', async ({ signal }) => {
         const { dmPeerKeys, isDmBlocked } = await import('../dm-blocked');
         const app = await startApp();
         net.known = new Set([...net.known, OLD, NEW, NEWER]);
@@ -1253,6 +1266,8 @@ describe('a block is of a person: any order of block, unblock, re-key, follow an
         expect(all).toHaveLength(3620);
         const disagreements: string[] = [];
         for (const [i, order] of all.entries()) {
+            // Its time up: no more resets of what the next test uses (see `net`).
+            signal.throwIfAborted();
             vi.setSystemTime(startedAt + i * 2 * 60 * 1000);
             mem.async.clear();
             mem.secure.clear();
@@ -1280,6 +1295,7 @@ describe('a block is of a person: any order of block, unblock, re-key, follow an
                 chain.push(to);
             };
             for (const step of order) {
+                signal.throwIfAborted();
                 if (step === 'block old') {
                     await app.blockUser(OLD);
                     blocked = true;
@@ -1386,7 +1402,7 @@ describe('a block is of a person, from every screen that blocks or unblocks, at 
         expect(await callSites()).toEqual(Object.keys(ENTRIES).sort());
     });
 
-    it('every state any order of up to 6 steps reaches, with two communities and a re-key at one only, then the app back online at each (follow + sync): the phone list, each key, both DM shapes, Settings, each community and its web say the same', async () => {
+    it('every state any order of up to 6 steps reaches, with two communities and a re-key at one only, then the app back online at each (follow + sync): the phone list, each key, both DM shapes, Settings, each community and its web say the same', async ({ signal }) => {
         const { dmPeerKeys, isDmBlocked } = await import('../dm-blocked');
         const app = await startApp();
         vi.useFakeTimers({ toFake: ['Date'] });
@@ -1592,6 +1608,8 @@ describe('a block is of a person, from every screen that blocks or unblocks, at 
             for (const { world, path } of frontier) {
                 // Its next steps first, then the check (which brings the app back online and so changes the world).
                 for (const step of depth < 6 ? steps : []) {
+                    // Its time up: no more resets of what the next test uses (see `net`).
+                    signal.throwIfAborted();
                     await restore(world);
                     if (!(await step.offered())) continue;
                     stepsRun += 1;
@@ -1605,6 +1623,7 @@ describe('a block is of a person, from every screen that blocks or unblocks, at 
                     seen.add(key);
                     next.push({ world: child, path: [...path, step.name] });
                 }
+                signal.throwIfAborted();
                 await restore(world);
                 const wrong = await disagreement();
                 checked += 1;
@@ -2376,14 +2395,17 @@ describe('a block reaches every community this phone holds (slice S7a)', () => {
             expect(await app.blocksOwedAt(HELD)).toBe(false);
         });
 
-        it('every order of block, unblock and block, with either, both or neither community out at each tap: one round of each community\'s across chat leaves its list as the member\'s latest change says, and nothing owed after', async () => {
+        it('every order of block, unblock and block, with either, both or neither community out at each tap: one round of each community\'s across chat leaves its list as the member\'s latest change says, and nothing owed after', async ({ signal }) => {
             const wrong: string[] = [];
             let runs = 0;
             for (const order of ORDERS) {
                 for (const outs of outsOf(order.length)) {
+                    // Its time up: no more resets of what the next test uses (see `net`).
+                    signal.throwIfAborted();
                     runs++;
                     const app = await phoneHolding(['in use', 'held and reachable']);
                     for (const [i, step] of order.entries()) {
+                        signal.throwIfAborted();
                         net.down.clear();
                         OUT_OF[outs[i]].forEach((u) => net.down.add(u));
                         await tap(app, step);
@@ -2407,7 +2429,7 @@ describe('a block reaches every community this phone holds (slice S7a)', () => {
             expect(wrong).toEqual([]);
         }, 120_000);
 
-        it('every order, with the carrying community on the phone, taken off it, or offline at each tap: once it is back, its own round alone leaves its list as the latest change says, and nothing owed after (review of #3372, N3: a block never tried there is owed as much as one whose answer never came)', async () => {
+        it('every order, with the carrying community on the phone, taken off it, or offline at each tap: once it is back, its own round alone leaves its list as the latest change says, and nothing owed after (review of #3372, N3: a block never tried there is owed as much as one whose answer never came)', async ({ signal }) => {
             type Held = 'on the phone' | 'off the phone' | 'offline';
             const STATES: Held[] = ['on the phone', 'off the phone', 'offline'];
             // A block in place is made from its chat, open on the phone: never while it is off.
@@ -2417,9 +2439,12 @@ describe('a block reaches every community this phone holds (slice S7a)', () => {
             let runs = 0;
             for (const order of [['block'] as Step[], ...ORDERS]) {
                 for (const states of statesOf(order)) {
+                    // Its time up: no more resets of what the next test uses (see `net`).
+                    signal.throwIfAborted();
                     runs++;
                     const app = await phoneHolding(['in use', 'held and reachable']);
                     for (const [i, step] of order.entries()) {
+                        signal.throwIfAborted();
                         net.down.clear();
                         setSaved(states[i] === 'off the phone' ? [IN_USE] : [IN_USE, HELD]);
                         if (states[i] === 'offline') net.down.add(HELD);

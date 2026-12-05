@@ -371,14 +371,33 @@ export const SUSPENDED_ASK_ERROR = word('Account is suspended or disabled');
 
 /**
  * A member whose account is 'suspended' (a report's suspension from before reports paused, which a re-key keeps:
- * engine/member-wizards.ts) asks for nothing (Marty, 5 Dec 2026). The ask moves no Bean, but the deal it asks
- * for must not happen: on an Offer the seller's yes would hold the asker's Beans, which the hold refuses, leaving the seller a
- * request they can never accept; on a Need the author's yes would hold Beans for a suspended helper. Only the ask: this module's
- * assertMemberActive lets 'suspended' through on purpose, so a suspended member still closes their own trades.
+ * engine/member-wizards.ts) asks for nothing and says yes to nothing (Marty, 5 Dec 2026). The ask moves no Bean, but the deal
+ * it asks for must not happen: on an Offer the seller's yes would hold the asker's Beans, which the hold refuses, leaving the
+ * seller a request they can never accept; on a Need the author's yes would hold Beans for a suspended helper. The yes
+ * (requestHoldChecks, for approvePostRequest) starts a deal, so it is refused in the same words. Only the ask and the yes: this
+ * module's assertMemberActive lets 'suspended' through on purpose, so a suspended member still closes their own trades.
  */
-function assertMayAsk(publicKey: string): void {
+function assertNotSuspended(publicKey: string): void {
     const row = db.prepare('SELECT status FROM members WHERE public_key = ?').get(publicKey) as { status?: string } | undefined;
     if (row?.status === 'suspended') throw new Error(SUSPENDED_ASK_ERROR);
+}
+
+/**
+ * A yes that would hold or pay Beans for a member who can't take a deal on now: the one who says yes (a Need's author, a
+ * keeper for an enterprise, a buyer taking up an Offer) reads why, and nothing has moved (Marty, 5 Dec 2026).
+ */
+export const PAYEE_CANT_TAKE_ON_ERROR = word('This member can’t take this on right now. No Beans have moved.');
+
+/**
+ * The one a new deal pays (the helper on a Need, the seller of an Offer taken up) can take it on: not 'suspended' (a re-key
+ * code holds their key, or a report's suspension from before the pause), and not paused ('disabled') or removed ('pruned').
+ * Before, a helper who asked while active and was suspended or paused after had Beans held for them by the author's yes
+ * (requestHoldChecks asked about the author and the payer, never the payee), and a suspended seller's Offer could be taken up.
+ * Only a new deal: a release, a ruling and a standing deal's next period still pay them, as they close what was agreed before.
+ */
+function assertPayeeMayTakeOn(payee: string): void {
+    const row = db.prepare('SELECT status FROM members WHERE public_key = ?').get(payee) as { status?: string } | undefined;
+    if (row?.status === 'suspended' || row?.status === 'disabled' || row?.status === 'pruned') throw new Error(PAYEE_CANT_TAKE_ON_ERROR);
 }
 
 export function requestPost(
@@ -395,7 +414,7 @@ export function requestPost(
     // is 'suspended', which that test lets trade. assertNodeMember refuses the invalidated key.
     assertNodeMember(requesterPublicKey);
     // After assertNodeMember, so that old key keeps its own answer; before anything of the listing is read.
-    assertMayAsk(requesterPublicKey);
+    assertNotSuspended(requesterPublicKey);
     assertProfileComplete(requesterPublicKey);
     assertNotOnHoliday(requesterPublicKey);
     const post = db.prepare(`SELECT * FROM posts WHERE id=?`).get(postId) as any;
@@ -798,6 +817,12 @@ export function requestHoldChecks(
     assertMemberActive(authorPublicKey);
     // Approving locks the requester's Beans into escrow: never on the word of a re-keyed phone's old key.
     assertNodeMember(authorPublicKey);
+    if (!opts.scheduled) {
+        // The yes (after assertNodeMember, so a re-keyed phone's old key keeps its own answer): a suspended author says yes to
+        // nothing, and a yes holds or pays nothing for a helper who can't take it on (on an Offer the payee is the author).
+        assertNotSuspended(authorPublicKey);
+        if (row.seller_pubkey !== authorPublicKey) assertPayeeMayTakeOn(row.seller_pubkey);
+    }
     assertNotOnHoliday(authorPublicKey);
     // A standing deal's payee may go on holiday while it runs (DESIGN-standing-deals-fable §2.5): its payer may not.
     if (opts.scheduled ? isOnHoliday(row.buyer_pubkey) : (isOnHoliday(row.buyer_pubkey) || isOnHoliday(row.seller_pubkey))) {
@@ -1065,6 +1090,9 @@ export function offerHoldChecks(
     // their request waits unanswered as any blocked member's does.
     if (post.lendable) throw lendAskFirst();
     assertAccountOpen(post.authorPublicKey);
+    // A take-up (the one-step buy, Pay now, an enterprise's take-up, a standing deal's start) is the buyer's yes: it holds or
+    // pays nothing for a suspended seller. A standing deal's next period is not a new yes, and pays them as agreed.
+    if (!opts.scheduled) assertPayeeMayTakeOn(post.authorPublicKey);
     const authorMember = db.prepare('SELECT is_treasury, paused, status FROM members WHERE public_key=?').get(post.authorPublicKey) as any;
     if (authorMember?.is_treasury) {
         if (authorMember.paused === 1) throw new Error(word('Enterprise is paused — cannot transact while paused'));

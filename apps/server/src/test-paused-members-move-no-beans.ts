@@ -37,7 +37,7 @@ delete process.env.ENFORCE_WS_AUTH;
 delete process.env.ENFORCE_LEDGER_AUTH;
 
 import crypto from 'node:crypto';
-import { HUNDREDTHS_PER_BEAN } from '@beanpool/core';
+import { HUNDREDTHS_PER_BEAN, standingAuthorisationText } from '@beanpool/core';
 import { setMemberPhoto } from '@beanpool/engine';
 import { signRequest, SIGNED_FOR_HEADER, signedForHost } from './signed-request-test-helper.js';
 
@@ -96,7 +96,7 @@ async function main() {
     const { startHttpsServer } = await import('./https-server.js');
     const { db, createCrowdfundProject, pledgeToProject, PLEDGE_NOT_ACTIVE_ERROR } = await import('./db/db.js');
     const { MONEY_ROUTES } = await import('./routes/money-limits-gate.js');
-    const { SUSPENDED_ASK_ERROR } = await import('./engine/escrow.js');
+    const { SUSPENDED_ASK_ERROR, PAYEE_CANT_TAKE_ON_ERROR } = await import('./engine/escrow.js');
     const { resetGatewayRateLimit } = await import('./gateway-rate-limit.js');
     const createPost = wrapCreatePost(se.createPost);
 
@@ -303,6 +303,128 @@ async function main() {
         },
     ];
 
+    // ---- The yes side (Marty, 5 Dec 2026) -------------------------------------------------------------------------------
+    // Every door that says yes to a deal, which holds or pays Beans: the member is the one who says yes ('says yes', they
+    // sign), or the one the yes pays ('is paid': an active member or keeper signs, and the Beans would be held or paid for
+    // the member). Built while the member is active (they listed, or asked, before), so only their status differs.
+    // `words`: what a suspended member's yes, or a yes for a suspended member, is answered.
+    let buyers = 0;
+    let keepers = 0;
+    const PHOTO = 'data:image/png;base64,iVBORw0KGgo=';
+    /** A standing authorisation as an app signs one (@beanpool/core standingAuthorisationText): weekly, until stopped. */
+    function authorise(signer: Id, postId: string, payee: string, beans: number): Record<string, unknown> {
+        const startsAt = new Date().toISOString();
+        const payload = standingAuthorisationText({
+            host: new URL(BASE).hostname, standingId: crypto.randomUUID(), listingId: postId, payee, beansPerPeriod_c: hc(beans),
+            unit: 'week', maxPeriods: null, startsAt, nonce: crypto.randomBytes(12).toString('hex'),
+        });
+        const signature = crypto.sign(null, Buffer.concat([Buffer.from([0xff]), Buffer.from(payload, 'utf-8')]), signer.key).toString('base64');
+        return { authorisation: { payload, signature }, untilStopped: true, startsAt };
+    }
+    /** An enterprise an active keeper of its own keeps, holding Beans, with an Offer listed (CONTRIBUTION_REQUIRED). */
+    function enterpriseKeptBy(keeper: Id): string {
+        const ent = se.createTreasury(`Hall of ${keeper.callsign}`, PHOTO).publicKey;
+        se.adminAssignTreasuryOperator(ent, keeper.pk);
+        db.prepare('INSERT OR IGNORE INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 0, ?)').run(ent, today);
+        db.prepare('UPDATE accounts SET balance_c = ? WHERE public_key = ?').run(hc(500), ent);
+        se.reconcileLedgerFromDb();
+        createPost('offer', 'misc', `Tool hire (${keeper.callsign})`, 'Tools by the day', hc(10), 'fixed', ent);
+        return ent;
+    }
+    const eachOffer = (author: string, what: string) => createPost('offer', 'misc', what, `${what}, priced for each one`, hc(10), 'each', author,
+        undefined, undefined, undefined, undefined, undefined, undefined, { unitsLeft: 5 })!.id;
+    interface YesDoor { name: string; role: 'says yes' | 'is paid'; words?: string; setup: (m: Id) => Call }
+    const YES_DOORS: YesDoor[] = [
+        {
+            name: 'the member says yes to an active buyer\'s ask on their own offer (POST /api/marketplace/transactions/approve)',
+            role: 'says yes', words: SUSPENDED_ASK_ERROR,
+            setup: (m) => {
+                const postId = createPost('offer', 'misc', `Bread from ${m.callsign}`, 'A loaf', hc(10), 'fixed', m.pk)!.id;
+                const tx = se.requestPost(postId, member(`Bua${++buyers}`).pk);
+                return { method: 'POST', path: '/api/marketplace/transactions/approve', body: { transactionId: tx.id, authorPublicKey: m.pk } };
+            },
+        },
+        {
+            name: 'the member says yes, for an enterprise they keep, to an active buyer\'s ask on its offer (POST /api/treasury/:id/approve)',
+            role: 'says yes',
+            setup: (m) => {
+                const ent = enterpriseKeptBy(m);
+                const postId = createPost('offer', 'misc', `Shed hire (${m.callsign})`, 'A shed by the day', hc(10), 'fixed', ent)!.id;
+                const tx = se.requestPost(postId, member(`Bua${++buyers}`).pk);
+                return { method: 'POST', path: `/api/treasury/${ent}/approve`, body: { transactionId: tx.id } };
+            },
+        },
+        {
+            name: 'a need\'s author says yes to the member, who asked to help while active (POST /api/marketplace/transactions/approve)',
+            role: 'is paid', words: PAYEE_CANT_TAKE_ON_ERROR,
+            setup: (m) => {
+                const author = member(`Nell${++posters}`);
+                const need = createPost('need', 'misc', `Weeding for ${author.callsign}`, 'An hour of weeding', hc(10), 'fixed', author.pk)!;
+                const tx = se.requestPost(need.id, m.pk);
+                return { method: 'POST', path: '/api/marketplace/transactions/approve', body: { transactionId: tx.id, authorPublicKey: author.pk }, signer: author };
+            },
+        },
+        {
+            name: 'a keeper says yes, for their enterprise, to the member\'s ask to help on its need (POST /api/treasury/:id/approve)',
+            role: 'is paid', words: PAYEE_CANT_TAKE_ON_ERROR,
+            setup: (m) => {
+                const keeper = member(`Kip${++keepers}`);
+                const ent = enterpriseKeptBy(keeper);
+                const need = createPost('need', 'misc', `Fix the gate (${keeper.callsign})`, 'An hour of work', hc(10), 'fixed', ent)!;
+                const tx = se.requestPost(need.id, m.pk);
+                return { method: 'POST', path: `/api/treasury/${ent}/approve`, body: { transactionId: tx.id }, signer: keeper };
+            },
+        },
+        {
+            name: 'an active buyer buys the member\'s offer in one step (POST /api/marketplace/posts/accept)',
+            role: 'is paid', words: PAYEE_CANT_TAKE_ON_ERROR,
+            setup: (m) => {
+                const buyer = member(`Bua${++buyers}`);
+                const postId = createPost('offer', 'misc', `Jam from ${m.callsign}`, 'A jar of jam', hc(10), 'fixed', m.pk)!.id;
+                return { method: 'POST', path: '/api/marketplace/posts/accept', body: { postId, buyerPublicKey: buyer.pk }, signer: buyer };
+            },
+        },
+        {
+            name: 'an active buyer pays now for the member\'s offer priced for each one (POST /api/marketplace/posts/pay-now)',
+            role: 'is paid', words: PAYEE_CANT_TAKE_ON_ERROR,
+            setup: (m) => {
+                const buyer = member(`Bua${++buyers}`);
+                return { method: 'POST', path: '/api/marketplace/posts/pay-now', body: { postId: eachOffer(m.pk, `Honey from ${m.callsign}`), hours: 1, itemOption: 'each', expect_c: hc(10) }, signer: buyer };
+            },
+        },
+        {
+            name: 'a keeper takes up the member\'s offer priced for each one for their enterprise (POST /api/treasury/:id/take-up)',
+            role: 'is paid', words: PAYEE_CANT_TAKE_ON_ERROR,
+            setup: (m) => {
+                const keeper = member(`Kip${++keepers}`);
+                const ent = enterpriseKeptBy(keeper);
+                return { method: 'POST', path: `/api/treasury/${ent}/take-up`, body: { postId: eachOffer(m.pk, `Eggs from ${m.callsign}`), hours: 1, itemOption: 'each', expect_c: hc(10) }, signer: keeper };
+            },
+        },
+        {
+            name: 'an active buyer starts a standing deal on the member\'s weekly offer, first week paid (POST /api/marketplace/posts/accept, standing)',
+            role: 'is paid', words: PAYEE_CANT_TAKE_ON_ERROR,
+            setup: (m) => {
+                const buyer = member(`Bua${++buyers}`);
+                const postId = createPost('offer', 'services', `Garden bed of ${m.callsign}`, 'A raised bed', hc(25), 'weekly', m.pk, undefined, undefined, undefined, true)!.id;
+                return { method: 'POST', path: '/api/marketplace/posts/accept', body: { postId, buyerPublicKey: buyer.pk, standing: authorise(buyer, postId, m.pk, 25) }, signer: buyer };
+            },
+        },
+        {
+            name: 'a need\'s author starts a standing deal with the member, who asked to help, first week paid (POST /api/marketplace/transactions/approve, standing)',
+            role: 'is paid', words: PAYEE_CANT_TAKE_ON_ERROR,
+            setup: (m) => {
+                const author = member(`Nell${++posters}`);
+                const need = createPost('need', 'services', `Weekly help for ${author.callsign}`, 'Two hours each week', hc(35), 'weekly', author.pk, undefined, undefined, undefined, true)!;
+                const tx = se.requestPost(need.id, m.pk, 1);
+                return {
+                    method: 'POST', path: '/api/marketplace/transactions/approve',
+                    body: { transactionId: tx.id, authorPublicKey: author.pk, standing: authorise(author, need.id, m.pk, 35) }, signer: author,
+                };
+            },
+        },
+    ];
+
     /**
      * MONEY_ROUTES entries that move nothing OUT of a member: each gives a pledge back to the member who made it, which a
      * paused member may still ask for (their credit, back to them).
@@ -336,6 +458,19 @@ async function main() {
         const moved = fingerprint() !== before;
         assert(a.status >= 200 && a.status < 300 && moved, `an active member: ${door.name} succeeds and moves something (${a.status}${a.status >= 300 ? ` ${JSON.stringify(a.body)}` : ''}${moved ? '' : ', nothing moved'})`);
     }
+    // The yes side, for an active member: each yes goes through and holds or pays Beans.
+    const ada = member('Ada');
+    completedTrade(friend.pk, ada.pk, 50);
+    const adaYes = YES_DOORS.map((d) => d.setup(ada));
+    se.reconcileLedgerFromDb();
+    for (const [i, door] of YES_DOORS.entries()) {
+        resetGatewayRateLimit();
+        const before = fingerprint();
+        const call = adaYes[i];
+        const a = await send(call.method, call.path, call.body, call.signer ?? ada);
+        const moved = fingerprint() !== before;
+        assert(a.status >= 200 && a.status < 300 && moved, `an active member (${door.role}): ${door.name} succeeds and moves something (${a.status}${a.status >= 300 ? ` ${JSON.stringify(a.body)}` : ''}${moved ? '' : ', nothing moved'})`);
+    }
 
     // ---- 2. A paused, a disabled and a suspended member: every door refuses, and nothing moves -------------------------
     const pia = member('Pia');
@@ -363,6 +498,7 @@ async function main() {
     for (const s of states) {
         completedTrade(friend.pk, s.m.pk, 50);
         const calls = DOORS.map((d) => d.setup(s.m));
+        const yesCalls = YES_DOORS.map((d) => d.setup(s.m));
         se.reconcileLedgerFromDb();
         s.set();
         const status = (db.prepare('SELECT status FROM members WHERE public_key = ?').get(s.m.pk) as { status: string }).status;
@@ -379,6 +515,20 @@ async function main() {
             // A refusal (4xx), never a server fault (5xx), which an app tries again.
             assert(a.status >= 400 && a.status < 500 && !moved,
                 `${s.m.callsign}, ${s.what}: ${door.name} is refused (${a.status}${a.status >= 500 ? ` ${JSON.stringify(a.body)}` : ''}) and nothing moves${moved ? ' (SOMETHING MOVED)' : ''}`);
+        }
+        // The yes side: no yes by them, and no yes holds or pays Beans for them (Marty, 5 Dec 2026). A member whose status
+        // is 'suspended' with their key good (Sue) is told why in plain words; the old key a re-key code holds (Rex) is too,
+        // when someone else's yes would pay it (its own signature is refused before any word of the deal).
+        const suspendedRow = status === 'suspended';
+        for (const [i, door] of YES_DOORS.entries()) {
+            resetGatewayRateLimit();
+            const before = fingerprint();
+            const call = yesCalls[i];
+            const a = await send(call.method, call.path, call.body, call.signer ?? s.m);
+            const moved = fingerprint() !== before;
+            const wordsDue = door.words && suspendedRow && (s.m === sue || door.role === 'is paid') ? door.words : null;
+            assert(a.status >= 400 && a.status < 500 && !moved && (!wordsDue || a.body?.error === wordsDue),
+                `${s.m.callsign}, ${s.what} (${door.role}): ${door.name} is refused (${a.status}${a.status >= 500 || (wordsDue && a.body?.error !== wordsDue) ? ` ${JSON.stringify(a.body)}` : ''})${wordsDue ? ` in the words "${wordsDue}"` : ''} and nothing moves${moved ? ' (SOMETHING MOVED)' : ''}`);
         }
         assert(se.getBalance(s.m.pk).balance_c === held, `${s.m.callsign} still holds every Bean they held (${held})`);
     }

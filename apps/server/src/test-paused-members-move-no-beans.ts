@@ -10,6 +10,14 @@
  * was refused, and on a need the author's yes held Beans for a suspended helper. A suspended member's ask is answered as the
  * one-step buy answers them: 400, "Account is suspended or disabled".
  *
+ * The yes side (Marty, 5 Dec 2026), YES_DOORS: every door that says yes to a deal and holds or pays Beans, with the member as
+ * the one who says yes (a seller's approve, a keeper's approve for an enterprise) or as the one the yes pays (a need's author's
+ * or a keeper's approve of the member's ask, the take-up of the member's Offer: one step, Pay now, an enterprise's, a standing
+ * deal's start). In every state each is refused and nothing moves; a suspended member's own yes is answered as their ask is,
+ * and a yes for a suspended member (or the old key a re-key code holds) "This member can’t take this on right now. No Beans
+ * have moved." Before, a suspended seller's yes, every yes to a helper on a need whatever their state, and every take-up of a
+ * suspended seller's Offer went through.
+ *
  * Boots the real server; every request goes over HTTPS through the real signature middleware.
  *
  * The table is the class, not a sample: every entry of routes/money-limits-gate.ts MONEY_ROUTES (the list of member
@@ -510,7 +518,7 @@ async function main() {
             const call = calls[i];
             const a = await send(call.method, call.path, call.body, call.signer ?? s.m);
             // Every door, the ask on an offer and on a need included (a suspended member's ask was answered 200 before
-            // Marty's rule of 5 Dec 2026: engine/escrow.ts requestPost assertMayAsk).
+            // Marty's rule of 5 Dec 2026: engine/escrow.ts requestPost assertNotSuspended).
             const moved = fingerprint() !== before;
             // A refusal (4xx), never a server fault (5xx), which an app tries again.
             assert(a.status >= 400 && a.status < 500 && !moved,

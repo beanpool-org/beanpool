@@ -364,8 +364,9 @@ function assertWeightGiven(priceType: PriceUnit, hours: number | undefined): voi
 }
 
 /**
- * A suspended member's ask (on an Offer or a Need): refused in the words the one-step buy, Pay now and a seller's yes give a
- * suspended member (state-engine assertMemberActive, at the hold), as the 400 they answer.
+ * A suspended member's ask (on an Offer or a Need), and their own yes to one (requestHoldChecks): refused in the words the
+ * one-step buy, Pay now and a seller's yes give a suspended buyer (state-engine assertMemberActive, at the hold), as the 400
+ * they answer.
  */
 export const SUSPENDED_ASK_ERROR = word('Account is suspended or disabled');
 

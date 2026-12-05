@@ -49,7 +49,7 @@ import { loadIdentity } from '../../utils/identity';
 import { getProfileStatus, acceptNeedsProfileLine } from '../../utils/profile-status';
 import { ReviewModal } from '../../components/ReviewModal';
 import { MyDealsSheet } from '../../components/MyDealsSheet';
-import { BillsTab } from '../../components/Bills';
+import { BillsGiftTab } from '../../components/BillsGift';
 import { askForPostPhotos } from '../../utils/post-photo';
 import { usePhotoFocusList } from '../../utils/use-photo-focus-list';
 import { PhotoFocusAdjust } from '../../components/PhotoFocusAdjust';
@@ -3053,7 +3053,7 @@ function PostDetailModal() {
                     identity={identity}
                     onClose={() => setShowDealsSheet(false)}
                     initialTab="pending"
-                    bills={identity && reader.node?.bills === true ? (leave) => <BillsTab me={identity.publicKey} leave={leave} /> : null}
+                    bills={identity && reader.node?.bills === true ? (leave) => <BillsGiftTab me={identity.publicKey} leave={leave} /> : null}
                 />
             )}
             

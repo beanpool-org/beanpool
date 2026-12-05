@@ -141,7 +141,8 @@ vi.mock('../blocklist', () => ({ getBlockedUsers: async () => [], BLOCKLIST_UPDA
 const forum = vi.hoisted(() => ({ links: [] as unknown[][] }));
 vi.mock('../forum', () => ({ linkForumTarget: vi.fn(async (...args: unknown[]) => { forum.links.push(args); }) }));
 // The node: each Post answered in turn from `posts` (an Error is a refusal), everything the form reads before it answered too.
-const net = vi.hoisted(() => ({ calls: [] as string[], posts: [] as unknown[], sent: [] as Record<string, unknown>[] }));
+// `balance`: the node's balance answer (refreshBalanceFromServer) the form reads when a Need waits aside; null: not read.
+const net = vi.hoisted(() => ({ calls: [] as string[], posts: [] as unknown[], sent: [] as Record<string, unknown>[], balance: null as unknown }));
 vi.mock('../db', async () => (await import('./net-spy-db')).dbStandIn(net.calls, (name, args) => {
     if (name === 'createPost') {
         net.sent.push(args[0] as Record<string, unknown>);
@@ -150,6 +151,7 @@ vi.mock('../db', async () => (await import('./net-spy-db')).dbStandIn(net.calls,
     }
     if (name === 'getMemberProfile') return Promise.resolve({ avatar_url: 'https://riverside.example/a.jpg' });
     if (name === 'getReachablePeers') return Promise.resolve([]);
+    if (name === 'refreshBalanceFromServer') return Promise.resolve(net.balance);
     return undefined;
 }));
 
@@ -178,6 +180,7 @@ beforeEach(() => {
     net.calls.length = 0;
     net.posts = [];
     net.sent = [];
+    net.balance = null;
     forum.links = [];
     params.now = {};
     nav.pushed.length = 0;
@@ -327,10 +330,11 @@ describe('the Need door\'s Offer, from a Need made from a forum topic', () => {
         expect(titleBox()?.value).toBe(NEED_TITLE);
         expect(wordsBox()?.value).toBe(NEED_WORDS);
         expect(byText('Post Need')).not.toBeNull();
-        // The thank-you for the Post that opened the gift; no "See my Offer" (the form stays on the Need).
+        // The thank-you for the Post that opened the gift, with "See my Offer" (the follow-up the FO3 and FO4 reviews named: it
+        // opens the Offer just posted, by its id; the next case taps it).
         expect(byId('gift-thanks-sheet')).not.toBeNull();
         expect(byId('gift-thanks-title')?.textContent).toBe('Thank you, Sam');
-        expect(byId('gift-thanks-see')).toBeNull();
+        expect(byId('gift-thanks-see')?.textContent).toBe('See my Offer');
         expect(kept(), 'nothing waits aside once the Need is back').toBeNull();
         await click(byId('gift-thanks-done'), 'Done');
 
@@ -341,6 +345,77 @@ describe('the Need door\'s Offer, from a Need made from a forum topic', () => {
         expect(need.title).toBe(NEED_TITLE);
         expect(need.photoFocus).toEqual([NEED_FOCUS]);
         expect(forum.links).toEqual([['t1', 'listing', need.id]]);
+    });
+});
+
+describe('"See my Offer" after an Offer posted from the Need door', () => {
+    it('opens the Offer just posted, by its id, over the form; the Need stays in the form (and its draft) to post when they come back', async () => {
+        await writeNeedFromTopic();
+        await toTheIdeasOffer();
+        await postTheOffer({ post: { id: 'offer-9' }, giftOpened: OPENED });
+        expect(titleBox()?.value).toBe(NEED_TITLE);
+        nav.pushed.length = 0;
+        await click(byId('gift-thanks-see'), 'See my Offer');
+        // The Offer's own page, by the id the node gave it, pushed over this form: no dismissAll, no Back, the form not reset.
+        expect(nav.pushed).toEqual([{ pathname: '/post/[id]', params: { id: 'offer-9' } }]);
+        expect(byId('gift-thanks-sheet')).toBeNull();
+        expect(titleBox()?.value, 'the Need is still in the form').toBe(NEED_TITLE);
+        expect(byText('Post Need')).not.toBeNull();
+        // Kept as the form's draft too, so it is the unfinished post if the form goes meanwhile.
+        expect(JSON.parse(store.map.get('beanpool_offer_draft')!)).toMatchObject({ postType: 'need', postTitle: NEED_TITLE });
+        // Back on the form, the Need posts as before, linked to its topic.
+        await click(byText('Post Need'), 'Post Need, again');
+        const need = net.sent.at(-1)!;
+        expect(need).toMatchObject({ type: 'need', title: NEED_TITLE });
+        expect(forum.links).toEqual([['t1', 'listing', need.id]]);
+    });
+});
+
+describe('a Need set aside that the node takes by now (an Offer posted elsewhere, or Beans that cover it)', () => {
+    for (const [why, balance] of [
+        ['an Offer of theirs counts by now (posted in a group or on the web): the balance answer\'s gift.open', { balance_c: 0, gift: { held_c: 10_000, open: true } }],
+        ['the Beans they hold cover its 5 Beans now', { balance_c: 500, gift: { held_c: 10_000, open: false } }],
+    ] as const) {
+        it(`${why}: Continue brings the Need straight back, not the Offer it was waiting for`, async () => {
+            await writeNeedFromTopic();
+            await toTheIdeasOffer();
+            await changeTheOffer();
+            await click(byLabel('Close'), 'Close');
+            net.balance = balance;
+            await reopen('need');
+            expect(net.calls).toContain('db.refreshBalanceFromServer');
+            expect(alerts.said).toContain('Unfinished post');
+            await pressAlert('Continue');
+            expect(titleBox()?.value).toBe(NEED_TITLE);
+            expect(wordsBox()?.value).toBe(NEED_WORDS);
+            expect(byText('Post Need')).not.toBeNull();
+            expect(kept(), 'it waits aside no longer').toBeNull();
+            await click(byText('Post Need'), 'Post Need');
+            const need = net.sent.at(-1)!;
+            expect(need).toMatchObject({ type: 'need', title: NEED_TITLE });
+            expect(need.photoFocus).toEqual([NEED_FOCUS]);
+            expect(forum.links).toEqual([['t1', 'listing', need.id]]);
+        });
+    }
+
+    it('the node still refuses it (no Offer counts, too few Beans held) or can\'t be read: the Offer first, as before', async () => {
+        for (const balance of [{ balance_c: 499, gift: { held_c: 10_000, open: false } }, null]) {
+            act(() => root.unmount());
+            root = createRoot(host);
+            store.map.delete(NEED_ASIDE_KEY);
+            store.map.delete('beanpool_offer_draft');
+            net.balance = null;
+            await writeNeedFromTopic();
+            await toTheIdeasOffer();
+            const ideaTitle = titleBox()!.value;
+            await changeTheOffer();
+            await click(byLabel('Close'), 'Close');
+            net.balance = balance;
+            await reopen('need');
+            await pressAlert('Continue');
+            expect(titleBox()?.value, JSON.stringify(balance)).toBe(ideaTitle);
+            expect(kept(), 'the Need waits on').not.toBeNull();
+        }
     });
 });
 

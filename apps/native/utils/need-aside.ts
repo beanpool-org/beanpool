@@ -8,8 +8,11 @@
  * forum topic keeps that topic, so the Need, never the Offer, is the one linked to it.
  *
  * One per phone, for the community it was written on (the draft's own rule): another community's open finds nothing here.
+ * Once the node would take the Need (an Offer of theirs counts by now, posted elsewhere, or the Beans they hold cover it:
+ * {@link needAsideComesBack}), it waits no longer: the form's Continue and a tool's Need door bring it back.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { isHundredths, parseHundredths } from '@beanpool/core';
 import type { NeedSeed } from './forum-need';
 
 export const NEED_ASIDE_KEY = 'beanpool_need_aside';
@@ -66,4 +69,41 @@ export async function readNeedAside(anchorUrl: string | null): Promise<NeedAside
 /** The Need is back in the form (or the member started fresh): nothing waits any more. */
 export async function dropNeedAside(): Promise<void> {
     try { await AsyncStorage.removeItem(NEED_ASIDE_KEY); } catch { /* best effort */ }
+}
+
+/**
+ * Whether the node would now take the Need set aside (its needCheck, apps/server/src/engine/credit-unlock.ts): an Offer of
+ * the member's counts by now (posted from a group's form, on the web, or here: the balance answer's `gift.open`, which is
+ * the node's sharedOffer whatever the gift), or the Beans they hold cover the Need's price (one unit's, as typed). Read from
+ * the node's own balance answer, never guessed: no answer, and the Need waits on as before.
+ */
+export function needAsideTakenNow(aside: NeedAside, read: unknown): boolean {
+    if (!read || typeof read !== 'object') return false;
+    const r = read as { gift?: unknown; balance_c?: unknown };
+    if (r.gift && typeof r.gift === 'object' && (r.gift as { open?: unknown }).open === true) return true;
+    if (!isHundredths(r.balance_c)) return false;
+    const price = parseHundredths(typeof aside.form.postCredits === 'string' ? aside.form.postCredits : '');
+    return r.balance_c >= Math.max(0, price.ok ? price.value : 0);
+}
+
+/** How long the form's open, or a tool's Need door, waits for the node's balance answer before the Need waits on as before. */
+export const NEED_ASIDE_READ_MS = 3_000;
+
+/**
+ * {@link needAsideTakenNow} from the node's balance answer for `publicKey`, read now (utils/db.ts refreshBalanceFromServer,
+ * loaded when asked so this file stays light for the tool doors). False when it can't be read within
+ * {@link NEED_ASIDE_READ_MS}: offline, the Need simply waits on.
+ */
+export async function needAsideComesBack(aside: NeedAside, publicKey: string | null | undefined): Promise<boolean> {
+    if (!publicKey) return false;
+    try {
+        const { refreshBalanceFromServer } = await import('./db');
+        const read = await Promise.race([
+            refreshBalanceFromServer(publicKey),
+            new Promise<null>((resolve) => setTimeout(() => resolve(null), NEED_ASIDE_READ_MS)),
+        ]);
+        return needAsideTakenNow(aside, read);
+    } catch {
+        return false;
+    }
 }

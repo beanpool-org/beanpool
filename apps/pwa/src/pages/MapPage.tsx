@@ -15,7 +15,7 @@ import { POST_TYPE_LINES, upperCase, feeOf, formatHundredths, parseHundredths } 
 import { photoFocusByPhoto, photoFocusForPhotos, storedPhotoFocus, type PhotoFocus } from '@beanpool/core';
 import { PhotoFocusDialog } from '../components/PhotoFocusDialog';
 import { cardObjectPosition, usePhotoFocusByPhoto } from '../lib/photo-focus';
-import { carryTotalToEach, perItemCreateFields, perItemFeeLine, perItemLines, priceUnitsOffered, type PerItemField, type PriceUnit } from '@beanpool/core';
+import { carryTotalToEach, isPriceUnit, perItemCreateFields, perItemFeeLine, perItemLines, priceUnitsOffered, type PerItemField, type PriceUnit } from '@beanpool/core';
 import { PerItemFields } from '../components/PerItemFields';
 import { CashAlsoNeededField, ListingReachField, RepeatableField } from '../components/ListingFormFields';
 import { useMyArea, useNearbyLimits } from '../lib/member-area';
@@ -75,6 +75,7 @@ import { AddressSearch } from '../components/AddressSearch';
 import { NewAccountCard } from '../components/NewAccountCard';
 import { nodeRefusal, PROBATION_LIMIT, type NodeRefusal } from '../lib/node-refusal';
 import { giftSheetFor, giftThanksFor } from '../lib/gift-moment';
+import { dropComposerPost, keepComposerPost, keptPostHasWords, readComposerPost, type KeptPost } from '../lib/composer-draft';
 import { composerVisitorNote, visitorsSeeListings } from '../lib/visitor-lobby';
 import { communityInfoOnce } from '../lib/visitor-lobby-gate';
 import { ShowOnGlobalTick, TakeQuestionsTick, showEventOnGlobal, useTakeQuestionsTick } from '../components/ShowOnGlobalRow';
@@ -468,6 +469,50 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     // Offer opens in it.
     const needAsideRef = useRef<{ need: NeedAside; offering: boolean } | null>(null);
     useEffect(() => { if (!showNewPost) needAsideRef.current = null; }, [showNewPost]);
+    // The unfinished Offer or Need kept in this browser (lib/composer-draft.ts; DESIGN-credit-unlock-offer-fable.md §2.6, the
+    // phone's draft the same): leaving the Map tab unmounts this page, so what was typed is put back as the page mounts,
+    // before a door's own draft or kind (the effects below) has its say, and the composer says "Unfinished post · Start
+    // fresh" over it (`resumed`) until it goes up, starts fresh or another post is put in its place.
+    const [resumed, setResumed] = useState(false);
+    const keptRead = useRef(false);
+    useEffect(() => {
+        if (keptRead.current || !identity?.publicKey) return;
+        keptRead.current = true;
+        const kept = readComposerPost(identity.publicKey);
+        if (!kept) return;
+        setNewPostType(kept.type);
+        setNewPostTitle(kept.title); setNewPostDescription(kept.description); setNewPostCategory(kept.category);
+        setNewPostTags(kept.tags); setNewPostFreeTags(kept.freeTags); setNewPostCredits(kept.credits);
+        setNewPostPriceType(isPriceUnit(kept.priceType) ? kept.priceType : 'fixed');
+        setNewPostRepeatable(kept.repeatable); setNewPostCashAlsoNeeded(kept.cashAlsoNeeded);
+        setNewPostPhotos(kept.photos); resetNewPostFocus(kept.photos, kept.focus);
+        setResumed(true);
+    }, [identity?.publicKey]);
+    // Kept as it is written: an Offer or a Need in the composer, never an event or a poll, an edit or a copy. Written after a
+    // short pause (a list of photos is not written on every key), and at once if the page goes first (leaving the Map tab).
+    const keptPending = useRef<{ author: string; post: KeptPost } | null>(null);
+    const keptFocus = JSON.stringify(newPostFocus.forPhotos(newPostPhotos) ?? null);
+    useEffect(() => {
+        const author = identity?.publicKey;
+        if (!showNewPost || !author || eventEdit || eventIsCopy || (newPostType !== 'offer' && newPostType !== 'need')) return;
+        const post: KeptPost = {
+            type: newPostType, title: newPostTitle, description: newPostDescription, category: newPostCategory, tags: newPostTags,
+            freeTags: newPostFreeTags, credits: newPostCredits, priceType: newPostPriceType, repeatable: newPostRepeatable,
+            cashAlsoNeeded: newPostCashAlsoNeeded, photos: newPostPhotos, focus: JSON.parse(keptFocus),
+        };
+        if (!keptPostHasWords(post)) return;
+        keptPending.current = { author, post };
+        const timer = setTimeout(() => { keptPending.current = null; keepComposerPost(author, post); }, 300);
+        return () => clearTimeout(timer);
+    }, [showNewPost, identity?.publicKey, eventEdit, eventIsCopy, newPostType, newPostTitle, newPostDescription, newPostCategory, newPostTags,
+        newPostFreeTags, newPostCredits, newPostPriceType, newPostRepeatable, newPostCashAlsoNeeded, newPostPhotos, keptFocus]);
+    useEffect(() => () => { const p = keptPending.current; if (p) keepComposerPost(p.author, p.post); }, []);
+    /** The post went up, or the member started fresh: nothing kept, nothing waiting to be written. */
+    function letKeptPostGo() {
+        keptPending.current = null;
+        dropComposerPost();
+        setResumed(false);
+    }
     const [posting, setPosting] = useState(false);
     // The node refused the post for a new account's limit or a moderation pause (G3): its own words, shown in the
     // form above the button, and the limits card for a limit. Cleared when the form closes.
@@ -705,6 +750,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     useEffect(() => {
         if (!openDraft) return;
         onDraftOpened?.();
+        setResumed(false);
         draftTopicRef.current = openDraft.forumTopicId ?? null;
         // An idea at the Need door (§2.7): the Offer is written here with the Need set aside, on the member's own pin.
         const aside = needAsideRef.current;
@@ -1561,6 +1607,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 if (linked) afterPost = () => onNavigate?.('forum-topic', fromTopic);
             }
             setAlsoOnGlobal(false);
+            letKeptPostGo();
             const aside = needAsideRef.current;
             needAsideRef.current = null;
             const needBack = aside?.offering && newPostType === 'offer' ? aside.need : null;
@@ -1595,9 +1642,10 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             refreshPosts();
             if (needBack) {
                 // An Offer posted from the Need door's ideas (§2.7): back to the Need as it was typed, the composer still open.
-                // The thank-you names no Offer here, so its "See my Offer" closes onto the Need rather than lose it (FO3 the same).
+                // The thank-you names the Offer just made: "See my Offer" opens it, and the Need, kept as it is put back here
+                // (lib/composer-draft.ts), is in the composer again with "Unfinished post" when the member comes back to post it.
                 putNeedBack(needBack);
-                giftThanksFor({ giftOpened: made?.giftOpened });
+                giftThanksFor(made);
             } else {
                 setShowNewPost(false);
                 if (afterPost) afterPost();
@@ -2905,6 +2953,16 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                         ✕
                     </button>
                 </div>
+
+                {/* A post started earlier and kept in this browser (lib/composer-draft.ts), back in the form: the phone's
+                    "Unfinished post" with its Start fresh, which empties the form and lets the kept post go. */}
+                {resumed && !eventEdit && !eventIsCopy && (newPostType === 'offer' || newPostType === 'need') && (
+                    <div data-testid="composer-resumed" className="flex flex-wrap items-center justify-between gap-2 mb-3 px-3 py-1 rounded-xl border border-border-primary bg-bg-card min-w-0">
+                        <span className="text-sm font-bold text-text-primary break-words min-w-0">{t('Unfinished post')}</span>
+                        <button type="button" onClick={() => { letKeptPostGo(); needAsideRef.current = null; blankOverNeed(); setNewPostPhotoHint(null); }}
+                            className="min-h-[44px] px-2 shrink-0 bg-transparent border-none cursor-pointer text-sm font-bold text-link underline">{t('Start fresh')}</button>
+                    </div>
+                )}
 
                 {/* Editing: the type, the audience and the host are what the event IS, and the node keeps them —
                     say so once instead of showing controls that would do nothing. */}

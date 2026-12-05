@@ -18,7 +18,8 @@ import {
 } from '@beanpool/core';
 import { declineBill, getBalance, getBills, payBill, reportBill, withdrawBill } from '../lib/api';
 import { blockUser } from '../lib/blocklist';
-import { giftContext, giftSheetFor, showGiftMoment } from '../lib/gift-moment';
+import { giftContext, giftSheetFor, noteGiftContext, showGiftMoment } from '../lib/gift-moment';
+import { homeCacheKey, readCachedHome } from '../lib/home-cache';
 import { ReportModal } from './ReportModal';
 
 const day = (iso: string) => formatDate(new Date(iso), 'day-month');
@@ -179,7 +180,21 @@ export function BillSheet({ bill, me, onDone, onRefused, onClose, onMessage, onO
         return () => { alive = false; };
     }, [me, readNo]);
 
-    // Who gave the credit that waits, as Home's answer names them (lib/gift-moment.ts): the bill's line says their name.
+    // Who gave the credit that waits, as Home's answer names them (lib/gift-moment.ts): the bill's line says their name. Opened
+    // before Home has drawn in this visit (a bell, a push, a link), Home's last answer kept in this browser names them
+    // (lib/home-cache.ts), as the phone's kept Home answer does.
+    const [, setHomeGiftRead] = useState(false);
+    useEffect(() => {
+        if (giftContext().gift) return;
+        let alive = true;
+        void readCachedHome(homeCacheKey(me)).then((kept) => {
+            const known = kept?.answer?.me?.gift;
+            if (!alive || !known || giftContext().gift) return;
+            noteGiftContext({ gift: known });
+            setHomeGiftRead(true);
+        }, () => undefined);
+        return () => { alive = false; };
+    }, [me]);
     const gift = giftContext();
     const s = billPaySheet(bill, me, balance, Date.now(), day, { gift: gift.gift, community: gift.community });
     if (!s) return null;

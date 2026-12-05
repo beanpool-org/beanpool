@@ -3088,7 +3088,6 @@ export async function refreshBalanceFromServer(pubkey: string): Promise<NodeBala
                 avgRating: balData.avgRating ?? 0,
                 reviewCount: balData.reviewCount ?? 0,
                 trustStats: balData.trustStats ?? null,
-                isBlockedFromTrading: !!balData.isBlockedFromTrading,
                 canOperate: !!balData.canOperate,
                 keeperOf: Array.isArray(balData.keeperOf) ? balData.keeperOf : [],
                 isTreasury: !!balData.isTreasury,
@@ -3140,7 +3139,6 @@ export async function getBalance(pubkey: string) {
     let qualifiedValue_c = 0;
     let avgRating = 0;
     let reviewCount = 0;
-    let isBlockedFromTrading = false;
     let canOperate = false;    // this member keeps SOMETHING — shows the keeper layer at all
     let keeperOf: string[] = []; // #106: the specific enterprises they may drive — gate per-card on this
     let isTreasury = false;    // this account IS a community treasury, not a person
@@ -3176,7 +3174,6 @@ export async function getBalance(pubkey: string) {
             avgRating = parsed.avgRating ?? 0;
             reviewCount = parsed.reviewCount ?? 0;
             trustStats = parsed.trustStats ?? null;
-            isBlockedFromTrading = !!parsed.isBlockedFromTrading;
             canOperate = !!parsed.canOperate;
             keeperOf = Array.isArray(parsed.keeperOf) ? parsed.keeperOf : [];
             isTreasury = !!parsed.isTreasury;
@@ -3207,7 +3204,6 @@ export async function getBalance(pubkey: string) {
         reviewCount,
         trustStats,
         commons_c: hundredthsOrNull(commons?.balance_c) ?? 0,
-        isBlockedFromTrading,
         canOperate,
         keeperOf,
         isTreasury,

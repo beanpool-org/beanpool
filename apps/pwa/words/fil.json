@@ -4851,5 +4851,8 @@
   "Next ({n} of {count})": "Susunod ({n} ng {count})",
   "Posting here needs a photo you choose.": "Para makapag-post dito, kailangan mo ng larawang ikaw mismo ang pumili.",
   "Unfinished post": "Hindi natapos na post",
-  "Start fresh": "Magsimula ng bago"
+  "Start fresh": "Magsimula ng bago",
+  "Replace your unfinished post?": "Palitan ang iyong hindi natapos na post?",
+  "You have an unfinished post on the map. Going on replaces it.": "Mayroon kang hindi natapos na post sa mapa. Ang pagpapatuloy ay magpapalit dito.",
+  "Go on": "Magpatuloy"
 }

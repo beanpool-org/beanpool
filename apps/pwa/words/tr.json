@@ -4851,5 +4851,8 @@
   "Next ({n} of {count})": "İleri ({n} / {count})",
   "Posting here needs a photo you choose.": "Burada paylaşım yapmak için kendi seçtiğiniz bir fotoğrafa ihtiyacınız var.",
   "Unfinished post": "Tamamlanmamış gönderi",
-  "Start fresh": "Baştan başla"
+  "Start fresh": "Baştan başla",
+  "Replace your unfinished post?": "Yarım kalan ilanın değiştirilsin mi?",
+  "You have an unfinished post on the map. Going on replaces it.": "Haritada yarım kalmış bir ilanın var. Devam etmek bunun yerine geçer.",
+  "Go on": "Devam et"
 }

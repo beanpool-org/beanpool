@@ -5199,5 +5199,8 @@
   "Next ({n} of {count})": "Далее ({n} из {count})",
   "Posting here needs a photo you choose.": "Чтобы публиковать здесь, нужно фото, которое вы выберете сами.",
   "Unfinished post": "Неоконченная публикация",
-  "Start fresh": "Начать заново"
+  "Start fresh": "Начать заново",
+  "Replace your unfinished post?": "Заменить неоконченную публикацию?",
+  "You have an unfinished post on the map. Going on replaces it.": "У вас есть неоконченная публикация на карте. Продолжение заменит её.",
+  "Go on": "Продолжить"
 }

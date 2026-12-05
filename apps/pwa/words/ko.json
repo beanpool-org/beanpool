@@ -4677,5 +4677,8 @@
   "Next ({n} of {count})": "다음 ({n}/{count})",
   "Posting here needs a photo you choose.": "여기에 글을 올리려면 직접 고른 사진이 필요해요.",
   "Unfinished post": "작성 중인 게시물",
-  "Start fresh": "새로 작성"
+  "Start fresh": "새로 작성",
+  "Replace your unfinished post?": "작성 중인 게시글을 바꿀까요?",
+  "You have an unfinished post on the map. Going on replaces it.": "지도에 작성 중인 게시글이 있어요. 계속 진행하면 기존 글이 바뀌어요.",
+  "Go on": "계속 진행"
 }

@@ -4859,5 +4859,8 @@
   "Next ({n} of {count})": "بعدی ({n} از {count})",
   "Posting here needs a photo you choose.": "برای ارسال پست در اینجا به عکسی نیاز دارید که خودتان انتخاب کنید.",
   "Unfinished post": "پست ناتمام",
-  "Start fresh": "شروع از نو"
+  "Start fresh": "شروع از نو",
+  "Replace your unfinished post?": "پست ناتمام شما جایگزین شود؟",
+  "You have an unfinished post on the map. Going on replaces it.": "شما یک پست ناتمام روی نقشه دارید. ادامه دادن، آن را جایگزین می‌کند.",
+  "Go on": "ادامه"
 }

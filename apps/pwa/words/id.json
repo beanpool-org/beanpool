@@ -4677,5 +4677,8 @@
   "Next ({n} of {count})": "Berikutnya ({n} dari {count})",
   "Posting here needs a photo you choose.": "Untuk memposting di sini, kamu butuh foto yang kamu pilih sendiri.",
   "Unfinished post": "Postingan belum selesai",
-  "Start fresh": "Mulai baru"
+  "Start fresh": "Mulai baru",
+  "Replace your unfinished post?": "Ganti postinganmu yang belum selesai?",
+  "You have an unfinished post on the map. Going on replaces it.": "Kamu memiliki postingan yang belum selesai di peta. Melanjutkan akan menggantikannya.",
+  "Go on": "Lanjutkan"
 }

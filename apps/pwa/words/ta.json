@@ -4851,5 +4851,8 @@
   "Next ({n} of {count})": "அடுத்து ({n} / {count})",
   "Posting here needs a photo you choose.": "இங்கே இடுகையிட நீங்களே தேர்ந்தெடுத்த புகைப்படம் தேவை.",
   "Unfinished post": "முடிக்கப்படாத இடுகை",
-  "Start fresh": "புதிதாகத் தொடங்கு"
+  "Start fresh": "புதிதாகத் தொடங்கு",
+  "Replace your unfinished post?": "உங்கள் முடிக்கப்படாத பதிவை மாற்றவா?",
+  "You have an unfinished post on the map. Going on replaces it.": "வரைபடத்தில் உங்களிடம் முடிக்கப்படாத ஒரு பதிவு உள்ளது. தொடர்ந்தால் அது மாற்றப்படும்.",
+  "Go on": "தொடரவும்"
 }

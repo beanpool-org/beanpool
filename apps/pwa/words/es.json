@@ -4852,5 +4852,8 @@
   "Next ({n} of {count})": "Siguiente ({n} de {count})",
   "Posting here needs a photo you choose.": "Para publicar aquí necesitas una foto que elijas tú.",
   "Unfinished post": "Publicación sin terminar",
-  "Start fresh": "Empezar de nuevo"
+  "Start fresh": "Empezar de nuevo",
+  "Replace your unfinished post?": "¿Reemplazar tu publicación sin terminar?",
+  "You have an unfinished post on the map. Going on replaces it.": "Tienes una publicación sin terminar en el mapa. Continuar la reemplazará.",
+  "Go on": "Continuar"
 }

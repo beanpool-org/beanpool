@@ -3339,6 +3339,10 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             await act(async () => { fireEvent.click(within(screen.getByRole('dialog', { name: 'What could you offer?' })).getByText('An hour in the garden')); });
             const again = await screen.findByTestId('map-new-post-panel');
             await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+            // The Need typed and left is the member's unfinished post: the idea asks before it takes its place, as the phone's does.
+            expect(within(again).getByPlaceholderText('What do you need/offer?')).toHaveValue('Help moving a couch');
+            await act(async () => { fireEvent.click(within(again).getByRole('button', { name: 'Go on' })); });
+            expect(within(again).getByPlaceholderText('What do you need/offer?')).toHaveValue('An hour in the garden');
             await act(async () => { fireEvent.click(within(again).getByRole('button', { name: /Drop a pin/ })); });
             const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
             const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
@@ -3428,6 +3432,67 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             expect(create.mock.calls[0][0]).toEqual(expect.objectContaining({ type: 'offer', title: 'Spare jars', description: 'A box of them', price_c: 300 }));
             await act(async () => { await new Promise(r => setTimeout(r, 350)); });
             expect(localStorage.getItem('beanpool_composer_draft')).toBeNull();
+        });
+
+        it('every word and photo taken out: nothing is kept, and nothing comes back', async () => {
+            const { view } = await startAnOffer();
+            const panel = view.getByTestId('map-new-post-panel');
+            await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+            expect(localStorage.getItem('beanpool_composer_draft')).not.toBeNull();
+            fireEvent.change(within(panel).getByPlaceholderText('What do you need/offer?'), { target: { value: '' } });
+            fireEvent.change(within(panel).getByPlaceholderText('Describe what you need/offer...'), { target: { value: '' } });
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Remove photo' })); });
+            expect(localStorage.getItem('beanpool_composer_draft')).toBeNull();
+            view.unmount();
+            const { panel: back } = await comeBack();
+            expect(within(back).queryByTestId('composer-resumed')).toBeNull();
+            expect(within(back).getByPlaceholderText('What do you need/offer?')).toHaveValue('');
+        });
+
+        // The phone's doors ask before a tool's or an idea's draft takes the place of an unfinished post (apps/native/tools/
+        // doors.ts replaceUnfinishedPost), and an idea's draft the member has not changed gives way without asking.
+        it('a door\'s draft over the kept post asks first: Cancel keeps the post, Go on puts the draft in; a draft left as it came gives way to the next', async () => {
+            const { view } = await startAnOffer();
+            view.unmount();
+            const idea = (title: string) => ({ type: 'offer' as const, title, description: 'An idea', category: null, credits: null, priceType: null, repeatable: false, cashAlsoNeeded: false });
+            const open = async (title: string) => {
+                let v: ReturnType<typeof render> | undefined;
+                await act(async () => { v = render(<MapPage identity={mockIdentity} openDraft={idea(title)} onNavigate={vi.fn()} />); });
+                const panel = await v!.findByTestId('map-new-post-panel');
+                await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+                return { v: v!, panel };
+            };
+            // Cancel: the member's own post stays, as it was, under "Unfinished post".
+            let { v, panel } = await open('A lift into town');
+            expect(within(panel).getByTestId('composer-replace-ask')).toHaveTextContent('Replace your unfinished post?');
+            expect(within(panel).getByTestId('composer-replace-ask')).toHaveTextContent('You have an unfinished post on the map. Going on replaces it.');
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Spare jars');
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Cancel' })); });
+            expect(within(panel).queryByTestId('composer-replace-ask')).toBeNull();
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Spare jars');
+            expect(within(panel).getByTestId('composer-resumed')).toBeInTheDocument();
+            v.unmount();
+            // Go on: the idea's draft in its place, kept now as the door put it.
+            ({ v, panel } = await open('A lift into town'));
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Go on' })); });
+            await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+            expect(within(panel).queryByTestId('composer-replace-ask')).toBeNull();
+            expect(within(panel).queryByTestId('composer-resumed')).toBeNull();
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('A lift into town');
+            expect(JSON.parse(localStorage.getItem('beanpool_composer_draft')!).post).toMatchObject({ title: 'A lift into town', door: true });
+            v.unmount();
+            // Untouched, it gives way to the next idea without asking.
+            ({ v, panel } = await open('Help with the garden'));
+            expect(within(panel).queryByTestId('composer-replace-ask')).toBeNull();
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Help with the garden');
+            // Once the member changes it, it is theirs: the next door asks again.
+            fireEvent.change(within(panel).getByPlaceholderText('Describe what you need/offer...'), { target: { value: 'Weeding, Saturdays' } });
+            await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+            expect(JSON.parse(localStorage.getItem('beanpool_composer_draft')!).post).toMatchObject({ title: 'Help with the garden', door: false });
+            v.unmount();
+            ({ panel } = await open('A lift into town'));
+            expect(within(panel).getByTestId('composer-replace-ask')).toBeInTheDocument();
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Help with the garden');
         });
     });
 
@@ -3949,6 +4014,8 @@ describe("a tool's draft in the composer (openDraft, DESIGN-tool-template-fable.
 
         await act(async () => { view!.rerender(<MapPage identity={mockIdentity} openNewPost openDraft={{ ...draft, title: 'Tomato seed' }} />); });
         const next = await view!.findByTestId('map-new-post-panel');
+        // The tag made the first draft the member's own: the next door asks before it takes its place, as the phone's does.
+        await act(async () => { fireEvent.click(within(next).getByRole('button', { name: 'Go on' })); });
         expect(within(next).getByPlaceholderText('What do you need/offer?')).toHaveValue('Tomato seed');
         expect(within(next).queryByRole('button', { name: 'Remove Lemon' })).toBeNull();
     });

@@ -4851,5 +4851,8 @@
   "Next ({n} of {count})": "Επόμενο ({n} από {count})",
   "Posting here needs a photo you choose.": "Για να δημοσιεύσεις εδώ, χρειάζεσαι μια φωτογραφία που θα διαλέξεις εσύ.",
   "Unfinished post": "Ημιτελής ανάρτηση",
-  "Start fresh": "Έναρξη από την αρχή"
+  "Start fresh": "Έναρξη από την αρχή",
+  "Replace your unfinished post?": "Αντικατάσταση της ημιτελούς δημοσίευσής σου;",
+  "You have an unfinished post on the map. Going on replaces it.": "Έχεις μια ημιτελή δημοσίευση στον χάρτη. Αν συνεχίσεις, θα αντικατασταθεί.",
+  "Go on": "Συνέχεια"
 }

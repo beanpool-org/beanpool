@@ -5199,5 +5199,8 @@
   "Next ({n} of {count})": "Далі ({n} із {count})",
   "Posting here needs a photo you choose.": "Щоб публікувати тут, потрібне фото, яке ви оберете самі.",
   "Unfinished post": "Незавершений допис",
-  "Start fresh": "Почати спочатку"
+  "Start fresh": "Почати спочатку",
+  "Replace your unfinished post?": "Замінити незавершене оголошення?",
+  "You have an unfinished post on the map. Going on replaces it.": "У вас є незавершене оголошення на карті. Продовження замінить його.",
+  "Go on": "Продовжити"
 }

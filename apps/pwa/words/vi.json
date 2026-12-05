@@ -4677,5 +4677,8 @@
   "Next ({n} of {count})": "Tiếp ({n}/{count})",
   "Posting here needs a photo you choose.": "Để đăng bài ở đây, bạn cần một ảnh do chính bạn chọn.",
   "Unfinished post": "Bài đăng chưa xong",
-  "Start fresh": "Bắt đầu lại"
+  "Start fresh": "Bắt đầu lại",
+  "Replace your unfinished post?": "Thay thế bài đăng chưa hoàn thành của bạn?",
+  "You have an unfinished post on the map. Going on replaces it.": "Bạn có một bài đăng chưa hoàn thành trên bản đồ. Tiếp tục sẽ thay thế bài đăng đó.",
+  "Go on": "Tiếp tục"
 }

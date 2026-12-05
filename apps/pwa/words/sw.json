@@ -4859,5 +4859,8 @@
   "Next ({n} of {count})": "Ifuatayo ({n} kati ya {count})",
   "Posting here needs a photo you choose.": "Ili kuchapisha hapa, unahitaji picha utakayochagua mwenyewe.",
   "Unfinished post": "Chapisho ambalo halijakamilika",
-  "Start fresh": "Anza upya"
+  "Start fresh": "Anza upya",
+  "Replace your unfinished post?": "Badilisha tangazo lako ambalo halijakamilika?",
+  "You have an unfinished post on the map. Going on replaces it.": "Una tangazo ambalo halijakamilika kwenye ramani. Kuendelea kutalibadilisha.",
+  "Go on": "Endelea"
 }

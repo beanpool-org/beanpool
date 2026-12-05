@@ -27,6 +27,11 @@ export interface KeptPost {
     cashAlsoNeeded: boolean;
     photos: string[];
     focus: unknown;
+    /**
+     * Still as a door put it (a tool's or an idea's draft), not changed by the member since: another door replaces it without
+     * asking, as the phone's idea door does over its own untouched draft (apps/native/tools/doors.ts unopenedStarterDraft).
+     */
+    door: boolean;
 }
 
 /** The community and account a kept post belongs to. */
@@ -36,6 +41,11 @@ function here(author: string): string {
 }
 
 const strings = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []);
+
+/** What the member could change of a post, in one string: the same post written twice reads the same (its focus aside). */
+export function keptPostPrint(p: Omit<KeptPost, 'door' | 'focus'>): string {
+    return JSON.stringify([p.type, p.title, p.description, p.category, p.tags, p.freeTags, p.credits, p.priceType, p.repeatable, p.cashAlsoNeeded, p.photos]);
+}
 
 /** Whether a post holds anything worth keeping: a title, words or a photo (the phone's isRestorableDraft). */
 export function keptPostHasWords(p: Pick<KeptPost, 'title' | 'description' | 'photos'>): boolean {
@@ -71,6 +81,7 @@ export function readComposerPost(author: string): KeptPost | null {
             cashAlsoNeeded: p.cashAlsoNeeded === true,
             photos: strings(p.photos).slice(0, 5),
             focus: p.focus ?? null,
+            door: p.door === true,
         };
         return keptPostHasWords(post) ? post : null;
     } catch {
@@ -78,7 +89,16 @@ export function readComposerPost(author: string): KeptPost | null {
     }
 }
 
-/** The post went up, or the member started fresh: nothing is kept any more. */
-export function dropComposerPost(): void {
-    try { localStorage.removeItem(COMPOSER_DRAFT_KEY); } catch { /* best effort */ }
+/**
+ * The post went up, the member started fresh or took every word out: nothing is kept any more. With `author`, only a post
+ * kept for this community and that account goes; another's stays for them.
+ */
+export function dropComposerPost(author?: string): void {
+    try {
+        if (author !== undefined) {
+            const kept = JSON.parse(localStorage.getItem(COMPOSER_DRAFT_KEY) ?? 'null') as { here?: unknown } | null;
+            if (kept?.here !== here(author)) return;
+        }
+        localStorage.removeItem(COMPOSER_DRAFT_KEY);
+    } catch { /* best effort */ }
 }

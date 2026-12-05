@@ -69,7 +69,7 @@ beforeEach(() => {
 afterEach(() => { act(() => root.unmount()); host.remove(); });
 
 async function draw(leave = vi.fn()) {
-    await act(async () => { root.render(createElement(BillsGiftTab, { me: KIM, leave })); });
+    await act(async () => { root.render(createElement(BillsGiftTab, { me: KIM, leave }) as unknown as Parameters<Root['render']>[0]); });
     await settle();
     return leave;
 }

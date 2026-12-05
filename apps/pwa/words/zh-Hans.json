@@ -4677,5 +4677,8 @@
   "Next ({n} of {count})": "下一张 ({n}/{count})",
   "Posting here needs a photo you choose.": "在这里发布需要一张你自己选的照片。",
   "Unfinished post": "未完成的发布",
-  "Start fresh": "重新开始"
+  "Start fresh": "重新开始",
+  "Replace your unfinished post?": "替换未完成的发布？",
+  "You have an unfinished post on the map. Going on replaces it.": "你在地图上有一条未完成的发布。继续操作将会替换它。",
+  "Go on": "继续"
 }

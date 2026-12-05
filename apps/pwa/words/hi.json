@@ -4859,5 +4859,8 @@
   "Next ({n} of {count})": "आगे ({count} में से {n})",
   "Posting here needs a photo you choose.": "यहाँ पोस्ट करने के लिए आपको अपनी चुनी हुई फ़ोटो की आवश्यकता है।",
   "Unfinished post": "अधूरी पोस्ट",
-  "Start fresh": "नए सिरे से शुरू करें"
+  "Start fresh": "नए सिरे से शुरू करें",
+  "Replace your unfinished post?": "क्या अपनी अधूरी पोस्ट को बदलें?",
+  "You have an unfinished post on the map. Going on replaces it.": "नक्शे पर आपकी एक अधूरी पोस्ट है। आगे बढ़ने पर यह बदल जाएगी।",
+  "Go on": "आगे बढ़ें"
 }

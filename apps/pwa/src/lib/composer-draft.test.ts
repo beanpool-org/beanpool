@@ -9,13 +9,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const node = vi.hoisted(() => ({ url: 'https://riverside.example' }));
 vi.mock('./api', () => ({ getNodeApiUrl: () => node.url }));
 
-import { COMPOSER_DRAFT_KEY, dropComposerPost, keepComposerPost, keptPostHasWords, readComposerPost, type KeptPost } from './composer-draft';
+import { COMPOSER_DRAFT_KEY, dropComposerPost, keepComposerPost, keptPostHasWords, keptPostPrint, readComposerPost, type KeptPost } from './composer-draft';
 
 const KIM = 'b'.repeat(64);
 const ROB = 'a'.repeat(64);
 const post = (over: Partial<KeptPost> = {}): KeptPost => ({
     type: 'offer', title: 'Fresh eggs', description: 'A dozen a week', category: 'food', tags: ['eggs'], freeTags: ['free-range'],
-    credits: '5', priceType: 'fixed', repeatable: true, cashAlsoNeeded: false, photos: ['data:image/jpeg;base64,AAA'], focus: { x: 0.5, y: 0.4 },
+    credits: '5', priceType: 'fixed', repeatable: true, cashAlsoNeeded: false, photos: ['data:image/jpeg;base64,AAA'], focus: { x: 0.5, y: 0.4 }, door: false,
     ...over,
 });
 
@@ -79,14 +79,35 @@ describe('the unfinished post kept in this browser', () => {
         }));
         expect(readComposerPost(KIM)).toEqual({
             type: 'need', title: 'Eggs', description: '', category: 'general', tags: ['a'], freeTags: [], credits: '', priceType: 'fixed',
-            repeatable: false, cashAlsoNeeded: false, photos: ['p1', 'p2', 'p3', 'p4', 'p5'], focus: null,
+            repeatable: false, cashAlsoNeeded: false, photos: ['p1', 'p2', 'p3', 'p4', 'p5'], focus: null, door: false,
         });
+    });
+
+    it('a door\'s untouched draft is known as one; its print changes with anything the member could change, never with its focus', () => {
+        keepComposerPost(KIM, post({ door: true }));
+        expect(readComposerPost(KIM)?.door).toBe(true);
+        const print = keptPostPrint(post());
+        expect(keptPostPrint(post({ focus: { x: 0.1, y: 0.9 } }))).toBe(print);
+        const changes: Partial<KeptPost>[] = [
+            { type: 'need' }, { title: 'Eggs' }, { description: 'Two dozen' }, { category: 'home' }, { tags: [] }, { freeTags: [] },
+            { credits: '6' }, { priceType: 'hour' }, { repeatable: false }, { cashAlsoNeeded: true }, { photos: [] },
+        ];
+        for (const change of changes) expect(keptPostPrint(post(change)), JSON.stringify(change)).not.toBe(print);
     });
 
     it('went up, or Start fresh: nothing is kept', () => {
         keepComposerPost(KIM, post());
         dropComposerPost();
         expect(localStorage.getItem(COMPOSER_DRAFT_KEY)).toBeNull();
+        expect(readComposerPost(KIM)).toBeNull();
+        // An emptied form lets only its own account's post go (pages/MapPage.tsx): another's, or another community's, stays.
+        keepComposerPost(KIM, post());
+        dropComposerPost(ROB);
+        node.url = 'https://hilltop.example';
+        dropComposerPost(KIM);
+        node.url = 'https://riverside.example';
+        expect(readComposerPost(KIM)).toEqual(post());
+        dropComposerPost(KIM);
         expect(readComposerPost(KIM)).toBeNull();
     });
 });

@@ -13,7 +13,7 @@ vi.mock('@react-native-async-storage/async-storage', () => ({
     },
 }));
 
-import { NEED_ASIDE_KEY, dropNeedAside, keepNeedAside, needAsideFrom, readNeedAside, type NeedAside } from '../need-aside';
+import { NEED_ASIDE_KEY, dropNeedAside, keepNeedAside, needAsideFrom, needAsideTakenNow, readNeedAside, type NeedAside } from '../need-aside';
 
 const NODE = 'https://riverside.example';
 const NEED: NeedAside = {
@@ -60,5 +60,27 @@ describe('the Need set aside, kept and read back', () => {
         expect(back).toEqual({ form: NEED.form, focus: null, seed: null });
         const noWords = needAsideFrom(JSON.stringify({ anchorUrl: NODE, form: NEED.form, focus: null, seed: { topicId: 't1', title: 'a' } }), NODE);
         expect(noWords?.seed).toBeNull();
+    });
+});
+
+describe('whether the node takes the Need set aside by now (its needCheck, read from the balance answer)', () => {
+    // The follow-up the FO3 review named: an Offer posted elsewhere (a group's form, the web) or Beans paid to them make the
+    // Need go through, so it waits no longer. Only the node's own answer says so; no answer, and the Need waits on.
+    const priced = (credits: unknown): NeedAside => ({ ...NEED, form: { ...NEED.form, postCredits: credits } });
+    const cases: Array<[string, NeedAside, unknown, boolean]> = [
+        ['an Offer of theirs counts (gift.open), no Beans', priced('5'), { balance_c: 0, gift: { held_c: 10_000, open: true } }, true],
+        ['an Offer counts with no gift held at all', priced('5'), { balance_c: 0, gift: { held_c: 0, open: true } }, true],
+        ['Beans held cover the price exactly', priced('5'), { balance_c: 500, gift: { held_c: 10_000, open: false } }, true],
+        ['Beans held cover a price in hundredths', priced('2.5'), { balance_c: 250, gift: { held_c: 0, open: false } }, true],
+        ['one hundredth short', priced('5'), { balance_c: 499, gift: { held_c: 10_000, open: false } }, false],
+        ['no price typed: a Need of 0, covered by holding 0', priced(''), { balance_c: 0, gift: { held_c: 10_000, open: false } }, true],
+        ['below zero, a Need of 0: not covered', priced(''), { balance_c: -100, gift: { held_c: 10_000, open: false } }, false],
+        ['no answer (offline, refused)', priced('5'), null, false],
+        ['a balance that is not whole hundredths', priced('5'), { balance_c: 5.5, gift: { held_c: 0, open: false } }, false],
+        ['open only as true counts', priced('5'), { balance_c: 0, gift: { held_c: 0, open: 'yes' } }, false],
+        ['a price the form would refuse reads as 0', priced('abc'), { balance_c: 0 }, true],
+    ];
+    it.each(cases)('%s', (_why, aside, read, expected) => {
+        expect(needAsideTakenNow(aside, read)).toBe(expected);
     });
 });

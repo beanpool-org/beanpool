@@ -123,6 +123,8 @@ vi.mock('../canonical-profile', () => ({ getCanonicalAvatar: async () => null })
 // The one store, for real: tool_docs in SQLite (node:sqlite behind expo-sqlite's calls) and photos in a real folder.
 const disk = vi.hoisted(() => ({ dir: '', db: null as any }));
 const posts = vi.hoisted(() => ({ rows: new Map<string, Record<string, unknown>>(), paused: [] as string[], resumed: [] as string[], deals: [] as Array<Record<string, unknown>> }));
+// The node's balance answer, as utils/need-aside.ts reads it for a Need set aside (refreshBalanceFromServer); null: not read.
+const balanceRead = vi.hoisted(() => ({ now: null as unknown, asked: [] as string[] }));
 /**
  * The community's server, for a tool that asks for node-copy (slice T0.4): its tool store as engine/tool-state.ts keeps
  * it, the member's own copies only (the signer is ME). Today's node (S2) unless `sendsDeletedAt` (S2.1) or `refusesOff`
@@ -179,6 +181,7 @@ vi.mock('../db', () => ({
     getPost: async (id: string) => posts.rows.get(id) ?? null,
     getMyPosts: async (pubkey: string) => [...posts.rows.values()].filter((p) => p.author_pubkey === pubkey),
     getMarketplaceTransactions: async (pubkey: string) => posts.deals.filter((d) => d.sellerPublicKey === pubkey || d.buyerPublicKey === pubkey),
+    refreshBalanceFromServer: async (pubkey: string) => { balanceRead.asked.push(pubkey); return balanceRead.now; },
     pausePost: async (id: string) => { posts.paused.push(id); },
     resumePost: async (id: string) => { posts.resumed.push(id); },
     // The app's signed helpers, as the node copy calls them (tools/node-copy.ts), the member's deals as the node answers
@@ -1553,6 +1556,41 @@ describe("the doors write the composer's own draft (app/new-listing.tsx, map.tsx
         expect(alerts.said).toEqual([]);
         expect(JSON.parse(store.map.get(OFFER_DRAFT_KEY)!)).toMatchObject({ postType: 'need', postTitle: 'A tent', source: 'tool' });
         expect(nav.pushed).toEqual(['/new-listing?newPost=need']);
+    });
+
+    it('needDoor over a Need set aside that the node takes by now (an Offer of theirs counts, or Beans cover it): says it comes first, and OK opens the form on it', async () => {
+        // The follow-up the FO3 review named (tools/doors.ts:147): "Post your first Offer…" is no longer true once an Offer was
+        // posted elsewhere (a group's form, the web) or Beans paid to them cover the Need. The node's balance answer says so.
+        setLanguage('en');
+        const here = store.map.get('beanpool_anchor_url')!;
+        const offer = JSON.stringify({ anchorUrl: here, postType: 'offer', postTitle: 'An hour of help', postDescription: 'My own words' });
+        const aside = JSON.stringify({ anchorUrl: here, form: { postType: 'need', postTitle: 'Borrow a long ladder', postCredits: '5' }, focus: null, seed: null });
+        for (const read of [{ balance_c: 0, gift: { held_c: 10_000, open: true } }, { balance_c: 500, gift: { held_c: 10_000, open: false } }]) {
+            store.map.set(OFFER_DRAFT_KEY, offer);
+            store.map.set(NEED_ASIDE_KEY, aside);
+            balanceRead.now = read;
+            balanceRead.asked.length = 0;
+            alerts.said.length = 0;
+            nav.pushed.length = 0;
+            await openNeedComposer(ME.publicKey, 'fixture-kit', { title: 'A tent' });
+            expect(balanceRead.asked, 'the node read for this member').toEqual([ME.publicKey]);
+            expect(alerts.said).toEqual(['A Need is already waiting', 'The Need you started can be posted now. Continue it first, then you can post this one.']);
+            // Nothing written or opened until OK; then the form, whose Continue brings that Need back (need-door-set-aside-render).
+            expect([store.map.get(OFFER_DRAFT_KEY), store.map.get(NEED_ASIDE_KEY), nav.pushed]).toEqual([offer, aside, []]);
+            alerts.buttons.find((b) => b.text === 'OK')!.onPress!();
+            expect(nav.pushed).toEqual(['/new-listing?newPost=need']);
+            expect([store.map.get(OFFER_DRAFT_KEY), store.map.get(NEED_ASIDE_KEY)]).toEqual([offer, aside]);
+        }
+        // Too few Beans held, no Offer counting, or no answer: the old line, as before.
+        for (const read of [{ balance_c: 499, gift: { held_c: 10_000, open: false } }, null]) {
+            balanceRead.now = read;
+            alerts.said.length = 0;
+            nav.pushed.length = 0;
+            await openNeedComposer(ME.publicKey, 'fixture-kit', { title: 'A tent' });
+            expect(alerts.said).toEqual(['A Need is already waiting', 'Post your first Offer, and the Need you started comes back to you. Then you can post this one.']);
+            expect(nav.pushed).toEqual([]);
+        }
+        balanceRead.now = null;
     });
 
     describe('the "What could you offer?" door (slice O2)', () => {

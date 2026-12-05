@@ -1,8 +1,9 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { CommunityHealthPanel, firstTradeRows, logWho, needsRows, readHealth, readNeeds, readNewMembers } from './CommunityHealthPanel';
+import { CommunityHealthPanel, firstTradeRows, giftRows, logWho, needsRows, readGiftCounts, readGiftReminded, readGiftReminder, readHealth, readNeeds, readNewMembers } from './CommunityHealthPanel';
 import type { NodeProfile } from '../../lib/profiles';
 import type { RolesViewer } from './NodeRolesPanel';
+import { resolveNodeApiUrl } from '../../lib/node-client';
 
 /** People & Safety → "Community health" (community modes slice 6): the totals, the two lines (an owner's), the access log. */
 
@@ -347,5 +348,141 @@ describe('CommunityHealthPanel: the rule of being confirmed (balance rule S2)', 
         render(<CommunityHealthPanel activeNode={NODE} viewer={OWNER_KEY} />);
         await screen.findByTestId('community-health-panel');
         expect(screen.queryByTestId('health-rule-starts')).toBeNull();
+    });
+});
+
+describe('CommunityHealthPanel: credit someone gave members, and the owners\' reminder (credit unlock FO5)', () => {
+    const GIFTS = { holding: 9, shared: 3, waiting: 6, openedNoOfferUp: 1 };
+    const OPEN = { days: 30, toRemind: 4, last: null, nextAt: null };
+    const AT = '2026-12-05T02:00:00.000Z';
+    const NEXT = '2027-01-04T02:00:00.000Z';
+    const withGifts = (giftReminder: unknown, gifts: unknown = GIFTS) => ({ ...HEALTH, totals: { ...HEALTH.totals, gifts }, giftReminder });
+    beforeEach(() => { vi.unstubAllGlobals(); });
+
+    /** The node: the health read, and the reminder's answer (`press`). */
+    function mockRemind(body: unknown, press: { status: number; body: unknown }) {
+        const f = vi.fn().mockImplementation((url: string) => {
+            if (url.includes('/api/local/admin/community-health/remind')) return Promise.resolve({ ok: press.status === 200, status: press.status, json: () => Promise.resolve(press.body) });
+            if (url.includes('/api/local/admin/community-health')) return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(body) });
+            return Promise.resolve({ ok: true, json: () => Promise.resolve({}) });
+        });
+        vi.stubGlobal('fetch', f);
+        return f;
+    }
+    const posts = (f: ReturnType<typeof vi.fn>) => f.mock.calls.filter(([, init]) => (init as RequestInit | undefined)?.method === 'POST').map(([url]) => String(url));
+
+    it('reads the four counts and the reminder only whole; a node older than them sends neither', () => {
+        expect(readGiftCounts(GIFTS)).toEqual(GIFTS);
+        expect(readGiftCounts({ ...GIFTS, waiting: -1 })).toBeNull();
+        expect(readGiftCounts({ ...GIFTS, shared: 1.5 })).toBeNull();
+        expect(readGiftCounts(null)).toBeNull();
+        expect(readGiftReminder(OPEN)).toEqual(OPEN);
+        expect(readGiftReminder({ ...OPEN, last: { at: AT, count: 4 }, nextAt: NEXT })).toEqual({ days: 30, toRemind: 4, last: { at: AT, count: 4 }, nextAt: NEXT });
+        expect(readGiftReminder({ ...OPEN, last: { at: 'soon', count: 4 } })?.last).toBeNull();
+        expect(readGiftReminder({ toRemind: 4 })).toBeNull();
+        expect(readGiftReminded({ reminded: { at: AT, count: 4 }, nextAt: NEXT })).toEqual({ reminded: { at: AT, count: 4 }, nextAt: NEXT });
+        expect(readGiftReminded({ error: 'no' })).toBeNull();
+        expect(readHealth(HEALTH)?.giftReminder).toBeNull();
+        expect(giftRows(GIFTS)).toEqual([
+            ['Hold credit someone gave them', '9'], ['Shared a first Offer', '3'], ['Still waiting', '6'], ['Opened, with no Offer up now', '1'],
+        ]);
+    });
+
+    it('shows the four counts, how many wait, how many a reminder would reach, and the button, to an owner', async () => {
+        mockRemind(withGifts(OPEN), { status: 200, body: {} });
+        render(<CommunityHealthPanel activeNode={NODE} viewer={OWNER_KEY} />);
+        const part = await screen.findByTestId('gift-counts');
+        expect(part.textContent).toContain('Credit members were given');
+        expect(part.textContent).toContain('Counts only: no names.');
+        for (const [label, value] of giftRows(GIFTS)) expect(part.textContent).toContain(`${label}${value}`);
+        expect(screen.getByTestId('gift-waiting').textContent).toBe('6 people have Beans waiting on a first Offer.');
+        expect(screen.getByTestId('gift-reach').textContent).toBe('A reminder would reach 4 people: anyone given credit in the last 30 days was told then.');
+        expect(screen.getByRole('button', { name: 'Remind them' })).toBeEnabled();
+    });
+
+    it('says nothing of who it reaches when it reaches everyone waiting', async () => {
+        mockRemind(withGifts({ ...OPEN, toRemind: 6 }), { status: 200, body: {} });
+        render(<CommunityHealthPanel activeNode={NODE} viewer={OWNER_KEY} />);
+        expect(await screen.findByTestId('gift-waiting')).toBeInTheDocument();
+        expect(screen.queryByTestId('gift-reach')).toBeNull();
+    });
+
+    it('an owner presses Remind them: the node is asked once, and the panel says how many, when, and from when the next may go', async () => {
+        const f = mockRemind(withGifts(OPEN), { status: 200, body: { reminded: { at: AT, count: 4 }, nextAt: NEXT } });
+        render(<CommunityHealthPanel activeNode={NODE} viewer={OWNER_KEY} />);
+        fireEvent.click(await screen.findByRole('button', { name: 'Remind them' }));
+        expect((await screen.findByTestId('gift-reminded')).textContent).toBe('Reminded 4 people on 5 December. You can remind again from 4 January.');
+        expect(posts(f)).toEqual([resolveNodeApiUrl(NODE.url, '/api/local/admin/community-health/remind')]);
+        expect(screen.queryByRole('button', { name: 'Remind them' })).toBeNull();
+        expect(screen.queryByTestId('gift-waiting')).toBeNull();
+    });
+
+    it('another owner sent one meanwhile: the refusal says when, and the button goes', async () => {
+        mockRemind(withGifts(OPEN), { status: 409, body: { error: 'A reminder went on 2026-12-05.', code: 'reminded_recently', reminded: { at: AT, count: 7 }, nextAt: NEXT } });
+        render(<CommunityHealthPanel activeNode={NODE} viewer={OWNER_KEY} />);
+        fireEvent.click(await screen.findByRole('button', { name: 'Remind them' }));
+        expect((await screen.findByTestId('gift-reminded')).textContent).toBe('Reminded 7 people on 5 December. You can remind again from 4 January.');
+        expect(screen.queryByRole('alert')).toBeNull();
+    });
+
+    it('a phone hand-off past its unlock asks for Manage again; any other refusal says the node\'s words', async () => {
+        mockRemind(withGifts(OPEN), { status: 403, body: { error: 'Unlock again', code: 'step_up_required' } });
+        const { unmount } = render(<CommunityHealthPanel activeNode={NODE} viewer={OWNER_KEY} />);
+        fireEvent.click(await screen.findByRole('button', { name: 'Remind them' }));
+        expect((await screen.findByRole('alert')).textContent).toBe('Press Manage on your phone again, then make this change within 90 seconds.');
+        unmount();
+        mockRemind(withGifts(OPEN), { status: 409, body: { error: 'Nobody would hear it now.', code: 'nobody_to_remind' } });
+        render(<CommunityHealthPanel activeNode={NODE} viewer={OWNER_KEY} />);
+        fireEvent.click(await screen.findByRole('button', { name: 'Remind them' }));
+        expect((await screen.findByRole('alert')).textContent).toBe('Nobody would hear it now.');
+        expect(screen.getByRole('button', { name: 'Remind them' })).toBeInTheDocument();
+    });
+
+    it('an admin sees the counts and the button closed, with why; pressing it asks nothing', async () => {
+        const f = mockRemind(withGifts(OPEN), { status: 200, body: {} });
+        render(<CommunityHealthPanel activeNode={NODE} viewer={ADMIN_KEY} />);
+        expect(await screen.findByText('Only an owner of this community can send a reminder.')).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: 'Remind them' }));
+        expect(posts(f)).toEqual([]);
+        expect(screen.getByTestId('gift-counts').textContent).toContain('Still waiting6');
+    });
+
+    it('within 30 days of the last one: when, how many, and from when; no button', async () => {
+        mockRemind(withGifts({ ...OPEN, last: { at: AT, count: 4 }, nextAt: NEXT }), { status: 200, body: {} });
+        render(<CommunityHealthPanel activeNode={NODE} viewer={OWNER_KEY} />);
+        expect((await screen.findByTestId('gift-reminded')).textContent).toBe('Reminded 4 people on 5 December. You can remind again from 4 January.');
+        expect(screen.queryByRole('button', { name: 'Remind them' })).toBeNull();
+    });
+
+    it('past the 30 days the old one is not shown, and the button is back', async () => {
+        mockRemind(withGifts({ ...OPEN, last: { at: AT, count: 4 }, nextAt: null }), { status: 200, body: {} });
+        render(<CommunityHealthPanel activeNode={NODE} viewer={OWNER_KEY} />);
+        expect(await screen.findByRole('button', { name: 'Remind them' })).toBeInTheDocument();
+        expect(screen.queryByTestId('gift-reminded')).toBeNull();
+    });
+
+    it('nobody waiting, or nobody a reminder would reach: no button', async () => {
+        mockRemind(withGifts(OPEN, { ...GIFTS, waiting: 0, holding: 3 }), { status: 200, body: {} });
+        const { unmount } = render(<CommunityHealthPanel activeNode={NODE} viewer={OWNER_KEY} />);
+        expect(await screen.findByTestId('gift-counts')).toBeInTheDocument();
+        expect(screen.queryByTestId('gift-waiting')).toBeNull();
+        expect(screen.queryByRole('button', { name: 'Remind them' })).toBeNull();
+        unmount();
+        mockRemind(withGifts({ ...OPEN, toRemind: 0 }), { status: 200, body: {} });
+        render(<CommunityHealthPanel activeNode={NODE} viewer={OWNER_KEY} />);
+        expect((await screen.findByTestId('gift-reach')).textContent).toBe('A reminder would reach 0 people: anyone given credit in the last 30 days was told then.');
+        expect(screen.queryByRole('button', { name: 'Remind them' })).toBeNull();
+    });
+
+    it('a node older than the counts, or Beans off (null): the panel loads without the part', async () => {
+        mockRemind(HEALTH, { status: 200, body: {} });
+        const { unmount } = render(<CommunityHealthPanel activeNode={NODE} viewer={OWNER_KEY} />);
+        expect(await screen.findByTestId('community-health-panel')).toBeInTheDocument();
+        expect(screen.queryByTestId('gift-counts')).toBeNull();
+        unmount();
+        mockRemind(withGifts(null, null), { status: 200, body: {} });
+        render(<CommunityHealthPanel activeNode={NODE} viewer={OWNER_KEY} />);
+        expect(await screen.findByTestId('community-health-panel')).toBeInTheDocument();
+        expect(screen.queryByTestId('gift-counts')).toBeNull();
     });
 });

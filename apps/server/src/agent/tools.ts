@@ -154,6 +154,8 @@ const FENCED_OR_NULL = {
 const ARR = { type: 'array' };
 const FIRST_TRADE_WINDOW = OBJ({ joined: NUM, firstListing: NUM, firstTrade: NUM_OR_NULL, daysToFirstListing: NUM_OR_NULL, daysFromListingToTrade: NUM_OR_NULL });
 const NEEDS_THIS_MONTH = OBJ({ deals: BOOL, minGroup: NUM, posted: NUM, answeredWithinWeek: NUM_OR_NULL });
+/** Credit someone gave members (engine/gift-reminder.ts giftCounts): four counts, or null where Beans are off. Never the reminder. */
+const GIFT_COUNTS_OR_NULL = { ...OBJ({ holding: NUM, shared: NUM, waiting: NUM, openedNoOfferUp: NUM }), type: ['object', 'null'] };
 const HEALTH_PROPS: Record<string, JsonSchema> = {
     diskUsedPercent: NUM_OR_NULL, memory: OBJ({ systemUsedPercent: NUM, processMb: NUM }), uncleanStop: BOOL, crashLoop: BOOL,
     watchdog: OBJ({ present: BOOL, healthy: BOOL }), tlsFallback: BOOL, standbyIncident: { type: ['boolean', 'null'] },
@@ -465,14 +467,18 @@ export const AGENT_TOOLS: AgentTool[] = [
             + 'beans false means this community has no Beans, so no trades to measure; anyTrades false means no trade has been finished here yet. '
             + 'needs is this month (since the first, in UTC): posted is how many Needs members asked, exact; answeredWithinWeek is how many of those someone other than the asker put in a request on within a week of the Need going up '
             + `(at least this many, in steps of ${FIRST_TRADE_MIN_GROUP}), and null means held back (under ${FIRST_TRADE_MIN_GROUP}) or, with deals false, that this community has no deals: say it is held back, never read it as 0 or as a small number. `
-            + 'A Need still in its first week with no request yet counts as posted only',
-        never: "any member's balance, per-member figures, any member's dates, names or keys, or the list of members in debit",
+            + 'A Need still in its first week with no request yet counts as posted only. '
+            + 'gifts is credit someone gave members (a vouch, a gift of credit line, the confirmation), which opens when they share a first Offer: '
+            + 'holding is how many members hold some, shared how many of them have shared an Offer (theirs to use), waiting how many have not yet, '
+            + 'and openedNoOfferUp how many shared one but have no Offer up now; null means this community has no Beans',
+        never: "any member's balance, per-member figures, any member's dates, names or keys, the list of members in debit, or who holds or waits on credit",
         inputSchema: NO_ARGS,
         outputSchema: OBJ({
             beansInCirculation_c: NUM, sumOfCredit_c: NUM, sumOfDebt_c: NUM, membersInDebit: NUM, accounts: NUM, commonsPot_c: NUM,
             tradesThisMonth: NUM, newMembers7Days: NUM, newMembers30Days: NUM, posts: NUM,
             newMembers: OBJ({ beans: BOOL, anyTrades: BOOL, minGroup: NUM, last90Days: FIRST_TRADE_WINDOW, allTime: FIRST_TRADE_WINDOW }),
             needs: NEEDS_THIS_MONTH,
+            gifts: GIFT_COUNTS_OR_NULL,
         }),
         run: () => {
             const t = communityTotals();
@@ -485,6 +491,7 @@ export const AGENT_TOOLS: AgentTool[] = [
                     posts: communityCountsCached().postCount,
                     newMembers: t.newMembers,
                     needs: t.needs,
+                    gifts: t.gifts,
                 },
             };
         },

@@ -8,6 +8,8 @@
  *                           opens a gift for, the Post answer's `giftOpened`, and the givers' kept notices (D3)
  *   gaveYouNotice           "{name} gave you {n} Beans of credit", then the ask: a vouch from a profile, a member's gift of
  *                           credit line, an admin's confirmation (engine/vouchers.ts, credit-gift.ts, credit-notices.ts)
+ *   gaveYouTitleFor         the same title for a whole gift, every giver named as the card names them: the owners' reminder
+ *                           (engine/gift-reminder.ts, slice FO5, D4)
  *
  * The giver's notice (D3) goes inside the Post that turns `shared` from no to yes, when the member holds a gift then and no
  * Offer of theirs was ever taken away by a person: so once per member, with nothing stored to remember it (after it, a gift
@@ -36,7 +38,7 @@ import { invitedByOf } from './way-back.js';
 import type { VoucherNotice } from './vouchers.js';
 
 // Sentences with values in them, in English as the words layer writes them; their drafts are in apps/server/words.
-const { t: tr } = wordsFor('en');
+const { t: tr, tn: trn } = wordsFor('en');
 
 export const GIFT_TELL_WORDS = {
     /** After "{name} gave you {n} Beans of credit", while no Offer of theirs counts yet (DESIGN §2.4, N). */
@@ -69,6 +71,36 @@ function fittedTitle(render: (name: string) => string, name: string): string {
 /** "{name} gave you {n} Beans of credit", within 80 characters (DESIGN §2.4, N). */
 export function gaveYouTitle(name: string, amount_c: number): string {
     return fittedTitle((who) => tr('{name} gave you {n} Beans of credit', { name: who, n: B(amount_c) }), name);
+}
+
+/**
+ * "{name} gave you {n} Beans of credit" for a whole gift (DESIGN §2.4, N): the card's headline, as the owners' reminder
+ * sends it (engine/gift-reminder.ts, D4). The same givers and the same count as the spending sentence (credit-unlock.ts
+ * giftWaitingLine): the people first, biggest first, then the community when it gave part or nobody is named; "{name} and
+ * {other}" for two; "{name} and {n} others" for more, {n} counting every other giver. Within 80 characters: each name is
+ * cut with "…" until the whole fits, never a notice left unkept.
+ */
+export function gaveYouTitleFor(g: Gift, community: string): string {
+    const names = g.from.slice(0, GIVERS_NAMED).map((p) => p.name);
+    const withCommunity = g.community || g.people === 0;
+    if (withCommunity) names.push(community);
+    const givers = g.people + (withCommunity ? 1 : 0);
+    const n = B(g.held_c);
+    const render = (who: string[]): string => givers <= 1 ? tr('{name} gave you {n} Beans of credit', { name: who[0] ?? '', n })
+        : givers === 2 ? tr('{name} and {other} gave you {n} Beans of credit', { name: who[0] ?? '', other: who[1] ?? '', n })
+        : trn(givers - 1, '{name} and {n} other gave you {beans} Beans of credit', '{name} and {n} others gave you {beans} Beans of credit', { name: who[0] ?? '', beans: n });
+    const whole = render(names);
+    if (whole.length <= NOTICE_LIMITS.title) return whole;
+    let most = Math.max(1, ...names.map((s) => Array.from(s).length));
+    while (most > 1) {
+        most--;
+        const cut = render(names.map((s) => {
+            const chars = Array.from(s);
+            return chars.length > most ? `${chars.slice(0, most).join('').trimEnd()}…` : s;
+        }));
+        if (cut.length <= NOTICE_LIMITS.title) return cut;
+    }
+    return render(names.map(() => '…'));
 }
 
 /** "{name} just shared their first offer", within 80 characters (DESIGN §2.4, N; D3). */

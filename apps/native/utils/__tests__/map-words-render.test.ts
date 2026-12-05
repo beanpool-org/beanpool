@@ -399,15 +399,16 @@ describe('the Map in the pseudo-locale: every word on it came through t() (words
         expect(byLabel(xx('Community {name}').replace('{name}', 'Byron Bay'))).not.toBeNull();
         expect(byLabel(xx('Community {name}').replace('{name}', xx('Peer {id}').replace('{id}', '99999999')))).not.toBeNull();
         expect(host.textContent).toContain(xx('Tap a community to include it'));
-        // A Need while the member must list an Offer first: the note and the button say so.
+        // A Need from a member with no Offer yet: nothing on the form stops it (D1, Marty 5 Dec 2026). The node decides the Need,
+        // and its refusal is the gift's sheet (slice FO3), so neither the old note nor the old button is drawn.
         await click(buttonHolding(xx('🟠 Need')), 'Need');
         // On a Need the poster is the one who would pay (Marty, 14 Nov 2026): the same ticked box, its words the other way round.
         expect(buttonHolding(xx("💸 I'll pay cash too — for fuel or materials")), 'the Need cash box').not.toBeNull();
         expect(host.textContent).toContain(xx('Cash covers fuel or materials the helper buys — at cost, not their time or tools.'));
         expect(host.textContent).not.toContain(xx('💸 Cash also needed — for fuel or materials'));
         expect(host.textContent).not.toContain(xx('Cash is for fuel and consumables you paid for — not your time, not your tools. At cost, no markup. Agree the details in chat; the app never handles the money.'));
-        expect(host.textContent).toContain(xx('💡 Contributions First'));
-        expect(byText(xx('🟢 List an Offer first to post Needs'))).not.toBeNull();
+        expect(host.textContent).not.toContain(xx('💡 Contributions First'));
+        expect(byText(xx('🟢 List an Offer first to post Needs'))).toBeNull();
         expect(host.textContent).toContain(xx('1.5% fee: Fulfiller receives {amount} Beans.').replace('{amount}', '9.85'));
         expect(bypassing(), 'the form, filled').toEqual([]);
         // The category sheet.

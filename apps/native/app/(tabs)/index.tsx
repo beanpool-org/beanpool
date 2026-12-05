@@ -11,7 +11,7 @@ import {
     endTourLayout, resumeStep, startCardButton, tourRecord, tourSteps, welcomeDrawn, welcomeTileLines, WELCOME_TILE_WORDS, type TourProgress,
     COMMUNITY_WELCOME_DISMISSED_KEY, communityWelcomeAgainLine, communityWelcomeCard, communityWelcomeWords,
     SAVE_SEARCH_NOT_NOW, saveSearchLine, saveSearchState, type HomeAddRefusal, t,
-    starterSheet, type PricingGuideItem, type StarterRow, defaultHomeLayout, notifyOnceWords, notifyHomeWords, notifyLive, type NotifyLive,
+    starterSheet, type PricingGuideItem, type StarterRow, defaultHomeLayout, giftCard, GIFT_THANKED_KEY, notifyOnceWords, notifyHomeWords, notifyLive, type NotifyLive,
 } from '@beanpool/core';
 import { readSaveSearchParam } from '../../utils/market-filters';
 import { twoParagraphs } from '../../utils/alert-words';
@@ -47,6 +47,8 @@ import { HomeCardMenu } from '../../components/home/HomeCardMenu';
 import { ArrangeAddTile, ArrangeBar, ArrangeReset, ArrangeResetUndo, ArrangeStrip, type StripRow } from '../../components/home/ArrangeParts';
 import { AddCardSheet } from '../../components/home/AddCardSheet';
 import { StarterOffersSheet } from '../../components/home/StarterOffersSheet';
+import { GiftHomeCard } from '../../components/home/GiftHomeCard';
+import { GIFT_THANKED_EVENT, useGiftIdeas } from '../../components/GiftSheets';
 import { readPricingGuide } from '../../utils/starter-offers';
 import { CardSettingsSheet } from '../../components/home/CardSettingsSheet';
 import { CommunityShapeSheet } from '../../components/CommunityShapeSheet';
@@ -68,7 +70,7 @@ import { ForumHomeBody } from '../../components/home/ForumHomeBody';
 import { ForumVisitorHomeBody } from '../../components/home/ForumVisitorHomeBody';
 import {
     HOME_DOORBELL_SETTLE_MS, HOME_HINT_LINE, HOME_SAFETY_POLL_MS, NOT_ON_ACCOUNT_LINE, SKY_NO_PLACE_LINE, addCard, addedLine, arrangeCards, listOf, moveCardTo, searchCardFor, askPinned, canMoveCard, canRemoveCard, cardLabelName, cardOnNode, cardRowName,
-    canTailor, cardCaption, cardName, cardOrder, cardsToAsk, cardsToDraw, changeCardSettings, createDoorbellDebounce, dismissCommunityWelcome, dismissSafety, homeCrowdFor, isHomeDoorbellFor,
+    canTailor, cardCaption, cardName, cardOrder, cardsToAsk, cardsToDraw, changeCardSettings, createDoorbellDebounce, dismissCommunityWelcome, dismissSafety, stampDismissed, homeCrowdFor, isHomeDoorbellFor,
     effectiveInterests, shownLayout, firstSteps, homeBeansPreview, interestChips, invitesForReader, localNeeds, marketForward, marketInOrder, mergeNeeds, moveCard,
     ownMarkedSave, pickLayout, pickerGroups, pinnedCards, rememberMarkSent, removeCard, removedLine, resetLayout, safetyWord, sameList, skyOf, starredFirst,
     welcomeFacts, welcomeShapeFor, welcomeUp, LEARN_OPENS, isArrivingCard, keepCard, homeNotifyLive,
@@ -243,6 +245,8 @@ export default function HomeScreen() {
     const [starterOpen, setStarterOpen] = useState(false);
     // The guide as read from this community: another community's is never shown here (the phone can be bound to a new one while Home stays up).
     const [starterGuide, setStarterGuide] = useState<{ url: string | null; items: PricingGuideItem[] } | null>(null);
+    // The gift card's band was tapped (DESIGN-credit-unlock-offer-fable.md §2.5): the full card, whatever "Not now" says.
+    const [giftExpanded, setGiftExpanded] = useState(false);
     const starterBusy = useRef(false);
     const [settingsFor, setSettingsFor] = useState<SettingsFor | null>(null);
     /** A chat card's settings list (DESIGN-home-chosen-chat-fable.md §2): read once as its sheet opens. */
@@ -1198,7 +1202,15 @@ export default function HomeScreen() {
     const welcomeElsewhere = !markRead || (!!url && welcomePartElsewhere(welcomeMark!.mark, url));
     const welcomeCtx = { tourOver, tourOpen, now, welcomeElsewhere };
     const welcomeShape = answer ? welcomeShapeFor(answer, welcomeCtx) : null;
-    const drawn = answer ? cardsToDraw(answer, shown, { interests, tuneOpen, safetyUp, needs: needsEntries.length, role, knocked, hasOpenKnock, hasOpenWatch, now, tipsUp: !!tipsView, place, tourOver, tourOpen, notify, welcomeElsewhere }) : [];
+    // Credit someone gave them (DESIGN-credit-unlock-offer-fable.md §2.5, slice FO3): core's card from the node's me.gift, the
+    // layout's put-aways and the community's guide (for the ideas' prices). While it asks, First steps' Offer line steps aside.
+    const giftGuide = starterGuide && starterGuide.url === url ? starterGuide.items : null;
+    const gift = answer?.me ? giftCard({
+        gift: answer.me.gift, community: answer.cards.community?.name ?? '', me: identity?.callsign ?? '', dismissed: shown?.dismissed,
+        stars: interests, beans: answer.features.beans !== false, guide: giftGuide, expand: giftExpanded,
+    }) : null;
+    const giftUp = gift?.kind === 'card' || gift?.kind === 'band';
+    const drawn = answer ? cardsToDraw(answer, shown, { interests, tuneOpen, safetyUp, needs: needsEntries.length, role, knocked, hasOpenKnock, hasOpenWatch, now, tipsUp: !!tipsView, place, tourOver, tourOpen, notify, welcomeElsewhere, giftUp }) : [];
     const welcomeDrawnHere = drawn.some(c => c.type === 'start');
     // The tile drawn here: the mark names this community, once, for the first community only.
     useEffect(() => {
@@ -1221,12 +1233,26 @@ export default function HomeScreen() {
         () => (starterOpen ? starterSheet(interests, { beans: showsBeans, guide: starterGuide && starterGuide.url === url ? starterGuide.items : null }) : null),
         [starterOpen, interests, showsBeans, starterGuide, url],
     );
+    // Read as the sheet opens, and while the gift card shows its ideas (their prices are the guide's).
+    const wantsGuide = starterOpen || gift?.kind === 'card';
     useEffect(() => {
-        if (!starterOpen) return;
+        if (!wantsGuide) return;
         let live = true;
         void readPricingGuide(url).then((g) => { if (live && g) setStarterGuide({ url, items: g }); });
         return () => { live = false; };
-    }, [starterOpen, url]);
+    }, [wantsGuide, url]);
+    // "More ideas ›" on the gift card: Marty's five, then the stars, then Something else, and "Not sure? Ask {name} ›".
+    const giftIdeas = useGiftIdeas({ gift: answer?.me?.gift, beans: showsBeans, stars: interests, colors, me: identity?.publicKey });
+    // "Not now" and the thank-you's Done, kept in the layout's own `dismissed` (core GIFT_NOT_NOW_KEY, GIFT_THANKED_KEY).
+    const putGiftAway = useCallback((key: string, at: number) => {
+        setGiftExpanded(false);
+        changeLayout(stampDismissed(layoutRef.current, key, at));
+    }, [changeLayout]);
+    // A thank-you closed in the composer, right after the Post (components/GiftSheets.tsx): the same one is not shown here again.
+    useEffect(() => {
+        const sub = DeviceEventEmitter.addListener(GIFT_THANKED_EVENT, (at: unknown) => putGiftAway(GIFT_THANKED_KEY, typeof at === 'number' ? at : Date.now()));
+        return () => sub.remove();
+    }, [putGiftAway]);
     // A row opens the composer with its draft; the sheet stays up if the member keeps the unfinished post that would be replaced.
     const onStarterPick = useCallback((row: StarterRow) => {
         // One pick at a time: a second tap while the first is writing its draft would open the composer twice.
@@ -1489,7 +1515,7 @@ export default function HomeScreen() {
             }
             case 'steps': {
                 if (!c.steps) return null;
-                const steps = firstSteps(answer, { interests, role, knocked, notify });
+                const steps = firstSteps(answer, { interests, role, knocked, notify, giftUp });
                 return frame(<StepsBody lines={steps.lines} left={steps.left} count={steps.count} note={steps.note} colors={colors} onStep={onStep} />);
             }
             case 'start': {
@@ -1759,6 +1785,7 @@ export default function HomeScreen() {
         >
             {card(c)}
             {c.id === communityWelcomeAfter && communityWelcome}
+            {c.id === communityWelcomeAfter && giftHome}
             {hint && tailor && c.id === firstDrawn?.id && (
                 <View style={[st.hint, { borderColor: colors.accent.border, backgroundColor: colors.accent.tint }]} testID="home-hint">
                     <Text style={[st.hintText, { color: colors.text.body }]}>{t(LINES.hint)}</Text>
@@ -1792,6 +1819,22 @@ export default function HomeScreen() {
             onPutAway={() => changeLayout(dismissCommunityWelcome(layoutRef.current, Date.now()))}
             onSayHello={key => { void sayHello(key); }}
             onInvite={invitesForReader(answer.features, role) ? () => router.push({ pathname: '/(tabs)/people', params: { view: 'invites' } }) : undefined}
+        />
+    ) : null;
+    // The gift's card (§2.5): where the community's welcome goes, under it; not arrangeable, quiet in Arrange.
+    const giftHome = answer && markRead ? (
+        <GiftHomeCard
+            card={gift}
+            colors={colors}
+            quiet={arrangeOn}
+            onRow={onStarterPick}
+            onMoreIdeas={giftIdeas.open}
+            onPutAway={() => { if (gift) putGiftAway(gift.dismiss.key, Date.now()); }}
+            onExpand={() => setGiftExpanded(true)}
+            onSeeOffer={() => {
+                if (gift) putGiftAway(gift.dismiss.key, Date.now());
+                router.navigate({ pathname: '/(tabs)/market', params: { tab: 'deals', dealsTab: 'active' } });
+            }}
         />
     ) : null;
     const communityWelcomeAfter = listCards.find(c => c.type === 'start')?.id
@@ -1934,6 +1977,7 @@ export default function HomeScreen() {
                             list in both states: React must not rebuild a card that Arrange only quiets (the bodies of tool cards and of Find your
                             community hold what they have read), so the community card is not moved to another parent when Arrange opens. */}
                         {communityWelcomeAfter === null && communityWelcome}
+                        {communityWelcomeAfter === null && giftHome}
                         {drawnCards.map(listed)}
                         {beansPreviewCard && beansCardUnder === null && <YourBeansPreviewCard colors={colors} quiet={arrangeOn} />}
                         {arrangeOn && (
@@ -2011,6 +2055,7 @@ export default function HomeScreen() {
                     onAdd={onPick}
                     onClose={() => setAddOpen(false)}
                 />
+                {giftIdeas.sheet}
                 <StarterOffersSheet
                     visible={starterOpen}
                     sheet={starter}

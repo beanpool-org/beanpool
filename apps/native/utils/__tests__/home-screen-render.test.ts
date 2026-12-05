@@ -6194,6 +6194,8 @@ describe('What could you offer? (cold start O2): the sheet First steps opens, th
         expect(starterWorld.opened).toEqual([{
             title: 'An hour of help', description: 'An extra pair of hands for jobs around the house or yard. Tell me what and when.',
             category: 'labour', credits: 25, priceType: 'hourly',
+            // The photo box's helping line rides on every opening (D5, decided 5 Dec 2026).
+            photoHint: 'Add one photo: you, your garden, your tools, anything that shows it.',
         }]);
         expect(sheet()).toBeNull();
     });
@@ -6254,12 +6256,12 @@ describe('What could you offer? (cold start O2): the sheet First steps opens, th
         expect(sheet()).toBeNull();
     });
 
-    it('a guide that cannot be read leaves the prices off the rows, and a paid draft opens with its price empty', async () => {
+    it('a guide that cannot be read: an hour opens at 40 Beans, a one-price row has no price and opens with it empty', async () => {
         starterWorld.guide = null;
         await render();
         await open();
-        expect(rowLabels().slice(0, 3)).toEqual([
-            'An hour of help. Opens a new Offer with this filled in.',
+        expect(rowLabels().slice(0, 3), 'Marty decided 5 Dec 2026: an hourly idea with no guide figure opens at 40 Beans').toEqual([
+            'An hour of help, 40 Beans an hour. Opens a new Offer with this filled in.',
             'Lend a tool, Free. Opens a new Offer with this filled in.',
             'Extra from the garden. Opens a new Offer with this filled in.',
         ]);

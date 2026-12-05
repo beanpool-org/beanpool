@@ -310,6 +310,18 @@ describe('the spending sheet (DESIGN §2.7): drawn from the node\'s refusal, nev
             expect(giftSpendSheet(other, HERE), JSON.stringify(other)).toBeNull();
         }
     });
+
+    it('paying a bill: the bill door\'s bill_gift_waiting, with the gift beside it, is the same sheet; without a waiting gift it is the node\'s sentence', () => {
+        // apps/server/src/routes/bills.ts respondBillRefusal: { error, code: 'bill_gift_waiting', gift } (engine/bills.ts payBill).
+        const bill = { error: 'Your 100 Beans from Marty are waiting. …', code: 'bill_gift_waiting', gift: { held_c: B(100), open: false, from: [MARTY], community: false } };
+        expect(giftSpendSheet(bill, HERE)).toEqual({
+            code: 'GIFT_WAITING', giver: MARTY, title: 'Your 100 Beans from Marty are waiting',
+            line: "Share one thing you could offer, and they're yours to use.", post: 'Post my Offer', notNow: 'Not now',
+        });
+        for (const other of [{ code: 'bill_gift_waiting' }, { code: 'bill_gift_waiting', gift: { held_c: B(100), open: true, from: [MARTY] } }, { code: 'bill_payer_cant_pay', gift: bill.gift }]) {
+            expect(giftSpendSheet(other, HERE), JSON.stringify(other)).toBeNull();
+        }
+    });
 });
 
 describe('the Offer ladder and the Ledger on gift.open (DESIGN §2.2 last row, §2.5)', () => {

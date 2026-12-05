@@ -212,7 +212,8 @@ export interface GiftSpendSheet {
 /**
  * The spending sheet from the node's refusal (its `code` and `gift`, beside the sentence: DESIGN §2.11), or null for any
  * other refusal: the app then shows the node's own sentence, as it always has. GIFT_WAITING with a gift nobody can be named
- * for is null too: the node's sentence says it.
+ * for is null too: the node's sentence says it. Paying a bill (§2.7) refuses with the bill door's own code,
+ * `bill_gift_waiting` (apps/server/src/routes/bills.ts respondBillRefusal), with the same gift beside it: the same sheet.
  */
 export function giftSpendSheet(refusal: unknown, community: string): GiftSpendSheet | null {
     const r = refusal && typeof refusal === 'object' ? (refusal as Record<string, unknown>) : null;
@@ -220,10 +221,10 @@ export function giftSpendSheet(refusal: unknown, community: string): GiftSpendSh
     const post = t(GIFT_WORDS.post);
     const notNow = t(GIFT_WORDS.notNow);
     if (code === 'OFFER_FIRST') return { code, giver: null, title: null, line: t(GIFT_WORDS.offerFirst), post, notNow };
-    if (code !== 'GIFT_WAITING') return null;
+    if (code !== 'GIFT_WAITING' && code !== 'bill_gift_waiting') return null;
     const g = giftFactsOf(r?.gift);
     if (!g || g.open) return null;
     const title = giftWaitingTitle(g, community);
     if (!title || giftNames(g, community).length === 0) return null;
-    return { code, giver: g.from[0] ?? null, title, line: t(GIFT_WORDS.sub), post, notNow };
+    return { code: 'GIFT_WAITING', giver: g.from[0] ?? null, title, line: t(GIFT_WORDS.sub), post, notNow };
 }

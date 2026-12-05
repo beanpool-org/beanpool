@@ -9,12 +9,17 @@
  *      `giftOpened`, and Home says `opened` with when; a second Offer opens nothing and tells nobody
  *   3. the giver's notice (D3): one kept notice and one bell row, kind `first_offer`, `screen: 'post'`, the Offer's title, no
  *      Beans; only givers in the group for a group's Offer; the inviter when only the community gave; never a suspended
- *      giver; a re-opening after a person's removal (D6) is thanked again and tells no giver, and Home said `again` first
+ *      giver; never a giver who blocked the member or whom the member blocked, the inviter's fallback the same; a
+ *      re-opening after a person's removal (D6) is thanked again and tells no giver, and Home said `again` first
  *   4. a keeper's Offer for their enterprise opens their own gift (D2): `giftOpened` in the enterprise route's answer
  *   5. an Offer for one named person opens nothing; a frozen line has no `me.gift`; the thank-you leaves Home after 7 days
  *   6. a long name is cut with "…" so the title stays inside the kept notices' 80 characters, and the notice is kept
  *   7. carried from #3424: the top-up at the end of an hourly deal answers GIFT_WAITING with `code` and `gift` to its payer;
  *      an enterprise's yes to a buyer who can no longer pay answers `payer_cant_pay`, never the buyer's reason or gift
+ *   8. the asking and approving doors over HTTP (escrow.ts requestPost, approvePostRequest): asking for an Offer, and a Need's
+ *      author saying yes to a helper, answer GIFT_WAITING with `code` and `gift` to the payer; a helper asking on that Need
+ *      reads `payer_cant_pay` and no gift. A gift from five people: the refusal's `gift` and Home's `me.gift` both name the
+ *      same three, both count five, and the sentence says "and 4 others"
  *
  * Run: SERVER_SUITES_ONLY=test-credit-unlock-tell TEST_ALL_JOBS=2 node scripts/run-server-suites.mjs
  */
@@ -102,6 +107,12 @@ const keptSince = (since: number): Kept[] => (db.prepare('SELECT id, recipient, 
     .map((r) => ({ ...r, data: (() => { try { return JSON.parse(r.data); } catch { return {}; } })() }));
 const bellSince = (since: number) => db.prepare('SELECT recipient, kind, title, body, data, rowid FROM push_notices WHERE rowid > ? ORDER BY rowid').all(since) as any[];
 const maxRow = (table: string) => (db.prepare(`SELECT COALESCE(MAX(rowid), 0) AS n FROM ${table}`).get() as { n: number }).n;
+
+/** The community's known floor for `who`, as an admin's confirmation gives it (nobody named on the card). */
+function confirmed(who: Id, by: Id): void {
+    db.prepare('INSERT INTO confirmations (id, member_pubkey, entry_id, confirmed_by, needs_second) VALUES (?, ?, ?, ?, 0)')
+        .run(crypto.randomBytes(16).toString('hex'), who.pk, crypto.randomBytes(16).toString('hex'), by.pk);
+}
 
 async function main(): Promise<void> {
     console.log('The node tells (credit unlock FO1), over HTTPS\n');
@@ -196,8 +207,7 @@ async function main(): Promise<void> {
 
     // Only the community gave (an admin's confirmation): whoever invited them hears.
     const dee = makeMember('Dee', { invitedBy: ana.pk });
-    db.prepare('INSERT INTO confirmations (id, member_pubkey, entry_id, confirmed_by, needs_second) VALUES (?, ?, ?, ?, 0)')
-        .run(crypto.randomBytes(16).toString('hex'), dee.pk, crypto.randomBytes(16).toString('hex'), olive.pk);
+    confirmed(dee, olive);
     const deeWaits = (await home(dee))?.gift;
     assert(deeWaits?.state === 'waiting' && deeWaits.community === true && deeWaits.from?.length === 0 && deeWaits.people === 0 && deeWaits.amount_c > 0,
         `Dee's Home: the community's gift waits, nobody named (${show(deeWaits)})`);
@@ -219,6 +229,50 @@ async function main(): Promise<void> {
     kept = keptSince(k0);
     assert(gusOffer.status === 200 && kept.length === 1 && kept[0].recipient === ivy.pk,
         `a suspended giver is not told; the other giver is (${gusOffer.status} ${show(kept.map((k) => k.recipient === hal.pk ? 'Hal' : k.recipient === ivy.pk ? 'Ivy' : 'other'))})`);
+
+    // Never a giver who blocked the member, nor one the member blocked (engine/member-blocks.ts header; asked-push.ts both ways).
+    const block = async (owner: Id, target: Id) => {
+        const r = await call('POST', owner, '/api/blocks', { targetPubkey: target.pk });
+        assert(r.status === 200 && r.body?.success === true, `setup: ${owner.name} blocks ${target.name} (${r.status} ${show(r.body?.error ?? r.body?.added?.length)})`);
+    };
+    const nia = makeMember('Nia');
+    const tam = makeMember('Tam');
+    const uli = makeMember('Uli');
+    const vic = makeMember('Vic');
+    gift(tam, nia, 50);
+    gift(uli, nia, 30);
+    gift(vic, nia, 20);
+    await block(tam, nia);
+    await block(nia, uli);
+    const who = (pk: string) => pk === tam.pk ? 'Tam' : pk === uli.pk ? 'Uli' : pk === vic.pk ? 'Vic' : 'other';
+    k0 = maxRow('moderation_notices'); b0 = maxRow('push_notices');
+    const niaOffer = await offer(nia, "Nia's figs");
+    await sleep(80);
+    kept = keptSince(k0); bell = bellSince(b0);
+    assert(niaOffer.status === 200 && niaOffer.body?.giftOpened?.people === 3 && kept.length === 1 && kept[0].recipient === vic.pk && kept[0].title === 'Nia just shared their first offer',
+        `Tam blocked Nia and Nia blocked Uli: neither is told; Vic, who blocked nobody, is (${niaOffer.status} ${show(niaOffer.body?.giftOpened?.people)} ${show(kept.map((k) => who(k.recipient)))})`);
+    assert(bell.length === 1 && bell[0].recipient === vic.pk && !bell.some((r) => r.recipient === tam.pk || r.recipient === uli.pk),
+        `and no push reaches Tam or Uli; Vic's does (${show(bell.map((r) => who(r.recipient)))})`);
+
+    // The inviter's fallback reads blocks the same way.
+    const wyn = makeMember('Wyn');
+    const xia = makeMember('Xia', { invitedBy: wyn.pk });
+    confirmed(xia, olive);
+    await block(wyn, xia);
+    k0 = maxRow('moderation_notices'); b0 = maxRow('push_notices');
+    const xiaOffer = await offer(xia, "Xia's honey");
+    await sleep(80);
+    assert(xiaOffer.status === 200 && xiaOffer.body?.giftOpened?.community === true && keptSince(k0).length === 0 && bellSince(b0).length === 0,
+        `only the community gave Xia, and Wyn, who invited her, blocked her: Xia is thanked, Wyn hears nothing, no push (${xiaOffer.status} ${show(xiaOffer.body?.giftOpened)} ${keptSince(k0).length} ${bellSince(b0).length})`);
+    const yan = makeMember('Yan');
+    const zoe = makeMember('Zoe', { invitedBy: yan.pk });
+    confirmed(zoe, olive);
+    await block(zoe, yan);
+    k0 = maxRow('moderation_notices'); b0 = maxRow('push_notices');
+    const zoeOffer = await offer(zoe, "Zoe's seedlings");
+    await sleep(80);
+    assert(zoeOffer.status === 200 && zoeOffer.body?.giftOpened?.community === true && keptSince(k0).length === 0 && bellSince(b0).length === 0,
+        `Zoe blocked Yan, who invited her: Yan hears nothing, no push (${zoeOffer.status} ${show(zoeOffer.body?.giftOpened)} ${keptSince(k0).length} ${bellSince(b0).length})`);
 
     // A re-opening after a person's removal (D6): Home says `again`, the new Offer is thanked, no giver hears twice.
     const eli = makeMember('Eli');
@@ -324,6 +378,46 @@ async function main(): Promise<void> {
     const yes = await call('POST', pip, `/api/treasury/${quay.pk}/approve`, { transactionId: asked?.id });
     assert(yes.status === 400 && yes.body?.error === "Rue can't pay for this just now." && yes.body?.code === 'payer_cant_pay' && !('gift' in (yes.body ?? {})),
         `the Quay says yes to a buyer who can no longer pay: payer_cant_pay, never her reason or her gift (${yes.status} ${show(yes.body)})`);
+
+    // ── 8. The asking and approving doors over HTTP; a gift from five people ──
+    console.log('── 8. asking, approving, and five givers ──');
+    // Asking for an Offer (escrow.ts requestPost, the asker pays): a gift from five people, nothing held.
+    const uma = makeMember('Uma');
+    const fivers = ['Abe', 'Bix', 'Cob', 'Dru', 'Eve'].map((n) => makeMember(n));
+    fivers.forEach((g, i) => gift(g, uma, 30 - i * 5)); // 30, 25, 20, 15, 10: 100 Beans, Abe's the biggest
+    const honey = await offer(sam, 'A jar of honey', { price_c: hc(40), priceType: 'fixed', repeatable: true });
+    const ask = await call('POST', uma, '/api/marketplace/posts/request', { postId: honey.body?.post?.id, buyerPublicKey: uma.pk });
+    assert(ask.status === 400 && ask.body?.code === 'GIFT_WAITING' && ask.body?.gift?.held_c === hc(100) && ask.body.gift.open === false
+        && /^GIFT_WAITING: Your 100 Beans from Abe and 4 others are waiting\. /.test(String(ask.body?.error)),
+        `asking for an Offer on a waiting gift: GIFT_WAITING, with code and gift beside the sentence, to the asker who pays (${ask.status} ${show(ask.body)})`);
+    const umaHome = (await home(uma))?.gift;
+    const names = (from: any) => Array.isArray(from) ? from.map((g: any) => g.name).join(',') : String(from);
+    assert(ask.body?.gift?.from?.length === 3 && names(ask.body.gift.from) === 'Abe,Bix,Cob' && ask.body.gift.people === 5
+        && umaHome?.from?.length === 3 && names(umaHome.from) === names(ask.body.gift.from) && umaHome.people === ask.body.gift.people,
+        `five givers: the refusal's gift and Home's me.gift name the same three (biggest first) and both count five; the sentence's "4 others" is that count less one (${show(ask.body?.gift)} ${show(umaHome)})`);
+
+    // A Need's author saying yes to a helper (escrow.ts approvePostRequest, the author pays).
+    const ada = makeMember('Ada');
+    gift(olive, ada, 100);
+    transfer('genesis', ada.pk, hc(50), 'seed Ada', 'direct', true);
+    const need = await offer(ada, 'Help moving a couch', { type: 'need', price_c: hc(40), priceType: 'fixed' });
+    const needId = need.body?.post?.id;
+    assert(need.status === 200 && !!needId, `setup: Ada posts a Need the Beans she holds cover (${need.status} ${show(need.body?.error ?? needId)})`);
+    const cal = makeMember('Cal');
+    const helpAsk = await call('POST', cal, '/api/marketplace/posts/request', { postId: needId, buyerPublicKey: cal.pk });
+    assert(helpAsk.status === 200 && !!helpAsk.body?.transaction?.id, `setup: Cal asks to help while Ada can pay (${helpAsk.status} ${show(helpAsk.body?.error ?? helpAsk.body?.transaction?.id)})`);
+    const figs = await offer(sam, 'A box of figs', { price_c: hc(50), priceType: 'fixed', repeatable: true });
+    const adaSpent = acceptPost(figs.body?.post?.id, ada.pk) as any;
+    assert(!!adaSpent?.id && getBalance(ada.pk).balance_c === 0, `setup: Ada spends the Beans she holds on Sam's figs (${show(adaSpent?.id)} ${getBalance(ada.pk).balance_c})`);
+    const approve = await call('POST', ada, '/api/marketplace/transactions/approve', { transactionId: helpAsk.body?.transaction?.id, authorPublicKey: ada.pk });
+    assert(approve.status === 400 && approve.body?.code === 'GIFT_WAITING' && approve.body?.gift?.held_c === hc(100) && approve.body.gift.from?.[0]?.name === 'Olive'
+        && approve.body.gift.people === 1 && /^GIFT_WAITING: Your 100 Beans from Olive are waiting\./.test(String(approve.body?.error)),
+        `Ada says yes to Cal on her waiting gift: GIFT_WAITING, with code and gift beside the sentence, to her, the payer (${approve.status} ${show(approve.body)})`);
+    assert(getBalance(ada.pk).balance_c === 0, 'and no Bean moved');
+    const dex = makeMember('Dex');
+    const helpAsk2 = await call('POST', dex, '/api/marketplace/posts/request', { postId: needId, buyerPublicKey: dex.pk });
+    assert(helpAsk2.status === 400 && helpAsk2.body?.error === "Ada can't pay for this just now." && helpAsk2.body?.code === 'payer_cant_pay' && !('gift' in (helpAsk2.body ?? {})),
+        `a helper asking on that Need now: payer_cant_pay, never Ada's reason or her gift (${helpAsk2.status} ${show(helpAsk2.body)})`);
 
     console.log(`\n${passed}/${run} passed`);
     process.exit(passed === run ? 0 : 1);

@@ -13,9 +13,11 @@
  * Offer of theirs was ever taken away by a person: so once per member, with nothing stored to remember it (after it, a gift
  * waits again only through such a removal, and a re-opening tells no giver). To each person named on the card (up to three,
  * the biggest gift first), or, when only the community gave, to whoever invited them; never a giver who has left or is
- * suspended, never the member; for a group's Offer only givers in that group. It carries the member's name and the Offer's
- * title (cut at 120), no Beans and no balance, kept and pushed as the credit notices are, data kind `first_offer` with
- * `screen: 'post'`, so a tap opens the Offer on both apps (native push-notice-check.ts noticeRoute, pwa NeedsYouIcons.tsx).
+ * suspended, never the member, never one who blocked the member or whom the member blocked (both ways, as the starred-Need
+ * push: engine/member-blocks.ts header, asked-push.ts); for a group's Offer only givers in that group. It carries the
+ * member's name and the Offer's title (cut at 120), no Beans and no balance, kept and pushed as the credit notices are,
+ * data kind `first_offer` with `screen: 'post'`, so a tap opens the Offer on both apps (native push-notice-check.ts
+ * noticeRoute, pwa NeedsYouIcons.tsx).
  *
  * A kept notice's title holds 80 characters (kept-notices.ts NOTICE_LIMITS; a longer one is not kept at all). A name is not
  * bounded at sign-up, so each title cuts the name with "…" to fit: never a notice left unkept for a long name.
@@ -27,8 +29,9 @@ import { formatHundredths, word, wordsFor } from '@beanpool/core';
 import { db } from '../db/db.js';
 import { getProfileSwitches } from '../config/node-profile.js';
 import { getMember, getMemberTrustProfile, offerRemovedByAPerson, readsAsMember, sharedOffer, sharedOfferAt } from '../state-engine.js';
-import { giftOf, type Gift, type Giver } from './credit-unlock.js';
+import { giftOf, GIVERS_NAMED, type Gift, type Giver } from './credit-unlock.js';
 import { keepNotice, NOTICE_LIMITS } from './kept-notices.js';
+import { hasBlocked } from './member-blocks.js';
 import { invitedByOf } from './way-back.js';
 import type { VoucherNotice } from './vouchers.js';
 
@@ -46,8 +49,6 @@ export const GIFT_TELL_WORDS = {
 export const THANKED_DAYS = 7;
 /** The most of an Offer's title the giver's notice carries (DESIGN §2.8). */
 export const FIRST_OFFER_TITLE_CHARS = 120;
-/** The most people a card, `me.gift` and `giftOpened` name (DESIGN §2.8, §2.11). */
-export const GIVERS_NAMED = 3;
 
 const B = (c: number) => formatHundredths(c, 'en');
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -91,20 +92,20 @@ const isEnterprise = (pk: string) => !!(db.prepare('SELECT is_treasury FROM memb
 
 /** The gift as the trust profile reads it now (a freeze, the cap and a keeper's known pledges all counted), no ledger read. */
 export function giftHeld(member: string): Gift {
-    if (isEnterprise(member)) return { held_c: 0, open: false, from: [], community: false };
+    if (isEnterprise(member)) return { held_c: 0, open: false, from: [], people: 0, community: false };
     const p = getMemberTrustProfile(member);
     return giftOf(member, { knownGrant_c: p.knownGrant, roomHeld_c: p.roomHeld });
 }
 
 /**
  * The gift as an answer carries it: the amount, up to three people (biggest first), how many people gave in all (so "{name}
- * and {count} others" reads the same as the node's own sentence, engine/credit-unlock.ts giftWaitingLine), and whether the
- * community gave part (its known floor).
+ * and {count} others" reads the same as the node's own sentence, engine/credit-unlock.ts giftWaitingLine, and a refusal's
+ * `gift` names the same three and the same count), and whether the community gave part (its known floor).
  */
 export interface GiftFace { amount_c: number; from: Giver[]; people: number; community: boolean }
 
 export function giftFace(g: Gift): GiftFace {
-    return { amount_c: g.held_c, from: g.from.slice(0, GIVERS_NAMED), people: g.from.length, community: g.community };
+    return { amount_c: g.held_c, from: g.from.slice(0, GIVERS_NAMED), people: g.people, community: g.community };
 }
 
 /** Home's `me.gift` (DESIGN §2.11): the reader's own, waiting or just opened. */
@@ -171,12 +172,18 @@ export function offerOpeners(keys: ReadonlyArray<string | null | undefined>): st
 const inGroup = (pk: string, groupId: string | null | undefined) =>
     !!groupId && !!db.prepare("SELECT 1 FROM group_members WHERE group_id = ? AND member_pubkey = ? AND status = 'active'").get(groupId, pk);
 
-/** Who hears that `member` shared a first Offer (DESIGN §2.8): the people named on the card, else whoever invited them. */
+/**
+ * Who hears that `member` shared a first Offer (DESIGN §2.8): the people named on the card, else whoever invited them. Never
+ * one who blocked the member, nor one the member blocked: no push about a blocked member's doings reaches the person who
+ * blocked them (engine/member-blocks.ts header), and, as the starred-Need push (asked-push.ts), the member's own block
+ * keeps their Offer from being pointed at the person they blocked. The inviter's fallback reads the same.
+ */
 function giversToTell(member: string, gift: Gift, post: { audienceScope: string; targetGroupId?: string | null }): string[] {
     const people = gift.from.slice(0, GIVERS_NAMED).map((g) => g.pubkey);
     const inviter = people.length === 0 && gift.community ? invitedByOf(member)?.key : undefined;
     const to = people.length > 0 ? people : inviter ? [inviter] : [];
-    return [...new Set(to)].filter((r) => r !== member && readsAsMember(r) && (post.audienceScope !== 'group' || inGroup(r, post.targetGroupId)));
+    return [...new Set(to)].filter((r) => r !== member && readsAsMember(r) && !hasBlocked(r, member) && !hasBlocked(member, r)
+        && (post.audienceScope !== 'group' || inGroup(r, post.targetGroupId)));
 }
 
 /**

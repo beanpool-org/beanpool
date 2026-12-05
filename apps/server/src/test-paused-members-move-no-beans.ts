@@ -1,8 +1,14 @@
 /**
  * A paused or suspended member moves none of their Beans (security inventory 17 Nov, risk 13): one table over every door
  * that moves Beans, credit or a pledge out of a member, each called by a member an admin, a report or a vote paused
- * ('disabled', through the real pause), by one whose status is 'disabled' written directly, and by one a report suspended
- * before the pause wrote 'disabled' ('suspended'). Every one is refused and nothing moves: no balance, no pledge, no room.
+ * ('disabled', through the real pause), by one whose status is 'disabled' written directly, by one a report suspended
+ * before the pause wrote 'disabled' ('suspended'), by a pruned account, and by the old key a re-key code holds ('suspended',
+ * the key invalidated). Every one is refused and nothing moves: no balance, no pledge, no room, no deal asked for.
+ *
+ * The ask (POST /api/marketplace/posts/request, on an offer and on a need) moves no Bean itself, and is refused all the same
+ * (Marty, 5 Dec 2026): before, a suspended member's ask was answered 200, leaving the seller of an offer a request whose yes
+ * was refused, and on a need the author's yes held Beans for a suspended helper. A suspended member's ask is answered as the
+ * one-step buy answers them: 400, "Account is suspended or disabled".
  *
  * Boots the real server; every request goes over HTTPS through the real signature middleware.
  *
@@ -73,11 +79,8 @@ async function send(method: 'POST' | 'DELETE', p: string, payload: unknown, id: 
     return { status: res.status, body: parsed };
 }
 
-/**
- * One request a door is: who signs it (the member, or someone acting on what the member asked before the pause). `yes`:
- * the ask moves no Beans itself, they move when the seller says yes, and this is that yes, for the answer the ask got.
- */
-type Call = { method: 'POST' | 'DELETE'; path: string; body: Record<string, unknown>; signer?: Id; yes?: (asked: Answer) => Call };
+/** One request a door is: who signs it (the member, or someone acting on what the member asked before the pause). */
+type Call = { method: 'POST' | 'DELETE'; path: string; body: Record<string, unknown>; signer?: Id };
 
 interface Door {
     name: string;
@@ -93,6 +96,7 @@ async function main() {
     const { startHttpsServer } = await import('./https-server.js');
     const { db, createCrowdfundProject, pledgeToProject, PLEDGE_NOT_ACTIVE_ERROR } = await import('./db/db.js');
     const { MONEY_ROUTES } = await import('./routes/money-limits-gate.js');
+    const { SUSPENDED_ASK_ERROR } = await import('./engine/escrow.js');
     const { resetGatewayRateLimit } = await import('./gateway-rate-limit.js');
     const createPost = wrapCreatePost(se.createPost);
 
@@ -124,6 +128,7 @@ async function main() {
     const helper = member('Hal');
     const friend = member('Fern');
     let billers = 0;
+    let posters = 0;
     const voucher = member('Vic');
     const other = member('Otto'); // keeps the enterprise a member asks to keep
     function completedTrade(buyer: string, sellerPk: string, beans: number) {
@@ -215,13 +220,20 @@ async function main() {
             },
         },
         {
+            // The ask moves no Bean itself: they move at the seller's yes. A member who may not trade asks for nothing
+            // (Marty, 5 Dec 2026), so no seller is left holding a request they can never accept.
             name: 'ask for an offer, Beans held on the yes (POST /api/marketplace/posts/request)',
+            setup: (m) => ({ method: 'POST', path: '/api/marketplace/posts/request', body: { postId: offerFor(m, 'Eggs').postId, buyerPublicKey: m.pk } }),
+        },
+        {
+            // The same door on a need: the member asks to do the job, and is paid. The Beans move at the yes, out of the
+            // need's author, who is active, so before the ask was refused that yes held Beans for a suspended helper.
+            // (An enterprise has no ask: the signature middleware refuses a buyerPublicKey other than the signer's.)
+            name: 'ask to help on a member\'s need, Beans held on the yes (POST /api/marketplace/posts/request, a need)',
             setup: (m) => {
-                const { seller, postId } = offerFor(m, 'Eggs');
-                return {
-                    method: 'POST', path: '/api/marketplace/posts/request', body: { postId, buyerPublicKey: m.pk },
-                    yes: (asked) => ({ method: 'POST', path: '/api/marketplace/transactions/approve', body: { transactionId: asked.body?.transaction?.id, authorPublicKey: seller.pk }, signer: seller }),
-                };
+                const poster = member(`Nell${++posters}`);
+                const postId = createPost('need', 'misc', `Weeding near ${m.callsign}`, 'An hour of weeding', hc(10), 'fixed', poster.pk)!.id;
+                return { method: 'POST', path: '/api/marketplace/posts/request', body: { postId, buyerPublicKey: m.pk } };
             },
         },
         {
@@ -329,6 +341,8 @@ async function main() {
     const pia = member('Pia');
     const dot = member('Dot');
     const sue = member('Sue');
+    const pru = member('Pru');
+    const rex = member('Rex');
     const states: Array<{ m: Id; what: string; set: () => void }> = [
         {
             m: pia, what: 'paused by an admin (the pause)',
@@ -336,6 +350,15 @@ async function main() {
         },
         { m: dot, what: "'disabled'", set: () => se.adminSetUserStatus(dot.pk, 'disabled') },
         { m: sue, what: "'suspended' (a report's suspension before the pause)", set: () => { db.prepare("UPDATE members SET status = 'suspended' WHERE public_key = ?").run(sue.pk); } },
+        { m: pru, what: "'pruned'", set: () => se.adminSetUserStatus(pru.pk, 'pruned') },
+        {
+            // A re-key code holds the old key (engine/member-wizards.ts issueRekeyCode): 'suspended', and the key invalidated.
+            m: rex, what: "the old key a re-key code holds ('suspended', key invalidated)",
+            set: () => {
+                db.prepare("UPDATE members SET status = 'suspended' WHERE public_key = ?").run(rex.pk);
+                db.prepare("INSERT INTO invalidated_keys (public_key, reason) VALUES (?, 'rekey_pending')").run(rex.pk);
+            },
+        },
     ];
     for (const s of states) {
         completedTrade(friend.pk, s.m.pk, 50);
@@ -343,26 +366,15 @@ async function main() {
         se.reconcileLedgerFromDb();
         s.set();
         const status = (db.prepare('SELECT status FROM members WHERE public_key = ?').get(s.m.pk) as { status: string }).status;
-        assert(status === 'disabled' || status === 'suspended', `${s.m.callsign} is ${s.what}: status '${status}'`);
+        assert(status === 'disabled' || status === 'suspended' || status === 'pruned', `${s.m.callsign} is ${s.what}: status '${status}'`);
         const held = se.getBalance(s.m.pk).balance_c;
         for (const [i, door] of DOORS.entries()) {
             resetGatewayRateLimit();
             const before = fingerprint();
             const call = calls[i];
-            const beforeMoney = money();
             const a = await send(call.method, call.path, call.body, call.signer ?? s.m);
-            if (call.yes && s.m === sue && a.status === 200) {
-                // The one door a member a report suspended before the pause still opens: asking for an offer, which the
-                // escrow lets them do (engine/escrow.ts requestPost: 'suspended' trades) and which moves no Bean. The
-                // Beans would move at the seller's yes, and that is refused.
-                assert(money() === beforeMoney, `${s.m.callsign}, ${s.what}: ${door.name} moves no Bean (the ask is answered, ${a.status})`);
-                resetGatewayRateLimit();
-                const yes = call.yes(a);
-                const y = await send(yes.method, yes.path, yes.body, yes.signer!);
-                assert(y.status >= 400 && y.status < 500 && money() === beforeMoney,
-                    `${s.m.callsign}, ${s.what}: the seller's yes to that ask is refused (${y.status}) and no Bean moves`);
-                continue;
-            }
+            // Every door, the ask on an offer and on a need included (a suspended member's ask was answered 200 before
+            // Marty's rule of 5 Dec 2026: engine/escrow.ts requestPost assertMayAsk).
             const moved = fingerprint() !== before;
             // A refusal (4xx), never a server fault (5xx), which an app tries again.
             assert(a.status >= 400 && a.status < 500 && !moved,
@@ -376,6 +388,24 @@ async function main() {
     const piaPledge = await send('POST', `/api/crowdfund/projects/${project}/pledge`, { amount_c: hc(5) }, pia);
     assert(piaPledge.status === 403 && piaPledge.body?.error === PLEDGE_NOT_ACTIVE_ERROR,
         `the crowdfund door answers a paused member 403 "${PLEDGE_NOT_ACTIVE_ERROR}" (${piaPledge.status} ${JSON.stringify(piaPledge.body)})`);
+
+    // The ask's own answer to a suspended member, on an offer and on a need: the one-step buy's answer to them (the hold's
+    // refusal, state-engine assertMemberActive), the same status and the same words, which both apps show as they come.
+    resetGatewayRateLimit();
+    const sueBuys = await send('POST', '/api/marketplace/posts/accept', { postId: offerFor(sue, 'Figs').postId, buyerPublicKey: sue.pk }, sue);
+    assert(sueBuys.status === 400 && sueBuys.body?.error === SUSPENDED_ASK_ERROR,
+        `the one-step buy answers a suspended member 400 "${SUSPENDED_ASK_ERROR}" (${sueBuys.status} ${JSON.stringify(sueBuys.body)})`);
+    const sueAsks: Array<[string, string]> = [
+        ['an offer', offerFor(sue, 'Plums').postId],
+        ['a need', createPost('need', 'misc', `Mulching near ${sue.callsign}`, 'An hour of mulching', hc(10), 'fixed', member(`Nell${++posters}`).pk)!.id],
+    ];
+    for (const [what, postId] of sueAsks) {
+        resetGatewayRateLimit();
+        const before = fingerprint();
+        const asked = await send('POST', '/api/marketplace/posts/request', { postId, buyerPublicKey: sue.pk }, sue);
+        assert(asked.status === sueBuys.status && asked.body?.error === sueBuys.body?.error && fingerprint() === before,
+            `the ask on ${what} answers a suspended member as the one-step buy does, ${sueBuys.status} "${sueBuys.body?.error}", and nothing moves (${asked.status} ${JSON.stringify(asked.body)})`);
+    }
 
     // ---- 3. The engine itself, past the doors ---------------------------------------------------------------------------
     // Each call against what was there just before it, so one call's outcome is never read as another's.
@@ -396,6 +426,10 @@ async function main() {
         assert((sent.refusal === null || sent.refusal instanceof Error) && !sent.moved, `transfer refuses ${s.m.callsign} (${s.what}), and nothing moves`);
         const paid = refusedAndNothingMoved(() => se.payToCommons(s.m.pk, hc(5)));
         assert(paid.refusal instanceof Error && !paid.moved, `payToCommons refuses ${s.m.callsign} (${s.what}), and nothing moves`);
+        const pears = offerFor(s.m, 'Pears').postId;
+        const asked = refusedAndNothingMoved(() => se.requestPost(pears, s.m.pk));
+        assert(asked.refusal instanceof Error && !asked.moved && (s.m !== sue || asked.refusal.message === SUSPENDED_ASK_ERROR),
+            `requestPost refuses ${s.m.callsign} (${s.what})${s.m === sue ? ` in the words "${SUSPENDED_ASK_ERROR}"` : ''}, and nothing moves`);
     }
     // And an active member's engine pledge still goes through (the check can fail).
     const before = fingerprint();

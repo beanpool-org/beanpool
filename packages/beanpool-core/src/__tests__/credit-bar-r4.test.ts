@@ -228,8 +228,9 @@ describe("the phone's Trust & Tiers lines name every way a line opens before a t
 });
 
 // Fix round 2: the old Offer list ("1 Offer: down to 200 below zero … You get the smaller of the two") is gone from every
-// guide page in every language, and so is F23's sentence. The node's rule is usableAllowance (protocol.ts): one live Offer
-// opens a vouch, a credit-line gift and the known floor whole, and what you earned opens in the Offer steps.
+// guide page in every language, and so is F23's sentence. The node's rule is usableAllowance (protocol.ts): since credit
+// unlock (#3424; Marty, 4 + 5 Dec 2026) the first Offer shared opens a vouch, a credit-line gift and the known floor whole,
+// for good, and what you earned opens in the live-Offer steps.
 describe('no guide page, in any language, keeps the old Offer list or the F23 sentence', () => {
     // ASCII, Arabic-Indic, Persian, Devanagari, Bengali, Tamil and Malayalam digits all read as ASCII; "1,000", "1.000",
     // "1 000" and "۱٬۰۰۰" read as 1000.
@@ -271,14 +272,17 @@ describe('no guide page, in any language, keeps the old Offer list or the F23 se
         expect(said).toEqual([]);
     });
 
-    it('how-it-works says what credit-line says: one Offer opens what people stand behind, then the earned steps', () => {
+    it('how-it-works says what credit-line says: the first Offer opens what people stand behind, live Offers the earned steps', () => {
         const offers = section(readFileSync(join(GUIDE, 'about/how-it-works.md'), 'utf8'), 'Your Offers unlock your credit');
         const rule = section(english('credit-line'), 'Your Offers set how much you can use');
         const bullets = rule.split('\n').filter(isBullet);
         expect(bullets).toHaveLength(2);
-        expect(bullets[0]).toContain('One live Offer opens everything people stand behind for you (a vouch, a credit-line gift, the known floor)');
+        // Credit unlock (#3424, D1/D7): the gift opens with the first Offer, for good; earned credit still follows live Offers.
+        expect(bullets[0]).toContain('Your first Offer opens everything people stand behind for you (a vouch, a credit-line gift, the known floor), and it stays open');
+        expect(bullets[1]).toContain('What you earned by trading opens with your live Offers');
         for (const b of bullets) expect(offers).toContain(b);
         expect(offers).toContain('With no live Offer, none of it is open.');
+        expect(offers).not.toContain('One live Offer opens everything people stand behind');
     });
 
     it("what-the-admins-can-see names a voucher's budget as the Ledger's row does (R3: Vouching budget)", () => {

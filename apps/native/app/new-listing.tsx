@@ -753,7 +753,7 @@ export default function NewListingScreen() {
             noteNotifyMoment(LISTING_MOMENT, { kind: 'listing' });
             // The Post that opened credit someone gave them (DESIGN-credit-unlock-offer-fable.md §2.8): the thank-you first,
             // then on as the form goes. Words only, no payout.
-            const thanks = giftCard({ gift: null, opened: made?.giftOpened, community, me: identity.callsign ?? '', beans: true });
+            const thanks = giftCard({ gift: null, opened: made?.giftOpened, community, me: identity.callsign ?? '', beans: showsBeans });
             const thank = (postId: string | null, then: () => void) => {
                 if (thanks?.kind === 'thanks') setGiftThanks({ card: thanks, postId, then });
                 else then();

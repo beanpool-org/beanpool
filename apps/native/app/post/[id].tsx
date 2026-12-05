@@ -523,7 +523,7 @@ function PostDetailModal() {
         setGiftSheet(sheet);
         return true;
     };
-    const giftIdeas = useGiftIdeas({ gift: giftOfRefusal, beans: nodeProfile?.features?.beans !== false, colors, me: identity?.publicKey, back: true });
+    const giftIdeas = useGiftIdeas({ gift: giftOfRefusal, beans: showsBeans, colors, me: identity?.publicKey, back: true });
     const [acceptHours, setAcceptHours] = useState('1');
     // The request on a standing Need whose author is agreeing to pay for it (DESIGN-standing-deals-fable §4): its payer screen shows.
     const [approvingStanding, setApprovingStanding] = useState<string | null>(null);

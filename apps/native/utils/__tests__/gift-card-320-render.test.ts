@@ -64,7 +64,8 @@ vi.mock('../../components/MemberAvatar', () => ({
 const calls = vi.hoisted(() => ({ profile: vi.fn(async (_key: string) => ({ avatar_url: 'https://riverside.example/a.jpg' })), chat: vi.fn(async () => ({ id: 'c1' })) }));
 vi.mock('../db', () => ({ getMemberProfile: calls.profile, createConversationApi: calls.chat }));
 vi.mock('../nodes', () => ({ getSavedNodes: async () => [{ url: 'https://riverside.example', alias: 'Riverside' }] }));
-vi.mock('../starter-offers', () => ({ anchorUrl: async () => 'https://riverside.example', readPricingGuide: async () => null }));
+vi.mock('../starter-offers', () => ({ readPricingGuide: async () => null }));
+vi.mock('../node-post', () => ({ anchorUrl: async () => 'https://riverside.example' }));
 
 import {
     GIFT_NOT_NOW_KEY, giftCard, giftIdeasSheet, giftSpendSheet, setLanguage, type GiftCard, type GiftCardThanks,

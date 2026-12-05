@@ -29,7 +29,8 @@ import { HOME_TARGET_DP } from './home/HomeParts';
 import { StarterOffersSheet } from './home/StarterOffersSheet';
 import { sheetStyles } from './home/sheet-parts';
 import { createConversationApi, getMemberProfile } from '../utils/db';
-import { anchorUrl, readPricingGuide } from '../utils/starter-offers';
+import { readPricingGuide } from '../utils/starter-offers';
+import { anchorUrl } from '../utils/node-post';
 import { getSavedNodes } from '../utils/nodes';
 import { communityName } from '../utils/community-name';
 

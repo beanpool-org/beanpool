@@ -4849,5 +4849,11 @@
   "Nothing to check.": "Kontrol edilecek bir şey yok.",
   "Photo (optional)": "Fotoğraf (isteğe bağlı)",
   "Next ({n} of {count})": "İleri ({n} / {count})",
-  "Posting here needs a photo you choose.": "Burada paylaşım yapmak için kendi seçtiğiniz bir fotoğrafa ihtiyacınız var."
+  "Posting here needs a photo you choose.": "Burada paylaşım yapmak için kendi seçtiğiniz bir fotoğrafa ihtiyacınız var.",
+  "Unfinished post": "Tamamlanmamış gönderi",
+  "Start fresh": "Baştan başla",
+  "Replace your unfinished post?": "Yarım kalan ilanın değiştirilsin mi?",
+  "You have an unfinished post on the map. Going on replaces it.": "Haritada yarım kalmış bir ilanın var. Devam etmek bunun yerine geçer.",
+  "Go on": "Devam et",
+  "You started a post earlier. Continue it, or start fresh?": "Daha önce bir gönderi başlattınız. Devam mı edeceksiniz, yoksa baştan mı başlayacaksınız?"
 }

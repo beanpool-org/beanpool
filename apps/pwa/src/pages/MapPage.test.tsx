@@ -16,6 +16,7 @@ import { getProfileStatus } from '../lib/profile-status';
 import { peekGiftMoment, showGiftMoment } from '../lib/gift-moment';
 import { GiftMomentHost } from '../components/GiftCard';
 import type { ComposerDraft } from '../tools/builder';
+import { keepComposerPost, type KeptPost } from '../lib/composer-draft';
 
 vi.mock('leaflet.markercluster', () => ({}));
 // Make this a Need (forum slice F9): the Need the composer posts is linked to its topic through lib/forum.
@@ -3282,7 +3283,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             expect(again.photos).toHaveLength(1);
         }
 
-        it('an idea: the Offer on the same pin, then back on the Need with its words; See my Offer closes onto it', async () => {
+        it('an idea: the Offer on the same pin, then back on the Need with its words; See my Offer opens that Offer, the Need kept', async () => {
             const { panel, create, navigate, needAt } = await needRefusedForTheGift();
             await act(async () => { fireEvent.click(within(screen.getByRole('dialog', { name: 'What could you offer?' })).getByText('An hour in the garden')); });
             expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('An hour in the garden');
@@ -3296,18 +3297,113 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             // Not sent off to Your deals: the thank-you, over the Need.
             expect(navigate).not.toHaveBeenCalledWith('marketplace', 'deals_active');
             const thanks = await screen.findByRole('dialog', { name: 'Thank you, Alice' });
+            // The follow-up the FO3 and FO4 reviews named: "See my Offer" opens the Offer just posted, by the id the node gave it
+            // (it used to close onto the Need). The Need, back in the composer, is kept in this browser as it was put back
+            // (lib/composer-draft.ts), so leaving the Map for the Offer loses nothing: it is there to post on the way back.
+            await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+            expect(JSON.parse(localStorage.getItem('beanpool_composer_draft')!).post).toEqual(expect.objectContaining({ type: 'need', title: 'Help moving a couch', description: 'Saturday morning', credits: '5' }));
             await act(async () => { fireEvent.click(within(thanks).getByText('See my Offer')); });
             expect(screen.queryByRole('dialog')).toBeNull();
-            expect(navigate).not.toHaveBeenCalledWith('marketplace', expect.anything());
+            expect(navigate).toHaveBeenCalledWith('marketplace', 'o1');
             await backOnTheNeed(panel, create, needAt);
             // The Need posted the usual way: on to Your deals.
             await waitFor(() => expect(navigate).toHaveBeenCalledWith('marketplace', 'deals_active'));
+        });
+
+        // Review of #3435, item 2: "See my Offer" leaves the Map, and App draws the Map only while its tab is open (App.tsx), so
+        // the page goes. A Need made from a forum topic (Make this a Need) came back from the kept post without its topic, and
+        // posted unlinked. The topic is kept with the post now.
+        // Round 2 (the reviewer's measured variant): back on the Map by a door that opens the composer itself (openNewPost, as
+        // the Market's + ADD POST and Home's first post bring it, `map-post`; Home's first Need, `map-post-need`), the door's
+        // effect wiped the topic the kept post had just put back. Every way back keeps it now.
+        const WAYS_BACK: Array<[string, { kind?: 'need' } | null]> = [
+            ["the Map's own New Post (+)", null],
+            ["map-post: the Market's + ADD POST (MarketplacePage.tsx:5135, :5023), Home's first post", {}],
+            ["map-post-need: Home's first Need", { kind: 'need' }],
+        ];
+        it.each(WAYS_BACK)('a Need from a forum topic: See my Offer leaves the Map; back by %s, the kept Need is still linked to its topic once it posts', async (_way, door) => {
+            vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 404, json: async () => ({}), text: async () => '' })));
+            vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(true) as any);
+            vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+            const create = vi.spyOn(api, 'createMarketplacePost');
+            const links: unknown[][] = [];
+            forumLinks.link = async (...a) => { links.push(a); return {}; };
+            const navigate = vi.fn();
+            const fromTopic: ComposerDraft = { type: 'need', title: 'Help moving a couch', description: 'Saturday morning', category: null, credits: null, priceType: null, repeatable: false, cashAlsoNeeded: false, forumTopicId: 'ft-7' };
+            let backToMap = () => {};
+            function AppWithTabs() {
+                const [tab, setTab] = React.useState('map');
+                const [draft, setDraft] = React.useState<ComposerDraft | null>(fromTopic);
+                // As App.tsx navigateToTab does for `map-post` / `map-post-need`: the Map tab, with openNewPost and its kind.
+                const [open, setOpen] = React.useState<{ kind?: 'need' } | null>(null);
+                backToMap = () => { setOpen(door); setTab('map'); };
+                const go = (to: string, id?: string) => { navigate(to, id); if (to === 'marketplace') setTab('marketplace'); };
+                return (
+                    <>
+                        {tab === 'map' && <MapPage identity={mockIdentity} openDraft={draft} onDraftOpened={() => setDraft(null)} onNavigate={go}
+                            openNewPost={!!open} initialPostType={open?.kind} onOpenNewPostHandled={() => setOpen(null)} />}
+                        <GiftMomentHost community="Riverside" me="Alice" beans onComposer={setDraft} onNavigate={go} />
+                    </>
+                );
+            }
+            const dropAPin = async (panel: HTMLElement) => {
+                await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Drop a pin/ })); });
+                const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
+                const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
+                await act(async () => { clicks.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+                const approx = within(panel).queryByRole('button', { name: 'Approximate (~100m)' });
+                if (approx) await act(async () => { fireEvent.click(approx); });
+            };
+            await act(async () => { render(<AppWithTabs />); });
+            const panel = await screen.findByTestId('map-new-post-panel');
+            await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Help moving a couch');
+            fireEvent.change(within(panel).getByPlaceholderText('B'), { target: { value: '5' } });
+            await dropAPin(panel);
+            await pickPhoto(panel);
+            create.mockRejectedValueOnce(Object.assign(new Error('GIFT_WAITING: Your 50 Beans from Riverside are waiting.'), { code: 'GIFT_WAITING', gift: COMMUNITY_GIFT }));
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Need' })); });
+            const sheet = await screen.findByRole('dialog', { name: 'Your 50 Beans from Riverside are waiting' });
+            await act(async () => { fireEvent.click(within(sheet).getByText('Post my Offer')); });
+            await act(async () => { fireEvent.click(within(screen.getByRole('dialog', { name: 'What could you offer?' })).getByText('An hour in the garden')); });
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('An hour in the garden');
+            await pickPhoto(panel);
+            create.mockResolvedValueOnce({ success: true, post: { id: 'o1' }, giftOpened: { amount_c: 5000, from: [], community: true } } as any);
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Offer' })); });
+            await waitFor(() => expect(create).toHaveBeenCalledTimes(2));
+            // The Offer is never linked to the topic; the Need is back in the composer, the thank-you over it.
+            expect(links).toEqual([]);
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Help moving a couch');
+            const thanks = await screen.findByRole('dialog', { name: 'Thank you, Alice' });
+            await act(async () => { fireEvent.click(within(thanks).getByText('See my Offer')); });
+            expect(navigate).toHaveBeenCalledWith('marketplace', 'o1');
+            expect(screen.queryByTestId('map-new-post-panel'), 'the Map is gone').toBeNull();
+            // Back on the Map (a new page), the composer opened by its + or by the door itself: the Need, under "Unfinished post".
+            await act(async () => { backToMap(); });
+            await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+            if (!door) await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'New Post' })); });
+            const again = await screen.findByTestId('map-new-post-panel');
+            await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+            expect(within(again).getByTestId('composer-resumed')).toHaveTextContent('Unfinished post');
+            expect(within(again).getByPlaceholderText('What do you need/offer?')).toHaveValue('Help moving a couch');
+            // A kept post never keeps its pin: the member drops one again.
+            await dropAPin(again);
+            create.mockResolvedValueOnce({ success: true, post: { id: 'n1' } } as any);
+            await act(async () => { fireEvent.click(within(again).getByRole('button', { name: 'Post Need' })); });
+            await waitFor(() => expect(create).toHaveBeenCalledTimes(3));
+            expect(create.mock.calls[2][0]).toEqual(expect.objectContaining({ type: 'need', title: 'Help moving a couch', price_c: 500 }));
+            await waitFor(() => expect(links).toEqual([['ft-7', 'listing', 'n1']]));
+            await waitFor(() => expect(navigate).toHaveBeenCalledWith('forum-topic', 'ft-7'));
+            expect(navigate).not.toHaveBeenCalledWith('marketplace', 'deals_active');
+            forumLinks.link = null;
         });
 
         it('Something else: a blank Offer on the same pin, then back on the Need', async () => {
             const { panel, create, needAt } = await needRefusedForTheGift();
             await act(async () => { fireEvent.click(within(screen.getByRole('dialog', { name: 'What could you offer?' })).getByText('Something else')); });
             await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+            // No "Unfinished post" question over the blank Offer: its Start fresh would throw the Need set aside away.
+            expect(within(panel).queryByTestId('composer-kind-ask')).toBeNull();
             expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('');
             expect(within(panel).getByPlaceholderText('Describe what you need/offer...')).toHaveValue('');
             expect(within(panel).queryByAltText(/photo 1/i)).toBeNull();
@@ -3334,6 +3430,10 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             await act(async () => { fireEvent.click(within(screen.getByRole('dialog', { name: 'What could you offer?' })).getByText('An hour in the garden')); });
             const again = await screen.findByTestId('map-new-post-panel');
             await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+            // The Need typed and left is the member's unfinished post: the idea asks before it takes its place, as the phone's does.
+            expect(within(again).getByPlaceholderText('What do you need/offer?')).toHaveValue('Help moving a couch');
+            await act(async () => { fireEvent.click(within(again).getByRole('button', { name: 'Go on' })); });
+            expect(within(again).getByPlaceholderText('What do you need/offer?')).toHaveValue('An hour in the garden');
             await act(async () => { fireEvent.click(within(again).getByRole('button', { name: /Drop a pin/ })); });
             const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
             const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
@@ -3343,6 +3443,499 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             await act(async () => { fireEvent.click(within(again).getByRole('button', { name: 'Post Offer' })); });
             await waitFor(() => expect(navigate).toHaveBeenCalledWith('marketplace', 'deals_active'));
             expect(screen.queryByTestId('map-new-post-panel')).toBeNull();
+        });
+    });
+
+    /*
+     * The wider kept draft (DESIGN-credit-unlock-offer-fable.md §2.6; FO4 left it out; the phone keeps one): leaving the Map
+     * tab unmounts this page, and what was typed in the composer used to go with it.
+     */
+    describe('an unfinished Offer or Need is kept when the member leaves the Map, and offered back', () => {
+        async function startAnOffer() {
+            vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(true) as any);
+            vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0 } as any);
+            const create = vi.spyOn(api, 'createMarketplacePost').mockResolvedValue({ success: true, post: { id: 'k1' } } as any);
+            const view = render(<MapPage identity={mockIdentity} openNewPost onNavigate={vi.fn()} />);
+            const panel = await view.findByTestId('map-new-post-panel');
+            await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🟢 Offer' })); });
+            fireEvent.change(within(panel).getByPlaceholderText('What do you need/offer?'), { target: { value: 'Spare jars' } });
+            fireEvent.change(within(panel).getByPlaceholderText('Describe what you need/offer...'), { target: { value: 'A box of them' } });
+            fireEvent.change(within(panel).getByPlaceholderText('B'), { target: { value: '3' } });
+            await pickPhoto(panel);
+            expect(within(panel).queryByTestId('composer-resumed'), 'a post begun now is not an unfinished one').toBeNull();
+            return { view, create };
+        }
+        /** Back on the Map (a new page), and the composer opened by its + . */
+        async function comeBack(identity = mockIdentity) {
+            const again = render(<MapPage identity={identity} onNavigate={vi.fn()} />);
+            await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+            await act(async () => { fireEvent.click(again.getByRole('button', { name: 'New Post' })); });
+            const panel = await again.findByTestId('map-new-post-panel');
+            await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+            return { again, panel };
+        }
+
+        it('left at once (the page unmounts mid-word): the words, price and photo are in the composer again, under "Unfinished post"', async () => {
+            const { view } = await startAnOffer();
+            view.unmount();
+            const { panel } = await comeBack();
+            expect(within(panel).getByTestId('composer-resumed')).toHaveTextContent('Unfinished post');
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Spare jars');
+            expect(within(panel).getByPlaceholderText('Describe what you need/offer...')).toHaveValue('A box of them');
+            expect(within(panel).getByPlaceholderText('B')).toHaveValue('3');
+            expect(within(panel).getByAltText(/photo 1/i)).toBeInTheDocument();
+            expect(within(panel).getByRole('button', { name: /Post Offer|Drop a pin/ })).toBeInTheDocument();
+        });
+
+        it('Start fresh empties the composer and lets the kept post go', async () => {
+            const { view } = await startAnOffer();
+            view.unmount();
+            const { again, panel } = await comeBack();
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Start fresh' })); });
+            expect(within(panel).queryByTestId('composer-resumed')).toBeNull();
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('');
+            expect(within(panel).queryByAltText(/photo 1/i)).toBeNull();
+            expect(localStorage.getItem('beanpool_composer_draft')).toBeNull();
+            again.unmount();
+            const { panel: third } = await comeBack();
+            expect(within(third).queryByTestId('composer-resumed')).toBeNull();
+            expect(within(third).getByPlaceholderText('What do you need/offer?')).toHaveValue('');
+        });
+
+        it('once it is posted nothing is kept; another account in this browser never sees it', async () => {
+            const { view, create } = await startAnOffer();
+            await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+            expect(localStorage.getItem('beanpool_composer_draft')).not.toBeNull();
+            view.unmount();
+            const other = { ...mockIdentity, publicKey: 'f'.repeat(64) };
+            const { again: theirs, panel: theirPanel } = await comeBack(other as typeof mockIdentity);
+            expect(within(theirPanel).queryByTestId('composer-resumed')).toBeNull();
+            expect(within(theirPanel).getByPlaceholderText('What do you need/offer?')).toHaveValue('');
+            theirs.unmount();
+            const { panel } = await comeBack();
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Drop a pin/ })); });
+            const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
+            const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
+            await act(async () => { clicks.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /^Post Offer/ })); });
+            await waitFor(() => expect(create).toHaveBeenCalledTimes(1));
+            expect(create.mock.calls[0][0]).toEqual(expect.objectContaining({ type: 'offer', title: 'Spare jars', description: 'A box of them', price_c: 300 }));
+            await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+            expect(localStorage.getItem('beanpool_composer_draft')).toBeNull();
+        });
+
+        // Review of #3435, item 2: the topic a Need was made from (Make this a Need) is kept with it, held as the page holds it:
+        // from that draft to its post. Left with the composer open, it comes back with its topic; the composer closed (✕) or
+        // Start fresh lets the topic go, as on the same page (draftTopicRef is one-shot), and the post goes up unlinked.
+        it('a Need made from a forum topic keeps its topic while it waits: left open it is linked once it posts; closed or started fresh it is not', async () => {
+            vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(false) as any);
+            vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+            const create = vi.spyOn(api, 'createMarketplacePost').mockResolvedValue({ success: true, post: { id: 'n1' } } as any);
+            const links: unknown[][] = [];
+            forumLinks.link = async (...a) => { links.push(a); return {}; };
+            const draft: ComposerDraft = { type: 'need', title: 'Seed swap ideas', description: 'Who has beans to swap?', category: null, credits: null, priceType: null, repeatable: false, cashAlsoNeeded: false, forumTopicId: 'ft-7' };
+            for (const way of ['left open', 'closed', 'start fresh'] as const) {
+                links.length = 0;
+                create.mockClear();
+                localStorage.removeItem('beanpool_composer_draft');
+                let view: ReturnType<typeof render> | undefined;
+                await act(async () => { view = render(<MapPage identity={mockIdentity} openDraft={draft} onNavigate={vi.fn()} />); });
+                const first = await view!.findByTestId('map-new-post-panel');
+                await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+                expect(within(first).getByPlaceholderText('What do you need/offer?'), way).toHaveValue('Seed swap ideas');
+                if (way === 'closed') await act(async () => { fireEvent.click(within(first).getByRole('button', { name: 'Close new post' })); });
+                view!.unmount();
+                const navigate = vi.fn();
+                const again = render(<MapPage identity={mockIdentity} onNavigate={navigate} />);
+                await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+                await act(async () => { fireEvent.click(again.getByRole('button', { name: 'New Post' })); });
+                const panel = await again.findByTestId('map-new-post-panel');
+                await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+                expect(within(panel).getByTestId('composer-resumed'), way).toHaveTextContent('Unfinished post');
+                if (way === 'start fresh') {
+                    await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Start fresh' })); });
+                    fireEvent.change(within(panel).getByPlaceholderText('What do you need/offer?'), { target: { value: 'A ladder for Sunday' } });
+                    fireEvent.change(within(panel).getByPlaceholderText('Describe what you need/offer...'), { target: { value: 'Two metres is plenty' } });
+                }
+                await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Drop a pin/ })); });
+                const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
+                const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
+                await act(async () => { clicks.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+                const approx = within(panel).queryByRole('button', { name: 'Approximate (~100m)' });
+                if (approx) await act(async () => { fireEvent.click(approx); });
+                await pickPhoto(panel);
+                await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Need' })); });
+                await waitFor(() => expect(create, way).toHaveBeenCalledTimes(1));
+                if (way === 'left open') {
+                    await waitFor(() => expect(links, way).toEqual([['ft-7', 'listing', 'n1']]));
+                    await waitFor(() => expect(navigate, way).toHaveBeenCalledWith('forum-topic', 'ft-7'));
+                } else {
+                    await waitFor(() => expect(navigate, way).toHaveBeenCalledWith('marketplace', 'deals_active'));
+                    expect(links, way).toEqual([]);
+                }
+                again.unmount();
+            }
+            forumLinks.link = null;
+        });
+
+        it('every word and photo taken out: nothing is kept, and nothing comes back', async () => {
+            const { view } = await startAnOffer();
+            const panel = view.getByTestId('map-new-post-panel');
+            await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+            expect(localStorage.getItem('beanpool_composer_draft')).not.toBeNull();
+            fireEvent.change(within(panel).getByPlaceholderText('What do you need/offer?'), { target: { value: '' } });
+            fireEvent.change(within(panel).getByPlaceholderText('Describe what you need/offer...'), { target: { value: '' } });
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Remove photo' })); });
+            expect(localStorage.getItem('beanpool_composer_draft')).toBeNull();
+            view.unmount();
+            const { panel: back } = await comeBack();
+            expect(within(back).queryByTestId('composer-resumed')).toBeNull();
+            expect(within(back).getByPlaceholderText('What do you need/offer?')).toHaveValue('');
+        });
+
+        // The phone's doors ask before a tool's or an idea's draft takes the place of an unfinished post (apps/native/tools/
+        // doors.ts replaceUnfinishedPost), and an idea's draft the member has not changed gives way without asking.
+        it('a door\'s draft over the kept post asks first: Cancel keeps the post, Go on puts the draft in; a draft left as it came gives way to the next', async () => {
+            const { view } = await startAnOffer();
+            view.unmount();
+            const idea = (title: string) => ({ type: 'offer' as const, title, description: 'An idea', category: null, credits: null, priceType: null, repeatable: false, cashAlsoNeeded: false });
+            const open = async (title: string) => {
+                let v: ReturnType<typeof render> | undefined;
+                await act(async () => { v = render(<MapPage identity={mockIdentity} openDraft={idea(title)} onNavigate={vi.fn()} />); });
+                const panel = await v!.findByTestId('map-new-post-panel');
+                await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+                return { v: v!, panel };
+            };
+            // Cancel: the member's own post stays, as it was, under "Unfinished post".
+            let { v, panel } = await open('A lift into town');
+            expect(within(panel).getByTestId('composer-replace-ask')).toHaveTextContent('Replace your unfinished post?');
+            expect(within(panel).getByTestId('composer-replace-ask')).toHaveTextContent('You have an unfinished post on the map. Going on replaces it.');
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Spare jars');
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Cancel' })); });
+            expect(within(panel).queryByTestId('composer-replace-ask')).toBeNull();
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Spare jars');
+            expect(within(panel).getByTestId('composer-resumed')).toBeInTheDocument();
+            v.unmount();
+            // Go on: the idea's draft in its place, kept now as the door put it.
+            ({ v, panel } = await open('A lift into town'));
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Go on' })); });
+            await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+            expect(within(panel).queryByTestId('composer-replace-ask')).toBeNull();
+            expect(within(panel).queryByTestId('composer-resumed')).toBeNull();
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('A lift into town');
+            expect(JSON.parse(localStorage.getItem('beanpool_composer_draft')!).post).toMatchObject({ title: 'A lift into town', door: true });
+            v.unmount();
+            // Untouched, it gives way to the next idea without asking.
+            ({ v, panel } = await open('Help with the garden'));
+            expect(within(panel).queryByTestId('composer-replace-ask')).toBeNull();
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Help with the garden');
+            // Once the member changes it, it is theirs: the next door asks again.
+            fireEvent.change(within(panel).getByPlaceholderText('Describe what you need/offer...'), { target: { value: 'Weeding, Saturdays' } });
+            await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+            expect(JSON.parse(localStorage.getItem('beanpool_composer_draft')!).post).toMatchObject({ title: 'Help with the garden', door: false });
+            v.unmount();
+            ({ panel } = await open('A lift into town'));
+            expect(within(panel).getByTestId('composer-replace-ask')).toBeInTheDocument();
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Help with the garden');
+        });
+
+        /*
+         * Review of #3435, round 2 (both findings, one class): the kept post x every door that opens the composer (MapPage's
+         * "THE KEPT POST AND THE DOORS"). Each door as App.tsx navigateToTab hands it to the page (:531-543: openNewPost with
+         * its kind or group, cleared once handled), each kind of kept post.
+         *  A. A door that asks for no kind or the kept post's own kind, and no group, puts it in the form, under "Unfinished
+         *     post". Any other leaves it out of the form, kept as it was, and the next plain + brings it back. An event or a
+         *     poll never takes its words.
+         *  B. A Need from a forum topic is linked there once it posts, whichever door it came back by.
+         * (C, the Offer from the ideas never linked: the Need door's forum-topic test above.)
+         *  D (round 3, the director's call on phone-web parity): a door that asks for the other of Offer and Need asks as the
+         *     phone does ("Unfinished post"): the form holds the kept post under the question; Continue keeps it.
+         * Round 3's review: an event's Copy, its Edit and the calendar's Start an event are doors too. A Copy closed unused
+         * left the event's words in the form, so the next + kept the kept post out and a Need or an Offer wrote them over it.
+         */
+        describe('the kept post x every door that opens the composer', () => {
+            const KEY = 'beanpool_composer_draft';
+            const base = { category: 'general', tags: [] as string[], freeTags: [] as string[], priceType: 'fixed', repeatable: false, cashAlsoNeeded: false, photos: [] as string[], focus: null, door: false };
+            const KEPT: Record<string, KeptPost | null> = {
+                'an Offer': { ...base, type: 'offer', title: 'Spare jars', description: 'A box of them', credits: '3', topic: null },
+                'a Need': { ...base, type: 'need', title: 'Help moving a couch', description: 'Saturday morning', credits: '5', topic: null },
+                'a Need from a forum topic': { ...base, type: 'need', title: 'Seed swap ideas', description: 'Who has beans to swap?', credits: '', topic: 'ft-7' },
+                'nothing': null,
+            };
+            type Door = { name: string; tab?: string; kind?: 'offer' | 'need' | 'event' | 'poll'; group?: string; copy?: true; edit?: true; calendar?: true };
+            // The event a Copy or an Edit opens: the host's view (its going list), ending in 2030, so it can still be edited.
+            const eventStart = new Date(2030, 8, 28, 9, 0);
+            const EVENT: any = {
+                id: 'ev-door', type: 'event', category: 'community', title: 'Working bee at the hall', description: 'Clearing the back garden',
+                price_c: 0, priceType: 'fixed', authorPublicKey: mockIdentity.publicKey, authorCallsign: 'Me', createdAt: '2026-09-01T00:00:00.000Z',
+                active: true, status: 'active', repeatable: false, lat: -28.55, lng: 153.5, eventStartAt: eventStart.toISOString(),
+                eventEndAt: new Date(eventStart.getTime() + 3 * 3600_000).toISOString(), eventPlaceName: 'The hall', eventPrivateNote: 'Side gate',
+                eventState: 'scheduled', audienceScope: 'public', eventRsvps: [],
+            };
+            const DOORS: Door[] = [
+                { name: "the Map's own New Post (+)" },
+                { name: "map-post (the Market's + ADD POST, Home's first post and first Offer)", tab: 'map-post' },
+                { name: "map-post-need (Home's first Need)", tab: 'map-post-need', kind: 'need' },
+                { name: "map-post-offer (the ideas' Something else)", tab: 'map-post-offer', kind: 'offer' },
+                { name: "map-post-event (the Market's New event)", tab: 'map-post-event', kind: 'event' },
+                { name: "map-post-poll (the Market's New poll)", tab: 'map-post-poll', kind: 'poll' },
+                // MarketplacePage's onPostOffer: closeDeals, then map-post-offer; the same props reach the page.
+                { name: "a bill's Post an Offer (map-post-offer)", tab: 'map-post-offer', kind: 'offer' },
+                { name: "a group's post here (map-post with the group)", tab: 'map-post', group: 'g1' },
+                { name: "an event's Copy to a new date", kind: 'event', copy: true },
+                { name: "an event's Edit", kind: 'event', edit: true },
+                { name: "the calendar's Start an event", kind: 'event', calendar: true },
+            ];
+            const TYPE_BUTTON = { offer: '🟢 Offer', need: '🟠 Need', poll: '🗳️ Poll', event: 'Event' } as const;
+            function AppDoor({ door, onNavigate }: { door: Door; onNavigate: (tab: string, id?: string) => void }) {
+                const [open, setOpen] = React.useState(!!door.tab);
+                return (
+                    <MapPage identity={mockIdentity} onNavigate={onNavigate} openNewPost={open} initialPostType={open ? door.kind : undefined}
+                        initialGroupId={open ? door.group : undefined} onOpenNewPostHandled={() => setOpen(false)}
+                        copyEventPostId={door.copy ? EVENT.id : undefined} onCopyEventHandled={() => {}}
+                        editEventPostId={door.edit ? EVENT.id : undefined} onEditEventHandled={() => {}} />
+                );
+            }
+            /** The door, as the member meets it: App's tab, a Copy or an Edit as the page mounts, the calendar's link, or the +. */
+            async function throughDoor(door: Door, navigate: (tab: string, id?: string) => void) {
+                vi.spyOn(api, 'getMarketplacePosts').mockImplementation(async (filter?: any) => (filter?.id === EVENT.id ? [EVENT] : []) as any);
+                let view: ReturnType<typeof render> | undefined;
+                await act(async () => { view = render(<AppDoor door={door} onNavigate={navigate} />); });
+                await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+                if (door.calendar) {
+                    await act(async () => { fireEvent.click(view!.getByTestId('map-calendar-button')); });
+                    await act(async () => { fireEvent.click(view!.getByTestId('calendar-start-one-link')); });
+                } else if (!door.tab && !door.copy && !door.edit) {
+                    await act(async () => { fireEvent.click(view!.getByRole('button', { name: 'New Post' })); });
+                }
+                const panel = await view!.findByTestId('map-new-post-panel');
+                await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+                if (door.copy || door.edit) expect(within(panel).getByLabelText(/What's happening/i), 'the event is in the form').toHaveValue(EVENT.title);
+                return { view: view!, panel };
+            }
+            const ASKS = (door: Door, kept: KeptPost | null): boolean =>
+                !!kept && !door.group && (door.kind === 'offer' || door.kind === 'need') && door.kind !== kept.type;
+            const keptNow = () => { const raw = localStorage.getItem(KEY); return raw ? JSON.parse(raw).post : null; };
+            const CASES = DOORS.flatMap((door) => Object.entries(KEPT).map(([keptName, kept]) => [door.name, keptName, door, kept] as const));
+            it.each(CASES)('%s x kept: %s', async (_door, _kept, door, kept) => {
+                vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(false) as any);
+                vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+                const create = vi.spyOn(api, 'createMarketplacePost').mockResolvedValue({ success: true, post: { id: 'n1' } } as any);
+                const links: unknown[][] = [];
+                forumLinks.link = async (...a) => { links.push(a); return {}; };
+                if (kept) keepComposerPost(mockIdentity.publicKey, kept);
+                const before = keptNow();
+                const navigate = vi.fn();
+                const { view, panel } = await throughDoor(door, navigate);
+                const asks = ASKS(door, kept);
+                const takes = !!kept && !door.group && (!door.kind || door.kind === kept.type);
+                if (door.kind && !asks && !door.edit) expect(within(panel).getByRole('button', { name: TYPE_BUTTON[door.kind] }), "the door's own kind").toHaveAttribute('aria-pressed', 'true');
+                if (asks) {
+                    // D: the phone's question, over the kept post on its own kind; Continue keeps it as it is.
+                    const ask = within(panel).getByTestId('composer-kind-ask');
+                    expect(ask).toHaveTextContent('Unfinished post');
+                    expect(ask).toHaveTextContent('You started a post earlier. Continue it, or start fresh?');
+                    expect(within(panel).getByRole('button', { name: TYPE_BUTTON[kept!.type] })).toHaveAttribute('aria-pressed', 'true');
+                    expect(within(panel).getByRole('button', { name: TYPE_BUTTON[door.kind!] })).toHaveAttribute('aria-pressed', 'false');
+                    expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue(kept!.title);
+                    expect(within(panel).queryByTestId('composer-resumed'), 'one question at a time').toBeNull();
+                    await act(async () => { fireEvent.click(within(ask).getByRole('button', { name: 'Continue' })); });
+                } else {
+                    expect(within(panel).queryByTestId('composer-kind-ask'), 'no question here').toBeNull();
+                }
+                if (takes || asks) {
+                    expect(within(panel).getByRole('button', { name: TYPE_BUTTON[kept!.type] })).toHaveAttribute('aria-pressed', 'true');
+                    expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue(kept!.title);
+                    expect(within(panel).getByPlaceholderText('Describe what you need/offer...')).toHaveValue(kept!.description);
+                    expect(within(panel).getByTestId('composer-resumed')).toHaveTextContent('Unfinished post');
+                } else {
+                    expect(within(panel).queryByTestId('composer-resumed')).toBeNull();
+                    if (kept) {
+                        expect(within(panel).queryByDisplayValue(kept.title), 'its words stay out of the form').toBeNull();
+                        expect(within(panel).queryByDisplayValue(kept.description), 'its words stay out of the form').toBeNull();
+                    }
+                }
+                // The kept post afterwards: as it was where the door left it out; written again as it stands where it went in.
+                await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                if (!kept) expect(keptNow()).toBeNull();
+                else if (!takes && !asks) expect(keptNow(), 'left out: unchanged').toEqual(before);
+                else expect(keptNow()).toEqual(expect.objectContaining({ type: kept.type, title: kept.title, description: kept.description, credits: kept.credits, topic: kept.topic }));
+                let form = panel;
+                if (kept && !takes && !asks) {
+                    // Closed unused, it is still as it was (its topic too); the next plain + brings it back.
+                    await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Close new post' })); });
+                    expect(keptNow(), 'closed unused: unchanged').toEqual(before);
+                    await act(async () => { fireEvent.click(view!.getByRole('button', { name: 'New Post' })); });
+                    form = await view!.findByTestId('map-new-post-panel');
+                    await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+                    expect(within(form).getByTestId('composer-resumed')).toHaveTextContent('Unfinished post');
+                    expect(within(form).getByRole('button', { name: TYPE_BUTTON[kept.type] })).toHaveAttribute('aria-pressed', 'true');
+                    expect(within(form).getByPlaceholderText('What do you need/offer?')).toHaveValue(kept.title);
+                    expect(within(form).getByPlaceholderText('Describe what you need/offer...')).toHaveValue(kept.description);
+                    // And nothing of the door's (a Copy's or an Edit's event) is written over it.
+                    await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                    expect(keptNow()).toEqual(expect.objectContaining({ type: kept.type, title: kept.title, description: kept.description, topic: kept.topic }));
+                }
+                if (kept?.topic) {
+                    // B: the Need from the topic, posted, is linked there and the member is back on the topic.
+                    await act(async () => { fireEvent.click(within(form).getByRole('button', { name: /Drop a pin/ })); });
+                    const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
+                    const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
+                    await act(async () => { clicks.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+                    const approx = within(form).queryByRole('button', { name: 'Approximate (~100m)' });
+                    if (approx) await act(async () => { fireEvent.click(approx); });
+                    await pickPhoto(form);
+                    await act(async () => { fireEvent.click(within(form).getByRole('button', { name: 'Post Need' })); });
+                    await waitFor(() => expect(create).toHaveBeenCalledTimes(1));
+                    expect(create.mock.calls[0][0]).toEqual(expect.objectContaining({ type: 'need', title: kept.title }));
+                    await waitFor(() => expect(links).toEqual([['ft-7', 'listing', 'n1']]));
+                    await waitFor(() => expect(navigate).toHaveBeenCalledWith('forum-topic', 'ft-7'));
+                }
+                forumLinks.link = null;
+            });
+
+            // A group's post is never the kept post: typing (and posting) in a group's form leaves the kept Need as it was, as the
+            // phone's group posts (their own screen, app/group-post.tsx) never touch its draft.
+            it("a group's post typed over a kept Need leaves the Need kept", async () => {
+                vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(false) as any);
+                vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+                keepComposerPost(mockIdentity.publicKey, KEPT['a Need']!);
+                const before = keptNow();
+                const group = DOORS.find(d => d.group)!;
+                const { panel } = await throughDoor(group, vi.fn());
+                fireEvent.change(within(panel).getByPlaceholderText('What do you need/offer?'), { target: { value: 'Jars for the group' } });
+                await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                expect(keptNow(), 'the group post is not kept over the Need').toEqual(before);
+                // Closed, the Need is still the kept post (the group's words were the member's own, for the group only).
+                await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Close new post' })); });
+                await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                expect(keptNow(), 'closed: the Need still kept').toEqual(before);
+            });
+
+            // The same rule on a page already open (a door can fire with the Map up: the ideas' Something else is map-post-offer).
+            it('on a page already open: left out by an event, a kept Offer is asked about at a Need door (closed unanswered, it waits as it was) and comes back for an Offer door', async () => {
+                vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(false) as any);
+                vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+                keepComposerPost(mockIdentity.publicKey, KEPT['an Offer']!);
+                const before = keptNow();
+                let openDoor: (kind: 'offer' | 'need' | 'event') => void = () => {};
+                function OpenPage() {
+                    const [kind, setKind] = React.useState<'offer' | 'need' | 'event' | null>('event');
+                    openDoor = setKind;
+                    return <MapPage identity={mockIdentity} onNavigate={vi.fn()} openNewPost={!!kind} initialPostType={kind ?? undefined} onOpenNewPostHandled={() => setKind(null)} />;
+                }
+                let view: ReturnType<typeof render> | undefined;
+                await act(async () => { view = render(<OpenPage />); });
+                const through = async (kind: 'offer' | 'need' | null) => {
+                    if (kind) await act(async () => { openDoor(kind); });
+                    const panel = await view!.findByTestId('map-new-post-panel');
+                    await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+                    return panel;
+                };
+                let panel = await through(null);
+                expect(within(panel).getByRole('button', { name: 'Event' })).toHaveAttribute('aria-pressed', 'true');
+                expect(within(panel).queryByDisplayValue('Spare jars')).toBeNull();
+                await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Close new post' })); });
+                expect(keptNow(), 'left out: unchanged').toEqual(before);
+                // D (round 3): the Need door asks, the Offer in the form under the question, as the phone's "Unfinished post".
+                panel = await through('need');
+                expect(within(panel).getByTestId('composer-kind-ask')).toHaveTextContent('You started a post earlier. Continue it, or start fresh?');
+                expect(within(panel).getByRole('button', { name: '🟢 Offer' })).toHaveAttribute('aria-pressed', 'true');
+                expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Spare jars');
+                expect(within(panel).queryByTestId('composer-resumed')).toBeNull();
+                await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Close new post' })); });
+                await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                expect(keptNow(), 'asked and closed unanswered: still the Offer').toEqual(expect.objectContaining({ type: 'offer', title: 'Spare jars', description: 'A box of them', credits: '3', topic: null }));
+                panel = await through('offer');
+                expect(within(panel).getByRole('button', { name: '🟢 Offer' })).toHaveAttribute('aria-pressed', 'true');
+                expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Spare jars');
+                expect(within(panel).getByTestId('composer-resumed')).toHaveTextContent('Unfinished post');
+            });
+
+            /*
+             * D, the other answers (round 3, the director's call): each door that asks for a kind x a kept post of the other
+             * kind (Continue is in the table above). Start fresh honours the door's kind, and only then does the kept post go.
+             * Typed into before a choice, it is still the kept post (its kind, its topic); closed with the question open, it
+             * waits as it was typed, and the next + brings it back. Nothing the member didn't choose drops it.
+             */
+            const ASK_CASES = DOORS.flatMap((door) => Object.entries(KEPT).flatMap(([keptName, kept]) => (ASKS(door, kept)
+                ? (['Start fresh', 'typed into first, then closed'] as const).map((answer) => [door.name, keptName, answer, door, kept as KeptPost] as const)
+                : [])));
+            it.each(ASK_CASES)('%s x kept: %s, %s', async (_door, _kept, answer, door, kept) => {
+                vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(false) as any);
+                vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+                keepComposerPost(mockIdentity.publicKey, kept);
+                const { view, panel } = await throughDoor(door, vi.fn());
+                const ask = within(panel).getByTestId('composer-kind-ask');
+                const title = () => within(panel).getByPlaceholderText('What do you need/offer?');
+                const words = () => within(panel).getByPlaceholderText('Describe what you need/offer...');
+                await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                expect(keptNow(), 'asked: still kept').toEqual(expect.objectContaining({ type: kept.type, title: kept.title, description: kept.description, topic: kept.topic }));
+                if (answer === 'Start fresh') {
+                    await act(async () => { fireEvent.click(within(ask).getByRole('button', { name: 'Start fresh' })); });
+                    expect(within(panel).queryByTestId('composer-kind-ask')).toBeNull();
+                    expect(within(panel).queryByTestId('composer-resumed')).toBeNull();
+                    expect(within(panel).getByRole('button', { name: TYPE_BUTTON[door.kind!] }), "the door's kind").toHaveAttribute('aria-pressed', 'true');
+                    expect(title()).toHaveValue('');
+                    expect(words()).toHaveValue('');
+                    expect(keptNow(), 'only now does it go').toBeNull();
+                    // What they write now is the one kept post, of the door's kind, linked to no topic.
+                    fireEvent.change(title(), { target: { value: 'Fresh words' } });
+                    await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                    expect(keptNow()).toEqual(expect.objectContaining({ type: door.kind, title: 'Fresh words', topic: null }));
+                } else {
+                    const typed = `${kept.description}, and more`;
+                    fireEvent.change(words(), { target: { value: typed } });
+                    await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                    expect(keptNow(), 'typed into before a choice: still the kept post').toEqual(expect.objectContaining({ type: kept.type, title: kept.title, description: typed, topic: kept.topic }));
+                    expect(within(panel).getByTestId('composer-kind-ask'), 'the question waits for an answer').toBeInTheDocument();
+                    await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Close new post' })); });
+                    await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                    expect(keptNow(), 'closed unanswered: as it was typed').toEqual(expect.objectContaining({ type: kept.type, title: kept.title, description: typed, topic: kept.topic }));
+                    await act(async () => { fireEvent.click(view.getByRole('button', { name: 'New Post' })); });
+                    const form = await view.findByTestId('map-new-post-panel');
+                    await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+                    expect(within(form).getByTestId('composer-resumed')).toHaveTextContent('Unfinished post');
+                    expect(within(form).queryByTestId('composer-kind-ask')).toBeNull();
+                    expect(within(form).getByRole('button', { name: TYPE_BUTTON[kept.type] })).toHaveAttribute('aria-pressed', 'true');
+                    expect(within(form).getByPlaceholderText('Describe what you need/offer...')).toHaveValue(typed);
+                    await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                    expect(keptNow()).toEqual(expect.objectContaining({ type: kept.type, description: typed, topic: kept.topic }));
+                }
+            });
+
+            // D for the form's own Offer and Need buttons, over a blank form a door left the kept post out of: they are doors
+            // that ask for a kind. A Copy's words are the event's, not the member's: they never keep the kept post out.
+            const eventDoor = DOORS.find((d) => d.tab === 'map-post-event')!;
+            const copyDoor = DOORS.find((d) => d.copy)!;
+            it.each([
+                ['an event door, kept an Offer, then Need: asks over the Offer', eventDoor, 'an Offer', 'need'],
+                ['an event door, kept a Need, then Need: the Need comes back', eventDoor, 'a Need', 'need'],
+                ["a Copy, kept a Need from a forum topic, then Need: the Need comes back, not the event's words", copyDoor, 'a Need from a forum topic', 'need'],
+                ['a Copy, kept a Need, then Offer: asks over the Need', copyDoor, 'a Need', 'offer'],
+            ] as const)('%s', async (_name, door, keptName, pick) => {
+                vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(false) as any);
+                vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+                const kept = KEPT[keptName]!;
+                keepComposerPost(mockIdentity.publicKey, kept);
+                const { panel } = await throughDoor(door, vi.fn());
+                expect(within(panel).queryByDisplayValue(kept.title)).toBeNull();
+                await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: TYPE_BUTTON[pick] })); });
+                await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+                expect(within(panel).getByRole('button', { name: TYPE_BUTTON[kept.type] })).toHaveAttribute('aria-pressed', 'true');
+                expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue(kept.title);
+                expect(within(panel).getByPlaceholderText('Describe what you need/offer...')).toHaveValue(kept.description);
+                if (pick !== kept.type) {
+                    expect(within(panel).getByTestId('composer-kind-ask')).toHaveTextContent('Unfinished post');
+                    expect(within(panel).queryByTestId('composer-resumed')).toBeNull();
+                } else {
+                    expect(within(panel).queryByTestId('composer-kind-ask')).toBeNull();
+                    expect(within(panel).getByTestId('composer-resumed')).toHaveTextContent('Unfinished post');
+                }
+                await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                expect(keptNow()).toEqual(expect.objectContaining({ type: kept.type, title: kept.title, description: kept.description, topic: kept.topic }));
+            });
         });
     });
 
@@ -3864,6 +4457,8 @@ describe("a tool's draft in the composer (openDraft, DESIGN-tool-template-fable.
 
         await act(async () => { view!.rerender(<MapPage identity={mockIdentity} openNewPost openDraft={{ ...draft, title: 'Tomato seed' }} />); });
         const next = await view!.findByTestId('map-new-post-panel');
+        // The tag made the first draft the member's own: the next door asks before it takes its place, as the phone's does.
+        await act(async () => { fireEvent.click(within(next).getByRole('button', { name: 'Go on' })); });
         expect(within(next).getByPlaceholderText('What do you need/offer?')).toHaveValue('Tomato seed');
         expect(within(next).queryByRole('button', { name: 'Remove Lemon' })).toBeNull();
     });

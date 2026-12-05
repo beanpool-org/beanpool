@@ -5553,5 +5553,11 @@
   "Nothing to check.": "لا شيء للمراجعة.",
   "Photo (optional)": "صورة (اختياري)",
   "Next ({n} of {count})": "التالي ({n} من {count})",
-  "Posting here needs a photo you choose.": "للنشر هنا تحتاج إلى صورة تختارها بنفسك."
+  "Posting here needs a photo you choose.": "للنشر هنا تحتاج إلى صورة تختارها بنفسك.",
+  "Unfinished post": "منشور غير مكتمل",
+  "Start fresh": "بدء من جديد",
+  "Replace your unfinished post?": "استبدال منشورك غير المكتمل؟",
+  "You have an unfinished post on the map. Going on replaces it.": "لديك منشور غير مكتمل على الخريطة. المتابعة ستستبدله.",
+  "Go on": "المتابعة",
+  "You started a post earlier. Continue it, or start fresh?": "لقد بدأت منشورًا في وقت سابق. هل ترغب في متابعته أم البدء من جديد؟"
 }

@@ -423,3 +423,53 @@ describe('the bill\'s "About: <listing> ›" closes Your deals and opens the lis
         expect(leave.mock.invocationCallOrder[0]).toBeLessThan(nav.push.mock.invocationCallOrder[0]);
     });
 });
+
+describe('credit someone gave the payer, waiting for a first Offer (DESIGN-credit-unlock-offer-fable.md §2.7; the follow-up FO3 split off)', () => {
+    // Gift 100 (a vouch), earned 300, nothing open, no Offer up: a 60-Bean bill a first Offer would make payable.
+    const READ = { balance_c: 0, usableFloor_c: 0, floor_c: -40_000, liveOffers: 0, gift: { held_c: 10_000, open: false } };
+    const WHO = { gift: { state: 'waiting', amount_c: 10_000, from: [{ pubkey: ROB, name: 'Marty' }], community: false }, community: 'Riverside' };
+    const LINE = "Your 100 Beans from Marty are waiting. Share one thing you could offer, and they're yours to use.";
+    const open = async (extra: Record<string, unknown>) => {
+        db.refreshBalanceFromServer.mockResolvedValue(READ);
+        db.getBills.mockResolvedValue({ toPay: [bill('to-pay', { creditOpen: true })], sent: [] });
+        await panel(KIM, extra);
+        await tap(allById('bill-row-')[0]);
+    };
+
+    it('the bill\'s line names who gave it (Home\'s me.gift as the phone keeps it), and "Post my Offer" opens the ideas, not the blank form', async () => {
+        const onPostMine = vi.fn();
+        const onPostOffer = vi.fn();
+        await open({ giftWho: WHO, onPostMine, onPostOffer });
+        expect(byId('bill-money')?.textContent).toBe(LINE);
+        expect(byId('bill-post-offer')?.textContent).toBe('Post my Offer');
+        expect(byId('bill-pay')?.getAttribute('aria-disabled')).toBe('true');
+        await tap(byId('bill-post-offer'));
+        expect([onPostMine.mock.calls.length, onPostOffer.mock.calls.length]).toEqual([1, 0]);
+    });
+
+    it('with nobody known to name, the node\'s line stays (still true); with no ideas door, "Post my Offer" is the blank form as before', async () => {
+        const onPostOffer = vi.fn();
+        await open({ onPostOffer });
+        expect(byId('bill-money')?.textContent).toBe('Post an Offer to open your credit line, then you can pay this.');
+        await tap(byId('bill-post-offer'));
+        expect(onPostOffer).toHaveBeenCalledTimes(1);
+    });
+
+    it('a Pay the node refuses with bill_gift_waiting goes to the gift\'s own sheet: no red line on the bill; any other refusal says its words', async () => {
+        // A read from before the gift waited (Pay on), then the node's refusal, the gift beside it (db.ts keeps code and gift).
+        const onGiftRefused = vi.fn((e: unknown) => (e as { code?: string }).code === 'bill_gift_waiting');
+        db.getBills.mockResolvedValue({ toPay: [bill('to-pay')], sent: [] });
+        await panel(KIM, { onGiftRefused });
+        await tap(allById('bill-row-')[0]);
+        db.payBill.mockRejectedValueOnce(Object.assign(new Error(LINE), { status: 409, code: 'bill_gift_waiting', gift: { held_c: 10_000, open: false, from: [{ pubkey: ROB, name: 'Marty' }], community: false } }));
+        await tap(byId('bill-pay'));
+        await tap(byId('bill-confirm-pay'));
+        expect(onGiftRefused).toHaveBeenCalledTimes(1);
+        expect(byId('bill-refusal')).toBeNull();
+        expect(byId('bill-sheet-bill-0001'), 'the bill stays open, to pay once the gift opens').not.toBeNull();
+        db.payBill.mockRejectedValueOnce(Object.assign(new Error('That bill was withdrawn.'), { status: 409, code: 'bill_withdrawn' }));
+        await tap(byId('bill-pay'));
+        await tap(byId('bill-confirm-pay'));
+        expect(byId('bill-refusal')?.textContent).toBe('That bill was withdrawn.');
+    });
+});

@@ -87,9 +87,9 @@ function Button({ label, onPress, go, disabled, testID }: { label: string; onPre
  * closing the sheet first (`leave`) so the next screen opens on top: Message opens a direct chat with the sender, the listing a
  * bill is about opens that listing, Post an Offer opens the composer on an Offer.
  */
-export function BillsTab({ me, openBillId, onBillOpened, leave }: { me: string; openBillId?: string | null; onBillOpened?: () => void; leave: () => void }) {
+export function BillsTab({ me, openBillId, onBillOpened, leave, gift }: { me: string; openBillId?: string | null; onBillOpened?: () => void; leave: () => void; gift?: BillGiftProps }) {
     return (
-        <BillsPanel me={me} openBillId={openBillId} onBillOpened={onBillOpened}
+        <BillsPanel me={me} openBillId={openBillId} onBillOpened={onBillOpened} {...gift}
             onMessage={async (peer) => {
                 try {
                     const conv = await createConversationApi('dm', [me, peer], me);
@@ -104,7 +104,18 @@ export function BillsTab({ me, openBillId, onBillOpened, leave }: { me: string; 
     );
 }
 
-export interface BillsPanelProps {
+/**
+ * Credit someone gave the payer, waiting for their first Offer (DESIGN-credit-unlock-offer-fable.md §2.7), as the screen that
+ * hosts Bills draws it (components/BillsGift.tsx): who gave it, for the bill's line (core billPaySheet `who`); the node's
+ * refusal handed to the gift's own sheet (true: the sheet is up, so no red line here); "Post my Offer" opening the ideas.
+ */
+export interface BillGiftProps {
+    giftWho?: { gift: unknown; community: string };
+    onGiftRefused?: (e: unknown) => boolean;
+    onPostMine?: () => void;
+}
+
+export interface BillsPanelProps extends BillGiftProps {
     me: string;
     /** A bill to open as the panel opens (a bell row, a push, a notice); `onBillOpened` once it has been looked for. */
     openBillId?: string | null;
@@ -114,7 +125,7 @@ export interface BillsPanelProps {
     onPostOffer?: () => void;
 }
 
-export function BillsPanel({ me, openBillId, onBillOpened, onMessage, onOpenPost, onPostOffer }: BillsPanelProps) {
+export function BillsPanel({ me, openBillId, onBillOpened, onMessage, onOpenPost, onPostOffer, giftWho, onGiftRefused, onPostMine }: BillsPanelProps) {
     const s = useBillStyles();
     const [bills, setBills] = useState<{ toPay: BillView[]; sent: BillView[] } | null>(null);
     const [failed, setFailed] = useState(false);
@@ -173,7 +184,8 @@ export function BillsPanel({ me, openBillId, onBillOpened, onMessage, onOpenPost
             <BillSheet key={current.id} bill={current} me={me}
                 onDone={(line) => { setOpen(null); setSaid(line); void read(); }}
                 onRefused={(line) => { setSaid(line); void read(); }}
-                onClose={() => setOpen(null)} onMessage={onMessage} onOpenPost={onOpenPost} onPostOffer={onPostOffer} />
+                onClose={() => setOpen(null)} onMessage={onMessage} onOpenPost={onOpenPost} onPostOffer={onPostOffer}
+                giftWho={giftWho} onGiftRefused={onGiftRefused} onPostMine={onPostMine} />
         );
     }
     const now = Date.now();
@@ -223,10 +235,10 @@ export function BillsPanel({ me, openBillId, onBillOpened, onMessage, onOpenPost
 }
 
 /** The payer's sheet for one bill (design §4.3): its lines from core billPaySheet, Pay asked once, a refusal kept on it. */
-export function BillSheet({ bill, me, onDone, onRefused, onClose, onMessage, onOpenPost, onPostOffer }: {
+export function BillSheet({ bill, me, onDone, onRefused, onClose, onMessage, onOpenPost, onPostOffer, giftWho, onGiftRefused, onPostMine }: {
     bill: BillView; me: string; onDone: (said: string) => void; onRefused?: (said: string) => void; onClose: () => void;
     onMessage?: (publicKey: string) => void; onOpenPost?: (postId: string) => void; onPostOffer?: () => void;
-}) {
+} & BillGiftProps) {
     const s = useBillStyles();
     // The NODE's read of the payer's balance (refreshBalanceFromServer, as the web reads it; core billBalanceOf), never the
     // phone's cached getBalance, which reads 0 for a missing row or tier cache and would turn Pay off on a guess (or say a
@@ -251,8 +263,11 @@ export function BillSheet({ bill, me, onDone, onRefused, onClose, onMessage, onO
         return () => { alive = false; };
     }, [me, readNo]);
 
-    const sheet = billPaySheet(bill, me, balance, Date.now(), day);
+    // Who gave the credit that waits (Home's me.gift, kept on the phone): the bill's line names them, as the web's does.
+    const sheet = billPaySheet(bill, me, balance, Date.now(), day, giftWho);
     if (!sheet) return null;
+    // "Post my Offer" while a gift waits opens the ideas, as the spending sheet's does (§2.7); any other line, the blank Offer.
+    const postOffer = sheet.money?.postMine && onPostMine ? onPostMine : onPostOffer;
     const act = async (go: () => Promise<unknown>, said: string, lost: string) => {
         if (busy) return;
         setBusy(true);
@@ -261,6 +276,9 @@ export function BillSheet({ bill, me, onDone, onRefused, onClose, onMessage, onO
             await go();
             onDone(said);
         } catch (e) {
+            // Credit someone gave them waits for a first Offer (bill_gift_waiting, with the gift beside it): the gift's own sheet
+            // over the bill (§2.7), and the bill stays as it is, to pay once it opens.
+            if (onGiftRefused?.(e)) return;
             const words = failureWords(e, lost);
             setError(words);
             // The node refused in its words: read again, so a bill paid, withdrawn or changed meanwhile closes the sheet (its
@@ -313,8 +331,8 @@ export function BillSheet({ bill, me, onDone, onRefused, onClose, onMessage, onO
                     {!!sheet.balanceRetry && <View style={s.buttons}><Button label={sheet.balanceRetry} testID="bill-balance-retry" onPress={() => setReadNo((n) => n + 1)} /></View>}
                 </View>
             )}
-            {!!sheet.postOffer && !!onPostOffer && (
-                <View style={s.buttons}><Button label={sheet.postOffer} testID="bill-post-offer" onPress={onPostOffer} /></View>
+            {!!sheet.postOffer && !!postOffer && (
+                <View style={s.buttons}><Button label={sheet.postOffer} testID="bill-post-offer" onPress={postOffer} /></View>
             )}
             {!!error && <Text style={s.refusal} accessibilityRole="alert" accessibilityLiveRegion="polite" testID="bill-refusal">{error}</Text>}
             {confirming ? (

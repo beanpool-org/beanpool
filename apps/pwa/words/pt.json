@@ -4850,5 +4850,11 @@
   "Photo (optional)": "Foto (opcional)",
   "Held in trust and system notifications": "Notificações de valores retidos em custódia e do sistema",
   "Next ({n} of {count})": "Próximo ({n} de {count})",
-  "Posting here needs a photo you choose.": "Para publicar aqui, você precisa de uma foto escolhida por você."
+  "Posting here needs a photo you choose.": "Para publicar aqui, você precisa de uma foto escolhida por você.",
+  "Unfinished post": "Publicação não finalizada",
+  "Start fresh": "Começar do zero",
+  "Replace your unfinished post?": "Substituir sua publicação não finalizada?",
+  "You have an unfinished post on the map. Going on replaces it.": "Você tem uma publicação não finalizada no mapa. Continuar irá substituí-la.",
+  "Go on": "Continuar",
+  "You started a post earlier. Continue it, or start fresh?": "Você começou uma publicação antes. Quer continuar ou começar do zero?"
 }

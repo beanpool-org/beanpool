@@ -4857,5 +4857,11 @@
   "Nothing to check.": "چیزی برای بررسی نیست.",
   "Photo (optional)": "عکس (اختیاری)",
   "Next ({n} of {count})": "بعدی ({n} از {count})",
-  "Posting here needs a photo you choose.": "برای ارسال پست در اینجا به عکسی نیاز دارید که خودتان انتخاب کنید."
+  "Posting here needs a photo you choose.": "برای ارسال پست در اینجا به عکسی نیاز دارید که خودتان انتخاب کنید.",
+  "Unfinished post": "پست ناتمام",
+  "Start fresh": "شروع از نو",
+  "Replace your unfinished post?": "پست ناتمام شما جایگزین شود؟",
+  "You have an unfinished post on the map. Going on replaces it.": "شما یک پست ناتمام روی نقشه دارید. ادامه دادن، آن را جایگزین می‌کند.",
+  "Go on": "ادامه",
+  "You started a post earlier. Continue it, or start fresh?": "قبلاً پستی را شروع کرده بودید. آن را ادامه می‌دهید یا از نو شروع می‌کنید؟"
 }

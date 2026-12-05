@@ -15,7 +15,7 @@ import { POST_TYPE_LINES, upperCase, feeOf, formatHundredths, parseHundredths } 
 import { photoFocusByPhoto, photoFocusForPhotos, storedPhotoFocus, type PhotoFocus } from '@beanpool/core';
 import { PhotoFocusDialog } from '../components/PhotoFocusDialog';
 import { cardObjectPosition, usePhotoFocusByPhoto } from '../lib/photo-focus';
-import { carryTotalToEach, perItemCreateFields, perItemFeeLine, perItemLines, priceUnitsOffered, type PerItemField, type PriceUnit } from '@beanpool/core';
+import { carryTotalToEach, isPriceUnit, perItemCreateFields, perItemFeeLine, perItemLines, priceUnitsOffered, type PerItemField, type PriceUnit } from '@beanpool/core';
 import { PerItemFields } from '../components/PerItemFields';
 import { CashAlsoNeededField, ListingReachField, RepeatableField } from '../components/ListingFormFields';
 import { useMyArea, useNearbyLimits } from '../lib/member-area';
@@ -75,6 +75,7 @@ import { AddressSearch } from '../components/AddressSearch';
 import { NewAccountCard } from '../components/NewAccountCard';
 import { nodeRefusal, PROBATION_LIMIT, type NodeRefusal } from '../lib/node-refusal';
 import { giftSheetFor, giftThanksFor } from '../lib/gift-moment';
+import { dropComposerPost, forgetKeptTopic, keepComposerPost, keptPostHasWords, keptPostPrint, readComposerPost, type KeptPost } from '../lib/composer-draft';
 import { composerVisitorNote, visitorsSeeListings } from '../lib/visitor-lobby';
 import { communityInfoOnce } from '../lib/visitor-lobby-gate';
 import { ShowOnGlobalTick, TakeQuestionsTick, showEventOnGlobal, useTakeQuestionsTick } from '../components/ShowOnGlobalRow';
@@ -461,13 +462,185 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     // One-shot (round 2, #3252 finding 1): every way the composer closes lets go of the topic, here in one place: the ✕, a
     // Poll or an Event posted from the topic's draft, a refusal's close. The listing's own post reads it before it closes.
     // Declared above the openDraft effect, so on a first render with a draft this clears first and the draft's topic stays.
-    useEffect(() => { if (!showNewPost) draftTopicRef.current = null; }, [showNewPost]);
+    // The unfinished post kept in this browser (below) carries the topic, so a Need from a topic that waits while the page is
+    // gone ("See my Offer" leaves the Map) is still linked once it posts: a composer closed lets the kept topic go too. Only a
+    // close: the page mounting shut keeps it, for the kept post read just below. And only the topic of a post the form held:
+    // a kept post a door left outside the form (`keptAside`, below) keeps its own (invariant A).
+    const composerWasOpen = useRef(false);
+    useEffect(() => {
+        if (showNewPost) { composerWasOpen.current = true; return; }
+        draftTopicRef.current = null;
+        // Closed with a door's question still open (D, below): the kept post goes back to wait outside the form, as it was,
+        // its topic too, as the phone's Cancel leaves its draft; the next + or visit brings it back.
+        const asking = kindAskRef.current;
+        if (asking) setKindAsk(null);
+        if (!composerWasOpen.current) return;
+        composerWasOpen.current = false;
+        if (keptAside.current) return;
+        if (asking) { setKeptAside(); return; }
+        const pending = keptPending.current;
+        if (pending) keptPending.current = { ...pending, post: { ...pending.post, topic: null } };
+        if (identity?.publicKey) forgetKeptTopic(identity.publicKey);
+    }, [showNewPost, identity?.publicKey]);
     // The Need door (DESIGN-credit-unlock-offer-fable.md §2.7, "What they typed is kept"; the phone's FO3 the same): the Need the
     // node refused for the gift, as typed, set aside while an Offer from the gift's ideas is written in this same composer
     // (`offering`), and put back once that Offer posts. Let go of when the composer closes, a Need posts, or anything but an
     // Offer opens in it.
     const needAsideRef = useRef<{ need: NeedAside; offering: boolean } | null>(null);
     useEffect(() => { if (!showNewPost) needAsideRef.current = null; }, [showNewPost]);
+    // The unfinished Offer or Need kept in this browser (lib/composer-draft.ts; DESIGN-credit-unlock-offer-fable.md §2.6, the
+    // phone's draft the same): leaving the Map tab unmounts this page, so what was typed is put back as the page mounts,
+    // and the composer says "Unfinished post · Start fresh" over it (`resumed`) until it goes up, starts fresh or another
+    // post is put in its place.
+    //
+    // THE KEPT POST AND THE DOORS (review of #3435, round 2: the class, not its two cases). Every door that opens the
+    // composer meets the kept post in doorMeetsKeptPost (below): the page's + (openFromPlus), another tab's openNewPost (the
+    // Market's + ADD POST and Home's first post and first Offer, `map-post`; `map-post-need`, `-offer`, `-event`, `-poll`;
+    // a bill's Post an Offer; a group's post here), the calendar's Start an event, and an event's Copy and Edit.
+    //  A. The kept post goes back into the form when the door asks for no kind, or for the kept post's own kind, and not
+    //     for a group (and asks first for the other of Offer and Need: D). Otherwise (an event, a poll, a group, an event's
+    //     Copy or Edit, the calendar's Start an event) it stays kept, untouched (words, photos, topic), outside the form
+    //     (`keptAside`), and comes back on the next plain + or the next visit. An event or a poll never takes its words, and
+    //     a Copy's or an Edit's words are the event's: the ✕ drops them, so the next + brings the kept post back.
+    //  B. When the kept post does go back in, its topic stays with it through every door: a door lets a topic go only when
+    //     the form doesn't hold the kept post (`formKept`).
+    //  C. The Offer posted from the gift's ideas over a Need set aside is never linked to the topic: the topic goes with the
+    //     Need (needNow / putNeedBack), never with the Offer.
+    //  D. A door that asks for an Offer over a kept Need, or a Need over a kept Offer (a bill's Post an Offer, the ideas'
+    //     Something else, Home's first Need, `map-post-offer` / `-need`, and the form's own Offer and Need over a kept post
+    //     waiting outside a blank form), asks as the phone does (new-listing.tsx:551-560, "Unfinished post"): the form holds
+    //     the kept post, its own kind and words, under the question. Continue keeps it as it is; Start fresh empties the
+    //     form on the door's kind, and only then does the kept post go. Typed into before a choice, it is still the kept
+    //     post; closed with the question open, it goes back to wait outside the form, as it was.
+    // As the page mounts the kept post is put in first, then the door App opened the page with has its say (the openNewPost
+    // effect below), in the same render, so a door that doesn't take it never shows its words.
+    const [resumed, setResumed] = useState(false);
+    const keptRead = useRef(false);
+    // The kind of the kept post the form holds (put back, or written as the kept post), or null when it holds none.
+    const formKept = useRef<'offer' | 'need' | null>(null);
+    // A kept post waits in this browser outside the form (A): nothing in the form writes over it, drops it or lets its topic go.
+    const keptAside = useRef(false);
+    // D: the kind a door asked for while the form holds the kept post of the other kind, under the question; null when none.
+    const [kindAsk, setKindAskState] = useState<'offer' | 'need' | null>(null);
+    const kindAskRef = useRef<'offer' | 'need' | null>(null);
+    function setKindAsk(kind: 'offer' | 'need' | null) { kindAskRef.current = kind; setKindAskState(kind); }
+    // The post as a door last put it in the form (keptPostPrint), so another door replaces it without asking until the member
+    // changes it; `doorArm`: a door has just put its draft in, read as the form next draws.
+    const doorPrint = useRef<string | null>(null);
+    const doorArm = useRef(false);
+    function putKeptIn(kept: KeptPost) {
+        keptAside.current = false;
+        formKept.current = kept.type;
+        setNewPostType(kept.type);
+        setNewPostTitle(kept.title); setNewPostDescription(kept.description); setNewPostCategory(kept.category);
+        setNewPostTags(kept.tags); setNewPostFreeTags(kept.freeTags); setNewPostCredits(kept.credits);
+        setNewPostPriceType(isPriceUnit(kept.priceType) ? kept.priceType : 'fixed');
+        setNewPostRepeatable(kept.repeatable); setNewPostCashAlsoNeeded(kept.cashAlsoNeeded);
+        setNewPostPhotos(kept.photos); notePhotosLeftOut(0, 0); resetNewPostFocus(kept.photos, kept.focus);
+        setEventIsCopy(false);
+        draftTopicRef.current = kept.topic;
+        doorPrint.current = kept.door ? keptPostPrint(kept) : null;
+        setResumed(true);
+    }
+    useEffect(() => {
+        if (keptRead.current || !identity?.publicKey) return;
+        keptRead.current = true;
+        const kept = readComposerPost(identity.publicKey);
+        if (kept) putKeptIn(kept);
+    }, [identity?.publicKey]);
+    /** A: the kept post the form holds stays kept as it is, outside the form; the form starts blank for the door. */
+    function setKeptAside() {
+        const pending = keptPending.current;
+        keptPending.current = null;
+        if (pending) keepComposerPost(pending.author, pending.post);
+        keptAside.current = true;
+        formKept.current = null;
+        doorPrint.current = null;
+        draftTopicRef.current = null;
+        setResumed(false);
+        blankOverNeed();
+        setNewPostPhotoHint(null);
+    }
+    /**
+     * A door that would take it (A: no kind or its own, no group) on a page already open: a kept post waiting outside the form
+     * comes back, as it would as the page mounts, unless the form holds words of the member's (a Copy's are the event's).
+     */
+    function keptBack(kind?: string, group?: string) {
+        if (!keptAside.current || !identity?.publicKey || group) return;
+        if (!eventIsCopy && keptPostHasWords({ title: newPostTitle, description: newPostDescription, photos: newPostPhotos })) return;
+        const kept = readComposerPost(identity.publicKey);
+        if (kept && kind && kind !== kept.type) return;
+        keptAside.current = false;
+        if (kept) putKeptIn(kept);
+    }
+    /**
+     * A door opens the composer, asking for `kind` (or none) and for `group` (or none): A, B and D above. True when it asks
+     * (D): the form then holds the kept post on its own kind, and the caller leaves the kind alone.
+     */
+    function doorMeetsKeptPost(kind?: 'offer' | 'need' | 'event' | 'poll', group?: string): boolean {
+        setKindAsk(null);
+        const listing = group ? null : kind === 'offer' ? 'offer' : kind === 'need' ? 'need' : null;
+        keptBack(listing ? undefined : kind, group);
+        const held = formKept.current;
+        let asks = false;
+        if (held && listing && listing !== held) { setKindAsk(listing); asks = true; }
+        else if (held && (group || (kind && kind !== held))) setKeptAside();
+        if (!formKept.current) draftTopicRef.current = null;
+        return asks;
+    }
+    /** D: Start fresh under a door's question: the form empty on the door's kind, and only now the kept post goes. */
+    function startFreshAs(kind: 'offer' | 'need') {
+        setKindAsk(null);
+        letKeptPostGo(); needAsideRef.current = null; blankOverNeed(); setNewPostPhotoHint(null);
+        setNewPostType(kind);
+    }
+    function openFromPlus() {
+        doorMeetsKeptPost();
+        tryOpenComposer();
+    }
+    // Kept as it is written: an Offer or a Need in the composer, never an event or a poll, an edit or a copy. Written after a
+    // short pause (a list of photos is not written on every key), and at once if the page goes first (leaving the Map tab).
+    const keptPending = useRef<{ author: string; post: KeptPost } | null>(null);
+    const keptFocus = JSON.stringify(newPostFocus.forPhotos(newPostPhotos) ?? null);
+    useEffect(() => {
+        const author = identity?.publicKey;
+        if (!showNewPost || !author || eventEdit || eventIsCopy || (newPostType !== 'offer' && newPostType !== 'need')) return;
+        const post: KeptPost = {
+            type: newPostType, title: newPostTitle, description: newPostDescription, category: newPostCategory, tags: newPostTags,
+            freeTags: newPostFreeTags, credits: newPostCredits, priceType: newPostPriceType, repeatable: newPostRepeatable,
+            cashAlsoNeeded: newPostCashAlsoNeeded, photos: newPostPhotos, focus: JSON.parse(keptFocus), door: false,
+            topic: draftTopicRef.current,
+        };
+        // A kept post waiting outside the form (A) stays as it is while the form holds nothing of the member's; an Offer or a
+        // Need they write there takes its place, as the one kept post.
+        if (keptAside.current) {
+            // A group's post never takes the kept post's place (the phone's group posts are their own screen).
+            if (!keptPostHasWords(post) || audienceScope === 'group') return;
+            keptAside.current = false;
+        }
+        const print = keptPostPrint(post);
+        if (doorArm.current) { doorArm.current = false; doorPrint.current = print; }
+        // Every word and photo taken out: nothing is kept any more (the phone's draft, written empty, offers nothing back).
+        if (!keptPostHasWords(post)) { keptPending.current = null; formKept.current = null; dropComposerPost(author); return; }
+        post.door = doorPrint.current === print;
+        formKept.current = newPostType;
+        keptPending.current = { author, post };
+        const timer = setTimeout(() => { keptPending.current = null; keepComposerPost(author, post); }, 300);
+        return () => clearTimeout(timer);
+    }, [showNewPost, identity?.publicKey, eventEdit, eventIsCopy, audienceScope, newPostType, newPostTitle, newPostDescription, newPostCategory, newPostTags,
+        newPostFreeTags, newPostCredits, newPostPriceType, newPostRepeatable, newPostCashAlsoNeeded, newPostPhotos, keptFocus]);
+    useEffect(() => () => { const p = keptPending.current; if (p) keepComposerPost(p.author, p.post); }, []);
+    /**
+     * The post went up, or the member started fresh: nothing kept, nothing waiting to be written, no topic to link. A kept
+     * post waiting outside the form (A) is never the one that went up: it stays.
+     */
+    function letKeptPostGo() {
+        keptPending.current = null;
+        if (!keptAside.current) dropComposerPost();
+        formKept.current = null;
+        draftTopicRef.current = null;
+        setResumed(false);
+    }
     const [posting, setPosting] = useState(false);
     // The node refused the post for a new account's limit or a moderation pause (G3): its own words, shown in the
     // form above the button, and the limits card for a limit. Cleared when the form closes.
@@ -684,16 +857,23 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     // Auto-open post form when navigated from marketplace or groups
     useEffect(() => {
         if (openNewPost) {
-            draftTopicRef.current = null;
             onOpenNewPostHandled?.();
+            // The ideas' "Something else" at the Need door: a blank Offer over the Need set aside, on the member's pin. The
+            // topic goes with the Need, never the Offer (C). Any other door meets the kept post (A, B), before its group.
+            // A door that asks (D) leaves the form on the kept post's own kind, under its question.
+            const aside = needAsideRef.current;
+            let asks = false;
+            if (aside && initialPostType === 'offer') {
+                aside.offering = true; blankOverNeed(); setResumed(false); setKindAsk(null); draftTopicRef.current = null;
+            } else {
+                needAsideRef.current = null;
+                asks = doorMeetsKeptPost(initialPostType, initialGroupId);
+            }
             if (initialGroupId) {
                 setAudienceScope('group');
                 setTargetGroupId(initialGroupId);
             }
-            // The ideas' "Something else" at the Need door: a blank Offer over the Need set aside, on the member's pin.
-            const aside = needAsideRef.current;
-            if (aside && initialPostType === 'offer') { aside.offering = true; blankOverNeed(); } else needAsideRef.current = null;
-            if (initialPostType) setNewPostType(initialPostType);
+            if (initialPostType && !asks) setNewPostType(initialPostType);
             setNewPostPhotoHint(null);
             tryOpenComposer();
         }
@@ -702,9 +882,31 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     // A tool's draft (openDraft): its fields in the composer, as the member would have typed them, and nothing posted.
     // Everything the draft doesn't say starts as a new post's would: a composer left open on a group, a pin or a peer
     // reach never carries into the tool's post.
+    // Over an unfinished post of the member's own (kept, or being typed, and not a door's untouched draft), it asks first, as
+    // the phone's doors do (apps/native/tools/doors.ts replaceUnfinishedPost): Go on puts the draft in, Cancel keeps the post.
+    // Never over the Need the Need door sets aside: its Offer is written beside it, not in its place.
+    const [replaceAsk, setReplaceAsk] = useState<ComposerDraft | null>(null);
+    // Before the door's effect below, which may ask as the page mounts: a form closed lets the question go with it.
+    useEffect(() => { if (!showNewPost) setReplaceAsk(null); }, [showNewPost]);
     useEffect(() => {
         if (!openDraft) return;
         onDraftOpened?.();
+        setKindAsk(null);
+        const overNeed = !!needAsideRef.current && openDraft.type === 'offer';
+        const author = identity?.publicKey;
+        const own = keptPending.current?.post ?? (author ? readComposerPost(author) : null);
+        if (!overNeed && own && !own.door) {
+            setReplaceAsk(openDraft);
+            tryOpenComposer();
+            return;
+        }
+        putDraftIn(openDraft);
+    }, [openDraft, onDraftOpened, tryOpenComposer]);
+    function putDraftIn(openDraft: ComposerDraft) {
+        setReplaceAsk(null);
+        setResumed(false);
+        keptAside.current = false; // the draft is the kept post now (Go on replaced it, or nothing of the member's was kept)
+        doorArm.current = true;
         draftTopicRef.current = openDraft.forumTopicId ?? null;
         // An idea at the Need door (§2.7): the Offer is written here with the Need set aside, on the member's own pin.
         const aside = needAsideRef.current;
@@ -768,7 +970,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             setComposerInShop(false);
         }
         tryOpenComposer();
-    }, [openDraft, onDraftOpened, tryOpenComposer]);
+    }
 
     // Initialize map
     useEffect(() => {
@@ -1561,6 +1763,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 if (linked) afterPost = () => onNavigate?.('forum-topic', fromTopic);
             }
             setAlsoOnGlobal(false);
+            letKeptPostGo();
             const aside = needAsideRef.current;
             needAsideRef.current = null;
             const needBack = aside?.offering && newPostType === 'offer' ? aside.need : null;
@@ -1595,9 +1798,10 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             refreshPosts();
             if (needBack) {
                 // An Offer posted from the Need door's ideas (§2.7): back to the Need as it was typed, the composer still open.
-                // The thank-you names no Offer here, so its "See my Offer" closes onto the Need rather than lose it (FO3 the same).
+                // The thank-you names the Offer just made: "See my Offer" opens it, and the Need, kept as it is put back here
+                // (lib/composer-draft.ts), is in the composer again with "Unfinished post" when the member comes back to post it.
                 putNeedBack(needBack);
-                giftThanksFor({ giftOpened: made?.giftOpened });
+                giftThanksFor(made);
             } else {
                 setShowNewPost(false);
                 if (afterPost) afterPost();
@@ -2105,6 +2309,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 return;
             }
             const copy = buildEventCopy(source, identity?.publicKey);
+            doorMeetsKeptPost('event');
             setNewPostType('event');
             setNewPostTitle(copy.title);
             setNewPostDescription(moved ? withMovedFromLine(seriesMovedFromLine(source.eventRepeat), copy.description) : copy.description);
@@ -2176,6 +2381,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 return;
             }
             const form = eventEditForm(source);
+            doorMeetsKeptPost('event');
             setNewPostType('event');
             setEventIsCopy(false);
             setNewPostTitle(form.title);
@@ -2731,7 +2937,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             {/* Floating Add Button — bottom right. A visitor posts nothing; the lobby's Join is the way. */}
             {!showNewPost && !visitor && (
                 <button
-                    onClick={tryOpenComposer}
+                    onClick={openFromPlus}
                     aria-label={t('New Post')}
                     className="fixed bottom-[calc(var(--bottom-nav-offset)+1.5rem)] md:bottom-6 right-3 w-14 h-14 rounded-full bg-bp-cta-fill hover:bg-bp-cta-hover text-bp-cta-on text-3xl font-light z-[101] shadow-[0_8px_30px_rgb(226,114,91,0.4)] flex items-center justify-center transition-transform transform hover:scale-105 border-2 border-white/20"
                     style={{ bottom: 'calc(var(--bottom-nav-offset) + 1.5rem)' }}
@@ -2769,6 +2975,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 onStartEvent={visitor ? undefined : () => {
                     calendarFromDoor.current = false;
                     setCalendarOpen(false);
+                    doorMeetsKeptPost('event');
                     setNewPostType('event');
                     tryOpenComposer();
                 }}
@@ -2890,8 +3097,10 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                         setComposerShop({ kind: 'hidden' });
                         setComposerInShop(false);
                         setEventIsCopy(false);
-                        if (eventEdit) {
-                            // Leaving an edit drops what was typed: the next New Post starts empty, not as this event.
+                        if (eventEdit || eventIsCopy) {
+                            // Leaving an edit drops what was typed: the next New Post starts empty, not as this event. A copy
+                            // the same: its words are the source event's, not the member's, so the next + brings the kept
+                            // post back and never writes the event's words over it (review of #3435, round 3).
                             setNewPostTitle('');
                             setNewPostDescription('');
                             setNewPostPhotos([]);
@@ -2905,6 +3114,43 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                         ✕
                     </button>
                 </div>
+
+                {/* A post started earlier and kept in this browser (lib/composer-draft.ts), back in the form: the phone's
+                    "Unfinished post" with its Start fresh, which empties the form and lets the kept post go. */}
+                {/* A door's draft over that post: the phone's "Replace your unfinished post?", asked here in the form. */}
+                {replaceAsk && (
+                    <div data-testid="composer-replace-ask" role="group" aria-label={t('Replace your unfinished post?')} className="mb-3 px-3 py-2 rounded-xl border border-border-primary bg-bg-card min-w-0">
+                        <p className="m-0 text-sm font-bold text-text-primary break-words">{t('Replace your unfinished post?')}</p>
+                        <p className="m-0 mt-1 text-sm text-text-secondary break-words">{t('You have an unfinished post on the map. Going on replaces it.')}</p>
+                        <div className="flex flex-wrap justify-end gap-2 mt-1">
+                            <button type="button" onClick={() => setReplaceAsk(null)}
+                                className="min-h-[44px] px-3 bg-transparent border-none cursor-pointer text-sm font-bold text-text-secondary">{t('Cancel')}</button>
+                            <button type="button" onClick={() => putDraftIn(replaceAsk)}
+                                className="min-h-[44px] px-3 bg-transparent border-none cursor-pointer text-sm font-bold text-link underline">{t('Go on')}</button>
+                        </div>
+                    </div>
+                )}
+                {/* A door that asked for the other of Offer and Need (D): the phone's "Unfinished post" question, asked here over
+                    the kept post. Continue keeps it; Start fresh empties the form on the door's kind and lets the kept post go. */}
+                {kindAsk && !replaceAsk && (
+                    <div data-testid="composer-kind-ask" role="group" aria-label={t('Unfinished post')} className="mb-3 px-3 py-2 rounded-xl border border-border-primary bg-bg-card min-w-0">
+                        <p className="m-0 text-sm font-bold text-text-primary break-words">{t('Unfinished post')}</p>
+                        <p className="m-0 mt-1 text-sm text-text-secondary break-words">{t('You started a post earlier. Continue it, or start fresh?')}</p>
+                        <div className="flex flex-wrap justify-end gap-2 mt-1">
+                            <button type="button" onClick={() => startFreshAs(kindAsk)}
+                                className="min-h-[44px] px-3 bg-transparent border-none cursor-pointer text-sm font-bold text-text-secondary">{t('Start fresh')}</button>
+                            <button type="button" onClick={() => setKindAsk(null)}
+                                className="min-h-[44px] px-3 bg-transparent border-none cursor-pointer text-sm font-bold text-link underline">{t('Continue')}</button>
+                        </div>
+                    </div>
+                )}
+                {resumed && !replaceAsk && !kindAsk && !eventEdit && !eventIsCopy && (newPostType === 'offer' || newPostType === 'need') && (
+                    <div data-testid="composer-resumed" className="flex flex-wrap items-center justify-between gap-2 mb-3 px-3 py-1 rounded-xl border border-border-primary bg-bg-card min-w-0">
+                        <span className="text-sm font-bold text-text-primary break-words min-w-0">{t('Unfinished post')}</span>
+                        <button type="button" onClick={() => { letKeptPostGo(); needAsideRef.current = null; blankOverNeed(); setNewPostPhotoHint(null); }}
+                            className="min-h-[44px] px-2 shrink-0 bg-transparent border-none cursor-pointer text-sm font-bold text-link underline">{t('Start fresh')}</button>
+                    </div>
+                )}
 
                 {/* Editing: the type, the audience and the host are what the event IS, and the node keeps them —
                     say so once instead of showing controls that would do nothing. */}
@@ -2927,7 +3173,14 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                             type="button"
                             aria-pressed={newPostType === tName}
                             aria-describedby={`new-post-type-line-${tName}`}
-                            onClick={() => { setNewPostType(tName); setValidationErrors(new Set()); if (tName !== 'event') setEventIsCopy(false); }}
+                            onClick={() => {
+                                setValidationErrors(new Set());
+                                // A kept post waiting outside a blank form (A): its Offer or Need is a door that asks for that kind (D).
+                                if (keptAside.current && audienceScope !== 'group' && (tName === 'offer' || tName === 'need') && doorMeetsKeptPost(tName)) return;
+                                // The member picked a kind themselves: the door's question is answered (never left over another form).
+                                if (kindAskRef.current) setKindAsk(null);
+                                setNewPostType(tName); if (tName !== 'event') setEventIsCopy(false);
+                            }}
                             className={`w-full py-3 rounded-xl border text-[15px] font-bold capitalize transition-all shadow-sm ${
                                 newPostType === tName
                                     ? (tName === 'offer' ? 'bg-bp-commit-fill border-bp-commit-fill text-bp-commit-on shadow-md scale-[1.02]' : tName === 'need' ? 'bg-bp-action-fill border-bp-action-fill text-bp-action-on shadow-md scale-[1.02]' : tName === 'event' ? 'bg-violet-700 border-violet-700 text-white shadow-md scale-[1.02]' : 'bg-purple-600 border-purple-600 text-white shadow-md scale-[1.02]')

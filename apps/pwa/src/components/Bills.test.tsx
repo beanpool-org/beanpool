@@ -15,9 +15,16 @@ const api = vi.hoisted(() => ({
 }));
 vi.mock('../lib/api', () => api);
 vi.mock('../lib/blocklist', () => ({ blockUser: vi.fn(async () => true) }));
+// Home's last answer kept in this browser (lib/home-cache.ts, IndexedDB): what a bill opened before Home drew reads its giver from.
+const kept = vi.hoisted(() => ({ home: null as unknown, keys: [] as string[] }));
+vi.mock('../lib/home-cache', () => ({
+    homeCacheKey: (pk: string) => `riverside.example|${pk}`,
+    readCachedHome: async (key: string) => { kept.keys.push(key); return kept.home; },
+}));
 
 import { BillsPanel } from './Bills';
 import { goToNoticeTarget, goToWebNeedsTarget } from './NeedsYouIcons';
+import { giftContext, noteGiftContext } from '../lib/gift-moment';
 
 const ROB = 'a'.repeat(64);
 const KIM = 'b'.repeat(64);
@@ -366,5 +373,43 @@ describe("the doors: a bell row, a notice and Home's line open the bill", () => 
         goToWebNeedsTarget({ to: 'bill', id: 'bill-0001' } as any, nav);
         goToNoticeTarget('trade.update', { screen: 'bill', billId: 'bill-0001' }, nav);
         expect(nav.mock.calls).toEqual([['marketplace', 'bill:bill-0001'], ['marketplace', 'bill:bill-0001']]);
+    });
+});
+
+describe("a bill opened before Home drew in this visit (a bell, a push, a link) still names who gave the credit that waits", () => {
+    // Gift 100 from Marty, nothing earned open, no Offer up: a first Offer would make this bill payable (core billMoneyLine).
+    const MARTY = { pubkey: ZED, name: 'Marty' };
+    const waitingRead = { balance_c: 0, usableFloor_c: 0, floor_c: -40_000, liveOffers: 0, gift: { held_c: 10_000, open: false } };
+    const open = async () => {
+        api.getBalance.mockResolvedValue(waitingRead);
+        api.getBills.mockResolvedValue({ toPay: [bill('to-pay', { creditOpen: true })], sent: [] });
+        render(<BillsPanel me={KIM} onPostOffer={vi.fn()} />);
+        await settle();
+        await click(screen.getByTestId('bill-row-bill-0001'));
+        await settle();
+    };
+    beforeEach(() => { kept.home = null; kept.keys = []; noteGiftContext({ gift: null }); });
+    afterEach(() => { noteGiftContext({ gift: null }); });
+
+    it("Home's kept answer for this member names the giver on the bill's line; Post my Offer", async () => {
+        kept.home = { answer: { me: { gift: { state: 'waiting', amount_c: 10_000, from: [MARTY], community: false } } }, savedAt: 1 };
+        await open();
+        expect(kept.keys).toEqual([`riverside.example|${KIM}`]);
+        expect(screen.getByTestId('bill-money').textContent).toBe("Your 100 Beans from Marty are waiting. Share one thing you could offer, and they're yours to use.");
+        expect(screen.getByTestId('bill-post-offer').textContent).toBe('Post my Offer');
+        expect(giftContext().gift).toMatchObject({ from: [{ name: 'Marty' }] });
+    });
+
+    it("nothing kept: the line the balance answer gives, which stays true; Home's own copy, once noted, is never read over", async () => {
+        await open();
+        expect(screen.getByTestId('bill-money').textContent).toBe('Post an Offer to open your credit line, then you can pay this.');
+        cleanup();
+        // Home drew in this visit: its me.gift names the giver, and the kept copy is not asked.
+        noteGiftContext({ gift: { state: 'waiting', amount_c: 10_000, from: [{ pubkey: ROB, name: 'Ana' }], community: false } });
+        kept.keys = [];
+        kept.home = { answer: { me: { gift: { state: 'waiting', amount_c: 10_000, from: [MARTY], community: false } } }, savedAt: 1 };
+        await open();
+        expect(kept.keys).toEqual([]);
+        expect(screen.getByTestId('bill-money').textContent).toContain('from Ana');
     });
 });

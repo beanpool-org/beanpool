@@ -32,7 +32,7 @@ import { MapAreaRing } from '../components/MapAreaRing';
 import * as Location from 'expo-location';
 import * as Crypto from 'expo-crypto';
 import { linkPostedNeed, noteNeedLinked, takeNeedSeed, type NeedSeed } from '../utils/forum-need';
-import { dropNeedAside, keepNeedAside, readNeedAside, type NeedAside } from '../utils/need-aside';
+import { dropNeedAside, keepNeedAside, needAsideComesBack, readNeedAside, type NeedAside } from '../utils/need-aside';
 import { LINK_WORDS } from '../components/forum/forum-words';
 import { router, useLocalSearchParams, useNavigation } from 'expo-router';
 import { StackActions, useRoute } from '@react-navigation/native';
@@ -296,7 +296,9 @@ export default function NewListingScreen() {
     // where the form goes after it; the photo box's helping line, carried by a draft an idea opened (D5).
     const [giftSheet, setGiftSheet] = useState<GiftSpendSheet | null>(null);
     const [doorGift, setDoorGift] = useState<unknown>(null);
-    const [giftThanks, setGiftThanks] = useState<{ card: GiftCardThanks; postId: string | null; then: () => void } | null>(null);
+    // `overNeed`: the Offer was posted from the Need door's ideas and the Need is back in this form: "See my Offer" opens the
+    // Offer over the form, so Back comes back to the Need as typed.
+    const [giftThanks, setGiftThanks] = useState<{ card: GiftCardThanks; postId: string | null; then: () => void; overNeed?: boolean } | null>(null);
     const [photoHint, setPhotoHint] = useState('');
     /**
      * The Need set aside while the member posts an Offer from the Need door's ideas (§2.7): back in the form after Post. Kept on
@@ -538,8 +540,12 @@ export default function NewListingScreen() {
             // With a Need set aside, the draft is the Offer the member was writing on the way to it (the idea's words and
             // their own photo, words and price): Continue brings that Offer back, and the Need waits on until it posts, as
             // an idea opened later does (the node refuses the Need until an Offer is posted). Only with no such Offer does
-            // Continue bring the Need straight back, with its photos, their focus and its topic. Start fresh lets both go.
-            const offerFirst = !!aside && decision !== 'start-fresh' && d?.postType !== 'need';
+            // Continue bring the Need straight back, with its photos, their focus and its topic. Start fresh lets both go. Once the
+            // node takes the Need by now (an Offer of theirs posted elsewhere, a group's form or the web, or Beans that cover it:
+            // utils/need-aside.ts needAsideComesBack, the node's balance answer), it comes straight back too: the Offer was only
+            // its way there. Read only when it decides something: never for a tool's draft (above), nor with no Offer to weigh.
+            const offerFirst = !!aside && decision !== 'start-fresh' && d?.postType !== 'need'
+                && !(await needAsideComesBack(aside, identity?.publicKey));
             if (aside || decision === 'ask-unfinished') {
                 Alert.alert(
                     t('Unfinished post'),
@@ -763,8 +769,8 @@ export default function NewListingScreen() {
             // The Post that opened credit someone gave them (DESIGN-credit-unlock-offer-fable.md §2.8): the thank-you first,
             // then on as the form goes. Words only, no payout.
             const thanks = giftCard({ gift: null, opened: made?.giftOpened, community, me: identity.callsign ?? '', beans: showsBeans });
-            const thank = (postId: string | null, then: () => void) => {
-                if (thanks?.kind === 'thanks') setGiftThanks({ card: thanks, postId, then });
+            const thank = (postId: string | null, then: () => void, overNeed = false) => {
+                if (thanks?.kind === 'thanks') setGiftThanks({ card: thanks, postId, then, overNeed });
                 else then();
             };
             // An Offer posted from the Need door's ideas (§2.7): back to the Need, as it was typed. First, before the topic's
@@ -774,7 +780,8 @@ export default function NewListingScreen() {
                 noteNotifyMoment(LISTING_MOMENT, { kind: 'listing' });
                 putNeedBack(aside);
                 setPosting(false);
-                thank(null, () => {});
+                // "See my Offer" opens the Offer just posted, by its id, over this form; Back from it is the Need again.
+                thank(made?.post?.id ?? newId, () => {}, true);
                 return;
             }
             // Only a Need is linked to the topic it was made from: the topic shows it as "Posted as a Need".
@@ -824,6 +831,11 @@ export default function NewListingScreen() {
         setGiftThanks(null);
         DeviceEventEmitter.emit(GIFT_THANKED_EVENT, Date.now());
         if (!open) return;
+        if (see && open.postId && open.overNeed) {
+            // The Need stays in the form (and its draft) under the Offer's page, ready to post when they come back.
+            router.push({ pathname: '/post/[id]', params: { id: open.postId } });
+            return;
+        }
         if (see && open.postId) {
             resetNewPost();
             setShowNewPost(false);

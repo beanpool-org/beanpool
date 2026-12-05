@@ -4675,5 +4675,11 @@
   "Nothing to check.": "確認するものはありません。",
   "Photo (optional)": "写真（任意）",
   "Next ({n} of {count})": "次へ ({n}/{count})",
-  "Posting here needs a photo you choose.": "ここで投稿するには、ご自分で選んだ写真が必要です。"
+  "Posting here needs a photo you choose.": "ここで投稿するには、ご自分で選んだ写真が必要です。",
+  "Unfinished post": "作成途中の投稿",
+  "Start fresh": "最初から作成",
+  "Replace your unfinished post?": "作成途中の投稿を置き換えますか？",
+  "You have an unfinished post on the map. Going on replaces it.": "マップ上に作成途中の投稿があります。進むと置き換えられます。",
+  "Go on": "進む",
+  "You started a post earlier. Continue it, or start fresh?": "以前作成途中の投稿があります。再開しますか、最初から作成しますか？"
 }

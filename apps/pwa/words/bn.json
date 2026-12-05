@@ -4857,5 +4857,11 @@
   "Nothing to check.": "যাচাই করার কিছু নেই।",
   "Photo (optional)": "ছবি (ঐচ্ছিক)",
   "Next ({n} of {count})": "পরেরটি ({count}টির মধ্যে {n})",
-  "Posting here needs a photo you choose.": "এখানে পোস্ট করতে আপনার নিজের বেছে নেওয়া একটি ছবি প্রয়োজন।"
+  "Posting here needs a photo you choose.": "এখানে পোস্ট করতে আপনার নিজের বেছে নেওয়া একটি ছবি প্রয়োজন।",
+  "Unfinished post": "অসম্পূর্ণ পোস্ট",
+  "Start fresh": "নতুন করে শুরু করুন",
+  "Replace your unfinished post?": "আপনার অসমাপ্ত পোস্টটি কি প্রতিস্থাপন করবেন?",
+  "You have an unfinished post on the map. Going on replaces it.": "মানচিত্রে আপনার একটি অসমাপ্ত পোস্ট রয়েছে। এগিয়ে গেলে সেটি প্রতিস্থাপিত হবে।",
+  "Go on": "এগিয়ে যান",
+  "You started a post earlier. Continue it, or start fresh?": "আপনি আগে একটি পোস্ট শুরু করেছিলেন। এটি চালু রাখবেন, নাকি নতুন করে শুরু করবেন?"
 }

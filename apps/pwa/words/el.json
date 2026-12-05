@@ -4849,5 +4849,11 @@
   "Nothing to check.": "Τίποτα για έλεγχο.",
   "Photo (optional)": "Φωτογραφία (προαιρετικά)",
   "Next ({n} of {count})": "Επόμενο ({n} από {count})",
-  "Posting here needs a photo you choose.": "Για να δημοσιεύσεις εδώ, χρειάζεσαι μια φωτογραφία που θα διαλέξεις εσύ."
+  "Posting here needs a photo you choose.": "Για να δημοσιεύσεις εδώ, χρειάζεσαι μια φωτογραφία που θα διαλέξεις εσύ.",
+  "Unfinished post": "Ημιτελής ανάρτηση",
+  "Start fresh": "Έναρξη από την αρχή",
+  "Replace your unfinished post?": "Αντικατάσταση της ημιτελούς δημοσίευσής σου;",
+  "You have an unfinished post on the map. Going on replaces it.": "Έχεις μια ημιτελή δημοσίευση στον χάρτη. Αν συνεχίσεις, θα αντικατασταθεί.",
+  "Go on": "Συνέχεια",
+  "You started a post earlier. Continue it, or start fresh?": "Ξεκίνησες μια ανάρτηση νωρίτερα. Θέλεις να τη συνεχίσεις ή να ξεκινήσεις από την αρχή;"
 }

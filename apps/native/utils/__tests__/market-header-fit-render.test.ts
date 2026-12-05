@@ -148,6 +148,8 @@ vi.mock('../../app/NodeStatusContext', () => ({ useNodeStatus: () => ({ recheck:
 
 vi.mock('@expo/vector-icons', () => ({ MaterialCommunityIcons: ({ name }: { name: string }) => createElement('i', { 'data-icon': name }) }));
 vi.mock('expo-image', () => ({ Image: () => createElement('img') }));
+// The Bills tab's gift sheets (components/BillsGift.tsx → GiftSheets.tsx) read the safe area, as the other Market render tests stub it.
+vi.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 24, bottom: 0, left: 0, right: 0 }) }));
 vi.mock('expo-linear-gradient', () => ({ LinearGradient: ({ children }: { children?: unknown }) => createElement('div', null, children as any) }));
 vi.mock('expo-haptics', () => ({ impactAsync: async () => {}, notificationAsync: async () => {}, selectionAsync: async () => {} }));
 vi.mock('expo-secure-store', () => ({

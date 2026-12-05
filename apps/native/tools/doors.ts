@@ -19,7 +19,7 @@ import { t, type ShopCategory, type StarterOpening, type ToolNeedDraft, type Too
 import { keepToolPhoto, toolPhotoDataUri } from './photos';
 import { communityKey } from './community';
 import { clearShopChoice, rememberShopChoice } from '../utils/shop-choice';
-import { readNeedAside } from '../utils/need-aside';
+import { needAsideComesBack, readNeedAside } from '../utils/need-aside';
 
 /** The Offer composer's draft key (app/new-listing.tsx `OFFER_DRAFT_KEY`, read there and never changed here). */
 export const OFFER_DRAFT_KEY = 'beanpool_offer_draft';
@@ -137,14 +137,30 @@ function needAlreadyWaiting(): void {
 }
 
 /**
+ * Said when the Need set aside no longer waits: the node takes it by now (an Offer of theirs posted elsewhere, or Beans that
+ * cover it: utils/need-aside.ts needAsideComesBack). OK opens the form, whose Continue brings that Need back; this one is next.
+ */
+function needComesBackFirst(): void {
+    Alert.alert(t('A Need is already waiting'), t('The Need you started can be posted now. Continue it first, then you can post this one.'), [
+        { text: t('OK'), onPress: () => router.push('/new-listing?newPost=need') },
+    ]);
+}
+
+/**
  * `needDoor`: the Need composer, prefilled. Nothing is posted until the member taps Post. It has no sheet, so an
  * unfinished post on the map that it would replace is asked about first, as the List sheet says it for an Offer. The
  * composer keeps one draft, so a List sheet's "Put this in your shop" goes with the Offer this replaces. With a Need set
  * aside at the Need door on this community, it says so plainly and opens nothing ({@link needAlreadyWaiting}): the draft (the
- * Offer on its way) and the Need both stay as they were.
+ * Offer on its way) and the Need both stay as they were. Once the node takes that Need by now, it says so and opens the form
+ * on it instead ({@link needComesBackFirst}).
  */
 export async function openNeedComposer(owner: string, tool: string, draft: ToolNeedDraft): Promise<void> {
-    if (await readNeedAside(await AsyncStorage.getItem('beanpool_anchor_url'))) { needAlreadyWaiting(); return; }
+    const aside = await readNeedAside(await AsyncStorage.getItem('beanpool_anchor_url'));
+    if (aside) {
+        if (await needAsideComesBack(aside, owner)) needComesBackFirst();
+        else needAlreadyWaiting();
+        return;
+    }
     if (await unfinishedPostHere() && !await replaceUnfinishedPost()) return;
     await writeDraft('need', owner, tool, draft, null);
     await clearShopChoice();

@@ -63,9 +63,12 @@ describe('the doors to the listing form', () => {
             // The Offer a starter draft opens from a listing's spending sheet (the gift's ideas), which comes back there after Post;
             // then (links after pushes) a tool's Offer (through the List sheet) and its Need, and the Offer a starter draft opens
             // from Home ("What could you offer?", the gift's card).
-            'tools/doors.ts': ["'offer', after: 'back'", "'offer'", "'need'", "'offer'"],
+            // A tool's Need over a Need set aside that the node takes by now opens the form on that Need first (its Continue).
+            'tools/doors.ts': ["'offer', after: 'back'", "'offer'", "'need'", "'need'", "'offer'"],
             // A bill the payer can't pay yet: "Post an Offer" beside its money line (DESIGN-getting-paid-fable §4.3, slice B2).
             'components/Bills.tsx': ["'offer'"],
+            // The same bill while credit someone gave them waits: the gift's ideas, whose Something else comes back after Post.
+            'components/BillsGift.tsx': ["'offer', after: 'back'"],
             // A topic's own ⋯ "Make this a Need" (forum slice F9 part 3): the Need form, with the topic it links once posted.
             'app/forum/[id].tsx': ["'need', fromTopic: topic.id"],
         });

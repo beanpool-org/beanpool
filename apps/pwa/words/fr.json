@@ -4850,5 +4850,11 @@
   "Nothing to check.": "Rien à vérifier.",
   "Photo (optional)": "Photo (facultatif)",
   "Next ({n} of {count})": "Suivant ({n} sur {count})",
-  "Posting here needs a photo you choose.": "Pour publier ici, il vous faut une photo que vous avez choisie."
+  "Posting here needs a photo you choose.": "Pour publier ici, il vous faut une photo que vous avez choisie.",
+  "Unfinished post": "Publication non terminée",
+  "Start fresh": "Recommencer",
+  "Replace your unfinished post?": "Remplacer votre publication non finalisée ?",
+  "You have an unfinished post on the map. Going on replaces it.": "Vous avez une publication non finalisée sur la carte. Continuer la remplacera.",
+  "Go on": "Continuer",
+  "You started a post earlier. Continue it, or start fresh?": "Vous avez commencé une publication plus tôt. Voulez-vous la continuer ou recommencer ?"
 }

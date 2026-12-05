@@ -383,7 +383,7 @@ describe('a bill\'s line while the gift waits (DESIGN §2.2: core bills.ts with 
         expect(billMoneyLine(B(350), read, true, '5 Jan', who).case).toBe('open_line');
         expect(billMoneyLine(B(50), read, false, '5 Jan', who).case).toBe('nothing');
         expect(billMoneyLine(B(50), { ...read, usableFloor_c: -B(100), gift: { held_c: B(100), open: true } }, true, '5 Jan', who).case).toBe('credit');
-        const { gift: _g, ...older } = read;
+        const older = { ...read, gift: undefined };
         expect(billMoneyLine(B(50), older, true, '5 Jan', who).case).toBe('open_line');
     });
 
@@ -394,6 +394,7 @@ describe('a bill\'s line while the gift waits (DESIGN §2.2: core bills.ts with 
         const bill: BillView = {
             id: 'b1', role: 'to-pay', billerPublicKey: 'pk-ana', billerName: 'Ana', payerPublicKey: 'pk-sam', payerName: 'Sam', amount_c: B(50),
             whatFor: 'Eggs', state: 'sent', sentAt: '2026-12-04T00:00:00.000Z', expiresAt: '2027-01-03T00:00:00.000Z', paidAt: null, known: true, creditOpen: true,
+            postId: null, postTitle: null, standingId: null,
         };
         const sheet = billPaySheet(bill, 'pk-sam', read, Date.parse('2026-12-05T00:00:00.000Z'), () => '3 Jan', who)!;
         expect(sheet.money?.case).toBe('gift_waiting');

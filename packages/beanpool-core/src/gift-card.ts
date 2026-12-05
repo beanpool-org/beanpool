@@ -53,7 +53,7 @@ export interface GiftCardInput {
 interface GiftCardBase {
     /** Whose photo the card shows: the first person who gave it. Not a button (small cards never open a profile). Null: only the community gave. */
     giver: GiftGiver | null;
-    /** The `dismissed` entry the card's own put-away writes ("Not now" or Done): key and the moment to stamp. */
+    /** The `dismissed` key the card's own put-away writes ("Not now" or Done); the app stamps it with the moment it was pressed. */
     dismiss: { key: string };
 }
 

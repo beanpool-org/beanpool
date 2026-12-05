@@ -49,8 +49,11 @@ export interface StarterOpening {
      */
     credits: number | null;
     priceType: 'fixed' | 'hourly';
-    /** The photo box's helping line (D5): "Add one photo: you, your garden, your tools, anything that shows it." */
-    photoHint: string;
+    /**
+     * The photo box's helping line (D5): "Add one photo: you, your garden, your tools, anything that shows it." Always set
+     * by starterOpeningFor; optional so an opening a caller writes by hand still types.
+     */
+    photoHint?: string;
 }
 
 /** One row of the sheet. */

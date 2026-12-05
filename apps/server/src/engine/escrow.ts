@@ -394,7 +394,9 @@ export const PAYEE_CANT_TAKE_ON_ERROR = word('This member can’t take this on r
  * code holds their key, or a report's suspension from before the pause), and not paused ('disabled') or removed ('pruned').
  * Before, a helper who asked while active and was suspended or paused after had Beans held for them by the author's yes
  * (requestHoldChecks asked about the author and the payer, never the payee), and a suspended seller's Offer could be taken up.
- * Only a new deal: a release, a ruling and a standing deal's next period still pay them, as they close what was agreed before.
+ * Only a new deal: a release and a ruling still pay them, as they close what was agreed before. A standing deal's next
+ * period still pays a suspended one (today the old key a re-key code holds, which the key move then carries on with), and
+ * ends for a paused or removed one (assertAccountOpen, the same check on an Offer and on a Need: requestHoldChecks).
  */
 function assertPayeeMayTakeOn(payee: string): void {
     const row = db.prepare('SELECT status FROM members WHERE public_key = ?').get(payee) as { status?: string } | undefined;
@@ -882,6 +884,13 @@ export function requestHoldChecks(
         throw Object.assign(new Error(standingLines.keeperPayee()), { status: 403, statusCode: 403, code: 'standing_keeper' });
     }
     const parties: HoldParties = { payer: row.buyer_pubkey, payee: row.seller_pubkey, isEnterprisePayer, isPayeeKeeper };
+    // A standing deal's next period, at its payee (the helper), as an Offer's seller is checked at the top of offerHoldChecks
+    // (6 Dec 2026, from the #3427 deciding review): it holds and pays nothing to a helper whose account is paused ('disabled'),
+    // removed ('pruned') or wound up, and the refusal ends the deal 'account_closed' with the Offer's notice
+    // (standing-deals.ts payNext, endReasonOf). Before, a Need's period read no payee status at all, so a helper paused or
+    // removed after the first period was paid every period after. Before the funding, so a payer who is short as well never
+    // reads as short: the deal can't go on either way. A suspended helper is paid, as before.
+    if (opts.scheduled) assertAccountOpen(parties.payee);
 
     // A standing deal's period lowered to 0 (DESIGN-getting-paid-fable §5) moves nothing, so there is nothing to fund.
     if (!(opts.scheduled && row.amount_c === 0)) {

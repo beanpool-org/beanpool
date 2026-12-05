@@ -586,6 +586,7 @@ export const SUITES = [
     'test-unfunded-pledges-return',
     'test-standing-deals',
     'test-standing-lower',
+    'test-standing-payee-status',
     'test-bills',
     'test-bills-invite',
     'test-enterprise-text',

@@ -50,7 +50,8 @@ import { getPosts } from '@beanpool/engine';
 import { db } from '../db/db.js';
 import { getNodeRole } from '../config/node-role.js';
 import { assertFeatureOn, getProfileSwitches } from '../config/node-profile.js';
-import { keepNotice, keptNoticeDetails } from './kept-notices.js';
+import { keepNotice, keptNoticeDetails, NOTICE_LIMITS } from './kept-notices.js';
+import { giftWaitingLine, spendCheck } from './credit-unlock.js';
 import { marketplacePostOutOfSight } from './post-sight.js';
 import { audienceRefusal } from './member-signature.js';
 import { audienceStanding, isLocalNetworkHost, normalizeAddress } from './own-addresses.js';
@@ -778,13 +779,19 @@ function warnAhead(hooks: StandingHooks, now: number): void {
         // The period's own amount (DESIGN-getting-paid-fable §3.3): lowered to 100, the payer is warned about 100; at 0, never.
         const beans = periodAmountOf(sd, period);
         if (beans === 0) continue;
-        const { balance_c: balance, usableFloor_c: usableFloor } = hooks.getBalance(sd.payer_pubkey);
-        const shortBy = usableFloor - (balance - beans);
+        const read = hooks.getBalance(sd.payer_pubkey);
+        const shortBy = read.usableFloor_c - (read.balance_c - beans);
         if (!(shortBy > 0)) continue;
         const title = titleOf(sd.post_id);
+        // The one credit rule (engine/credit-unlock.ts): where sharing a first Offer would cover the period, the payer hears
+        // that too, in the gift's own sentence (DESIGN-credit-unlock-offer-fable.md §2.2), when both fit a kept notice.
+        const check = spendCheck(sd.payer_pubkey, beans, read);
+        const plain = standingLines.shortAheadNotice(title, beans, nameOf(sd.payee_pubkey), dayOf(sd.next_due_at), shortBy);
+        const withGift = check.code === 'gift_waiting' ? `${plain} ${giftWaitingLine(check.gift)}` : plain;
+        const body = withGift.length <= NOTICE_LIMITS.body ? withGift : plain;
         let told: StandingNotice[] = [];
         db.transaction(() => {
-            told = keep([sd.payer_pubkey], standingLines.shortAheadNotice(title, beans, nameOf(sd.payee_pubkey), dayOf(sd.next_due_at), shortBy), sd, 'standing_short_ahead', { period });
+            told = keep([sd.payer_pubkey], body, sd, 'standing_short_ahead', { period });
         })();
         markTold(sd.id, 'standing_short_ahead', period);
         tellStanding(hooks, told);

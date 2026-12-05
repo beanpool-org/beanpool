@@ -355,6 +355,27 @@ async function main() {
             'D1: and posts a Need the Beans they hold cover');
     }
 
+    // ── A standing deal's short-ahead notice reads the rule (DESIGN §2.2): a gift sharing would open is named ──
+    {
+        const shortAhead = (s: State, label: string): string => {
+            const payer = memberIn(s, 0, label);
+            const { seller, id } = sellerOffer(hc(20));
+            const now = Date.now();
+            const sdId = `sd-${label}-${seq++}`;
+            db.prepare(`INSERT INTO standing_deals (id, post_id, payer_pubkey, payee_pubkey, beans_per_period_c, period_unit, starts_at, max_periods, phase,
+                periods_done, next_due_at, auth_signer, auth_signature, auth_payload) VALUES (?, ?, ?, ?, ?, 'week', ?, NULL, 'paid', 1, ?, ?, 'sig', 'payload')`)
+                .run(sdId, id, payer, seller, hc(20), new Date(now - 6 * 86_400_000).toISOString(), new Date(now + 12 * 3_600_000).toISOString(), payer);
+            se.runStandingDeals(now);
+            const row = db.prepare(`SELECT body FROM moderation_notices WHERE recipient = ? AND data LIKE ? ORDER BY rowid DESC LIMIT 1`).get(payer, `%"standing":"${sdId}"%`) as { body?: string } | undefined;
+            return row?.body ?? '';
+        };
+        const withGift = shortAhead(STATES[1], 'SA1');
+        assert(/short\./.test(withGift) && /Beans from .+ are waiting\. Share one thing you could offer, and they're yours to use\.$/.test(withGift),
+            `standing short-ahead, a gift and no Offer: the notice names the waiting gift [${withGift.slice(0, 160)}]`);
+        const noGift = shortAhead(STATES[0], 'SA0');
+        assert(/short\./.test(noGift) && !/are waiting/.test(noGift), `standing short-ahead, no gift: the notice as before [${noGift.slice(0, 160)}]`);
+    }
+
     // ── The release check (DESIGN §5), on this table's own database through a read-only handle ──
     {
         const rc: any = await import('./credit-unlock-release-check.js').catch(() => null);

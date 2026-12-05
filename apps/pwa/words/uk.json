@@ -5197,5 +5197,7 @@
   "Nothing to check.": "Нічого перевіряти.",
   "Photo (optional)": "Фото (необов’язково)",
   "Next ({n} of {count})": "Далі ({n} із {count})",
-  "Posting here needs a photo you choose.": "Щоб публікувати тут, потрібне фото, яке ви оберете самі."
+  "Posting here needs a photo you choose.": "Щоб публікувати тут, потрібне фото, яке ви оберете самі.",
+  "Unfinished post": "Незавершений допис",
+  "Start fresh": "Почати спочатку"
 }

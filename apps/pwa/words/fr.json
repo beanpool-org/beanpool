@@ -4850,5 +4850,7 @@
   "Nothing to check.": "Rien à vérifier.",
   "Photo (optional)": "Photo (facultatif)",
   "Next ({n} of {count})": "Suivant ({n} sur {count})",
-  "Posting here needs a photo you choose.": "Pour publier ici, il vous faut une photo que vous avez choisie."
+  "Posting here needs a photo you choose.": "Pour publier ici, il vous faut une photo que vous avez choisie.",
+  "Unfinished post": "Publication non terminée",
+  "Start fresh": "Recommencer"
 }

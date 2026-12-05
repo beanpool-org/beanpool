@@ -4849,5 +4849,7 @@
   "Nothing to check.": "Kontrol edilecek bir şey yok.",
   "Photo (optional)": "Fotoğraf (isteğe bağlı)",
   "Next ({n} of {count})": "İleri ({n} / {count})",
-  "Posting here needs a photo you choose.": "Burada paylaşım yapmak için kendi seçtiğiniz bir fotoğrafa ihtiyacınız var."
+  "Posting here needs a photo you choose.": "Burada paylaşım yapmak için kendi seçtiğiniz bir fotoğrafa ihtiyacınız var.",
+  "Unfinished post": "Tamamlanmamış gönderi",
+  "Start fresh": "Baştan başla"
 }

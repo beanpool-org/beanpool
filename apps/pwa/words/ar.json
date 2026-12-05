@@ -5553,5 +5553,7 @@
   "Nothing to check.": "لا شيء للمراجعة.",
   "Photo (optional)": "صورة (اختياري)",
   "Next ({n} of {count})": "التالي ({n} من {count})",
-  "Posting here needs a photo you choose.": "للنشر هنا تحتاج إلى صورة تختارها بنفسك."
+  "Posting here needs a photo you choose.": "للنشر هنا تحتاج إلى صورة تختارها بنفسك.",
+  "Unfinished post": "منشور غير مكتمل",
+  "Start fresh": "بدء من جديد"
 }

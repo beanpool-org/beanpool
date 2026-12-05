@@ -4675,5 +4675,7 @@
   "Nothing to check.": "沒有需要檢查的內容。",
   "Photo (optional)": "照片（選填）",
   "Next ({n} of {count})": "下一張 ({n}/{count})",
-  "Posting here needs a photo you choose.": "在這裡發布需要一張你自己選的相片。"
+  "Posting here needs a photo you choose.": "在這裡發布需要一張你自己選的相片。",
+  "Unfinished post": "未完成的刊登",
+  "Start fresh": "重新開始"
 }

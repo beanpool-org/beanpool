@@ -4849,5 +4849,7 @@
   "Nothing to check.": "சரிபார்க்க எதுவும் இல்லை.",
   "Photo (optional)": "புகைப்படம் (விருப்பத்தேர்வு)",
   "Next ({n} of {count})": "அடுத்து ({n} / {count})",
-  "Posting here needs a photo you choose.": "இங்கே இடுகையிட நீங்களே தேர்ந்தெடுத்த புகைப்படம் தேவை."
+  "Posting here needs a photo you choose.": "இங்கே இடுகையிட நீங்களே தேர்ந்தெடுத்த புகைப்படம் தேவை.",
+  "Unfinished post": "முடிக்கப்படாத இடுகை",
+  "Start fresh": "புதிதாகத் தொடங்கு"
 }

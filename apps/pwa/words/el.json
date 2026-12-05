@@ -4849,5 +4849,7 @@
   "Nothing to check.": "Τίποτα για έλεγχο.",
   "Photo (optional)": "Φωτογραφία (προαιρετικά)",
   "Next ({n} of {count})": "Επόμενο ({n} από {count})",
-  "Posting here needs a photo you choose.": "Για να δημοσιεύσεις εδώ, χρειάζεσαι μια φωτογραφία που θα διαλέξεις εσύ."
+  "Posting here needs a photo you choose.": "Για να δημοσιεύσεις εδώ, χρειάζεσαι μια φωτογραφία που θα διαλέξεις εσύ.",
+  "Unfinished post": "Ημιτελής ανάρτηση",
+  "Start fresh": "Έναρξη από την αρχή"
 }

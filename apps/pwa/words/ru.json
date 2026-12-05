@@ -5197,5 +5197,7 @@
   "Nothing to check.": "Проверять нечего.",
   "Photo (optional)": "Фото (необязательно)",
   "Next ({n} of {count})": "Далее ({n} из {count})",
-  "Posting here needs a photo you choose.": "Чтобы публиковать здесь, нужно фото, которое вы выберете сами."
+  "Posting here needs a photo you choose.": "Чтобы публиковать здесь, нужно фото, которое вы выберете сами.",
+  "Unfinished post": "Неоконченная публикация",
+  "Start fresh": "Начать заново"
 }

@@ -4849,5 +4849,7 @@
   "Nothing to check.": "പരിശോധിക്കാൻ ഒന്നുമില്ല.",
   "Photo (optional)": "ഫോട്ടോ (ഐച്ഛികം)",
   "Next ({n} of {count})": "അടുത്തത് ({count}-ൽ {n})",
-  "Posting here needs a photo you choose.": "ഇവിടെ പോസ്റ്റ് ചെയ്യാൻ നിങ്ങൾ തിരഞ്ഞെടുത്ത ഒരു ഫോട്ടോ ആവശ്യമാണ്."
+  "Posting here needs a photo you choose.": "ഇവിടെ പോസ്റ്റ് ചെയ്യാൻ നിങ്ങൾ തിരഞ്ഞെടുത്ത ഒരു ഫോട്ടോ ആവശ്യമാണ്.",
+  "Unfinished post": "പൂർത്തിയാകാത്ത പോസ്റ്റ്",
+  "Start fresh": "പുതിയത് തുടങ്ങുക"
 }

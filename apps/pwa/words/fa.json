@@ -4857,5 +4857,7 @@
   "Nothing to check.": "چیزی برای بررسی نیست.",
   "Photo (optional)": "عکس (اختیاری)",
   "Next ({n} of {count})": "بعدی ({n} از {count})",
-  "Posting here needs a photo you choose.": "برای ارسال پست در اینجا به عکسی نیاز دارید که خودتان انتخاب کنید."
+  "Posting here needs a photo you choose.": "برای ارسال پست در اینجا به عکسی نیاز دارید که خودتان انتخاب کنید.",
+  "Unfinished post": "پست ناتمام",
+  "Start fresh": "شروع از نو"
 }

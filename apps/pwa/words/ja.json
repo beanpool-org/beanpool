@@ -4675,5 +4675,7 @@
   "Nothing to check.": "確認するものはありません。",
   "Photo (optional)": "写真（任意）",
   "Next ({n} of {count})": "次へ ({n}/{count})",
-  "Posting here needs a photo you choose.": "ここで投稿するには、ご自分で選んだ写真が必要です。"
+  "Posting here needs a photo you choose.": "ここで投稿するには、ご自分で選んだ写真が必要です。",
+  "Unfinished post": "作成途中の投稿",
+  "Start fresh": "最初から作成"
 }

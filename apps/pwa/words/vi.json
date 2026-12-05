@@ -4675,5 +4675,7 @@
   "Nothing to check.": "Không có gì để kiểm tra.",
   "Photo (optional)": "Ảnh (không bắt buộc)",
   "Next ({n} of {count})": "Tiếp ({n}/{count})",
-  "Posting here needs a photo you choose.": "Để đăng bài ở đây, bạn cần một ảnh do chính bạn chọn."
+  "Posting here needs a photo you choose.": "Để đăng bài ở đây, bạn cần một ảnh do chính bạn chọn.",
+  "Unfinished post": "Bài đăng chưa xong",
+  "Start fresh": "Bắt đầu lại"
 }

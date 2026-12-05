@@ -4675,5 +4675,7 @@
   "Nothing to check.": "확인할 것이 없어요.",
   "Photo (optional)": "사진 (선택)",
   "Next ({n} of {count})": "다음 ({n}/{count})",
-  "Posting here needs a photo you choose.": "여기에 글을 올리려면 직접 고른 사진이 필요해요."
+  "Posting here needs a photo you choose.": "여기에 글을 올리려면 직접 고른 사진이 필요해요.",
+  "Unfinished post": "작성 중인 게시물",
+  "Start fresh": "새로 작성"
 }

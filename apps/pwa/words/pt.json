@@ -4850,5 +4850,7 @@
   "Photo (optional)": "Foto (opcional)",
   "Held in trust and system notifications": "Notificações de valores retidos em custódia e do sistema",
   "Next ({n} of {count})": "Próximo ({n} de {count})",
-  "Posting here needs a photo you choose.": "Para publicar aqui, você precisa de uma foto escolhida por você."
+  "Posting here needs a photo you choose.": "Para publicar aqui, você precisa de uma foto escolhida por você.",
+  "Unfinished post": "Publicação não finalizada",
+  "Start fresh": "Começar do zero"
 }

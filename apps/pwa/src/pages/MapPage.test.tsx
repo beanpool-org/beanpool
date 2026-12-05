@@ -3309,6 +3309,83 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             await waitFor(() => expect(navigate).toHaveBeenCalledWith('marketplace', 'deals_active'));
         });
 
+        // Review of #3435, item 2: "See my Offer" leaves the Map, and App draws the Map only while its tab is open (App.tsx), so
+        // the page goes. A Need made from a forum topic (Make this a Need) came back from the kept post without its topic, and
+        // posted unlinked. The topic is kept with the post now.
+        it('a Need from a forum topic: See my Offer leaves the Map; back on it, the kept Need is still linked to its topic once it posts', async () => {
+            vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 404, json: async () => ({}), text: async () => '' })));
+            vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(true) as any);
+            vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+            const create = vi.spyOn(api, 'createMarketplacePost');
+            const links: unknown[][] = [];
+            forumLinks.link = async (...a) => { links.push(a); return {}; };
+            const navigate = vi.fn();
+            const fromTopic: ComposerDraft = { type: 'need', title: 'Help moving a couch', description: 'Saturday morning', category: null, credits: null, priceType: null, repeatable: false, cashAlsoNeeded: false, forumTopicId: 'ft-7' };
+            let backToMap = () => {};
+            function AppWithTabs() {
+                const [tab, setTab] = React.useState('map');
+                const [draft, setDraft] = React.useState<ComposerDraft | null>(fromTopic);
+                backToMap = () => setTab('map');
+                const go = (to: string, id?: string) => { navigate(to, id); if (to === 'marketplace') setTab('marketplace'); };
+                return (
+                    <>
+                        {tab === 'map' && <MapPage identity={mockIdentity} openDraft={draft} onDraftOpened={() => setDraft(null)} onNavigate={go} />}
+                        <GiftMomentHost community="Riverside" me="Alice" beans onComposer={setDraft} onNavigate={go} />
+                    </>
+                );
+            }
+            const dropAPin = async (panel: HTMLElement) => {
+                await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Drop a pin/ })); });
+                const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
+                const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
+                await act(async () => { clicks.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+                const approx = within(panel).queryByRole('button', { name: 'Approximate (~100m)' });
+                if (approx) await act(async () => { fireEvent.click(approx); });
+            };
+            await act(async () => { render(<AppWithTabs />); });
+            const panel = await screen.findByTestId('map-new-post-panel');
+            await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Help moving a couch');
+            fireEvent.change(within(panel).getByPlaceholderText('B'), { target: { value: '5' } });
+            await dropAPin(panel);
+            await pickPhoto(panel);
+            create.mockRejectedValueOnce(Object.assign(new Error('GIFT_WAITING: Your 50 Beans from Riverside are waiting.'), { code: 'GIFT_WAITING', gift: COMMUNITY_GIFT }));
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Need' })); });
+            const sheet = await screen.findByRole('dialog', { name: 'Your 50 Beans from Riverside are waiting' });
+            await act(async () => { fireEvent.click(within(sheet).getByText('Post my Offer')); });
+            await act(async () => { fireEvent.click(within(screen.getByRole('dialog', { name: 'What could you offer?' })).getByText('An hour in the garden')); });
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('An hour in the garden');
+            await pickPhoto(panel);
+            create.mockResolvedValueOnce({ success: true, post: { id: 'o1' }, giftOpened: { amount_c: 5000, from: [], community: true } } as any);
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Offer' })); });
+            await waitFor(() => expect(create).toHaveBeenCalledTimes(2));
+            // The Offer is never linked to the topic; the Need is back in the composer, the thank-you over it.
+            expect(links).toEqual([]);
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Help moving a couch');
+            const thanks = await screen.findByRole('dialog', { name: 'Thank you, Alice' });
+            await act(async () => { fireEvent.click(within(thanks).getByText('See my Offer')); });
+            expect(navigate).toHaveBeenCalledWith('marketplace', 'o1');
+            expect(screen.queryByTestId('map-new-post-panel'), 'the Map is gone').toBeNull();
+            // Back on the Map (a new page), the composer opened by its +: the Need, under "Unfinished post".
+            await act(async () => { backToMap(); });
+            await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+            await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'New Post' })); });
+            const again = await screen.findByTestId('map-new-post-panel');
+            await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+            expect(within(again).getByTestId('composer-resumed')).toHaveTextContent('Unfinished post');
+            expect(within(again).getByPlaceholderText('What do you need/offer?')).toHaveValue('Help moving a couch');
+            // A kept post never keeps its pin: the member drops one again.
+            await dropAPin(again);
+            create.mockResolvedValueOnce({ success: true, post: { id: 'n1' } } as any);
+            await act(async () => { fireEvent.click(within(again).getByRole('button', { name: 'Post Need' })); });
+            await waitFor(() => expect(create).toHaveBeenCalledTimes(3));
+            expect(create.mock.calls[2][0]).toEqual(expect.objectContaining({ type: 'need', title: 'Help moving a couch', price_c: 500 }));
+            await waitFor(() => expect(links).toEqual([['ft-7', 'listing', 'n1']]));
+            await waitFor(() => expect(navigate).toHaveBeenCalledWith('forum-topic', 'ft-7'));
+            expect(navigate).not.toHaveBeenCalledWith('marketplace', 'deals_active');
+            forumLinks.link = null;
+        });
+
         it('Something else: a blank Offer on the same pin, then back on the Need', async () => {
             const { panel, create, needAt } = await needRefusedForTheGift();
             await act(async () => { fireEvent.click(within(screen.getByRole('dialog', { name: 'What could you offer?' })).getByText('Something else')); });
@@ -3432,6 +3509,60 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             expect(create.mock.calls[0][0]).toEqual(expect.objectContaining({ type: 'offer', title: 'Spare jars', description: 'A box of them', price_c: 300 }));
             await act(async () => { await new Promise(r => setTimeout(r, 350)); });
             expect(localStorage.getItem('beanpool_composer_draft')).toBeNull();
+        });
+
+        // Review of #3435, item 2: the topic a Need was made from (Make this a Need) is kept with it, held as the page holds it:
+        // from that draft to its post. Left with the composer open, it comes back with its topic; the composer closed (✕) or
+        // Start fresh lets the topic go, as on the same page (draftTopicRef is one-shot), and the post goes up unlinked.
+        it('a Need made from a forum topic keeps its topic while it waits: left open it is linked once it posts; closed or started fresh it is not', async () => {
+            vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(false) as any);
+            vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+            const create = vi.spyOn(api, 'createMarketplacePost').mockResolvedValue({ success: true, post: { id: 'n1' } } as any);
+            const links: unknown[][] = [];
+            forumLinks.link = async (...a) => { links.push(a); return {}; };
+            const draft: ComposerDraft = { type: 'need', title: 'Seed swap ideas', description: 'Who has beans to swap?', category: null, credits: null, priceType: null, repeatable: false, cashAlsoNeeded: false, forumTopicId: 'ft-7' };
+            for (const way of ['left open', 'closed', 'start fresh'] as const) {
+                links.length = 0;
+                create.mockClear();
+                localStorage.removeItem('beanpool_composer_draft');
+                let view: ReturnType<typeof render> | undefined;
+                await act(async () => { view = render(<MapPage identity={mockIdentity} openDraft={draft} onNavigate={vi.fn()} />); });
+                const first = await view!.findByTestId('map-new-post-panel');
+                await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+                expect(within(first).getByPlaceholderText('What do you need/offer?'), way).toHaveValue('Seed swap ideas');
+                if (way === 'closed') await act(async () => { fireEvent.click(within(first).getByRole('button', { name: 'Close new post' })); });
+                view!.unmount();
+                const navigate = vi.fn();
+                const again = render(<MapPage identity={mockIdentity} onNavigate={navigate} />);
+                await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+                await act(async () => { fireEvent.click(again.getByRole('button', { name: 'New Post' })); });
+                const panel = await again.findByTestId('map-new-post-panel');
+                await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+                expect(within(panel).getByTestId('composer-resumed'), way).toHaveTextContent('Unfinished post');
+                if (way === 'start fresh') {
+                    await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Start fresh' })); });
+                    fireEvent.change(within(panel).getByPlaceholderText('What do you need/offer?'), { target: { value: 'A ladder for Sunday' } });
+                    fireEvent.change(within(panel).getByPlaceholderText('Describe what you need/offer...'), { target: { value: 'Two metres is plenty' } });
+                }
+                await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Drop a pin/ })); });
+                const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
+                const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
+                await act(async () => { clicks.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+                const approx = within(panel).queryByRole('button', { name: 'Approximate (~100m)' });
+                if (approx) await act(async () => { fireEvent.click(approx); });
+                await pickPhoto(panel);
+                await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Need' })); });
+                await waitFor(() => expect(create, way).toHaveBeenCalledTimes(1));
+                if (way === 'left open') {
+                    await waitFor(() => expect(links, way).toEqual([['ft-7', 'listing', 'n1']]));
+                    await waitFor(() => expect(navigate, way).toHaveBeenCalledWith('forum-topic', 'ft-7'));
+                } else {
+                    await waitFor(() => expect(navigate, way).toHaveBeenCalledWith('marketplace', 'deals_active'));
+                    expect(links, way).toEqual([]);
+                }
+                again.unmount();
+            }
+            forumLinks.link = null;
         });
 
         it('every word and photo taken out: nothing is kept, and nothing comes back', async () => {

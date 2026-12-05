@@ -9,13 +9,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const node = vi.hoisted(() => ({ url: 'https://riverside.example' }));
 vi.mock('./api', () => ({ getNodeApiUrl: () => node.url }));
 
-import { COMPOSER_DRAFT_KEY, dropComposerPost, keepComposerPost, keptPostHasWords, keptPostPrint, readComposerPost, type KeptPost } from './composer-draft';
+import { COMPOSER_DRAFT_KEY, dropComposerPost, forgetKeptTopic, keepComposerPost, keptPostHasWords, keptPostPrint, readComposerPost, type KeptPost } from './composer-draft';
 
 const KIM = 'b'.repeat(64);
 const ROB = 'a'.repeat(64);
 const post = (over: Partial<KeptPost> = {}): KeptPost => ({
     type: 'offer', title: 'Fresh eggs', description: 'A dozen a week', category: 'food', tags: ['eggs'], freeTags: ['free-range'],
     credits: '5', priceType: 'fixed', repeatable: true, cashAlsoNeeded: false, photos: ['data:image/jpeg;base64,AAA'], focus: { x: 0.5, y: 0.4 }, door: false,
+    topic: null,
     ...over,
 });
 
@@ -79,7 +80,7 @@ describe('the unfinished post kept in this browser', () => {
         }));
         expect(readComposerPost(KIM)).toEqual({
             type: 'need', title: 'Eggs', description: '', category: 'general', tags: ['a'], freeTags: [], credits: '', priceType: 'fixed',
-            repeatable: false, cashAlsoNeeded: false, photos: ['p1', 'p2', 'p3', 'p4', 'p5'], focus: null, door: false,
+            repeatable: false, cashAlsoNeeded: false, photos: ['p1', 'p2', 'p3', 'p4', 'p5'], focus: null, door: false, topic: null,
         });
     });
 
@@ -109,5 +110,31 @@ describe('the unfinished post kept in this browser', () => {
         expect(readComposerPost(KIM)).toEqual(post());
         dropComposerPost(KIM);
         expect(readComposerPost(KIM)).toBeNull();
+    });
+
+    // Review of #3435, item 2: a Need made from a forum topic waits in the store while the page is gone ("See my Offer" leaves
+    // the Map), and is linked to its topic once it posts: the topic is kept with it, and goes with it.
+    it('the topic a Need was made from comes back with it; the composer closed lets only the topic go, and only for this account', () => {
+        keepComposerPost(KIM, post({ type: 'need', topic: 'ft-7' }));
+        expect(readComposerPost(KIM)).toEqual(post({ type: 'need', topic: 'ft-7' }));
+        forgetKeptTopic(ROB);
+        node.url = 'https://hilltop.example';
+        forgetKeptTopic(KIM);
+        node.url = 'https://riverside.example';
+        expect(readComposerPost(KIM)?.topic, "another account's or community's close leaves it").toBe('ft-7');
+        forgetKeptTopic(KIM);
+        expect(readComposerPost(KIM)).toEqual(post({ type: 'need', topic: null }));
+        // Nothing to forget, or nothing kept: the store is left as it is.
+        const before = localStorage.getItem(COMPOSER_DRAFT_KEY);
+        forgetKeptTopic(KIM);
+        expect(localStorage.getItem(COMPOSER_DRAFT_KEY)).toBe(before);
+        dropComposerPost(KIM);
+        expect(() => forgetKeptTopic(KIM)).not.toThrow();
+        expect(localStorage.getItem(COMPOSER_DRAFT_KEY)).toBeNull();
+        // A topic that is not a topic id reads as none; the post itself still comes back.
+        for (const odd of ['', 7, { id: 'ft-7' }]) {
+            localStorage.setItem(COMPOSER_DRAFT_KEY, JSON.stringify({ here: `https://riverside.example|${KIM}`, post: { ...post(), topic: odd } }));
+            expect(readComposerPost(KIM)?.topic, JSON.stringify(odd)).toBeNull();
+        }
     });
 });

@@ -13,7 +13,10 @@ import { getNodeApiUrl } from './api';
 
 export const COMPOSER_DRAFT_KEY = 'beanpool_composer_draft';
 
-/** What is kept of the post being written: its kind, words, category, tags, price, photos and their focus. Never its pin. */
+/**
+ * What is kept of the post being written: its kind, words, category, tags, price, photos and their focus, and the forum topic
+ * it was made from. Never its pin.
+ */
 export interface KeptPost {
     type: 'offer' | 'need';
     title: string;
@@ -32,6 +35,12 @@ export interface KeptPost {
      * asking, as the phone's idea door does over its own untouched draft (apps/native/tools/doors.ts unopenedStarterDraft).
      */
     door: boolean;
+    /**
+     * The forum topic a Need was made from (Make this a Need), so it is still linked there once it posts after the page went
+     * (review of #3435: "See my Offer" leaves the Map); null for any other post. Held as the page holds it, from that draft
+     * to its post: the composer closed lets it go ({@link forgetKeptTopic}), and it goes with the post.
+     */
+    topic: string | null;
 }
 
 /** The community and account a kept post belongs to. */
@@ -82,11 +91,24 @@ export function readComposerPost(author: string): KeptPost | null {
             photos: strings(p.photos).slice(0, 5),
             focus: p.focus ?? null,
             door: p.door === true,
+            topic: typeof p.topic === 'string' && p.topic ? p.topic : null,
         };
         return keptPostHasWords(post) ? post : null;
     } catch {
         return null;
     }
+}
+
+/**
+ * The composer closed: the post kept for this community and account stays, but no longer goes to the topic it was made from,
+ * as the page lets go of it (MapPage's draftTopicRef, one-shot). Best effort, like the rest.
+ */
+export function forgetKeptTopic(author: string): void {
+    try {
+        const kept = JSON.parse(localStorage.getItem(COMPOSER_DRAFT_KEY) ?? 'null') as { here?: unknown; post?: Record<string, unknown> } | null;
+        if (!kept || kept.here !== here(author) || !kept.post || typeof kept.post !== 'object' || kept.post.topic == null) return;
+        localStorage.setItem(COMPOSER_DRAFT_KEY, JSON.stringify({ ...kept, post: { ...kept.post, topic: null } }));
+    } catch { /* best effort */ }
 }
 
 /**

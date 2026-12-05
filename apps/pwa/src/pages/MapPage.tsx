@@ -75,7 +75,7 @@ import { AddressSearch } from '../components/AddressSearch';
 import { NewAccountCard } from '../components/NewAccountCard';
 import { nodeRefusal, PROBATION_LIMIT, type NodeRefusal } from '../lib/node-refusal';
 import { giftSheetFor, giftThanksFor } from '../lib/gift-moment';
-import { dropComposerPost, keepComposerPost, keptPostHasWords, keptPostPrint, readComposerPost, type KeptPost } from '../lib/composer-draft';
+import { dropComposerPost, forgetKeptTopic, keepComposerPost, keptPostHasWords, keptPostPrint, readComposerPost, type KeptPost } from '../lib/composer-draft';
 import { composerVisitorNote, visitorsSeeListings } from '../lib/visitor-lobby';
 import { communityInfoOnce } from '../lib/visitor-lobby-gate';
 import { ShowOnGlobalTick, TakeQuestionsTick, showEventOnGlobal, useTakeQuestionsTick } from '../components/ShowOnGlobalRow';
@@ -462,7 +462,19 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     // One-shot (round 2, #3252 finding 1): every way the composer closes lets go of the topic, here in one place: the ✕, a
     // Poll or an Event posted from the topic's draft, a refusal's close. The listing's own post reads it before it closes.
     // Declared above the openDraft effect, so on a first render with a draft this clears first and the draft's topic stays.
-    useEffect(() => { if (!showNewPost) draftTopicRef.current = null; }, [showNewPost]);
+    // The unfinished post kept in this browser (below) carries the topic, so a Need from a topic that waits while the page is
+    // gone ("See my Offer" leaves the Map) is still linked once it posts: a composer closed lets the kept topic go too. Only a
+    // close: the page mounting shut keeps it, for the kept post read just below.
+    const composerWasOpen = useRef(false);
+    useEffect(() => {
+        if (showNewPost) { composerWasOpen.current = true; return; }
+        draftTopicRef.current = null;
+        if (!composerWasOpen.current) return;
+        composerWasOpen.current = false;
+        const pending = keptPending.current;
+        if (pending) keptPending.current = { ...pending, post: { ...pending.post, topic: null } };
+        if (identity?.publicKey) forgetKeptTopic(identity.publicKey);
+    }, [showNewPost, identity?.publicKey]);
     // The Need door (DESIGN-credit-unlock-offer-fable.md §2.7, "What they typed is kept"; the phone's FO3 the same): the Need the
     // node refused for the gift, as typed, set aside while an Offer from the gift's ideas is written in this same composer
     // (`offering`), and put back once that Offer posts. Let go of when the composer closes, a Need posts, or anything but an
@@ -490,6 +502,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         setNewPostPriceType(isPriceUnit(kept.priceType) ? kept.priceType : 'fixed');
         setNewPostRepeatable(kept.repeatable); setNewPostCashAlsoNeeded(kept.cashAlsoNeeded);
         setNewPostPhotos(kept.photos); resetNewPostFocus(kept.photos, kept.focus);
+        draftTopicRef.current = kept.topic;
         doorPrint.current = kept.door ? keptPostPrint(kept) : null;
         setResumed(true);
     }, [identity?.publicKey]);
@@ -504,6 +517,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             type: newPostType, title: newPostTitle, description: newPostDescription, category: newPostCategory, tags: newPostTags,
             freeTags: newPostFreeTags, credits: newPostCredits, priceType: newPostPriceType, repeatable: newPostRepeatable,
             cashAlsoNeeded: newPostCashAlsoNeeded, photos: newPostPhotos, focus: JSON.parse(keptFocus), door: false,
+            topic: draftTopicRef.current,
         };
         const print = keptPostPrint(post);
         if (doorArm.current) { doorArm.current = false; doorPrint.current = print; }
@@ -516,10 +530,11 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     }, [showNewPost, identity?.publicKey, eventEdit, eventIsCopy, newPostType, newPostTitle, newPostDescription, newPostCategory, newPostTags,
         newPostFreeTags, newPostCredits, newPostPriceType, newPostRepeatable, newPostCashAlsoNeeded, newPostPhotos, keptFocus]);
     useEffect(() => () => { const p = keptPending.current; if (p) keepComposerPost(p.author, p.post); }, []);
-    /** The post went up, or the member started fresh: nothing kept, nothing waiting to be written. */
+    /** The post went up, or the member started fresh: nothing kept, nothing waiting to be written, no topic to link. */
     function letKeptPostGo() {
         keptPending.current = null;
         dropComposerPost();
+        draftTopicRef.current = null;
         setResumed(false);
     }
     const [posting, setPosting] = useState(false);

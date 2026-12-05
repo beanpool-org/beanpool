@@ -525,7 +525,8 @@ export default function NewListingScreen() {
             const decision = d ? decideDraftOpen(d, anchorUrl) : 'start-fresh';
             if (decision === 'open-tool') {
                 // An idea (or a tool) has just opened this form on its own post: that one first, and a Need set aside comes
-                // back once it posts.
+                // back once it posts. A tool's Need never opens over a Need set aside (tools/doors.ts openNeedComposer says
+                // so and stops), so the post opened here beside one is an Offer.
                 if (aside) needAside.current = aside;
                 restoreDraft(d);
                 setShowNewPost(true);
@@ -534,8 +535,11 @@ export default function NewListingScreen() {
                 } catch { /* clearing tool marker from storage is best-effort */ }
                 return;
             }
-            // The Need set aside is the post the member started (the Offer was on the way to it): Continue brings it back
-            // with its photos, their focus and its topic; Start fresh lets both go.
+            // With a Need set aside, the draft is the Offer the member was writing on the way to it (the idea's words and
+            // their own photo, words and price): Continue brings that Offer back, and the Need waits on until it posts, as
+            // an idea opened later does (the node refuses the Need until an Offer is posted). Only with no such Offer does
+            // Continue bring the Need straight back, with its photos, their focus and its topic. Start fresh lets both go.
+            const offerFirst = !!aside && decision !== 'start-fresh' && d?.postType !== 'need';
             if (aside || decision === 'ask-unfinished') {
                 Alert.alert(
                     t('Unfinished post'),
@@ -546,8 +550,13 @@ export default function NewListingScreen() {
                         // draft's own type, because that is the post the member asked to go back to.
                         { text: t('Start fresh'), style: 'destructive', onPress: () => { clearDraft(); void dropNeedAside(); resetNewPost(); freshForm(type); setShowNewPost(true); } },
                         { text: t('Continue'), onPress: () => {
-                            if (aside) putNeedBack(aside);
-                            else { needSeed.current = null; restoreDraft(d); }
+                            if (aside && !offerFirst) putNeedBack(aside);
+                            else {
+                                // The Need (and the topic it was made from) waits aside; this Offer is never linked to a topic.
+                                if (aside) needAside.current = aside;
+                                needSeed.current = null;
+                                restoreDraft(d);
+                            }
                             setShowNewPost(true);
                         } },
                     ],

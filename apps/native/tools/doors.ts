@@ -19,6 +19,7 @@ import { t, type ShopCategory, type StarterOpening, type ToolNeedDraft, type Too
 import { keepToolPhoto, toolPhotoDataUri } from './photos';
 import { communityKey } from './community';
 import { clearShopChoice, rememberShopChoice } from '../utils/shop-choice';
+import { readNeedAside } from '../utils/need-aside';
 
 /** The Offer composer's draft key (app/new-listing.tsx `OFFER_DRAFT_KEY`, read there and never changed here). */
 export const OFFER_DRAFT_KEY = 'beanpool_offer_draft';
@@ -127,11 +128,23 @@ function replaceUnfinishedPost(): Promise<boolean> {
 }
 
 /**
+ * Said, and nothing opened, when a Need already waits aside for the member's first Offer (utils/need-aside.ts, the Need door
+ * of DESIGN-credit-unlock-offer-fable.md §2.7). The phone keeps one Need aside and one draft, so a second Need in the form
+ * would push one of them out at the next refusal or Continue; and the node refuses this one too until an Offer is posted.
+ */
+function needAlreadyWaiting(): void {
+    Alert.alert(t('A Need is already waiting'), t('Post your first Offer, and the Need you started comes back to you. Then you can post this one.'), [{ text: t('OK') }]);
+}
+
+/**
  * `needDoor`: the Need composer, prefilled. Nothing is posted until the member taps Post. It has no sheet, so an
  * unfinished post on the map that it would replace is asked about first, as the List sheet says it for an Offer. The
- * composer keeps one draft, so a List sheet's "Put this in your shop" goes with the Offer this replaces.
+ * composer keeps one draft, so a List sheet's "Put this in your shop" goes with the Offer this replaces. With a Need set
+ * aside at the Need door on this community, it says so plainly and opens nothing ({@link needAlreadyWaiting}): the draft (the
+ * Offer on its way) and the Need both stay as they were.
  */
 export async function openNeedComposer(owner: string, tool: string, draft: ToolNeedDraft): Promise<void> {
+    if (await readNeedAside(await AsyncStorage.getItem('beanpool_anchor_url'))) { needAlreadyWaiting(); return; }
     if (await unfinishedPostHere() && !await replaceUnfinishedPost()) return;
     await writeDraft('need', owner, tool, draft, null);
     await clearShopChoice();

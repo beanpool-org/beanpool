@@ -8,7 +8,10 @@
  *  2. The Need set aside is kept on the phone, not only in the screen: Close (or the app shut) and the next open offer the
  *     Need with its title, words and photos; an idea opened later posts first and then brings the Need back.
  *  3. The Need's photos keep the focus the member chose through all of it.
- * Start fresh lets the Need go.
+ *  4. (Round 3.) Continue with a Need set aside brings back the Offer the member was writing, as they changed it (from the
+ *     Need door's ideas, or an idea opened later from Home or a listing), and the Need waits on until that Offer posts: the
+ *     node refuses the Need until then. Only with no Offer written (Something else, left blank) does the Need come straight back.
+ * Start fresh lets the Need go. (A tool's Need door never opens over a Need set aside: tools-template.test.ts.)
  *
  * The harness is map-words-render.test.ts's (the form's own test): the same stand-ins for the native side, the node client
  * (net-spy-db) and storage. The Adjust screen is a stand-in whose Done hands back `focusPick.next`, so a case can choose a
@@ -163,6 +166,8 @@ const OPENED = { amount_c: 10_000, from: [MARTY], community: false };
 const NEED_TITLE = 'Borrow a long ladder';
 const NEED_WORDS = 'For the gutters, two days';
 const NEED_FOCUS = { x: 0.2, y: 0.8 };
+/** The member's own words for the idea's Offer, in place of the idea's. */
+const MY_WORDS = 'Two hours on a Saturday, I bring my own gloves';
 
 let host: HTMLDivElement;
 let root: Root;
@@ -255,18 +260,50 @@ async function writeNeedFromTopic() {
     await type(byLabel('Price'), '5');
     expect(byText('Post Need'), 'every field of the Need filled').not.toBeNull();
 }
-/** Post Need, refused (OFFER_FIRST): the gift's sheet; Post my Offer; the first idea fills this form as an Offer. */
-async function toTheIdeasOffer() {
+/**
+ * Post Need, refused (OFFER_FIRST): the gift's sheet; Post my Offer; the first idea fills this form as an Offer (or, with
+ * `something-else`, Something else leaves it a blank Offer).
+ */
+async function toTheIdeasOffer(pick: 'idea' | 'something-else' = 'idea') {
     net.posts.push(offerFirst());
     await click(byText('Post Need'), 'Post Need');
     expect(byId('gift-spend-sheet'), 'the gift\'s sheet, not "Error"').not.toBeNull();
     expect(alerts.said).not.toContain('Error');
     await click(byId('gift-spend-post'), 'Post my Offer');
+    if (pick === 'something-else') {
+        await click(byId('starter-offer-other'), 'Something else');
+        await settle(6);
+        expect(titleBox()?.value, 'a blank Offer').toBe('');
+        expect(kept(), 'the Need set aside').not.toBeNull();
+        return;
+    }
     const idea = Array.from(host.querySelectorAll('[data-testid^="starter-offer-"]')).find((b) => b.getAttribute('data-testid') !== 'starter-offer-other');
     await click(idea, 'the first idea');
     await settle(6);
     expect(titleBox()?.value, 'the form holds the idea now').not.toBe(NEED_TITLE);
     expect(titleBox()?.value).not.toBe('');
+}
+/** The idea's Offer changed as the member would: their own words and a photo (no focus), a price where the guide had none. */
+async function changeTheOffer() {
+    await type(wordsBox(), MY_WORDS);
+    await addPhoto(null);
+    const price = byLabel('Price') as HTMLInputElement | null;
+    if (price && !price.value) await type(price, '5');
+}
+/** The Need is back in the form after its Offer posted: the thank-you, then Post Need sends it with its focus, linked to its topic. */
+async function needBackThenPosted() {
+    expect(forum.links, 'the Offer is not linked to the topic').toEqual([]);
+    expect(titleBox()?.value).toBe(NEED_TITLE);
+    expect(wordsBox()?.value).toBe(NEED_WORDS);
+    expect(byText('Post Need')).not.toBeNull();
+    expect(byId('gift-thanks-sheet')).not.toBeNull();
+    expect(kept(), 'nothing waits aside once the Need is back').toBeNull();
+    await click(byId('gift-thanks-done'), 'Done');
+    await click(byText('Post Need'), 'Post Need, again');
+    const need = net.sent.at(-1)!;
+    expect(need).toMatchObject({ type: 'need', title: NEED_TITLE, description: NEED_WORDS });
+    expect(need.photoFocus).toEqual([NEED_FOCUS]);
+    expect(forum.links).toEqual([['t1', 'listing', need.id]]);
 }
 /** The idea's Offer finished (a photo with no focus, a price where the guide had none) and posted. */
 async function postTheOffer(answer: unknown) {
@@ -319,9 +356,9 @@ describe('the Need set aside is kept on the phone', () => {
         expect(aside.seed).toMatchObject({ topicId: 't1', title: NEED_TITLE });
     });
 
-    it('Close on the Offer, then the next open: Continue brings the Need back with its title, words, photo and focus, and it is linked to its topic', async () => {
+    it('Something else, left blank, Close, then the next open: no Offer was written, so Continue brings the Need straight back with its title, words, photo and focus, and it is linked to its topic', async () => {
         await writeNeedFromTopic();
-        await toTheIdeasOffer();
+        await toTheIdeasOffer('something-else');
         await click(byLabel('Close'), 'Close');
         expect(kept(), 'still kept after Close').not.toBeNull();
 
@@ -362,6 +399,64 @@ describe('the Need set aside is kept on the phone', () => {
         expect(titleBox()?.value).toBe(NEED_TITLE);
         expect(byId('gift-thanks-sheet')).not.toBeNull();
         expect(kept()).toBeNull();
+    });
+
+    it('the idea\'s Offer changed (words and a photo), Close, then the next open: Continue brings that Offer back as changed, and the Need waits until it posts', async () => {
+        await writeNeedFromTopic();
+        await toTheIdeasOffer();
+        const ideaTitle = titleBox()!.value;
+        await changeTheOffer();
+        await click(byLabel('Close'), 'Close');
+        expect(kept(), 'still kept after Close').not.toBeNull();
+
+        await reopen('need');
+        expect(alerts.said).toContain('Unfinished post');
+        await pressAlert('Continue');
+        // The Offer as the member left it, not the Need over it.
+        expect(titleBox()?.value).toBe(ideaTitle);
+        expect(wordsBox()?.value).toBe(MY_WORDS);
+        expect(host.textContent).toContain('1/5 photos'.toUpperCase());
+        expect(byText('Post Offer'), 'the Offer, ready to post').not.toBeNull();
+        expect(kept(), 'the Need waits on until the Offer posts').not.toBeNull();
+
+        net.posts.push({ post: { id: 'offer-3' }, giftOpened: OPENED });
+        await click(byText('Post Offer'), 'Post Offer');
+        const offer = net.sent.at(-1)!;
+        expect(offer).toMatchObject({ type: 'offer', title: ideaTitle, description: MY_WORDS });
+        expect(JSON.parse(offer.photos as string)).toHaveLength(1);
+        await needBackThenPosted();
+    });
+
+    it('an idea opened later from Home or a listing, changed and closed before it posts: Continue brings that Offer back as changed, and the Need after it', async () => {
+        await writeNeedFromTopic();
+        await toTheIdeasOffer();
+        await click(byLabel('Close'), 'Close');
+        // The starter door writes the idea's draft, marked and fresh (tools/doors.ts openStarterOffer), and opens the form.
+        const { starterOfferDraft } = await import('../../tools/doors');
+        const { giftIdeasSheet } = await import('@beanpool/core');
+        const row = giftIdeasSheet({ beans: true, guide: null, gift: null }).rows[0];
+        store.map.set('beanpool_offer_draft', JSON.stringify(starterOfferDraft(row.opening, NODE, Date.now())));
+        await reopen('offer');
+        expect(alerts.said, 'the idea opens without asking').not.toContain('Unfinished post');
+        expect(titleBox()?.value).toBe(row.opening.title);
+        await dropPin();
+        await changeTheOffer();
+        await click(byLabel('Close'), 'Close, before it posts');
+        expect(kept(), 'the Need still waits').not.toBeNull();
+
+        alerts.said.length = 0;
+        await reopen('offer');
+        expect(alerts.said).toContain('Unfinished post');
+        await pressAlert('Continue');
+        expect(titleBox()?.value).toBe(row.opening.title);
+        expect(wordsBox()?.value).toBe(MY_WORDS);
+        expect(host.textContent).toContain('1/5 photos'.toUpperCase());
+        expect(byText('Post Offer')).not.toBeNull();
+
+        net.posts.push({ post: { id: 'offer-4' }, giftOpened: OPENED });
+        await click(byText('Post Offer'), 'Post Offer');
+        expect(net.sent.at(-1)!).toMatchObject({ type: 'offer', title: row.opening.title, description: MY_WORDS });
+        await needBackThenPosted();
     });
 
     it('Start fresh lets the Need go', async () => {

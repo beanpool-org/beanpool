@@ -181,16 +181,16 @@ try {
         await context.close();
     }
 
-    // The guide cannot be read: no figures, and the paid drafts open with the price empty.
+    // The guide cannot be read: an hour opens at 40 Beans (Marty, 5 Dec 2026), a one-price draft opens with the price empty.
     {
         const { context, page } = await open({ width: 320, dark: false, textScale: 1.3, guide: false });
         await openDialog(page);
         check(JSON.stringify(await rowTexts(page)) === JSON.stringify([
-            'An hour of help. Opens a new Offer with this filled in.',
+            'An hour of help, 40 Beans an hour. Opens a new Offer with this filled in.',
             'Lend a tool, Free. Opens a new Offer with this filled in.',
             'Extra from the garden. Opens a new Offer with this filled in.',
             'Something else. Opens a blank new Offer.',
-        ]), 'no guide: no figures on the paid rows');
+        ]), 'no guide: an hour opens at 40 Beans (decided 5 Dec 2026), no figure on the one-price row');
         await page.getByTestId('home-starter-garden.1').click();
         const given = await page.evaluate(() => window.__composer);
         check(given.length === 1 && given[0].credits === null && given[0].priceType === 'fixed', 'no guide: the garden Offer opens with the price empty');

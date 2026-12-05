@@ -3402,6 +3402,8 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             const { panel, create, needAt } = await needRefusedForTheGift();
             await act(async () => { fireEvent.click(within(screen.getByRole('dialog', { name: 'What could you offer?' })).getByText('Something else')); });
             await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+            // No "Unfinished post" question over the blank Offer: its Start fresh would throw the Need set aside away.
+            expect(within(panel).queryByTestId('composer-kind-ask')).toBeNull();
             expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('');
             expect(within(panel).getByPlaceholderText('Describe what you need/offer...')).toHaveValue('');
             expect(within(panel).queryByAltText(/photo 1/i)).toBeNull();
@@ -3791,6 +3793,24 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
                     await waitFor(() => expect(navigate).toHaveBeenCalledWith('forum-topic', 'ft-7'));
                 }
                 forumLinks.link = null;
+            });
+
+            // A group's post is never the kept post: typing (and posting) in a group's form leaves the kept Need as it was, as the
+            // phone's group posts (their own screen, app/group-post.tsx) never touch its draft.
+            it("a group's post typed over a kept Need leaves the Need kept", async () => {
+                vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(false) as any);
+                vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+                keepComposerPost(mockIdentity.publicKey, KEPT['a Need']!);
+                const before = keptNow();
+                const group = DOORS.find(d => d.group)!;
+                const { panel } = await throughDoor(group, vi.fn());
+                fireEvent.change(within(panel).getByPlaceholderText('What do you need/offer?'), { target: { value: 'Jars for the group' } });
+                await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                expect(keptNow(), 'the group post is not kept over the Need').toEqual(before);
+                // Closed, the Need is still the kept post (the group's words were the member's own, for the group only).
+                await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Close new post' })); });
+                await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                expect(keptNow(), 'closed: the Need still kept').toEqual(before);
             });
 
             // The same rule on a page already open (a door can fire with the Map up: the ideas' Something else is map-post-offer).

@@ -614,7 +614,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         // A kept post waiting outside the form (A) stays as it is while the form holds nothing of the member's; an Offer or a
         // Need they write there takes its place, as the one kept post.
         if (keptAside.current) {
-            if (!keptPostHasWords(post)) return;
+            // A group's post never takes the kept post's place (the phone's group posts are their own screen).
+            if (!keptPostHasWords(post) || audienceScope === 'group') return;
             keptAside.current = false;
         }
         const print = keptPostPrint(post);
@@ -626,7 +627,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         keptPending.current = { author, post };
         const timer = setTimeout(() => { keptPending.current = null; keepComposerPost(author, post); }, 300);
         return () => clearTimeout(timer);
-    }, [showNewPost, identity?.publicKey, eventEdit, eventIsCopy, newPostType, newPostTitle, newPostDescription, newPostCategory, newPostTags,
+    }, [showNewPost, identity?.publicKey, eventEdit, eventIsCopy, audienceScope, newPostType, newPostTitle, newPostDescription, newPostCategory, newPostTags,
         newPostFreeTags, newPostCredits, newPostPriceType, newPostRepeatable, newPostCashAlsoNeeded, newPostPhotos, keptFocus]);
     useEffect(() => () => { const p = keptPending.current; if (p) keepComposerPost(p.author, p.post); }, []);
     /**
@@ -863,7 +864,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             const aside = needAsideRef.current;
             let asks = false;
             if (aside && initialPostType === 'offer') {
-                aside.offering = true; blankOverNeed(); setResumed(false); draftTopicRef.current = null;
+                aside.offering = true; blankOverNeed(); setResumed(false); setKindAsk(null); draftTopicRef.current = null;
             } else {
                 needAsideRef.current = null;
                 asks = doorMeetsKeptPost(initialPostType, initialGroupId);

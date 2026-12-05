@@ -42,18 +42,18 @@ The people who give credit here (the owners, admins and vouchers) can see your c
 
 ## Your Offers set how much you can use
 
-You can only use as much of your credit line as your live Offers open. With no live Offer, none of it is open.
+How much of your credit line you can use depends on your Offers.
 
-- One live Offer opens everything people stand behind for you (a vouch, a credit-line gift, the known floor) and the first 200 you earned.
-- What you earned by trading opens in steps: 2 Offers open 500 of it, 3 open 1,000, 4 open 1,500 and 5 open 2,000.
+- Your first Offer opens everything people stand behind for you (a vouch, a credit-line gift, the known floor), and it stays open: taking that Offer down later doesn't close it. See "Credit someone gave you".
+- What you earned by trading opens with your live Offers, in steps: 1 live Offer opens the first 200 of it, 2 open 500, 3 open 1,000, 4 open 1,500 and 5 open 2,000. With no live Offer, none of it is open.
 
-The card says what is open. For example: "You can spend 380 more: your live Offer opens 500 of your 900 credit line.", and under it "400 is closed for now. One more live Offer opens 800 of your 900, and 3 live Offers open all of it." With no live Offer it says, for example, "Your 500 credit line is asleep. Post one Offer and all of it opens."
+The card says what is open. For example: "You can spend 380 more: your live Offer opens 500 of your 900 credit line.", and under it "400 is closed for now. One more live Offer opens 800 of your 900, and 3 live Offers open all of it." Before your first Offer it says, for example, "Your 100 Beans from Marty are waiting. Share one thing you could offer, and they're yours to use." or "Your 500 credit line is asleep. Post one Offer and all of it opens."
 
 ## In a known community
 
 Some communities have admins who know every member by name. A member an admin has confirmed gets a credit line straight away, **the known floor**: 1,000 Beans unless your community chose another amount. That is about 25 hours of work the community is trusting you for. It raises your limit, not your level: your trust badge still counts only what you have done. The known floor is on in every community with Beans unless its owner switched it off.
 
-- One live Offer lets you use all of it. With no Offers, you can't use it.
+- Your first Offer lets you use all of it, and it stays open. Until you have shared one, you can't use it.
 - Trust you earn by trading adds to it, up to your community's cap (2,000 Beans unless it chose more, up to 5,000).
 - An admin can set a smaller limit for you, for example while you are new. That never takes Beans from you: if you are already below it, spending pauses until you are back above it.
 - If you are working off a debt from an earlier account, the Beans you receive above 0 go to the Commons until it is paid. Your Ledger says how much is left. You can also pay some or all of it yourself with **Pay back now** in that notice on your Ledger: your pay-back code is filled in there. Or tap **Pay the Commons** in **Ledger → Wallet** and enter the one an admin gives you. What you pay with the code comes off the debt at once, and when nothing is left the debt is settled: nothing more is taken, by a payment or from what you receive. A payment without the code goes to the Commons but not off your debt, and the app says so: to have it count, ask an admin to count it toward your debt with its reference. Until they do, the debt is still being worked off: the next time you receive Beans, what is left is taken from what you hold above 0. The amount in the admin's message is what was left when they shared it: if less is left now, your server refuses a larger payment and says how much is left, and nothing is paid. If the app says a payment may have gone through, tap **Try again** on the same screen: the same payment is never paid twice. If you left that screen, check your Ledger before you pay again.
@@ -78,7 +78,7 @@ Your level doesn't change, on your profile and on your listings alike: it counts
 You can give part of your credit line to another member. If you hold credit line someone gave you, and your community has giving switched on, **Send** shows a **Credit line** tab beside **Beans**: open it. Without both, there is no tab.
 
 - **Only credit someone gave you:** you can only give credit that a voucher or another member gave you. You cannot give your known floor or credit you earned by trading.
-- **Only what you aren't using:** you can give only as much credit as your balance and your live Offers leave unused, so giving credit never pauses your spending.
+- **Only what you aren't using:** you can give only as much credit as your balance and your Offers leave unused, so giving credit never pauses your spending.
 - **After your first trade:** you can give credit once you have completed your first trade in the market, the same rule as sending Beans.
 - **Up to the community's setting:** a gift is at most 100 Beans, or less if an owner set it lower. A setting of 0 switches giving off.
 - **It is theirs for good:** the credit line moves to the recipient permanently. It never makes them a voucher. You cannot give credit to yourself, an enterprise, or a paused or frozen member.
@@ -87,4 +87,4 @@ You can give part of your credit line to another member. If you hold credit line
 
 ## Spending paused
 
-If you go below what your Offers allow, for example because you took an Offer down, the Ledger says **Spending paused**. You can still earn and sell. Post an Offer, or earn back up, and it lifts. Nothing is taken from you.
+If you go below what your Offers allow, for example because you took an Offer down while using credit you earned by trading, or the moderators removed your only Offer, the Ledger says **Spending paused**. You can still earn and sell. Post an Offer, or earn back up, and it lifts. Nothing is taken from you.

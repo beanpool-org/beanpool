@@ -22,7 +22,7 @@ You can ask for, accept or approve up to 100 deals in any 24 hours. A deal you p
 - Tap **Confirm**. Your beans are held straight away, and the seller is told. There is no waiting for the seller to say yes.
 - A chat with the seller opens. Agree when and where.
 
-You need to have posted an Offer of your own first. If you have not, the app offers **Create an Offer**.
+You can pay with the Beans you hold before you have shared an Offer. If paying needs credit someone gave you and you haven't shared one yet, the app says so, with **Post my Offer**. See "Credit someone gave you".
 
 ## Helping with someone's Need
 

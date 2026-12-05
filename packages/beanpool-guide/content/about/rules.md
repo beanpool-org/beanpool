@@ -208,3 +208,5 @@ Vouchers can vouch for newcomers on an invite, or for members already inside fro
 - **Owner:** 25, 50, 75, 100, 200 or 500 Beans, no budget limit, up to 500 for one person.
 - **Admin an owner made a voucher:** 25, 50, 75 or 100 Beans, a budget of 100 to 2,000, up to 100 for one person.
 - **Voucher on the names list:** the same as an admin.
+
+Credit someone gives a member (a vouch, part of a credit line, or the known floor) is theirs to use once they have shared one Offer, and it stays open after that; it waits again only if the moderators remove their only Offer, until they share another: see "Credit someone gave you".

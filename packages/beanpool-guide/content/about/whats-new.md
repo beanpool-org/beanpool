@@ -5,6 +5,15 @@ summary: What changed in the app, in plain words.
 related: home, the-bean, how-it-works, rules, faq, communities
 ---
 
+## Credit someone gave you
+
+On the phone you get these with an up-to-date app; in a web browser, when your community's server is updated.
+
+- **Your first Offer opens it.** Credit a voucher, another member or your community gave you is yours to use once you share one Offer, any Offer, and small is fine. After that it stays open. See "Credit someone gave you".
+- **A card on Home** names who gave it, with ideas for a first Offer that open the form with words already in it.
+- **The Beans you hold are always yours.** You can take up an Offer with them, and post a Need they cover, before your first Offer.
+- **The giver hears.** When you share your first Offer, the people who gave you credit get a short note with its title, never your Beans.
+
 ## A short week, and bills
 
 On the phone you get these with an up-to-date app; in a web browser, when your community's server is updated.

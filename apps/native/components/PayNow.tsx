@@ -46,9 +46,14 @@ export interface PayNowProps {
     onDone: (answer: TakeUpAnswer) => void;
     /** The book of unanswered sales; the app's own unless a test hands one in. */
     unanswered?: TakeUpUnansweredBook;
+    /**
+     * A refusal the page answers with its own sheet (credit someone gave them waiting for a first Offer, GIFT_WAITING:
+     * DESIGN-credit-unlock-offer-fable.md §2.7): true closes this box and leaves the words to that sheet.
+     */
+    onRefused?: (e: unknown) => boolean;
 }
 
-export function PayNow({ listing, postId, me, sellerName, disabled = false, beforeOpen, send, onListingMoved, onDone, unanswered = UNANSWERED }: PayNowProps) {
+export function PayNow({ listing, postId, me, sellerName, disabled = false, beforeOpen, send, onListingMoved, onDone, unanswered = UNANSWERED, onRefused }: PayNowProps) {
     const { colors } = useTheme();
     const [open, setOpen] = React.useState(false);
     const [state, setState] = React.useState<ItemBoxState>(ITEM_BOX_START);
@@ -112,6 +117,7 @@ export function PayNow({ listing, postId, me, sellerName, disabled = false, befo
         } catch (e: any) {
             const outcome = takeUpOutcomeOf(e);
             takeUpSettle(unanswered, go, outcome);
+            if (outcome === 'refused' && onRefused?.(e)) { close(); return; }
             // A lost answer is never shown as a refusal: the kept sale's line says it may have gone through (drawn below).
             // A refusal with a code has core's line; anything else is the node's words, or the phone's own (db.ts) in the language.
             const text = payNowRefusalText(e);

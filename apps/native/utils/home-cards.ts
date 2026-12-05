@@ -319,6 +319,11 @@ export interface HomeMe {
      * days or its last line (review of #3114, round 2). Only `true` is a say-so. Absent from a node before it.
      */
     wordsKept?: boolean;
+    /**
+     * Credit someone gave them and whether a first Offer has opened it (DESIGN-credit-unlock-offer-fable.md §2.11): read only
+     * through core giftCard. Absent with no gift, a frozen line, or an opening more than 7 days old, and from a node before it.
+     */
+    gift?: unknown;
 }
 
 /**
@@ -728,8 +733,17 @@ export function dismissSafety(layout: HomeLayout | null, now: number): HomeLayou
  * saved keeps the default list it was drawing (Welcome included): nothing else on it changes.
  */
 export function dismissCommunityWelcome(layout: HomeLayout | null, now: number): HomeLayout {
+    return stampDismissed(layout, COMMUNITY_WELCOME_DISMISSED_KEY, now);
+}
+
+/**
+ * A put-away kept in the Home layout's own `dismissed` map, stamped with its moment, as the community welcome's × is: the
+ * gift card's "Not now" and its thank-you's Done (core gift-card.ts GIFT_NOT_NOW_KEY, GIFT_THANKED_KEY), so the phone and the
+ * web agree. Nothing else on Home changes.
+ */
+export function stampDismissed(layout: HomeLayout | null, key: string, now: number): HomeLayout {
     const l = layout ?? defaultHomeLayout();
-    return { ...l, dismissed: { ...l.dismissed, [COMMUNITY_WELCOME_DISMISSED_KEY]: at(now) }, updatedAt: at(now) };
+    return { ...l, dismissed: { ...l.dismissed, [key]: at(now) }, updatedAt: at(now) };
 }
 
 // Lines kept here and shown through t() where they are drawn (app/(tabs)/index.tsx, components/home).
@@ -994,6 +1008,11 @@ export interface HomeDrawContext {
     welcomeElsewhere?: boolean;
     /** First steps' "Hear when someone answers you" (utils/notification-permission.ts `notifyStep`); absent or null: no such line. */
     notify?: boolean | null;
+    /**
+     * The card for credit someone gave them is on Home (its full card or its band: components/home/GiftHomeCard.tsx): First
+     * steps drops its "Post your first Offer" line meanwhile, so Home asks once (DESIGN-credit-unlock-offer-fable.md §2.5).
+     */
+    giftUp?: boolean;
 }
 
 /** The starter set as a Home never saved (DESIGN-getting-started-fable.md §1). */
@@ -1165,7 +1184,7 @@ export function probationSentence(p: HomeProbation | null | undefined): string |
  * (`me.joinedAt`, as the 30-day pin reads it; the node fills it and `steps.joinedAt` from the same row).
  */
 export function firstSteps(
-    answer: HomeAnswer, ctx: Pick<HomeDrawContext, 'interests' | 'role' | 'knocked' | 'now' | 'notify'>,
+    answer: HomeAnswer, ctx: Pick<HomeDrawContext, 'interests' | 'role' | 'knocked' | 'now' | 'notify' | 'giftUp'>,
 ): { lines: StepLine[]; left: StepLine[]; count: string; note: string | null; show: boolean } {
     const sent = answer.cards.steps;
     if (!sent) return { lines: [], left: [], count: '', note: null, show: false };
@@ -1173,9 +1192,11 @@ export function firstSteps(
     // linked here (`words` null) stays no line.
     const s = sent.words === false && wordsKeptOn(answer) ? { ...sent, words: true } : sent;
     const global = answer.profile === 'global';
-    const lines = global
+    const all = global
         ? globalStepLines(s, answer.cards.find, !!ctx.knocked, ctx.notify)
         : stepLines(s, ctx.interests.length > 0, invitesForReader(answer.features, ctx.role), ctx.notify);
+    // The gift's card asks for the first Offer while it is on Home: one ask, not two.
+    const lines = ctx.giftUp ? all.filter((line) => line.id !== 'offer') : all;
     const left = firstStepsLeft(lines);
     const count = firstStepsCount(lines);
     const note = global ? probationSentence(answer.me?.probation) : null;

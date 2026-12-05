@@ -72,8 +72,8 @@ describe('the map’s Offer/Need form where there are no Beans (map.tsx)', () =>
         price_c: (f: string) => AMOUNTS[f] ?? 0,
         missing: (f: string) => f === '',
         invalid: (f: string) => !(f in AMOUNTS),
+        // No "List an Offer first to post Needs" (D1, 5 Dec 2026): the node decides a Need, and its refusal is the gift's sheet.
         label: (s: PostFormState) => s.posting ? 'Posting...'
-            : s.needBlocked ? '🟢 List an Offer first to post Needs'
             : (!s.category) ? '📂 Select a category'
             : (!s.hasLocation) ? '📍 Set a location'
             : (s.photoCount < 1) ? '📷 Add a photo'
@@ -84,15 +84,15 @@ describe('the map’s Offer/Need form where there are no Beans (map.tsx)', () =>
     const fields = ['', '0', '12', '12.5', ' 7 ', ' ', 'abc', '-3', '1e3'];
     const priceTypes = ['fixed', 'hourly', 'daily', 'weekly', 'monthly'];
     const ready: PostFormState = {
-        posting: false, needBlocked: false, postType: 'offer', category: 'food', hasLocation: true, photoCount: 1,
+        posting: false, postType: 'offer', category: 'food', hasLocation: true, photoCount: 1,
         priceText: '', title: 'Sourdough loaf', description: 'Baked Saturday',
     };
     // Every state the button can be in.
     const states: PostFormState[] = [];
-    for (const posting of [false, true]) for (const needBlocked of [false, true]) for (const postType of ['offer', 'need'] as const)
+    for (const posting of [false, true]) for (const postType of ['offer', 'need'] as const)
         for (const category of ['', 'food']) for (const hasLocation of [false, true]) for (const photoCount of [0, 1, 5])
             for (const priceText of ['', '0', '12']) for (const title of ['', ' ', 'Bread']) for (const description of ['', 'Fresh'])
-                states.push({ posting, needBlocked, postType, category, hasLocation, photoCount, priceText, title, description });
+                states.push({ posting, postType, category, hasLocation, photoCount, priceText, title, description });
 
     it('Beans off: the post goes up at 0 Beans and a total price, whatever the field held', () => {
         const pickedOffer = String(40);        // onSelectOfferItem: setPostCredits(String(effectivePrice))
@@ -313,7 +313,7 @@ const GLOBAL_INFO_FOR_START = { profile: 'global', features: { beans: false, sho
 describe('the screens draw Beans only behind that rule (source check)', () => {
     const read = (rel: string) => fs.readFileSync(path.resolve(__dirname, rel), 'utf-8');
 
-    it('the Market: every Beans figure, the "Beans only" chip and the first-offer quest are gated', () => {
+    it('the Market: every Beans figure and the "Beans only" chip are gated; the first-offer quest is gone', () => {
         const src = read('../../app/(tabs)/market.tsx');
         const lines = src.split('\n');
         // The three cards' price is core's one rule, drawn by ListingPrice (a figure and its Beans sign, or "Free" at 0).
@@ -325,7 +325,9 @@ describe('the screens draw Beans only behind that rule (source check)', () => {
         }
         expect(src).toContain("{rowExtras.includes('beans') && (");
         expect(src).not.toContain("secondRow.extras.includes('beans')");
-        expect(src).toContain('{showFirstOfferQuest && showsBeans && !categoryPanel.open && (');
+        // "One step to unlock trading" went with D1 (DESIGN-credit-unlock-offer-fable.md §2.5): Home's gift card asks instead.
+        expect(src).not.toContain('showFirstOfferQuest');
+        expect(src).not.toContain('One step to unlock trading');
     });
 
     it('the Market no longer draws Find your community: it is a Home card since H4 (components/home/FindCommunityBody.tsx)', () => {

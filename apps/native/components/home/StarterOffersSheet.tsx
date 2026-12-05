@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, Pressable, Modal, ScrollView, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { t, type StarterRow, type StarterSheet } from '@beanpool/core';
+import { t, type GiftIdeasSheet, type StarterRow, type StarterSheet } from '@beanpool/core';
 import type { AppColors } from '../../constants/colors';
 import { HomeRow } from './HomeParts';
 import { sheetStyles } from './sheet-parts';
@@ -17,17 +17,25 @@ import { sheetStyles } from './sheet-parts';
  * the composer's and the member's (market-photos-mandatory). It asks for no device permission and has no input, so there
  * is no keyboard to lift. Built from the sheets' shared parts like the picker and the tools' List sheet; the rows are
  * Home's own, so they hold at 320 dp with the text at 1.3x.
+ *
+ * The same sheet is the ideas for credit someone gave you (core `giftIdeasSheet`, DESIGN-credit-unlock-offer-fable.md §2.6,
+ * slice FO3): Marty's sentence over the note, his five ideas, then what the member starred, and "Not sure? Ask Marty ›"
+ * under them, which opens a chat with the person who gave it.
  */
-export function StarterOffersSheet({ visible, sheet, colors, onPick, onOther, onClose }: {
+export function StarterOffersSheet({ visible, sheet, colors, onPick, onOther, onAsk, onClose }: {
     visible: boolean;
-    /** The rows and words, in the member's language (core `starterSheet`); null while the sheet is shut. */
-    sheet: StarterSheet | null;
+    /** The rows and words, in the member's language (core `starterSheet` or `giftIdeasSheet`); null while the sheet is shut. */
+    sheet: StarterSheet | GiftIdeasSheet | null;
     colors: AppColors;
     onPick: (row: StarterRow) => void;
     /** "Something else": the blank composer. */
     onOther: () => void;
+    /** "Not sure? Ask {name} ›": the chat with the giver (their key). */
+    onAsk?: (key: string) => void;
     onClose: () => void;
 }) {
+    const lead = sheet && 'lead' in sheet ? sheet.lead : null;
+    const ask = sheet && 'ask' in sheet && sheet.ask?.giver.pubkey && onAsk ? { text: sheet.ask.text, key: sheet.ask.giver.pubkey } : null;
     const insets = useSafeAreaInsets();
     const chevron = <MaterialCommunityIcons name="chevron-right" size={22} color={colors.text.secondary} />;
     return (
@@ -41,6 +49,7 @@ export function StarterOffersSheet({ visible, sheet, colors, onPick, onOther, on
                         </Pressable>
                     </View>
                     <ScrollView contentContainerStyle={sheetStyles.list}>
+                        {lead ? <Text style={[sheetStyles.note, { color: colors.text.body }]} testID="starter-offers-lead">{lead}</Text> : null}
                         <Text style={[sheetStyles.note, { color: colors.text.secondary }]} testID="starter-offers-note">{sheet?.note ?? ''}</Text>
                         <View style={[starter.group, { borderColor: colors.border.default }]}>
                             {(sheet?.rows ?? []).map((row) => (
@@ -73,6 +82,11 @@ export function StarterOffersSheet({ visible, sheet, colors, onPick, onOther, on
                                 />
                             ) : null}
                         </View>
+                        {ask ? (
+                            <Pressable onPress={() => onAsk?.(ask.key)} style={({ pressed }) => [starter.ask, pressed && { backgroundColor: colors.surface.subtle }]} accessibilityRole="button" accessibilityLabel={ask.text} testID="starter-offers-ask">
+                                <Text style={[starter.askText, { color: colors.text.link }]}>{ask.text}</Text>
+                            </Pressable>
+                        ) : null}
                     </ScrollView>
                 </View>
             </View>
@@ -85,4 +99,6 @@ export const starter = StyleSheet.create({
     group: { borderWidth: 1, borderRadius: 12, paddingHorizontal: 12 },
     line: { borderBottomWidth: StyleSheet.hairlineWidth },
     icon: { fontSize: 22, width: 32, textAlign: 'center', flexShrink: 0 },
+    ask: { minHeight: 48, justifyContent: 'center', marginTop: 6, borderRadius: 12 },
+    askText: { fontSize: 15, fontWeight: '700' },
 });

@@ -38,7 +38,7 @@ import { ensureGenesis } from './genesis.js';
 import { initTls } from './services/tls.js';
 import {
     initStateEngine, getBalance, transfer, createPost as rawCreatePost, generateInvite, redeemInvite, runLedgerAudit,
-    adminSetCreditFrozen, adminSetUserStatus, getMemberTrustProfile,
+    adminSetCreditFrozen, adminSetUserStatus, getMemberTrustProfile, sharedOffer,
 } from './state-engine.js';
 import { startHttpsServer } from './https-server.js';
 import { db } from './db/db.js';
@@ -52,6 +52,7 @@ import { vouchFromProfile, voucherSettings, VOUCHER_WORDS } from './engine/vouch
 import { CORE_SETTINGS_LOCK_KEY, coreLockRow } from './config/core-settings.js';
 import { setSecurityAlertHandler } from './services/security-signal.js';
 import { CREDIT_GIFT_WORDS, CreditGiftError, giveCreditLine } from './engine/credit-gift.js';
+import { GIFT_TELL_WORDS } from './engine/credit-unlock-tell.js';
 import { checkKnownFloorSettings, writeKnownFloorSettings } from './config/known-floor.js';
 import { listKeptNotices } from './engine/kept-notices.js';
 import { formatHundredths } from '@beanpool/core';
@@ -290,8 +291,11 @@ async function main(): Promise<void> {
         `4. Sam gives 75: two rows, 50 rooted at Owen from his older piece, 25 rooted at Ada from hers (${JSON.stringify(rows.map((r) => [r.amount_c, r.root_pubkey === owen.pk ? 'Owen' : r.root_pubkey === ada.pk ? 'Ada' : '?']))})`);
     assert(roomHeldOf(db, sam.pk) === hc(25) && roomHeldOf(db, kim.pk) === hc(100) && split.body?.room === hc(25) && split.body?.canGive === hc(25),
         `4. Sam's line holds 25 of room now, Kim's 100 (25 from Kay) (${JSON.stringify({ sam: roomHeldOf(db, sam.pk), kim: roomHeldOf(db, kim.pk) })})`);
-    const kimNotice = listKeptNotices(kim.pk).find((n: any) => n.body === '@Sam gave you 75 Beans of their credit line. It’s yours for good.');
-    assert(!!kimNotice && (kimNotice as any).title === CREDIT_GIFT_WORDS.noticeTitle, `4. Kim's notice is kept: who gave, how much, for good`);
+    // Told as every gift of credit is (engine/credit-unlock-tell.ts gaveYouNotice): who gave and how much, then the ask while no
+    // Offer of Kim's counts, or "They're yours to use."
+    const kimNotice = listKeptNotices(kim.pk).find((n: any) => n.title === 'Sam gave you 75 Beans of credit');
+    const kimBody = sharedOffer(kim.pk) ? GIFT_TELL_WORDS.yours : GIFT_TELL_WORDS.ask;
+    assert(!!kimNotice && (kimNotice as any).body === kimBody, `4. Kim's notice is kept: who gave, how much, and the line after it (${JSON.stringify(kimNotice)})`);
     assert(accountsNow() === accountsBefore && txCount() === txBefore && runLedgerAudit().sumBalances === auditBefore.sumBalances,
         '4. no accounts row and no transaction moved');
     // A piece's root can't be lost on the way: every gift row names one, and the piece it came from, with the same root.

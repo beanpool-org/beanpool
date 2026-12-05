@@ -10,11 +10,8 @@
  * plain reason it never spends a member's credit. Anything unnamed fails, and so does a door named here that the table
  * does not have.
  *
- * Standing periods, bills and buying from another community are rows of their own (the review of #3424 asked for them in
- * place of "owed"). One part is still OWED, named, not hidden: a standing deal's FIRST period is paid by payStandingPeriod
- * from the take-up's own hold (escrow.ts startStanding, after offerHoldChecks or requestHoldChecks, which call the one
- * rule, assertCanSpend: the checks of the "take up an Offer" and "ask and the seller says yes" rows), under an authorisation
- * the payer signs. Its own row, with a signed authorisation, is FO1's.
+ * Standing periods (the first, from the take-up under a signed authorisation, and each later one, from the node's tick),
+ * bills and buying from another community are rows of their own (the review of #3424 asked for them in place of "owed").
  *
  * Run: SERVER_SUITES_ONLY=test-credit-unlock-guard TEST_ALL_JOBS=2 node scripts/run-server-suites.mjs
  */
@@ -30,18 +27,17 @@ function assert(cond: boolean, msg: string): void {
 
 const SRC = path.dirname(fileURLToPath(import.meta.url));
 
-/** file:function → the table's door, or `never: <why>`, or `owed: <door>` (see OWED above). */
+/** file:function → the table's door, or `never: <why>`. */
 const ESCROW_SPENDS: Record<string, string> = {
     'engine/escrow.ts:openHold': 'take up an Offer|ask and the seller says yes|answer a Need and the asker says yes',
     'engine/escrow.ts:completePostTransaction': 'the top-up at the end of an hourly deal',
-    // Its first period (from the take-up, startStanding) is OWED: see the header.
-    'engine/escrow.ts:payStandingPeriod': 'a later period of a standing deal',
+    'engine/escrow.ts:payStandingPeriod': 'the first period of a standing deal|a later period of a standing deal',
     'engine/bills.ts:payBill': 'pay a first bill|pay a later bill',
     'federation-settlement-exchange.ts:beginOutboundSettlement': 'buy from another community',
     'state-engine.ts:processDeferredWageClaims': 'never: the sender is an enterprise paying a keeper\'s deferred wage, never a member',
 };
 
-/** METHOD and the route's own pattern (MONEY_ROUTES) → the table's door, or `never: <why>`, or `owed: <door>`. */
+/** METHOD and the route's own pattern (MONEY_ROUTES) → the table's door, or `never: <why>`. */
 const ENT = String.raw`^\/api\/(?:treasury|enterprise)\/([^/]+)\/`;
 const MONEY_ROUTE_DOORS: Record<string, string> = {
     [String.raw`POST ^\/api\/ledger\/transfer\/?$`]: 'Send Beans',
@@ -113,7 +109,6 @@ async function main() {
     assert(doors.size >= 6, `the table has its doors (${[...doors].join(' · ')})`);
     const covered = (label: string, door: string) => {
         if (door.startsWith('never: ')) { assert(true, `${label}: ${door}`); return; }
-        if (door.startsWith('owed: ')) { assert(true, `${label}: OWED, ${door.slice(6)} (checked below to pass through the one rule)`); return; }
         for (const d of door.split('|')) assert(doors.has(d), `${label}: the table has the row "${d}"`);
     };
 
@@ -138,14 +133,6 @@ async function main() {
         assert(!!door, `money route ${k} (${r.path.source}) is named in this guard with its table row`);
         if (door) covered(`route ${k}`, door);
     }
-
-    // OWED (the header): a standing deal's first period pays through payStandingPeriod from the take-up's own hold. Its hold
-    // checks are the take-up's (one helper, offerHoldChecks / requestHoldChecks → assertCanSpend), read here so a change to
-    // that path is seen until FO1 gives it a row of its own.
-    const escrowSrc = fs.readFileSync(path.join(SRC, 'engine/escrow.ts'), 'utf8');
-    const start = escrowSrc.slice(escrowSrc.indexOf('function startStanding('), escrowSrc.indexOf('function startStanding(') + 1200);
-    assert(start.length > 0 && /payStandingPeriod\(cb, \{[^}]*parties: d\.parties/.test(start) && /cb\.assertCanSpend\(p\.payer, amount, opts\.reader/.test(escrowSrc),
-        "OWED to FO1, a standing deal's first period: paid with the take-up's own hold parties, whose checks call the one rule (assertCanSpend)");
 
     console.log(`\n${passed}/${run} passed`);
     process.exit(passed === run ? 0 : 1);

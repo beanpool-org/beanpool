@@ -5,8 +5,8 @@
  * checked as exactly one kept notice (moderation_notices, the bell's alert) and one bell row (push_notices, kind
  * community.notice, naming the kept copy) for the member, and none for anyone else:
  *
- *   1. a confirmation with no second admin needed: who confirmed them, "You can now spend up to 1,000 Beans.", and "Your
- *      credit opens when you post an Offer." while they have no live offer; a member with a live offer is not told that
+ *   1. a confirmation with no second admin needed, told as every gift of credit is (credit-unlock FO1): "{community} gave you
+ *      1,000 Beans of credit", who confirmed them, then the ask while no Offer of theirs counts, or "They're yours to use."
  *   2. two admins to confirm: the first half tells nobody; the second admin's second tells the member, once
  *   3. a work-off confirmation says the work-off (a known floor of 0, Beans above 0 to the Commons), never "spend up to"
  *   4. a revoked confirmation tells the member it gives no credit now and nothing spent is taken back; revoking one still
@@ -27,7 +27,7 @@ delete process.env.EXPO_ACCESS_TOKEN;
 import crypto from 'node:crypto';
 import { initTls } from './services/tls.js';
 import { wrapCreatePost } from './post-test-helper.js';
-import { initStateEngine, seedGenesisMember, createPost as rawCreatePost } from './state-engine.js';
+import { initStateEngine, seedGenesisMember, createPost as rawCreatePost, directoryName } from './state-engine.js';
 import { startHttpsServer, resetAdminRateLimit } from './https-server.js';
 import { ownerSessionHeaders, seedOwnerForTests } from './admin-auth-test-harness.js';
 import { resetGatewayRateLimit } from './gateway-rate-limit.js';
@@ -122,7 +122,7 @@ async function noticesOf(act: () => Promise<Res>): Promise<{ res: Res; kept: Kep
 }
 
 /** Exactly one kept notice and one bell row, both for `who`, the row naming the kept copy and carrying its words. */
-function toldOnly(label: string, who: Id, out: { res: Res; kept: Kept[]; rows: Row[] }, kind: string): { body: string; data: any } {
+function toldOnly(label: string, who: Id, out: { res: Res; kept: Kept[]; rows: Row[] }, kind: string): { title: string; body: string; data: any } {
     const k = out.kept[0];
     const r = out.rows[0];
     const kData = (() => { try { return JSON.parse(k?.data ?? '{}'); } catch { return {}; } })();
@@ -132,7 +132,7 @@ function toldOnly(label: string, who: Id, out: { res: Res; kept: Kept[]; rows: R
         `${label}: exactly one kept notice, for ${who.name} alone, kind ${kind} (${show(out.kept.map((x) => [x.recipient.slice(0, 6), x.data]))})`);
     assert(out.rows.length === 1 && r.recipient === who.pk && r.kind === 'community.notice' && rData.noticeId === k?.id && r.body === k?.body,
         `${label}: exactly one bell row, ${who.name}'s, a community.notice naming the kept copy, with its words (${show(out.rows.map((x) => [x.recipient.slice(0, 6), x.kind, x.data]))})`);
-    return { body: k?.body ?? '', data: kData };
+    return { title: k?.title ?? '', body: k?.body ?? '', data: kData };
 }
 
 function silent(label: string, out: { res: Res; kept: Kept[]; rows: Row[] }): void {
@@ -141,7 +141,9 @@ function silent(label: string, out: { res: Res; kept: Kept[]; rows: Row[] }): vo
 }
 
 const NOT_TAKEN_BACK = 'Beans you already spent are not taken back.';
-const NO_OFFER = 'Your credit opens when you post an Offer.';
+// A gift of credit, told the same way whoever gave it (engine/credit-unlock-tell.ts GIFT_TELL_WORDS).
+const ASK = "What's one thing you could offer your community? Share one, and they're yours to use.";
+const YOURS = "They're yours to use.";
 
 async function main(): Promise<void> {
     console.log('Credit notices to the member (engine/credit-notices.ts), over HTTPS\n');
@@ -172,8 +174,8 @@ async function main(): Promise<void> {
     const cal = makeMember('Cal');
     const calConfirm = await noticesOf(() => confirm(ada, cal));
     const calTold = toldOnly('Ada confirms Cal (no second admin)', cal, calConfirm, 'credit_confirmed');
-    assert(calTold.body === `@Ada confirmed you on the names list. You can now spend up to 1,000 Beans. ${NO_OFFER}`,
-        `the words: who confirmed them, the credit it gives (the community's known floor), and the Offer that opens it (${calTold.body})`);
+    assert(calTold.title === `${directoryName()} gave you 1,000 Beans of credit` && calTold.body === `@Ada confirmed you on the names list. ${ASK}`,
+        `the words: the community's gift (its known floor), who confirmed them, and the ask while no Offer of theirs counts (${calTold.title} / ${calTold.body})`);
     assert(calTold.data.amount === hc(1000) && calTold.data.by === ada.pk && !('balance' in calTold.data) && !('balance_c' in calTold.data),
         `its data: the member's own known grant and who, never a balance (${show(calTold.data)})`);
 
@@ -181,8 +183,8 @@ async function main(): Promise<void> {
     const offer = createPost('offer', 'produce', "Dee's jam", 'Plum jam', hc(5), 'fixed', dee.pk);
     assert(!!offer?.id, `setup: Dee has a live offer (${show(offer?.id)})`);
     const deeTold = toldOnly('Ben confirms Dee, who has a live offer', dee, await noticesOf(() => confirm(ben, dee)), 'credit_confirmed');
-    assert(deeTold.body === '@Ben confirmed you on the names list. You can now spend up to 1,000 Beans.',
-        `with a live offer there is no "post an Offer" line (${deeTold.body})`);
+    assert(deeTold.title === `${directoryName()} gave you 1,000 Beans of credit` && deeTold.body === `@Ben confirmed you on the names list. ${YOURS}`,
+        `with a live offer: no ask, the Beans are theirs to use (${deeTold.title} / ${deeTold.body})`);
 
     // ── 2. Two admins to confirm: told only at the second ───────────────────────────────────────────────────────────
     twoAdmins(true);
@@ -192,7 +194,8 @@ async function main(): Promise<void> {
     assert(firstHalf.res.body?.status === 'awaiting_second', `setup: Eve's confirmation waits for a second admin (${show(firstHalf.res.body)})`);
     const second = await noticesOf(() => call('POST', ben, `/api/names/confirmations/${firstHalf.res.body?.id}/second`));
     const eveTold = toldOnly('Ben seconds Eve', eve, second, 'credit_confirmed');
-    assert(eveTold.body.startsWith('@Ada confirmed you on the names list. You can now spend up to 1,000 Beans.'), `the second tells Eve what the confirmation gives (${eveTold.body})`);
+    assert(eveTold.title === `${directoryName()} gave you 1,000 Beans of credit` && eveTold.body.startsWith('@Ada confirmed you on the names list.'),
+        `the second tells Eve what the confirmation gives (${eveTold.title} / ${eveTold.body})`);
 
     // ── 4b. A revocation of one still waiting for a second admin: nobody ─────────────────────────────────────────────
     const fay = makeMember('Fay');

@@ -18,7 +18,7 @@ import {
 } from '@beanpool/core';
 import { membersByKeys } from '../lib/members-on-demand';
 import { readPricingGuide } from '../lib/starter-offers';
-import { giftContext, showGiftMoment, noteGiftThanked, useGiftMoment, type GiftMoment } from '../lib/gift-moment';
+import { giftContext, noteAppCommunity, showGiftMoment, noteGiftThanked, useGiftMoment, type GiftMoment } from '../lib/gift-moment';
 import { composerDraft, type ComposerDraft } from '../tools/builder';
 import { MemberAvatar } from './MemberAvatar';
 import { CardBody, PackedBlock } from './HomeCard';
@@ -278,7 +278,10 @@ export function useIdeasGuide(open: boolean): PricingGuideItem[] | null {
  * Offer; "Not sure? Ask {name} ›" a chat with them, the door "Say hello" uses; "See my Offer" the Offer just made.
  */
 export function GiftMomentHost({ community: named, me, beans, onComposer, onNavigate }: {
-    /** The community's name as App has it (the health answer), until Home has said its own (lib/gift-moment.ts noteGiftContext). */
+    /**
+     * The community's name as App has it (the health answer), until Home has said its own (lib/gift-moment.ts noteGiftContext).
+     * Noted for every door's check too (noteAppCommunity), so a door opened before Home draws finds it.
+     */
     community: string;
     me: string;
     beans: boolean;
@@ -286,6 +289,7 @@ export function GiftMomentHost({ community: named, me, beans, onComposer, onNavi
     onNavigate: (tab: string, contextId?: string) => void;
 }) {
     const moment: GiftMoment | null = useGiftMoment();
+    useEffect(() => { noteAppCommunity(named); }, [named]);
     const guide = useIdeasGuide(moment?.kind === 'ideas');
     const close = () => showGiftMoment(null);
     if (!moment) return null;

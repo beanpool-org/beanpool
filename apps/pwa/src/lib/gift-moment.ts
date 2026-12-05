@@ -17,7 +17,9 @@ export type GiftMoment =
     | { kind: 'thanks'; opened: unknown; postId: string | null };
 
 let current: GiftMoment | null = null;
+/** The community's name as Home's answer gives it, and as App's health answer does: Home's when it has drawn, else App's. */
 let community = '';
+let appCommunity = '';
 let stars: readonly unknown[] | null = null;
 let homeGift: unknown = null;
 /** A thank-you closed away from Home: Home writes it into the layout's `dismissed` the next time it is drawn. */
@@ -50,8 +52,17 @@ export function noteGiftContext(ctx: { community?: string | null; stars?: readon
     if (ctx.gift !== undefined) homeGift = ctx.gift;
 }
 
+/**
+ * App's name for the community (its health answer, `nodeName`), noted by App's GiftMomentHost: a door opened before Home has
+ * drawn in this visit (a shared link, the bell, a push, the listing someone came for after joining) still names the community
+ * when only it gave. Home's own name, once noted, comes first.
+ */
+export function noteAppCommunity(name: string | null | undefined): void {
+    appCommunity = typeof name === 'string' ? name.trim() : '';
+}
+
 export function giftContext(): { community: string; stars: readonly unknown[] | null; gift: unknown } {
-    return { community, stars, gift: homeGift };
+    return { community: community || appCommunity, stars, gift: homeGift };
 }
 
 /**
@@ -59,7 +70,7 @@ export function giftContext(): { community: string; stars: readonly unknown[] | 
  * Need door) and the sheet is now up; false for any other, which the screen says as it always has.
  */
 export function giftSheetFor(e: unknown): boolean {
-    if (!giftSpendSheet(e, community)) return false;
+    if (!giftSpendSheet(e, giftContext().community)) return false;
     showGiftMoment({ kind: 'spend', refusal: e });
     return true;
 }

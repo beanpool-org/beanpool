@@ -3790,10 +3790,10 @@ export function floorLockedError(publicKey: string, postBalance: number): Error 
     const unlocked = trn(live, 'Your {n} active Offer unlock a −{unlockedAt} credit line.', 'Your {n} active Offers unlock a −{unlockedAt} credit line.', { unlockedAt });
     const toReach = trn(more, 'Post {n} more Offer to spend down to −{wouldReach}.', 'Post {n} more Offers to spend down to −{wouldReach}.', { wouldReach });
     // None up: the part of their earned credit one Offer would open (DESIGN-credit-unlock-offer-fable.md §2.4: never the
-    // whole earned figure, and the gift is not in it: it follows a shared Offer, not a live one).
-    const said = live === 0
-        ? tr('Credit you earned by trading is open while you have an Offer up. Post one, and {n} Beans of it are yours to use.', { n: formatHundredths(earnedOneOfferOpens(publicKey), 'en') })
-        : `${unlocked} ${toReach}`;
+    // whole earned figure, and the gift is not in it: it follows a shared Offer, not a live one). An enterprise's line is
+    // its keepers' pledges, never credit earned by trading (§1.1, §2.1 "An enterprise is unchanged"), so its keeper, who
+    // reads the enterprise's own reason (§2.2), reads its own sentence: its line, named, opens with an Offer of its own.
+    const said = live === 0 ? noneUpSentence(publicKey) : `${unlocked} ${toReach}`;
     return new Error(`${FLOOR_LOCKED_PREFIX}:${live}:${need}:${unlockedAt}:${wouldReach}: ${said}`);
 }
 
@@ -3911,12 +3911,19 @@ export function usableFloorIfShared(publicKey: string): number {
     return usableFloorWithKnownPledge(publicKey, 0, true);
 }
 
-/** The part of a member's EARNED credit one live Offer would open now (FLOOR_LOCKED's sentence with none up). */
-function earnedOneOfferOpens(publicKey: string): number {
-    const m = db.prepare('SELECT is_treasury FROM members WHERE public_key = ?').get(publicKey) as { is_treasury?: number } | undefined;
-    if (m?.is_treasury) return Math.min(Math.abs(getEnterpriseUnderlyingFloor(publicKey).floor), offerCapForCount(1));
+/**
+ * FLOOR_LOCKED's sentence with no Offer up: what one live Offer would open now. A member's is the part of the credit they
+ * earned by trading; an enterprise's is the part of its own line (its keepers' pledges or its opening line), with its name.
+ */
+function noneUpSentence(publicKey: string): string {
+    const m = db.prepare('SELECT is_treasury, callsign FROM members WHERE public_key = ?').get(publicKey) as { is_treasury?: number; callsign?: string } | undefined;
+    if (m?.is_treasury) {
+        const n = formatHundredths(Math.min(Math.abs(getEnterpriseUnderlyingFloor(publicKey).floor), offerCapForCount(1)), 'en');
+        return tr("{name}'s credit line opens while it has an Offer up. Post one for {name}, and {n} Beans of it are ready to use.", { name: m.callsign?.trim() ?? '', n });
+    }
     const { otherAllowance } = engine.getMemberTrustProfile(db, publicKey, 0);
-    return Math.min(engine.creditCap(db), Math.max(0, otherAllowance), offerCapForCount(1));
+    const n = formatHundredths(Math.min(engine.creditCap(db), Math.max(0, otherAllowance), offerCapForCount(1)), 'en');
+    return tr('Credit you earned by trading is open while you have an Offer up. Post one, and {n} Beans of it are yours to use.', { n });
 }
 
 /**

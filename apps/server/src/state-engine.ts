@@ -3043,10 +3043,10 @@ export function getBalance(publicKey: string): BalanceAnswer {
         balance_c: balance,
         floor_c: effectiveFloor,
         usableFloor_c: uFloor,
-        // The known floor's part of the limit (community modes slice 4): one live offer unlocks all of it. 0 elsewhere.
+        // The known floor's part of the limit (community modes slice 4): a first shared Offer opens all of it. 0 elsewhere.
         knownGrant_c: isTreasury ? 0 : knownGrant,
         // The credit line a voucher's vouch or a member's gift gave them (amend2 §6): like the known grant, one live offer
-        // unlocks all of it (core usableAllowance). 0 elsewhere.
+        // opens all of it once shared (core usableAllowance `shared`, Marty 5 Dec 2026). 0 elsewhere.
         roomHeld_c: isTreasury ? 0 : roomHeld,
         liveOffers,
         frozen: balance < uFloor,

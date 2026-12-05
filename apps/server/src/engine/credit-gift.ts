@@ -128,9 +128,10 @@ function giverState(giver: string): GiverState {
 /**
  * The room the giver isn't using: the most they may give so that the line their live offers unlock still covers what they
  * owe, so a gift never pauses their spending (DESIGN-invites-and-names-list-fable.md: "so a gift never freezes the giver").
- * The line is the one the spending gate reads (state-engine usableFloor, core usableAllowance), never the whole floor: one
- * live offer unlocks the known grant and the room whole, the offer bands meter earned and granted credit (one offer: 200).
- * With no live offer the line unlocks nothing, so only a giver who owes nothing gives (it changes no spend of theirs).
+ * The line is the one the spending gate reads (state-engine usableFloor, core usableAllowance), never the whole floor: a
+ * first shared Offer opens the known grant and the room whole, the offer bands meter earned and granted credit (one live
+ * offer: 200). With no Offer ever shared the line opens nothing, so only a giver who owes nothing gives (it changes no
+ * spend of theirs).
  * Whole Beans (a gift is one, planGift): the figures are hundredths, so the most is floored to a multiple of 100. Round 2
  * of #2912: the floor counted earned and granted credit past the band, and a gift the tab offered left the giver owing more
  * than their offers unlock, "Spending paused".

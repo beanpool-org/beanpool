@@ -971,7 +971,7 @@ export function getMemberTrustProfile(db: Db, publicKey: string, extraKnownPledg
     grantedCredit: number;
     /** The known grant (community modes slice 4): 0 unless the confirmation dial is on and the member is confirmed. */
     knownGrant: number;
-    /** The credit line people gave them (roomHeldOf): unlocked like the known grant, by one live offer; never in the tier. */
+    /** The credit line people gave them (roomHeldOf): opened like the known grant, by a first shared Offer (core usableAllowance `shared`); never in the tier. */
     roomHeld: number;
     /** earned + granted, before the cap: the part the offer bands meter. */
     otherAllowance: number;

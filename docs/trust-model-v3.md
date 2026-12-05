@@ -58,6 +58,43 @@ Because it's a `min()`, the offer burden **self-caps by tier**: a Steward whose 
 ~−600 reaches their full limit at 3 offers and never sees the 4th/5th requirement. Only a member
 who *earned* a −1500/−2000 limit ever needs 5 offers.
 
+### 1a. Credit someone gave you opens with your first Offer (decided 5 Dec 2026)
+
+> DECISION (Marty, 4 Dec + 5 Dec 2026, "yes to all credit unlock picks, go"): a member's GIFTED credit can be spent
+> only after they have shared their first Offer. Design: `scratch/fable-design/DESIGN-credit-unlock-offer-fable.md` §2.1.
+
+*Credit someone gave you is yours to use once you have shared one Offer. One Offer, once, for good.*
+
+```
+gift    = knownGrant + roomHeld          a vouch, a member's credit-line gift, the known floor (a person or the community gave it)
+shared  = they have an Offer that counts  read from the posts the node already keeps; no table, no column
+usable  = min(cap, (shared ? gift : 0) + min(earned + granted, band(liveOffers)))
+```
+
+- **An Offer that counts** (engine `posts.ts` `SHARED_OFFER_BASE` + `sharedOffer`): an Offer of their own on this
+  community, ever, live or not, sold or not. Not a copy shown from another community, not a listing pulled from a
+  linked community, not an Offer to one named person. A keeper's Offer posted for their enterprise counts for that
+  keeper (`created_by`), only for their gift (D2). A takedown makes it stop counting only when it is final: a person's
+  "Remove now" at once, an assistant's takedown after its 7 days; a put-back counts again (D6). A system admin's key
+  is exempt, as before.
+- **Beans a member holds are never held back (D1).** The old "Offer first" block (Rule A, `CONTRIBUTION_REQUIRED`,
+  `hasListedOffer`, core's `offerFirst` switch) is gone. A member with no Offer can take up a zero-Bean Offer and buy
+  with Beans they hold.
+- **Earned credit keeps the band (D7).** It follows live Offers exactly as §3 says; `LIVE_OFFER_WHERE` and the live
+  count are unchanged.
+- **A Need is a promise to pay (D1).** A member may post one if they have shared an Offer, or if the Beans they hold
+  cover its price (one unit's, for a Need by the hour or kilo). Otherwise the node answers 400 with
+  "Share one thing you could offer first. Then ask for anything." (`code: OFFER_FIRST`), or the gift sentence
+  (`code: GIFT_WAITING`) when a gift waits. No check where Beans are off.
+- **One helper decides every spend** (`apps/server/src/engine/credit-unlock.ts`): `spendCheck` answers `ok`,
+  `gift_waiting` (sharing a first Offer would make it payable), `offers_needed` (earned credit waits for live Offers:
+  the `FLOOR_LOCKED:<live>:<need>:<unlockedAt>:<wouldReach>:` refusal, unchanged byte for byte), or `short`. Taking
+  up an Offer, asking, answering a Need, the hourly top-up, a standing deal's later period, paying a bill and buying
+  from another community all read it. Someone who is not the payer (the seller saying yes, a helper answering a
+  Need) reads only "{name} can't pay for this just now.", never the payer's reason or figures.
+- The table test `apps/server/src/test-credit-unlock.ts` checks every state × door × amount against this rule;
+  `test-credit-unlock-guard.ts` fails when a new way of spending has no row.
+
 ---
 
 ## 2. Canonical formulas
@@ -75,9 +112,12 @@ activated       = earnedLimit > 0     ← RESTORED: a real trade (earnedCredit>0
 offerCap(n)     = [0, 200, 500, 1000, 1500, 2000][ min(n, 5) ]     n = liveOfferCount
 
 ── Result ────────────────────────────────────────────────────────────────
-usableFloor(m)  = − min( earnedLimit(m), offerCap(liveOfferCount(m)) )     // ≤ 0
+usableFloor(m)  = − min( cap, (shared(m) ? gift(m) : 0) + min( earned(m), offerCap(liveOfferCount(m)) ) )   // ≤ 0, §1a
 frozen(m)       = balance(m) < usableFloor(m)                              // debt deeper than unlocked
 ```
+
+Since 5 Dec 2026 the gifted part (`gift = knownGrant + roomHeld`) sits outside the band and opens with the first
+shared Offer (§1a); `earned` is the trading and "from before" part the band gates.
 
 `liveOfferCount(m)` = distinct posts where `type='offer' AND active=1 AND status='active'`
 (generalises the existing `hasLiveOffer`). Admin is exempt (unlimited).
@@ -150,7 +190,7 @@ marketplace credit spends are affected by the freeze.
 
 | Gate | Rule | Trigger |
 |---|---|---|
-| **Contribution-first** | Must have *ever* listed an offer (`hasListedOffer`) to post a *Need* or request an offer | posting need / requesting |
+| **Gift opens with a first Offer** (5 Dec 2026, §1a; replaces "Contribution-first") | Credit someone gave you is usable once you have shared one Offer that counts; a Need needs a shared Offer or Beans held that cover its price | every spend (`credit-unlock.ts` `spendCheck`) / posting a Need |
 | **Offer covenant (banded)** | Spending to balance `B<0` requires `liveOfferCount ≥ offersRequiredFor(B)` | marketplace/escrow spend going negative (gifts are floor-0, excluded) |
 | **Freeze** | While `balance < usableFloor`, all outbound blocked; inbound open | continuously, auto-lifts |
 
@@ -189,8 +229,12 @@ is always exact:
   liveOffers, neededOffers, unlocksAt }
 ```
 
-- 0 offers, going negative → *"🎣 Post an Offer to open your credit line. Your first offer unlocks
-  spending down to −200."* with **[Post an Offer]** and **[Re-activate a paused offer]** buttons.
+- 0 offers, going negative into earned credit → *"Credit you earned by trading is open while you have an Offer
+  up. Post one, and {n} Beans of it are yours to use."* (5 Dec 2026; {n} is the part one Offer opens).
+- Gifted credit waiting on a first Offer → `GIFT_WAITING: Your {n} Beans from {name} are waiting. Share one thing
+  you could offer, and they're yours to use.` (two givers, three or more, or the community name the same way). The
+  Need door says the sentence alone, with `code: GIFT_WAITING` and `gift` beside it (§1a). Paying a bill answers
+  409 `bill_gift_waiting`; buying from another community, `gift_waiting`.
 - N offers, too deep → *"Your {N} active offers unlock {unlocksAt}. Post 1 more to reach {next}."*
 
 ### 7.3 Warn-on-toggle

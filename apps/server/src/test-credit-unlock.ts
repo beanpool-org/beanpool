@@ -355,6 +355,35 @@ async function main() {
             'D1: and posts a Need the Beans they hold cover');
     }
 
+    // ── The release check (DESIGN §5), on this table's own database through a read-only handle ──
+    {
+        const rc: any = await import('./credit-unlock-release-check.js').catch(() => null);
+        assert(!!rc?.releaseCheckCounts, 'the release check exists (credit-unlock-release-check.ts)');
+        if (rc?.releaseCheckCounts) {
+            const { default: Database } = await import('better-sqlite3');
+            const ro = new Database((db as any).name, { readonly: true, fileMustExist: true });
+            let c: any = null;
+            try { c = rc.releaseCheckCounts(ro); } catch (e) { assert(false, `the release check reads through a read-only handle (${(e as Error).message})`); }
+            ro.close();
+            if (c) {
+                console.log(`release check on this table's database: ${JSON.stringify(c)}`);
+                assert(c.members > 0 && c.withGift > 0 && c.giftWaiting > 0, `release check: it counts members, gifts and gifts waiting (${JSON.stringify(c)})`);
+                assert(c.smallerDirect > 0 && c.smallerPulled > 0, 'release check: both named edge cases are counted as smaller');
+                assert(c.smallerOther === 0 && c.smaller === c.smallerDirect + c.smallerPulled, `release check: nothing else is smaller (${c.smallerOther} outside the two cases)`);
+                assert(c.larger > 0, 'release check: a gift opened by an Offer shared before, now not live, counts as larger');
+                // The command itself, as an owner runs it: counts only, never a key or a name.
+                const { spawnSync } = await import('node:child_process');
+                const { fileURLToPath } = await import('node:url');
+                const cli = fileURLToPath(new URL('./credit-unlock-release-check.ts', import.meta.url));
+                const out = spawnSync(process.execPath, [...process.execArgv, cli, (db as any).name], { encoding: 'utf8', timeout: 60_000 });
+                const said = `${out.stdout ?? ''}${out.stderr ?? ''}`;
+                assert(out.status === 0 && new RegExp(`SMALLER under the new rule\\s+${c.smaller}\\b`).test(said), `release check, the command: exit 0 and the same count (${out.status} ${said.slice(0, 200)})`);
+                const people = db.prepare('SELECT public_key, callsign FROM members').all() as Array<{ public_key: string; callsign: string }>;
+                assert(!people.some(p => said.includes(p.public_key) || (p.callsign.length > 3 && said.includes(p.callsign))), 'release check, the command: no key and no name in what it prints');
+            }
+        }
+    }
+
     console.log(`\n${passed}/${run} passed`);
     if (failures.length) console.error(`${failures.length} failed; the first: ${failures.slice(0, 5).join(' | ')}`);
     process.exit(passed === run ? 0 : 1);

@@ -182,7 +182,10 @@ describe("the control: a local community's Market, the same screen", () => {
     it("reads the member's own balance and deals, so the spy sees this screen's calls", async () => {
         rememberProfile('local', { beans: true, escrow: true, showcase: false });
         await render(createElement(MarketScreen));
-        expect(net.calls).toEqual(expect.arrayContaining(['db.getPosts', 'db.getBalance', 'db.getMarketplaceTransactions']));
+        expect(net.calls).toEqual(expect.arrayContaining(['db.getPosts', 'db.getMarketplaceTransactions']));
+        // Its one balance read went with the "One step" banner (D1, Marty 5 Dec 2026; DESIGN-credit-unlock-offer-fable.md §2.5):
+        // credit someone gave a member is Home's card now, so the Market reads no balance anywhere.
+        expect(net.calls).not.toContain('db.getBalance');
         expect(dealsPill()).not.toBeNull();
     });
 });

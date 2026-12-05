@@ -1557,10 +1557,10 @@ describe("the doors write the composer's own draft (app/new-listing.tsx, map.tsx
             store.map.delete(OFFER_DRAFT_KEY);
             expect(await openStarterOffer({ ...HOUR, photoHint: hint }, { back: true })).toBe(true);
             expect(nav.pushed[1]).toEqual({ pathname: '/new-listing', params: { newPost: 'offer', after: 'back' } });
-            // An opening written by hand with no line leaves none on the draft: the composer shows only its own.
+            // An opening written by hand with no line leaves the line empty: the composer shows only its own.
             store.map.delete(OFFER_DRAFT_KEY);
             await openStarterOffer(HOUR);
-            expect(JSON.parse(store.map.get(OFFER_DRAFT_KEY)!)).not.toHaveProperty('postPhotoHint');
+            expect(JSON.parse(store.map.get(OFFER_DRAFT_KEY)!)).toMatchObject({ postPhotoHint: '' });
         });
 
         it('a free draft opens at 0 (the FREE chip), a paid one with no figure opens with the price box empty so the composer asks', async () => {

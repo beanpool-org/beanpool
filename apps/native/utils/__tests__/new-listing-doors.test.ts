@@ -60,9 +60,10 @@ describe('the doors to the listing form', () => {
             // "Contribution Required" and its "➕ Create an Offer" went with D1 (Marty, 5 Dec 2026): the listing's spending sheet opens
             // the gift's ideas (components/GiftSheets.tsx), whose Something else comes back to the listing after Post.
             'components/GiftSheets.tsx': ["'offer', after: 'back'", "'offer'"],
-            // A tool's Offer (through the List sheet) and its Need, and the Offer a starter draft opens (Home's "What could you offer?",
-            // the gift's ideas; opened from a listing's spending sheet, it comes back there after Post).
-            'tools/doors.ts': ["'offer'", "'need'", "'offer', after: 'back'", "'offer'"],
+            // The Offer a starter draft opens from a listing's spending sheet (the gift's ideas), which comes back there after Post;
+            // then (links after pushes) a tool's Offer (through the List sheet) and its Need, and the Offer a starter draft opens
+            // from Home ("What could you offer?", the gift's card).
+            'tools/doors.ts': ["'offer', after: 'back'", "'offer'", "'need'", "'offer'"],
             // A bill the payer can't pay yet: "Post an Offer" beside its money line (DESIGN-getting-paid-fable §4.3, slice B2).
             'components/Bills.tsx': ["'offer'"],
             // A topic's own ⋯ "Make this a Need" (forum slice F9 part 3): the Need form, with the topic it links once posted.

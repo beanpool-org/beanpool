@@ -37,8 +37,11 @@ describe('postFormRules', () => {
         const off = postFormRules(GLOBAL.features, 'need');
         expect(postFormSubmitLabel({ ...needNoPhoto, photoRequired: off.photoRequired }, GLOBAL.features)).toBe('📷 Add a photo');
         const on = postFormRules(LOCAL.features, 'need');
-        expect(postFormSubmitLabel({ ...needNoPhoto, photoRequired: on.photoRequired }, LOCAL.features)).toBe('💰 Set a price');
-        expect(postFormSubmitLabel({ ...needNoPhoto, photoRequired: on.photoRequired, priceText: '5' }, LOCAL.features)).toBe('📷 Add a photo');
+        // Where Beans are on the button walks the same steps for a newcomer as for anyone (D1: the node decides the Need):
+        // the photo, then the price, then Post Need.
+        expect(postFormSubmitLabel({ ...needNoPhoto, photoRequired: on.photoRequired }, LOCAL.features)).toBe('📷 Add a photo');
+        expect(postFormSubmitLabel({ ...needNoPhoto, photoRequired: on.photoRequired, photoCount: 1 }, LOCAL.features)).toBe('💰 Set a price');
+        expect(postFormSubmitLabel({ ...needNoPhoto, photoRequired: on.photoRequired, photoCount: 1, priceText: '5' }, LOCAL.features)).toBe('Post Need');
     });
 
     it('the listing form (app/new-listing.tsx, out of map.tsx since MAP-FORM) reads the rules, never the raw blocked flag or a bare photo count', () => {

@@ -74,6 +74,8 @@ export function composerDraft(
         postLng: null,
         postReach: 'local',
         postReachPeers: [],
+        // The photo box's helping line (D5): empty here; the Offer an idea opens sets it (openStarterOffer).
+        postPhotoHint: '',
         savedAt: now,
         ...(tool ? { source: 'tool', tool } : {}),
     };

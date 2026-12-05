@@ -162,8 +162,12 @@ export const STARTER_DRAFT_SOURCE = 'starter-offers';
  * An unfinished post on the map that this would replace is asked about first, as {@link openNeedComposer} does, and a
  * refusal leaves everything as it was. A "Put this in your shop" choice from an earlier List sheet is forgotten: this is
  * not that Offer. Returns false when the member chose to keep their unfinished post.
+ *
+ * The draft carries the photo box's helping line (`postPhotoHint`, D5 of DESIGN-credit-unlock-offer-fable.md §2.6): the
+ * composer shows it until a photo is in. `back`: opened from the middle of something (the spending sheet on a listing, the
+ * Need door), so after Post the composer goes back there (`after=back`), not on to Your deals (§2.7).
  */
-export async function openStarterOffer(opening: StarterOpening): Promise<boolean> {
+export async function openStarterOffer(opening: StarterOpening, opts: { back?: boolean } = {}): Promise<boolean> {
     if (await unfinishedPostHere() && !await unopenedStarterDraft() && !await replaceUnfinishedPost()) return false;
     const anchorUrl = await AsyncStorage.getItem('beanpool_anchor_url');
     const draft = composerDraft(
@@ -172,8 +176,9 @@ export async function openStarterOffer(opening: StarterOpening): Promise<boolean
     );
     // A paid draft the guide has no figure for: the price box starts empty, so the composer asks for one (Post stays off until the member sets a price or taps FREE).
     if (opening.credits === null) draft.postCredits = '';
+    if (opening.photoHint) draft.postPhotoHint = opening.photoHint;
     await AsyncStorage.setItem(OFFER_DRAFT_KEY, JSON.stringify(draft));
     await clearShopChoice();
-    router.push('/new-listing?newPost=offer');
+    router.push(opts.back ? '/new-listing?newPost=offer&after=back' : '/new-listing?newPost=offer');
     return true;
 }

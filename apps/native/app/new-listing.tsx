@@ -21,7 +21,7 @@
  * never asks again), and a Modal that was asked for and never reports `onShow` sends the member back.
  */
 import React, { useEffect, useState, useRef, useCallback } from 'react';
-import { StyleSheet, View, Text, ScrollView, TextInput, Pressable, Dimensions, Image as RNImage, Keyboard, Linking, Modal, FlatList, Platform } from 'react-native';
+import { StyleSheet, View, Text, ScrollView, TextInput, Pressable, Dimensions, Image as RNImage, Keyboard, Linking, Modal, FlatList, Platform, DeviceEventEmitter } from 'react-native';
 import { Alert } from '../utils/keyboard-alert';
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 import { useKeepCaretVisible } from '../components/useKeepCaretVisible';
@@ -38,9 +38,11 @@ import { StackActions, useRoute } from '@react-navigation/native';
 import {
     POST_TYPE_LINES, carryTotalToEach, feeOf, formatHundredths, parseHundredths, perItemCreateFields, perItemFeeLine, perItemLines,
     isPriceUnit, priceUnitsOffered, t, upperCase, type PerItemField, type PriceUnit,
+    giftCard, giftSpendSheet, type GiftCardThanks, type GiftSpendSheet, type StarterRow,
 } from '@beanpool/core';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { createPost, getBalance, getReachablePeers } from '../utils/db';
+import { createPost, getReachablePeers } from '../utils/db';
+import { GIFT_THANKED_EVENT, GiftSpendSheetView, GiftThanksSheetView, useCommunityHere, useGiftIdeas } from '../components/GiftSheets';
 import { noteNotifyMoment, LISTING_MOMENT } from '../components/NotifyLine';
 import { hasUsableAvatar as sharedHasUsableAvatar } from '../utils/profile-status';
 import { askForPostPhotos } from '../utils/post-photo';
@@ -267,7 +269,7 @@ export default function NewListingScreen() {
 
     const { identity } = useIdentity();
     const insets = useSafeAreaInsets();
-    const params = useLocalSearchParams<{ newPost?: string; fromTopic?: string }>();
+    const params = useLocalSearchParams<{ newPost?: string; fromTopic?: string; after?: string }>();
     // Make this a Need: the topic's title and words, taken once (utils/forum-need.ts); null once an unfinished post is continued.
     const needSeed = useRef<NeedSeed | null | undefined>(undefined);
     if (needSeed.current === undefined) needSeed.current = takeNeedSeed(params.fromTopic);
@@ -288,8 +290,15 @@ export default function NewListingScreen() {
     /** A pin already dropped on the map, handed to the event form as its place. */
     const [eventInitialPin, setEventInitialPin] = useState<{ lat: number; lng: number } | null>(null);
     const [postType, setPostType] = useState<'offer' | 'need'>('offer');
-    // Contribution-first gate: until the member has listed an Offer they can't post Needs.
-    const [blockedFromTrading, setBlockedFromTrading] = useState(false);
+    // Credit someone gave you (DESIGN-credit-unlock-offer-fable.md §2.6–§2.8, slice FO3): the Need door's sheet, drawn from
+    // the node's refusal (and its gift, kept for "Not sure? Ask {name} ›"); the thank-you after the Post that opened it, and
+    // where the form goes after it; the photo box's helping line, carried by a draft an idea opened (D5).
+    const [giftSheet, setGiftSheet] = useState<GiftSpendSheet | null>(null);
+    const [doorGift, setDoorGift] = useState<unknown>(null);
+    const [giftThanks, setGiftThanks] = useState<{ card: GiftCardThanks; postId: string | null; then: () => void } | null>(null);
+    const [photoHint, setPhotoHint] = useState('');
+    /** The Need set aside while the member posts an Offer from the Need door's ideas (§2.7): back in the form after Post. */
+    const needAside = useRef<Record<string, any> | null>(null);
     const [postCategory, setPostCategory] = useState('');
     const [postTags, setPostTags] = useState<string[]>([]);
     const [postFreeTags, setPostFreeTags] = useState<string[]>([]);
@@ -311,6 +320,7 @@ export default function NewListingScreen() {
     const [alsoOnGlobal, setAlsoOnGlobal] = useState(false);
     const [takesQuestions, setTakesQuestions] = useTakeQuestionsTick(alsoOnGlobal);
     const showsBeans = marketShowsBeans(nodeFeatures);
+    const community = useCommunityHere();
     // The units the button cycles: Each (right after Total) only on an Offer and only once the node says it takes them up.
     const priceUnits = priceUnitsOffered(nodeFeatures, postType);
     const postPriceType: string = (priceUnits as readonly string[]).includes(pickedPriceType) ? pickedPriceType : 'fixed';
@@ -348,21 +358,6 @@ export default function NewListingScreen() {
             .catch(() => {});
         return () => { cancelled = true; };
     }, []);
-
-    // Refresh contribution-first gate status whenever the new-post form opens.
-    useEffect(() => {
-        if (!showNewPost || !identity?.publicKey) return;
-        let cancelled = false;
-        getBalance(identity.publicKey)
-            .then(b => {
-                if (cancelled) return;
-                const blocked = !!(b as any).isBlockedFromTrading;
-                setBlockedFromTrading(blocked);
-                if (blocked) setPostType('offer');
-            })
-            .catch(() => {});
-        return () => { cancelled = true; };
-    }, [showNewPost, identity?.publicKey]);
 
     /**
      * Take THIS copy out of the stack, wherever it sits. The stack's POP honours its `source` only when the action's
@@ -432,7 +427,7 @@ export default function NewListingScreen() {
         setPostType('offer'); setPostCategory(''); setPostTags([]); setPostFreeTags([]); setPostTitle(''); setPostDescription('');
         setPostCredits(''); setPickedPriceType('fixed'); setPostItemCount(''); setPostItemLot(''); setItemRefusal(null); setPostRepeatable(false); setPostPhotos([]); photoFocus.resetFrom([]);
         setPostLat(null); setPostLng(null); setPinDropMode(false); setValidationErrors(new Set());
-        setValidationToast(''); setPostReach('local'); setPostReachPeers([]);
+        setValidationToast(''); setPostReach('local'); setPostReachPeers([]); setPhotoHint('');
     };
 
     // ── Draft persistence + up-front profile-photo check ──
@@ -445,17 +440,20 @@ export default function NewListingScreen() {
     const draftHasContent = () =>
         !!(postTitle.trim() || postDescription.trim() || postCategory || postTags.length > 0 || postFreeTags.length > 0 || postPhotos.length > 0 || postLat != null);
 
+    /** The form as it stands, as the draft keeps it. */
+    const formNow = () => ({
+        postType, postCategory, postTags, postFreeTags, postTitle, postDescription, postCredits,
+        postPriceType: pickedPriceType, postItemCount, postItemLot, postRepeatable, postCashAlsoNeeded, postPhotos, postLat, postLng,
+        postReach, postReachPeers, ...(photoHint ? { postPhotoHint: photoHint } : {}),
+    });
+
     const persistDraft = useCallback(async () => {
         try {
             const anchorUrl = await AsyncStorage.getItem('beanpool_anchor_url');
-            const draft = {
-                anchorUrl, postType, postCategory, postTags, postFreeTags, postTitle, postDescription, postCredits,
-                postPriceType: pickedPriceType, postItemCount, postItemLot, postRepeatable, postCashAlsoNeeded, postPhotos, postLat, postLng,
-                postReach, postReachPeers, savedAt: Date.now(),
-            };
+            const draft = { anchorUrl, ...formNow(), savedAt: Date.now() };
             await AsyncStorage.setItem(OFFER_DRAFT_KEY, JSON.stringify(draft));
         } catch { /* draft is best-effort */ }
-    }, [postType, postCategory, postTags, postFreeTags, postTitle, postDescription, postCredits, pickedPriceType, postItemCount, postItemLot, postRepeatable, postCashAlsoNeeded, postPhotos, postLat, postLng, postReach, postReachPeers]);
+    }, [postType, postCategory, postTags, postFreeTags, postTitle, postDescription, postCredits, pickedPriceType, postItemCount, postItemLot, postRepeatable, postCashAlsoNeeded, postPhotos, postLat, postLng, postReach, postReachPeers, photoHint]);
 
     const clearDraft = async () => { try { await AsyncStorage.removeItem(OFFER_DRAFT_KEY); } catch {} };
 
@@ -477,6 +475,7 @@ export default function NewListingScreen() {
         setPostLng(typeof d.postLng === 'number' ? d.postLng : null);
         setPostReach(d.postReach === 'peers' || d.postReach === 'everywhere' ? d.postReach : 'local');
         setPostReachPeers(Array.isArray(d.postReachPeers) ? d.postReachPeers : []);
+        setPhotoHint(typeof d.postPhotoHint === 'string' ? d.postPhotoHint : '');
     };
 
     // Posting requires a profile photo in THIS community (Profile S2, Marty 29 Oct:
@@ -752,34 +751,90 @@ export default function NewListingScreen() {
             }
             // Its named line, "Hear when someone answers." (slice N2a), is on Your deals, where the post lands.
             noteNotifyMoment(LISTING_MOMENT, { kind: 'listing' });
-            setTimeout(() => {
-                resetNewPost();
-                setShowNewPost(false);
+            // The Post that opened credit someone gave them (DESIGN-credit-unlock-offer-fable.md §2.8): the thank-you first,
+            // then on as the form goes. Words only, no payout.
+            const thanks = giftCard({ gift: null, opened: made?.giftOpened, community, me: identity.callsign ?? '', beans: true });
+            const thank = (postId: string | null, then: () => void) => {
+                if (thanks?.kind === 'thanks') setGiftThanks({ card: thanks, postId, then });
+                else then();
+            };
+            // An Offer posted from the Need door's ideas (§2.7): back to the Need, as it was typed.
+            const aside = needAside.current;
+            if (aside) {
+                needAside.current = null;
+                restoreDraft(aside);
                 setPosting(false);
-                // On to the member's deals, where the map's sheet sent them (by `/`, which Home passed on to the
-                // Market: map.tsx could not name the Market itself). This screen goes first, so Back from there is not
-                // the form again; the map reads its pins afresh when it shows (its useFocusEffect).
-                left.current = true;
-                if (router.canDismiss()) router.dismissAll();
-                router.push({ pathname: '/(tabs)/market', params: { tab: 'deals', dealsTab: 'active' } });
-            }, 300);
+                thank(null, () => {});
+                return;
+            }
+            thank(made?.post?.id ?? newId, params.after === 'back'
+                // Opened from the middle of something (the spending sheet on a listing, §2.7): back there.
+                ? () => { resetNewPost(); setShowNewPost(false); setPosting(false); leave(); }
+                : () => setTimeout(() => {
+                    resetNewPost();
+                    setShowNewPost(false);
+                    setPosting(false);
+                    // On to the member's deals, where the map's sheet sent them (by `/`, which Home passed on to the
+                    // Market: map.tsx could not name the Market itself). This screen goes first, so Back from there is not
+                    // the form again; the map reads its pins afresh when it shows (its useFocusEffect).
+                    left.current = true;
+                    if (router.canDismiss()) router.dismissAll();
+                    router.push({ pathname: '/(tabs)/market', params: { tab: 'deals', dealsTab: 'active' } });
+                }, 300));
         } catch (e: any) {
             console.error(e);
-            Alert.alert(t("Error"), e.message || t("Could not publish post."));
             setPosting(false);
+            // The Need door (§2.7): the node's refusal draws the gift's sheet (GIFT_WAITING, OFFER_FIRST), never "Error";
+            // what was typed stays in the form.
+            const sheet = giftSpendSheet(e, community);
+            if (sheet) { setDoorGift(e?.gift ?? null); setGiftSheet(sheet); return; }
+            Alert.alert(e?.code === 'GIFT_WAITING' || e?.code === 'OFFER_FIRST' ? '' : t("Error"), e.message || t("Could not publish post."));
         }
     };
 
+    /** The thank-you closed: Home's is the same one, so it is closed there too (Home stamps its `dismissed` key). */
+    const closeThanks = (see: boolean) => {
+        const open = giftThanks;
+        setGiftThanks(null);
+        DeviceEventEmitter.emit(GIFT_THANKED_EVENT, Date.now());
+        if (!open) return;
+        if (see && open.postId) {
+            resetNewPost();
+            setShowNewPost(false);
+            setPosting(false);
+            left.current = true;
+            if (router.canDismiss()) router.dismissAll();
+            router.push({ pathname: '/post/[id]', params: { id: open.postId } });
+            return;
+        }
+        open.then();
+    };
+
+    /**
+     * The Need door's ideas (§2.7): the Offer is made in this same form, filled from the idea (or blank for Something else),
+     * with the Need set aside until the Offer posts. The pin stays: it is the member's place.
+     */
+    const offerHere = (row: StarterRow | null) => {
+        if (!needAside.current) needAside.current = formNow();
+        const o = row?.opening;
+        setPostType('offer'); setPostCategory(o?.category ?? ''); setPostTags([]); setPostFreeTags([]);
+        setPostTitle(o?.title ?? ''); setPostDescription(o?.description ?? '');
+        setPostCredits(o ? (o.credits === null ? '' : String(o.credits)) : ''); setPickedPriceType(o?.priceType ?? 'fixed');
+        setPostItemCount(''); setPostItemLot(''); setItemRefusal(null); setPostRepeatable(false); setPostCashAlsoNeeded(false);
+        setPostPhotos([]); photoFocus.resetFrom([]); setPhotoHint(o?.photoHint ?? ''); setValidationErrors(new Set());
+    };
+    const ideas = useGiftIdeas({ gift: doorGift, beans: showsBeans, colors, me: identity?.publicKey, pick: (row) => offerHere(row), other: () => offerHere(null) });
+
     const fieldBorder = (field: string) => validationErrors.has(field) ? { borderColor: colors.feedback.danger.fg, borderWidth: 2, shadowColor: colors.feedback.danger.fg, shadowOpacity: 0.3, shadowRadius: 6 } : {};
 
-    const { needBlocked, photoRequired } = postFormRules(nodeFeatures, postType, blockedFromTrading);
+    const { photoRequired } = postFormRules(nodeFeatures, postType);
 
     // Smart button label
     const submitLabel = postFormSubmitLabel({
-        posting, needBlocked, postType, category: postCategory, hasLocation: postLat != null, photoCount: postPhotos.length, photoRequired,
+        posting, postType, category: postCategory, hasLocation: postLat != null, photoCount: postPhotos.length, photoRequired,
         priceText: postCredits, title: postTitle, description: postDescription,
     }, nodeFeatures);
-    const submitDisabled = needBlocked || posting || postLat == null || !postTitle.trim() || !postDescription.trim() || postFormPriceMissing(postCredits, nodeFeatures) || !postCategory || (photoRequired && postPhotos.length < 1);
+    const submitDisabled = posting || postLat == null || !postTitle.trim() || !postDescription.trim() || postFormPriceMissing(postCredits, nodeFeatures) || !postCategory || (photoRequired && postPhotos.length < 1);
 
     // What the link asked for, once, as the screen opens (once even where effects run twice, so nothing is asked twice).
     // One listing screen at a time, for every door: a copy that opens straight over another (a second tap that came
@@ -910,15 +965,6 @@ export default function NewListingScreen() {
                                 </Pressable>
                             </View>
 
-                            {needBlocked && (
-                                <View style={{ marginBottom: 14, padding: 12, borderRadius: 12, borderWidth: 1, borderColor: 'rgba(245, 158, 11, 0.35)', backgroundColor: 'rgba(245, 158, 11, 0.12)' }}>
-                                    <Text style={{ fontWeight: '800', color: palette.amber700 || '#b45309', marginBottom: 4 }}>{t('💡 Contributions First')}</Text>
-                                    <Text style={{ fontSize: 13, lineHeight: 18, color: palette.amber700 || '#b45309' }}>
-                                        {t('New members must list at least one Offer before posting Needs. Let the community know what you can give back — switch to 🟢 Offer above.')}
-                                    </Text>
-                                </View>
-                            )}
-
                             {/* Title */}
                             <Text style={styles.sectionLabel}>{upperCase(t('Title'))} <Text style={styles.requiredStar}>*</Text></Text>
                             <TextInput
@@ -1011,6 +1057,8 @@ export default function NewListingScreen() {
                                 )}
                             </View>
                             <Text style={styles.photoCount}>{upperCase(photoRequired ? t('{n}/5 photos', { n: postPhotos.length }) : t('{n}/5 photos (optional)', { n: postPhotos.length }))}</Text>
+                            {/* Opened from an idea (D5): what a photo could show. The camera is asked for only at the 📷 tap. */}
+                            {photoHint && postPhotos.length === 0 ? <Text style={styles.photoHint} testID="photo-hint">{photoHint}</Text> : null}
                             {postPhotos.length > 0 ? <Text style={styles.photoHint}>{t('Tap a photo to choose what its card shows.')}</Text> : null}
                             <PhotoFocusAdjust
                                 visible={photoFocus.adjusting !== null}
@@ -1141,7 +1189,7 @@ export default function NewListingScreen() {
                             accessibilityRole="button"
                             style={[styles.submitBtn, submitDisabled ? styles.submitBtnDisabled : (postType === 'offer' ? styles.submitBtnOffer : styles.submitBtnNeed)]}
                             onPress={handleSubmit}
-                            disabled={posting || needBlocked}
+                            disabled={posting}
                         >
                             <Text style={[styles.submitBtnText, submitDisabled && styles.submitBtnTextDisabled]}>{submitLabel}</Text>
                         </Pressable>
@@ -1193,6 +1241,10 @@ export default function NewListingScreen() {
                 initialPin={eventInitialPin}
                 onClose={() => { setShowNewEventModal(false); setEventInitialPin(null); leave(); }}
             />
+
+            <GiftSpendSheetView sheet={giftSheet} colors={colors} onClose={() => setGiftSheet(null)} onPost={() => { setGiftSheet(null); ideas.open(); }} />
+            {ideas.sheet}
+            <GiftThanksSheetView card={giftThanks?.card ?? null} colors={colors} onSee={giftThanks?.postId ? () => closeThanks(true) : undefined} onDone={() => closeThanks(false)} />
         </View>
     );
 }

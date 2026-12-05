@@ -29,8 +29,9 @@ import { chatMoment, noteNotifyMoment, useScreenShowing } from '../../components
 import { PerItemTakeUp } from '../../components/PerItemTakeUp';
 // "Buy for {enterprise}": a keeper takes up a member's Offer priced for each one for the enterprise (stall slice 2).
 import { EnterpriseTakeUp } from '../../components/EnterpriseTakeUp';
-import { enterpriseTakeUpOffered, takeUpButtons, TAKE_UP_WORDS, PAY_NOW_WORDS, payNowShown, type TakeUpAnswer, type TakeUpButton, type TakeUpEnterprise } from '@beanpool/core';
+import { enterpriseTakeUpOffered, takeUpButtons, TAKE_UP_WORDS, PAY_NOW_WORDS, payNowShown, giftSpendSheet, type GiftSpendSheet, type TakeUpAnswer, type TakeUpButton, type TakeUpEnterprise } from '@beanpool/core';
 import { PayNow } from '../../components/PayNow';
+import { GiftSpendSheetView, useCommunityHere, useGiftIdeas } from '../../components/GiftSheets';
 import {
     carryTotalToEach, itemsHeldIn, perItemAfterUnitsChanged, perItemEditFields, perItemEditStart, perItemHeldNote, perItemLines,
     perItemLotForOtherLine, perItemRefusalText, priceUnitTakesQuantity, priceUnitsOffered, type ItemLot, type PerItemField,
@@ -97,21 +98,16 @@ import { openLookDoor } from '../../utils/look-door';
 import { KnowledgeDetail, KnowledgeMissing } from '../../components/learn/KnowledgeDetail';
 import { useKnowledgePage } from '../../components/learn/useKnowledgePage';
 
-// Turn a server trade-gate rejection into a friendly title + message. The covenant / contribution
-// / holiday gates carry a stable "PREFIX: <human text>" so we can give them a helpful heading. The headings and the
-// phone's own sentences are in the member's language; the node's own sentence is shown as it sent it (slice S4).
+// Turn a server trade-gate rejection into a friendly title + message. The covenant and holiday gates carry a stable
+// "PREFIX: <human text>" so we can give them a helpful heading. The headings and the phone's own sentences are in the
+// member's language; the node's own sentence is shown as it sent it (slice S4). Credit someone gave them that waits for a
+// first Offer (GIFT_WAITING) is not here: it is the gift's own sheet (DESIGN-credit-unlock-offer-fable.md §2.7).
 function explainTradeError(e: any): { title: string; message: string } {
     const raw = String(e?.message || e || t('Something went wrong'));
     // Offer covenant, banded (Trust Model v3): "FLOOR_LOCKED:live:need:unlockedAt:wouldReach: <sentence>".
     // The trailing sentence already has the exact numbers — surface it verbatim.
     if (raw.startsWith('FLOOR_LOCKED')) {
         return { title: t('🎣 Post an Offer to go deeper'), message: raw.replace(/^FLOOR_LOCKED(:\d+){4}:\s*/, '') };
-    }
-    if (raw.startsWith('COVENANT_REQUIRED')) {
-        return { title: t('🎣 Post an Offer first'), message: t('To spend on community credit (take your balance negative) you need at least one active Offer posted — a line in the water so others can trade with you in return. Post an Offer, then try again.') };
-    }
-    if (raw.startsWith('CONTRIBUTION_REQUIRED')) {
-        return { title: t('List an Offer first'), message: t('List at least one Offer of your own before you can request or accept from others.') };
     }
     if (raw.startsWith('HOLIDAY_MODE')) {
         return { title: t('🌴 Holiday mode is on'), message: t('Turn off holiday mode in Settings before trading.') };
@@ -512,10 +508,22 @@ function PostDetailModal() {
     const [termsNoteOpen, setTermsNoteOpen] = useState(false);
     // Where the take-up sits in the page, for the scroll that brings its confirmation into view.
     const takeUpTop = useRef(0);
-    // Contribution-first gate: accepting an Offer requires having listed one.
-    const [blockedFromTrading, setBlockedFromTrading] = useState(false);
     const [spendRoom, setSpendRoom] = useState<number | null>(null);
-    const [showContributionRequired, setShowContributionRequired] = useState(false);
+    // Credit someone gave them that waits for a first Offer (DESIGN-credit-unlock-offer-fable.md §2.7, slice FO3): the sheet
+    // is drawn from the node's refusal (its code and gift), at every spending door on this page; its gift is kept for the
+    // ideas' "Not sure? Ask {name} ›". After Post the composer comes back here.
+    const [giftSheet, setGiftSheet] = useState<GiftSpendSheet | null>(null);
+    const [giftOfRefusal, setGiftOfRefusal] = useState<unknown>(null);
+    const giftCommunity = useCommunityHere();
+    /** A refusal the gift's sheet answers (GIFT_WAITING, with the gift beside it): drawn, and true. Anything else is the caller's. */
+    const giftRefused = (e: unknown): boolean => {
+        const sheet = giftSpendSheet(e, giftCommunity);
+        if (!sheet) return false;
+        setGiftOfRefusal((e as { gift?: unknown } | null)?.gift ?? null);
+        setGiftSheet(sheet);
+        return true;
+    };
+    const giftIdeas = useGiftIdeas({ gift: giftOfRefusal, beans: nodeProfile?.features?.beans !== false, colors, me: identity?.publicKey, back: true });
     const [acceptHours, setAcceptHours] = useState('1');
     // The request on a standing Need whose author is agreeing to pay for it (DESIGN-standing-deals-fable §4): its payer screen shows.
     const [approvingStanding, setApprovingStanding] = useState<string | null>(null);
@@ -886,18 +894,17 @@ function PostDetailModal() {
         }
     }, [activeTx?.id, post?.pending_transaction_id, identity?.publicKey]);
 
-    // Track whether the viewer still needs to list an Offer (Gate 1) and enterprises they operate.
+    // The enterprises the viewer operates.
     useEffect(() => {
         if (!identity?.publicKey) return;
         let cancelled = false;
         const key = identity.publicKey;
-        // Gate 1 is a Beans rule and keeperOf an enterprises one: where both are in preview (the global node) the
-        // reader's balance is never asked (utils/reads-own.ts).
-        Promise.all([readsOwn('beans', key), readsOwn('enterprises', key)])
-            .then(([beans, enterprises]) => (beans || enterprises ? getBalance(key) : null))
+        // keeperOf is an enterprises rule: where enterprises are in preview (the global node) the reader's balance is never
+        // asked (utils/reads-own.ts).
+        readsOwn('enterprises', key)
+            .then((enterprises) => (enterprises ? getBalance(key) : null))
             .then(b => {
                 if (!cancelled && b) {
-                    setBlockedFromTrading(!!(b as any).isBlockedFromTrading);
                     const mine: string[] = Array.isArray((b as any).keeperOf) ? (b as any).keeperOf : [];
                     setOperatedTreasuries(mine);
                 }
@@ -1128,7 +1135,7 @@ function PostDetailModal() {
                 Alert.alert(t('Already under way'), t('You already have a deal under way on this. Finish or cancel it first.'));
                 requestSync().catch(console.error);
                 setShowAcceptConfirm(false);
-            } else {
+            } else if (!giftRefused(e)) {
                 const x = explainTradeError(e);
                 Alert.alert(x.title, x.message);
             }
@@ -1169,7 +1176,7 @@ function PostDetailModal() {
                 Alert.alert(t('Already Updated'), t('This post was already accepted or modified elsewhere. Refreshing your screen...'));
                 requestSync().catch(console.error);
                 setShowAcceptConfirm(false);
-            } else {
+            } else if (!giftRefused(e)) {
                 const x = explainTradeError(e);
                 Alert.alert(x.title, x.message);
             }
@@ -1211,7 +1218,6 @@ function PostDetailModal() {
             ]);
             return false;
         }
-        if (blockedFromTrading) { setShowContributionRequired(true); return false; }
         return true;
     };
     // The node answered a Pay now: paid, or held with the node's words saying where (Your deals), and a way there.
@@ -1245,7 +1251,7 @@ function PostDetailModal() {
             // The reader's own trade is theirs to rate, as the panel it replaces asked and the web asks; a keeper's is the
             // enterprise's. Release is the payer's, so the one to rate is the deal's seller.
             if (!m.asKeeper) setPromptReviewForTx({ txId: m.tx.id!, targetPubkey: m.tx.sellerPublicKey, targetCallsign: m.tx.sellerCallsign || t('Peer') });
-        } catch (e: any) { hapticWarning(); Alert.alert(t('Error'), signedRequestWords(e.message)); } finally { setAccepting(false); }
+        } catch (e: any) { hapticWarning(); if (!giftRefused(e)) Alert.alert(t('Error'), signedRequestWords(e.message)); } finally { setAccepting(false); }
     };
     const cancelRow = (m: DealMoves) => {
         Alert.alert(t('Cancel Transaction'), t('Return post to the market?'), [
@@ -1603,7 +1609,7 @@ function PostDetailModal() {
                     console.error('Failed to create chat on approve', e);
                 }
             }
-        } catch (e: any) { hapticWarning(); Alert.alert(t('Error'), signedRequestWords(e.message)); }
+        } catch (e: any) { hapticWarning(); if (!giftRefused(e)) Alert.alert(t('Error'), signedRequestWords(e.message)); }
         setAccepting(false);
     };
 
@@ -2545,7 +2551,7 @@ function PostDetailModal() {
                                                 Alert.alert(t('Already under way'), t('You already have a deal under way on this. Finish or cancel it first.'));
                                                 requestSync().catch(console.error);
                                                 setShowAcceptConfirm(false);
-                                            } else {
+                                            } else if (!giftRefused(e)) {
                                                 const x = explainTradeError(e);
                                                 Alert.alert(x.title, x.message);
                                             }
@@ -2576,16 +2582,14 @@ function PostDetailModal() {
                                     );
                                     return;
                                 }
-                                // Accepting an Offer extracts value → gated. Fulfilling a Need is a contribution → allowed.
-                                if (isOffer && blockedFromTrading) { setShowContributionRequired(true); } else {
-                                    // A per-item box opens at one, with no refusal left from before.
-                                    setEachState(ITEM_BOX_START);
-                                    setEachRefusal(null);
-                                    setShowAcceptConfirm(true);
-                                    // The confirmation opens where the button is, near the top now: scroll it up to the screen's top so
-                                    // its Confirm is in view (to the page's end, as when it was the last thing here, would scroll it away).
-                                    setTimeout(() => scrollViewRef.current?.scrollTo({ y: Math.max(0, takeUpTop.current - 16), animated: true }), 350);
-                                }
+                                // What credit allows is the node's to say: a gift waiting for a first Offer is its sheet, at Confirm.
+                                // A per-item box opens at one, with no refusal left from before.
+                                setEachState(ITEM_BOX_START);
+                                setEachRefusal(null);
+                                setShowAcceptConfirm(true);
+                                // The confirmation opens where the button is, near the top now: scroll it up to the screen's top so
+                                // its Confirm is in view (to the page's end, as when it was the last thing here, would scroll it away).
+                                setTimeout(() => scrollViewRef.current?.scrollTo({ y: Math.max(0, takeUpTop.current - 16), animated: true }), 350);
                             }}>
                                 <Text style={styles.acceptBtnText}>
                                     {accepting ? t('Processing...') : (post.status === 'pending' ? t('⏳ Pending Confirmation') : (isLoan ? t('📦 Ask to borrow') : isOffer ? t('🤝 Accept Offer') : t(NEED_ANSWER_WORDS.button)))}
@@ -2594,7 +2598,7 @@ function PostDetailModal() {
                             {/* "Pay now" (stall slice 6): beside the take-up, only where it is drawn; the take-up stays as it is. */}
                             {payNowHere && !!identity && (
                                 <PayNow listing={post} postId={post.id} me={identity.publicKey} sellerName={post.author_callsign || t('Peer')}
-                                    disabled={accepting} beforeOpen={payNowGate} send={payNowMarketplacePost} onListingMoved={readListingAgain} onDone={afterPayNow} />
+                                    disabled={accepting} beforeOpen={payNowGate} send={payNowMarketplacePost} onListingMoved={readListingAgain} onDone={afterPayNow} onRefused={giftRefused} />
                             )}
                             </>
                         )}
@@ -3087,31 +3091,10 @@ function PostDetailModal() {
                 </View>
             )}
 
-            {/* Contribution-first gate: blocks accepting an Offer until the member lists one. */}
-            {showContributionRequired && (
-                <View style={StyleSheet.absoluteFill}>
-                    <Pressable accessibilityRole="button" accessibilityLabel={t('Close')} style={styles.modalOverlay} onPress={() => setShowContributionRequired(false)}>
-                        <Pressable style={styles.modalContent} onPress={e => e.stopPropagation()}>
-                            <Text style={[styles.modalTitle, { textAlign: 'center' }]}>{t('🔒 Contribution Required')}</Text>
-                            <Text style={[styles.modalSubtext, { textAlign: 'center' }]}>
-                                {t('To accept Offers or post Needs, first list at least one Offer detailing what you can contribute to the community.')}
-                            </Text>
-                            <Pressable
-                                accessibilityRole="button"
-                                style={{ marginTop: 8, paddingVertical: 14, borderRadius: 12, backgroundColor: colors.brand.fill, alignItems: 'center' }}
-                                onPress={() => { setShowContributionRequired(false); router.push({ pathname: '/new-listing', params: { newPost: 'true' } }); }}
-                            >
-                                <Text style={{ color: '#fff', fontWeight: '800', fontSize: 15 }}>{t('➕ Create an Offer')}</Text>
-                            </Pressable>
-                            {/* flex: 0 — editCancelBtn is flex: 1 for the row layouts; in this column it squashed the
-                                button to ~30dp and hid the label. */}
-                            <Pressable accessibilityRole="button" style={[styles.editCancelBtn, { flex: 0, marginTop: 10, minHeight: 48 }]} onPress={() => setShowContributionRequired(false)}>
-                                <Text style={styles.editCancelBtnText}>{t('Not now')}</Text>
-                            </Pressable>
-                        </Pressable>
-                    </Pressable>
-                </View>
-            )}
+            {/* Credit someone gave them waits for a first Offer (§2.7): the node's refusal, as the gift's sheet; Post my Offer
+                opens the ideas, and the composer comes back here after Post. */}
+            <GiftSpendSheetView sheet={giftSheet} colors={colors} onClose={() => setGiftSheet(null)} onPost={() => { setGiftSheet(null); giftIdeas.open(); }} />
+            {giftIdeas.sheet}
             {/* The photo whole, over the page, until tapped or closed. Drawn only while open: it is a Modal, and most visits never open it. */}
             {!!viewer && <ChatPhotoViewer uri={viewer.photos[viewer.index]} photos={viewer.photos} index={viewer.index} onClose={() => setViewer(null)} />}
             {showPinSheet && (

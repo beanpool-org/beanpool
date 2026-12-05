@@ -6,7 +6,7 @@ import { keyboardAwareList } from '../../components/keyboardAwareList';
 import * as SecureStore from 'expo-secure-store';
 import { useFocusEffect, router, useLocalSearchParams } from 'expo-router';
 import { setHelpContext } from '../../utils/tour-store';
-import { getPosts, getNearbyKeptPostIds, getMarketplaceTransactions, getBalance, fetchGroups, fetchMyEvents, isRouteMissing, type GroupItem } from '../../utils/db';
+import { getPosts, getNearbyKeptPostIds, getMarketplaceTransactions, fetchGroups, fetchMyEvents, isRouteMissing, type GroupItem } from '../../utils/db';
 import { marketCardPicture } from '../../utils/market-card-picture';
 import { getBlockedUsers, BLOCKLIST_UPDATED_EVENT } from '../../utils/blocklist';
 import { refusalHere, type Refusal } from '../../utils/members-only-listings';
@@ -156,36 +156,6 @@ export default function MarketScreen() {
     // The phone's own-data rule (utils/reads-own.ts, core's readsOwnData): not until the mode is known, never in preview.
     const readsOwnDeals = () => readsOwnData(escrowModeNow.current);
 
-    // Contributions-First quest card: shown until the member has listed their
-    // first Offer (the gate that unlocks posting Needs / accepting Offers), so
-    // the rule reads as a friendly next step here instead of being discovered
-    // through a rejection modal mid-trade. Re-checked on every focus, so it
-    // disappears the moment their first Offer is posted.
-    const [showFirstOfferQuest, setShowFirstOfferQuest] = useState(false);
-    useFocusEffect(
-        React.useCallback(() => {
-            let cancelled = false;
-            (async () => {
-                if (!identity?.publicKey) return;
-                // A Beans quest: not asked until Beans' mode is known, and never where they are previewed (getBalance
-                // also asks the node for the reader's own balance).
-                if (beansMode === undefined) return;
-                if (beansMode === 'preview') { setShowFirstOfferQuest(false); return; }
-                if (await AsyncStorage.getItem('beanpool_first_offer_quest_dismissed')) return;
-                try {
-                    const b: any = await getBalance(identity.publicKey);
-                    if (!cancelled) setShowFirstOfferQuest(!!b?.isBlockedFromTrading);
-                } catch {
-                    // Unknown (offline / old node) — don't show the card on a guess.
-                }
-            })();
-            return () => { cancelled = true; };
-        }, [identity?.publicKey, beansMode])
-    );
-    const dismissFirstOfferQuest = () => {
-        setShowFirstOfferQuest(false);
-        AsyncStorage.setItem('beanpool_first_offer_quest_dismissed', 'true').catch(() => {});
-    };
     const [filter, setFilter] = useState<MarketTypeFilter>('all');
     // The "?" names Polls' own guide page while they are what the Market shows (DESIGN-getting-started-fable.md §4).
     useFocusEffect(useCallback(() => {
@@ -1478,29 +1448,8 @@ export default function MarketScreen() {
             )}
             {/* The worldwide community's way out to a local one (design §3.1) is a Home card since H4, and "Your account
                 has one way back" lives on Home, the landing screen, since H2: neither is drawn here. */}
-            {/* "Unlock trading" is a Beans rule; there is none where Beans are off. */}
-            {showFirstOfferQuest && showsBeans && !categoryPanel.open && (
-                <View style={{ marginHorizontal: 16, marginBottom: 8, borderRadius: 14, borderWidth: 1, borderColor: 'rgba(245, 158, 11, 0.4)', backgroundColor: 'rgba(245, 158, 11, 0.10)', padding: 14 }}>
-                    <View style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
-                        <Text style={{ fontSize: 15, fontWeight: '800', color: colors.text.heading, flex: 1 }}>
-                            {identity?.callsign ? t('🫘 Welcome, {name}! One step to unlock trading', { name: identity.callsign }) : t('🫘 Welcome! One step to unlock trading')}
-                        </Text>
-                        <Pressable onPress={dismissFirstOfferQuest} hitSlop={8} accessibilityRole="button" accessibilityLabel={t('Dismiss')}>
-                            <Text style={{ fontSize: 15, color: colors.text.secondary, fontWeight: '700', paddingLeft: 8 }}>✕</Text>
-                        </Pressable>
-                    </View>
-                    <Text style={{ fontSize: 13.5, color: colors.text.body, lineHeight: 19, marginTop: 4 }}>
-                        {t('List one Offer — anything you can give: a skill, produce, tools, a lift. That unlocks accepting Offers and posting Needs.')}
-                    </Text>
-                    <Pressable
-                        style={{ marginTop: 10, backgroundColor: colors.feedback.warning.solid, borderRadius: 10, paddingVertical: 10, alignItems: 'center' }}
-                        onPress={() => openNewPostChooser()}
-                        accessibilityRole="button"
-                    >
-                        <Text style={{ color: colors.text.onGold, fontSize: 14, fontWeight: '800' }}>{t('➕ Post your first Offer')}</Text>
-                    </Pressable>
-                </View>
-            )}
+            {/* No "One step to unlock trading" banner (removed, DESIGN-credit-unlock-offer-fable.md §2.5, slice FO3): credit
+                someone gave a member waits for a first Offer, and Home's own card says so with the giver's name and ideas. */}
             {/* Interests Tag Cloud when in For You mode */}
             {filter === 'for-you' && !categoryPanel.open && (
                 isCustomizerExpanded ? (

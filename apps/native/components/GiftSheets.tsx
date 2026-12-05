@@ -221,7 +221,8 @@ export function useGiftIdeas({ gift, beans, stars, colors, me, back, pick, other
     const onOther = useCallback(() => {
         setOpen(false);
         if (other) { other(); return; }
-        router.push({ pathname: '/new-listing', params: back ? { newPost: 'offer', after: 'back' } : { newPost: 'offer' } });
+        if (back) router.push({ pathname: '/new-listing', params: { newPost: 'offer', after: 'back' } });
+        else router.push({ pathname: '/new-listing', params: { newPost: 'offer' } });
     }, [back, other]);
     const onAsk = useCallback((key: string) => {
         setOpen(false);

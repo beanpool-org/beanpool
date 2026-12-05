@@ -179,6 +179,7 @@ export async function openStarterOffer(opening: StarterOpening, opts: { back?: b
     if (opening.photoHint) draft.postPhotoHint = opening.photoHint;
     await AsyncStorage.setItem(OFFER_DRAFT_KEY, JSON.stringify(draft));
     await clearShopChoice();
-    router.push(opts.back ? '/new-listing?newPost=offer&after=back' : '/new-listing?newPost=offer');
+    if (opts.back) router.push({ pathname: '/new-listing', params: { newPost: 'offer', after: 'back' } });
+    else router.push('/new-listing?newPost=offer');
     return true;
 }

@@ -1,11 +1,11 @@
 import React, { useEffect, useId, useState } from 'react';
-import { FIRST_TRADE_WORDS as W, NEEDS_COUNT_WORDS as N } from '@beanpool/core';
+import { FIRST_TRADE_WORDS as W, NEEDS_COUNT_WORDS as N, giftOwnerWords } from '@beanpool/core';
 import type { NodeProfile } from '../../lib/profiles';
 import { GATED_LOOK, gatedProps, guardGated } from '../../lib/gated-control';
 import { buildAdminHeaders, resolveNodeApiUrl } from '../../lib/node-client';
 import type { RolesViewer } from './NodeRolesPanel';
 import { nodeCredential } from '../../lib/profiles';
-import { t as say, tn } from '../../lib/fresh-proof';
+import { t as say, tn, freshProofRefusal, FRESH_PROOF_WORDS } from '../../lib/fresh-proof';
 import { isHundredths } from '@beanpool/core';
 import { beansText } from '../../lib/beans';
 
@@ -20,6 +20,12 @@ import { beansText } from '../../lib/beans';
  * Needs asked this month and answered within a week read beside it (engine/needs-this-month.ts): counts only, the answered figure
  * in steps and held back under a few; a node older than that sends none, and it isn't shown.
  *
+ * Credit someone gave members (credit unlock FO5, DESIGN-credit-unlock-offer-fable.md §2.9, D4; engine/gift-reminder.ts):
+ * four counts, and under them an owner's Remind button, one notice to each member whose credit waits on a first Offer, at
+ * most once in 30 days for the whole community. Counts only, before and after: never who. The node decides who may press it
+ * (an owner's own key session: never an admin, a token or the assistant); an admin sees the button closed, with why. A node
+ * older than this sends neither, and the part isn't shown; where Beans are off it sends null, and it isn't shown.
+ *
  * Operator manual text: packages/beanpool-guide/operators/people/running-a-known-community.md.
  */
 
@@ -27,7 +33,19 @@ import { beansText } from '../../lib/beans';
  * The community's totals as the node sends them (server engine/community-health.ts communityTotals): the four money figures
  * are whole hundredths of a Bean, in `*_c` fields; the rest are counts.
  */
-type Totals = { beansInCirculation_c: number; sumOfCredit_c: number; sumOfDebt_c: number; membersInDebit: number; commonsPot_c: number; tradesThisMonth: number; newMembers?: NewMembers | null; needs?: NeedsThisMonth | null };
+type Totals = { beansInCirculation_c: number; sumOfCredit_c: number; sumOfDebt_c: number; membersInDebit: number; commonsPot_c: number; tradesThisMonth: number; newMembers?: NewMembers | null; needs?: NeedsThisMonth | null; gifts?: GiftCounts | null };
+/**
+ * Credit someone gave members (server engine/gift-reminder.ts giftCounts): how many hold some, how many of them have shared an
+ * Offer (it is theirs to use), how many still wait, and how many shared one but have no Offer up now.
+ */
+export type GiftCounts = { holding: number; shared: number; waiting: number; openedNoOfferUp: number };
+/**
+ * The owners' reminder (giftReminderState): how many it would reach now, the last one's date and count (never who), and while
+ * that is within `days`, when the next may go.
+ */
+export type GiftReminder = { days: number; toRemind: number; last: { at: string; count: number } | null; nextAt: string | null };
+/** What a press answers, and what a refusal because one went already carries. */
+export type GiftReminded = { reminded: { at: string; count: number }; nextAt: string };
 export type FirstTradeWindow = { joined: number; firstListing: number; firstTrade: number | null; daysToFirstListing: number | null; daysFromListingToTrade: number | null };
 export type NewMembers = { beans: boolean; anyTrades: boolean; minGroup: number; last90Days: FirstTradeWindow; allTime: FirstTradeWindow };
 /**
@@ -66,7 +84,7 @@ export function logDid(l: LogLine): string {
 }
 /** When the rule starts here, and a tightened line's date while it waits. Absent from a node older than the rule. */
 type Rule = { from: string | null; started: boolean; debtLineFrom: string | null; quietDaysFrom: string | null };
-export type Health = { totals: Totals; settings: Lines; known: boolean; rule: Rule | null; log: LogLine[]; tradeLog: LogLine[] };
+export type Health = { totals: Totals; settings: Lines; known: boolean; rule: Rule | null; giftReminder: GiftReminder | null; log: LogLine[]; tradeLog: LogLine[] };
 type Status = { kind: 'saved' | 'error'; text: string };
 
 const num = (v: unknown) => typeof v === 'number' && Number.isFinite(v);
@@ -97,6 +115,33 @@ export function readNeeds(v: unknown): NeedsThisMonth | null {
     return { deals: o.deals, minGroup: num(o.minGroup) ? o.minGroup! : 5, posted: o.posted!, answeredWithinWeek: numOrNull(o.answeredWithinWeek) };
 }
 
+const count = (v: unknown) => num(v) && Number.isInteger(v) && (v as number) >= 0;
+const isTime = (x: unknown): x is string => typeof x === 'string' && Number.isFinite(Date.parse(x));
+
+/** The four counts, or null: a node older than them, Beans off, or anything that isn't four whole counts. */
+export function readGiftCounts(v: unknown): GiftCounts | null {
+    const o = v as Partial<GiftCounts> | null | undefined;
+    if (!o || !count(o.holding) || !count(o.shared) || !count(o.waiting) || !count(o.openedNoOfferUp)) return null;
+    return { holding: o.holding!, shared: o.shared!, waiting: o.waiting!, openedNoOfferUp: o.openedNoOfferUp! };
+}
+
+/** The reminder's state, or null on a node older than it (or Beans off). */
+export function readGiftReminder(v: unknown): GiftReminder | null {
+    const o = v as Partial<GiftReminder> | null | undefined;
+    if (!o || !count(o.toRemind) || !count(o.days) || !(o.days! > 0)) return null;
+    const l = o.last as Partial<{ at: string; count: number }> | null | undefined;
+    const last = l && isTime(l.at) && count(l.count) ? { at: l.at, count: l.count! } : null;
+    return { days: o.days!, toRemind: o.toRemind!, last, nextAt: isTime(o.nextAt) ? o.nextAt : null };
+}
+
+/** A press's answer (or a refusal that says one went already): when, how many, and from when the next may go. */
+export function readGiftReminded(v: unknown): GiftReminded | null {
+    const o = v as Partial<GiftReminded> | null | undefined;
+    const r = o?.reminded as Partial<{ at: string; count: number }> | undefined;
+    if (!o || !r || !isTime(r.at) || !count(r.count) || !isTime(o.nextAt)) return null;
+    return { reminded: { at: r.at, count: r.count! }, nextAt: o.nextAt };
+}
+
 function readRule(v: unknown): Rule | null {
     const r = v as Partial<Rule> | null | undefined;
     if (!r || typeof r.started !== 'boolean') return null;
@@ -118,10 +163,12 @@ export function readHealth(v: unknown): Health | null {
             membersInDebit: t.membersInDebit!, commonsPot_c: isHundredths(t.commonsPot_c) ? t.commonsPot_c : 0, tradesThisMonth: num(t.tradesThisMonth) ? t.tradesThisMonth! : 0,
             newMembers: readNewMembers(t.newMembers),
             needs: readNeeds(t.needs),
+            gifts: readGiftCounts(t.gifts),
         },
         settings: { debtLinePct: s.debtLinePct!, quietDays: s.quietDays! },
         known: o.known === true,
         rule: readRule(o.rule),
+        giftReminder: readGiftReminder(o.giftReminder),
         log: Array.isArray(o.log) ? o.log.filter((l): l is LogLine => !!l && typeof (l as LogLine).at === 'string') : [],
         tradeLog: Array.isArray(o.tradeLog) ? o.tradeLog.filter((l): l is LogLine => !!l && typeof (l as LogLine).at === 'string') : [],
     };
@@ -154,6 +201,114 @@ export function needsRows(n: NeedsThisMonth): Array<[string, string]> {
     // 0 only where nothing was asked at all (the node never sends a 0 for a figure it holds back).
     if (n.deals) rows.push([say(N.answered), n.answeredWithinWeek === null ? say(W.heldBack) : n.answeredWithinWeek === 0 ? '0' : say(W.atLeast, { n: n.answeredWithinWeek })]);
     return rows;
+}
+
+/** The four counts' rows. */
+export function giftRows(g: GiftCounts): Array<[string, string]> {
+    return [
+        [say('Hold credit someone gave them'), g.holding.toLocaleString('en')],
+        [say('Shared a first Offer'), g.shared.toLocaleString('en')],
+        [say('Still waiting'), g.waiting.toLocaleString('en')],
+        [say('Opened, with no Offer up now'), g.openedNoOfferUp.toLocaleString('en')],
+    ];
+}
+
+/**
+ * Credit someone gave members: the four counts, and the owners' reminder under them. While the last reminder is within its 30
+ * days: when it went, how many, and from when the next may go. Otherwise, with someone waiting: how many, how many a reminder
+ * would reach when that is fewer (anyone given credit in the last 30 days was told then), and the button while it would reach
+ * anyone. `blocked`: not an owner (the node refuses anyway); the button stays, closed, with why beside it.
+ */
+function GiftSection({ counts, reminder, blocked, activeNode, onReminded }: {
+    counts: GiftCounts; reminder: GiftReminder | null; blocked: boolean; activeNode: NodeProfile; onReminded: (done: GiftReminded) => void;
+}) {
+    const ids = useId();
+    const ownerOnlyId = `${ids}-gift-owner-only`;
+    const [sending, setSending] = useState(false);
+    const [problem, setProblem] = useState<string | null>(null);
+    const recent = reminder?.last && reminder.nextAt ? { last: reminder.last, nextAt: reminder.nextAt } : null;
+    const canSend = !!reminder && !recent && reminder.toRemind > 0;
+
+    const remind = async () => {
+        if (blocked || sending || !canSend) return;
+        setSending(true);
+        setProblem(null);
+        try {
+            const res = await fetch(resolveNodeApiUrl(activeNode.url, '/api/local/admin/community-health/remind'), {
+                method: 'POST',
+                headers: buildAdminHeaders(nodeCredential(activeNode)),
+                body: '{}',
+            });
+            const body = await res.json().catch(() => ({})) as Record<string, unknown>;
+            // Sent, or refused because another owner sent one meanwhile: either way the answer says when, and how many.
+            const done = readGiftReminded(body);
+            if (done) onReminded(done);
+            if (done) return;
+            const fresh = freshProofRefusal(res.status, body);
+            setProblem(fresh ? say(fresh.kind === 'phone' ? FRESH_PROOF_WORDS.phone : FRESH_PROOF_WORDS.stepUp)
+                : typeof body.error === 'string' && body.error.trim() ? body.error : say('Not sent: the node refused.'));
+        } catch {
+            setProblem(say('Not sent: the node could not be reached.'));
+        } finally {
+            setSending(false);
+        }
+    };
+
+    return (
+        <div data-testid="gift-counts" className="space-y-2">
+            <h4 className="text-sm font-bold text-white m-0 break-words">{say('Credit members were given')}</h4>
+            <p className="text-xs text-nature-400 m-0 leading-relaxed break-words">
+                {say('Credit a person or the community gave a member opens once that member shares a first Offer. Counts only: no names.')}
+            </p>
+            <dl className="grid gap-2 sm:grid-cols-2 m-0">
+                {giftRows(counts).map(([label, value]) => (
+                    <div key={label} className="rounded-xl border border-nature-800 bg-nature-950 p-3 min-w-0">
+                        <dt className="text-xs text-nature-400 break-words">{label}</dt>
+                        <dd className="m-0 text-sm font-bold text-white break-words">{value}</dd>
+                    </div>
+                ))}
+            </dl>
+            {recent && (
+                <p data-testid="gift-reminded" role="status" className="text-xs text-emerald-300 m-0 leading-relaxed break-words">
+                    {giftOwnerWords.reminded(recent.last.count, dayOf(recent.last.at), dayOf(recent.nextAt))}
+                </p>
+            )}
+            {reminder && !recent && counts.waiting > 0 && (
+                <div className="space-y-2">
+                    <p data-testid="gift-waiting" className="text-xs text-nature-300 m-0 leading-relaxed break-words">{giftOwnerWords.waiting(counts.waiting)}</p>
+                    {reminder.toRemind < counts.waiting && (
+                        <p data-testid="gift-reach" className="text-xs text-nature-400 m-0 leading-relaxed break-words">
+                            {tn(reminder.toRemind,
+                                'A reminder would reach {n} person: anyone given credit in the last {days} days was told then.',
+                                'A reminder would reach {n} people: anyone given credit in the last {days} days was told then.',
+                                { days: reminder.days })}
+                        </p>
+                    )}
+                    {canSend && (
+                        <div className="flex flex-wrap items-center gap-3">
+                            <button
+                                type="button"
+                                data-testid="gift-remind"
+                                {...gatedProps(blocked, ownerOnlyId)}
+                                onClick={guardGated(blocked, () => { void remind(); })}
+                                disabled={!blocked && sending}
+                                aria-busy={sending}
+                                className={`min-h-[48px] px-5 rounded-xl bg-bp-cta-fill hover:bg-bp-cta-hover text-bp-cta-on text-xs font-bold transition-all disabled:opacity-50 ${blocked ? GATED_LOOK : ''}`}
+                            >
+                                {giftOwnerWords.remind()}
+                            </button>
+                            {blocked && (
+                                <p id={ownerOnlyId} className="text-xs text-nature-400 m-0 leading-relaxed break-words">
+                                    {say('Only an owner of this community can send a reminder.')}
+                                </p>
+                            )}
+                        </div>
+                    )}
+                </div>
+            )}
+            {problem && <p role="alert" className="text-xs text-red-300 m-0 break-words">{problem}</p>}
+        </div>
+    );
 }
 
 function NeedsSection({ data }: { data: NeedsThisMonth }) {
@@ -323,6 +478,11 @@ export function CommunityHealthPanel({ activeNode, viewer }: { activeNode: NodeP
 
             {t.newMembers && <FirstTradeSection data={t.newMembers} />}
             {t.needs && <NeedsSection data={t.needs} />}
+            {t.gifts && (
+                <GiftSection counts={t.gifts} reminder={health.giftReminder} blocked={blocked} activeNode={activeNode}
+                    onReminded={(done) => setHealth((h) => (h && h.giftReminder
+                        ? { ...h, giftReminder: { ...h.giftReminder, last: done.reminded, nextAt: done.nextAt } } : h))} />
+            )}
 
             <div className="space-y-2">
                 <h4 className="text-sm font-bold text-white m-0 break-words">When admins may see a member&apos;s balance</h4>

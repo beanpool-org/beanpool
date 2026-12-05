@@ -1419,7 +1419,10 @@ async function main(): Promise<void> {
             'GET /api/local/admin/known-floor/member/:pubkey',
             'GET /api/local/admin/known-floor/vouchers/member/:pubkey',
             'GET /api/local/admin/vouchers/me',
-            'GET /api/local/admin/community-health', 'POST /api/local/admin/community-health', 'GET /api/local/admin/community-shape', 'POST /api/local/admin/community-shape', 'POST /api/local/admin/community-shape/advice',
+            'GET /api/local/admin/community-health', 'POST /api/local/admin/community-health',
+            // The owners' reminder about credit waiting on a first Offer (credit unlock FO5): an owner's own key session only; no body.
+            'POST /api/local/admin/community-health/remind',
+            'GET /api/local/admin/community-shape', 'POST /api/local/admin/community-shape', 'POST /api/local/admin/community-shape/advice',
             'POST /api/local/admin/start-community-url',
             // The welcome for new members (onboarding slice S6): an owner's or admin's read, an owner's change.
             'GET /api/local/admin/community-welcome', 'POST /api/local/admin/community-welcome',

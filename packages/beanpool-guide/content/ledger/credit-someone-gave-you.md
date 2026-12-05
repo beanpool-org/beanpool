@@ -45,7 +45,7 @@ A Need that the Beans you hold don't cover waits for your first Offer too. If no
 
 The app thanks you: "Thank you, Sam", then "Your offer is up for your neighbours to see." and "Your 100 Beans from Marty are yours to use." **See my Offer** opens it.
 
-The people who gave you credit get a short note, "Sam just shared their first offer", with your Offer's title. It never says your Beans or your balance. If only your community gave you credit, the person who invited you gets it, if someone did.
+The people who gave you credit (up to three) get a short note, "Sam just shared their first offer", with your Offer's title. It never says your Beans or your balance. If only your community gave you credit, the person who invited you gets it, if someone did.
 
 ## After that
 
@@ -59,4 +59,4 @@ The Beans you hold are always yours to spend. Credit you earned by trading works
 
 ## What owners see
 
-Your community's owners see how many people have credit waiting, never who. An owner can send each of them one reminder, at most once in 30 days. The people who give credit here see each person's credit line on the People list, as before: see "What the admins can see".
+Your community's owners see how many people have credit waiting, as a count with no names. An owner can send each of them one reminder, at most once in 30 days. As before, the people who give credit here (the owners, admins and vouchers) see each person's credit line on the People list, and whether it is waiting: see "What the admins can see".

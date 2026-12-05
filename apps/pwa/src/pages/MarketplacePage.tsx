@@ -11,6 +11,7 @@ import { MARKETPLACE_CATEGORIES, MARKETPLACE_CATEGORIES_BY_ID, openListingLabel,
 import { AuthorCard } from '../components/AuthorCard';
 import { useCoversScreen } from '../lib/screen-cover';
 import { nodeRefusal } from '../lib/node-refusal';
+import { giftSheetFor } from '../lib/gift-moment';
 import { MarketplaceCard } from '../components/MarketplaceCard';
 import { BOX_LABEL, GRID, PAGE_BOX, PAGE_BUTTON, PAGE_INK, PAGE_TYPE, chip } from '../components/market-card-shell';
 import { MembersOnlyListings, isMembersOnlyRefusal } from '../components/MembersOnlyListings';
@@ -208,9 +209,6 @@ function explainTradeError(err: unknown): string {
     }
     if (raw.startsWith('COVENANT_REQUIRED')) {
         return t('🎣 Post an Offer first — to spend on community credit (take your balance negative) you need at least one active Offer posted, so others can trade with you in return.');
-    }
-    if (raw.startsWith('CONTRIBUTION_REQUIRED')) {
-        return t('List at least one Offer of your own before you can request or accept from others.');
     }
     if (raw.startsWith('HOLIDAY_MODE')) {
         return t('🌴 Holiday mode is on — turn it off in Settings before trading.');
@@ -763,6 +761,9 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
              onPostOpened?.();
              onNavigate?.(openPostId === 'new-poll' ? 'map-post-poll' : 'map-post-event');
         } else if (openPostId && !loading) {
+            // A listing named by id is shown with nothing over it, as every door out of Your deals does (closeDeals): the
+            // thank-you's "See my Offer" comes right after a Post opened Your deals (round 2 of #3431, finding 2).
+            closeDeals();
             // Once the first read has settled, not once it holds something: where the node reads by area the list
             // can be empty (nothing near), and the link must still open its listing (DESIGN-global-sync-by-area §5).
             const found = posts.find(p => p.id === openPostId);
@@ -929,10 +930,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
     const [eachRefusal, setEachRefusal] = useState<string | null>(null);
     // The request on a standing Need whose author is agreeing to pay for it (DESIGN-standing-deals-fable §4): its payer screen shows.
     const [approvingStanding, setApprovingStanding] = useState<string | null>(null);
-    // Contribution-first gate: accepting an Offer requires having listed one.
-    const [blockedFromTrading, setBlockedFromTrading] = useState(false);
     const [keeperOf, setKeeperOf] = useState<string[]>([]);
-    const [showContributionRequired, setShowContributionRequired] = useState(false);
     const [profileGateMsg, setProfileGateMsg] = useState<string | null>(null);
     const [acceptHours, setAcceptHours] = useState('1');
     const [showCompleteConfirm, setShowCompleteConfirm] = useState(false);
@@ -1138,10 +1136,10 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
         }).catch(() => {});
     }, [isVisitor]);
 
-    // Track whether the viewer still needs to list an Offer (Gate 1). A guest has no balance on the node, so
-    // it is only asked once App knows the viewer is a member.
+    // The viewer's balance, for what a standing take-up can pay. A guest has no balance on the node, so it is only asked once
+    // App knows the viewer is a member.
     const canLoadBalance = !!identity && isMember !== false && isMember !== null;
-    // Gate 1 is a Beans rule (the server holds it only where they are on): in preview the balance is never asked.
+    // A Beans read: in preview the balance is never asked.
     const readsBalance = useReadsOwn('beans', canLoadBalance);
     const [spendRoom, setSpendRoom] = useState<number | null>(null);
     // The enterprises this member keeps (the balance's keeperOf), for Edit on their listings, as on the phone: an enterprises
@@ -1154,7 +1152,6 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
         getBalance(identity.publicKey)
             .then(b => {
                 if (cancelled) return;
-                if (readsBalance) setBlockedFromTrading(!!b.isBlockedFromTrading);
                 // What a standing take-up can pay now (core standingRoomOf): Agree is disabled with a plain line below it.
                 setSpendRoom(readsBalance ? standingRoomOf(b) : null);
                 setKeeperOf(readsKeepers && Array.isArray(b.keeperOf) ? b.keeperOf : []);
@@ -1696,30 +1693,6 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                 />
             )}
 
-            {/* Contribution-first gate: blocks accepting an Offer until the member lists one. */}
-            {showContributionRequired && (
-                <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4" onClick={() => setShowContributionRequired(false)}>
-                    <div className="bg-white dark:bg-nature-900 rounded-2xl p-6 max-w-sm w-full shadow-xl" onClick={e => e.stopPropagation()}>
-                        <div className="text-center text-3xl mb-2">🔒</div>
-                        <h3 className="text-center font-extrabold text-nature-900 dark:text-white text-lg mb-2">{t('Contribution Required')}</h3>
-                        <p className="text-sm text-nature-600 dark:text-nature-300 text-center leading-snug mb-5">
-                            {t('To accept Offers or post Needs, first list at least one Offer detailing what you can contribute to the community. (Or ask an Elder to vouch for you.)')}
-                        </p>
-                        <button
-                            onClick={() => { setShowContributionRequired(false); onNavigate?.('map-post'); }}
-                            className="w-full py-3 rounded-xl bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on font-bold transition-colors mb-2"
-                        >
-                            {t('➕ Create an Offer')}
-                        </button>
-                        <button
-                            onClick={() => setShowContributionRequired(false)}
-                            className="w-full py-2.5 rounded-xl border border-nature-200 dark:border-nature-700 text-nature-600 dark:text-nature-300 font-bold hover:bg-nature-100 dark:hover:bg-nature-800 transition-colors text-sm"
-                        >
-                            {t('Not now')}
-                        </button>
-                    </div>
-                </div>
-            )}
         </>
     );
     if (selectedPost) {
@@ -1932,7 +1905,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                     setPromptReviewForTx(reviewTargetOf(m.tx, me));
                 }
             } catch (e: any) {
-                setError(e.message || t('Failed to complete transaction'));
+                if (!giftSheetFor(e)) setError(e.message || t('Failed to complete transaction'));
             } finally {
                 setAccepting(false);
             }
@@ -2019,7 +1992,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                     if (open.transactionId) setSelectedTxId(open.transactionId);
                     afterDealStep();
                 } else {
-                    alert(explainTradeError(err));
+                    if (!giftSheetFor(err)) alert(explainTradeError(err));
                 }
             } finally {
                 setAccepting(false);
@@ -2053,7 +2026,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                     if (open.transactionId) setSelectedTxId(open.transactionId);
                     afterDealStep();
                 } else {
-                    alert(explainTradeError(err));
+                    if (!giftSheetFor(err)) alert(explainTradeError(err));
                 }
             } finally {
                 setAccepting(false);
@@ -2067,11 +2040,10 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                 .catch(() => {});
             refresh();
         };
-        // Pay now asks what the member's own take-up asks before its box opens: a name and a photo, and a member able to trade.
+        // Pay now asks what the member's own take-up asks before its box opens: a name and a photo.
         const payNowGate = async () => {
             const status = await getProfileStatus(identity);
             if (!status.complete) { setProfileGateMsg(profileGateSentence(status)); return false; }
-            if (blockedFromTrading) { setShowContributionRequired(true); return false; }
             return true;
         };
         // The node answered a Pay now: paid, or held with the node's words saying where (Your deals; the listing shows it too).
@@ -2475,7 +2447,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                                          setPromptReviewForTx({ txId, targetPubkey, targetCallsign, targetRole });
 
                                                      } catch (e: any) {
-                                                         setError(e.message || t('Failed to complete transaction'));
+                                                         if (!giftSheetFor(e)) setError(e.message || t('Failed to complete transaction'));
                                                      } finally {
                                                          setAccepting(false);
                                                      }
@@ -2660,7 +2632,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                                     refresh();
                                                     onRefreshTransactions?.();
                                                 } catch (e: any) {
-                                                    setError(e.message || t('Failed to approve offer. Check your balance.'));
+                                                    if (!giftSheetFor(e)) setError(e.message || t('Failed to approve offer. Check your balance.'));
                                                 } finally {
                                                     setAccepting(false);
                                                 }
@@ -2943,7 +2915,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                                     refresh();
                                                     onRefreshTransactions?.();
                                                 } else {
-                                                    alert(explainTradeError(err));
+                                                    if (!giftSheetFor(err)) alert(explainTradeError(err));
                                                 }
                                             } finally {
                                                 setAccepting(false);
@@ -3126,15 +3098,11 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                         setProfileGateMsg(profileGateSentence(status));
                                         return;
                                     }
-                                    // Accepting an Offer extracts value → gated. Fulfilling a Need is a contribution → always allowed.
-                                    if (selectedPost.type === 'offer' && blockedFromTrading) {
-                                        setShowContributionRequired(true);
-                                    } else {
-                                        // A per-item box opens at one, with no refusal left from before.
-                                        setEachState(ITEM_BOX_START);
-                                        setEachRefusal(null);
-                                        setShowAcceptConfirm(true);
-                                    }
+                                    // A gift waiting for a first Offer is the node's to say, at the take-up (the spending sheet).
+                                    // A per-item box opens at one, with no refusal left from before.
+                                    setEachState(ITEM_BOX_START);
+                                    setEachRefusal(null);
+                                    setShowAcceptConfirm(true);
                                 }}
                                 disabled={accepting}
                                 className={`w-full py-3.5 rounded-xl font-bold text-[15px] transition-all shadow-md ${

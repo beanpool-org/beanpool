@@ -18,7 +18,6 @@ export type OfferNeedForm = {
     photoCount: number;
     /** False where a photo is optional; left out, a photo is required. */
     photoRequired?: boolean;
-    needBlocked: boolean;
     posting: boolean;
 };
 
@@ -26,9 +25,8 @@ export function offerNeedSubmit(f: OfferNeedForm): { disabled: boolean; label: s
     const priceMissing = !f.priceMarked && f.credits === '';
     const fieldsMissing = !f.title.trim() || !f.description.trim() || priceMissing;
     const photoMissing = f.photoRequired !== false && f.photoCount === 0;
-    const disabled = f.needBlocked || f.posting || fieldsMissing || !f.hasLocation || photoMissing;
+    const disabled = f.posting || fieldsMissing || !f.hasLocation || photoMissing;
     const label = f.posting ? t('Posting...')
-        : f.needBlocked ? t('🟢 List an Offer first to post Needs')
         : !f.hasLocation ? t('📍 Map location required')
         : photoMissing ? t('📷 Add a photo')
         : fieldsMissing ? t('✏️ Fill required fields')

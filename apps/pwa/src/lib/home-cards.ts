@@ -135,6 +135,11 @@ export interface HomeMe {
      * before it (review of #3114, finding 2): First steps' line is then the only word.
      */
     wordsKept?: boolean;
+    /**
+     * Credit someone gave the reader (DESIGN-credit-unlock-offer-fable.md §2.11): `state`, `amount_c`, `from`, `community`,
+     * `latestAt`, `again`, `openedAt`, read only by core giftCard. Absent with no gift, a frozen line, or an old opening.
+     */
+    gift?: unknown;
 }
 
 export interface HomeCommunity {
@@ -367,6 +372,11 @@ export interface ShownOptions {
      * the page works it out, since it knows the reader's role. Absent: not drawn.
      */
     communityWelcome?: boolean;
+    /**
+     * Credit someone gave the member waits for a first Offer, or was just opened, and Home draws its card (core giftCard;
+     * DESIGN-credit-unlock-offer-fable.md §2.5): the page works it out. First steps then drops its "Post your first Offer".
+     */
+    giftCard?: boolean;
 }
 
 /** Whether the tour has ended for this reader: the account says so, or this browser just ended it. */
@@ -418,7 +428,7 @@ export function shownFrame(answer: HomeAnswer, layout: HomeLayoutV2 | null, opts
             case 'invite':
                 return me.standing === 'member' && answer.features.invites !== false && me.firstOffer;
             case 'steps':
-                return !!answer.cards.steps && stepsSaySomething(answer, opts.interests ?? me.interests, now, opts.wordsKeptHere);
+                return !!answer.cards.steps && stepsSaySomething(answer, opts.interests ?? me.interests, now, opts.wordsKeptHere, !!opts.giftCard);
             case 'tips':
                 return !!opts.tipsUp;
             // The WELCOME TO BEANPOOL! tile (DESIGN-onboarding-home-landing-fable.md §4.1-§4.3, slice W2), a member's only:
@@ -470,8 +480,18 @@ export function shownFrame(answer: HomeAnswer, layout: HomeLayoutV2 | null, opts
         const at = shown.findIndex(c => c.type !== 'needs' && !pins.includes(c.type));
         shown.splice(at < 0 ? shown.length : at, 0, { id: WELCOME_ALONE, type: WELCOME_ALONE });
     }
+    // Credit someone gave them (DESIGN-credit-unlock-offer-fable.md §2.5): under the welcome's row while a newcomer has it,
+    // otherwise straight under Needs you. Not on the member's list, so an arranged Home is never rewritten.
+    if (opts.giftCard) {
+        const welcome = shown.findIndex(c => c.type === 'start' || c.type === WELCOME_ALONE);
+        const needs = shown.findIndex(c => c.type === 'needs');
+        shown.splice(welcome >= 0 ? welcome + 1 : needs + 1, 0, { id: GIFT_ROW, type: GIFT_ROW });
+    }
     return shown;
 }
+
+/** Home's card for credit someone gave the member (components/GiftCard.tsx): a full row placed by {@link shownFrame}, never saved. */
+export const GIFT_ROW = 'gift-card';
 
 /**
  * The community's welcome standing alone in Home's grid (slice W2): never a card on the member's list, never saved, asked
@@ -499,7 +519,7 @@ export interface StepLine {
  * when a sign-in's copy is linked here). "Hear when someone answers you" is the phone's: the web has no such line until
  * members' web push (slice D5, with W2).
  */
-export function stepLines(answer: HomeAnswer, interests: readonly string[], wordsKeptHere = false): StepLine[] {
+export function stepLines(answer: HomeAnswer, interests: readonly string[], wordsKeptHere = false, giftAsks = false): StepLine[] {
     const s = answer.cards.steps;
     if (!s) return [];
     const words: StepLine[] = typeof s.words === 'boolean'
@@ -517,7 +537,8 @@ export function stepLines(answer: HomeAnswer, interests: readonly string[], word
         ];
     }
     return [
-        { key: 'firstOffer', done: s.firstOffer, text: t('Post your first Offer') },
+        // While Home's gift card asks for the first Offer, First steps does not ask it too: one ask, not two (§2.5).
+        ...(giftAsks ? [] : [{ key: 'firstOffer' as const, done: s.firstOffer, text: t('Post your first Offer') }]),
         { key: 'photo', done: s.photo, text: t('Add a photo to your profile') },
         { key: 'interests', done: s.interests || interests.length > 0, text: t('Pick a few things you like') },
         // After the first Offer (a Need needs one where Beans are on): asking for one thing a neighbour could do (cold-start N2). A
@@ -534,7 +555,7 @@ export function stepLines(answer: HomeAnswer, interests: readonly string[], word
  * can tick is left, or the new-account limits apply, and its days are not up (30 after joining on a local community, 14
  * for global's first week: core firstStepsOver). A card whose lines are all done is not drawn, young or not.
  */
-export function stepsSaySomething(answer: HomeAnswer, interests: readonly string[], now: number = Date.now(), wordsKeptHere = false): boolean {
+export function stepsSaySomething(answer: HomeAnswer, interests: readonly string[], now: number = Date.now(), wordsKeptHere = false, giftAsks = false): boolean {
     const s = answer.cards.steps;
     if (!s) return false;
     const joinedAt = s.joinedAt ?? answer.me?.joinedAt;
@@ -543,7 +564,7 @@ export function stepsSaySomething(answer: HomeAnswer, interests: readonly string
     // card stays while a line is left (core firstStepsOver).
     if (answer.profile === 'global' && !Number.isFinite(Date.parse(joinedAt ?? ''))) return false;
     if (firstStepsOver(joinedAt, now, answer.profile)) return false;
-    const left = firstStepsLeft(stepLines(answer, interests, wordsKeptHere)).filter(l => !l.untracked);
+    const left = firstStepsLeft(stepLines(answer, interests, wordsKeptHere, giftAsks)).filter(l => !l.untracked);
     if (left.length > 0) return true;
     return answer.profile !== 'global' && probationSentence(answer.me?.probation) !== null;
 }

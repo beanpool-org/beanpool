@@ -176,6 +176,11 @@ export interface ComposerDraft {
     photos?: string[];
     /** Make this a Need (forum slice F9): the topic the listing it makes is linked to, once posted; absent from a tool's draft. */
     forumTopicId?: string;
+    /**
+     * The photo box's helping line, for a draft opened from one of the ideas (DESIGN-credit-unlock-offer-fable.md §2.6, D5:
+     * "Add one photo: you, your garden, your tools, anything that shows it."); absent from a tool's draft.
+     */
+    photoHint?: string;
 }
 
 /** The composer keeps at most this many photos. */

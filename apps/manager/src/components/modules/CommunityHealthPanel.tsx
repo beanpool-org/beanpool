@@ -245,8 +245,8 @@ function GiftSection({ counts, reminder, blocked, activeNode, onReminded }: {
             if (done) onReminded(done);
             if (done) return;
             const fresh = freshProofRefusal(res.status, body);
-            setProblem(fresh ? say(fresh.kind === 'phone' ? FRESH_PROOF_WORDS.phone : FRESH_PROOF_WORDS.stepUp)
-                : typeof body.error === 'string' && body.error.trim() ? body.error : say('Not sent: the node refused.'));
+            const freshWords = fresh ? (fresh.kind === 'phone' ? say(FRESH_PROOF_WORDS.phone) : say(FRESH_PROOF_WORDS.stepUp)) : null;
+            setProblem(freshWords ?? (typeof body.error === 'string' && body.error.trim() ? body.error : say('Not sent: the node refused.')));
         } catch {
             setProblem(say('Not sent: the node could not be reached.'));
         } finally {

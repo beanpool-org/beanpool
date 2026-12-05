@@ -3,6 +3,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { CommunityHealthPanel, firstTradeRows, giftRows, logWho, needsRows, readGiftCounts, readGiftReminded, readGiftReminder, readHealth, readNeeds, readNewMembers } from './CommunityHealthPanel';
 import type { NodeProfile } from '../../lib/profiles';
 import type { RolesViewer } from './NodeRolesPanel';
+import { resolveNodeApiUrl } from '../../lib/node-client';
 
 /** People & Safety → "Community health" (community modes slice 6): the totals, the two lines (an owner's), the access log. */
 
@@ -411,7 +412,7 @@ describe('CommunityHealthPanel: credit someone gave members, and the owners\' re
         render(<CommunityHealthPanel activeNode={NODE} viewer={OWNER_KEY} />);
         fireEvent.click(await screen.findByRole('button', { name: 'Remind them' }));
         expect((await screen.findByTestId('gift-reminded')).textContent).toBe('Reminded 4 people on 5 December. You can remind again from 4 January.');
-        expect(posts(f)).toEqual([`${NODE.url}/api/local/admin/community-health/remind`]);
+        expect(posts(f)).toEqual([resolveNodeApiUrl(NODE.url, '/api/local/admin/community-health/remind')]);
         expect(screen.queryByRole('button', { name: 'Remind them' })).toBeNull();
         expect(screen.queryByTestId('gift-waiting')).toBeNull();
     });

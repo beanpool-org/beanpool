@@ -300,7 +300,8 @@ async function main(): Promise<void> {
     assert(/gifts is credit someone gave members/.test(tool.reads) && /who holds or waits on credit/.test(tool.never), 'its description says what the counts are and what it never returns');
     const agentDir = path.join(path.dirname(fileURLToPath(import.meta.url)), 'agent');
     const reaching = fs.readdirSync(agentDir, { recursive: true }).map(String).filter((f) => f.endsWith('.ts'))
-        .filter((f) => /remindGiftWaiting|community-health\/remind|gift-reminder/.test(fs.readFileSync(path.join(agentDir, f), 'utf8')));
+        // A call, the route, or an import of the module (its counts reach the assistant through community-health.ts, by name only in a comment).
+        .filter((f) => /remindGiftWaiting|community-health\/remind|from\s+['"][^'"]*gift-reminder/.test(fs.readFileSync(path.join(agentDir, f), 'utf8')));
     assert(reaching.length === 0, `no file of the assistant's reaches the reminder (${reaching.join(', ') || 'none'})`);
 
     // ── 7. The stamp travels ──

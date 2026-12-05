@@ -6109,12 +6109,12 @@ describe('What could you offer? (cold start O2): the dialog First steps opens, t
         expect(nav).not.toHaveBeenCalled();
     });
 
-    it('a guide that cannot be read leaves the prices off the paid rows, and a paid draft opens with its price empty', async () => {
+    it('a guide that cannot be read: an hour opens at 40 Beans, a one-price row has no price and opens with it empty', async () => {
         vi.mocked(readPricingGuide).mockResolvedValue(null);
         const { composer } = await openFrom('To do: Post your first Offer', localAnswer());
         await act(async () => { await new Promise(r => setTimeout(r, 10)); });
-        expect(labels()).toEqual([
-            'An hour of help. Opens a new Offer with this filled in.',
+        expect(labels(), 'Marty decided 5 Dec 2026: an hourly idea with no guide figure opens at 40 Beans').toEqual([
+            'An hour of help, 40 Beans an hour. Opens a new Offer with this filled in.',
             'Lend a tool, Free. Opens a new Offer with this filled in.',
             'Extra from the garden. Opens a new Offer with this filled in.',
             'Something else. Opens a blank new Offer.',

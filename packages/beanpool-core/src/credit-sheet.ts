@@ -167,8 +167,12 @@ function linePart(a: CreditStandingAnswer): CreditSheetPart {
                 ? tn(s.liveOffers, 'You have {n} live Offer: all {line} is open.', 'You have {n} live Offers: all {line} is open.', { n: formatCount(s.liveOffers), line: B(s.line_c) })
                 : t('All of your {line} credit line is open.', { line: B(s.line_c) }),
         }
-        : s.liveOffers === 0
+        : s.open_c === 0
             ? { mark: 'closed', text: t('You have no live Offer, so your {line} credit line is asleep. Post one Offer to open it.', { line: B(s.line_c) }) }
+            // Open with no Offer up: the credit someone gave them, opened for good by an Offer shared before
+            // (DESIGN-credit-unlock-offer-fable.md §2.1); live Offers open the rest.
+            : s.liveOffers === 0
+            ? { mark: 'closed', text: t('You have no live Offer: {open} of your {line} is open.', { open: B(s.open_c), line: B(s.line_c) }) }
             : {
                 mark: 'closed',
                 text: tn(s.liveOffers, 'You have {n} live Offer: {open} of your {line} is open.', 'You have {n} live Offers: {open} of your {line} is open.',

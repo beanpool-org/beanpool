@@ -18,6 +18,7 @@
  * member's own balance answer (GET /api/ledger/balance), and `vouchedBy` beside it.
  */
 import { formatCount, t, tn, word } from './words.js';
+import { giftFactsOf, giftWaitingLine } from './gift-words.js';
 import { formatHundredths, beans, MINUS_SIGN, type Hundredths } from './hundredths.js';
 import { position, ALMOST_ALL_TENTHS, type CreditPosition } from './credit-sight.js';
 import { OFFER_BANDS, earnedCreditFromValue } from './protocol.js';
@@ -32,18 +33,21 @@ const B = (c: number) => formatHundredths(Math.abs(c));
 // ── The offer ladder ─────────────────────────────────────────────────────────────────────────────────────────────
 
 /**
- * What each count of live Offers opens of a line (core usableAllowance, one copy for both apps). `openedByOne` is the part
- * one live Offer opens whole: the confirmed member's part and the credit line people gave them (a vouch, a member's gift:
- * `knownGrant_c + roomHeld_c`). The rest (earned, from before) keeps OFFER_BANDS. `rungs` are the depths a further Offer
- * opens, strictly inside the line: none for a line one Offer opens whole (the stray "200" tick of F3 was one).
+ * What each count of live Offers opens of a line (core usableAllowance, one copy for both apps). `openedByOne` is the gift,
+ * the part one Offer opens whole: the confirmed member's part and the credit line people gave them (a vouch, a member's
+ * gift: `knownGrant_c + roomHeld_c`). The rest (earned, from before) keeps OFFER_BANDS on live Offers. `giftOpen`: the node
+ * says the member has shared an Offer (balance answer `gift.open`), so the gift is open with no Offer up, for good (Marty,
+ * 4 + 5 Dec 2026: DESIGN-credit-unlock-offer-fable.md §2.1); a first live Offer shares one, so from one up it is open
+ * either way. `rungs` are the depths a further Offer opens, strictly inside the line: none for a line one Offer opens
+ * whole (the stray "200" tick of F3 was one).
  */
-export function offerLadder(line_c: number, openedByOne_c = 0): { openAt: (offers: number) => Hundredths; offersForFull: number; rungs: Hundredths[] } {
+export function offerLadder(line_c: number, openedByOne_c = 0, giftOpen = false): { openAt: (offers: number) => Hundredths; offersForFull: number; rungs: Hundredths[] } {
     const line = atLeast0(Math.abs(whole(line_c)));
     const one = Math.min(line, atLeast0(openedByOne_c));
     const other = line - one;
     const openAt = (offers: number) => {
         const i = Math.max(0, Math.min(OFFER_BANDS.length - 1, Math.floor(Number.isFinite(offers) ? offers : 0)));
-        return Math.min(line, (i >= 1 ? one : 0) + Math.min(other, OFFER_BANDS[i]!));
+        return Math.min(line, (i >= 1 || giftOpen ? one : 0) + Math.min(other, OFFER_BANDS[i]!));
     };
     let offersForFull = OFFER_BANDS.length - 1;
     for (let n = 0; n < OFFER_BANDS.length; n++) if (openAt(n) >= line) { offersForFull = n; break; }
@@ -73,6 +77,11 @@ export interface CreditStandingAnswer {
     /** An admin froze the whole line (the manager's Freeze). */
     creditFrozen?: boolean;
     vouchedBy?: readonly VouchRow[] | null;
+    /**
+     * Credit someone gave them and whether it is open (the node's balance answer since #3424: one Offer shared, ever, opens
+     * it). Absent from an older node: the card then reads as before.
+     */
+    gift?: { held_c?: number; open?: boolean } | null;
 }
 
 export type CreditStandingState =
@@ -113,6 +122,8 @@ export interface CreditStanding {
     monthFee_c: Hundredths;
     /** No live Offer, so the whole line is asleep. */
     asleep: boolean;
+    /** Credit someone gave them waits for their first Offer (the node said so: `gift.open` false with a gift held). */
+    giftWaiting: boolean;
 }
 
 /** The state and every figure of the card. First match wins: frozen, no line, paused, at the limit, nearly, by balance. */
@@ -122,7 +133,7 @@ export function creditStanding(a: CreditStandingAnswer): CreditStanding {
     const open = Math.min(line, Math.abs(usableFloor));
     const p = position(whole(a.balance_c), line, open);
     const liveOffers = atLeast0(a.liveOffers);
-    const ladder = offerLadder(line, atLeast0(a.knownGrant_c) + atLeast0(a.roomHeld_c));
+    const ladder = offerLadder(line, atLeast0(a.knownGrant_c) + atLeast0(a.roomHeld_c), a.gift?.open === true);
     const next = ladder.openAt(liveOffers + 1);
     const held = p.balance_c > 0 ? p.balance_c : 0;
     const near = line > 0 && p.owed_c > 0 && p.owed_c * 10 >= line * ALMOST_ALL_TENTHS;
@@ -153,6 +164,7 @@ export function creditStanding(a: CreditStandingAnswer): CreditStanding {
         aboveFee_c: Math.max(0, held - CIRCULATION_FREE_BEANS),
         monthFee_c: monthlyCirculation(held),
         asleep: line > 0 && open === 0,
+        giftWaiting: !a.creditFrozen && line > 0 && atLeast0(a.gift?.held_c) > 0 && a.gift?.open === false,
     };
 }
 
@@ -212,8 +224,15 @@ function closedNote(s: CreditStanding): CreditNote | null {
     return { tone: 'quiet', icon: '🔒', text };
 }
 
-/** The asleep note: no live Offer, so none of the line is open. */
-function asleepNote(s: CreditStanding): CreditNote {
+/**
+ * The asleep note: none of the line is open. While credit someone gave them waits for a first Offer, and the app holds
+ * Home's `me.gift` with someone to name, it is the spending line (DESIGN-credit-unlock-offer-fable.md §2.5: "Your 100 Beans
+ * from Marty are waiting. Share one thing you could offer, and they're yours to use."); otherwise the plain sentence.
+ */
+function asleepNote(s: CreditStanding, who?: CreditGiftNames): CreditNote {
+    const facts = s.giftWaiting && who ? giftFactsOf(who.gift) : null;
+    const waiting = facts && !facts.open ? giftWaitingLine(facts, who?.community) : null;
+    if (waiting) return { tone: 'quiet', icon: '🌱', text: waiting };
     const first = offerLadderOpenAtOne(s);
     const text = first >= s.line_c
         ? t('Your {line} credit line is asleep. Post one Offer and all of it opens.', { line: B(s.line_c) })
@@ -229,8 +248,18 @@ const NO_LINE_NOTE = (): CreditNote => ({
     text: t('Your credit line opens with your first completed trade, or when someone who gives credit here vouches for you.'),
 });
 
+/**
+ * Who gave the gift, for the Ledger's sentence while it waits: Home's `me.gift` (DESIGN-credit-unlock-offer-fable.md §2.11)
+ * and the community's own name. The balance answer names nobody (its `vouchedBy` keeps vouchers who left, who are never
+ * named), so without these the card keeps its plain sentence.
+ */
+export interface CreditGiftNames {
+    gift: unknown;
+    community: string;
+}
+
 /** The sentence under the headline, and the note, for each state (DESIGN-credit-bar-fable.md §6, amended §3). */
-function sentenceOf(s: CreditStanding): { sentence: string; note: CreditNote | null } {
+function sentenceOf(s: CreditStanding, who?: CreditGiftNames): { sentence: string; note: CreditNote | null } {
     const line = B(s.line_c);
     switch (s.state) {
         case 'frozen':
@@ -242,8 +271,11 @@ function sentenceOf(s: CreditStanding): { sentence: string; note: CreditNote | n
             };
         case 'paused_offers':
             return {
-                sentence: s.liveOffers === 0
+                sentence: s.open_c === 0
                     ? t('Spending paused: you have no live Offer, so your {line} credit line is asleep, and you owe {owed}.', { line, owed: B(s.owed_c) })
+                    // Open with no Offer up: the credit someone gave them, opened by an Offer shared before (for good).
+                    : s.liveOffers === 0
+                    ? t('Spending paused: {open} of your {line} credit line is open, and you owe {owed}.', { open: B(s.open_c), line, owed: B(s.owed_c) })
                     : tn(s.liveOffers,
                         'Spending paused: your live Offer opens {open} of your {line} credit line, and you owe {owed}.',
                         'Spending paused: your {n} live Offers open {open} of your {line} credit line, and you owe {owed}.',
@@ -269,7 +301,8 @@ function sentenceOf(s: CreditStanding): { sentence: string; note: CreditNote | n
             };
         case 'owing':
             return {
-                sentence: s.closed_c > 0
+                // With no Offer up, what is open is the gift (an Offer shared before): "You can spend {left} more of your line."
+                sentence: s.closed_c > 0 && s.liveOffers > 0
                     ? tn(s.liveOffers,
                         'You can spend {left} more: your live Offer opens {open} of your {line} credit line.',
                         'You can spend {left} more: your {n} live Offers open {open} of your {line} credit line.',
@@ -278,9 +311,11 @@ function sentenceOf(s: CreditStanding): { sentence: string; note: CreditNote | n
                 note: closedNote(s),
             };
         case 'zero':
-            if (s.asleep) return { sentence: t('You can’t spend below zero yet.'), note: asleepNote(s) };
+            if (s.asleep) return { sentence: t('You can’t spend below zero yet.'), note: asleepNote(s, who) };
             return {
-                sentence: s.closed_c > 0
+                sentence: s.closed_c > 0 && s.liveOffers === 0
+                    ? t('You have given as much as you have received. {open} of your {line} credit line is open.', { open: B(s.open_c), line })
+                    : s.closed_c > 0
                     ? tn(s.liveOffers,
                         'You have given as much as you have received. Your live Offer opens {open} of your {line} credit line.',
                         'You have given as much as you have received. Your {n} live Offers open {open} of your {line} credit line.',
@@ -300,7 +335,7 @@ function sentenceOf(s: CreditStanding): { sentence: string; note: CreditNote | n
             // Asleep above 200: the note that names the action wins (director, 14 Nov): one Offer opens the line. The label
             // above the dot stays gold, and the +200 mark says where the fee starts.
             if (s.asleep) {
-                return { sentence: t('You can spend the {held} Beans you hold. You can’t spend below zero yet.', { held: B(s.held_c) }), note: asleepNote(s) };
+                return { sentence: t('You can spend the {held} Beans you hold. You can’t spend below zero yet.', { held: B(s.held_c) }), note: asleepNote(s, who) };
             }
             return {
                 sentence: s.closed_c > 0
@@ -312,10 +347,13 @@ function sentenceOf(s: CreditStanding): { sentence: string; note: CreditNote | n
     }
 }
 
-/** The card's words: headline, sentence, note, the parts line and the spoken sentence of the one button. */
-export function creditStandingCard(a: CreditStandingAnswer): CreditStandingCard {
+/**
+ * The card's words: headline, sentence, note, the parts line and the spoken sentence of the one button. `who`: Home's
+ * `me.gift` and the community's name, so the note can name who gave a waiting gift (CreditGiftNames).
+ */
+export function creditStandingCard(a: CreditStandingAnswer, who?: CreditGiftNames): CreditStandingCard {
     const s = creditStanding(a);
-    const { sentence, note } = sentenceOf(s);
+    const { sentence, note } = sentenceOf(s, who);
     const parts = creditLineParts(a);
     const headline = headlineOf(s);
     const spokenParts = [

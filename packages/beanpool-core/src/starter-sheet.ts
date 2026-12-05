@@ -9,7 +9,12 @@
  * - **The figure is the community's guide, or nothing.** A paid draft's Beans come from the community's own price guide
  *   (`starterFigureFor`) and only when the guide still prices that thing in the unit the draft's words are written for. A
  *   draft with no figure opens with the price left blank, so the composer asks for one: nothing is priced for the member
- *   by a guess, and a Total is never left standing for an hour or a night of someone's time.
+ *   by a guess, and a Total is never left standing for an hour or a night of someone's time. One addition (decided 5 Dec
+ *   2026, DESIGN-credit-unlock-offer-fable.md §2.6): a draft by the hour with no guide figure opens at the protocol's
+ *   reference rate, 40 Beans an hour, the same in every community and the figure the welcome tile already prints, so the
+ *   price box is never empty for an hour of someone's time.
+ * - **The photo box says what to show** (D5, 5 Dec 2026): the composer still needs one photo, and an opening carries the
+ *   helping line for its photo box (`photoHint`).
  * - **Beans off (the global community):** the price column is hidden and every draft opens free, as that community's first
  *   post asks ("free or for swap").
  * - Words are `word()` keys; the apps show them through `t()`.
@@ -17,7 +22,9 @@
 
 import { beansPriceWords } from './event-copy.js';
 import { beans as hundredthsOf } from './hundredths.js';
+import { GIFT_WORDS } from './gift-words.js';
 import { DEFAULT_PRICING_CATALOG, PRICING_CATEGORIES, pricingItemFor, type PricingCategory, type PricingGuideItem } from './pricing-catalog.js';
+import { PROTOCOL_CONSTANTS } from './protocol.js';
 import { starterOffersFor, type StarterDraft } from './starter-offers.js';
 import { t, word } from './words.js';
 
@@ -36,9 +43,17 @@ export interface StarterOpening {
     title: string;
     description: string;
     category: PricingCategory;
-    /** Beans: 0 for a free draft (or where Beans are off); null for a paid draft with no figure, which the composer asks for. */
+    /**
+     * Beans: 0 for a free draft (or where Beans are off); 40 for a draft by the hour with no guide figure (the reference
+     * rate); null for a one-price draft with no figure, which the composer asks for.
+     */
     credits: number | null;
     priceType: 'fixed' | 'hourly';
+    /**
+     * The photo box's helping line (D5): "Add one photo: you, your garden, your tools, anything that shows it." Always set
+     * by starterOpeningFor; optional so an opening a caller writes by hand still types.
+     */
+    photoHint?: string;
 }
 
 /** One row of the sheet. */
@@ -80,6 +95,14 @@ export function starterFigureFor(items: readonly PricingGuideItem[] | null | und
     return Number.isSafeInteger(found.priceBeans) && found.priceBeans > 0 ? found.priceBeans : null;
 }
 
+/** An hour of someone's time with no guide figure, in whole Beans: the protocol's reference rate (40). */
+export const STARTER_HOUR_BEANS = PROTOCOL_CONSTANTS.REFERENCE_RATE / 100;
+
+/** The figure a draft opens with: the guide's, or 40 for a draft by the hour with none, or null (the composer asks). */
+function openingFigure(draft: Pick<StarterDraft, 'priceType'>, figure: number | null): number | null {
+    return figure ?? (draft.priceType === 'hourly' ? STARTER_HOUR_BEANS : null);
+}
+
 /** The fields the composer opens with for one draft (see the file's header for the price). */
 export function starterOpeningFor(draft: StarterDraft, beans: boolean, figure: number | null): StarterOpening {
     const free = !beans || draft.priceType === 'free';
@@ -87,8 +110,29 @@ export function starterOpeningFor(draft: StarterDraft, beans: boolean, figure: n
         title: t(draft.title),
         description: t(draft.description),
         category: draft.category,
-        credits: free ? 0 : figure,
+        credits: free ? 0 : openingFigure(draft, figure),
         priceType: !free && draft.priceType === 'hourly' ? 'hourly' : 'fixed',
+        photoHint: t(GIFT_WORDS.photo),
+    };
+}
+
+/** One row for one draft: its picture, title, price as the composer will open it, the spoken label and the opening. */
+export function starterRowFor(draft: StarterDraft, opts: { beans: boolean; guide?: readonly PricingGuideItem[] | null }, emoji?: string): StarterRow {
+    const figure = opts.beans ? starterFigureFor(opts.guide, draft) : null;
+    const opening = starterOpeningFor(draft, opts.beans, figure);
+    const title = t(draft.title);
+    const price = !opts.beans ? null
+        : draft.priceType === 'free' ? beansPriceWords({ price_c: 0, per: 'fixed' })
+        // Whole Beans (a hint, never moved): the guide's figure (starterFigureFor takes a safe integer only) or the hour's 40.
+        : opening.credits !== null ? beansPriceWords({ price_c: hundredthsOf(opening.credits), per: draft.priceType === 'hourly' ? 'hourly' : 'fixed' })
+        : null;
+    return {
+        id: draft.id,
+        emoji: emoji ?? EMOJI.get(draft.category) ?? '🌱',
+        title,
+        price,
+        label: price ? t(STARTER_SHEET_WORDS.rowLabelPriced, { title, price }) : t(STARTER_SHEET_WORDS.rowLabel, { title }),
+        opening,
     };
 }
 
@@ -98,23 +142,7 @@ export function starterOpeningFor(draft: StarterDraft, beans: boolean, figure: n
  * in this community.
  */
 export function starterRows(stars: readonly unknown[] | null | undefined, opts: { beans: boolean; guide?: readonly PricingGuideItem[] | null }): StarterRow[] {
-    return starterOffersFor(stars).map((draft) => {
-        const figure = opts.beans ? starterFigureFor(opts.guide, draft) : null;
-        const title = t(draft.title);
-        const price = !opts.beans ? null
-            : draft.priceType === 'free' ? beansPriceWords({ price_c: 0, per: 'fixed' })
-            // The guide's figure is whole Beans (a hint, never moved; starterFigureFor takes a safe integer only).
-            : figure !== null ? beansPriceWords({ price_c: hundredthsOf(figure), per: draft.priceType === 'hourly' ? 'hourly' : 'fixed' })
-            : null;
-        return {
-            id: draft.id,
-            emoji: EMOJI.get(draft.category) ?? '🌱',
-            title,
-            price,
-            label: price ? t(STARTER_SHEET_WORDS.rowLabelPriced, { title, price }) : t(STARTER_SHEET_WORDS.rowLabel, { title }),
-            opening: starterOpeningFor(draft, opts.beans, figure),
-        };
-    });
+    return starterOffersFor(stars).map((draft) => starterRowFor(draft, opts));
 }
 
 /** The whole sheet, in the member's language. */

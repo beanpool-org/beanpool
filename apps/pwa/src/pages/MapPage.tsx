@@ -205,6 +205,14 @@ function visibleMapFrame(map: L.Map): MapFrame {
     return { width: x, height: y - nav };
 }
 
+/** A Need as the member typed it, kept while an Offer is written in its place (the Need door, DESIGN-credit-unlock-offer-fable.md §2.7). */
+interface NeedAside {
+    title: string; description: string; category: string; tags: string[]; freeTags: string[]; credits: string; priceType: PriceUnit;
+    repeatable: boolean; cashAlsoNeeded: boolean; reach: PostReach; reachPeers: string[]; photos: string[]; focus: unknown;
+    audienceScope: 'public' | 'group'; targetGroupId: string; topic: string | null;
+    lat: number | null; lng: number | null; approximate: boolean; exact: { lat: number; lng: number } | null;
+}
+
 interface Props {
     /** Null for a visitor to the global lobby (`visitor`), who has no key at all. */
     identity: BeanPoolIdentity | null;
@@ -454,6 +462,12 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     // Poll or an Event posted from the topic's draft, a refusal's close. The listing's own post reads it before it closes.
     // Declared above the openDraft effect, so on a first render with a draft this clears first and the draft's topic stays.
     useEffect(() => { if (!showNewPost) draftTopicRef.current = null; }, [showNewPost]);
+    // The Need door (DESIGN-credit-unlock-offer-fable.md §2.7, "What they typed is kept"; the phone's FO3 the same): the Need the
+    // node refused for the gift, as typed, set aside while an Offer from the gift's ideas is written in this same composer
+    // (`offering`), and put back once that Offer posts. Let go of when the composer closes, a Need posts, or anything but an
+    // Offer opens in it.
+    const needAsideRef = useRef<{ need: NeedAside; offering: boolean } | null>(null);
+    useEffect(() => { if (!showNewPost) needAsideRef.current = null; }, [showNewPost]);
     const [posting, setPosting] = useState(false);
     // The node refused the post for a new account's limit or a moderation pause (G3): its own words, shown in the
     // form above the button, and the limits card for a limit. Cleared when the form closes.
@@ -481,8 +495,11 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     /** A failed save: the node's refusal in the form, anything else as before. */
     function showPostError(e: any, fallback: string) {
         // A Need the Beans they hold don't cover (GIFT_WAITING or OFFER_FIRST, DESIGN-credit-unlock-offer-fable.md §2.7): the one
-        // sheet, and the composer stays open behind it with what they typed.
-        if (giftSheetFor(e)) return;
+        // sheet, and the composer stays open behind it with what they typed, kept while an Offer is written in its place.
+        if (giftSheetFor(e)) {
+            if (newPostType === 'need') needAsideRef.current = { need: needNow(), offering: false };
+            return;
+        }
         const refusal = nodeRefusal(e);
         if (refusal) setPostRefusal(refusal);
         // A repeating event's refusals are the node's own sentences, shown in the member's language (DESIGN-event-times §8).
@@ -673,6 +690,9 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 setAudienceScope('group');
                 setTargetGroupId(initialGroupId);
             }
+            // The ideas' "Something else" at the Need door: a blank Offer over the Need set aside, on the member's pin.
+            const aside = needAsideRef.current;
+            if (aside && initialPostType === 'offer') { aside.offering = true; blankOverNeed(); } else needAsideRef.current = null;
             if (initialPostType) setNewPostType(initialPostType);
             setNewPostPhotoHint(null);
             tryOpenComposer();
@@ -686,6 +706,10 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         if (!openDraft) return;
         onDraftOpened?.();
         draftTopicRef.current = openDraft.forumTopicId ?? null;
+        // An idea at the Need door (§2.7): the Offer is written here with the Need set aside, on the member's own pin.
+        const aside = needAsideRef.current;
+        const overNeed = !!aside && openDraft.type === 'offer';
+        if (aside && overNeed) aside.offering = true; else needAsideRef.current = null;
         resetEventForm();
         setNewPostType(openDraft.type);
         setNewPostTitle(openDraft.title);
@@ -708,13 +732,15 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         resetNewPostFocus(openDraft.photos ?? []); // and no focus: a tool's photos carry none (review of #3390)
         setAudienceScope('public');
         setTargetGroupId('');
-        setPostLat(null);
-        setPostLng(null);
-        setPinDropMode(false);
-        exactPinRef.current = null;
-        if (pinDropMarkerRef.current) {
-            pinDropMarkerRef.current.remove();
-            pinDropMarkerRef.current = null;
+        if (!overNeed) {
+            setPostLat(null);
+            setPostLng(null);
+            setPinDropMode(false);
+            exactPinRef.current = null;
+            if (pinDropMarkerRef.current) {
+                pinDropMarkerRef.current.remove();
+                pinDropMarkerRef.current = null;
+            }
         }
         setValidationErrors(new Set());
         // A newer draft drops the older draft's shop read; App clearing openDraft (onDraftOpened) must not, or the shop
@@ -1535,6 +1561,9 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 if (linked) afterPost = () => onNavigate?.('forum-topic', fromTopic);
             }
             setAlsoOnGlobal(false);
+            const aside = needAsideRef.current;
+            needAsideRef.current = null;
+            const needBack = aside?.offering && newPostType === 'offer' ? aside.need : null;
             setNewPostTitle('');
             setNewPostDescription('');
             setNewPostTags([]);
@@ -1562,18 +1591,60 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 pinDropMarkerRef.current.remove();
                 pinDropMarkerRef.current = null;
             }
-            setShowNewPost(false);
             setShowPricingGuide(false);
             refreshPosts();
-            if (afterPost) afterPost();
-            else if (onNavigate) onNavigate('marketplace', 'deals_active');
-            // The Post that opened credit someone gave them: the thank-you, over Your deals (§2.8). Words only, no payout.
-            giftThanksFor(made);
+            if (needBack) {
+                // An Offer posted from the Need door's ideas (§2.7): back to the Need as it was typed, the composer still open.
+                // The thank-you names no Offer here, so its "See my Offer" closes onto the Need rather than lose it (FO3 the same).
+                putNeedBack(needBack);
+                giftThanksFor({ giftOpened: made?.giftOpened });
+            } else {
+                setShowNewPost(false);
+                if (afterPost) afterPost();
+                else if (onNavigate) onNavigate('marketplace', 'deals_active');
+                // The Post that opened credit someone gave them: the thank-you, over Your deals (§2.8). Words only, no payout.
+                giftThanksFor(made);
+            }
         } catch (e: any) {
             // No rollback, as on the phone: closing "the shop" here could delete one the member opened elsewhere meanwhile.
             showPostError(e, t('Failed to create post. Are you offline?'));
         }
         setPosting(false);
+    }
+
+    /** The Need as it stands in the composer (the Need door, §2.7): what was typed, its photos with their focus, its pin. */
+    function needNow(): NeedAside {
+        return {
+            title: newPostTitle, description: newPostDescription, category: newPostCategory, tags: newPostTags, freeTags: newPostFreeTags,
+            credits: newPostCredits, priceType: newPostPriceType, repeatable: newPostRepeatable, cashAlsoNeeded: newPostCashAlsoNeeded,
+            reach: newPostReach, reachPeers: newPostReachPeers, photos: newPostPhotos, focus: newPostFocus.forPhotos(newPostPhotos),
+            audienceScope, targetGroupId, topic: draftTopicRef.current,
+            lat: postLat, lng: postLng, approximate: postApproximate, exact: exactPinRef.current,
+        };
+    }
+
+    /** The fields a blank Offer starts with, over a Need set aside: the pin stays, it is the member's place. */
+    function blankOverNeed() {
+        setNewPostTitle(''); setNewPostDescription(''); setNewPostCategory('general'); setNewPostTags([]); setNewPostFreeTags([]);
+        setNewPostCredits(''); setNewPostPriceType('fixed'); setNewPostItemCount(''); setNewPostItemLot(''); setItemRefusal(null);
+        setNewPostRepeatable(false); setNewPostCashAlsoNeeded(false); setNewPostReach('local'); setNewPostReachPeers([]);
+        setNewPostPhotos([]); notePhotosLeftOut(0, 0); resetNewPostFocus([]); setAudienceScope('public'); setTargetGroupId('');
+        setValidationErrors(new Set());
+    }
+
+    /** The Need set aside, back in the composer as it was typed, once the Offer written in its place has posted. */
+    function putNeedBack(n: NeedAside) {
+        setNewPostType('need');
+        setNewPostTitle(n.title); setNewPostDescription(n.description); setNewPostCategory(n.category); setNewPostTags(n.tags);
+        setNewPostFreeTags(n.freeTags); setNewPostCredits(n.credits); setNewPostPriceType(n.priceType); setNewPostRepeatable(n.repeatable);
+        setNewPostCashAlsoNeeded(n.cashAlsoNeeded); setNewPostReach(n.reach); setNewPostReachPeers(n.reachPeers);
+        setNewPostPhotos(n.photos); notePhotosLeftOut(0, 0); resetNewPostFocus(n.photos, n.focus); setNewPostPhotoHint(null);
+        setAudienceScope(n.audienceScope); setTargetGroupId(n.targetGroupId);
+        draftTopicRef.current = n.topic;
+        setPostLat(n.lat); setPostLng(n.lng); setPostApproximate(n.approximate);
+        exactPinRef.current = n.exact;
+        if (n.lat != null && n.lng != null) placePreviewPin(n.lat, n.lng);
+        setValidationErrors(new Set());
     }
 
     // Use current GPS location for the post

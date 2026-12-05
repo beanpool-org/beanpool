@@ -32,6 +32,7 @@ import { MapAreaRing } from '../components/MapAreaRing';
 import * as Location from 'expo-location';
 import * as Crypto from 'expo-crypto';
 import { linkPostedNeed, noteNeedLinked, takeNeedSeed, type NeedSeed } from '../utils/forum-need';
+import { dropNeedAside, keepNeedAside, readNeedAside, type NeedAside } from '../utils/need-aside';
 import { LINK_WORDS } from '../components/forum/forum-words';
 import { router, useLocalSearchParams, useNavigation } from 'expo-router';
 import { StackActions, useRoute } from '@react-navigation/native';
@@ -297,8 +298,12 @@ export default function NewListingScreen() {
     const [doorGift, setDoorGift] = useState<unknown>(null);
     const [giftThanks, setGiftThanks] = useState<{ card: GiftCardThanks; postId: string | null; then: () => void } | null>(null);
     const [photoHint, setPhotoHint] = useState('');
-    /** The Need set aside while the member posts an Offer from the Need door's ideas (§2.7): back in the form after Post. */
-    const needAside = useRef<Record<string, any> | null>(null);
+    /**
+     * The Need set aside while the member posts an Offer from the Need door's ideas (§2.7): back in the form after Post. Kept on
+     * the phone too (utils/need-aside.ts), so Close, Back or the app being shut never lose it; with its photos' focus and the
+     * topic it was made from.
+     */
+    const needAside = useRef<NeedAside | null>(null);
     const [postCategory, setPostCategory] = useState('');
     const [postTags, setPostTags] = useState<string[]>([]);
     const [postFreeTags, setPostFreeTags] = useState<string[]>([]);
@@ -513,32 +518,42 @@ export default function NewListingScreen() {
         try {
             const raw = await AsyncStorage.getItem(OFFER_DRAFT_KEY);
             const anchorUrl = await AsyncStorage.getItem('beanpool_anchor_url');
-            if (raw) {
-                const d = JSON.parse(raw);
-                const decision = decideDraftOpen(d, anchorUrl);
-                if (decision === 'open-tool') {
-                    restoreDraft(d);
-                    setShowNewPost(true);
-                    try {
-                        await AsyncStorage.setItem(OFFER_DRAFT_KEY, JSON.stringify(clearDraftToolMarker(d)));
-                    } catch { /* clearing tool marker from storage is best-effort */ }
-                    return;
-                }
-                if (decision === 'ask-unfinished') {
-                    Alert.alert(
-                        t('Unfinished post'),
-                        t('You started a post earlier. Continue it, or start fresh?'),
-                        [
-                            { text: t('Cancel'), style: 'cancel', onPress: leave },
-                            // Start fresh honours the type just chosen in the chooser; Continue keeps the
-                            // draft's own type, because that is the post the member asked to go back to.
-                            { text: t('Start fresh'), style: 'destructive', onPress: () => { clearDraft(); resetNewPost(); freshForm(type); setShowNewPost(true); } },
-                            { text: t('Continue'), onPress: () => { needSeed.current = null; restoreDraft(d); setShowNewPost(true); } },
-                        ],
-                        { cancelable: true, onDismiss: leave }
-                    );
-                    return;
-                }
+            // A Need set aside at the Need door and not yet back in the form (§2.7): the form was closed, or the app shut,
+            // while its Offer was being written (utils/need-aside.ts).
+            const aside = await readNeedAside(anchorUrl);
+            const d = raw ? JSON.parse(raw) : null;
+            const decision = d ? decideDraftOpen(d, anchorUrl) : 'start-fresh';
+            if (decision === 'open-tool') {
+                // An idea (or a tool) has just opened this form on its own post: that one first, and a Need set aside comes
+                // back once it posts.
+                if (aside) needAside.current = aside;
+                restoreDraft(d);
+                setShowNewPost(true);
+                try {
+                    await AsyncStorage.setItem(OFFER_DRAFT_KEY, JSON.stringify(clearDraftToolMarker(d)));
+                } catch { /* clearing tool marker from storage is best-effort */ }
+                return;
+            }
+            // The Need set aside is the post the member started (the Offer was on the way to it): Continue brings it back
+            // with its photos, their focus and its topic; Start fresh lets both go.
+            if (aside || decision === 'ask-unfinished') {
+                Alert.alert(
+                    t('Unfinished post'),
+                    t('You started a post earlier. Continue it, or start fresh?'),
+                    [
+                        { text: t('Cancel'), style: 'cancel', onPress: leave },
+                        // Start fresh honours the type just chosen in the chooser; Continue keeps the
+                        // draft's own type, because that is the post the member asked to go back to.
+                        { text: t('Start fresh'), style: 'destructive', onPress: () => { clearDraft(); void dropNeedAside(); resetNewPost(); freshForm(type); setShowNewPost(true); } },
+                        { text: t('Continue'), onPress: () => {
+                            if (aside) putNeedBack(aside);
+                            else { needSeed.current = null; restoreDraft(d); }
+                            setShowNewPost(true);
+                        } },
+                    ],
+                    { cancelable: true, onDismiss: leave }
+                );
+                return;
             }
         } catch { /* fall through to a blank composer */ }
         freshForm(type);
@@ -736,7 +751,25 @@ export default function NewListingScreen() {
             });
             if (alsoOnGlobal && made?.post) void showEventOnGlobal(made.post, identity, takesQuestions).catch(() => {});
             clearDraft();
-            const seed = needSeed.current;
+            // The Post that opened credit someone gave them (DESIGN-credit-unlock-offer-fable.md §2.8): the thank-you first,
+            // then on as the form goes. Words only, no payout.
+            const thanks = giftCard({ gift: null, opened: made?.giftOpened, community, me: identity.callsign ?? '', beans: showsBeans });
+            const thank = (postId: string | null, then: () => void) => {
+                if (thanks?.kind === 'thanks') setGiftThanks({ card: thanks, postId, then });
+                else then();
+            };
+            // An Offer posted from the Need door's ideas (§2.7): back to the Need, as it was typed. First, before the topic's
+            // branch: this Offer is never linked to the topic the Need was made from (the topic went aside with the Need).
+            const aside = needAside.current;
+            if (aside) {
+                noteNotifyMoment(LISTING_MOMENT, { kind: 'listing' });
+                putNeedBack(aside);
+                setPosting(false);
+                thank(null, () => {});
+                return;
+            }
+            // Only a Need is linked to the topic it was made from: the topic shows it as "Posted as a Need".
+            const seed = postType === 'need' ? needSeed.current : null;
             if (seed) {
                 // Made from a topic: linked to it (the listing stands whatever the answer), then back to the topic, read again.
                 const refused = await linkPostedNeed(seed.topicId, made?.post?.id ?? newId);
@@ -751,22 +784,6 @@ export default function NewListingScreen() {
             }
             // Its named line, "Hear when someone answers." (slice N2a), is on Your deals, where the post lands.
             noteNotifyMoment(LISTING_MOMENT, { kind: 'listing' });
-            // The Post that opened credit someone gave them (DESIGN-credit-unlock-offer-fable.md §2.8): the thank-you first,
-            // then on as the form goes. Words only, no payout.
-            const thanks = giftCard({ gift: null, opened: made?.giftOpened, community, me: identity.callsign ?? '', beans: showsBeans });
-            const thank = (postId: string | null, then: () => void) => {
-                if (thanks?.kind === 'thanks') setGiftThanks({ card: thanks, postId, then });
-                else then();
-            };
-            // An Offer posted from the Need door's ideas (§2.7): back to the Need, as it was typed.
-            const aside = needAside.current;
-            if (aside) {
-                needAside.current = null;
-                restoreDraft(aside);
-                setPosting(false);
-                thank(null, () => {});
-                return;
-            }
             thank(made?.post?.id ?? newId, params.after === 'back'
                 // Opened from the middle of something (the spending sheet on a listing, §2.7): back there.
                 ? () => { resetNewPost(); setShowNewPost(false); setPosting(false); leave(); }
@@ -815,12 +832,28 @@ export default function NewListingScreen() {
      * with the Need set aside until the Offer posts. The pin stays: it is the member's place.
      */
     const offerHere = async (row: StarterRow | null) => {
-        if (!needAside.current) needAside.current = formNow();
+        if (!needAside.current) {
+            // The Need as it stands, with each photo's focus and the topic it was made from (the Offer is never linked to it),
+            // kept on the phone before the form becomes the Offer: the autosave then writes the Offer to the draft key.
+            const aside: NeedAside = { form: formNow(), focus: photoFocus.forPhotos(postPhotos), seed: needSeed.current ?? null };
+            needAside.current = aside;
+            needSeed.current = null;
+            await keepNeedAside(aside);
+        }
         // The idea's draft as its own door writes it (tools/doors.ts starterOfferDraft, loaded when asked, as Home loads it),
         // or a blank Offer for Something else.
         const draft = row ? (await import('../tools/doors')).starterOfferDraft(row.opening, null, Date.now()) : { postType: 'offer' };
         restoreDraft({ ...draft, postLat, postLng, postReach, postReachPeers });
         setItemRefusal(null); photoFocus.resetFrom([]); setValidationErrors(new Set());
+    };
+    /** The Need set aside, back in the form as it was typed: its photos with the focus the member chose, and its topic. */
+    const putNeedBack = (aside: NeedAside) => {
+        needAside.current = null;
+        void dropNeedAside();
+        restoreDraft(aside.form);
+        photoFocus.resetFrom(Array.isArray(aside.form.postPhotos) ? aside.form.postPhotos as string[] : [], { photoFocus: aside.focus });
+        needSeed.current = aside.seed;
+        setItemRefusal(null); setValidationErrors(new Set());
     };
     const ideas = useGiftIdeas({ gift: doorGift, beans: showsBeans, colors, me: identity?.publicKey, pick: (row) => { void offerHere(row); }, other: () => { void offerHere(null); } });
 

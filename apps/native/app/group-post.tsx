@@ -20,9 +20,10 @@ import { useNodeProfile } from '../utils/use-node-profile';
 import { beansOn, showcaseMode } from '../utils/node-profile';
 import { NO_BEANS_EDIT_NOTE } from '../utils/market-global';
 import { LocalCommunityMark } from '../components/showcase/LocalCommunityMark';
-import { LOCAL_COMMUNITY_LINES, inCapitalsOf, priceUnitsOffered, t, word, type PriceUnit, type WordKey } from '@beanpool/core';
+import { LOCAL_COMMUNITY_LINES, giftSpendSheet, inCapitalsOf, priceUnitsOffered, t, word, type GiftSpendSheet, type PriceUnit, type WordKey } from '@beanpool/core';
 import { groupPostPrice, groupPostPriceInvalid, groupPostMissingFields } from '../utils/beans-off';
 import { signedRequestWords } from '../components/signed-request-lines';
+import { GiftSpendSheetView, useCommunityHere, useGiftIdeas } from '../components/GiftSheets';
 
 /** The price box's unit: marked here, translated where shown (the same words as an enterprise's post form). */
 const PRICE_TYPE_LABEL: Record<Exclude<PriceUnit, 'each'>, WordKey> = {
@@ -76,6 +77,13 @@ export default function GroupPostScreen() {
     const submittingRef = useRef(false);
     const [errors, setErrors] = useState<Set<string>>(new Set());
     const [toast, setToast] = useState('');
+    // A Need the node refuses until the member shares a first Offer (DESIGN-credit-unlock-offer-fable.md §2.7, slice FO3): the
+    // gift's sheet, drawn from the node's answer (its code, and the gift kept for the ideas' "Not sure? Ask {name} ›"), never
+    // "Error Posting". Post my Offer opens the ideas; after the Offer posts the composer comes back here, the Need still typed.
+    const [giftSheet, setGiftSheet] = useState<GiftSpendSheet | null>(null);
+    const [giftOfRefusal, setGiftOfRefusal] = useState<unknown>(null);
+    const giftCommunity = useCommunityHere();
+    const giftIdeas = useGiftIdeas({ gift: giftOfRefusal, beans: showsBeans, colors, me: identity?.publicKey, back: true });
 
     const styles = useStyles(({ theme, colors }) => StyleSheet.create({
         container: { flex: 1, backgroundColor: colors.surface.page },
@@ -286,7 +294,15 @@ export default function GroupPostScreen() {
             );
         } catch (err: any) {
             hapticWarning();
-            Alert.alert(t('Error Posting'), err.message ? signedRequestWords(err.message) : t('Failed to create group post'));
+            const sheet = giftSpendSheet(err, giftCommunity);
+            if (sheet) {
+                setGiftOfRefusal(err?.gift ?? null);
+                setGiftSheet(sheet);
+                return;
+            }
+            // Those codes with a gift nobody can be named for: the node's own sentence, with no "Error" over it.
+            const gate = err?.code === 'GIFT_WAITING' || err?.code === 'OFFER_FIRST';
+            Alert.alert(gate ? '' : t('Error Posting'), err?.message ? signedRequestWords(err.message) : t('Failed to create group post'));
         } finally {
             submittingRef.current = false;
             setSubmitting(false);
@@ -517,6 +533,8 @@ export default function GroupPostScreen() {
                     setShowCategoryPicker(false);
                 }}
             />
+            <GiftSpendSheetView sheet={giftSheet} colors={colors} onClose={() => setGiftSheet(null)} onPost={() => { setGiftSheet(null); giftIdeas.open(); }} />
+            {giftIdeas.sheet}
         </SafeAreaView>
     );
 }

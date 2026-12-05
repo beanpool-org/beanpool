@@ -149,7 +149,6 @@ export default function MarketScreen() {
     const escrowMode = modeOf('escrow');
     const dealsPreview = escrowMode === 'preview';
     const showsDeals = escrowMode !== 'hidden';
-    const beansMode = modeOf('beans');
     // The loads below run from listeners set up once: they read the mode as it is now, not as it was then.
     const escrowModeNow = useRef(escrowMode);
     escrowModeNow.current = escrowMode;

@@ -1379,6 +1379,19 @@ export function sharedOffer(db: Db, publicKey: string): { shared: boolean; first
 }
 
 /**
+ * Whether a person ever took away an Offer of this member's that would count (the base above; their own, or an
+ * enterprise's this keeper posted): a person's "Remove now", or a takedown gone final. What the node tells reads it
+ * (apps/server engine/credit-unlock-tell.ts): a gift waiting AGAIN after such a removal, and the giver's notice, which goes
+ * only when no Offer of theirs was ever removed, so it goes once per member with nothing stored (DESIGN §2.8). The same
+ * two indexed lookups as sharedOffer.
+ */
+export function offerRemovedByAPerson(db: Db, publicKey: string): boolean {
+    const removed = `${SHARED_OFFER_BASE} AND removed_by_moderator_at IS NOT NULL AND active = 0`;
+    return !!db.prepare(`SELECT 1 FROM posts WHERE author_pubkey = ? AND ${removed} LIMIT 1`).get(publicKey)
+        || !!db.prepare(`SELECT 1 FROM posts WHERE created_by = ? AND ${removed} LIMIT 1`).get(publicKey);
+}
+
+/**
  * A live Offer for the offer covenant: one on the board, or a lendable Offer out on loan, which is still the lender's
  * listed Offer and comes back to the board when the loan ends (apps/server engine/escrow.ts). A loan, which any member
  * can start with a one-step accept, never takes away the lender's credit line.

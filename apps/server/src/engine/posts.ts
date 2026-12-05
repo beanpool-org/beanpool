@@ -33,6 +33,7 @@ import { ownerAdminLimit } from './owner-admin-limit.js';
 import { isNodeAdmin } from './node-roles.js';
 import { assertPollStartRoom } from './poll-week.js';
 import { assertNeedAllowed } from './credit-unlock.js';
+import { offerOpened, offerOpeners, type OfferOpened } from './credit-unlock-tell.js';
 import { forumHeldPollSql, forumPollSection, forumSectionOpenPolls } from './forum-sections.js';
 import { copyRsvpRefusal, type CopyColumns } from './event-copy.js';
 import { postSearchKeywords } from './search-keywords.js';
@@ -659,6 +660,11 @@ export function createPost(
          * none (@beanpool/core photoFocusList). An app that sends none makes the post as before: every card's own crop.
          */
         photoFocus?: unknown;
+        /**
+         * Filled when this Offer opens a gift (engine/credit-unlock-tell.ts offerOpened): `giftOpened` for the one who posted it,
+         * and the givers' notices, kept in this post's transaction, for the caller to tell once it has committed.
+         */
+        opened?: OfferOpened;
     },
 ): MarketplacePost | null {
     if ((type === 'knowledge') !== !!options?.knowledge) throw new Error(KNOWLEDGE_ONLY_BY_PUBLISH);
@@ -927,6 +933,9 @@ export function createPost(
     // A typed tag's week is each listing's own (engine/free-tags.ts): this listing's words start theirs now, and a stamp left
     // under its id that no pass saw go is marked gone first, so it starts again too.
     if (freeTags.length > 0) noteFreeTagsSeen();
+    // An Offer that counts as shared (engine posts.ts SHARED_OFFER_BASE: never a copy, never one for one named person; a post
+    // made here never names origin_node) can open the gift of its author or of the keeper who posted it for an enterprise (D2).
+    const opensAGift = type === 'offer' && !options?.shownCopy && audienceScope !== 'direct';
     db.transaction(() => {
         // An owner or admin acting (a keeper for an enterprise, by their own role) is held to the owners' "Owner and admin
         // limit" in place of a member's 1 active poll and 5 upcoming events (engine/owner-admin-limit.ts), read now.
@@ -961,6 +970,9 @@ export function createPost(
                 throw new Error(tr('Limit reached: {n} upcoming events at a time', { n: EVENT_UPCOMING_CAP }));
             }
         }
+
+        // Read before the row is written, in its transaction: who has no Offer that counts yet (DESIGN-credit-unlock §2.8).
+        const openers = opensAGift ? offerOpeners([authorPublicKey, options?.createdBy]) : [];
 
         db.prepare(`INSERT INTO posts (
             id, type, category, title, description, price_c, price_type, author_pubkey, created_at, active, status, repeatable, lat, lng, updated_at, search_keywords, cash_also_needed, reach, reach_peers, created_by, poll_options, poll_closes_at, poll_open_vote, audience_scope, target_group_id, target_pubkey, assigned_to,
@@ -1016,6 +1028,14 @@ export function createPost(
             // Every event carries a chat, created with the post and keyed by the post id (§2.1). The first
             // participant is the acting member — the keeper or convenor for an enterprise or group event.
             ensureEventThread(finalId);
+        }
+
+        // The gift this Offer opened, and the givers' notices (D3), kept with the row: a refused create keeps none.
+        if (openers.length > 0) {
+            const told = offerOpened(openers, options?.createdBy ?? authorPublicKey, {
+                id: finalId, title, audienceScope, targetGroupId: audienceScope === 'group' ? (options?.targetGroupId ?? null) : null,
+            });
+            if (options?.opened) Object.assign(options.opened, told);
         }
     })();
     if (freeTags.length > 0) noteFreeTagsSeen();

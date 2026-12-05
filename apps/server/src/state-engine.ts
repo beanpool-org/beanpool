@@ -47,7 +47,8 @@ import { AMOUNT_C_REQUIRED, AMOUNT_C_REQUIRED_TEXT } from './money-body.js';
 import { pruneFunnel } from './engine/funnel.js';
 import { pruneWebVisits } from './engine/web-visits.js';
 import { startPruningUnusedInvites } from './engine/writer-bounds.js';
-import { grantMissingRoleBudgets, voucherBudgetSetting, vouchingOnDeparture, profileVoucherButton, type ProfileVoucherButton } from './engine/vouchers.js';
+import { grantMissingRoleBudgets, voucherBudgetSetting, vouchingOnDeparture, profileVoucherButton, tellVoucherNotice, type ProfileVoucherButton } from './engine/vouchers.js';
+import type { OfferOpened } from './engine/credit-unlock-tell.js';
 import { startSweepingRecoveryCollections } from './engine/recovery-release.js';
 import { writeAddressHash, releaseOpenJoin } from './engine/open-join.js';
 import { noteRemovedNewcomer } from './engine/door-signal.js';
@@ -341,6 +342,7 @@ import {
     isTradeParty,
     getActivePostCount as getActivePostCountEngine,
     sharedOffer as sharedOfferEngine,
+    offerRemovedByAPerson as offerRemovedByAPersonEngine,
     hasLiveOffer as hasLiveOfferEngine,
     liveOfferCount as liveOfferCountEngine,
     COVENANT_REQUIRED_ERROR,
@@ -3807,6 +3809,21 @@ export function sharedOffer(publicKey: string): boolean {
     return sharedOfferEngine(db, publicKey).shared;
 }
 
+/**
+ * When the earliest Offer of theirs that counts was posted (engine posts.ts sharedOffer `firstAt`), or null when none does:
+ * what Home's thank-you is keyed on (engine/credit-unlock-tell.ts homeGift). The system admin has none to be thanked for.
+ */
+export function sharedOfferAt(publicKey: string): string | null {
+    if (isAdminPubkey(publicKey)) return null;
+    return sharedOfferEngine(db, publicKey).firstAt;
+}
+
+/** Whether a person ever took away an Offer of theirs that would count (engine posts.ts offerRemovedByAPerson). */
+export function offerRemovedByAPerson(publicKey: string): boolean {
+    if (isAdminPubkey(publicKey)) return false;
+    return offerRemovedByAPersonEngine(db, publicKey);
+}
+
 export function hasLiveOffer(publicKey: string): boolean {
     if (isAdminPubkey(publicKey)) return true;
     return hasLiveOfferEngine(db, publicKey);
@@ -5956,6 +5973,8 @@ export function createPost(
         createdVia?: string;
         /** Each photo's focus, beside `photos`, raw (engine/posts.ts; @beanpool/core photoFocusList). */
         photoFocus?: unknown;
+        /** Filled when this Offer opens a gift: `giftOpened` for the route's answer (engine/credit-unlock-tell.ts offerOpened). */
+        opened?: OfferOpened;
     }
 ): MarketplacePost | null {
     // The same rules an edit is held to (engine/post-fields.ts), before anything else: a price that is not a finite
@@ -5975,7 +5994,12 @@ export function createPost(
     if (postFields.repeatable !== undefined) repeatable = postFields.repeatable as boolean;
     if (postFields.cashAlsoNeeded !== undefined) cashAlsoNeeded = postFields.cashAlsoNeeded as boolean;
     credits = beansOffPrice(credits);
+    // Every door that makes an Offer comes through here: the givers' notices an opened gift kept (D3) are told once the post
+    // has committed, whether or not the caller answers with `giftOpened` (an owner's assistant reads no credit).
+    const opened: OfferOpened = options?.opened ?? { notices: [] };
+    options = { ...options, opened };
     const post = createPostEngine(broadcast, type, category, title, description, credits, priceType, authorPublicKey, lat, lng, photos, repeatable, id, cashAlsoNeeded, options);
+    if (post) for (const n of opened.notices) tellVoucherNotice(n, { broadcast, dispatchPushNotification });
     // A Need for the whole community tells the members who starred its category or a theme one of its tags sits under, at
     // most once a day each, on a community that sends these (engine/asked-push.ts; cold start N3, #3408 I2). Not one an
     // owner's assistant made, nor a copy. Its tags as stored: the read-back's `tags` (engine posts.ts rowToPost).

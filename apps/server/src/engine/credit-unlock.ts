@@ -38,6 +38,9 @@ export interface Gift { held_c: number; open: boolean; from: Giver[]; community:
 /** The balance read a door already holds (state-engine.ts BalanceAnswer), so a check never reads it twice. */
 export interface BalanceRead { balance_c: number; floor_c: number; usableFloor_c: number; knownGrant_c?: number; roomHeld_c?: number }
 
+/** The two parts of a member's line that are gifts, as a balance read or the trust profile gives them. */
+export type GiftParts = Pick<BalanceRead, 'knownGrant_c' | 'roomHeld_c'>;
+
 const NO_GIFT: Gift = { held_c: 0, open: false, from: [], community: false };
 
 /**
@@ -45,7 +48,7 @@ const NO_GIFT: Gift = { held_c: 0, open: false, from: [], community: false };
  * known pledges and the cap all count: DESIGN §9 item 2), within the community's cap. `open` is the node's sharedOffer.
  * An enterprise holds none (its line is its keepers' pledges).
  */
-export function giftOf(member: string, read?: BalanceRead): Gift {
+export function giftOf(member: string, read?: GiftParts): Gift {
     const b = read && read.knownGrant_c !== undefined && read.roomHeld_c !== undefined ? read : getBalance(member);
     const held = Math.min(creditCap(db), Math.max(0, Number(b.knownGrant_c) || 0) + Math.max(0, Number(b.roomHeld_c) || 0));
     if (held <= 0) return { ...NO_GIFT, open: sharedOffer(member) };

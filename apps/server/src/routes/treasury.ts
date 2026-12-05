@@ -43,9 +43,10 @@ import { pledgesReturnedAt as pledgesReturnedAtFor } from '../engine/unfunded-pl
 import { db, pledgeToProject, getCrowdfundProject, mayCancelProject, isOperatorSwitchedOff, OPERATOR_SWITCHED_OFF_CREATE_ERROR, PROJECT_FUNDED_NO_PLEDGES_ERROR, PROJECT_DEADLINE_PASSED_ERROR, PLEDGE_NOT_ACTIVE_ERROR } from '../db/db.js';
 import { getLinkByTreasury, listFederationLinks } from '../federation-link.js';
 import { commissionAllowanceFor } from '../federation-commission.js';
-import { blockCrossNodeSettlement } from '../federation-settlement.js';
+import { blockCrossNodeSettlement, creditRefusalFields } from '../federation-settlement.js';
 import { createEventFromBody, eventTimeAnswer } from './event-post.js';
 import type { EventTimeOut } from '../engine/posts.js';
+import type { OfferOpened } from '../engine/credit-unlock-tell.js';
 import { stripImageValue } from '../storage/image-metadata.js';
 import { photoValueRefusal, routePhotoValueRefusal, routePhotosRefusal, photoRefusalText, AVATAR_FORMAT_ERROR } from '../engine/avatar.js';
 import { assertMayStorePhotoBytes, incomingPhotoBytes } from '../engine/photo-upload-budget.js';
@@ -944,10 +945,12 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
             // `unitsLeft` and `lot`: a price for each one, how many and a price for all of them, raw, as the member's own route
             // passes them: the engine holds them to the same rules (engine/per-item.ts itemColumnsOnCreate) and makes an Offer
             // priced `each` never Repeatable, whatever `repeatable` says (the count takes its place).
-            const post = createPost('offer', String(category), String(b.title), String(b.description || ''), b.price_c ?? 0, b.priceType || 'fixed', treasury, b.lat !== undefined ? Number(b.lat) : undefined, b.lng !== undefined ? Number(b.lng) : undefined, b.photos, b.repeatable !== false, undefined, undefined, { createdBy: actor, beforeWrite: limit.beforeWrite, shopId: b.shopId, unitsLeft: b.unitsLeft, lot: b.lot, tags: b.tags, freeTags: b.freeTags, photoFocus: b.photoFocus });
+            // A keeper's Offer for their enterprise opens that keeper's own gift (D2): `giftOpened` in their answer.
+            const opened: OfferOpened = { notices: [] };
+            const post = createPost('offer', String(category), String(b.title), String(b.description || ''), b.price_c ?? 0, b.priceType || 'fixed', treasury, b.lat !== undefined ? Number(b.lat) : undefined, b.lng !== undefined ? Number(b.lng) : undefined, b.photos, b.repeatable !== false, undefined, undefined, { createdBy: actor, beforeWrite: limit.beforeWrite, shopId: b.shopId, unitsLeft: b.unitsLeft, lot: b.lot, tags: b.tags, freeTags: b.freeTags, photoFocus: b.photoFocus, opened });
             if (!post) { ctx.status = 400; ctx.body = { error: word('Failed to create offer') }; return; }
             limit.stored(post.id);
-            ctx.body = { success: true, post };
+            ctx.body = { success: true, post, ...(opened.giftOpened ? { giftOpened: opened.giftOpened } : {}) };
         } catch (e: any) {
             if (respondProfileRefusal(ctx, e)) return;
             if (respondShopRefusal(ctx, e)) return;
@@ -1042,7 +1045,9 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
             ctx.body = { success: true, transaction: tx };
         } catch (e: any) {
             ctx.status = e.status || e.statusCode || 400;
-            ctx.body = { error: memberErrorText(e, SERVER_FAULT_TEXT), ...(e?.code === LISTING_COPY_CODE ? { code: LISTING_COPY_CODE } : {}) };
+            // The credit rule's code beside its sentence (the enterprise's own reason, read by its keeper, or the helper's
+            // payer_cant_pay), as at every spending door (federation-settlement.ts creditRefusalFields).
+            ctx.body = { error: memberErrorText(e, SERVER_FAULT_TEXT), ...(e?.code === LISTING_COPY_CODE ? { code: LISTING_COPY_CODE } : {}), ...creditRefusalFields(e) };
         }
     });
 

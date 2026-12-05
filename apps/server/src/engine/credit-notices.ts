@@ -6,8 +6,9 @@
  *   - **A confirmation on the names list takes effect** (engine/names-list.ts confirmMember with no second admin needed,
  *     secondConfirmation when the second admin seconds; never the first half of a two-admin confirmation, which gives
  *     nothing yet): who confirmed them and the known grant it gives (the community's known floor, or their exception,
- *     capped), and "Your credit opens when you post an Offer." while they have no live offer (the spending gate's own count,
- *     state-engine.ts liveOfferCount). A work-off confirmation says the work-off instead. Its revocation tells them too.
+ *     capped), told as every gift of credit is (engine/credit-unlock-tell.ts gaveYouNotice): "{community} gave you {n} Beans of
+ *     credit", who confirmed them, then the ask while no Offer of theirs counts (state-engine.ts sharedOffer), or "They're
+ *     yours to use." A work-off confirmation says the work-off instead. Its revocation tells them too.
  *   - **An admin's exception to their known floor** (config/known-floor.ts setKnownFloorException): raised, lowered, set,
  *     frozen, unfrozen, or back to the community's: the new figure and who changed it. A lowering or a freeze says plainly
  *     that nothing spent is taken back (a spend-freeze, never a clawback). Only for a confirmed member with the dial on:
@@ -22,7 +23,8 @@ import { word, wordsFor, formatHundredths } from '@beanpool/core';
 import { getMember, memberKnownGrant, confirmationDialOn, isConfirmed } from '@beanpool/engine';
 import { db } from '../db/db.js';
 import { keepNotice } from './kept-notices.js';
-import { sharedOffer } from '../state-engine.js';
+import { sharedOffer, directoryName } from '../state-engine.js';
+import { gaveYouNotice } from './credit-unlock-tell.js';
 import type { VoucherNotice } from './vouchers.js';
 
 // A sentence with values in it, in English as a template literal wrote it, marked for the words layer (member-words.ts).
@@ -67,12 +69,11 @@ export function confirmationNotice(member: string, by: string, workOffConfirmati
     const name = callsignOf(by);
     if (workOffConfirmation) return keep(member, 'credit_confirmed', by, [workOff(name)], { workOff: true, amount: 0 });
     const grant = memberKnownGrant(db, member);
-    const parts = [confirmed(name)];
-    if (grant > 0) {
-        parts.push(spendUpTo(grant));
-        if (!sharedOffer(member)) parts.push(CREDIT_NOTICE_WORDS.noOffer);
-    }
-    return keep(member, 'credit_confirmed', by, parts, { amount: grant });
+    if (grant <= 0) return keep(member, 'credit_confirmed', by, [confirmed(name)], { amount: grant });
+    // The known floor is the community's gift (DESIGN-credit-unlock-offer-fable.md §1.1): "{community} gave you {n} Beans of
+    // credit", who confirmed them, then the ask, as every gift of credit says it (§2.4, §2.8).
+    const notice = gaveYouNotice(member, directoryName(), grant, { kind: 'credit_confirmed', by, amount: grant }, confirmed(name));
+    return notice;
 }
 
 /** A live confirmation just revoked by an admin (inside the revoke's transaction): the member's notice, or none for their own. */

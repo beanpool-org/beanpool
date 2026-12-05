@@ -33,7 +33,7 @@ import {
     MissingObjectError, attachmentDataOfAsync, openPhotoOf, type AttachmentRow, type PostPhotoRow,
 } from '../storage/image-columns.js';
 import { getPeerOrigins } from '../connector-manager.js';
-import { respondSettlementAware } from '../federation-settlement.js';
+import { creditRefusalFields, respondSettlementAware } from '../federation-settlement.js';
 import { chatRateLimit } from '../chat-rate-limit.js';
 import { createEventFromBody, eventTimeAnswer } from './event-post.js';
 import { copyBody, copyUpdates, copyOfRequest, readOfCopy, EVENT_COPY_CODE } from '../engine/event-copy.js';
@@ -45,6 +45,7 @@ import { takeUpAndRelease } from './take-up-and-release.js';
 import { moneyRequestOf } from '../engine/money-requests.js';
 import { directoryStamp } from '../engine/directory-cache.js';
 import type { EventTimeOut } from '../engine/posts.js';
+import type { OfferOpened } from '../engine/credit-unlock-tell.js';
 import { EVENT_CHAT_HIDDEN, EVENT_CHAT_WAITING, EVENT_CHAT_WAITING_CODE } from '../engine/event-thread.js';
 import { postOutOfSight } from '../engine/post-sight.js';
 import { PollOtherError, readPollOtherAnswers, removePollOtherAnswer, reportPollOtherAnswer } from '../engine/poll-other.js';
@@ -902,6 +903,8 @@ router.post('/api/marketplace/posts', async (ctx) => {
         // Events go through the shared builder, so this route and the enterprise's own cannot drift on
         // what an event is (routes/event-post.ts).
         const timeOut: EventTimeOut = {};
+        // A gift this Offer opened (engine/credit-unlock-tell.ts offerOpened), for the answer's `giftOpened`.
+        const opened: OfferOpened = { notices: [] };
         // A member's copy from their own community (engine/event-copy.ts); null for every other post.
         const copy = copyOfRequest(shownFrom, requestBody);
         const post = type === 'event'
@@ -939,6 +942,7 @@ router.post('/api/marketplace/posts', async (ctx) => {
                 // Each photo's focus, raw: held to two numbers 0 to 1 by the engine (@beanpool/core photoFocusList).
                 photoFocus,
                 shownCopy: copy,
+                opened,
             }
         );
         if (!post) {
@@ -949,7 +953,9 @@ router.post('/api/marketplace/posts', async (ctx) => {
         // A copy's create is its device's first word that it is in step (engine/copy-lease.ts).
         if (copy) leaseFrom(post.id, actor);
 
-        ctx.body = { success: true, post: readOfCopy(post, actor), ...eventTimeAnswer(timeOut) };
+        // `giftOpened`: the Post that opened the credit someone gave them (DESIGN-credit-unlock-offer-fable.md §2.8, §2.11), in
+        // their own answer only, for the thank-you.
+        ctx.body = { success: true, post: readOfCopy(post, actor), ...eventTimeAnswer(timeOut), ...(opened.giftOpened ? { giftOpened: opened.giftOpened } : {}) };
     } catch (e: any) {
         // A Beans price on a node with Beans off: 403 profile_no_beans, with the plain message (state-engine).
         if (respondProfileRefusal(ctx, e)) return;
@@ -1811,7 +1817,9 @@ router.post('/api/marketplace/transactions/complete', async (ctx) => {
             ? rawCode
             : 400;
         ctx.status = statusCode;
-        ctx.body = { error: memberErrorText(e, word('Escrow release failed')) };
+        // The top-up at the end of an hourly deal is a spending door: the credit rule's code beside its sentence, and the gift
+        // with GIFT_WAITING, which only the payer is ever thrown (federation-settlement.ts creditRefusalFields).
+        ctx.body = { error: memberErrorText(e, word('Escrow release failed')), ...creditRefusalFields(e) };
     }
 });
 

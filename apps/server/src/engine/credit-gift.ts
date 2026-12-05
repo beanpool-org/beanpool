@@ -44,7 +44,7 @@ import { creditCap } from '@beanpool/engine';
 import { assertPlainTablesWritable } from '../config/node-role.js';
 import { assertBeansOn, getProfileSwitches } from '../config/node-profile.js';
 import { memberGiftSetting, cantBeGivenCredit, type VoucherNotice } from './vouchers.js';
-import { keepNotice } from './kept-notices.js';
+import { gaveYouNotice } from './credit-unlock-tell.js';
 
 const { t: tr } = wordsFor('en');
 
@@ -67,7 +67,6 @@ export const CREDIT_GIFT_WORDS = {
     // True for someone who never held any and for someone who passed all theirs on (round 2: it said "nobody has given you any").
     noRoom: word('You’ve no credit line left to give: only credit line someone gave you can be passed on. Your known floor and the credit you earned stay yours.'),
     allInUse: word('You’re using the credit line someone gave you, so none of it is free to give now.'),
-    noticeTitle: word('Part of a credit line, for you'),
 } as const;
 
 /** A figure (whole hundredths) in these English words. */
@@ -80,7 +79,6 @@ const notReceiving = cantBeGivenCredit;
 const overCap = (name: string, cap: number) => tr('This gift would take @{name}’s credit line past the most this community allows ({cap} Beans), so it can’t be given.', { name, cap: B(cap) });
 const backToRoot = (name: string) => tr('The credit line someone gave you started as @{name}’s vouch, so none of it can go to them.', { name });
 const partBackToRoot = (name: string, most: number) => tr('Part of the credit line someone gave you started as @{name}’s vouch and can’t go to them, so you can give them {most} Beans at most.', { name, most: B(most) });
-const noticeBody = (name: string, amount: number) => tr('@{name} gave you {amount} Beans of their credit line. It’s yours for good.', { name, amount: B(amount) });
 
 const now = () => new Date().toISOString();
 const newId = () => crypto.randomBytes(16).toString('hex');
@@ -247,11 +245,11 @@ export function giveCreditLine(giver: string, body: { memberPubkey?: unknown; am
             insert.run(id, giver, to, piece.root, take, piece.id, at);
             written.push({ id, root: piece.root, amount_c: take, sourceGiftId: piece.id });
         }
-        const giverName = getMember(giver)?.callsign ?? '';
-        const title = CREDIT_GIFT_WORDS.noticeTitle;
-        const text = noticeBody(giverName, plan.amount_c);
-        const data = { kind: 'credit_gift', amount: plan.amount_c, from: giver };
-        return { notice: { to, title, body: text, data, id: keepNotice(to, title, text, data) } as VoucherNotice, rows: written };
+        // "{name} gave you {n} Beans of credit", then the ask, as every gift of credit says it (DESIGN-credit-unlock-offer-fable.md
+        // §2.4, §2.8: the notices that exist take the same words).
+        const giverName = getMember(giver)?.callsign?.trim() ?? '';
+        const notice = gaveYouNotice(to, giverName, plan.amount_c, { kind: 'credit_gift', amount: plan.amount_c, from: giver });
+        return { notice, rows: written };
     })();
     tell?.(notice);
     const after = creditGiftOffer(giver);

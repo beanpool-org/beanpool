@@ -218,7 +218,7 @@ const kept = () => store.map.get(NEED_ASIDE_KEY) ?? null;
 /** The form, opened by `newPost` (and Make this a Need's topic, when given). */
 async function open(newPost: 'need' | 'offer', fromTopic?: string) {
     params.now = { newPost, ...(fromTopic ? { fromTopic } : {}) };
-    await act(async () => { root.render(createElement(NewListingScreen)); });
+    await act(async () => { root.render(createElement(NewListingScreen) as any); });
     await settle(12);
 }
 /** A fresh screen, as the next open of the form is (the last one went: Close, Back, or the app shut). */

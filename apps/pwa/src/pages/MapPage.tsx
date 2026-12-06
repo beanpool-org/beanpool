@@ -3683,7 +3683,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                                 setPollOptions(next);
                                                 setValidationErrors(prev => { const n = new Set(prev); n.delete('options'); return n; });
                                             }}
-                                            className="flex-1 py-2.5 px-3.5 rounded-xl border border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-purple-300"
+                                            className="flex-1 min-w-0 py-2.5 px-3.5 rounded-xl border border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-purple-300"
                                         />
                                         {pollOptions.length > 2 && (
                                             <button
@@ -3786,11 +3786,12 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 ) : (
                     <>
 
-                        {/* Category */}
+                        {/* Category. px-3, not px-4: at 320 px with 1.3x text the 8 px are what "Food & Produce" needed whole. A
+                            longer name ends at the box's edge (a native select can't wrap); its open list shows every name whole. */}
                         <select
                             value={newPostCategory}
                             onChange={e => setNewPostCategory(e.target.value)}
-                            className="w-full mb-3 py-3 px-4 rounded-xl border border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[15px] focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm appearance-auto cursor-pointer"
+                            className="w-full mb-3 py-3 px-3 rounded-xl border border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[15px] focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm appearance-auto cursor-pointer"
                         >
                             {MARKETPLACE_CATEGORIES.map(c => (
                                 <option key={c.id} value={c.id}>{t('{emoji} {label}', { emoji: c.emoji, label: t(c.label) })}</option>
@@ -3812,13 +3813,17 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
 
                         {renderLocationPicker()}
 
-                        {/* Title + Credits. Each wraps: the title on its own line, then PRICE FOR ONE with its box and unit (§2.4). */}
-                        <div className={`flex gap-2 mb-3 ${eachChosen ? 'flex-wrap items-center' : ''}`}>
+                        {/* Title + Credits. Each wraps: the title on its own line, then PRICE FOR ONE with its box and unit (§2.4).
+                            Otherwise the price sits beside the title where the panel has room for both (12rem of title), and wraps
+                            under it where it hasn't: at 320 px with 1.3x text the panel is 220 px, and the title box alone, at its
+                            natural width, had pushed the price and its unit past the panel's edge, out of sight (walk of 6 Dec).
+                            min-w-0 on every box: an input's natural width never holds the row open. */}
+                        <div className={`flex flex-wrap gap-2 mb-3 ${eachChosen ? 'items-center' : ''}`}>
                             <input
                                 placeholder={t('What do you need/offer?')}
                                 value={newPostTitle}
                                 onChange={e => { setNewPostTitle(e.target.value); setValidationErrors(prev => { const n = new Set(prev); n.delete('title'); return n; }); }}
-                                className={`flex-1 ${eachChosen ? 'basis-full' : ''} py-3 px-4 rounded-xl border bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[15px] focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm transition-all ${
+                                className={`grow min-w-0 ${eachChosen ? 'basis-full' : 'basis-48'} py-3 px-4 rounded-xl border bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[15px] focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm transition-all ${
                                     validationErrors.has('title') ? 'border-red-400 bg-red-50 ring-1 ring-red-400' : 'border-nature-200 dark:border-nature-700'
                                 }`}
                             />
@@ -3828,6 +3833,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                     {upperCase(perItemLines.priceForOne())} <span className="text-bp-ink-danger">*</span>
                                 </span>
                             )}
+                            {/* The box and its unit stay together on one line, which never grows past the panel: they shrink with it. */}
+                            <div className="flex gap-2 min-w-0 max-w-full">
                             {/* Text, not type="number": a number box reads "12,5" by the browser's language, not the member's (#2202). */}
                             <input
                                 placeholder={t('B', undefined, 'the Beans sign')}
@@ -3837,7 +3844,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                 aria-label={eachChosen ? perItemLines.priceForOne() : undefined}
                                 value={newPostCredits}
                                 onChange={e => { setNewPostCredits(e.target.value); setValidationErrors(prev => { const n = new Set(prev); n.delete('credits'); return n; }); }}
-                                className={`w-20 py-3 px-2 rounded-xl border bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[15px] focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm text-center font-bold tracking-tight transition-all ${
+                                className={`w-20 min-w-0 py-3 px-2 rounded-xl border bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[15px] focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm text-center font-bold tracking-tight transition-all ${
                                     validationErrors.has('credits') ? 'border-red-400 bg-red-50 ring-1 ring-red-400' : 'border-nature-200 dark:border-nature-700'
                                 }`}
                             />
@@ -3861,7 +3868,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                     setItemRefusal(null);
                                     setNewPostPriceType(next);
                                 }}
-                                className="w-24 py-3 px-2 rounded-xl border bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[14px] font-semibold focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm transition-all border-nature-200 dark:border-nature-700 cursor-pointer appearance-auto"
+                                className="w-24 min-w-0 py-3 px-2 rounded-xl border bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[14px] font-semibold focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm transition-all border-nature-200 dark:border-nature-700 cursor-pointer appearance-auto"
                             >
                                 <option value="fixed">{t('Total', undefined, 'a price for the whole job')}</option>
                                 {postUnits.includes('each') && <option value="each">{perItemLines.unitEach()}</option>}
@@ -3872,6 +3879,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                 {postUnits.includes('yearly') && <option value="yearly">{t('/ Yr', undefined, 'price per year')}</option>}
                                 {postUnits.includes('per_kg') && <option value="per_kg">{t('/ kg', undefined, 'price per kilo')}</option>}
                             </select>
+                            </div>
                             </>)}
                         </div>
 

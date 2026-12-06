@@ -573,7 +573,10 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         const kept = readComposerPost(identity.publicKey);
         if (kept) putKeptIn(kept);
     }, [identity?.publicKey]);
-    /** A: the kept post the form holds stays kept as it is, outside the form; the form starts blank for the door. */
+    /**
+     * A: the kept post the form holds stays kept as it is, outside the form, its pin with it; the form starts blank for the
+     * door, never on the kept post's spot (takeKeptPinOff).
+     */
     function setKeptAside() {
         const pending = keptPending.current;
         keptPending.current = null;
@@ -584,6 +587,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         draftTopicRef.current = null;
         setResumed(false);
         blankOverNeed();
+        takeKeptPinOff();
         setNewPostPhotoHint(null);
     }
     /**
@@ -621,11 +625,15 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     }
     /**
      * Start fresh (the resumed banner's, and under a door's question): the kept post goes and the form empties, its pin with
-     * it, as the ✕ takes it off and the phone's Start fresh does (new-listing resetNewPost). The Need door's blank Offer keeps
-     * the pin (blankOverNeed): there it is the member's place; here it was the kept post's.
+     * it, as the phone's Start fresh does (new-listing resetNewPost). The Need door's blank Offer keeps the pin
+     * (blankOverNeed): there it is the member's place; here it was the kept post's.
      */
     function startFresh() {
         letKeptPostGo(); needAsideRef.current = null; blankOverNeed(); setNewPostPhotoHint(null);
+        takeKeptPinOff();
+    }
+    /** The kept post's pin out of the form and off the map, as the ✕ takes a pin off; one put back but not yet drawn too. */
+    function takeKeptPinOff() {
         keptPinToDraw.current = null;
         setPostLat(null); setPostLng(null); setPostApproximate(false); setPinDropMode(false);
         exactPinRef.current = null;

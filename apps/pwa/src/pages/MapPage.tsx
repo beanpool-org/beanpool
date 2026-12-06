@@ -548,12 +548,14 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         setEventIsCopy(false);
         draftTopicRef.current = kept.topic;
         // Its pin as it was kept, at the precision the member chose; an Approximate one has no exact spot behind it any more.
+        // A kept post with no pin leaves the form's pin as it is, as before the pin was kept.
         const pin = kept.pin;
-        setPostLat(pin ? pin.lat : null); setPostLng(pin ? pin.lng : null); setPostApproximate(!!pin?.approximate);
-        exactPinRef.current = null;
-        setPinDropMode(false);
         keptPinToDraw.current = pin;
-        if (!pin && pinDropMarkerRef.current) { pinDropMarkerRef.current.remove(); pinDropMarkerRef.current = null; }
+        if (pin) {
+            setPostLat(pin.lat); setPostLng(pin.lng); setPostApproximate(pin.approximate);
+            exactPinRef.current = null;
+            setPinDropMode(false);
+        }
         doorPrint.current = kept.door ? keptPostPrint(kept) : null;
         setResumed(true);
     }

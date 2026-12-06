@@ -5,7 +5,7 @@
  * (harness.mjs TEXT_SCALE_CSS), light and dark. The real MapPage and MyDealsModal (e2e/compose-panel-harness.tsx); every /api
  * call is answered here and nothing leaves the machine. Every number is read from the live layout.
  *
- * Found on the director's walk of 6 Dec 2026 (test community, 246 px): the Offer form was 393 px wide inside a 220 px panel, its
+ * Found on the director's walk of 6 Dec 2026, at 246 px: the Offer form was 393 px wide inside a 220 px panel, its
  * price box and unit past the panel's right edge, so the gift ideas' "Lemons from my tree" (no price filled in) said "Fill
  * required fields" over a box nobody could see; and Your deals' tabs broke mid-word ("In Progr|ess", "Histor|y").
  *

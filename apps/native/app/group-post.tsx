@@ -15,6 +15,7 @@ import { PostPhotoRow } from '../components/PostPhotoRow';
 import { TagPicker } from '../components/TagPicker';
 import { categoryEmoji, categoryLabel } from '../constants/categories';
 import { useTheme, useStyles } from './ThemeContext';
+import { DotMark } from '../components/DotMark';
 import { hapticSuccess, hapticWarning } from '../utils/haptics';
 import { useNodeProfile } from '../utils/use-node-profile';
 import { beansOn, showcaseMode } from '../utils/node-profile';
@@ -341,7 +342,7 @@ export default function GroupPostScreen() {
                         </Text>
                     </View>
 
-                    {/* Offer / Need Toggle */}
+                    {/* Offer / Need Toggle. Its dot is drawn (components/DotMark.tsx), as on New Post. */}
                     <View style={styles.typeSelector}>
                         <Pressable
                             style={[styles.typeBtn, type === 'offer' && styles.typeBtnActiveOffer]}
@@ -350,7 +351,7 @@ export default function GroupPostScreen() {
                             accessibilityState={{ selected: type === 'offer' }}
                         >
                             <Text style={[styles.typeBtnText, type === 'offer' && styles.typeBtnTextActive]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
-                                {t('🟢 Offer')}
+                                <DotMark color={type === 'offer' ? undefined : colors.market.offer.fg} /> {t('Offer')}
                             </Text>
                         </Pressable>
                         <Pressable
@@ -360,7 +361,7 @@ export default function GroupPostScreen() {
                             accessibilityState={{ selected: type === 'need' }}
                         >
                             <Text style={[styles.typeBtnText, type === 'need' && styles.typeBtnTextActive]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
-                                {t('🟠 Need')}
+                                <DotMark color={type === 'need' ? undefined : colors.market.need.fg} /> {t('Need')}
                             </Text>
                         </Pressable>
                     </View>

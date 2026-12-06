@@ -87,7 +87,11 @@ describe('the join steps\' main button is in a footer that stays on screen', () 
     });
 
     it('the footer rides above the keyboard and the system bar, from the central colour tokens', () => {
-        expect(footer).toMatch(/<KeyboardStickyView offset=\{\{ opened: Platform\.OS === 'ios' \? insets\.bottom : 0 \}\}/);
+        // It rises by the keyboard less the bottom strip on BOTH platforms: the keyboard's height counts the navigation bar on an
+        // Android phone drawn edge to edge too (phone walk, 6 Dec 2026: on Android 8 the old `ios ? insets.bottom : 0` left the
+        // bar's 48 dp of padding above the keyboard, and the Join footer hid both fields). Its height for the scroll view's
+        // bottomOffset is the part above the keyboard.
+        expect(footer).toMatch(/<KeyboardStickyView offset=\{\{ opened: insets\.bottom \}\} onLayout=\{\(e\) => onHeight\?\.\(e\.nativeEvent\.layout\.height - \(Platform\.OS === 'android' \? insets\.bottom : 0\)\)\}>/);
         expect(footer).toMatch(/paddingBottom: 12 \+ \(Platform\.OS === 'android' \? insets\.bottom : 0\)/);
         expect(footer).toMatch(/backgroundColor: colors\.surface\.chrome/);
         expect(footer).toMatch(/borderTopColor: colors\.border\.default/);

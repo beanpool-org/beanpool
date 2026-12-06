@@ -11,7 +11,8 @@
  */
 
 import React from 'react';
-import { Modal, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { t } from '@beanpool/core';
 import { useStyles, type ThemeContextType } from '../app/ThemeContext';
 import { composeOptionA11yLabel, composeOptions, composeTargetFor, type ComposePostType } from '../utils/compose-options';
@@ -19,6 +20,7 @@ import { useAfterDismiss } from '../utils/screen-presented';
 import { useIdentity } from '../app/IdentityContext';
 import { openLookDoor } from '../utils/look-door';
 import { useLearnMode } from '../utils/use-learn-mode';
+import { SHEET_FOOTER_GAP, SHEET_TOP_GAP } from '../utils/bottom-sheet-layout';
 
 interface NewPostTypeSheetProps {
     visible: boolean;
@@ -54,11 +56,10 @@ export function NewPostTypeSheet({ visible, onClose, onSelect, onShow }: NewPost
             onShow={onShow}
             onDismiss={afterClose.release}
         >
-            <Pressable style={styles.actionSheetBackdrop} accessibilityRole="button" accessibilityLabel={t('Close create post sheet')} onPress={() => onClose()}>
-                <Pressable style={styles.actionSheetContainer} onPress={(e) => e.stopPropagation()}>
-                    <Text style={styles.actionSheetTitle}>{t('Create New Post')}</Text>
-                    <Text style={styles.actionSheetSubtitle}>{identity ? t('What would you like to share with the village?') : t("You're looking around as a visitor. Nothing is saved until you join.")}</Text>
-
+            <ChooserFrame onClose={() => onClose()}>
+                <Text style={styles.actionSheetTitle}>{t('Create New Post')}</Text>
+                <Text style={styles.actionSheetSubtitle}>{identity ? t('What would you like to share with the village?') : t("You're looking around as a visitor. Nothing is saved until you join.")}</Text>
+                <ScrollView style={styles.actionSheetChoices} bounces={false} testID="new-post-type-choices">
                     {!identity && (
                         <Pressable
                             style={styles.joinToPost}
@@ -72,20 +73,37 @@ export function NewPostTypeSheet({ visible, onClose, onSelect, onShow }: NewPost
                             <Text style={styles.joinToPostText}>{t('Join to post')}</Text>
                         </Pressable>
                     )}
-
                     {identity && <ChoiceRows pick={pick} />}
+                </ScrollView>
 
-                    <Pressable
-                        style={styles.actionSheetCancel}
-                        accessibilityRole="button"
-                        accessibilityLabel={t('Cancel')}
-                        onPress={() => onClose()}
-                    >
-                        <Text style={styles.actionSheetCancelText}>{t('Cancel')}</Text>
-                    </Pressable>
+                <Pressable
+                    style={styles.actionSheetCancel}
+                    accessibilityRole="button"
+                    accessibilityLabel={t('Cancel')}
+                    onPress={() => onClose()}
+                >
+                    <Text style={styles.actionSheetCancelText}>{t('Cancel')}</Text>
                 </Pressable>
-            </Pressable>
+            </ChooserFrame>
         </Modal>
+    );
+}
+
+/**
+ * The backdrop and the sheet on it. The Modal is drawn edge to edge, so the sheet keeps below the status bar and Cancel above
+ * the navigation bar (or the home indicator), and the choices between them scroll (actionSheetChoices). At 320 dp and 130%
+ * text the five choices made the sheet taller than the screen, and its title and question went up under the status bar
+ * (phone walk, 6 Dec 2026, Android 8). Drawn only while the chooser is up, so a screen that merely holds it reads no insets.
+ */
+function ChooserFrame({ onClose, children }: { onClose: () => void; children: React.ReactNode }) {
+    const styles = useStyles(makeStyles);
+    const insets = useSafeAreaInsets();
+    return (
+        <Pressable style={[styles.actionSheetBackdrop, { paddingTop: insets.top + SHEET_TOP_GAP }]} accessibilityRole="button" accessibilityLabel={t('Close create post sheet')} onPress={onClose}>
+            <Pressable style={[styles.actionSheetContainer, { paddingBottom: Math.max(36, insets.bottom + SHEET_FOOTER_GAP) }]} onPress={(e) => e.stopPropagation()} testID="new-post-type-sheet">
+                {children}
+            </Pressable>
+        </Pressable>
     );
 }
 
@@ -129,7 +147,13 @@ const makeStyles = ({ theme, colors }: ThemeContextType) => StyleSheet.create({
         borderTopLeftRadius: 20,
         borderTopRightRadius: 20,
         padding: 20,
-        paddingBottom: 36,
+        // Never taller than the backdrop leaves it: the choices give way and scroll.
+        flexShrink: 1,
+    },
+    /** The choices take what is left between the question and Cancel, and scroll when the text is large. */
+    actionSheetChoices: {
+        flexGrow: 0,
+        flexShrink: 1,
     },
     actionSheetTitle: {
         fontSize: 18,

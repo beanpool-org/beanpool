@@ -30,10 +30,11 @@ vi.mock('react-native', async () => {
     };
     return {
         Modal: modalStandIn, Platform: platformStandIn(),
-        Pressable: el('button'), Text: el('span'), View: el('div'),
+        Pressable: el('button'), Text: el('span'), View: el('div'), ScrollView: el('div'),
         StyleSheet: { create: (s: unknown) => s },
     };
 });
+vi.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 24, bottom: 48, left: 0, right: 0 }) }));
 vi.mock('../../app/ThemeContext', async () => {
     const { lightColors } = await import('../../constants/colors');
     return { useStyles: (make: (t: { theme: string; colors: unknown }) => unknown) => make({ theme: 'light', colors: lightColors }) };
@@ -260,7 +261,8 @@ describe('the new-listing form: its Offer / Need toggle says the same two lines 
 
     it("each button's own line is core's, drawn inside the button, right under its title", () => {
         for (const kind of ['offer', 'need'] as const) {
-            const title = at(kind === 'offer' ? "t('🟢 Offer')" : "t('🟠 Need')");
+            // The title: a drawn dot (components/DotMark.tsx; 🟢 / 🟠 are a box on Android 8) and the word.
+            const title = at(kind === 'offer' ? "<DotMark color={postType === 'offer' ? undefined : colors.market.offer.fg} /> {t('Offer')}</Text>" : "<DotMark color={postType === 'need' ? undefined : colors.market.need.fg} /> {t('Need')}</Text>");
             const hint = at(`t(POST_TYPE_LINES.${kind})`);
             expect(title, kind).toBeGreaterThan(0);
             expect(hint, kind).toBe(title + 1);

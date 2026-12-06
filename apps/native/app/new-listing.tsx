@@ -44,6 +44,7 @@ import {
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { createPost, getReachablePeers } from '../utils/db';
 import { GIFT_THANKED_EVENT, GiftSpendSheetView, GiftThanksSheetView, useCommunityHere, useGiftIdeas } from '../components/GiftSheets';
+import { DotMark } from '../components/DotMark';
 import { noteNotifyMoment, LISTING_MOMENT } from '../components/NotifyLine';
 import { hasUsableAvatar as sharedHasUsableAvatar } from '../utils/profile-status';
 import { askForPostPhotos } from '../utils/post-photo';
@@ -866,6 +867,9 @@ export default function NewListingScreen() {
         const draft = row ? (await import('../tools/doors')).starterOfferDraft(row.opening, null, Date.now()) : { postType: 'offer' };
         restoreDraft({ ...draft, postLat, postLng, postReach, postReachPeers });
         setItemRefusal(null); photoFocus.resetFrom([]); setValidationErrors(new Set());
+        // The same form, now another post: from its top, never where the Need was left (its Post button, at the bottom),
+        // which opened the Offer past its title and its empty photo (phone walk, 6 Dec 2026).
+        scrollViewRef.current?.scrollTo({ y: 0, animated: false });
     };
     /** The Need set aside, back in the form as it was typed: its photos with the focus the member chose, and its topic. */
     const putNeedBack = (aside: NeedAside) => {
@@ -875,6 +879,7 @@ export default function NewListingScreen() {
         photoFocus.resetFrom(Array.isArray(aside.form.postPhotos) ? aside.form.postPhotos as string[] : [], { photoFocus: aside.focus });
         needSeed.current = aside.seed;
         setItemRefusal(null); setValidationErrors(new Set());
+        scrollViewRef.current?.scrollTo({ y: 0, animated: false });
     };
     const ideas = useGiftIdeas({ gift: doorGift, beans: showsBeans, colors, me: identity?.publicKey, pick: (row) => { void offerHere(row); }, other: () => { void offerHere(null); } });
 
@@ -980,12 +985,19 @@ export default function NewListingScreen() {
             )}
 
             {/* New Post Full-Screen Overlay */}
+            {/* The sheet runs to the window's bottom edge, under the navigation bar (Android, drawn edge to edge) or the home
+                indicator (iPhone), and keeps the sticky button above it with the bar's height as padding: without it the button
+                sat ~36 px under Android 8's three-button bar, half its label hidden (phone walk, 6 Dec 2026). With the keyboard up
+                that strip is behind the keyboard, whose height counts the bar on both platforms (react-native-keyboard-controller
+                measures from the window's bottom when the app is edge to edge), so the lift is the keyboard less the strip:
+                keyboardVerticalOffset={-insets.bottom}, and the button sits right on the keyboard as before. */}
             {showNewPost && !pinDropMode && (
                 <KeyboardAvoidingView
                     style={[StyleSheet.absoluteFill, { zIndex: 500, justifyContent: 'flex-end', paddingTop: insets.top }]}
                     behavior="padding"
+                    keyboardVerticalOffset={-insets.bottom}
                 >
-                    <View style={[styles.sheet, styles.composerSheet]}>
+                    <View style={[styles.sheet, styles.composerSheet, { paddingBottom: 16 + insets.bottom }]}>
                         <View style={styles.sheetHandle} />
 
                         {/* Validation Toast */}
@@ -1006,14 +1018,14 @@ export default function NewListingScreen() {
                         {/* flexShrink so the form scrolls inside the sheet's 95% cap rather than the sheet
                             growing past it — the sheet sizes to content now that it is not flex:1. */}
                         <ScrollView ref={scrollViewRef} {...keepCaretVisible} style={{ flexShrink: 1 }} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive" contentContainerStyle={{ paddingBottom: 40 }}>
-                            {/* Type Toggle — colours match map pins */}
+                            {/* Type Toggle — colours match map pins. The dot is drawn (components/DotMark.tsx): 🟢 and 🟠 are a box on Android 8. */}
                             <View style={styles.typeRow}>
                                 <Pressable accessibilityRole="button" accessibilityState={{ selected: postType === 'offer' }} style={[styles.typeBtn, postType === 'offer' && styles.typeBtnOffer]} onPress={() => setPostType('offer')}>
-                                    <Text style={[styles.typeBtnText, postType === 'offer' && styles.typeBtnTextActive]}>{t('🟢 Offer')}</Text>
+                                    <Text style={[styles.typeBtnText, postType === 'offer' && styles.typeBtnTextActive]}><DotMark color={postType === 'offer' ? undefined : colors.market.offer.fg} /> {t('Offer')}</Text>
                                     <Text style={[styles.typeBtnHint, postType === 'offer' && styles.typeBtnTextActive]} testID="type-hint-offer">{t(POST_TYPE_LINES.offer)}</Text>
                                 </Pressable>
                                 <Pressable accessibilityRole="button" accessibilityState={{ selected: postType === 'need' }} style={[styles.typeBtn, postType === 'need' && styles.typeBtnNeed]} onPress={() => { setPostType('need'); setItemRefusal(null); }}>
-                                    <Text style={[styles.typeBtnText, postType === 'need' && styles.typeBtnTextActive]}>{t('🟠 Need')}</Text>
+                                    <Text style={[styles.typeBtnText, postType === 'need' && styles.typeBtnTextActive]}><DotMark color={postType === 'need' ? undefined : colors.market.need.fg} /> {t('Need')}</Text>
                                     <Text style={[styles.typeBtnHint, postType === 'need' && styles.typeBtnTextActive]} testID="type-hint-need">{t(POST_TYPE_LINES.need)}</Text>
                                 </Pressable>
                             </View>
@@ -1040,7 +1052,9 @@ export default function NewListingScreen() {
                             </Pressable>
                             <Modal visible={showCategoryModal} transparent animationType="slide">
                                 <Pressable accessibilityRole="button" accessibilityLabel={t('Close category picker')} style={styles.categoryModalOverlay} onPress={() => setShowCategoryModal(false)}>
-                                    <View style={styles.categorySheet}>
+                                    {/* Its list ends above the navigation bar: the Modal is drawn edge to edge, and 32 alone left the
+                                        last category under Android 8's 48 dp bar. */}
+                                    <View style={[styles.categorySheet, { paddingBottom: Math.max(32, insets.bottom + 16) }]}>
                                         <View style={styles.categorySheetHeader}>
                                             <Text style={styles.categorySheetTitle}>{t('Select Category')}</Text>
                                         </View>

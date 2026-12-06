@@ -157,6 +157,7 @@ import TreasuryManageScreen from '../../app/treasury-manage';
 import TreasuryPostScreen from '../../app/treasury-post';
 import GroupPostScreen from '../../app/group-post';
 import { GroupDetailModal } from '../../components/GroupDetailModal';
+import { DOT } from '../dot-mark';
 
 const NODE = 'https://mullum.example';
 const DAY = 24 * 60 * 60 * 1000;
@@ -719,12 +720,12 @@ describe('posting to a group in the pseudo-locale (words S3h)', () => {
         await renderIn('en', createElement(GroupPostScreen));
         expect(host.textContent).toContain('💸 Cash Also Needed');
         expect(host.textContent).toContain('At cost for fuel or materials (agreed in chat)');
-        await click(buttonWith('🟠 Need'), 'Need');
+        await click(buttonWith(`${DOT} Need`), 'Need');
         expect(host.textContent).toContain("💸 I'll pay cash too — for fuel or materials");
         expect(host.textContent).toContain('Cash covers fuel or materials the helper buys — at cost, not their time or tools.');
         expect(host.textContent).not.toContain('Cash Also Needed');
         await again('xx', createElement(GroupPostScreen));
-        await click(buttonWith(xx('🟠 Need')), 'Need');
+        await click(buttonWith(`${DOT} ${xx('Need')}`), 'Need');
         expect(host.textContent).toContain(xx("💸 I'll pay cash too — for fuel or materials"));
         expect(host.textContent).toContain(xx('Cash covers fuel or materials the helper buys — at cost, not their time or tools.'));
         expect(bypassing()).toEqual([]);
@@ -811,8 +812,9 @@ describe('the enterprise page and groups at 320 dp with 1.3× text, in the pseud
         params.now = { groupId: 'g1', groupName: 'Garden club' };
         await again('xx', createElement(GroupPostScreen));
         const half = (FLOOR - 40 - 10) / 2;
-        for (const words of ['🟢 Offer', '🟠 Need']) {
-            const label = spanWith(xx(words))!;
+        // Each toggle's label: the drawn dot (components/DotMark.tsx, never 🟢 / 🟠, a box on Android 8) and the word.
+        for (const words of ['Offer', 'Need']) {
+            const label = spanWith(`${DOT} ${xx(words)}`)!;
             expect(label.getAttribute('data-lines')).toBe('1');
             expect(widthOf(label.textContent!, 14 * SCALE) * Number(label.getAttribute('data-min-scale')), words).toBeLessThanOrEqual(half);
         }

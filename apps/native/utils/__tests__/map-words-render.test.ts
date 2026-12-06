@@ -170,6 +170,7 @@ vi.mock('../db', async () => (await import('./net-spy-db')).dbStandIn(net.calls,
 import { copyPriceLine, eventCopyOf, pseudoLocalise, setLanguage, upperCase, type UiLang } from '@beanpool/core';
 import { DrawnInLanguage, LanguageProvider } from '../../components/LanguageProvider';
 import { LanguageRow } from '../../components/LanguagePicker';
+import { DOT } from '../dot-mark';
 import { bracketed, bypassing as bypassingIn, unfit, widthOf, SCALE } from './profile-events-words-harness';
 import { categoryEmoji } from '../../constants/categories';
 import MapScreen from '../../app/(tabs)/map';
@@ -401,7 +402,7 @@ describe('the Map in the pseudo-locale: every word on it came through t() (words
         expect(host.textContent).toContain(xx('Tap a community to include it'));
         // A Need from a member with no Offer yet: nothing on the form stops it (D1, Marty 5 Dec 2026). The node decides the Need,
         // and its refusal is the gift's sheet (slice FO3), so neither the old note nor the old button is drawn.
-        await click(buttonHolding(xx('🟠 Need')), 'Need');
+        await click(buttonHolding(`${DOT} ${xx('Need')}`), 'Need');
         // On a Need the poster is the one who would pay (Marty, 14 Nov 2026): the same ticked box, its words the other way round.
         expect(buttonHolding(xx("💸 I'll pay cash too — for fuel or materials")), 'the Need cash box').not.toBeNull();
         expect(host.textContent).toContain(xx('Cash covers fuel or materials the helper buys — at cost, not their time or tools.'));
@@ -460,7 +461,7 @@ describe('the Map in the pseudo-locale: every word on it came through t() (words
         await click(byText(xx('Confirm Pin ✓')), 'Confirm Pin ✓');
         expect(host.textContent).toContain(xx('✓ Set'));
         // A Need with every field filled, which the node refuses without a reason.
-        await click(buttonHolding(xx('🟠 Need')), 'Need');
+        await click(buttonHolding(`${DOT} ${xx('Need')}`), 'Need');
         await type(host.querySelector(`input[placeholder="${xx('What do you need/offer?')}"]`), 'A ladder');
         await type(host.querySelector(`input[placeholder="${xx('Describe what you need/offer...')}"]`), 'Two days');
         await click(buttonHolding(xx('Select a category...')), 'the category field');
@@ -988,7 +989,7 @@ describe('the Map at 320 dp with 1.3× text, in the pseudo-locale', () => {
 
     it("a Need's cash box and its note (Marty, 14 Nov 2026): no word wider than the sheet, nothing new stuck in a row", async () => {
         await openForm('xx');
-        await click(buttonHolding(xx('🟠 Need')), 'Need');
+        await click(buttonHolding(`${DOT} ${xx('Need')}`), 'Need');
         await click(buttonHolding(xx("💸 I'll pay cash too — for fuel or materials")), "I'll pay cash too");
         expect(host.textContent).toContain(xx('Cash covers fuel or materials the helper buys — at cost, not their time or tools.'));
         const found = unfit(host, 320 - 2 * 14, WRITTEN);

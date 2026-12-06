@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, Image, Pressable, ScrollView, TextInput, Keyboa
 import { Alert } from '../../utils/keyboard-alert';
 import { KeyboardAvoidingView, KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { useKeepCaretVisible } from '../../components/useKeepCaretVisible';
+import { DotMark } from '../../components/DotMark';
 import { useScreenKeyboardOffset } from '../../components/useScreenKeyboardOffset';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLocalSearchParams, router, useFocusEffect, ErrorBoundary } from 'expo-router';
@@ -2126,7 +2127,7 @@ function PostDetailModal() {
 
                             {/* Type — read-only because the node keeps Offer vs Need fixed after posting */}
                             <View style={styles.editLockedBox} testID="edit-type-readonly">
-                                <Text style={styles.editLockedTitle}>{editType === 'offer' ? t('🟢 Offer') : t('🟠 Need')}</Text>
+                                <Text style={styles.editLockedTitle}><DotMark color={editType === 'offer' ? colors.market.offer.fg : colors.market.need.fg} /> {editType === 'offer' ? t('Offer') : t('Need')}</Text>
                                 <Text style={styles.editLockedHint}>{t(EDIT_LOCK_LINES.typeFixed)}</Text>
                             </View>
 

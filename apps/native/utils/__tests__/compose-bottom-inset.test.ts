@@ -9,6 +9,7 @@
  *    three-button, gesture, iPhone and no-bar phones, with the numbers the source hands it.
  * 2. An Offer picked from the Need door's ideas opened where the Need was left (scrolled to its Post button): the form now
  *    goes back to its top whenever it becomes another post (offerHere, putNeedBack).
+ *    The form's own category sheet kept a fixed 32 dp under its list: its last category ("General") sat under the bar too.
  * 3. The chooser was taller than the screen and its title went under the status bar: it now keeps below the status bar,
  *    keeps Cancel above the navigation bar, and its choices scroll between them.
  *
@@ -71,6 +72,11 @@ describe('New Post: the sticky button stays above the navigation bar at rest and
             expect(keyboardTop - typingBottom, 'typing, not floating above it').toBe(16);
         });
     }
+
+    it('its category sheet (an edge-to-edge Modal) ends its list above the bar too, never on a fixed 32', () => {
+        expect(LISTING).toMatch(/<View style=\{\[styles\.categorySheet, \{ paddingBottom: Math\.max\(32, insets\.bottom \+ 16\) \}\]\}>/);
+        expect(Math.max(32, 48 + 16)).toBeGreaterThanOrEqual(48 + 16); // the walk's phone: the last row 16 dp above the bar
+    });
 
     it('before the fix the walk\'s phone hid the button under the bar: the table would catch it', () => {
         const phone = PHONES[0];

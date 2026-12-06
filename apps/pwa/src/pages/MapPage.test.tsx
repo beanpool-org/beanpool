@@ -3939,19 +3939,27 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
                 expect(within(panel).queryByText('✓ Location set')).toBeNull();
                 expect(previewPins().filter((m) => !(m as any).remove.mock.calls.length), 'none drawn again').toEqual([]);
             });
-            // The same class (self-check of that round): a door that leaves the kept post out of the form (A: an event, a poll, a
-            // group, the calendar) leaves its pin out too: the form starts blank for the door, never on the kept post's spot. The
-            // kept post waits with its pin, and the next + brings both back. (A Copy or an Edit puts its event's own pin in.)
+            // The same class: a door that leaves the kept post out of the form (A: an event, a poll, a group, the calendar) leaves
+            // its words out. A poll or a group's post leaves its pin out too (the phone's poll never inherits a pin, compose-options
+            // composeCarriesPin); an event door keeps the pin in the form and drawn, as the phone's event opens on the saved draft's
+            // pin (new-listing resolveDroppedPin) and the form's own Event tab does (review of #3438 round 2, MapPage.tsx:590).
+            // The kept post waits with its pin, and the next + brings both back. (A Copy or an Edit puts its event's own pin in.)
             it.each(DOORS.filter((d) => (d.group || d.kind === 'event' || d.kind === 'poll') && !d.copy && !d.edit).map((d) => [d.name, d] as const))(
-                "%s x a pinned kept Offer: the kept post's pin stays out of the form with its words", async (_name, door) => {
+                "%s x a pinned kept Offer: its words stay out; its pin goes with an event and stays out of a poll or group", async (_name, door) => {
                     vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(false) as any);
                     vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
                     keepComposerPost(mockIdentity.publicKey, { ...KEPT['an Offer']!, pin: KEPT_PIN });
                     const before = keptNow();
                     const { view, panel } = await throughDoor(door, vi.fn());
                     expect(within(panel).queryByDisplayValue('Spare jars'), 'its words stay out').toBeNull();
-                    expect(within(panel).queryByText('✓ Location set'), 'its pin stays out').toBeNull();
-                    expect(previewPins().filter((m) => !(m as any).remove.mock.calls.length), 'no pin on the map').toEqual([]);
+                    if (door.kind === 'event' && !door.group) {
+                        expect(within(panel).getByText('✓ Location set'), 'an event keeps the kept pin').toBeInTheDocument();
+                        expect(previewPins().some((m) => m.coords[0] === KEPT_PIN.lat && m.coords[1] === KEPT_PIN.lng && !(m as any).remove.mock.calls.length),
+                            'drawn on the map').toBe(true);
+                    } else {
+                        expect(within(panel).queryByText('✓ Location set'), 'its pin stays out').toBeNull();
+                        expect(previewPins().filter((m) => !(m as any).remove.mock.calls.length), 'no pin on the map').toEqual([]);
+                    }
                     await act(async () => { await new Promise(r => setTimeout(r, 350)); });
                     expect(keptNow(), 'left out: unchanged, its pin too').toEqual(before);
                     await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Close new post' })); });

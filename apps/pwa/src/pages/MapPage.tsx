@@ -575,9 +575,11 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     }, [identity?.publicKey]);
     /**
      * A: the kept post the form holds stays kept as it is, outside the form, its pin with it; the form starts blank for the
-     * door, never on the kept post's spot (takeKeptPinOff).
+     * door. A post that can't carry a pin (a poll, a group's post) starts off the kept post's spot (takeKeptPinOff); an event
+     * keeps it, as the phone's event opens on the saved draft's pin (new-listing resolveDroppedPin) and the form's own Event tab
+     * does: it is still a place the member chose.
      */
-    function setKeptAside() {
+    function setKeptAside(keepPin = false) {
         const pending = keptPending.current;
         keptPending.current = null;
         if (pending) keepComposerPost(pending.author, pending.post);
@@ -587,7 +589,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         draftTopicRef.current = null;
         setResumed(false);
         blankOverNeed();
-        takeKeptPinOff();
+        if (!keepPin) takeKeptPinOff();
         setNewPostPhotoHint(null);
     }
     /**
@@ -613,7 +615,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         const held = formKept.current;
         let asks = false;
         if (held && listing && listing !== held) { setKindAsk(listing); asks = true; }
-        else if (held && (group || (kind && kind !== held))) setKeptAside();
+        else if (held && (group || (kind && kind !== held))) setKeptAside(kind === 'event' && !group);
         if (!formKept.current) draftTopicRef.current = null;
         return asks;
     }

@@ -9,7 +9,8 @@
  * Opaque on surface.chrome, never surface.page: the doodle pattern turns the page token see-through.
  *
  * Its measured height goes back to the step through `onHeight`, so a KeyboardAwareScrollView above it keeps the field being
- * typed in clear of the keyboard AND this footer (its bottomOffset).
+ * typed in clear of the keyboard AND this footer (its bottomOffset): the part of it that stands above the keyboard, which on
+ * Android leaves out the navigation bar's padding (behind the keyboard while it is up, see below).
  */
 import React from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
@@ -21,9 +22,13 @@ export function StepFooter({ children, onHeight, testID }: { children: React.Rea
     const { colors } = useTheme();
     const insets = useSafeAreaInsets();
     return (
-        // iOS reports the keyboard's height with the home-indicator strip, which the screen's SafeAreaView already keeps under
-        // the footer; Android's keyboard height already leaves the navigation bar out (as app/group-post.tsx).
-        <KeyboardStickyView offset={{ opened: Platform.OS === 'ios' ? insets.bottom : 0 }} onLayout={(e) => onHeight?.(e.nativeEvent.layout.height)}>
+        // The keyboard's height counts the strip at the bottom on both platforms: iOS's with the home indicator, Android's with
+        // the navigation bar (react-native-keyboard-controller measures from the window's bottom when the app is drawn edge to
+        // edge). At rest that strip is under the footer (iOS: the screen's SafeAreaView; Android: the footer's own padding), so
+        // the footer rises by the keyboard less the strip and its button sits on the keyboard. Rising by the whole keyboard left
+        // the navigation bar's padding above the keyboard on Android, a 60 dp band that hid both join fields at 320 dp
+        // (phone walk, 6 Dec 2026, Android 8).
+        <KeyboardStickyView offset={{ opened: insets.bottom }} onLayout={(e) => onHeight?.(e.nativeEvent.layout.height - (Platform.OS === 'android' ? insets.bottom : 0))}>
             <View
                 testID={testID}
                 style={[

@@ -9,8 +9,9 @@
  */
 import React from 'react';
 import { Text } from 'react-native';
+import { DOT } from '../utils/dot-mark';
 
-export const DOT = '●';
+export { DOT };
 
 export function DotMark({ color }: { color?: string }) {
     return <Text style={color ? { color } : undefined}>{DOT}</Text>;

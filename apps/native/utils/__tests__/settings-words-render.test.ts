@@ -716,13 +716,13 @@ describe('Settings → Database Health on a community that shares no counts with
             await openHealth();
             const text = host.textContent ?? '';
             expect(text).toContain('Cached Members');
-            expect(text).toContain('🟢 Healthy & Synced');
+            expect(text).toContain('✅ Healthy & Synced');
             expect(text).not.toContain('Out of Sync');
             expect(text).not.toContain('Node has');
             expect(text).not.toContain('Node In Sync');
             expect(text).not.toContain('Node History');
             // The phone's own cache is still drawn, as it was.
-            expect(text).toContain('🟢 Local First Offline');
+            expect(text).toContain('✅ Local First Offline');
         });
 
         it(`a member's counts, in ${theme}: the compare as before (the node has 14 members, this phone 12)`, async () => {
@@ -730,7 +730,7 @@ describe('Settings → Database Health on a community that shares no counts with
             await openHealth();
             const text = host.textContent ?? '';
             expect(text).toContain('⚠️ Node has 14');
-            expect(text).toContain('🟢 Node In Sync');
+            expect(text).toContain('✅ Node In Sync');
             expect(text).toContain('Out of Sync');
         });
     }

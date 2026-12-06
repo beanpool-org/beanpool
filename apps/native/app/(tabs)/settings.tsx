@@ -7,6 +7,7 @@ import { useIdentity } from '../IdentityContext';
 import * as SecureStore from 'expo-secure-store';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { AvatarPickerSheet } from '../../components/AvatarPickerSheet';
+import { DOT } from '../../components/DotMark';
 import { updateCallsign, hasMnemonic } from '../../utils/identity';
 import { forgetCommunityPush, namesCopiesBeforeSignOut, signOutOfThisPhone } from '../../utils/account-leaves-phone';
 import { sameCommunity } from '../../utils/push-pins';
@@ -2933,7 +2934,7 @@ export default function SettingsScreen() {
                             <View key={i} style={[{ padding: 12, borderWidth: isActive ? 2 : 1, borderColor: isActive ? colors.accent.primary : colors.border.default, borderRadius: 14, marginBottom: 10 }]}>
                                 <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
                                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                                        <Text style={{ fontSize: 16 }}>{node.status === 'pinging' ? '🟡' : node.status === 'online' ? '🟢' : '🔴'}</Text>
+                                        <Text style={{ fontSize: 16, color: node.status === 'pinging' ? colors.feedback.warning.fg : node.status === 'online' ? colors.feedback.success.fg : colors.feedback.danger.fg }}>{DOT}</Text>
                                         <Text style={{ fontSize: 14, fontWeight: 'bold', color: colors.text.heading }}>{node.url}</Text>
                                     </View>
                                     <Text style={{ fontSize: 12, color: colors.text.secondary, fontWeight: 'bold' }}>{t('{size} MB', { size: formatNumber(node.sizeBytes / 1024 / 1024, 1) })}</Text>
@@ -3100,7 +3101,7 @@ export default function SettingsScreen() {
                                           let pillBg: string = palette.emerald100;
                                           let pillBorder: string = palette.emerald400;
                                           let textColor: string = palette.emerald800;
-                                          let displayText = t('🟢 Healthy & Synced');
+                                          let displayText = t('✅ Healthy & Synced');
 
                                           if (hasIntegrityError) {
                                               pillBg = palette.red100;
@@ -3139,7 +3140,7 @@ export default function SettingsScreen() {
                                     <Text style={{ fontSize: 12, color: colors.text.muted, fontWeight: '600' }} numberOfLines={2}>{t('Cached Members')}</Text>
                                     {remoteStats && remoteStats.members !== null && (
                                         <Text style={{ fontSize: 10, color: dbStats?.members === remoteStats.members ? colors.brand.primary : colors.feedback.warning.fg, fontWeight: 'bold', marginTop: 4 }}>
-                                            {dbStats?.members === remoteStats.members ? t('🟢 Node In Sync') : t('⚠️ Node has {n}', { n: remoteStats.members })}
+                                            {dbStats?.members === remoteStats.members ? t('✅ Node In Sync') : t('⚠️ Node has {n}', { n: remoteStats.members })}
                                         </Text>
                                     )}
                                 </View>
@@ -3149,7 +3150,7 @@ export default function SettingsScreen() {
                                     <Text style={{ fontSize: 12, color: colors.text.muted, fontWeight: '600' }} numberOfLines={2}>{t('Active Posts')}</Text>
                                     {remoteStats && remoteStats.posts !== null && (
                                         <Text style={{ fontSize: 10, color: dbStats?.posts === remoteStats.posts ? colors.brand.primary : colors.feedback.warning.fg, fontWeight: 'bold', marginTop: 4 }}>
-                                            {dbStats?.posts === remoteStats.posts ? t('🟢 Node In Sync') : t('⚠️ Node has {n}', { n: remoteStats.posts })}
+                                            {dbStats?.posts === remoteStats.posts ? t('✅ Node In Sync') : t('⚠️ Node has {n}', { n: remoteStats.posts })}
                                         </Text>
                                     )}
                                 </View>
@@ -3159,7 +3160,7 @@ export default function SettingsScreen() {
                                     <Text style={{ fontSize: 12, color: colors.text.muted, fontWeight: '600' }} numberOfLines={2}>{t('Your Ledger Deals')}</Text>
                                     {remoteStats && remoteStats.transactions !== null && (
                                         <Text style={{ fontSize: 10, color: colors.brand.primary, fontWeight: 'bold', marginTop: 4 }}>
-                                            {t('🟢 Node History ({n})', { n: remoteStats.transactions })}
+                                            {t('✅ Node History ({n})', { n: remoteStats.transactions })}
                                         </Text>
                                     )}
                                 </View>
@@ -3169,7 +3170,7 @@ export default function SettingsScreen() {
                                     <Text style={{ fontSize: 12, color: colors.text.muted, fontWeight: '600' }}>{t('Messages')}</Text>
                                     {remoteStats && (
                                         <Text style={{ fontSize: 10, color: colors.brand.primary, fontWeight: 'bold', marginTop: 4 }}>
-                                            {t("🟢 Local First Offline")}
+                                            {t("✅ Local First Offline")}
                                         </Text>
                                     )}
                                 </View>

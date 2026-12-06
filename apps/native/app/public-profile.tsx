@@ -6,6 +6,7 @@ import { useLocalSearchParams, router, ErrorBoundary, useFocusEffect } from 'exp
 export { ErrorBoundary };
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { MemberAvatar } from '../components/MemberAvatar';
+import { DOT } from '../components/DotMark';
 import { getMemberProfile, getMemberRatings, getMemberPosts, getBalance, getRatingsGiven, getFriendsLocal, isFriendLocal, addFriendLocal, removeFriendLocal, createConversationApi, getTrustProfile, updateMemberProfile, pushWaitingArchetype } from '../utils/db';
 import { blockUser, unblockUser, isUserBlocked, BLOCKLIST_UPDATED_EVENT } from '../utils/blocklist';
 import { useIdentity } from './IdentityContext';
@@ -80,10 +81,11 @@ export default function PublicProfileScreen() {
     const { publicKey, callsign } = useLocalSearchParams<{ publicKey?: string | string[]; callsign?: string | string[] }>();
     const { identity } = useIdentity();
     const { theme, colors } = useTheme();
+    // The band's mark is a dot in its own colour (components/DotMark.tsx): 🟢 and 🟡 are an empty box on Android 8.
     const RISK_BAND = React.useMemo<Record<string, { bg: string; border: string; text: string; emoji: string }>>(() => ({
-        green: { bg: colors.feedback.success.bg, border: colors.feedback.success.border, text: colors.feedback.success.fg, emoji: '🟢' },
-        yellow: { bg: colors.feedback.warning.bg, border: colors.feedback.warning.border, text: colors.feedback.warning.fg, emoji: '🟡' },
-        red: { bg: colors.feedback.danger.bg, border: colors.feedback.danger.border, text: colors.feedback.danger.fg, emoji: '🔴' },
+        green: { bg: colors.feedback.success.bg, border: colors.feedback.success.border, text: colors.feedback.success.fg, emoji: DOT },
+        yellow: { bg: colors.feedback.warning.bg, border: colors.feedback.warning.border, text: colors.feedback.warning.fg, emoji: DOT },
+        red: { bg: colors.feedback.danger.bg, border: colors.feedback.danger.border, text: colors.feedback.danger.fg, emoji: DOT },
     }), [colors]);
 
     const styles = useStyles(({ theme, colors }) => StyleSheet.create({
@@ -1202,7 +1204,7 @@ export default function PublicProfileScreen() {
                                     <View style={[styles.safetyBanner, { backgroundColor: band.bg, borderColor: band.border }]}>
                                         {/* The verdict, its reasons and its tips are the node's own words, shown as it sent them (slice S4). */}
                                         <View style={styles.safetyHeaderRow}>
-                                            <Text style={styles.safetyEmoji} allowFontScaling={false}>{band.emoji}</Text>
+                                            <Text style={[styles.safetyEmoji, { color: band.text }]} allowFontScaling={false}>{band.emoji}</Text>
                                             <Text style={[styles.safetyHeadline, { color: band.text }]}>{trust.risk?.headline}</Text>
                                         </View>
                                         {(trust.risk?.reasons || []).map((r: string, i: number) => (

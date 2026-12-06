@@ -158,7 +158,7 @@ import { NOTIFICATION_PERMISSION_STORE_KEY } from '../storage-keys';
 // imports expo-notifications, and Tell me imports push registration), loaded before any test, as the global row's test
 // does (beanpool-global-row-render.test.ts). Loaded cold, the first one waits on vitest's transform, which on a busy machine
 // outlasted settle()'s fixed ticks: the first Going rows found no line (the full nightly run on main, 27 Nov and 7 Dec), and
-// the offer still on its way then wrote "a line shown today" into the next test's record. Found by listing vitest's module
+// the offer still on its way then wrote "a line shown today" into a later test's record. Found by listing vitest's module
 // cache before the first test and after the last: these three, and nothing else waited on.
 beforeAll(async () => {
     await import('../notification-permission');

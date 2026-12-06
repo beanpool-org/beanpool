@@ -9,7 +9,7 @@
  * it waits for a line to hang under). Tell me brings the phone's pop-up; allowed, the line says so; refused, it goes. Never
  * after the phone's no, never where notifications are allowed, never two soft asks in a day, and never the old pop-up.
  */
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 // The shipped pictures' requires (utils/bundled-avatars.ts, through MemberAvatar and the picture sheet) load as a number.
 vi.hoisted(() => {
     const Loader = (process as any).getBuiltinModule('node:module');
@@ -186,6 +186,18 @@ import { LanguageProvider } from '../../components/LanguageProvider';
 import ChatRoute from '../../app/chat/[id]';
 import { NOTIFICATION_PERMISSION_STORE_KEY } from '../storage-keys';
 import { chatMoment, noteNotifyMoment } from '../../components/NotifyLine';
+
+// The modules a chat loads only at the member's act (NotifyLine's offer imports the rule; the rule imports
+// expo-notifications, and Tell me imports push registration), loaded before any test, as the event page's line test does
+// (notify-n2b-event-render.test.ts, whose first Going rows failed in the full nightly run on main for want of it). Loaded
+// cold, the first one waits on vitest's transform, which on a busy machine can outlast settle()'s fixed ticks: with that
+// transform held 100 ms, four rows here found no line. Vitest's module cache, listed before the first test and after the
+// last: these three, and nothing else.
+beforeAll(async () => {
+    await import('../notification-permission');
+    await import('expo-notifications');
+    await import('../../services/push-notifications');
+});
 
 const NODE = 'https://riverside.example';
 const now = Date.now();

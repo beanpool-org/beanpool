@@ -15,7 +15,7 @@
  *   in place of "⏰ Remind me: …", in every state of the record, after the phone's no too; Turn on brings the phone's pop-up
  *   where it can still ask, else the one line before the phone's settings. Allowed, or Android 8 to 12: Remind me as it was.
  */
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { layOut } from './yoga-dom-layout';
@@ -153,6 +153,18 @@ vi.mock('../../components/NewEventModal', () => ({ NewEventModal: () => null }))
 import { localDay } from '@beanpool/core';
 import { EventDetail } from '../../components/EventDetail';
 import { NOTIFICATION_PERMISSION_STORE_KEY } from '../storage-keys';
+
+// The modules the page loads only when a member answers (NotifyLine's offer and useNotifyPhone import the rule; the rule
+// imports expo-notifications, and Tell me imports push registration), loaded before any test, as the global row's test
+// does (beanpool-global-row-render.test.ts). Loaded cold, the first one waits on vitest's transform, which on a busy machine
+// outlasted settle()'s fixed ticks: the first Going rows found no line (the full nightly run on main, 27 Nov and 7 Dec), and
+// the offer still on its way then wrote "a line shown today" into a later test's record. Found by listing vitest's module
+// cache before the first test and after the last: these three, and nothing else waited on.
+beforeAll(async () => {
+    await import('../notification-permission');
+    await import('expo-notifications');
+    await import('../../services/push-notifications');
+});
 
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;

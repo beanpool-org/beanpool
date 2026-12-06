@@ -6,7 +6,7 @@
  *
  * One post, for the community and the account it was written in (the phone's rule): another community's or account's page
  * finds nothing. Best effort: a browser that can't keep it (a private window, a full store) keeps the words without the
- * photos, or nothing, and the composer works as before. The member's own words: sign-out clears it with the rest of
+ * photos, or nothing, and the composer works as before. The member's own words and pin: sign-out clears it with the rest of
  * localStorage (lib/device-prefs.ts clearAccountStorage).
  */
 import { getNodeApiUrl } from './api';
@@ -14,8 +14,18 @@ import { getNodeApiUrl } from './api';
 export const COMPOSER_DRAFT_KEY = 'beanpool_composer_draft';
 
 /**
- * What is kept of the post being written: its kind, words, category, tags, price, photos and their focus, and the forum topic
- * it was made from. Never its pin.
+ * The post's pin as the member left it, at the precision they chose: an Approximate pin is kept rounded, as it would be
+ * sent, and never the exact spot behind it (the phone's draft keeps its postLat and postLng the same way, as placed).
+ */
+export interface KeptPin {
+    lat: number;
+    lng: number;
+    approximate: boolean;
+}
+
+/**
+ * What is kept of the post being written: its kind, words, category, tags, price, photos and their focus, its pin, and the
+ * forum topic it was made from.
  */
 export interface KeptPost {
     type: 'offer' | 'need';
@@ -38,9 +48,15 @@ export interface KeptPost {
     /**
      * The forum topic a Need was made from (Make this a Need), so it is still linked there once it posts after the page went
      * (review of #3435: "See my Offer" leaves the Map); null for any other post. Held as the page holds it, from that draft
-     * to its post: the composer closed lets it go ({@link forgetKeptTopic}), and it goes with the post.
+     * to its post: the composer closed lets it go ({@link keptPostClosed}), and it goes with the post.
      */
     topic: string | null;
+    /**
+     * Where it is (KeptPin), so a post that comes back (a Need put back after its Offer, the page gone since: "See my Offer"
+     * leaves the Map) doesn't ask for its location again; null when no pin was placed. A composer closed lets it go
+     * ({@link keptPostClosed}), as its ✕ takes the pin off the map.
+     */
+    pin: KeptPin | null;
 }
 
 /** The community and account a kept post belongs to. */
@@ -51,9 +67,19 @@ function here(author: string): string {
 
 const strings = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []);
 
+/** A kept pin as read back: both numbers on the globe, or none at all. */
+function keptPin(v: unknown): KeptPin | null {
+    if (!v || typeof v !== 'object') return null;
+    const { lat, lng, approximate } = v as Record<string, unknown>;
+    if (typeof lat !== 'number' || typeof lng !== 'number' || !Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+    if (Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
+    return { lat, lng, approximate: approximate === true };
+}
+
 /** What the member could change of a post, in one string: the same post written twice reads the same (its focus aside). */
 export function keptPostPrint(p: Omit<KeptPost, 'door' | 'focus'>): string {
-    return JSON.stringify([p.type, p.title, p.description, p.category, p.tags, p.freeTags, p.credits, p.priceType, p.repeatable, p.cashAlsoNeeded, p.photos]);
+    const pin = p.pin ? [p.pin.lat, p.pin.lng, p.pin.approximate] : null;
+    return JSON.stringify([p.type, p.title, p.description, p.category, p.tags, p.freeTags, p.credits, p.priceType, p.repeatable, p.cashAlsoNeeded, p.photos, pin]);
 }
 
 /** Whether a post holds anything worth keeping: a title, words or a photo (the phone's isRestorableDraft). */
@@ -92,6 +118,7 @@ export function readComposerPost(author: string): KeptPost | null {
             focus: p.focus ?? null,
             door: p.door === true,
             topic: typeof p.topic === 'string' && p.topic ? p.topic : null,
+            pin: keptPin(p.pin),
         };
         return keptPostHasWords(post) ? post : null;
     } catch {
@@ -101,13 +128,14 @@ export function readComposerPost(author: string): KeptPost | null {
 
 /**
  * The composer closed: the post kept for this community and account stays, but no longer goes to the topic it was made from,
- * as the page lets go of it (MapPage's draftTopicRef, one-shot). Best effort, like the rest.
+ * as the page lets go of it (MapPage's draftTopicRef, one-shot), and its pin goes, as the ✕ takes the pin off the map. Best
+ * effort, like the rest.
  */
-export function forgetKeptTopic(author: string): void {
+export function keptPostClosed(author: string): void {
     try {
         const kept = JSON.parse(localStorage.getItem(COMPOSER_DRAFT_KEY) ?? 'null') as { here?: unknown; post?: Record<string, unknown> } | null;
-        if (!kept || kept.here !== here(author) || !kept.post || typeof kept.post !== 'object' || kept.post.topic == null) return;
-        localStorage.setItem(COMPOSER_DRAFT_KEY, JSON.stringify({ ...kept, post: { ...kept.post, topic: null } }));
+        if (!kept || kept.here !== here(author) || !kept.post || typeof kept.post !== 'object' || (kept.post.topic == null && kept.post.pin == null)) return;
+        localStorage.setItem(COMPOSER_DRAFT_KEY, JSON.stringify({ ...kept, post: { ...kept.post, topic: null, pin: null } }));
     } catch { /* best effort */ }
 }
 

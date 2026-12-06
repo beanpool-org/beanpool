@@ -3379,6 +3379,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             expect(navigate).toHaveBeenCalledWith('marketplace', 'o1');
             expect(screen.queryByTestId('map-new-post-panel'), 'the Map is gone').toBeNull();
             // Back on the Map (a new page), the composer opened by its + or by the door itself: the Need, under "Unfinished post".
+            const markersBefore = mockCreatedMarkers.length;
             await act(async () => { backToMap(); });
             await act(async () => { await new Promise(r => setTimeout(r, 30)); });
             if (!door) await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'New Post' })); });
@@ -3386,12 +3387,16 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             await act(async () => { await new Promise(r => setTimeout(r, 30)); });
             expect(within(again).getByTestId('composer-resumed')).toHaveTextContent('Unfinished post');
             expect(within(again).getByPlaceholderText('What do you need/offer?')).toHaveValue('Help moving a couch');
-            // A kept post never keeps its pin: the member drops one again.
-            await dropAPin(again);
+            // Its pin came back with it (the walk of 6 Dec 2026: it used to ask for "My location" again): no pin dropped here,
+            // and the Need goes on the spot it was first sent with, drawn on the map again as the composer opened.
+            expect(within(again).getByText('✓ Location set')).toBeInTheDocument();
+            const needAt = create.mock.calls[0][0] as any;
+            expect(mockCreatedMarkers.slice(markersBefore).some(m => m.coords[0] === needAt.lat && m.coords[1] === needAt.lng && m.opts?.className === 'custom-preview-pin'),
+                'the kept pin is drawn on the map').toBe(true);
             create.mockResolvedValueOnce({ success: true, post: { id: 'n1' } } as any);
             await act(async () => { fireEvent.click(within(again).getByRole('button', { name: 'Post Need' })); });
             await waitFor(() => expect(create).toHaveBeenCalledTimes(3));
-            expect(create.mock.calls[2][0]).toEqual(expect.objectContaining({ type: 'need', title: 'Help moving a couch', price_c: 500 }));
+            expect(create.mock.calls[2][0]).toEqual(expect.objectContaining({ type: 'need', title: 'Help moving a couch', price_c: 500, lat: needAt.lat, lng: needAt.lng }));
             await waitFor(() => expect(links).toEqual([['ft-7', 'listing', 'n1']]));
             await waitFor(() => expect(navigate).toHaveBeenCalledWith('forum-topic', 'ft-7'));
             expect(navigate).not.toHaveBeenCalledWith('marketplace', 'deals_active');
@@ -4096,6 +4101,28 @@ describe('MapPage: a new pin starts Approximate where anyone can join', () => {
         await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Create Event' })); });
         await waitFor(() => expect(create).toHaveBeenCalledTimes(1));
         expect(create.mock.calls[0][0]).toMatchObject({ type: 'event', lat: -28.554, lng: 153.503 });
+    });
+
+    // The walk of 6 Dec 2026: a Need that came back from the kept post asked for "My location" again. The kept post keeps the
+    // pin now, as the phone's draft keeps postLat and postLng, at the precision the member chose: rounded where they left it
+    // Approximate, and never the exact spot behind it.
+    it('the post kept in this browser holds its pin at the precision the member chose, never the exact spot behind it', async () => {
+        const panel = await open(OPEN_INFO);
+        await fillNeed(panel);
+        await tapPin(panel);
+        const kept = async () => {
+            await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+            return JSON.parse(localStorage.getItem('beanpool_composer_draft')!).post;
+        };
+        const rounded = await kept();
+        expect(rounded.pin).toEqual({ lat: -28.554, lng: 153.503, approximate: true });
+        expect(JSON.stringify(rounded), 'the exact spot is nowhere in the kept post').not.toMatch(/28\.5544|153\.5026/);
+        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Use the exact spot' })); });
+        expect((await kept()).pin).toEqual({ lat: -28.5544, lng: 153.5026, approximate: false });
+        // Closed with its ✕, the pin goes from the form and from the kept post with it; the words stay kept.
+        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Close new post' })); });
+        const closed = JSON.parse(localStorage.getItem('beanpool_composer_draft')!).post;
+        expect(closed).toMatchObject({ type: 'need', title: 'A ladder for a day', pin: null });
     });
 
     it('a local node: the pin is the spot, with no new control, as before', async () => {

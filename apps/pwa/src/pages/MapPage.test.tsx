@@ -3972,6 +3972,23 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
                         'drawn on the map again').toBe(true);
                 });
 
+            // A Copy or an Edit brings its event's own place, or none: an online event (no pin) never shows the kept post's pin.
+            it.each(DOORS.filter((d) => d.copy || d.edit).map((d) => [d.name, d] as const))(
+                '%s of an event with no place x a pinned kept Offer: no pin in the form or on the map', async (_name, door) => {
+                    vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(false) as any);
+                    vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+                    keepComposerPost(mockIdentity.publicKey, { ...KEPT['an Offer']!, pin: KEPT_PIN });
+                    const before = keptNow();
+                    const { lat, lng } = EVENT; EVENT.lat = null; EVENT.lng = null;
+                    try {
+                        const { panel } = await throughDoor(door, vi.fn());
+                        expect(within(panel).queryByText('✓ Location set'), 'no place in the form').toBeNull();
+                        expect(previewPins().filter((m) => !(m as any).remove.mock.calls.length), 'no pin left on the map').toEqual([]);
+                        await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                        expect(keptNow(), 'the kept Offer waits with its pin').toEqual(before);
+                    } finally { EVENT.lat = lat; EVENT.lng = lng; }
+                });
+
             // D for the form's own Offer and Need buttons, over a blank form a door left the kept post out of: they are doors
             // that ask for a kind. A Copy's words are the event's, not the member's: they never keep the kept post out.
             const eventDoor = DOORS.find((d) => d.tab === 'map-post-event')!;

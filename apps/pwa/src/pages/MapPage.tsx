@@ -608,14 +608,14 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
      * A door opens the composer, asking for `kind` (or none) and for `group` (or none): A, B and D above. True when it asks
      * (D): the form then holds the kept post on its own kind, and the caller leaves the kind alone.
      */
-    function doorMeetsKeptPost(kind?: 'offer' | 'need' | 'event' | 'poll', group?: string): boolean {
+    function doorMeetsKeptPost(kind?: 'offer' | 'need' | 'event' | 'poll', group?: string, ownPin = false): boolean {
         setKindAsk(null);
         const listing = group ? null : kind === 'offer' ? 'offer' : kind === 'need' ? 'need' : null;
         keptBack(listing ? undefined : kind, group);
         const held = formKept.current;
         let asks = false;
         if (held && listing && listing !== held) { setKindAsk(listing); asks = true; }
-        else if (held && (group || (kind && kind !== held))) setKeptAside(kind === 'event' && !group);
+        else if (held && (group || (kind && kind !== held))) setKeptAside(kind === 'event' && !group && !ownPin);
         if (!formKept.current) draftTopicRef.current = null;
         return asks;
     }
@@ -2358,7 +2358,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 return;
             }
             const copy = buildEventCopy(source, identity?.publicKey);
-            doorMeetsKeptPost('event');
+            doorMeetsKeptPost('event', undefined, true); // a Copy brings its event's own place, or none
             setNewPostType('event');
             setNewPostTitle(copy.title);
             setNewPostDescription(moved ? withMovedFromLine(seriesMovedFromLine(source.eventRepeat), copy.description) : copy.description);
@@ -2430,7 +2430,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 return;
             }
             const form = eventEditForm(source);
-            doorMeetsKeptPost('event');
+            doorMeetsKeptPost('event', undefined, true); // an Edit brings its event's own place, or none
             setNewPostType('event');
             setEventIsCopy(false);
             setNewPostTitle(form.title);

@@ -3379,6 +3379,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             expect(navigate).toHaveBeenCalledWith('marketplace', 'o1');
             expect(screen.queryByTestId('map-new-post-panel'), 'the Map is gone').toBeNull();
             // Back on the Map (a new page), the composer opened by its + or by the door itself: the Need, under "Unfinished post".
+            const markersBefore = mockCreatedMarkers.length;
             await act(async () => { backToMap(); });
             await act(async () => { await new Promise(r => setTimeout(r, 30)); });
             if (!door) await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'New Post' })); });
@@ -3386,12 +3387,16 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             await act(async () => { await new Promise(r => setTimeout(r, 30)); });
             expect(within(again).getByTestId('composer-resumed')).toHaveTextContent('Unfinished post');
             expect(within(again).getByPlaceholderText('What do you need/offer?')).toHaveValue('Help moving a couch');
-            // A kept post never keeps its pin: the member drops one again.
-            await dropAPin(again);
+            // Its pin came back with it (the walk of 6 Dec 2026: it used to ask for "My location" again): no pin dropped here,
+            // and the Need goes on the spot it was first sent with, drawn on the map again as the composer opened.
+            expect(within(again).getByText('✓ Location set')).toBeInTheDocument();
+            const needAt = create.mock.calls[0][0] as any;
+            expect(mockCreatedMarkers.slice(markersBefore).some(m => m.coords[0] === needAt.lat && m.coords[1] === needAt.lng && m.opts?.className === 'custom-preview-pin'),
+                'the kept pin is drawn on the map').toBe(true);
             create.mockResolvedValueOnce({ success: true, post: { id: 'n1' } } as any);
             await act(async () => { fireEvent.click(within(again).getByRole('button', { name: 'Post Need' })); });
             await waitFor(() => expect(create).toHaveBeenCalledTimes(3));
-            expect(create.mock.calls[2][0]).toEqual(expect.objectContaining({ type: 'need', title: 'Help moving a couch', price_c: 500 }));
+            expect(create.mock.calls[2][0]).toEqual(expect.objectContaining({ type: 'need', title: 'Help moving a couch', price_c: 500, lat: needAt.lat, lng: needAt.lng }));
             await waitFor(() => expect(links).toEqual([['ft-7', 'listing', 'n1']]));
             await waitFor(() => expect(navigate).toHaveBeenCalledWith('forum-topic', 'ft-7'));
             expect(navigate).not.toHaveBeenCalledWith('marketplace', 'deals_active');
@@ -3656,7 +3661,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
          */
         describe('the kept post x every door that opens the composer', () => {
             const KEY = 'beanpool_composer_draft';
-            const base = { category: 'general', tags: [] as string[], freeTags: [] as string[], priceType: 'fixed', repeatable: false, cashAlsoNeeded: false, photos: [] as string[], focus: null, door: false };
+            const base = { category: 'general', tags: [] as string[], freeTags: [] as string[], priceType: 'fixed', repeatable: false, cashAlsoNeeded: false, photos: [] as string[], focus: null, door: false, pin: null };
             const KEPT: Record<string, KeptPost | null> = {
                 'an Offer': { ...base, type: 'offer', title: 'Spare jars', description: 'A box of them', credits: '3', topic: null },
                 'a Need': { ...base, type: 'need', title: 'Help moving a couch', description: 'Saturday morning', credits: '5', topic: null },
@@ -3905,6 +3910,85 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
                 }
             });
 
+            // Review of #3438 (the deciding review, MapPage.tsx:555): Start fresh lets the kept post's pin go with its words, as the
+            // ✕ takes the pin off and the phone's Start fresh does (new-listing resetNewPost). Each Start fresh: the resumed banner's
+            // (the Map's own +, kept a Need) and the door question's (Home's first Need, kept an Offer). The Need door's blank Offer
+            // keeps the pin (the Need door test above): there it is the member's place.
+            const KEPT_PIN = { lat: -28.554, lng: 153.503, approximate: true };
+            const previewPins = () => mockCreatedMarkers.filter((m) => m.opts?.className === 'custom-preview-pin');
+            it.each([
+                ["the resumed banner's Start fresh", DOORS[0], 'a Need', 'composer-resumed'],
+                ["the door question's Start fresh", DOORS.find((d) => d.tab === 'map-post-need')!, 'an Offer', 'composer-kind-ask'],
+            ] as const)("%s takes the kept post's pin off with it", async (_name, door, keptName, where) => {
+                vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(false) as any);
+                vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+                keepComposerPost(mockIdentity.publicKey, { ...KEPT[keptName]!, pin: KEPT_PIN });
+                const { panel } = await throughDoor(door, vi.fn());
+                // The kept post came back with its pin: in the form and drawn on the map.
+                expect(within(panel).getByText('✓ Location set')).toBeInTheDocument();
+                const drawn = previewPins().filter((m) => m.coords[0] === KEPT_PIN.lat && m.coords[1] === KEPT_PIN.lng);
+                expect(drawn.length, 'the kept pin is drawn on the map').toBeGreaterThan(0);
+                await act(async () => { fireEvent.click(within(within(panel).getByTestId(where)).getByRole('button', { name: 'Start fresh' })); });
+                expect(within(panel).queryByText('✓ Location set'), 'no pin in the form').toBeNull();
+                expect(within(panel).getAllByRole('button', { name: /Drop a pin/ }).length, 'it asks for a pin again').toBeGreaterThan(0);
+                expect(previewPins().filter((m) => !(m as any).remove.mock.calls.length), 'no preview pin left on the map').toEqual([]);
+                // What they write now is kept with no pin.
+                fireEvent.change(within(panel).getByPlaceholderText('What do you need/offer?'), { target: { value: 'Fresh words' } });
+                await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                expect(keptNow()).toEqual(expect.objectContaining({ title: 'Fresh words', pin: null }));
+                expect(within(panel).queryByText('✓ Location set')).toBeNull();
+                expect(previewPins().filter((m) => !(m as any).remove.mock.calls.length), 'none drawn again').toEqual([]);
+            });
+            // The same class: a door that leaves the kept post out of the form (A: an event, a poll, a group, the calendar) leaves
+            // its words out. A poll or a group's post leaves its pin out too (the phone's poll never inherits a pin, compose-options
+            // composeCarriesPin); an event door keeps the pin in the form and drawn, as the phone's event opens on the saved draft's
+            // pin (new-listing resolveDroppedPin) and the form's own Event tab does (review of #3438 round 2, MapPage.tsx:590).
+            // The kept post waits with its pin, and the next + brings both back. (A Copy or an Edit puts its event's own pin in.)
+            it.each(DOORS.filter((d) => (d.group || d.kind === 'event' || d.kind === 'poll') && !d.copy && !d.edit).map((d) => [d.name, d] as const))(
+                "%s x a pinned kept Offer: its words stay out; its pin goes with an event and stays out of a poll or group", async (_name, door) => {
+                    vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(false) as any);
+                    vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+                    keepComposerPost(mockIdentity.publicKey, { ...KEPT['an Offer']!, pin: KEPT_PIN });
+                    const before = keptNow();
+                    const { view, panel } = await throughDoor(door, vi.fn());
+                    expect(within(panel).queryByDisplayValue('Spare jars'), 'its words stay out').toBeNull();
+                    if (door.kind === 'event' && !door.group) {
+                        expect(within(panel).getByText('✓ Location set'), 'an event keeps the kept pin').toBeInTheDocument();
+                        expect(previewPins().some((m) => m.coords[0] === KEPT_PIN.lat && m.coords[1] === KEPT_PIN.lng && !(m as any).remove.mock.calls.length),
+                            'drawn on the map').toBe(true);
+                    } else {
+                        expect(within(panel).queryByText('✓ Location set'), 'its pin stays out').toBeNull();
+                        expect(previewPins().filter((m) => !(m as any).remove.mock.calls.length), 'no pin on the map').toEqual([]);
+                    }
+                    await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                    expect(keptNow(), 'left out: unchanged, its pin too').toEqual(before);
+                    await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Close new post' })); });
+                    await act(async () => { fireEvent.click(view.getByRole('button', { name: 'New Post' })); });
+                    const form = await view.findByTestId('map-new-post-panel');
+                    await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+                    expect(within(form).getByPlaceholderText('What do you need/offer?')).toHaveValue('Spare jars');
+                    expect(within(form).getByText('✓ Location set'), 'back with its pin').toBeInTheDocument();
+                    expect(previewPins().some((m) => m.coords[0] === KEPT_PIN.lat && m.coords[1] === KEPT_PIN.lng && !(m as any).remove.mock.calls.length),
+                        'drawn on the map again').toBe(true);
+                });
+
+            // A Copy or an Edit brings its event's own place, or none: an online event (no pin) never shows the kept post's pin.
+            it.each(DOORS.filter((d) => d.copy || d.edit).map((d) => [d.name, d] as const))(
+                '%s of an event with no place x a pinned kept Offer: no pin in the form or on the map', async (_name, door) => {
+                    vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(false) as any);
+                    vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+                    keepComposerPost(mockIdentity.publicKey, { ...KEPT['an Offer']!, pin: KEPT_PIN });
+                    const before = keptNow();
+                    const { lat, lng } = EVENT; EVENT.lat = null; EVENT.lng = null;
+                    try {
+                        const { panel } = await throughDoor(door, vi.fn());
+                        expect(within(panel).queryByText('✓ Location set'), 'no place in the form').toBeNull();
+                        expect(previewPins().filter((m) => !(m as any).remove.mock.calls.length), 'no pin left on the map').toEqual([]);
+                        await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                        expect(keptNow(), 'the kept Offer waits with its pin').toEqual(before);
+                    } finally { EVENT.lat = lat; EVENT.lng = lng; }
+                });
+
             // D for the form's own Offer and Need buttons, over a blank form a door left the kept post out of: they are doors
             // that ask for a kind. A Copy's words are the event's, not the member's: they never keep the kept post out.
             const eventDoor = DOORS.find((d) => d.tab === 'map-post-event')!;
@@ -4096,6 +4180,28 @@ describe('MapPage: a new pin starts Approximate where anyone can join', () => {
         await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Create Event' })); });
         await waitFor(() => expect(create).toHaveBeenCalledTimes(1));
         expect(create.mock.calls[0][0]).toMatchObject({ type: 'event', lat: -28.554, lng: 153.503 });
+    });
+
+    // The walk of 6 Dec 2026: a Need that came back from the kept post asked for "My location" again. The kept post keeps the
+    // pin now, as the phone's draft keeps postLat and postLng, at the precision the member chose: rounded where they left it
+    // Approximate, and never the exact spot behind it.
+    it('the post kept in this browser holds its pin at the precision the member chose, never the exact spot behind it', async () => {
+        const panel = await open(OPEN_INFO);
+        await fillNeed(panel);
+        await tapPin(panel);
+        const kept = async () => {
+            await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+            return JSON.parse(localStorage.getItem('beanpool_composer_draft')!).post;
+        };
+        const rounded = await kept();
+        expect(rounded.pin).toEqual({ lat: -28.554, lng: 153.503, approximate: true });
+        expect(JSON.stringify(rounded), 'the exact spot is nowhere in the kept post').not.toMatch(/28\.5544|153\.5026/);
+        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Use the exact spot' })); });
+        expect((await kept()).pin).toEqual({ lat: -28.5544, lng: 153.5026, approximate: false });
+        // Closed with its ✕, the pin goes from the form and from the kept post with it; the words stay kept.
+        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Close new post' })); });
+        const closed = JSON.parse(localStorage.getItem('beanpool_composer_draft')!).post;
+        expect(closed).toMatchObject({ type: 'need', title: 'A ladder for a day', pin: null });
     });
 
     it('a local node: the pin is the spot, with no new control, as before', async () => {

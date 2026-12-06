@@ -347,7 +347,10 @@ export function MyDealsModal({
 
                 {/* Tab bar */}
                 <div className="px-4 pt-4 pb-3 border-b border-nature-100 dark:border-nature-800 shrink-0 bg-nature-50/50 dark:bg-nature-900/20">
-                    <div className="flex bg-nature-100 dark:bg-nature-800 rounded-xl p-1 shadow-inner">
+                    {/* A word is never broken inside it (at 320 px with 1.3x text the tabs read "In Progr|ess", "Histor|y"):
+                        a label wraps at its spaces, each tab is at least as wide as its longest word and its count, and
+                        where even those don't fit side by side the tabs wrap onto a second row. */}
+                    <div className="flex flex-wrap gap-y-1 bg-nature-100 dark:bg-nature-800 rounded-xl p-1 shadow-inner">
                         {[
                             { id: 'pending' as const, label: t('In Progress'), badge: pendingCount },
                             { id: 'active' as const, label: t('My Posts') },
@@ -357,15 +360,15 @@ export function MyDealsModal({
                             <button
                                 key={tab.id}
                                 onClick={() => setDealsTab(tab.id)}
-                                className={`flex-1 min-w-0 flex gap-2 justify-center items-center px-1 py-2 text-sm font-bold leading-tight rounded-lg transition-all ${preview ? 'min-h-[44px] ' : ''}${
+                                className={`flex-1 flex gap-2 justify-center items-center px-1 py-2 text-sm font-bold leading-tight rounded-lg transition-all ${preview ? 'min-h-[44px] ' : ''}${
                                     dealsTab === tab.id
                                         ? 'bg-white dark:bg-nature-900 text-nature-900 dark:text-white shadow-sm'
                                         : 'text-nature-500 hover:text-nature-700 dark:text-nature-300 dark:hover:text-nature-300'
                                 }`}
                             >
-                                <span className="min-w-0 break-words text-center">{tab.label}</span>
+                                <span className="text-center">{tab.label}</span>
                                 {tab.badge && tab.badge > 0 ? (
-                                    <span className="bg-bp-danger-fill text-bp-danger-on text-[10px] font-black px-1.5 py-0.5 rounded-full shadow-sm">
+                                    <span className="shrink-0 bg-bp-danger-fill text-bp-danger-on text-[10px] font-black px-1.5 py-0.5 rounded-full shadow-sm">
                                         {tab.badge}
                                     </span>
                                 ) : null}

@@ -75,7 +75,7 @@ import { AddressSearch } from '../components/AddressSearch';
 import { NewAccountCard } from '../components/NewAccountCard';
 import { nodeRefusal, PROBATION_LIMIT, type NodeRefusal } from '../lib/node-refusal';
 import { giftSheetFor, giftThanksFor } from '../lib/gift-moment';
-import { dropComposerPost, forgetKeptTopic, keepComposerPost, keptPostHasWords, keptPostPrint, readComposerPost, type KeptPost } from '../lib/composer-draft';
+import { dropComposerPost, keepComposerPost, keptPostClosed, keptPostHasWords, keptPostPrint, readComposerPost, type KeptPost } from '../lib/composer-draft';
 import { composerVisitorNote, visitorsSeeListings } from '../lib/visitor-lobby';
 import { communityInfoOnce } from '../lib/visitor-lobby-gate';
 import { ShowOnGlobalTick, TakeQuestionsTick, showEventOnGlobal, useTakeQuestionsTick } from '../components/ShowOnGlobalRow';
@@ -310,6 +310,11 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     // "Only people I let in see the note and chat" (DESIGN-global-member-privacy-fable.md §2.2): null until the host touches
     // it, so the node's default (ticked where anyone can join in a minute) holds even when its info arrives late.
     const [eventHostLetsInChoice, setEventHostLetsIn] = useState<boolean | null>(null);
+    // The post's pin and its preview marker. Above the kept post (below), which keeps the pin with the words.
+    const [postLat, setPostLat] = useState<number | null>(null);
+    const [postLng, setPostLng] = useState<number | null>(null);
+    const [pinDropMode, setPinDropMode] = useState(false);
+    const pinDropMarkerRef = useRef<L.Marker | null>(null);
     const [postApproximate, setPostApproximate] = useState(false);
     // The spot a new pin was placed at, kept while the pin shows Approximate, so the member can still choose it.
     const exactPinRef = useRef<{ lat: number; lng: number } | null>(null);
@@ -463,9 +468,10 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     // Poll or an Event posted from the topic's draft, a refusal's close. The listing's own post reads it before it closes.
     // Declared above the openDraft effect, so on a first render with a draft this clears first and the draft's topic stays.
     // The unfinished post kept in this browser (below) carries the topic, so a Need from a topic that waits while the page is
-    // gone ("See my Offer" leaves the Map) is still linked once it posts: a composer closed lets the kept topic go too. Only a
-    // close: the page mounting shut keeps it, for the kept post read just below. And only the topic of a post the form held:
-    // a kept post a door left outside the form (`keptAside`, below) keeps its own (invariant A).
+    // gone ("See my Offer" leaves the Map) is still linked once it posts: a composer closed lets the kept topic go too, and
+    // the kept pin, as every close takes the pin off the map (the ✕). Only a close: the page mounting shut keeps them, for
+    // the kept post read just below. And only the topic and pin of a post the form held: a kept post a door left outside the
+    // form (`keptAside`, below) keeps its own (invariant A).
     const composerWasOpen = useRef(false);
     useEffect(() => {
         if (showNewPost) { composerWasOpen.current = true; return; }
@@ -479,8 +485,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         if (keptAside.current) return;
         if (asking) { setKeptAside(); return; }
         const pending = keptPending.current;
-        if (pending) keptPending.current = { ...pending, post: { ...pending.post, topic: null } };
-        if (identity?.publicKey) forgetKeptTopic(identity.publicKey);
+        if (pending) keptPending.current = { ...pending, post: { ...pending.post, topic: null, pin: null } };
+        if (identity?.publicKey) keptPostClosed(identity.publicKey);
     }, [showNewPost, identity?.publicKey]);
     // The Need door (DESIGN-credit-unlock-offer-fable.md §2.7, "What they typed is kept"; the phone's FO3 the same): the Need the
     // node refused for the gift, as typed, set aside while an Offer from the gift's ideas is written in this same composer
@@ -528,6 +534,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     // changes it; `doorArm`: a door has just put its draft in, read as the form next draws.
     const doorPrint = useRef<string | null>(null);
     const doorArm = useRef(false);
+    // A kept post's pin put back but not yet drawn on the map (the effect below putKeptIn).
+    const keptPinToDraw = useRef<KeptPost['pin']>(null);
     function putKeptIn(kept: KeptPost) {
         keptAside.current = false;
         formKept.current = kept.type;
@@ -539,17 +547,39 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         setNewPostPhotos(kept.photos); notePhotosLeftOut(0, 0); resetNewPostFocus(kept.photos, kept.focus);
         setEventIsCopy(false);
         draftTopicRef.current = kept.topic;
+        // Its pin as it was kept, at the precision the member chose; an Approximate one has no exact spot behind it any more.
+        // A kept post with no pin leaves the form's pin as it is, as before the pin was kept.
+        const pin = kept.pin;
+        keptPinToDraw.current = pin;
+        if (pin) {
+            setPostLat(pin.lat); setPostLng(pin.lng); setPostApproximate(pin.approximate);
+            exactPinRef.current = null;
+            setPinDropMode(false);
+        }
         doorPrint.current = kept.door ? keptPostPrint(kept) : null;
         setResumed(true);
     }
+    // A kept pin put back as the page mounts (before the map is drawn) or while the composer is shut (keptPinToDraw, above):
+    // drawn on the map once both are there, as a pin placed in the open composer is. Only while the form still holds that pin.
+    useEffect(() => {
+        const at = keptPinToDraw.current;
+        if (!showNewPost || !at || !mapRef.current) return;
+        keptPinToDraw.current = null;
+        if (postLat === at.lat && postLng === at.lng) placePreviewPin(at.lat, at.lng);
+    }, [showNewPost, postLat, postLng]);
     useEffect(() => {
         if (keptRead.current || !identity?.publicKey) return;
         keptRead.current = true;
         const kept = readComposerPost(identity.publicKey);
         if (kept) putKeptIn(kept);
     }, [identity?.publicKey]);
-    /** A: the kept post the form holds stays kept as it is, outside the form; the form starts blank for the door. */
-    function setKeptAside() {
+    /**
+     * A: the kept post the form holds stays kept as it is, outside the form, its pin with it; the form starts blank for the
+     * door. A post that can't carry a pin (a poll, a group's post) starts off the kept post's spot (takeKeptPinOff); an event
+     * keeps it, as the phone's event opens on the saved draft's pin (new-listing resolveDroppedPin) and the form's own Event tab
+     * does: it is still a place the member chose.
+     */
+    function setKeptAside(keepPin = false) {
         const pending = keptPending.current;
         keptPending.current = null;
         if (pending) keepComposerPost(pending.author, pending.post);
@@ -559,6 +589,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         draftTopicRef.current = null;
         setResumed(false);
         blankOverNeed();
+        if (!keepPin) takeKeptPinOff();
         setNewPostPhotoHint(null);
     }
     /**
@@ -577,22 +608,41 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
      * A door opens the composer, asking for `kind` (or none) and for `group` (or none): A, B and D above. True when it asks
      * (D): the form then holds the kept post on its own kind, and the caller leaves the kind alone.
      */
-    function doorMeetsKeptPost(kind?: 'offer' | 'need' | 'event' | 'poll', group?: string): boolean {
+    function doorMeetsKeptPost(kind?: 'offer' | 'need' | 'event' | 'poll', group?: string, ownPin = false): boolean {
         setKindAsk(null);
         const listing = group ? null : kind === 'offer' ? 'offer' : kind === 'need' ? 'need' : null;
         keptBack(listing ? undefined : kind, group);
         const held = formKept.current;
         let asks = false;
         if (held && listing && listing !== held) { setKindAsk(listing); asks = true; }
-        else if (held && (group || (kind && kind !== held))) setKeptAside();
+        else if (held && (group || (kind && kind !== held))) setKeptAside(kind === 'event' && !group && !ownPin);
         if (!formKept.current) draftTopicRef.current = null;
         return asks;
     }
     /** D: Start fresh under a door's question: the form empty on the door's kind, and only now the kept post goes. */
     function startFreshAs(kind: 'offer' | 'need') {
         setKindAsk(null);
-        letKeptPostGo(); needAsideRef.current = null; blankOverNeed(); setNewPostPhotoHint(null);
+        startFresh();
         setNewPostType(kind);
+    }
+    /**
+     * Start fresh (the resumed banner's, and under a door's question): the kept post goes and the form empties, its pin with
+     * it, as the phone's Start fresh does (new-listing resetNewPost). The Need door's blank Offer keeps the pin
+     * (blankOverNeed): there it is the member's place; here it was the kept post's.
+     */
+    function startFresh() {
+        letKeptPostGo(); needAsideRef.current = null; blankOverNeed(); setNewPostPhotoHint(null);
+        takeKeptPinOff();
+    }
+    /** The kept post's pin out of the form and off the map, as the ✕ takes a pin off; one put back but not yet drawn too. */
+    function takeKeptPinOff() {
+        keptPinToDraw.current = null;
+        setPostLat(null); setPostLng(null); setPostApproximate(false); setPinDropMode(false);
+        exactPinRef.current = null;
+        if (pinDropMarkerRef.current) {
+            pinDropMarkerRef.current.remove();
+            pinDropMarkerRef.current = null;
+        }
     }
     function openFromPlus() {
         doorMeetsKeptPost();
@@ -610,6 +660,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             freeTags: newPostFreeTags, credits: newPostCredits, priceType: newPostPriceType, repeatable: newPostRepeatable,
             cashAlsoNeeded: newPostCashAlsoNeeded, photos: newPostPhotos, focus: JSON.parse(keptFocus), door: false,
             topic: draftTopicRef.current,
+            // As it would be sent: an Approximate pin rounded, never the exact spot behind it (exactPinRef).
+            pin: postLat != null && postLng != null ? { lat: postLat, lng: postLng, approximate: postApproximate } : null,
         };
         // A kept post waiting outside the form (A) stays as it is while the form holds nothing of the member's; an Offer or a
         // Need they write there takes its place, as the one kept post.
@@ -628,7 +680,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         const timer = setTimeout(() => { keptPending.current = null; keepComposerPost(author, post); }, 300);
         return () => clearTimeout(timer);
     }, [showNewPost, identity?.publicKey, eventEdit, eventIsCopy, audienceScope, newPostType, newPostTitle, newPostDescription, newPostCategory, newPostTags,
-        newPostFreeTags, newPostCredits, newPostPriceType, newPostRepeatable, newPostCashAlsoNeeded, newPostPhotos, keptFocus]);
+        newPostFreeTags, newPostCredits, newPostPriceType, newPostRepeatable, newPostCashAlsoNeeded, newPostPhotos, keptFocus, postLat, postLng,
+        postApproximate]);
     useEffect(() => () => { const p = keptPending.current; if (p) keepComposerPost(p.author, p.post); }, []);
     /**
      * The post went up, or the member started fresh: nothing kept, nothing waiting to be written, no topic to link. A kept
@@ -679,10 +732,6 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         else alert(repeatRefusalText(e?.message) || fallback);
     }
     const [validationErrors, setValidationErrors] = useState<Set<string>>(new Set());
-    const [postLat, setPostLat] = useState<number | null>(null);
-    const [postLng, setPostLng] = useState<number | null>(null);
-    const [pinDropMode, setPinDropMode] = useState(false);
-    const pinDropMarkerRef = useRef<L.Marker | null>(null);
     const [nodeRadius, setNodeRadius] = useState<{lat: number, lng: number, radiusKm: number} | null>(null);
     // Whether the node has told us where this community is. 'unknown' when the config could not be fetched, so
     // the page never claims the location is missing when it only failed to ask.
@@ -2309,7 +2358,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 return;
             }
             const copy = buildEventCopy(source, identity?.publicKey);
-            doorMeetsKeptPost('event');
+            doorMeetsKeptPost('event', undefined, true); // a Copy brings its event's own place, or none
             setNewPostType('event');
             setNewPostTitle(copy.title);
             setNewPostDescription(moved ? withMovedFromLine(seriesMovedFromLine(source.eventRepeat), copy.description) : copy.description);
@@ -2381,7 +2430,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 return;
             }
             const form = eventEditForm(source);
-            doorMeetsKeptPost('event');
+            doorMeetsKeptPost('event', undefined, true); // an Edit brings its event's own place, or none
             setNewPostType('event');
             setEventIsCopy(false);
             setNewPostTitle(form.title);
@@ -3147,7 +3196,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 {resumed && !replaceAsk && !kindAsk && !eventEdit && !eventIsCopy && (newPostType === 'offer' || newPostType === 'need') && (
                     <div data-testid="composer-resumed" className="flex flex-wrap items-center justify-between gap-2 mb-3 px-3 py-1 rounded-xl border border-border-primary bg-bg-card min-w-0">
                         <span className="text-sm font-bold text-text-primary break-words min-w-0">{t('Unfinished post')}</span>
-                        <button type="button" onClick={() => { letKeptPostGo(); needAsideRef.current = null; blankOverNeed(); setNewPostPhotoHint(null); }}
+                        <button type="button" onClick={startFresh}
                             className="min-h-[44px] px-2 shrink-0 bg-transparent border-none cursor-pointer text-sm font-bold text-link underline">{t('Start fresh')}</button>
                     </div>
                 )}
@@ -3683,7 +3732,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                                 setPollOptions(next);
                                                 setValidationErrors(prev => { const n = new Set(prev); n.delete('options'); return n; });
                                             }}
-                                            className="flex-1 py-2.5 px-3.5 rounded-xl border border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-purple-300"
+                                            className="flex-1 min-w-0 py-2.5 px-3.5 rounded-xl border border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-purple-300"
                                         />
                                         {pollOptions.length > 2 && (
                                             <button
@@ -3786,11 +3835,12 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 ) : (
                     <>
 
-                        {/* Category */}
+                        {/* Category. px-3, not px-4: at 320 px with 1.3x text the 8 px are what "Food & Produce" needed whole. A
+                            longer name ends at the box's edge (a native select can't wrap); its open list shows every name whole. */}
                         <select
                             value={newPostCategory}
                             onChange={e => setNewPostCategory(e.target.value)}
-                            className="w-full mb-3 py-3 px-4 rounded-xl border border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[15px] focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm appearance-auto cursor-pointer"
+                            className="w-full mb-3 py-3 px-3 rounded-xl border border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[15px] focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm appearance-auto cursor-pointer"
                         >
                             {MARKETPLACE_CATEGORIES.map(c => (
                                 <option key={c.id} value={c.id}>{t('{emoji} {label}', { emoji: c.emoji, label: t(c.label) })}</option>
@@ -3812,13 +3862,17 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
 
                         {renderLocationPicker()}
 
-                        {/* Title + Credits. Each wraps: the title on its own line, then PRICE FOR ONE with its box and unit (§2.4). */}
-                        <div className={`flex gap-2 mb-3 ${eachChosen ? 'flex-wrap items-center' : ''}`}>
+                        {/* Title + Credits. Each wraps: the title on its own line, then PRICE FOR ONE with its box and unit (§2.4).
+                            Otherwise the price sits beside the title where the panel has room for both (12rem of title), and wraps
+                            under it where it hasn't: at 320 px with 1.3x text the panel is 220 px, and the title box alone, at its
+                            natural width, had pushed the price and its unit past the panel's edge, out of sight (walk of 6 Dec).
+                            min-w-0 on every box: an input's natural width never holds the row open. */}
+                        <div className={`flex flex-wrap gap-2 mb-3 ${eachChosen ? 'items-center' : ''}`}>
                             <input
                                 placeholder={t('What do you need/offer?')}
                                 value={newPostTitle}
                                 onChange={e => { setNewPostTitle(e.target.value); setValidationErrors(prev => { const n = new Set(prev); n.delete('title'); return n; }); }}
-                                className={`flex-1 ${eachChosen ? 'basis-full' : ''} py-3 px-4 rounded-xl border bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[15px] focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm transition-all ${
+                                className={`grow min-w-0 ${eachChosen ? 'basis-full' : 'basis-48'} py-3 px-4 rounded-xl border bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[15px] focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm transition-all ${
                                     validationErrors.has('title') ? 'border-red-400 bg-red-50 ring-1 ring-red-400' : 'border-nature-200 dark:border-nature-700'
                                 }`}
                             />
@@ -3828,6 +3882,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                     {upperCase(perItemLines.priceForOne())} <span className="text-bp-ink-danger">*</span>
                                 </span>
                             )}
+                            {/* The box and its unit stay together on one line, which never grows past the panel: they shrink with it. */}
+                            <div className="flex gap-2 min-w-0 max-w-full">
                             {/* Text, not type="number": a number box reads "12,5" by the browser's language, not the member's (#2202). */}
                             <input
                                 placeholder={t('B', undefined, 'the Beans sign')}
@@ -3837,7 +3893,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                 aria-label={eachChosen ? perItemLines.priceForOne() : undefined}
                                 value={newPostCredits}
                                 onChange={e => { setNewPostCredits(e.target.value); setValidationErrors(prev => { const n = new Set(prev); n.delete('credits'); return n; }); }}
-                                className={`w-20 py-3 px-2 rounded-xl border bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[15px] focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm text-center font-bold tracking-tight transition-all ${
+                                className={`w-20 min-w-0 py-3 px-2 rounded-xl border bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[15px] focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm text-center font-bold tracking-tight transition-all ${
                                     validationErrors.has('credits') ? 'border-red-400 bg-red-50 ring-1 ring-red-400' : 'border-nature-200 dark:border-nature-700'
                                 }`}
                             />
@@ -3861,7 +3917,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                     setItemRefusal(null);
                                     setNewPostPriceType(next);
                                 }}
-                                className="w-24 py-3 px-2 rounded-xl border bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[14px] font-semibold focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm transition-all border-nature-200 dark:border-nature-700 cursor-pointer appearance-auto"
+                                className="w-24 min-w-0 py-3 px-2 rounded-xl border bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[14px] font-semibold focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm transition-all border-nature-200 dark:border-nature-700 cursor-pointer appearance-auto"
                             >
                                 <option value="fixed">{t('Total', undefined, 'a price for the whole job')}</option>
                                 {postUnits.includes('each') && <option value="each">{perItemLines.unitEach()}</option>}
@@ -3872,6 +3928,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                 {postUnits.includes('yearly') && <option value="yearly">{t('/ Yr', undefined, 'price per year')}</option>}
                                 {postUnits.includes('per_kg') && <option value="per_kg">{t('/ kg', undefined, 'price per kilo')}</option>}
                             </select>
+                            </div>
                             </>)}
                         </div>
 

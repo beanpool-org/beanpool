@@ -616,8 +616,23 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     /** D: Start fresh under a door's question: the form empty on the door's kind, and only now the kept post goes. */
     function startFreshAs(kind: 'offer' | 'need') {
         setKindAsk(null);
-        letKeptPostGo(); needAsideRef.current = null; blankOverNeed(); setNewPostPhotoHint(null);
+        startFresh();
         setNewPostType(kind);
+    }
+    /**
+     * Start fresh (the resumed banner's, and under a door's question): the kept post goes and the form empties, its pin with
+     * it, as the ✕ takes it off and the phone's Start fresh does (new-listing resetNewPost). The Need door's blank Offer keeps
+     * the pin (blankOverNeed): there it is the member's place; here it was the kept post's.
+     */
+    function startFresh() {
+        letKeptPostGo(); needAsideRef.current = null; blankOverNeed(); setNewPostPhotoHint(null);
+        keptPinToDraw.current = null;
+        setPostLat(null); setPostLng(null); setPostApproximate(false); setPinDropMode(false);
+        exactPinRef.current = null;
+        if (pinDropMarkerRef.current) {
+            pinDropMarkerRef.current.remove();
+            pinDropMarkerRef.current = null;
+        }
     }
     function openFromPlus() {
         doorMeetsKeptPost();
@@ -3171,7 +3186,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 {resumed && !replaceAsk && !kindAsk && !eventEdit && !eventIsCopy && (newPostType === 'offer' || newPostType === 'need') && (
                     <div data-testid="composer-resumed" className="flex flex-wrap items-center justify-between gap-2 mb-3 px-3 py-1 rounded-xl border border-border-primary bg-bg-card min-w-0">
                         <span className="text-sm font-bold text-text-primary break-words min-w-0">{t('Unfinished post')}</span>
-                        <button type="button" onClick={() => { letKeptPostGo(); needAsideRef.current = null; blankOverNeed(); setNewPostPhotoHint(null); }}
+                        <button type="button" onClick={startFresh}
                             className="min-h-[44px] px-2 shrink-0 bg-transparent border-none cursor-pointer text-sm font-bold text-link underline">{t('Start fresh')}</button>
                     </div>
                 )}

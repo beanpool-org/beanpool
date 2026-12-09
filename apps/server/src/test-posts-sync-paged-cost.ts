@@ -16,8 +16,8 @@
  *      field), and each page's key is its last row's;
  *   2. no statement of a page sorts full rows: none that selects the trade counts uses a temporary B-tree for its order;
  *   3. a page costs about the read an older phone makes (its first 200, newest first, on the index), never the listings
- *      below it. Counted: the whole pull reads only its own rows in full, one statement a page, and runs at most twice
- *      the statements of that read a page. Timed in CPU, each page back to back with that read: page 1 at most twice
+ *      below it. Counted: the whole pull reads in full at most a page of rows a page, in at most one statement a page,
+ *      and runs at most twice the statements of that read a page. Timed in CPU, each page back to back with that read: page 1 at most twice
  *      it (median of 7 pairs), and the whole pull at most twice it for each of its pages (the sums of its pairs).
  * The times are printed for the PR.
  *
@@ -253,13 +253,14 @@ async function main() {
 
     // ── 3. What a page costs, against the read an older phone makes ──
     // Counted: check 1's watched pull of carol's whole read with events, against that read once, watched. This holds the
-    // shape of a page's work (no statement per row a page has and the older read hasn't, no rows read in full beyond the
-    // page's own); the sort of every listing below the key that made a pull O(N²) is 2's, and the time's below.
+    // shape of a page's work, with no clock: no statement a page runs per row that the older read doesn't, and no rows
+    // read in full beyond a page's. It can't see the O(N²) sort (one statement of 200 rows a page, as now): 2 and the
+    // times below catch that.
     const older = watched();
     getPostsEngine(older.on as any, syncFilter(carol, true, undefined));
     const { count, pages: pulledPages, rows: pulledRows } = counted!;
-    assert(count.fullRows <= PAGE * pulledPages && count.statements <= 2 * older.count.statements * pulledPages,
-        `counted: the whole pull reads in full only its own rows (${count.fullRows} rows in ${count.fullReads} statements over ${pulledPages} pages, `
+    assert(count.fullRows <= PAGE * pulledPages && count.fullReads <= pulledPages && count.statements <= 2 * older.count.statements * pulledPages,
+        `counted: the whole pull reads in full at most a page of rows a page, in at most one statement a page (${count.fullRows} rows in ${count.fullReads} statements over ${pulledPages} pages, `
         + `${pulledRows} sent), and runs at most twice the older phone's read's statements a page (${Math.round(count.statements / pulledPages)} a page against ${older.count.statements})`);
 
     // Timed: in CPU, each page back to back with the older phone's read, the first of the two alternating, so a burst

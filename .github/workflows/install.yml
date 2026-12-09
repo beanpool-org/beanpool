@@ -1,0 +1,90 @@
+name: Install on a fresh server
+
+# install/setup.sh and install/docker-compose.yml, run for real: a machine with Docker taken off it (as a newly rented server
+# is) and one that has Docker, on Intel/AMD and ARM. Only when those files change, or by hand.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - install/**
+      - .github/workflows/install.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  install:
+    name: ${{ matrix.docker }} Docker, ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+        docker: [without, with]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Take Docker off, as on a new server
+        if: matrix.docker == 'without'
+        run: |
+          sudo systemctl stop docker.socket docker.service containerd.service || true
+          dpkg-query -W -f '${Package}\n' | grep -E '^(docker|containerd|moby)' | xargs -r sudo apt-get purge -y -qq
+          sudo rm -rf /etc/docker /var/lib/docker /usr/local/lib/docker /usr/libexec/docker /usr/lib/docker "$HOME/.docker"
+          hash -r
+          if command -v docker; then echo "Docker is still here"; exit 1; fi
+
+      # The test community asks nobody anything: not listed, no update checks. That .env also proves one reaches the server.
+      - name: Set up, as a host's startup script runs it
+        run: |
+          bash scripts/ci/drop-microsoft-apt-source.sh
+          sudo mkdir -p /opt/beanpool
+          printf '%s\n' DIRECTORY_UNLISTED=1 DISABLE_UPDATE_CHECK=true DISABLE_APP_STORE_CHECK=true DISABLE_APK_UPDATE_CHECK=true BEANPOOL_PORTS_ON_LOOPBACK=yes | sudo tee /opt/beanpool/.env >/dev/null
+          sudo swapoff -a && sudo rm -f /swapfile
+          printf 'MemTotal: 980000 kB\nSwapTotal: 0 kB\n' > /tmp/small-server
+          # No HOME and almost no environment, and the script on stdin, as cloud-init and curl | bash give it.
+          sudo env -i PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+            BEANPOOL_COMPOSE_URL="file://$PWD/install/docker-compose.yml" BEANPOOL_MEMINFO=/tmp/small-server \
+            bash < install/setup.sh | tee /tmp/setup.log
+
+      - name: The community runs and can be claimed
+        run: |
+          set -x
+          grep -F 'docker exec -it beanpool-node beanpool claim --ip' /tmp/setup.log
+          if grep -E 'claim-[0-9a-f]{4}-' /tmp/setup.log; then echo "the claim code is in the log"; exit 1; fi
+          sudo swapon --show=NAME --noheadings | grep -x /swapfile
+          grep -c '^/swapfile ' /etc/fstab
+          sudo test -f /opt/beanpool/data/state.db
+          test "$(sudo docker exec beanpool-node printenv DIRECTORY_UNLISTED)" = 1
+          test -z "$(sudo docker exec beanpool-node printenv BEANPOOL_PORTS_ON_LOOPBACK)"
+          curl -fsSk --retry 10 --retry-all-errors https://127.0.0.1/api/version
+          curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1/
+          # Claimable: the command finds the code and makes the QR. Its output holds the code, so it is not printed.
+          sudo docker exec beanpool-node beanpool claim --no-name > /tmp/claim.txt </dev/null
+          grep -qE 'claim-[0-9a-f]{4}-' /tmp/claim.txt
+
+      - name: Docker live-restore is on
+        if: matrix.docker == 'without'
+        run: test "$(sudo docker info --format '{{.LiveRestoreEnabled}}')" = true
+
+      - name: A second run changes nothing, and a restart keeps the community
+        run: |
+          set -x
+          before=$(sudo sha256sum /opt/beanpool/data/community.key)
+          id=$(sudo docker inspect -f '{{.Id}}' beanpool-node)
+          sudo bash install/setup.sh | grep 'already has a community'
+          test "$(sudo docker inspect -f '{{.Id}}' beanpool-node)" = "$id"
+          (cd /opt/beanpool && sudo docker compose restart)
+          curl -fsSk --retry 20 --retry-delay 2 --retry-all-errors https://127.0.0.1/api/version
+          test "$(sudo sha256sum /opt/beanpool/data/community.key)" = "$before"
+
+      - name: The server's log, if something failed
+        if: failure()
+        run: sudo docker logs --tail 80 beanpool-node

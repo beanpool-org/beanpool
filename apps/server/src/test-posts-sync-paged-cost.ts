@@ -15,9 +15,17 @@
  *      the engine's unpaged read of the same filter sorted in PAGE_ORDER and cut into 200s, row for row (each row's every
  *      field), and each page's key is its last row's;
  *   2. no statement of a page sorts full rows: none that selects the trade counts uses a temporary B-tree for its order;
- *   3. page 1 costs at most twice the read an older phone makes (its first 200, newest first, on the index), and the
- *      whole pull at most twice that read for each of its pages. Medians of interleaved reads, measured in the same run.
+ *   3. a page costs about the read an older phone makes (its first 200, newest first, on the index), never the listings
+ *      below it. Counted: the whole pull reads only its own rows in full, one statement a page, and runs at most twice
+ *      the statements of that read a page. Timed in CPU, each page back to back with that read: page 1 at most twice
+ *      it (median of 7 pairs), and the whole pull at most twice it for each of its pages (the sums of its pairs).
  * The times are printed for the PR.
+ *
+ * Why CPU in pairs (3 and 10 Dec 2026, the full nightly on a Mac at load ~20, and 29 Oct): the whole pull was timed on the
+ * wall clock as a sum of 49 single pages against twice the MEDIAN of the older read, timed once before it. A median drops
+ * a burst; a sum keeps every one. On 3 Dec the older read's median was 101 ms, page 1's 104 ms and the pull's median page
+ * 108 ms, but a few pages waited for a core (the worst 1,527 ms), so the pull summed 16,658 ms against a bound of 9,894. CPU
+ * time leaves out the wait, and a page timed beside the read it is held to meets the same machine.
  *
  * Run: BEANPOOL_DATA_DIR=$(mktemp -d) pnpm exec tsx src/test-posts-sync-paged-cost.ts
  */
@@ -124,21 +132,63 @@ function syncFilter(reader: string, types: boolean, since: string | undefined): 
     return { sync: true, limit: PAGE, viewerPubkey: reader, ...(types ? { types: TYPES } : { excludeEvents: true }), ...(since ? { updatedAfter: since } : {}) };
 }
 
-/** Every page of a paged read, with each page's key, and the ms each page took. */
+/** Every page of a paged read, with each page's key. */
 function pagedRead(filter: PostFilter, on = db as any) {
-    const pages: Array<{ rows: MarketplacePost[]; next: string | null; ms: number }> = [];
+    const pages: Array<{ rows: MarketplacePost[]; next: string | null }> = [];
     let after: string | null = null;
     do {
         const page: SyncPage = { after, next: null };
-        const t0 = performance.now();
         const rows = getPostsEngine(on, { ...filter, syncPage: page });
-        pages.push({ rows, next: page.next, ms: performance.now() - t0 });
+        pages.push({ rows, next: page.next });
         after = page.next;
     } while (after && pages.length < 200);
     return pages;
 }
 
+/**
+ * `db` watched: its `prepare` replaced, so the engine prepares every statement through it and keeps none (statements.ts),
+ * counting the statements a read runs and, of those that read a listing in full (the ones that select its author's trade
+ * counts, POST_ROW_SELECT), how many ran and how many rows they read. Counts only: a watched handle compiles every
+ * statement afresh, so nothing is timed through it.
+ */
+function watched() {
+    const count = { statements: 0, fullReads: 0, fullRows: 0 };
+    const on = {
+        prepare(sql: string) {
+            const stmt = db.prepare(sql);
+            const full = sql.includes('author_trade_count');
+            return new Proxy(stmt, {
+                get(target, prop) {
+                    const v = (target as any)[prop];
+                    if (prop === 'all' || prop === 'get' || prop === 'run') {
+                        return (...args: unknown[]) => {
+                            const out = v.apply(target, args);
+                            count.statements++;
+                            if (full) { count.fullReads++; count.fullRows += Array.isArray(out) ? out.length : out ? 1 : 0; }
+                            return out;
+                        };
+                    }
+                    return typeof v === 'function' ? v.bind(target) : v;
+                },
+            });
+        },
+    };
+    return { on, count };
+}
+
+/**
+ * The CPU `read` takes (user and system, ms) and its wall time. CPU is its time on a core, not its time waiting for one,
+ * which is most of what a busy machine adds to the wall clock.
+ */
+function timed(read: () => unknown): { cpu: number; wall: number } {
+    const c0 = process.cpuUsage(), t0 = performance.now();
+    read();
+    const wall = performance.now() - t0, c = process.cpuUsage(c0);
+    return { cpu: (c.user + c.system) / 1000, wall };
+}
+
 const median = (xs: number[]) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
+const sum = (xs: number[]) => xs.reduce((n, x) => n + x, 0);
 
 async function main() {
     console.log('What a phone\'s posts sync read paged by key costs the node...\n');
@@ -157,11 +207,15 @@ async function main() {
         ['bob, whole, with events', syncFilter(bob, true, undefined)],
         ['carol, delta of the newest 450 and more, with events', syncFilter(carol, true, deltaFrom)],
     ];
+    // The first case's pull is read watched, and its counts held in 3.
+    let counted: { count: ReturnType<typeof watched>['count']; pages: number; rows: number } | null = null;
     for (const [name, filter] of cases) {
         const all = getPostsEngine(db as any, { ...filter, limit: undefined });
         const ordered = all.map(p => p.id).sort(pageOrder);
         const full = new Map(all.map(p => [p.id, JSON.stringify(p)]));
-        const pages = pagedRead(filter);
+        const watch = counted ? null : watched();
+        const pages = pagedRead(filter, watch?.on ?? db);
+        if (watch) counted = { count: watch.count, pages: pages.length, rows: pages.reduce((n, p) => n + p.rows.length, 0) };
         let rowsDiffer = 0, keysDiffer = 0;
         pages.forEach((page, i) => {
             const want = ordered.slice(i * PAGE, (i + 1) * PAGE);
@@ -198,25 +252,46 @@ async function main() {
         `pages 1 and 2: no statement that selects the trade counts sorts with a temporary B-tree (${fullSorts.length} do)`);
 
     // ── 3. What a page costs, against the read an older phone makes ──
-    const legacy: number[] = [], paged: number[] = [];
-    for (let round = 0; round < 7; round++) {
-        let t = performance.now();
-        getPostsEngine(db as any, syncFilter(carol, true, undefined));
-        legacy.push(performance.now() - t);
-        t = performance.now();
-        getPostsEngine(db as any, { ...syncFilter(carol, true, undefined), syncPage: { after: null, next: null } });
-        paged.push(performance.now() - t);
-    }
-    const legacyMs = median(legacy), page1Ms = median(paged);
-    const pull = pagedRead(syncFilter(carol, true, undefined));
-    const pullMs = pull.reduce((n, p) => n + p.ms, 0);
-    const worstMs = Math.max(...pull.map(p => p.ms));
-    console.log(`\n  the older phone's read (first 200, newest first): median ${legacyMs.toFixed(1)} ms`);
-    console.log(`  page 1 paged by key:                              median ${page1Ms.toFixed(1)} ms`);
-    console.log(`  the whole pull paged by key: ${pull.length} pages, ${Math.round(pullMs)} ms in all, median page ${median(pull.map(p => p.ms)).toFixed(1)} ms, worst ${worstMs.toFixed(1)} ms\n`);
-    assert(page1Ms <= 2 * legacyMs, `page 1 costs at most twice the older phone's read (${page1Ms.toFixed(1)} ms against ${legacyMs.toFixed(1)} ms)`);
-    assert(pullMs <= 2 * legacyMs * pull.length,
-        `the whole pull costs at most twice that read a page (${Math.round(pullMs)} ms over ${pull.length} pages, bound ${Math.round(2 * legacyMs * pull.length)} ms)`);
+    // Counted: check 1's watched pull of carol's whole read with events, against that read once, watched. This holds the
+    // shape of a page's work (no statement per row a page has and the older read hasn't, no rows read in full beyond the
+    // page's own); the sort of every listing below the key that made a pull O(N²) is 2's, and the time's below.
+    const older = watched();
+    getPostsEngine(older.on as any, syncFilter(carol, true, undefined));
+    const { count, pages: pulledPages, rows: pulledRows } = counted!;
+    assert(count.fullRows <= PAGE * pulledPages && count.statements <= 2 * older.count.statements * pulledPages,
+        `counted: the whole pull reads in full only its own rows (${count.fullRows} rows in ${count.fullReads} statements over ${pulledPages} pages, `
+        + `${pulledRows} sent), and runs at most twice the older phone's read's statements a page (${Math.round(count.statements / pulledPages)} a page against ${older.count.statements})`);
+
+    // Timed: in CPU, each page back to back with the older phone's read, the first of the two alternating, so a burst
+    // of the machine's meets both and neither is always the warmer.
+    const olderRead = () => getPostsEngine(db as any, syncFilter(carol, true, undefined));
+    const pair = (i: number, page: SyncPage) => {
+        const read = () => getPostsEngine(db as any, { ...syncFilter(carol, true, undefined), syncPage: page });
+        if (i % 2 === 0) {
+            const o = timed(olderRead);
+            return { older: o, page: timed(read) };
+        }
+        const p = timed(read);
+        return { older: timed(olderRead), page: p };
+    };
+    const firsts = Array.from({ length: 7 }, (_, i) => pair(i, { after: null, next: null }));
+    const page1Ratio = median(firsts.map(p => p.page.cpu / p.older.cpu));
+    const pull: Array<ReturnType<typeof pair>> = [];
+    let after: string | null = null;
+    do {
+        const page: SyncPage = { after, next: null };
+        pull.push(pair(pull.length, page));
+        after = page.next;
+    } while (after && pull.length < 200);
+    const pullCpu = sum(pull.map(p => p.page.cpu)), besideCpu = sum(pull.map(p => p.older.cpu));
+    const pullWall = sum(pull.map(p => p.page.wall)), besideWall = sum(pull.map(p => p.older.wall));
+    console.log(`\n  the older phone's read (first 200, newest first): median ${median(firsts.map(p => p.older.cpu)).toFixed(1)} ms CPU, ${median(firsts.map(p => p.older.wall)).toFixed(1)} ms wall`);
+    console.log(`  page 1 paged by key:                              median ${median(firsts.map(p => p.page.cpu)).toFixed(1)} ms CPU, ${median(firsts.map(p => p.page.wall)).toFixed(1)} ms wall; median of 7 pairs ${page1Ratio.toFixed(2)} of that read in CPU`);
+    console.log(`  the whole pull paged by key: ${pull.length} pages, ${Math.round(pullCpu)} ms CPU against ${Math.round(besideCpu)} for the older read beside each page (${(pullCpu / besideCpu).toFixed(2)});`
+        + ` wall ${Math.round(pullWall)} against ${Math.round(besideWall)}; median page ${median(pull.map(p => p.page.cpu)).toFixed(1)} ms CPU, worst ${Math.max(...pull.map(p => p.page.cpu)).toFixed(1)} ms CPU, ${Math.max(...pull.map(p => p.page.wall)).toFixed(1)} ms wall\n`);
+    assert(page1Ratio <= 2, `page 1 costs at most twice the older phone's read (median of 7 pairs ${page1Ratio.toFixed(2)} in CPU)`);
+    assert(pullCpu <= 2 * besideCpu,
+        `the whole pull costs at most twice that read a page (${Math.round(pullCpu)} ms CPU over ${pull.length} pages, bound ${Math.round(2 * besideCpu)} ms: twice the older read beside each page)`);
 
     console.log(`\n${passed}/${run} checks passed.`);
     if (passed !== run) throw new Error(`${run - passed} check(s) failed`);

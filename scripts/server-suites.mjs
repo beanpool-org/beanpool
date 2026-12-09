@@ -919,8 +919,8 @@ export const SERIAL = {
     // Times each read against the version before it in the same process and fails past 2x: a neighbour's burst of CPU
     // during one of the pair and not the other is a failure that says nothing about the code.
     'test-distance-search-perf': 'relative timings, 2x slack',
-    // Times a sync page paged by key against the read an older phone makes, in the same process, and fails past 2x.
-    'test-posts-sync-paged-cost': 'relative timings, 2x slack',
+    // Times each sync page paged by key in CPU, back to back with the read an older phone makes, and fails past 2x.
+    'test-posts-sync-paged-cost': 'relative CPU timings in pairs, 2x slack',
     // Times adding a source to a full map against adding one with room (5x slack), the #944 regression it guards.
     'test-password-brake-fairness': 'relative timings, 5x slack',
     // Waits a fixed 100-150 ms for each pong (or its absence) on a live socket; a loaded machine answers later.

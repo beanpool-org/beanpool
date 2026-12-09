@@ -146,29 +146,62 @@ const codeOf = (n: Node) => fs.readFileSync(path.join(n.dir, 'claim-code.txt'), 
 const qrOf = async (link: string) => QRCode.toString(link, { type: 'terminal', small: true });
 const pause = (ms: number) => new Promise(r => setTimeout(r, ms));
 
-/** In its own process: two takes of the hand-off file in `dir`, what they gave, what they logged and what is left. */
+/**
+ * In its own process: two takes of the hand-off file in `dir`, what they gave, what they logged and what is left.
+ * '@@ready' first, once node and tsx have loaded it: the parent's deadline is for the take, never for the start.
+ */
 async function takeChild(): Promise<void> {
     const dir = process.argv[process.argv.indexOf('--take') + 1];
     const { takeAddressRequestFile } = await import('./address-request.js');
     const warns: string[] = [];
     console.warn = (...a: unknown[]) => { warns.push(a.join(' ')); };
+    // Handed to the pipe before the take starts (the write's callback), so a take that blocks this process is still seen
+    // to have started. The answer likewise, before the exit: process.exit drops a pipe write still pending.
+    await new Promise<void>(r => process.stdout.write('@@ready\n', () => r()));
     const first = takeAddressRequestFile(dir);
     const second = takeAddressRequestFile(dir);
-    process.stdout.write('@@ ' + JSON.stringify({ first, second, warns, left: fs.readdirSync(dir) }) + '\n');
-    process.exit(0);
+    process.stdout.write('@@ ' + JSON.stringify({ first, second, warns, left: fs.readdirSync(dir) }) + '\n', () => process.exit(0));
 }
 
-/** 'hung' when the take did not come back within 5 s (a read that blocks the node's loop). */
+/**
+ * The start, spawn to '@@ready': node, tsx and this file loading. Measured about 0.3 s at load ~11 (the first take of a run
+ * ~0.5 s: the runner gives each run a new TMPDIR, so tsx's cache starts empty), and past 5 s in busy nightly full runs (load
+ * ~20 to ~50), where a 5 s deadline from the spawn called a directory, a 50 KB file and a small regular file "hung", though
+ * no take of those can block. The start is not what this checks: this bound is only there so a run never waits for ever.
+ */
+const TAKE_START_MS = 120_000;
+/** The take itself, '@@ready' to the answer: a few file calls on a file of a few bytes, about 1 ms. A read that blocks never answers. */
+const TAKE_MS = 10_000;
+const takeStarts: number[] = [];
+
+/**
+ * 'hung' when the take did not answer within TAKE_MS of the child's '@@ready' (a read that blocks the node's loop); 'not
+ * started' when it never said '@@ready'; 'exited … without an answer' when it ended by itself without one.
+ */
 function take(dir: string): Promise<any> {
     return new Promise((resolve) => {
+        const t0 = Date.now();
         const p = spawn(process.execPath, [...process.execArgv, SCRIPT, '--take', dir], { stdio: ['ignore', 'pipe', 'pipe'] });
-        let out = '';
-        p.stdout!.on('data', d => { out += d; });
-        const guard = setTimeout(() => p.kill('SIGKILL'), 5000);
-        p.on('exit', () => {
+        let out = '', err = '', ready = false;
+        const kill = () => p.kill('SIGKILL');
+        let guard = setTimeout(kill, TAKE_START_MS);
+        p.stdout!.on('data', d => {
+            out += d;
+            if (!ready && out.includes('@@ready\n')) {
+                ready = true;
+                takeStarts.push(Date.now() - t0);
+                clearTimeout(guard);
+                guard = setTimeout(kill, TAKE_MS);
+            }
+        });
+        p.stderr!.on('data', d => { err += d; });
+        // 'close', not 'exit': after the pipes are read to their end, so an answer is never judged before it is read.
+        p.on('close', (code, signal) => {
             clearTimeout(guard);
             const line = out.split('\n').find(l => l.startsWith('@@ '));
-            resolve(line ? JSON.parse(line.slice(3)) : 'hung');
+            if (line) return resolve(JSON.parse(line.slice(3)));
+            if (signal === 'SIGKILL') return resolve(ready ? 'hung' : `not started within ${TAKE_START_MS / 1000} s`);
+            resolve(`exited (${code ?? signal}) without an answer: ${err.trim().split('\n').pop() ?? ''}`.slice(0, 300));
         });
     });
 }
@@ -182,8 +215,9 @@ async function main(): Promise<void> {
         const takes = path.join(process.env.BEANPOOL_DATA_DIR!, 'takes');
         const fresh = (name: string) => { const d = path.join(takes, name); fs.mkdirSync(d, { recursive: true }); return d; };
         const at = (d: string) => path.join(d, 'address-request.json');
-        const asideOnce = (r: any) => r !== 'hung' && r.first === null && r.second === null && !r.left.includes('address-request.json') && r.warns.length === 1;
-        const show = (r: any) => r === 'hung' ? 'hung' : JSON.stringify({ first: r.first, warns: r.warns, left: r.left }).slice(0, 300);
+        // A string is a take that gave no answer (take): hung, not started, or exited without one.
+        const asideOnce = (r: any) => typeof r !== 'string' && r.first === null && r.second === null && !r.left.includes('address-request.json') && r.warns.length === 1;
+        const show = (r: any) => typeof r === 'string' ? r : JSON.stringify({ first: r.first, warns: r.warns, left: r.left }).slice(0, 300);
         let d = fresh('fifo');
         execFileSync('mkfifo', [at(d)]);
         let r = await take(d);
@@ -208,11 +242,13 @@ async function main(): Promise<void> {
         d = fresh('good');
         fs.writeFileSync(at(d), JSON.stringify({ name: 'good-name', contact: 'ops@example.org\u0007\u001b[2J\n' + 'y'.repeat(300), at: 5 }));
         r = await take(d);
-        const contact = r === 'hung' ? '' : String(r.first?.contact ?? '');
-        check(r !== 'hung' && r.first?.name === 'good-name' && r.second === null && r.warns.length === 0 && !r.left.includes('address-request.json'),
+        const contact = typeof r === 'string' ? '' : String(r.first?.contact ?? '');
+        check(typeof r !== 'string' && r.first?.name === 'good-name' && r.second === null && r.warns.length === 0 && !r.left.includes('address-request.json'),
             `a small regular file is taken and removed (${show(r)})`);
         check(contact.startsWith('ops@example.org[2J y') && ![...contact].some(ch => ch.charCodeAt(0) < 0x20 || ch.charCodeAt(0) === 0x7f) && [...contact].length <= 254,
-            `its contact is cleaned: no control characters, at most 254 (${JSON.stringify(contact.slice(0, 30))}…, ${[...contact].length})`);
+            `its contact is cleaned: no control characters, at most 254 (${typeof r === 'string' ? `no take to read: ${r}` : `${JSON.stringify(contact.slice(0, 30))}…, ${[...contact].length}`})`);
+        // Not counted: how long each take child took to load, the time a busy machine stretches (TAKE_START_MS).
+        console.log(`  - the take children loaded in ${takeStarts.join(', ')} ms (spawn to '@@ready'; the ${TAKE_MS / 1000} s deadline starts after)`);
 
         console.log('\n1–5. A node with the registrar up');
         const a = await startNode('a', { REGISTRAR_URL: regUrl });

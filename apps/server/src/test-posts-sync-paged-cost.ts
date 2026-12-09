@@ -213,7 +213,7 @@ async function main() {
         const all = getPostsEngine(db as any, { ...filter, limit: undefined });
         const ordered = all.map(p => p.id).sort(pageOrder);
         const full = new Map(all.map(p => [p.id, JSON.stringify(p)]));
-        const watch = counted ? null : watched();
+        const watch: ReturnType<typeof watched> | null = counted ? null : watched();
         const pages = pagedRead(filter, watch?.on ?? db);
         if (watch) counted = { count: watch.count, pages: pages.length, rows: pages.reduce((n, p) => n + p.rows.length, 0) };
         let rowsDiffer = 0, keysDiffer = 0;

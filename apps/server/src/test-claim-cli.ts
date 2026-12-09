@@ -164,10 +164,10 @@ async function takeChild(): Promise<void> {
 }
 
 /**
- * The start, spawn to '@@ready': node, tsx and this file loading. Measured about 0.3 s at load ~11 (the first take of a run
- * ~0.5 s: the runner gives each run a new TMPDIR, so tsx's cache starts empty), and past 5 s in busy nightly full runs (load
- * ~20 to ~50), where a 5 s deadline from the spawn called a directory, a 50 KB file and a small regular file "hung", though
- * no take of those can block. The start is not what this checks: this bound is only there so a run never waits for ever.
+ * The start, spawn to '@@ready': node, tsx and this file loading. Measured 0.26 to 0.98 s at load ~11 to ~18 (10 Dec), and
+ * past 5 s in busy nightly full runs (load ~20 to ~50), where a 5 s deadline from the spawn called a directory, a 50 KB file
+ * and a small regular file "hung", though no take of those can block: the start was the one cost they shared.
+ * The start is not what this checks: this bound is only there so a run never waits for ever.
  */
 const TAKE_START_MS = 120_000;
 /** The take itself, '@@ready' to the answer: a few file calls on a file of a few bytes, about 1 ms. A read that blocks never answers. */

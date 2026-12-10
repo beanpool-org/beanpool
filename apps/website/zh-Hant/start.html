@@ -232,6 +232,10 @@ docker compose exec beanpool-node beanpool claim</code>
             </div>
         </div>
 
+        <h3 class="run-node-sub" id="hostinger">或者，在租用的伺服器上：一鍵完成</h3>
+        <p>Hostinger 可以替你把伺服器準備好。這個按鈕會開啟它的 Docker 主機頁面，並已選好 BeanPool：選擇一個方案，建立帳戶並付款。它的最低價格需要預付兩年。伺服器運行後，在 Hostinger 面板中開啟它的終端機，把範例中的位址換成伺服器的 IP 位址，然後執行： <code>docker exec -it beanpool-node beanpool claim --ip 203.0.113.7</code></p>
+        <p class="run-node-host"><a href="https://www.hostinger.com/docker-hosting?compose_url=https://raw.githubusercontent.com/beanpool-org/beanpool/main/install/docker-compose.yml" class="btn btn-primary" target="_blank" rel="noopener">在 Hostinger 上部署</a></p>
+
         <h3 class="run-node-sub">最後一行：beanpool claim</h3>
         <ol class="run-node-steps">
             <li><strong>代碼與 QR 碼。</strong>畫面會顯示一次性認領代碼、QR 碼，以及編號列出的後續步驟。首先，在將擁有這個社群的手機上，從 <a href="https://play.google.com/store/apps/details?id=org.beanpool.pillar&amp;hl=zh-Hant" target="_blank" rel="noopener">Google Play</a> 或 <a href="https://apps.apple.com/au/app/bean-pool/id6761870086" target="_blank" rel="noopener">App Store</a> 安裝 BeanPool。接著使用手機鏡頭掃描 QR 碼，或開啟 BeanPool，在第一個畫面上點擊<strong>更多加入方式 ›</strong>，再點擊<strong>認領你安裝的伺服器</strong>（若手機上已有帳號：點擊頂端的豆子圖示，再點擊<strong>設定新社群伺服器</strong>）。認領只能在手機 App 中進行。認領會在這支手機上建立你的 BeanPool 帳號，不需要邀請，也不需要 BeanPool 專案提供任何東西：輸入你的名字，點擊<strong>認領並成為所有者</strong>，並抄下畫面顯示的 12 個助記詞。已有帳號的手機會以該帳號認領。該手機即成為所有者。</li>

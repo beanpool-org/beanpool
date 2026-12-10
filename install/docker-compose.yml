@@ -1,0 +1,40 @@
+# BeanPool on a rented server, from one file: what the "Deploy on Hostinger" button opens, and what install/setup.sh fetches.
+#
+# The repository's own docker-compose.yml needs a git clone beside it and a Docker network made first
+# (`docker network create beanpool-shared`), so a host that is handed only the one file cannot start it. This one needs
+# nothing made first: it starts on a fresh server with Docker. One community, one server.
+#
+# Then, in the server's terminal, with the server's own IP address (it shows the QR code your phone claims the community with):
+#     docker exec -it beanpool-node beanpool claim --ip 203.0.113.7
+#
+# Your own settings go in a file named .env beside this one, as the operator manual says; every line of it reaches the
+# server. Everything the community keeps is in the data folder beside this file: back that folder up.
+# scripts/install-files.test.mjs holds this file to the repository's docker-compose.yml.
+name: beanpool
+
+services:
+  beanpool-node:
+    image: ghcr.io/beanpool-org/beanpool-node:${BEANPOOL_IMAGE_TAG:-latest}
+    container_name: beanpool-node
+    ports:
+      - "80:8080" # the certificate is proved over port 80
+      - "443:8443" # the phones' https
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - BEANPOOL_DATA_DIR=/data
+      # The ports above are open to the internet, so a .env line may never say they are not (docker-compose.yml, TRUSTED_PROXIES).
+      - BEANPOOL_PORTS_ON_LOOPBACK=
+      - NODE_OPTIONS=--max-old-space-size=${NODE_HEAP_MB:-512} --report-on-signal --report-directory=/data --report-uncaught-exception --report-exclude-env --report-exclude-network
+    volumes:
+      - ./data:/data
+    extra_hosts:
+      - "beanpool-node:127.0.0.1"
+    restart: unless-stopped
+    stop_grace_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"

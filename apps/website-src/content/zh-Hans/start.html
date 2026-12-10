@@ -1,4 +1,4 @@
-<!-- source-hash: 18bd65fa9d6173d0 -->
+<!-- source-hash: 5f6c647517a93e7f -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -133,6 +133,10 @@ docker compose exec beanpool-node beanpool claim</code>
                 </div>
             </div>
         </div>
+
+        <h3 class="run-node-sub" id="hostinger">或者，在租用的服务器上：一键完成</h3>
+        <p>Hostinger 可以替你把服务器准备好。这个按钮会打开它的 Docker 主机页面，并已选好 BeanPool：选择一个套餐，创建账户并付款。它的最低价格需要预付两年。服务器运行后，在 Hostinger 面板中打开它的终端，把示例中的地址换成服务器的 IP 地址，然后运行： <code>docker exec -it beanpool-node beanpool claim --ip 203.0.113.7</code></p>
+        <p class="run-node-host"><a href="https://www.hostinger.com/docker-hosting?compose_url=https://raw.githubusercontent.com/beanpool-org/beanpool/main/install/docker-compose.yml" class="btn btn-primary" target="_blank" rel="noopener">在 Hostinger 上部署</a></p>
 
         <h3 class="run-node-sub">最后一行命令：beanpool claim</h3>
         <ol class="run-node-steps">

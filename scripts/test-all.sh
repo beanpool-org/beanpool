@@ -584,6 +584,9 @@ run_check "secrets_guard" bash -c '
 
   # Check 4: Container log caps on every compose file
   node scripts/check-compose-log-caps.mjs || exit 1
+
+  # Check 5: the one-file install for rented servers (install/) still matches docker-compose.yml
+  node --test scripts/install-files.test.mjs || exit 1
 '
 
 # Wait for parallel checks and collect results

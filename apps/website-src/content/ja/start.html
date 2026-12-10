@@ -1,4 +1,4 @@
-<!-- source-hash: 18bd65fa9d6173d0 -->
+<!-- source-hash: 5f6c647517a93e7f -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -133,6 +133,10 @@ docker compose exec beanpool-node beanpool claim</code>
                 </div>
             </div>
         </div>
+
+        <h3 class="run-node-sub" id="hostinger">または、レンタルサーバーなら：ワンクリック</h3>
+        <p>Hostinger がサーバーを用意してくれます。このボタンを押すと、BeanPool が選ばれた状態で Hostinger の Docker ホスティングのページが開きます。プランを選び、アカウントを作って支払ってください。最安の料金は 2 年分の前払いが条件です。サーバーが動き出したら、Hostinger のパネルでそのターミナルを開き、例のアドレスをサーバーの IP アドレスに置き換えて次を実行します： <code>docker exec -it beanpool-node beanpool claim --ip 203.0.113.7</code></p>
+        <p class="run-node-host"><a href="https://www.hostinger.com/docker-hosting?compose_url=https://raw.githubusercontent.com/beanpool-org/beanpool/main/install/docker-compose.yml" class="btn btn-primary" target="_blank" rel="noopener">Hostinger にデプロイ</a></p>
 
         <h3 class="run-node-sub">最後の行：beanpool claim</h3>
         <ol class="run-node-steps">

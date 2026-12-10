@@ -61,3 +61,17 @@ test('setup.sh: whole before it runs, root only, and the files it names are here
         assert.match(r.stderr, /run this as root .* Nothing was changed\./);
     }
 });
+
+// beanpool.org/start's "Deploy on Hostinger" button (Marty, 10 Dec 2026: "put it live and I'll test it out"). Hostinger fetches
+// the compose file from the address in the link, so it must be this repository's main branch and this file: a branch that is
+// deleted, or a path that moves, breaks the button with nothing on our side failing. The command the page gives after it must
+// name the container this file makes. Every language carries the same link (website-start.test.mjs holds the blocks equal).
+test('the Hostinger button on /start opens this compose file from main, and its claim names this container', () => {
+    const page = read('apps/website/start.html');
+    const links = [...page.matchAll(/href="(https:\/\/www\.hostinger\.com\/[^"]*)"/g)].map((m) => m[1]);
+    assert.equal(links.length, 1, 'one Hostinger link');
+    assert.equal(links[0], 'https://www.hostinger.com/docker-hosting?compose_url=https://raw.githubusercontent.com/beanpool-org/beanpool/main/install/docker-compose.yml');
+    assert.ok(fs.existsSync(path.join(ROOT, 'install/docker-compose.yml')));
+    assert.match(read('install/docker-compose.yml'), /container_name: beanpool-node\n/);
+    assert.ok(page.includes('<code>docker exec -it beanpool-node beanpool claim --ip 203.0.113.7</code>'), 'the claim the page gives');
+});

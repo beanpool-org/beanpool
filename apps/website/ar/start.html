@@ -232,6 +232,10 @@ docker compose exec beanpool-node beanpool claim</code>
             </div>
         </div>
 
+        <h3 class="run-node-sub" id="hostinger">أو على خادم مستأجر: بنقرة واحدة</h3>
+        <p>يمكن لـ Hostinger إعداد الخادم نيابةً عنك. يفتح الزر صفحة استضافة Docker لديها وقد اختير BeanPool مسبقًا: اختر خطة، وأنشئ حسابك، وادفع. أدنى أسعارها يتطلب دفع سنتين مقدمًا. عندما يعمل الخادم، افتح الطرفية الخاصة به في لوحة Hostinger وشغّل هذا الأمر، مع عنوان IP الخاص بالخادم بدلًا من عنوان المثال: <code dir="ltr">docker exec -it beanpool-node beanpool claim --ip 203.0.113.7</code></p>
+        <p class="run-node-host"><a href="https://www.hostinger.com/docker-hosting?compose_url=https://raw.githubusercontent.com/beanpool-org/beanpool/main/install/docker-compose.yml" class="btn btn-primary" target="_blank" rel="noopener">النشر على Hostinger</a></p>
+
         <h3 class="run-node-sub">السطر الأخير: beanpool claim</h3>
         <ol class="run-node-steps">
             <li><strong>الرمز ورمز QR.</strong> يعرض رمز مطالبة لمرة واحدة، ورمز QR، وخطوات مرقّمة لما عليك فعله بعد ذلك. أولاً، على الهاتف الذي سيملك المجتمع، ثبّت BeanPool من <a href="https://play.google.com/store/apps/details?id=org.beanpool.pillar&amp;hl=ar" target="_blank" rel="noopener">Google Play</a> أو <a href="https://apps.apple.com/au/app/bean-pool/id6761870086" target="_blank" rel="noopener">App Store</a>. ثم امسح رمز QR بكاميرا هاتفك، أو افتح BeanPool واضغط على <strong>طرق أخرى للانضمام ›</strong> في شاشته الأولى، ثم على <strong>استلم خادماً ثبّتَّه</strong> (إذا كان على الهاتف حساب بالفعل: اضغط على حبة الفاصوليا في الأعلى، ثم <strong>إعداد خادم مجتمع جديد</strong>). لا تتم المطالبة إلا من تطبيق الهاتف. تُنشئ المطالبة حسابك في BeanPool على ذلك الهاتف، دون دعوة ودون أي شيء من مشروع BeanPool: اكتب اسمك، واضغط على <strong>المطالبة وتولي الملكية</strong>، ودوّن الكلمات الـ 12 التي تظهر لك. الهاتف الذي عليه حساب بالفعل يطالب بهذا الحساب. يصبح ذلك الهاتف هو المالك.</li>
